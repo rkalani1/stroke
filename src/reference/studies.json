@@ -2039,7 +2039,7 @@
     "population": "12,327 patients within 72 hours of noncardioembolic ischemic stroke or high-risk TIA with atherosclerosis or nonlacunar infarct.",
     "comparison": "Asundexian 50 mg daily versus placebo, on top of single or dual antiplatelet therapy.",
     "result": "Ischemic stroke 6.2% vs 8.4% (cause-specific HR 0.74; 95% CI 0.65–0.84). Major bleeding 1.9% vs 1.7% (HR 1.10; 95% CI 0.85–1.44); lower gastrointestinal bleeding 1.7% vs 1.0% (csHR 1.75).",
-    "limits": "Industry-funded; regulatory status and availability are separate questions. Asundexian was inferior to apixaban in AF (OCEANIC-AF). Milvexian, a different factor XIa inhibitor, was stopped for futility after acute coronary syndrome (LIBREXIA-ACS: cardiovascular death, MI or ischemic stroke 5.4 vs 5.1%; HR 1.05). Its stroke trial (LIBREXIA-STROKE) had not reported as of November 2026 (registry: active, not recruiting, no results).",
+    "limits": "Industry-funded. US approval (November 2026, Sunharbo): 50 mg once daily with antiplatelet therapy after recent noncardioembolic ischemic stroke (NIHSS ≤15) or high-risk TIA; not studied within 48 h before thrombolysis and withheld for at least 24 h after it; held at least 24 h before elective procedures; not recommended in Child-Pugh B or C; avoid combined P-gp and strong CYP3A4 inducers. Not approved for AF: asundexian was inferior to apixaban there (OCEANIC-AF). Milvexian, a different factor XIa inhibitor, was stopped for futility after acute coronary syndrome (LIBREXIA-ACS: cardiovascular death, MI or ischemic stroke 5.4 vs 5.1%; HR 1.05). Its stroke trial (LIBREXIA-STROKE) is listed as completed on the registry (December 2026) with no results posted or published.",
     "sources": [
       {
         "title": "OCEANIC-STROKE primary report",
@@ -2058,12 +2058,20 @@
         "access": "Primary abstract verified via PubMed."
       },
       {
+        "title": "Sunharbo (asundexian) US prescribing information",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/221291Orig1s000lbl.pdf",
+        "year": 2026,
+        "type": "Drug label",
+        "checkedAt": "2026-12-10",
+        "access": "FDA label (initial US approval November 2026) read 2026-12-10: sections 1, 2.1, 2.4, 2.5, 7, 8.6 and 14."
+      },
+      {
         "title": "LIBREXIA-ACS (milvexian after acute coronary syndrome)",
         "url": "https://pubmed.ncbi.nlm.nih.gov/42670965/",
         "year": 2026,
         "type": "Randomized trial",
-        "checkedAt": "2026-11-14",
-        "access": "Primary abstract re-read 2026-11-14; ACS population, not stroke. LIBREXIA-STROKE registry NCT05702034 re-checked 2026-11-14 (ClinicalTrials.gov connector): active, not recruiting; primary completion 2026-10-15; no results posted. No LIBREXIA-STROKE report found in PubMed on 2026-11-14."
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract re-read 2026-11-14; ACS population, not stroke. LIBREXIA-STROKE registry NCT05702034 re-checked 2026-12-10 (ClinicalTrials.gov API): completed, last update posted 2026-12-01, no results posted. No LIBREXIA-STROKE report found in PubMed on 2026-12-10."
       }
     ],
     "relatedTopic": "research-adjuncts"

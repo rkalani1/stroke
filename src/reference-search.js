@@ -77,15 +77,27 @@ export function searchReference(records, query = '', setting = 'all') {
 // all-capital acronym still ends one ("before MT. Then"). Decimals never split ("0.25 mg/kg").
 const ABBREVIATION_END = /\b(?:vs|e\.g|i\.e|etc|approx|al|dr|no|fig|ca|cf|ref|pts?|inj|min|max|mo|yrs?|wks?|h|hrs?|st|mt|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec|[a-z])$/i;
 export function bottomLine(text) {
+  return summarySentences(text)[0] || '';
+}
+// The summary split at the same sentence boundaries as bottomLine, each sentence verbatim, so a
+// long topic summary can be read as a scannable list. Joining the parts with one space restores
+// the stored text exactly (whitespace between sentences is normalized to a single space).
+export function summarySentences(text) {
   const value = String(text || '').trim();
-  let depth = 0;
+  const parts = [];
+  let depth = 0, start = 0;
   for (let i = 0; i < value.length; i += 1) {
     const char = value[i];
     if (char === '(' || char === '[') depth += 1;
     else if ((char === ')' || char === ']') && depth > 0) depth -= 1;
-    else if (depth === 0 && '.!?'.includes(char) && /^\s+["'“(\[]?[A-Z0-9]/.test(value.slice(i + 1)) && (/\b[A-Z]{2,}$/.test(value.slice(0, i)) || !ABBREVIATION_END.test(value.slice(0, i)))) return value.slice(0, i + 1);
+    else if (depth === 0 && '.!?'.includes(char) && /^\s+["'“(\[]?[A-Z0-9]/.test(value.slice(i + 1)) && (/\b[A-Z]{2,}$/.test(value.slice(0, i)) || !ABBREVIATION_END.test(value.slice(0, i)))) {
+      parts.push(value.slice(start, i + 1).trim());
+      start = i + 1;
+    }
   }
-  return value;
+  const rest = value.slice(start).trim();
+  if (rest) parts.push(rest);
+  return parts;
 }
 // Stable in-page id for an Evidence section heading (section index targets).
 export const sectionId = name => `evidence-section-${String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;

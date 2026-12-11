@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { CARE_SETTINGS, searchReference, referenceText, recommendationLabels, recommendationGroups, bottomLine, sectionId } from './reference-search.js';
+import { CARE_SETTINGS, searchReference, referenceText, recommendationLabels, recommendationGroups, bottomLine, summarySentences, sectionId } from './reference-search.js';
 import { useReferenceData } from './reference-resource.js';
 
 function useWideReadingPane() {
@@ -65,6 +65,10 @@ export default function Reference({ version, focusId, active = true }) {
   const focusTopicId = !focusId ? null : data.topics.some(record => record.id === focusId) ? focusId : data.studies.find(record => record.id === focusId)?.relatedTopic || null;
   const chosen = flatTopics.find(record => record.id === (pickedId || focusTopicId)) || flatTopics[0] || null;
   const widePane = wide && !query.trim() && setting === 'all' && category === 'all' && flatTopics.length > 0;
+  // Three or more sentences read as a list of verbatim sentences; shorter summaries stay a paragraph.
+  const renderSummary = text => { const sentences = summarySentences(text); return sentences.length >= 3
+    ? <ul className="reference-summary reference-summary-list">{sentences.map((sentence, index) => <li key={index}>{sentence}</li>)}</ul>
+    : <p className="reference-summary">{text}</p>; };
   const renderRecommendations = (record, { heading } = recommendationGroups(record.recommendations)) => <section className="reference-recs" aria-label={`${heading} for ${record.title}`}><h3>{heading}</h3><ul>{record.recommendations.map(rec => {
     const label = recommendationLabels(rec);
     return <li key={rec.id}><span className="reference-chips"><span className={`reference-chip ${label.tone}`}>{label.cor}</span>{label.loe && <span className="reference-chip reference-chip-loe">{label.loe}</span>}</span><span className="reference-rec-text">{rec.text}</span><span className="reference-rec-source">{rec.source}</span></li>;
@@ -95,7 +99,7 @@ export default function Reference({ version, focusId, active = true }) {
       setOpened(previous => previous[record.id] === open ? previous : { ...previous, [record.id]: open });
     }}>
       <summary onFocus={revealSummary} tabIndex={pinned ? -1 : undefined} onClick={pinned ? event => event.preventDefault() : undefined}><span>{record.title}</span>{study && <span className="reference-year">{record.year}</span>}{study && record.headline && <span className="reference-headline">{record.headline}</span>}{!study && <span className="reference-bottom-line">{bottomLine(record.summary)}</span>}{contents && <span className="reference-contents">{contents}</span>}</summary>
-      {shown && <div className="reference-body">{study ? <><p>{record.question}</p><dl>{[['Population', record.population], ['Comparison', record.comparison], ['Result', record.result]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></> : <><p className="reference-summary">{record.summary}</p>{record.recommendations?.length > 0 && renderRecommendations(record)}<ul>{record.consider.map(item => <li key={item}>{item}</li>)}</ul></>}
+      {shown && <div className="reference-body">{study ? <><p>{record.question}</p><dl>{[['Population', record.population], ['Comparison', record.comparison], ['Result', record.result]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></> : <>{renderSummary(record.summary)}{record.recommendations?.length > 0 && renderRecommendations(record)}{record.consider?.length > 0 && <section className="reference-consider" aria-label={`Bedside questions for ${record.title}`}><h3>At the bedside</h3><ul>{record.consider.map(item => <li key={item}>{item}</li>)}</ul></section>}</>}
         <p className="reference-limits"><strong>Limits:</strong> {record.caution || record.limits}</p>
         {(record.related || []).length > 0 && <div className="reference-links">{record.related.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</div>}
         {relatedStudies.length > 0 && <section aria-label={`Study summaries for ${record.title}`}><h3>Study summaries</h3>{relatedStudies.map(renderCard)}</section>}

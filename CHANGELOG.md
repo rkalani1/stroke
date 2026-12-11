@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## v7.13.0 — 2026-12-10 — Evidence currency and readability (outside the Protocols tab)
+
+Site-wide review outside Protocols (Protocols content, locks and snapshots are unchanged). All 568 PubMed identifiers cited outside Protocols resolved on 2026-12-10, matched their stored titles, and none carries a retraction, expression of concern or update notice. Every number in the 90 study cards was compared with its cited abstracts; the only values not in an abstract were enrollment counts that match the abstracts' arm totals. Calculators and source screens (NIHSS, GCS, ICH score, ABC/2, Cockcroft–Gault, alteplase, tenecteplase label bands, ABCD², CHA₂DS₂-VASc, HAS-BLED, RoPE, PASCAL, PHASES, WFNS, modified Fisher, mTICI, NASCET, ASPECTS, pc-ASPECTS, PHQ-2, STOP-BANG, DAWN, DEFUSE 3 and the DAPT screen) were rechecked against their primary definitions and the stored AHA/ASA 2026 text; no change was needed.
+
+- **Evidence currency:**
+  - OCEANIC-STROKE and the research-adjuncts card state the November 2026 US approval of asundexian (Sunharbo) as labeled: 50 mg once daily with antiplatelet therapy after recent noncardioembolic stroke (NIHSS ≤15) or high-risk TIA, with the label's thrombolysis, procedure, hepatic and interaction limits; not approved for AF. The FDA label is cited.
+  - LIBREXIA-STROKE: registry now completed (last update posted 2026-12-01) with no results posted or published.
+  - Stroke workup/ESUS: adds the 2026 Lancet Neurology individual-participant meta-analysis of four DOAC-vs-aspirin trials (no reduction in recurrent stroke).
+  - sICAS: adds PIPERS (PCSK9 inhibitor plus statin lowered 1-month recurrence in China; open-label, 1-month follow-up) and the NINDS stop of CAPTIVA's low-dose rivaroxaban arm.
+- **Readability:** a topic summary of three or more sentences now reads as a list of its sentences, verbatim and in order, using the same sentence boundaries as the collapsed bottom line. The bedside questions under each topic have their own "At the bedside" heading.
+
 ## v7.12.1 — 2026-12-10 — Trials registry recheck and catalog cleanup
 
 Trials tab only. Every remaining profile was re-read against its full ClinicalTrials.gov record on 2026-12-10.

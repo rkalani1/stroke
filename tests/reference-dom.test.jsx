@@ -177,10 +177,15 @@ describe('curated reference integrity and interaction',()=>{
       const card=page.locator('[data-reference-id="acute-bp"]');await card.locator(':scope > summary').click();
       const body=card.locator(':scope > .reference-body');
       const order=await body.evaluate(node=>[...node.children].map(child=>child.className||child.tagName));
-      expect(order.indexOf('reference-summary')).toBeLessThan(order.indexOf('reference-recs'));
-      expect(order.indexOf('reference-recs')).toBeLessThan(order.indexOf('UL'));
-      expect(order.indexOf('UL')).toBeLessThan(order.indexOf('SECTION'));
-      expect(order.indexOf('SECTION')).toBeLessThan(order.indexOf('reference-sources'));
+      // 7.13.0: a summary of three or more sentences is a list (reference-summary reference-summary-list), and the
+      // bedside questions sit in their own headed section (reference-consider) before the study summaries.
+      const at=name=>order.findIndex(entry=>String(entry).split(' ').includes(name));
+      expect(at('reference-summary')).toBeGreaterThan(-1);
+      expect(at('reference-summary')).toBeLessThan(at('reference-recs'));
+      expect(at('reference-recs')).toBeLessThan(at('reference-consider'));
+      expect(at('reference-consider')).toBeLessThan(order.indexOf('SECTION'));
+      expect(order.indexOf('SECTION')).toBeLessThan(at('reference-sources'));
+      expect(await body.locator('.reference-consider > h3').innerText()).toBe('At the bedside');
       const topic=data.topics.find(record=>record.id==='acute-bp');
       const chips=await body.locator('.reference-recs .reference-chip:not(.reference-chip-loe)').evaluateAll(nodes=>nodes.map(node=>[node.textContent,node.className]));
       expect(chips).toHaveLength(topic.recommendations.length);

@@ -34,7 +34,7 @@ function innerSentenceEnds(text) {
 describe('evidence-fixes 2026-10-22: structure', () => {
   it('validates against the reference contract on the review date', () => {
     // Review cutoff moved to 2026-11-14: the evidence-currency passes re-read and re-dated sources on 2026-10-31 and 2026-11-14.
-    expect(validateClinicalReference(data, { now: new Date('2026-11-14T23:59:59Z') })).toEqual([]);
+    expect(validateClinicalReference(data, { now: new Date('2026-12-10T23:59:59Z') })).toEqual([]);
   });
 
   it('keeps every Evidence bottom line a single sentence that ends cleanly', () => {
@@ -149,7 +149,8 @@ describe('evidence-fixes 2026-10-22: medium-severity bottom lines', () => {
     // secondary-prevention-2021-28/-30; long-term targets do not apply acutely.
     expect(line('bp-prevention')).toMatch(/^For long-term prevention after stroke or TIA \(not the acute phase\)/);
     // OCEANIC-STROKE abstract: randomized within 72 h; nonlacunar infarct or atherosclerosis required.
-    expect(line('research-adjuncts')).toContain('confirm regulatory status');
+    // 2026-12-10: the regulatory qualifier now names the US approval and its population (Sunharbo label, NDA 221291).
+    expect(line('research-adjuncts')).toContain('US-approved November 2026 with antiplatelet therapy after noncardioembolic stroke with NIHSS ≤15 or high-risk TIA; not for AF');
     expect(line('research-adjuncts')).toContain('within 72 h of noncardioembolic ischemic stroke or high-risk TIA with a nonlacunar infarct or atherosclerosis');
   });
 });

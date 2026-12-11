@@ -23,7 +23,7 @@ const SCOPE = ['af-timing', 'secondary-prevention', 'pfo', 'carotid', 'sicas', '
 describe('prevention evidence cards (2026-10-21 review)', () => {
   it('still validates against the reference contract at the review date', () => {
     // Review cutoff moved to 2026-11-14: the evidence-currency passes re-read and re-dated sources on 2026-10-31 and 2026-11-14.
-    expect(validateClinicalReference(data, { now: new Date('2026-11-14T23:59:59Z') })).toEqual([]);
+    expect(validateClinicalReference(data, { now: new Date('2026-12-10T23:59:59Z') })).toEqual([]);
   });
 
   it('keeps every quoted recommendation on its archived class and level of evidence', () => {
@@ -200,7 +200,8 @@ describe('prevention evidence cards (2026-10-21 review)', () => {
     expect(oceanic.result).toContain('Ischemic stroke 6.2% vs 8.4%');
     expect(oceanic.result).toContain('lower gastrointestinal bleeding 1.7% vs 1.0% (csHR 1.75)');
     // Currency 2026-10-31 (secondary-prevention#8): + LIBREXIA-ACS (PMID 42670965) for the milvexian limits sentence.
-    expect(urls(oceanic)).toEqual([pubmed('41985132'), pubmed('42866879'), pubmed('42670965')]);
+    // 2026-12-10: + the US Sunharbo label for the regulatory sentence.
+    expect(urls(oceanic)).toEqual([pubmed('41985132'), pubmed('42866879'), 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/221291Orig1s000lbl.pdf', pubmed('42670965')]);
   });
 
   it('dates only re-read sources to the review day and says what was read', () => {
