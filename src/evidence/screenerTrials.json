@@ -555,7 +555,7 @@
   {
     "acronym": "CLARITY",
     "exactFullStudyName": "Cilostazol for Prevention of Recurrent Stroke Trial",
-    "sourceHypothesisText": "A Phase 3 randomized, placebo-controlled trial testing whether cilostazol 100 mg added to usual antithrombotic therapy, started within 180 days after ischemic stroke or high-risk TIA (ABCD2 score ≥ 6), reduces the time to first ischemic stroke, acute myocardial infarction or ischemic vascular death over up to 5 years of follow-up.",
+    "sourceHypothesisText": "A Phase 3 randomized, placebo-controlled trial testing whether cilostazol 100 mg (once daily for 2 weeks, then twice daily) added to usual antithrombotic therapy lowers the risk of ischemic stroke, acute myocardial infarction or ischemic vascular death (time to first event, up to 5 years of follow-up) in patients randomized within 180 days after ischemic stroke or high-risk TIA (ABCD2 score ≥ 6).",
     "status": "enrolling",
     "sourceCompletenessStatus": "first_pass",
     "sourceGaps": [

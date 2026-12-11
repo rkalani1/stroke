@@ -31,10 +31,12 @@ describe('CLARITY wording', () => {
     expect(r.matchedCriteria).toContain('Ischemic stroke (qualifying event)');
     expect(trial('CLARITY').eligibility.criteria.filter(c => c.operator === 'or').flatMap(c => c.branches).every(b => b.label)).toBe(true);
   });
-  it('states 180 days as the enrollment window and the outcome as time to first event', () => {
+  it('states 180 days as the randomization window and a lower risk of the time-to-first-event composite', () => {
+    // NCT07174414 inclusion 3 ("Can be randomized within 180 days") and the primary outcome (time to first MACE, up to 5 years).
     const h = trial('CLARITY').sourceHypothesisText;
-    expect(h).toMatch(/started within 180 days after ischemic stroke or high-risk TIA/);
-    expect(h).toMatch(/time to first ischemic stroke, acute myocardial infarction or ischemic vascular death over up to 5 years/);
+    expect(h).toMatch(/randomized within 180 days after ischemic stroke or high-risk TIA/);
+    expect(h).toMatch(/lowers the risk of ischemic stroke, acute myocardial infarction or ischemic vascular death \(time to first event, up to 5 years of follow-up\)/);
+    expect(h).not.toMatch(/reduces the time to first|started within 180 days/);
   });
 });
 
