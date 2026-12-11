@@ -220,10 +220,26 @@ describe('Encounter additions', () => {
     expect(fields.find(field => field.key === 'asundexianLabelReview').label).toMatch(/not for AF; ≥24 h after thrombolysis; not Child-Pugh B\/C/);
   });
   it('carries the post-thrombolysis neuro-check schedule into handoff, progress and transfer notes only', () => {
-    const line = neurocheckScheduleLine('2026-12-10T08:00');
+    const line = neurocheckScheduleLine('2026-12-10T08:00', Date.parse('2026-12-10T09:00'));
     expect(line).toBe('Post-thrombolysis neuro-check schedule (from recorded administration 2026-12-10 08:00): every 15 min to 2026-12-10 10:00, every 30 min to 2026-12-10 16:00, hourly to 2026-12-11 08:00.');
     const note = format => formatDocumentation({ documentFormat: format }, 'Context', [], '', line);
     for (const format of ['handoff', 'progress', 'transfer']) expect(note(format), format).toContain(line);
     for (const format of ['discharge', 'follow-up', 'consultation']) expect(note(format), format).not.toContain(line);
+  });
+  it('keeps each neuro-check time unambiguous across a daylight-saving fall-back (Copilot, #275)', () => {
+    const prior = process.env.TZ; process.env.TZ = 'America/Los_Angeles';
+    try {
+      // Administration at 00:00 PDT on 2026-11-01: 2 h later is 01:00 PST, the second 01:00 of the night.
+      const line = neurocheckScheduleLine('2026-11-01T00:00', Date.parse('2026-11-01T00:30:00-07:00'));
+      expect(line).toContain('every 15 min to 2026-11-01 01:00 (UTC−08:00)');
+      expect(line).toContain('(from recorded administration 2026-11-01 00:00)');
+      expect(line).toContain('every 30 min to 2026-11-01 07:00 (UTC−08:00)');
+    } finally { if (prior === undefined) delete process.env.TZ; else process.env.TZ = prior; }
+  });
+  it('keeps an unmet asundexian label check in the team handoff (Copilot, #275)', () => {
+    const groups = [{ id: 'prevention', title: 'Secondary prevention & medication review', lines: ['Antithrombotic plan: Asundexian with antiplatelet therapy', 'Asundexian label checks (noncardioembolic stroke NIHSS ≤15 or high-risk TIA; not for AF; ≥24 h after thrombolysis; not Child-Pugh B/C; no combined P-gp and strong CYP3A4 inducer): A label check is not met — plan under review', 'Lipid results / clinician target / medication plan: x'] }];
+    const handoff = formatDocumentation({ documentFormat: 'handoff' }, 'Context', groups, '');
+    expect(handoff).toContain('A label check is not met — plan under review');
+    expect(handoff).not.toContain('Lipid results');
   });
 });

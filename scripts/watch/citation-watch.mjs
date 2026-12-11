@@ -43,8 +43,9 @@ const body = [
   fresh.length ? fresh.map(id => newRecords[id] ? `- [PMID ${id}](https://pubmed.ncbi.nlm.nih.gov/${id}/) ${newRecords[id].source} ${newRecords[id].pubdate}: ${newRecords[id].title}` : `- PMID ${id}`).join('\n') : 'None found.', '',
   '## Retraction or expression-of-concern flags on cited PMIDs', flagged.length ? flagged.join('\n') : 'None.', '',
   '## DailyMed label versions cited in Evidence', labelRows.length ? ['| Set ID | Latest |', '|---|---|', ...labelRows].join('\n') : 'No DailyMed labels cited.', '',
-  'Triage each item against its primary source before any content change. Label versions are listed for comparison with the dates recorded in each source access note.'
+  'Triage each item against its primary source before any content change. Label versions are listed every month for comparison with the dates recorded in each source access note (and with last month\'s report); "unavailable" means the DailyMed lookup failed.'
 ].join('\n');
 fs.writeFileSync(out, body + '\n');
 console.log(body);
-fs.writeFileSync(process.env.GITHUB_OUTPUT || '/dev/null', `changed=${fresh.length || flagged.length ? 'true' : 'false'}\n`, { flag: 'a' });
+// The label table has no stored baseline to diff against, so the monthly report is always published (with any lookup failures).
+fs.writeFileSync(process.env.GITHUB_OUTPUT || '/dev/null', `changed=${fresh.length || flagged.length || labelRows.length ? 'true' : 'false'}\n`, { flag: 'a' });

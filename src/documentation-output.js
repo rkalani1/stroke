@@ -17,7 +17,8 @@ export function copyStatusMessage(result, label) {
 // Team handoff: safety-relevant lines from groups that otherwise stay out of the handoff.
 const HANDOFF_LINES = {
   // The antithrombotic plan (regimen, held/deferred, DAPT stop date) travels with the patient.
-  prevention: /^(Antithrombotic plan|Antithrombotic regimen|Documented DAPT start date|Planned DAPT stop date)/,
+  // An asundexian plan travels with its label-check status, so an unmet check is never dropped from the handoff.
+  prevention: /^(Antithrombotic plan|Antithrombotic regimen|Asundexian label checks|Documented DAPT start date|Planned DAPT stop date)/,
   // Weight provenance, allergies and contrast reactions bear on dosing, repeat imaging and orders.
   'context-details': /^(Weight estimated|Allergy review|Allergies and reported reactions|Prior iodinated contrast reaction|Contrast reaction)/,
   // Swallow, nutrition route and code status bear on the receiving team's first orders.
