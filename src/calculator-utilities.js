@@ -1,4 +1,8 @@
-import { supplementaryResult } from './supplementary-calculators.js';
+import { supplementaryResult as baseResult } from './supplementary-calculators.js';
+import { extraSupplementaryResult, EXTRA_SUPPLEMENTARY_IDS } from './supplementary-calculators-extra.js';
+
+// One result lookup for every worksheet: Encounter-linked ones and the Calculators-only 7.14.0 set.
+export const supplementaryResult = (state, id) => EXTRA_SUPPLEMENTARY_IDS.includes(id) ? extraSupplementaryResult(state, id) : baseResult(state, id);
 import { numericInput, reviewedGcs } from './encounter-clinical-review.js';
 import { normalizeSearch } from './reference-search.js';
 import { entryIssue } from './encounter-inputs.js';
@@ -31,12 +35,14 @@ export function calculatorResultParts(state, definition, value = supplementaryRe
   if (!value) return null;
   const data = state.supplementary?.[definition.id] || {};
   if (definition.id === 'mrs-descriptors') return { figure:`mRS ${value.score}`, detail:value.description, text:`Baseline mRS descriptor ${value.score}: ${value.description}` };
-  if (value.category) return { figure:value.category, detail:`Source classification · RoPE ${value.ropeScore}/10`, text:`${definition.name} category: ${value.category} (source classification; RoPE ${value.ropeScore}/10).` };
+  if (value.category && value.ropeScore !== undefined) return { figure:value.category, detail:`Source classification · RoPE ${value.ropeScore}/10`, text:`${definition.name} category: ${value.category} (source classification; RoPE ${value.ropeScore}/10).` };
+  if (value.category) return { figure:value.category, detail:value.detail || '', text:`${definition.name}: ${value.category}${value.detail ? ` — ${value.detail}` : ''}.` };
   if (value.grade !== undefined) return { figure:String(value.grade), detail:value.description || `GCS ${value.gcs}`,
     text:`${definition.name}: ${value.grade}${value.description ? ` — ${value.description}` : ` (GCS ${value.gcs}).`}` };
   const figure = value.unit ? `${value.score}${value.unit}` : `${value.score}/${value.max}`;
   const qualifier = definition.id === 'aspects-regions' ? `${data.hemisphere} hemisphere` : definition.id === 'nascet' ? `${data.side} ICA` : '';
   const detail = qualifier ? qualifier.replace(/^./, letter => letter.toUpperCase()) : value.bmi === undefined ? '' : `BMI ${value.bmi > 35 && value.bmi.toFixed(1) === '35.0' ? '>35.0' : value.bmi.toFixed(1)} kg/m²`;
+  if (value.detail) return { figure, detail:value.detail, text:`${definition.name}: ${figure} — ${value.detail}.` };
   return { figure, detail, text:`${definition.name}: ${figure}${qualifier ? ` (${qualifier})` : ''}.` };
 }
 

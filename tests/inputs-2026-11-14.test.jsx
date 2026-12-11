@@ -15,9 +15,9 @@ import SupplementaryCalculators from '../src/components/SupplementaryCalculators
 import { caseSummary } from '../src/components/CaseBar.jsx';
 import { ENTRY_RANGES, entryIssue, weightInKg, weightLimit } from '../src/encounter-inputs.js';
 import { formatElapsed } from '../src/clinical/encounter-time.js';
-import { calculatorEntryIssue, calculatorProgress } from '../src/calculator-utilities.js';
+import { calculatorEntryIssue, calculatorProgress, supplementaryResult } from '../src/calculator-utilities.js';
 import { calculatorDefinitions } from '../src/supplementary-calculator-definitions.js';
-import { supplementaryResult, updateSupplementaryField } from '../src/supplementary-calculators.js';
+import { updateSupplementaryField } from '../src/supplementary-calculators.js';
 import { screenerPrefillFromEncounter } from '../src/evidence/screener-prefill.js';
 import { newEncounter, buildSummary, encounterVolume } from '../src/workspace-state.js';
 import { calculateCrClReviewed, calculateTNKDoseReviewed, calculateAlteplaseDoseReviewed } from '../src/calculators.js';
@@ -154,11 +154,15 @@ describe('worksheet number fields name the entry the score does not use', () => 
     abcd2: { tiaConfirmed: true, initialSystolic: '400', initialDiastolic: '1', clinicalFeatures: 'other', duration: 'under10', diabetes: false },
     phases: { unrupturedSaccular: true, population: 'northAmericaEurope', hypertension: false, sizeMm: '5', earlierSAH: false, site: 'ica' },
     nascet: { side: 'left', minimumDiameterMm: '0.1', distalDiameterMm: '8', patentExtracranialICA: true, nearOcclusion: false },
-    'stop-bang': { sb_snoring: false, sb_tired: false, sb_observed: false, sb_pressure: false, neckCm: '38' }
+    'stop-bang': { sb_snoring: false, sb_tired: false, sb_observed: false, sb_pressure: false, neckCm: '38' },
+    // 7.14.0 worksheets.
+    'boston-v2': { bostonPresentation: true, lobarLesions: '2', whiteMatterFeature: false, deepHemorrhage: false, otherCause: false },
+    'evt-2026': { evtSite: 'proximal', evtTime: 'early', evtNihss: '10', evtMrs: '0-1', evtAspects: '8', evtUnder80: true, evtMassEffect: false },
+    'doac-label': { doac: 'apixaban', afConfirmed: true, crcl: '60', creatinine: '1.0', dialysis: false, labelInteraction: false }
   };
-  const probes = { initialSystolic: ['0', '0.5', '2', '400', '401', '4001'], initialDiastolic: ['0', '1', '300', '301'], sizeMm: ['-5', '0', '0.1', '200', '200.1'], minimumDiameterMm: ['-5', '0', '0.1', '8'], distalDiameterMm: ['-5', '0', '8'], neckCm: ['9', '10', '100', '100.5', '1001'] };
+  const probes = { initialSystolic: ['0', '0.5', '2', '400', '401', '4001'], initialDiastolic: ['0', '1', '300', '301'], sizeMm: ['-5', '0', '0.1', '200', '200.1'], minimumDiameterMm: ['-5', '0', '0.1', '8'], distalDiameterMm: ['-5', '0', '8'], neckCm: ['9', '10', '100', '100.5', '1001'], lobarLesions: ['-1', '0', '999', '1000'], evtNihss: ['-1', '0', '42', '43'], evtAspects: ['-1', '0', '10', '11'], crcl: ['-1', '0', '400', '401'], creatinine: ['0', '0.1', '30', '30.5'] };
   const numeric = calculatorDefinitions.flatMap(definition => (definition.fields || []).filter(field => field.type === 'number').map(field => [definition.id, field.key, field]));
-  it('covers every number field of every worksheet', () => expect(numeric.map(([id, key]) => `${id}.${key}`).sort()).toEqual(['abcd2.initialDiastolic', 'abcd2.initialSystolic', 'nascet.distalDiameterMm', 'nascet.minimumDiameterMm', 'phases.sizeMm', 'stop-bang.neckCm']));
+  it('covers every number field of every worksheet', () => expect(numeric.map(([id, key]) => `${id}.${key}`).sort()).toEqual(['abcd2.initialDiastolic', 'abcd2.initialSystolic', 'nascet.distalDiameterMm', 'nascet.minimumDiameterMm', 'phases.sizeMm', 'stop-bang.neckCm', 'boston-v2.lobarLesions', 'evt-2026.evtNihss', 'evt-2026.evtAspects', 'doac-label.crcl', 'doac-label.creatinine'].sort()));
   it.each(numeric)('%s %s', (id, key, field) => {
     expect(supplementaryResult(fill(S(), id, complete[id]), id), 'the complete worksheet scores').not.toBeNull();
     for (const value of probes[key]) expect(flagged(calculatorEntryIssue(field, value)), `${key} ${value}`).toBe(supplementaryResult(fill(S(), id, { ...complete[id], [key]: value }), id) === null);

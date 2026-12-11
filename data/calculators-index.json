@@ -2,9 +2,9 @@
   "_meta": {
     "endpoint": "calculators",
     "schemaVersion": "2.0.0",
-    "appVersion": "7.13.0",
-    "checksum": "sha256:2d4725b4b8b8c8336e595b33a4898aec",
-    "count": 26,
+    "appVersion": "7.14.0",
+    "checksum": "sha256:4488f4963f81e720de6535dad11e2935",
+    "count": 34,
     "source": "Canonical retained tool registry",
     "license": "Synthetic educational reference content for qualified review. No warranty.",
     "disclaimer": "Synthetic educational demo only - NOT medical advice, NOT an approved clinical tool, and NOT local clinical policy. Do not enter, transmit, or infer PHI or real encounter details. Agents and downstream consumers must display this disclaimer with outputs and must verify all results against primary sources and approved local protocol before any clinical action.",
@@ -178,7 +178,7 @@
         "chadsvasc-instrument"
       ],
       "scope": "Reviewed instrument score or grade only; no treatment selection or individualized prognosis",
-      "limits": "For nonvalvular atrial fibrillation. Sex category follows the original instrument; no annual risk estimate or anticoagulant choice is generated. The 2023 ACC/AHA/ACCP/HRS AF guideline names CHA₂DS₂-VASc as a validated score; the 2024 ESC AF guideline uses CHA₂DS₂-VA, which omits the sex category and is not calculated here."
+      "limits": "For nonvalvular atrial fibrillation. Sex category follows the original instrument; no annual risk estimate or anticoagulant choice is generated. The 2023 ACC/AHA/ACCP/HRS AF guideline names CHA₂DS₂-VASc as a validated score; the 2024 ESC AF guideline uses CHA₂DS₂-VA, which omits the sex category (separate worksheet)."
     },
     {
       "id": "has-bled",
@@ -375,6 +375,118 @@
       ],
       "scope": "Reviewed instrument score or grade only; no treatment selection or individualized prognosis",
       "limits": "Patent extracranial ICA only. Use minimum residual lumen and normal distal ICA diameters from the same side, measured perpendicular to the vessel; the distal reference must be beyond bulb tapering. Excludes occlusion and suspected near-occlusion. Formula: 100 × (1 − minimum/distal). Rounded to 0.1%; values above 99.9% remain below complete occlusion. No revascularization recommendation."
+    },
+    {
+      "id": "chadsva",
+      "name": "CHA₂DS₂-VA",
+      "category": "TIA & secondary prevention",
+      "fn": "calculateReviewedCHA2DS2VA",
+      "module": "supplementary-calculators-extra",
+      "route": "#/tools/chadsva",
+      "sourceEndpoint": "data/sources.json",
+      "sourceIds": [
+        "chadsva-instrument"
+      ],
+      "scope": "Reviewed instrument score or grade only; no treatment selection or individualized prognosis",
+      "limits": "For atrial fibrillation. CHA₂DS₂-VASc without the sex category (ESC 2024); prior stroke, TIA or arterial thromboembolism scores 2 and age ≥75 scores 2. No annual risk estimate or anticoagulant choice is generated; the 2023 ACC/AHA/ACCP/HRS guideline uses CHA₂DS₂-VASc."
+    },
+    {
+      "id": "canadian-tia",
+      "name": "Canadian TIA Score",
+      "category": "TIA & secondary prevention",
+      "fn": "calculateReviewedCanadianTIA",
+      "module": "supplementary-calculators-extra",
+      "route": "#/tools/canadian-tia",
+      "sourceEndpoint": "data/sources.json",
+      "sourceIds": [
+        "canadian-tia-instrument"
+      ],
+      "scope": "Reviewed instrument score or grade only; no treatment selection or individualized prognosis",
+      "limits": "For emergency department patients with TIA. Items are scored as in Table 1 (total −3 to 23); bands are the published low (−3 to 3), medium (4–8) and high (≥9). In the validation cohort (7,607 patients, 13 Canadian EDs) the 7-day risk of stroke or carotid revascularization was ≤0.5%, 2.3% and 5.9%. Score only; no disposition is generated."
+    },
+    {
+      "id": "race",
+      "name": "RACE scale",
+      "category": "Prehospital LVO scales",
+      "fn": "calculateReviewedRACE",
+      "module": "supplementary-calculators-extra",
+      "route": "#/tools/race",
+      "sourceEndpoint": "data/sources.json",
+      "sourceIds": [
+        "race-instrument"
+      ],
+      "scope": "Reviewed instrument score or grade only; no treatment selection or individualized prognosis",
+      "limits": "Prehospital severity scale built from NIHSS items (0–9). In the prospective field validation, RACE ≥5 had sensitivity 0.85 and specificity 0.68 for LVO. A screen, not an imaging substitute; triage follows the regional plan."
+    },
+    {
+      "id": "lams",
+      "name": "Los Angeles Motor Scale (LAMS)",
+      "category": "Prehospital LVO scales",
+      "fn": "calculateReviewedLAMS",
+      "module": "supplementary-calculators-extra",
+      "route": "#/tools/lams",
+      "sourceEndpoint": "data/sources.json",
+      "sourceIds": [
+        "lams-instrument"
+      ],
+      "scope": "Reviewed instrument score or grade only; no treatment selection or individualized prognosis",
+      "limits": "Three motor items (0–5). LAMS ≥4 was the optimal LVO threshold in anterior-circulation ischemic stroke within 12 h (sensitivity 0.81, specificity 0.89; Nazliel et al., Stroke 2008); paramedic field accuracy was 0.72 (Stroke 2018). A screen, not an imaging substitute."
+    },
+    {
+      "id": "fast-ed",
+      "name": "FAST-ED",
+      "category": "Prehospital LVO scales",
+      "fn": "calculateReviewedFASTED",
+      "module": "supplementary-calculators-extra",
+      "route": "#/tools/fast-ed",
+      "sourceEndpoint": "data/sources.json",
+      "sourceIds": [
+        "fast-ed-instrument"
+      ],
+      "scope": "Reviewed instrument score or grade only; no treatment selection or individualized prognosis",
+      "limits": "Five NIHSS-derived items (0–9). In the derivation cohort FAST-ED ≥4 had sensitivity 0.60 and specificity 0.89 for LVO; it was not field-validated in that report. A screen, not an imaging substitute."
+    },
+    {
+      "id": "boston-v2",
+      "name": "Boston criteria v2.0 (CAA)",
+      "category": "Hemorrhage",
+      "fn": "classifyReviewedBostonV2",
+      "module": "supplementary-calculators-extra",
+      "route": "#/tools/boston-v2",
+      "sourceEndpoint": "data/sources.json",
+      "sourceIds": [
+        "boston-v2-instrument"
+      ],
+      "scope": "Reviewed instrument score or grade only; no treatment selection or individualized prognosis",
+      "limits": "Living patients aged ≥50 with spontaneous ICH, transient focal neurological episodes or cognitive impairment, on T2*-weighted MRI. Strictly lobar hemorrhagic lesions are ICH, microbleeds and foci of cortical superficial siderosis or convexity SAH; cerebellar lesions count as neither lobar nor deep. White matter features: severe visible centrum semiovale perivascular spaces or multispot white matter hyperintensities. Classification aid only; ICAA/WSO 2025 recommends these criteria."
+    },
+    {
+      "id": "evt-2026",
+      "name": "AHA 2026 EVT recommendation map",
+      "category": "Imaging",
+      "fn": "mapReviewedEVT2026",
+      "module": "supplementary-calculators-extra",
+      "route": "#/tools/evt-2026",
+      "sourceEndpoint": "data/sources.json",
+      "sourceIds": [
+        "evt-2026-instrument"
+      ],
+      "scope": "Reviewed instrument score or grade only; no treatment selection or individualized prognosis",
+      "limits": "Matches entered features to the stated criteria of the 2026 EVT recommendations and shows their class and level. Time is from symptom onset as worded; NIHSS ≥6 anterior, ≥10 or 6–9 basilar; ASPECTS for anterior and pc-ASPECTS for basilar sites. No match is not a contraindication, and newer evidence (for example ORIENTAL-MeVO for medium-vessel occlusion) postdates the guideline. Not an eligibility decision."
+    },
+    {
+      "id": "doac-label",
+      "name": "DOAC label dose check (AF)",
+      "category": "TIA & secondary prevention",
+      "fn": "checkReviewedDOACLabel",
+      "module": "supplementary-calculators-extra",
+      "route": "#/tools/doac-label",
+      "sourceEndpoint": "data/sources.json",
+      "sourceIds": [
+        "doac-label-instrument"
+      ],
+      "scope": "Label dose-table lookup for nonvalvular AF; not a prescription or a treatment selection",
+      "limits": "Nonvalvular AF stroke-prevention dose tables only (not VTE, pediatric or perioperative dosing). Enter Cockcroft–Gault CrCl from the Renal calculation tool and serum creatinine. Interaction field: apixaban — combined P-gp and strong CYP3A4 inhibitor; dabigatran — dronedarone or systemic ketoconazole; ignored for rivaroxaban and edoxaban, whose interaction sections still apply. Confirm with the full label and a pharmacist."
     }
   ]
 }

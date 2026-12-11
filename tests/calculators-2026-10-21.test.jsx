@@ -439,7 +439,7 @@ describe('worksheet copy text, search and deep links', () => {
   });
   it('CHA₂DS₂-VASc limits attribute the 2023 US and 2024 ESC scores and keep registry parity', () => {
     expect(definition('chadsvasc').limits).toMatch(/2023 ACC\/AHA\/ACCP\/HRS AF guideline names CHA₂DS₂-VASc/);
-    expect(definition('chadsvasc').limits).toMatch(/2024 ESC AF guideline uses CHA₂DS₂-VA, which omits the sex category and is not calculated here/);
+    expect(definition('chadsvasc').limits).toMatch(/2024 ESC AF guideline uses CHA₂DS₂-VA, which omits the sex category \(separate worksheet\)/);
     const registry = JSON.parse(fs.readFileSync(new URL('../content/calculators/registry.json', import.meta.url), 'utf8'));
     for (const id of ['chadsvasc', 'phq2']) expect(registry.find(row => row.id === id).limits).toBe(definition(id).limits);
   });

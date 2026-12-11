@@ -27,9 +27,10 @@ describe('screenerTrials — data integrity & compliance', () => {
   // table-only rows into reference-only profiles so Database can find them.
   // 2026-11-01: SISTER and FASTEST Part 2 were removed at the owner's request.
   // 2026-12-10: CAPTIVA and CAPPRICORN-1 (both active, not recruiting) were removed at the owner's request.
-  it('stores 13 study profiles with two reference-only profiles', () => {
-    expect(screenerTrials.length).toBe(13);
-    expect(screenerTrials.filter(t => t.referenceOnly).map(t => t.acronym).sort()).toEqual(['DISCOVERY', 'PICASSO']);
+  // 2026-12-10 (7.14.0): eleven recruiting or not-yet-recruiting registry references added (none screened).
+  it('stores 24 study profiles with thirteen reference-only profiles', () => {
+    expect(screenerTrials.length).toBe(24);
+    expect(screenerTrials.filter(t => t.referenceOnly).map(t => t.acronym).sort()).toEqual(['Autologous mitochondria', 'BLOCK-SAH', 'CADASIL cohort', 'DISCOVERY', 'ESTER-DOAC', 'EVEREST', 'HARNESS', 'ORION', 'PICASSO', 'REACT-AF', 'ROXI-INCLINE', 'ReMEDy2', 'STAR'].sort());
   });
 
   it('includes the expected acronyms and no unregistered placeholders', () => {
@@ -79,7 +80,7 @@ describe('screenerTrials — data integrity & compliance', () => {
     screenerTrials.forEach((t) => {
       expect(t.externalMetadata.nct).toMatch(/^NCT\d{8}$/);
       expect(t.externalMetadata.registryUrl).toBe(`https://clinicaltrials.gov/study/${t.externalMetadata.nct}`);
-      expect(['NA', 'PHASE2', 'PHASE3']).toContain(t.externalMetadata.phase);
+      expect(['NA', 'PHASE2', 'PHASE3', 'PHASE2/PHASE3']).toContain(t.externalMetadata.phase);
       expect(['INTERVENTIONAL', 'OBSERVATIONAL']).toContain(t.externalMetadata.studyType);
       expect(t.externalMetadata.localActivationStatus).toBe('not_assessed');
     });

@@ -1725,5 +1725,550 @@
       ],
       "exclusions": []
     }
+  },
+  {
+    "acronym": "ESTER-DOAC",
+    "exactFullStudyName": "Efficacy and Safety of Tenecteplase Among acutE Ischemic Stroke Patients With Recent Ingestion of Direct Oral Anticoagulant (ESTER-DOAC)",
+    "sourceHypothesisText": "Phase 3 randomized trial of IV tenecteplase versus placebo in acute ischemic stroke within 4.5 hours of last known well after DOAC intake within 48 hours, at NIH StrokeNet sites.",
+    "status": "soon",
+    "sourceCompletenessStatus": "first_pass",
+    "sourceGaps": [
+      "Criteria-table reference only: this profile is not modeled in the screener; criteria are a condensed first-pass reading of the registry record.",
+      "Registry status rechecked 2026-12-10: NOT_YET_RECRUITING; last update posted 2026-06-02 (recorded 2026-12-10). This is the overall study status; local site activation and recruitment availability have not been verified."
+    ],
+    "timeCategory": "hyperacute",
+    "enrollmentWindowText": "≤ 4.5 hours from last known well",
+    "externalMetadata": {
+      "nct": "NCT07621796",
+      "registryUrl": "https://clinicaltrials.gov/study/NCT07621796",
+      "verificationDate": "2026-12-10",
+      "registryStatus": "NOT_YET_RECRUITING",
+      "registryLastUpdatePosted": "2026-06-02",
+      "localActivationStatus": "not_assessed",
+      "phase": "PHASE3",
+      "studyType": "INTERVENTIONAL",
+      "registryAcronym": "ESTER-DOAC"
+    },
+    "conciseBedsideSummary": "IV tenecteplase vs placebo (1:1) for disabling ischemic stroke within 4.5 h after a DOAC dose within 48 h; ASPECTS ≥6; no planned EVT within 30 min of study drug.",
+    "pathway": "Consult Stroke Research Coordinator / Stroke Neurology",
+    "noContactInfo": true,
+    "exactInclusionCriteria": [
+      "Age ≥18; suspected acute ischemic stroke with clearly disabling deficits",
+      "Presenting, and able to start IV thrombolysis, within 4.5 h of last known well",
+      "Recent DOAC therapy (dabigatran, apixaban, rivaroxaban or edoxaban) with the last known dose within 48 h of thrombolysis"
+    ],
+    "exactExclusionCriteria": [
+      "Current or prior ICH; non-disabling deficits; ASPECTS <6 or clear hypodensity",
+      "Bleeding disorder, advanced liver disease, INR >1.7 within 6 h, platelets <100,000, therapeutic heparin with elevated PTT or LMWH",
+      "eGFR <30 mL/min; suspected aortic dissection or endocarditis",
+      "Surgery within 2 weeks, intracranial/intraspinal surgery, major head trauma or ischemic stroke within 3 months; active bleeding or GI/GU hemorrhage within 3 weeks",
+      "Planned EVT starting within 30 min of study drug; life expectancy <3 months; pregnancy"
+    ],
+    "databaseClassifications": [
+      "ischemic"
+    ],
+    "eligibility": {
+      "criteria": [
+        {
+          "field": "classification",
+          "operator": "==",
+          "value": "ischemic",
+          "error": "Requires Ischemic Stroke",
+          "matchedLabel": "Ischemic stroke classification selected"
+        }
+      ],
+      "exclusions": []
+    },
+    "referenceOnly": true
+  },
+  {
+    "acronym": "EVEREST",
+    "exactFullStudyName": "Emergent Large Vessel Occlusion Endovascular Rescue Therapy With Underlying Intracranial Stenosis",
+    "sourceHypothesisText": "Phase 3 randomized trial of thrombectomy plus adjunct stenting versus thrombectomy alone when 70–99% residual stenosis remains after clot retrieval.",
+    "status": "enrolling",
+    "sourceCompletenessStatus": "first_pass",
+    "sourceGaps": [
+      "Criteria-table reference only: this profile is not modeled in the screener; criteria are a condensed first-pass reading of the registry record.",
+      "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-05-22 (recorded 2026-12-10). This is the overall study status; local site activation and recruitment availability have not been verified."
+    ],
+    "timeCategory": "hyperacute",
+    "enrollmentWindowText": "≤ 24 hours",
+    "externalMetadata": {
+      "nct": "NCT07356284",
+      "registryUrl": "https://clinicaltrials.gov/study/NCT07356284",
+      "verificationDate": "2026-12-10",
+      "registryStatus": "RECRUITING",
+      "registryLastUpdatePosted": "2026-05-22",
+      "localActivationStatus": "not_assessed",
+      "phase": "PHASE3",
+      "studyType": "INTERVENTIONAL",
+      "registryAcronym": "EVEREST"
+    },
+    "conciseBedsideSummary": "Rescue stenting vs no stenting after thrombectomy for ICA/M1/proximal M2 occlusion with 70–99% residual stenosis; age 18–80, NIHSS ≥6, ASPECTS ≥6, pre-mRS 0–2; no AF.",
+    "pathway": "Consult Stroke Research Coordinator / On-Call Endovascular Team",
+    "noContactInfo": true,
+    "exactInclusionCriteria": [
+      "Age 18–80; acute ischemic stroke; NIHSS ≥6; pre-stroke mRS 0–2; ASPECTS ≥6 on non-contrast CT",
+      "ICA, M1 or proximal M2 occlusion with 70–99% residual stenosis after attempted retrieval; Score-ICAD ≥11 and/or persistent ≥70% stenotic occlusion after thrombectomy",
+      "Randomized within 24 h of onset; beyond 6 h, CTP core <50 mL; IVT given per usual care when eligible"
+    ],
+    "exactExclusionCriteria": [
+      "Midline shift, herniation, ICH or ventricular effacement on CT; acute bilateral strokes",
+      "Contraindication to antiplatelets or contrast; INR >3.0, PTT >3× normal or platelets <80,000",
+      "New or prior atrial fibrillation; suspected device-induced vasospasm or dissection",
+      "Intracranial tumor other than small meningioma; life expectancy <1 year; pregnancy"
+    ],
+    "databaseClassifications": [
+      "ischemic"
+    ],
+    "eligibility": {
+      "criteria": [
+        {
+          "field": "classification",
+          "operator": "==",
+          "value": "ischemic",
+          "error": "Requires Ischemic Stroke",
+          "matchedLabel": "Ischemic stroke classification selected"
+        }
+      ],
+      "exclusions": []
+    },
+    "referenceOnly": true
+  },
+  {
+    "acronym": "Autologous mitochondria",
+    "exactFullStudyName": "Autologous Mitochondrial Transplant for Cerebral Ischemia",
+    "sourceHypothesisText": "Early-phase single-arm study of intra-arterial autologous mitochondria infused into the affected territory during standard endovascular reperfusion or vasospasm angioplasty.",
+    "status": "enrolling",
+    "sourceCompletenessStatus": "first_pass",
+    "sourceGaps": [
+      "Criteria-table reference only: this profile is not modeled in the screener; criteria are a condensed first-pass reading of the registry record.",
+      "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-12-02 (recorded 2026-12-10). This is the overall study status; local site activation and recruitment availability have not been verified.",
+      "The registry lists no acronym; this profile uses a descriptive label."
+    ],
+    "timeCategory": "hyperacute",
+    "enrollmentWindowText": "At the time of standard endovascular treatment",
+    "externalMetadata": {
+      "nct": "NCT04998357",
+      "registryUrl": "https://clinicaltrials.gov/study/NCT04998357",
+      "verificationDate": "2026-12-10",
+      "registryStatus": "RECRUITING",
+      "registryLastUpdatePosted": "2026-12-02",
+      "localActivationStatus": "not_assessed",
+      "phase": "NA",
+      "studyType": "INTERVENTIONAL"
+    },
+    "conciseBedsideSummary": "Safety study (target 20): autologous mitochondria infused intra-arterially during standard-of-care thrombectomy for LVO or angioplasty for post-aSAH vasospasm; age 18–85.",
+    "pathway": "Consult Stroke Research Coordinator / On-Call Endovascular Team",
+    "noContactInfo": true,
+    "exactInclusionCriteria": [
+      "Age 18–85",
+      "Eligible for endovascular thrombectomy for acute large vessel occlusion, or for angioplasty of acute vasospasm after aneurysmal SAH",
+      "Enough time to obtain meaningful consent from the patient or legally authorized representative"
+    ],
+    "exactExclusionCriteria": [
+      "Unable to undergo brain MRI",
+      "Known mitochondrial disease",
+      "Hemodynamic instability preventing safe completion of standard endovascular treatment"
+    ],
+    "databaseClassifications": [
+      "ischemic",
+      "sah"
+    ],
+    "eligibility": {
+      "criteria": [],
+      "exclusions": []
+    },
+    "referenceOnly": true
+  },
+  {
+    "acronym": "ORION",
+    "exactFullStudyName": "Optimizing Reperfusion to Improve Outcomes and Neurologic Function (ORION): A Multicenter, Double-Blind, Placebo-Controlled, Randomized, Parallel-Group, Phase 2/3 Study to Evaluate the Efficacy and Safety of JX10 in Acute Ischemic Stroke With Late Presentations",
+    "sourceHypothesisText": "Phase 2/3 randomized trial of JX10 versus placebo in acute ischemic stroke presenting 4.5–24 hours after onset with an intracranial occlusion and salvageable tissue.",
+    "status": "enrolling",
+    "sourceCompletenessStatus": "first_pass",
+    "sourceGaps": [
+      "Criteria-table reference only: this profile is not modeled in the screener; criteria are a condensed first-pass reading of the registry record.",
+      "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-09-21 (recorded 2026-12-10). This is the overall study status; local site activation and recruitment availability have not been verified."
+    ],
+    "timeCategory": "hyperacute",
+    "enrollmentWindowText": "4.5–24 hours",
+    "externalMetadata": {
+      "nct": "NCT06990867",
+      "registryUrl": "https://clinicaltrials.gov/study/NCT06990867",
+      "verificationDate": "2026-12-10",
+      "registryStatus": "RECRUITING",
+      "registryLastUpdatePosted": "2026-09-21",
+      "localActivationStatus": "not_assessed",
+      "phase": "PHASE2/PHASE3",
+      "studyType": "INTERVENTIONAL",
+      "registryAcronym": "ORION"
+    },
+    "conciseBedsideSummary": "JX10 vs placebo at 4.5–24 h for ICA, MCA (M1/M2/distal), ACA or PCA occlusion with salvageable tissue; age 18–90, NIHSS ≥5; no large core.",
+    "pathway": "Consult Stroke Research Coordinator / Stroke Neurology",
+    "noContactInfo": true,
+    "exactInclusionCriteria": [
+      "Age 18–90; acute ischemic stroke presenting 4.5–24 h after onset",
+      "Symptomatic high-grade or complete occlusion of the intracranial ICA, M1, M2 or distal MCA, ACA or PCA",
+      "Radiographic evidence of salvageable tissue; NIHSS ≥5"
+    ],
+    "exactExclusionCriteria": [
+      "Large core, occlusion in more than one territory, significant mass effect or edema, hemorrhage, tumor (except small meningioma) or AVM; chronic occlusion",
+      "Bleeding risk, bleeding diathesis, platelets <100,000, INR >1.7, aPTT >40 s or PT >15 s",
+      "BP ≥185/110 despite treatment; recent major trauma, surgery or invasive procedure",
+      "Glucose >400 or <50 mg/dL unless corrected"
+    ],
+    "databaseClassifications": [
+      "ischemic"
+    ],
+    "eligibility": {
+      "criteria": [
+        {
+          "field": "classification",
+          "operator": "==",
+          "value": "ischemic",
+          "error": "Requires Ischemic Stroke",
+          "matchedLabel": "Ischemic stroke classification selected"
+        }
+      ],
+      "exclusions": []
+    },
+    "referenceOnly": true
+  },
+  {
+    "acronym": "ReMEDy2",
+    "exactFullStudyName": "Phase 2/3 Adaptive Design, Randomized Double-blind Placebo-controlled Study to Evaluate the Safety and Efficacy of DM199 for the Treatment of Acute Ischemic Stroke (ReMEDy2 Trial)",
+    "sourceHypothesisText": "Phase 2/3 randomized trial of DM199 (rinvecalinase alfa) versus placebo within 24 hours of moderate ischemic stroke from small or medium vessel occlusion, without thrombectomy.",
+    "status": "enrolling",
+    "sourceCompletenessStatus": "first_pass",
+    "sourceGaps": [
+      "Criteria-table reference only: this profile is not modeled in the screener; criteria are a condensed first-pass reading of the registry record.",
+      "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-11-24 (recorded 2026-12-10). This is the overall study status; local site activation and recruitment availability have not been verified."
+    ],
+    "timeCategory": "hyperacute",
+    "enrollmentWindowText": "≤ 24 hours from last known normal",
+    "externalMetadata": {
+      "nct": "NCT05065216",
+      "registryUrl": "https://clinicaltrials.gov/study/NCT05065216",
+      "verificationDate": "2026-12-10",
+      "registryStatus": "RECRUITING",
+      "registryLastUpdatePosted": "2026-11-24",
+      "localActivationStatus": "not_assessed",
+      "phase": "PHASE2/PHASE3",
+      "studyType": "INTERVENTIONAL",
+      "registryAcronym": "ReMEDy2"
+    },
+    "conciseBedsideSummary": "Rinvecalinase alfa vs placebo within 24 h for NIHSS 5–15 without LVO or thrombectomy; age 18–90, pre-mRS 0–1; after thrombolysis only with a persistent deficit ≥6 h later.",
+    "pathway": "Consult Stroke Research Coordinator / Stroke Neurology",
+    "noContactInfo": true,
+    "exactInclusionCriteria": [
+      "Age 18–90; weight 40–166 kg; randomized and treated within 24 h of last known normal",
+      "NIHSS 5–15 near randomization (including later worsening into this range); pre-morbid mRS 0–1",
+      "After thrombolysis: NIHSS ≤15 before it and a persistent NIHSS 5–15 with <4-point improvement at least 6 h after it, with repeat imaging excluding hemorrhage"
+    ],
+    "exactExclusionCriteria": [
+      "Hemorrhage on imaging; symptomatic ICA, M1, vertebral or basilar occlusion; ASPECTS 0–5; thrombectomy received or planned",
+      "Extracranial dissection; brainstem or cerebellar stroke",
+      "Any SBP <100 or MAP <65 after onset; ACE inhibitor taken <24 h before infusion or not switchable",
+      "Angioedema or anaphylaxis history; hereditary angioedema or kallikrein-kinin therapies; alpha-1 antitrypsin deficiency; active infection needing IV treatment; life expectancy ≤1 year; pregnancy or nursing"
+    ],
+    "databaseClassifications": [
+      "ischemic"
+    ],
+    "eligibility": {
+      "criteria": [
+        {
+          "field": "classification",
+          "operator": "==",
+          "value": "ischemic",
+          "error": "Requires Ischemic Stroke",
+          "matchedLabel": "Ischemic stroke classification selected"
+        }
+      ],
+      "exclusions": []
+    },
+    "referenceOnly": true
+  },
+  {
+    "acronym": "BLOCK-SAH",
+    "exactFullStudyName": "Pterygopalatine Fossa (PPF) Block as an Opioid Sparing Treatment for Acute Headache in Spontaneous Subarachnoid Hemorrhage",
+    "sourceHypothesisText": "Phase 2 randomized, double-blind, placebo-controlled sequential parallel comparison trial of bilateral pterygopalatine fossa ropivacaine plus dexamethasone for headache after aneurysmal SAH.",
+    "status": "enrolling",
+    "sourceCompletenessStatus": "first_pass",
+    "sourceGaps": [
+      "Criteria-table reference only: this profile is not modeled in the screener; criteria are a condensed first-pass reading of the registry record.",
+      "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-11-30 (recorded 2026-12-10). This is the overall study status; local site activation and recruitment availability have not been verified."
+    ],
+    "timeCategory": "acute_subacute",
+    "enrollmentWindowText": "Admitted ≤ 72 hours after ictus; first injection ≤ 96 hours",
+    "externalMetadata": {
+      "nct": "NCT06008795",
+      "registryUrl": "https://clinicaltrials.gov/study/NCT06008795",
+      "verificationDate": "2026-12-10",
+      "registryStatus": "RECRUITING",
+      "registryLastUpdatePosted": "2026-11-30",
+      "localActivationStatus": "not_assessed",
+      "phase": "PHASE2",
+      "studyType": "INTERVENTIONAL",
+      "registryAcronym": "BLOCK-SAH"
+    },
+    "conciseBedsideSummary": "Pterygopalatine fossa block vs placebo for refractory headache after spontaneous SAH; age 18–85, Hunt–Hess 1–3 or WFNS 1–4 with GCS verbal ≥4.",
+    "pathway": "Consult Stroke Research Coordinator / On-Call Neurosurgery Service",
+    "noContactInfo": true,
+    "exactInclusionCriteria": [
+      "Age 18–85; spontaneous non-traumatic SAH admitted within 72 h of ictus, with a pattern warranting DSA",
+      "Modified Fisher 1–4; Hunt–Hess 1–3 or WFNS 1–4; GCS verbal ≥4; able to rate pain",
+      "≥4 h after clipping or coiling with ≥90% aneurysm obliteration when applicable; headache refractory to multimodal analgesia"
+    ],
+    "exactExclusionCriteria": [
+      "Diffuse vasospasm before enrollment; trauma or infection as the cause; culprit lesion not treatable",
+      "Platelets <50,000, INR >1.7, or systemic anticoagulation or antiplatelet therapy other than aspirin alone",
+      "Opioid or barbiturate use on two-thirds of days in the prior month; substance use disorder in the past year; diffuse flow-limiting intracranial narrowing",
+      "Contraindication to acetaminophen; allergy to ropivacaine or dexamethasone; pregnancy; first injection not possible within 96 h"
+    ],
+    "databaseClassifications": [
+      "sah"
+    ],
+    "eligibility": {
+      "criteria": [],
+      "exclusions": []
+    },
+    "referenceOnly": true
+  },
+  {
+    "acronym": "HARNESS",
+    "exactFullStudyName": "Hand and Arm Motor Recovery Via Non-invasive Electrical Spinal Cord Stimulation After Stroke",
+    "sourceHypothesisText": "Small randomized study of non-invasive electrical spinal cord stimulation added to activity-based rehabilitation for chronic post-stroke arm weakness.",
+    "status": "enrolling",
+    "sourceCompletenessStatus": "first_pass",
+    "sourceGaps": [
+      "Criteria-table reference only: this profile is not modeled in the screener; criteria are a condensed first-pass reading of the registry record.",
+      "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-11-04 (recorded 2026-12-10). This is the overall study status; local site activation and recruitment availability have not been verified."
+    ],
+    "timeCategory": "subacute_chronic",
+    "enrollmentWindowText": "≥ 6 months",
+    "externalMetadata": {
+      "nct": "NCT05591196",
+      "registryUrl": "https://clinicaltrials.gov/study/NCT05591196",
+      "verificationDate": "2026-12-10",
+      "registryStatus": "RECRUITING",
+      "registryLastUpdatePosted": "2026-11-04",
+      "localActivationStatus": "not_assessed",
+      "phase": "NA",
+      "studyType": "INTERVENTIONAL",
+      "registryAcronym": "HARNESS"
+    },
+    "conciseBedsideSummary": "Transcutaneous cervical spinal cord stimulation plus activity-based rehab vs rehab alone for moderate arm weakness ≥6 months after a single ischemic stroke; age 21–80; English speaking.",
+    "pathway": "Consult Rehab Research Coordinator",
+    "noContactInfo": true,
+    "exactInclusionCriteria": [
+      "Age 21–80; single radiologically documented ischemic stroke causing hemiparesis, at least 6 months earlier",
+      "Upper-extremity Fugl-Meyer 29–53 of 66; medically and neurologically stable",
+      "Able to attend three sessions a week with adequate support over eight months; reads, understands and speaks English"
+    ],
+    "exactExclusionCriteria": [
+      "Hemorrhagic stroke or multiple strokes; active implanted stimulator or baclofen pump",
+      "Aphasia limiting participation, moderate-to-severe cognitive impairment or neglect",
+      "Severe upper-limb spasticity or contractures; baclofen >30 mg/day or recent dose change; benzodiazepine, dantrolene, tizanidine, anticoagulant or antiseizure medication",
+      "Upper-limb botulinum toxin within 6 months; spontaneous seizure ≥1 month after stroke"
+    ],
+    "databaseClassifications": [
+      "ischemic"
+    ],
+    "eligibility": {
+      "criteria": [
+        {
+          "field": "classification",
+          "operator": "==",
+          "value": "ischemic",
+          "error": "Requires Ischemic Stroke",
+          "matchedLabel": "Ischemic stroke classification selected"
+        }
+      ],
+      "exclusions": []
+    },
+    "referenceOnly": true
+  },
+  {
+    "acronym": "REACT-AF",
+    "exactFullStudyName": "REACT-AF: Rhythm Evaluation for AntiCoagulaTion With Continuous Monitoring of Atrial Fibrillation",
+    "sourceHypothesisText": "Phase 3 PROBE trial of smartwatch-guided, time-delimited DOAC versus continuous DOAC in paroxysmal or persistent AF without prior stroke or TIA.",
+    "status": "enrolling",
+    "sourceCompletenessStatus": "first_pass",
+    "sourceGaps": [
+      "Criteria-table reference only: this profile is not modeled in the screener; criteria are a condensed first-pass reading of the registry record.",
+      "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-11-03 (recorded 2026-12-10). This is the overall study status; local site activation and recruitment availability have not been verified.",
+      "Excludes prior stroke or TIA: a primary-prevention AF trial listed for clinic relevance, not a post-stroke study."
+    ],
+    "timeCategory": "subacute_chronic",
+    "enrollmentWindowText": "Outpatient; no stroke window",
+    "externalMetadata": {
+      "nct": "NCT05836987",
+      "registryUrl": "https://clinicaltrials.gov/study/NCT05836987",
+      "verificationDate": "2026-12-10",
+      "registryStatus": "RECRUITING",
+      "registryLastUpdatePosted": "2026-11-03",
+      "localActivationStatus": "not_assessed",
+      "phase": "PHASE3",
+      "studyType": "INTERVENTIONAL",
+      "registryAcronym": "REACT-AF"
+    },
+    "conciseBedsideSummary": "Smartwatch-guided 1-month DOAC courses vs continuous DOAC for non-permanent AF with CHA₂DS₂-VASc 1–5 (men) or 2–5 (women) and no prior stroke or TIA; age 22–85.",
+    "pathway": "Consult Stroke Research Coordinator / Stroke Neurology",
+    "noContactInfo": true,
+    "exactInclusionCriteria": [
+      "Age 22–85; history of non-permanent AF; currently on a DOAC and willing to stop it",
+      "CHA₂DS₂-VASc 1–5 (men) or 2–5 (women) without prior stroke or TIA",
+      "Compatible smartphone and smartwatch worn ≥14 h a day; English speaking"
+    ],
+    "exactExclusionCriteria": [
+      "Valvular or permanent AF; AF ≥1 h/month in the last 3 months or any episode ≥1 h within 90 days",
+      "Ablation within 2 months; prior or planned left atrial appendage occlusion; cardiac rhythm device or indication for one",
+      "Mechanical valve, severe valve disease or hypertrophic cardiomyopathy; anticoagulation needed for another reason",
+      "Carotid stenosis >75% or other high non-cardioembolic risk; chronic NSAIDs; pregnancy or nursing"
+    ],
+    "databaseClassifications": [
+      "af"
+    ],
+    "eligibility": {
+      "criteria": [],
+      "exclusions": []
+    },
+    "referenceOnly": true
+  },
+  {
+    "acronym": "ROXI-INCLINE",
+    "exactFullStudyName": "A Master Protocol for a Phase 3, Randomized, Multicenter, Double-blind Study to Assess Stroke and Systemic Embolism Prevention With REGN7508 and REGN9933, Monoclonal Antibodies Against Factor XI, Versus Placebo in Participants With Atrial Fibrillation for Whom Oral Anticoagulation is Unsuitable (ROXI-INCLINE)",
+    "sourceHypothesisText": "Phase 3 randomized, double-blind trial of two factor XI monoclonal antibodies versus placebo for stroke and systemic embolism prevention in AF when oral anticoagulation is unsuitable.",
+    "status": "enrolling",
+    "sourceCompletenessStatus": "first_pass",
+    "sourceGaps": [
+      "Criteria-table reference only: this profile is not modeled in the screener; criteria are a condensed first-pass reading of the registry record.",
+      "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-11-17 (recorded 2026-12-10). This is the overall study status; local site activation and recruitment availability have not been verified.",
+      "The registry lists key criteria only; other protocol-defined criteria apply."
+    ],
+    "timeCategory": "subacute_chronic",
+    "enrollmentWindowText": "Ischemic stroke > 2 days before randomization if present",
+    "externalMetadata": {
+      "nct": "NCT07430956",
+      "registryUrl": "https://clinicaltrials.gov/study/NCT07430956",
+      "verificationDate": "2026-12-10",
+      "registryStatus": "RECRUITING",
+      "registryLastUpdatePosted": "2026-11-17",
+      "localActivationStatus": "not_assessed",
+      "phase": "PHASE3",
+      "studyType": "INTERVENTIONAL",
+      "registryAcronym": "ROXI-INCLINE"
+    },
+    "conciseBedsideSummary": "Factor XI antibodies (REGN7508 or REGN9933) vs placebo in AF or flutter with CHA₂DS₂-VA ≥4 (or 3 plus enrichment) when oral anticoagulation is judged unsuitable.",
+    "pathway": "Consult Stroke Research Coordinator / Stroke Neurology",
+    "noContactInfo": true,
+    "exactInclusionCriteria": [
+      "AF or flutter (paroxysmal or persistent), not secondary to a reversible cause",
+      "CHA₂DS₂-VA ≥4, or 3 with at least one protocol enrichment criterion",
+      "Shared decision that oral anticoagulation bleeding risk outweighs benefit"
+    ],
+    "exactExclusionCriteria": [
+      "Mechanical heart valve (TAVR allowed)",
+      "Ischemic stroke within 2 days or CNS bleeding within 30 days before randomization",
+      "Persistent uncontrolled hypertension; life expectancy <12 months",
+      "Prior factor XI inhibitor study"
+    ],
+    "databaseClassifications": [
+      "af"
+    ],
+    "eligibility": {
+      "criteria": [],
+      "exclusions": []
+    },
+    "referenceOnly": true
+  },
+  {
+    "acronym": "STAR",
+    "exactFullStudyName": "Stroke Thrombectomy and Aneurysm Registry",
+    "sourceHypothesisText": "International multicenter observational registry of outcomes after surgical or endovascular treatment of cerebrovascular lesions, including thrombectomy and aneurysm treatment.",
+    "status": "enrolling",
+    "sourceCompletenessStatus": "first_pass",
+    "sourceGaps": [
+      "Criteria-table reference only: this profile is not modeled in the screener; criteria are a condensed first-pass reading of the registry record.",
+      "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2025-12-24 (recorded 2026-12-10). This is the overall study status; local site activation and recruitment availability have not been verified.",
+      "Observational registry: participation does not change treatment."
+    ],
+    "timeCategory": "acute_subacute",
+    "enrollmentWindowText": "At the time of intervention",
+    "externalMetadata": {
+      "nct": "NCT04994756",
+      "registryUrl": "https://clinicaltrials.gov/study/NCT04994756",
+      "verificationDate": "2026-12-10",
+      "registryStatus": "RECRUITING",
+      "registryLastUpdatePosted": "2025-12-24",
+      "localActivationStatus": "not_assessed",
+      "phase": "NA",
+      "studyType": "OBSERVATIONAL",
+      "registryAcronym": "STAR"
+    },
+    "conciseBedsideSummary": "Observational registry of patients undergoing intervention for a CNS vascular lesion (thrombectomy, aneurysm and other lesions); no study treatment.",
+    "pathway": "Consult Stroke Research Coordinator / On-Call Endovascular Team",
+    "noContactInfo": true,
+    "exactInclusionCriteria": [
+      "Undergoing surgical or endovascular intervention for a central nervous system vascular lesion",
+      "Age 1–120 years"
+    ],
+    "exactExclusionCriteria": [
+      "None listed in the registry"
+    ],
+    "databaseClassifications": [
+      "other"
+    ],
+    "eligibility": {
+      "criteria": [],
+      "exclusions": []
+    },
+    "referenceOnly": true
+  },
+  {
+    "acronym": "CADASIL cohort",
+    "exactFullStudyName": "Unraveling the Early Phases of Cerebral Autosomal Dominant Arteriopathy With Subcortical Infarcts and Leukoencephalopathy (CADASIL)",
+    "sourceHypothesisText": "Observational 5-year cohort of NOTCH3 carriers (presymptomatic and symptomatic) and non-carrier controls to define CADASIL risk factors and progression.",
+    "status": "enrolling",
+    "sourceCompletenessStatus": "first_pass",
+    "sourceGaps": [
+      "Criteria-table reference only: this profile is not modeled in the screener; criteria are a condensed first-pass reading of the registry record.",
+      "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-01-15 (recorded 2026-12-10). This is the overall study status; local site activation and recruitment availability have not been verified.",
+      "The registry lists no acronym; this profile uses a descriptive label."
+    ],
+    "timeCategory": "subacute_chronic",
+    "enrollmentWindowText": "Outpatient; no stroke window",
+    "externalMetadata": {
+      "nct": "NCT05677880",
+      "registryUrl": "https://clinicaltrials.gov/study/NCT05677880",
+      "verificationDate": "2026-12-10",
+      "registryStatus": "RECRUITING",
+      "registryLastUpdatePosted": "2026-01-15",
+      "localActivationStatus": "not_assessed",
+      "phase": "NA",
+      "studyType": "OBSERVATIONAL"
+    },
+    "conciseBedsideSummary": "Observational cohort with three in-person MRI and blood visits over 36 months for NOTCH3 carriers (or those at risk) and non-carrier controls; age ≥18, mRS <4, study companion required.",
+    "pathway": "Consult Stroke Research Coordinator / Stroke Neurology",
+    "noContactInfo": true,
+    "exactInclusionCriteria": [
+      "Age ≥18; positive NOTCH3 test or skin biopsy, or at risk for or clinically diagnosed with CADASIL and willing to be tested (controls: negative NOTCH3 testing)",
+      "Willing to complete three in-person visits (baseline, 18 and 36 months) with MRI and blood draw, plus remote visits",
+      "mRS <4; a study companion with ≥3 h/month of contact"
+    ],
+    "exactExclusionCriteria": [
+      "Severe learning or intellectual disability, or another neurological disease not attributable to CADASIL",
+      "Serious alcohol or drug misuse within the past year",
+      "Unwilling to undergo NOTCH3 testing when no result is on file"
+    ],
+    "databaseClassifications": [
+      "other"
+    ],
+    "eligibility": {
+      "criteria": [],
+      "exclusions": []
+    },
+    "referenceOnly": true
   }
 ]

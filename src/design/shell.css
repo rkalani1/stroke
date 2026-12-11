@@ -494,6 +494,19 @@ html[data-theme="dark"] .workspace-field :is(input, select, textarea), html[data
 .reference-body .reference-summary-list li::marker { color: rgb(var(--c-accent)); }
 .reference-consider { margin: var(--space-6) 0; }
 .reference-consider > ul { margin-top: var(--space-4); }
+/* 7.14.0: in-card jumps on long topics, a sources-checked line and the "What changed" log. */
+.reference-jumps { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin: var(--space-4) 0; font-size: var(--text-sm); color: var(--ink-2); }
+.reference-jumps button { min-height: 44px; padding: 0 var(--space-5); border: 1px solid var(--line); border-radius: 999px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.reference-jumps button:hover { border-color: rgb(var(--c-accent)); }
+.reference-body h3[tabindex="-1"] { scroll-margin-top: 96px; }
+.reference-changes { margin: var(--space-6) 0; border: 1px solid var(--line); border-radius: var(--radius-card); padding: 0 var(--space-8); }
+.reference-changes > summary { min-height: 48px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
+.reference-changes ol { list-style: none; padding: 0; margin: 0 0 var(--space-6); display: grid; gap: var(--space-6); max-width: 78ch; }
+.reference-surface .reference-changes h2 { font: 700 var(--text-md)/var(--leading-snug) var(--font-sans); letter-spacing: 0; }
+.reference-changes h2 span { color: var(--ink-2); font-weight: 400; margin-right: var(--space-4); }
+.reference-changes ul { list-style: disc; padding-left: 22px; font-size: var(--text-sm); }
+.reference-changes li + li { margin-top: var(--space-2); }
+.reference-changes > a { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: var(--space-4); }
 .reference-sources { margin: var(--space-8) 0; padding-top: var(--space-6); border-top: 1px solid var(--line); font-size: var(--text-sm); }
 .reference-sources h3 { font-weight: 700; }
 .reference-sources > div + div { margin-top: var(--space-6); }

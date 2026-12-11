@@ -8,7 +8,7 @@ import { calculateNIHSS, calculateICHVolumeReviewed, calculateICHScore, calculat
 import { formatPerfusionForExport } from './clinical/perfusion-documentation.js';
 import { formatWakeUpScreenForExport } from './clinical/wake-up-documentation.js';
 import { numericInput, reviewedGcs, gcsDocumentation, evaluateVideoTreatment, reviewedTiaDisposition, documentedIvtContext, assessAnticoagulantExposure, safetyChecklistSignals } from './encounter-clinical-review.js';
-import { computeLKWCountdown } from './calculators-extended.js';
+import { computeLKWCountdown, computeNeurocheckSchedule } from './calculators-extended.js';
 import { timestampCandidates, formatRecordedInstant, enteredTime } from './clinical/timestamp.js';
 import { getPublicDemoPhiWarnings } from './public-demo-guardrails.js';
 
@@ -311,8 +311,18 @@ export function buildSummary(state, nowMs = Date.now()) {
   const consultation = buildConsultationSummary(state, nowMs);
   // A recorded administration carries the pre-IVT BP on its own line; do not repeat it in the details.
   const administrationLine = state.actions?.administered && state.drug && validTimestamp(state.actions.administrationTime, nowMs);
-  return formatDocumentation(state, consultation, formatEncounterDetails(state, nowMs, { omit: administrationLine ? ['preIvtBP', 'preIvtBPTime'] : [] }), formatTimeline(state, nowMs));
+  return formatDocumentation(state, consultation, formatEncounterDetails(state, nowMs, { omit: administrationLine ? ['preIvtBP', 'preIvtBPTime'] : [] }), formatTimeline(state, nowMs), administrationLine ? neurocheckScheduleLine(state.actions.administrationTime) : '');
 }
+// The post-thrombolysis neuro-check schedule (q15 min for 2 h, q30 min for 6 h, hourly to 24 h) as clock times,
+// for the receiving team. Uses the recorded administration time; the schedule is not a monitoring order.
+export function neurocheckScheduleLine(administrationTime) {
+  const schedule = computeNeurocheckSchedule(administrationTime);
+  if (!schedule) return '';
+  const at = ms => formatRecordedInstant(localClock(ms), ms);
+  const start = schedule.start.getTime(), hour = 3600 * 1000;
+  return `Post-thrombolysis neuro-check schedule (from recorded administration ${at(start)}): every 15 min to ${at(start + 2 * hour)}, every 30 min to ${at(start + 8 * hour)}, hourly to ${at(schedule.end.getTime())}.`;
+}
+const localClock = ms => { const d = new Date(ms), p = v => String(v).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
 function buildConsultationSummary(state, nowMs = Date.now()) {
   const n = activeNote(state), exam = encounterNihss(state);
   const acuteIschemic = n.diagnosisCategory === 'ischemic' && state.context === 'acute';

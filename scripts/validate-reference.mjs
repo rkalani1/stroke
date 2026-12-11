@@ -5,7 +5,7 @@ import { parseWorkspaceRoute } from '../src/workspace-routing.js';
 const SETTINGS = new Set(['on-call', 'hospital', 'clinic']);
 const SOURCE_TYPES = new Set(['Guideline', 'Scientific statement', 'Science advisory', 'Clinical policy', 'Randomized trial', 'Observational study', 'Meta-analysis', 'Drug label', 'Practice advisory', 'Consensus statement', 'Report', 'Educational resource', 'Policy statement', 'Position statement', 'Performance measures', 'Practice update', 'Correction']);
 const text = value => typeof value === 'string' && value.trim().length > 0;
-const COR_VALUES = /^(?:1|2a|2b|3: (?:No Benefit|Harm)|Strong|Conditional|Statement)$/;
+const COR_VALUES = /^(?:1|2a|2b|3: (?:No Benefit|Harm)|Strong|Conditional|Weak|Statement)$/;
 const slug = value => text(value) && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
 const strings = value => Array.isArray(value) && value.every(text);
 
@@ -54,7 +54,7 @@ export function validateClinicalReference(data, { now = new Date() } = {}) {
     if (kind === 'topics') {
       if (!['summary', 'caution'].every(field => text(record[field])) || !strings(record.consider) || record.consider.length < 2 || record.consider.length > 4) fail('summary, caution and 2–4 review questions required');
       if (!validRecommendations(record.recommendations)) fail('recommendations must be a nonempty list of {text, cor, loe, source, id} with unique ids');
-      if (record.recommendations?.some(rec => !COR_VALUES.test(rec.cor))) fail('recommendation class must be ACC/AHA 1/2a/2b/3, GRADE Strong/Conditional or Statement');
+      if (record.recommendations?.some(rec => !COR_VALUES.test(rec.cor))) fail('recommendation class must be ACC/AHA 1/2a/2b/3, GRADE Strong/Conditional, ICAA/WSO Strong/Weak or Statement');
       if (!Array.isArray(record.related)) fail('related routes must be an array');
       else for (const link of record.related) {
         const href = link?.href;

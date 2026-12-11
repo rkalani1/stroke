@@ -193,9 +193,10 @@ describe('Evidence search', () => {
 
 describe('Calculators filter shares the normalizer', () => {
   it.each([
-    ['afib', ['chadsvasc', 'has-bled']], ['a-fib', ['chadsvasc', 'has-bled']], ['AF', ['chadsvasc', 'has-bled']],
+    // 7.14.0: CHA₂DS₂-VA and the DOAC label check also concern AF.
+    ['afib', ['chadsvasc', 'has-bled', 'chadsva', 'doac-label']], ['a-fib', ['chadsvasc', 'has-bled', 'chadsva', 'doac-label']], ['AF', ['chadsvasc', 'has-bled', 'chadsva', 'doac-label']],
     ['obstructive sleep apnea', ['stop-bang']], ['sleep apnoea', ['stop-bang']], ['OSA', ['stop-bang']],
-    ['ABC/2', ['ich-volume']], ['CHA₂DS₂', ['chadsvasc']], ['cha2ds2', ['chadsvasc']], ['chadsvasc', ['chadsvasc']], ['stopbang', ['stop-bang']]
+    ['ABC/2', ['ich-volume']], ['CHA₂DS₂', ['chadsvasc', 'chadsva']], ['cha2ds2', ['chadsvasc', 'chadsva']], ['chadsvasc', ['chadsvasc']], ['stopbang', ['stop-bang']]
   ])('%s finds %j', (query, expected) => {
     expect(calculatorIds(query)).toEqual(expected);
   });

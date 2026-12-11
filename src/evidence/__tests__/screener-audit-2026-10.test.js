@@ -199,7 +199,9 @@ describe('registry criteria added to stored profiles (M1, M2, M4, M5)', () => {
   });
   it('labels phase and study type for every profile', () => {
     const labels = Object.fromEntries(screenerTrials.map(t => [t.acronym, phaseLabel(t.externalMetadata)]));
-    expect(Object.keys(labels).sort()).toEqual(['ASPIRE', 'CLARITY', 'DISCOVERY', 'INTERCEPT', 'MINUTE', 'MR-PICS', 'PICASSO', 'SATURN', 'SCOUTS-3', 'STEP', 'TELE-REHAB-2', 'TESTED', 'VERIFY']);
+    expect(Object.keys(labels).sort()).toEqual(['ASPIRE', 'Autologous mitochondria', 'BLOCK-SAH', 'CADASIL cohort', 'CLARITY', 'DISCOVERY', 'ESTER-DOAC', 'EVEREST', 'HARNESS', 'INTERCEPT', 'MINUTE', 'MR-PICS', 'ORION', 'PICASSO', 'REACT-AF', 'ROXI-INCLINE', 'ReMEDy2', 'SATURN', 'SCOUTS-3', 'STAR', 'STEP', 'TELE-REHAB-2', 'TESTED', 'VERIFY'].sort());
+    // 7.14.0 reference profiles.
+    expect(labels).toMatchObject({ ORION: 'Phase 2/3', ReMEDy2: 'Phase 2/3', 'BLOCK-SAH': 'Phase 2', STAR: 'Observational', 'CADASIL cohort': 'Observational', 'ESTER-DOAC': 'Phase 3' });
     expect(labels).toMatchObject({ STEP: 'Phase N/A', TESTED: 'Observational', MINUTE: 'Phase N/A', CLARITY: 'Phase 3', INTERCEPT: 'Phase N/A', ASPIRE: 'Phase 3', SATURN: 'Phase 3', 'SCOUTS-3': 'Phase N/A', VERIFY: 'Observational', 'MR-PICS': 'Phase N/A', 'TELE-REHAB-2': 'Phase N/A', PICASSO: 'Phase 3' });
     expect(phaseLabel({ phase: 'PHASE2/PHASE3', studyType: 'INTERVENTIONAL' })).toBe('Phase 2/3');
   });

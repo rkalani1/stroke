@@ -12,8 +12,9 @@ const evaluate = (acronym, facts) => {
 };
 
 describe('catalog after the 2026-12-10 review', () => {
-  it('keeps 13 profiles, none closed, and no trace of the removed studies', () => {
-    expect(screenerTrials).toHaveLength(13);
+  // 7.14.0 adds eleven reference profiles (still none closed).
+  it('keeps 24 profiles, none closed, and no trace of the removed studies', () => {
+    expect(screenerTrials).toHaveLength(24);
     expect(screenerTrials.filter(t => t.status === 'closed')).toEqual([]);
     const text = JSON.stringify(screenerTrials);
     for (const gone of ['CAPTIVA', 'NCT05047172', 'CAPPRICORN', 'NCT06393712', 'ALN-APP']) expect(text).not.toContain(gone);

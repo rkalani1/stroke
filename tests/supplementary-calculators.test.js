@@ -2,7 +2,9 @@ import { beforeAll, afterAll, beforeEach, afterEach, describe, expect, it } from
 import { build } from 'esbuild';
 import { chromium } from 'playwright';
 import { fileURLToPath } from 'node:url';
-import * as calculators from '../src/supplementary-calculators.js';
+import * as baseCalculators from '../src/supplementary-calculators.js';
+import * as extraCalculators from '../src/supplementary-calculators-extra.js';
+const calculators = { ...baseCalculators, ...extraCalculators };
 import { calculatorDefinitions, sourceRecords } from '../src/supplementary-calculator-definitions.js';
 
 const { calculateReviewedABCD2:abcd, calculateReviewedCHADS2VASc:chads, calculateReviewedHASBLED:hasBled, calculateReviewedRoPE:rope, classifyReviewedPASCAL:pascal, calculateReviewedPHASES:phases, calculateReviewedWFNS:wfns, calculateReviewedPHQ2:phq2, calculateReviewedSTOPBANG:stopBang, supplementaryResult, supplementaryReviewed, updateSupplementaryField:edit, applySupplementaryScore:apply, reconcileSupplementaryAppliedScores:reconcile } = calculators;

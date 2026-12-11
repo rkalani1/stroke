@@ -212,6 +212,36 @@
       "cryptogenic stroke"
     ],
     "summary": "PFO closure with long-term antiplatelet therapy is reasonable for ages 18–60 with nonlacunar stroke of undetermined cause after a full evaluation and a PFO with high-risk anatomic features (AHA 2021, 2a); without them AHA rates the benefit uncertain (2b), but ESO 2024 recommends closure when PASCAL rates the PFO possibly or probably causal. RESPECT: recurrent ischemic stroke 0.58 vs 1.07 per 100 patient-years (HR 0.55) over a median 5.9 years; CLOSE: 0/238 vs 14/235 strokes over a mean 5.3 years. Closure adds AF (CLOSE 4.6 vs 0.9%) and venous thromboembolism (RESPECT).",
+    "recommendations": [
+      {
+        "text": "In patients aged 18-60 with nonlacunar ischemic stroke of undetermined cause (after thorough evaluation) and a PFO with high-risk anatomic features, transcatheter PFO closure with long-term antiplatelet therapy is reasonable over antiplatelet therapy alone for preventing recurrent stroke.",
+        "cor": "2a",
+        "loe": "B-R",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-110 · p. 48",
+        "id": "secondary-prevention-2021-110"
+      },
+      {
+        "text": "In patients aged 18-60 with nonlacunar ischemic stroke of undetermined cause (after thorough evaluation) and a PFO without high-risk anatomic features, the benefit of transcatheter PFO closure with long-term antiplatelet therapy over antiplatelet therapy alone is not well established.",
+        "cor": "2b",
+        "loe": "C-LD",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-111 · p. 48",
+        "id": "secondary-prevention-2021-111"
+      },
+      {
+        "text": "In patients aged 18–60 years with possible or probable PFO-related stroke according to the PASCAL classification, we recommend PFO closure in addition to antiplatelet therapy.",
+        "cor": "Strong",
+        "loe": "Moderate",
+        "source": "ESO PFO 2024 · eso-pfo-2024-pico2-r2 · PICO 2",
+        "id": "eso-pfo-2024-pico2-r2"
+      },
+      {
+        "text": "In patients aged 18–60 years with unlikely PFO-related stroke according to the PASCAL classification, we suggest against PFO closure unless there is a high probability of clinical causality.",
+        "cor": "Conditional",
+        "loe": "Low",
+        "source": "ESO PFO 2024 · eso-pfo-2024-pico2-r3 · PICO 2",
+        "id": "eso-pfo-2024-pico2-r3"
+      }
+    ],
     "consider": [
       "Exclude competing causes first: vessel imaging, prolonged rhythm monitoring and echocardiography with a bubble study.",
       "Use RoPE and PASCAL to judge causality: in pooled trial data (SCOPE), closure reduced stroke when PASCAL rated the PFO possible or probable (HR 0.38 and 0.10) but not unlikely (HR 1.14); AF beyond day 45 rose with closure in unlikely (+4.4%) and possible (+1.5%) categories.",
@@ -234,6 +264,22 @@
         "type": "Meta-analysis",
         "checkedAt": "2026-10-22",
         "access": "Primary abstract re-read 2026-10-22 (individual-participant data, 6 RCTs; stroke HR and AF beyond day 45 by PASCAL category)."
+      },
+      {
+        "title": "2021 Guideline for the Prevention of Stroke in Patients With Stroke and Transient Ischemic Attack: A Guideline From the American Heart Association/American Stroke Association",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34024117/",
+        "year": 2021,
+        "type": "Guideline",
+        "checkedAt": "2026-12-10",
+        "access": "PubMed record checked; recommendation wording, class and level from the repository's archived transcription reconciled against the full guideline PDF (2026-09-30)."
+      },
+      {
+        "title": "European Stroke Organisation (ESO) Guidelines on the diagnosis and management of patent foramen ovale (PFO) after stroke",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38752755/",
+        "year": 2024,
+        "type": "Guideline",
+        "checkedAt": "2026-12-10",
+        "access": "PubMed record checked; recommendation wording and GRADE strength/certainty from the repository's archived source-compared transcription (2026-09-30)."
       }
     ],
     "related": [
@@ -334,6 +380,36 @@
       "CAPTIVA"
     ],
     "summary": "Severe (70–99%) intracranial stenosis with stroke or TIA within 30 days: aspirin plus clopidogrel for up to 90 days (AHA 2021, 2a; AAN 2022, when hemorrhagic-transformation risk is low), plus high-intensity statin with LDL <70 mg/dL, long-term SBP <140 and exercise (COR 1). No angioplasty or stenting as first treatment (COR 3: Harm) — SAMMPRIS: 30-day stroke or death 14.7 vs 5.8% with stenting. BASIS (China, 2024; after AHA 2021 and AAN 2022): at ages 35–80 with TIA within 90 days or stroke 14–90 days earlier, submaximal balloon angioplasty plus medical therapy lowered a 1-year composite that included later revascularization of the qualifying artery (4.4 vs 13.5%), but 30-day stroke or death was 3.2 vs 1.6% and dissection occurred in 14.5%. AAN 2022 advises against routine angioplasty alone outside trials, and ESO 2022 against first-line angioplasty or stenting. Postdating these guidelines (not graded): in PIPERS (China, open-label, blinded adjudication; 1,460 patients within 3 days of stroke or high-risk TIA with sICAS and LDL ≥70 mg/dL), adding a PCSK9 inhibitor to high-intensity statin lowered 1-month recurrent stroke or TIA (3.2 vs 10.3%; HR 0.37, 95% CI 0.23–0.59); follow-up was 1 month. In CAPTIVA, NINDS stopped the low-dose rivaroxaban-plus-aspirin arm in early 2026 after more safety events and futility at an interim review; enrollment has closed and the ticagrelor and clopidogrel arms remain in follow-up.",
+    "recommendations": [
+      {
+        "text": "In patients with recent stroke or TIA (within 30 days) attributable to severe intracranial stenosis (70-99%), adding clopidogrel 75 mg/d to aspirin for up to 90 days is reasonable to further reduce recurrent stroke risk.",
+        "cor": "2a",
+        "loe": "B-NR",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-51 · p. 29",
+        "id": "secondary-prevention-2021-51"
+      },
+      {
+        "text": "For patients with stroke or TIA attributable to 50-99% intracranial stenosis, maintaining SBP below 140 mmHg, high-intensity statin therapy, and at least moderate physical activity are recommended to prevent recurrent stroke and vascular events.",
+        "cor": "1",
+        "loe": "B-NR",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-55 · p. 30",
+        "id": "secondary-prevention-2021-55"
+      },
+      {
+        "text": "Intracranial angioplasty and stenting is not recommended as initial treatment for stroke or TIA attributable to severe intracranial stenosis (70-99%), even in patients who were on antithrombotic therapy at the time of the event.",
+        "cor": "3: Harm",
+        "loe": "A",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-57 · p. 30",
+        "id": "secondary-prevention-2021-57"
+      },
+      {
+        "text": "Extracranial-intracranial bypass surgery is not recommended for patients with stroke or TIA attributable to 50-99% stenosis or occlusion of a major intracranial artery.",
+        "cor": "3: No Benefit",
+        "loe": "B-R",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-59 · p. 30",
+        "id": "secondary-prevention-2021-59"
+      }
+    ],
     "consider": [
       "Confirm the stenosis is symptomatic and in the right territory; 50–69% stenosis gets medical therapy (stenting is harmful).",
       "Write the DAPT stop date and the single agent to continue.",
@@ -372,6 +448,14 @@
         "type": "Report",
         "checkedAt": "2026-12-10",
         "access": "NINDS release read 2026-12-10: DSMB-recommended discontinuation of the low-dose rivaroxaban arm for increased safety events and futility. No trial results reported."
+      },
+      {
+        "title": "2021 Guideline for the Prevention of Stroke in Patients With Stroke and Transient Ischemic Attack: A Guideline From the American Heart Association/American Stroke Association",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34024117/",
+        "year": 2021,
+        "type": "Guideline",
+        "checkedAt": "2026-12-10",
+        "access": "PubMed record checked; recommendation wording, class and level from the repository's archived transcription reconciled against the full guideline PDF (2026-09-30)."
       }
     ],
     "related": [
@@ -405,6 +489,20 @@
         "loe": "B-R",
         "source": "AHA/ASA AIS 2026 · ais-2026-142 · p. 62",
         "id": "ais-2026-142"
+      },
+      {
+        "text": "Antithrombotic therapy for at least 3 months is recommended for patients with ischemic stroke or TIA following extracranial carotid or vertebral arterial dissection to prevent recurrent stroke.",
+        "cor": "1",
+        "loe": "C-EO",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-116 · p. 52",
+        "id": "secondary-prevention-2021-116"
+      },
+      {
+        "text": "In ischemic stroke or TIA patients within 3 months of an extracranial carotid or vertebral arterial dissection, either aspirin or warfarin is reasonable for preventing recurrent stroke.",
+        "cor": "2a",
+        "loe": "B-R",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-117 · p. 52",
+        "id": "secondary-prevention-2021-117"
       }
     ],
     "consider": [
@@ -421,6 +519,14 @@
         "type": "Scientific statement",
         "checkedAt": "2026-10-01",
         "access": "Official AHA summary page."
+      },
+      {
+        "title": "2021 Guideline for the Prevention of Stroke in Patients With Stroke and Transient Ischemic Attack: A Guideline From the American Heart Association/American Stroke Association",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34024117/",
+        "year": 2021,
+        "type": "Guideline",
+        "checkedAt": "2026-12-10",
+        "access": "PubMed record checked; recommendation wording, class and level from the repository's archived transcription reconciled against the full guideline PDF (2026-09-30)."
       }
     ],
     "related": [

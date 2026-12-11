@@ -1108,6 +1108,34 @@
         "loe": "B-NR",
         "source": "AHA/ASA ICH 2022 · ich-2022-31 · p. 19",
         "id": "ich-2022-31"
+      },
+      {
+        "text": "In adults with spontaneous ICH associated with antiplatelet drug use we suggest against the use of platelet transfusion.",
+        "cor": "Conditional",
+        "loe": "Moderate",
+        "source": "ESO/EANS ICH 2025 · eso-ich-2025-pico3.2.1-r1 · PICO 3.2.1",
+        "id": "eso-ich-2025-pico3.2.1-r1"
+      },
+      {
+        "text": "In adults with ICH associated with use of vitamin K-antagonists (VKA), we recommend using 4-factor PCC dosages in the range from 30 to 50 IU/kg if INR >= 2.0 and 10 IU/kg if INR is 1.3-1.9 combined with use of intravenous vitamin K (10 mg) to normalise and prevent subsequent increase of INR.",
+        "cor": "Statement",
+        "loe": "Expert consensus",
+        "source": "ESO/EANS ICH 2025 · eso-ich-2025-pico3.3.1.1-c1 · PICO 3.3.1.1",
+        "id": "eso-ich-2025-pico3.3.1.1-c1"
+      },
+      {
+        "text": "For adults with spontaneous ICH associated with factor Xa-inhibitor (FXaI), PCC may be considered for FXaI-ICH, but clinicians should carefully consider the balance between its unknown benefit for reducing haematoma expansion and poor clinical outcome, and the potential increase in thromboembolic events.",
+        "cor": "Statement",
+        "loe": "Expert consensus",
+        "source": "ESO/EANS ICH 2025 · eso-ich-2025-pico3.3.2.1-c1 · PICO 3.3.2.1",
+        "id": "eso-ich-2025-pico3.3.2.1-c1"
+      },
+      {
+        "text": "In adults with anticoagulant-associated ICH associated with use of direct thrombin inhibitor (dabigatran) we suggest the immediate use of idarucizumab (2 x 2.5 g intravenously).",
+        "cor": "Statement",
+        "loe": "Expert consensus",
+        "source": "ESO/EANS ICH 2025 · eso-ich-2025-pico3.3.2.4-c1 · PICO 3.3.2.4",
+        "id": "eso-ich-2025-pico3.3.2.4-c1"
       }
     ],
     "consider": [
@@ -1132,6 +1160,14 @@
         "type": "Report",
         "checkedAt": "2026-10-03",
         "access": "News report dated 2025-12-23; withdrawal effective 2025-12-22, consistent with the archived 2026-09-26 safety review."
+      },
+      {
+        "title": "European Stroke Organisation (ESO) and European Association of Neurosurgical Societies (EANS) guideline on stroke due to spontaneous intracerebral haemorrhage",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40401775/",
+        "year": 2025,
+        "type": "Guideline",
+        "checkedAt": "2026-12-10",
+        "access": "PubMed record checked; recommendation wording and GRADE strength/certainty from the repository's archived source-compared transcription (reviewed 2026-09-30). Expert consensus statements are labeled as ungraded."
       }
     ],
     "related": [
@@ -1170,6 +1206,57 @@
       "ASAP-TOO"
     ],
     "summary": "In patients aged 50 or older, suspect CAA with lobar ICH, convexity SAH or transient focal episodes; MRI with blood-sensitive sequences looks for lobar microbleeds and cortical superficial siderosis (ICAA/WSO 2025). Recurrence risk rises with lobar location, older age, more lobar microbleeds, disseminated superficial siderosis, poor BP control, Asian or Black race and APOE ε2/ε4 (AHA 2022, 2a). Restarting antiplatelets may be reasonable (2b; RESTART: recurrent ICH 4 vs 9%, not significant). In AF after ICH, PRESTIGE-AF found fewer ischemic strokes but more recurrent ICH with DOACs; a 2025 meta-analysis of six RCTs (798 patients, including PRESTIGE-AF; postdates AHA 2022) found the same trade-off (ischemic stroke RR 0.20; recurrent ICH RR 3.14; all-cause mortality not different) — individualize; if anticoagulation is restarted, starting 7–8 weeks after ICH may be considered after weighing individual factors (AHA 2022, 2b); left atrial appendage closure may be considered if anticoagulation is not possible (2b); in ASAP-TOO (JACC 2026; postdates AHA 2022, not graded; 481 patients unsuitable for anticoagulation, 34% with prior intracranial or subdural hemorrhage; stopped early and underpowered), Watchman closure vs single antiplatelet or no therapy did not significantly reduce ischemic stroke or systemic embolism at up to 5 years (7.8 vs 11.4%; HR 0.73, 95% CI 0.35–1.52), and major bleeding was numerically higher, mostly in the first 3 months (22.1 vs 15.7%; HR 1.64, 0.96–2.81).",
+    "recommendations": [
+      {
+        "text": "The Boston Criteria v2.0 are recommended for diagnosis of CAA.",
+        "cor": "Strong",
+        "loe": "Ungraded",
+        "source": "ICAA/WSO CAA Statement 2025 · caa-icaa-wso-2025-5",
+        "id": "caa-icaa-wso-2025-5"
+      },
+      {
+        "text": "In patients with probable CAA, we do not recommend antiplatelet treatment in the absence of prior symptomatic ischemic stroke, cardiovascular disease, or peripheral vascular disease (i.e. for primary prevention).",
+        "cor": "Strong",
+        "loe": "Ungraded",
+        "source": "ICAA/WSO CAA Statement 2025 · caa-icaa-wso-2025-13",
+        "id": "caa-icaa-wso-2025-13"
+      },
+      {
+        "text": "In patients with CAA-related ICH and an indication for antithrombotic medication, treatment with antiplatelet monotherapy may be safe and may be considered.",
+        "cor": "Weak",
+        "loe": "Ungraded",
+        "source": "ICAA/WSO CAA Statement 2025 · caa-icaa-wso-2025-15",
+        "id": "caa-icaa-wso-2025-15"
+      },
+      {
+        "text": "In patients with CAA-related ICH or cSAH and high-risk atrial fibrillation (CHA2DS2-VASc >= 2), it is unclear whether anticoagulation should be resumed or avoided. Based on the current evidence, anticoagulation may be avoided in this situation.",
+        "cor": "Weak",
+        "loe": "Ungraded",
+        "source": "ICAA/WSO CAA Statement 2025 · caa-icaa-wso-2025-16",
+        "id": "caa-icaa-wso-2025-16"
+      },
+      {
+        "text": "If anticoagulation is considered [in patients with CAA-related ICH or cSAH and high-risk atrial fibrillation], a direct oral anticoagulant (DOAC) is preferable to a vitamin K antagonist (VKA).",
+        "cor": "Strong",
+        "loe": "Ungraded",
+        "source": "ICAA/WSO CAA Statement 2025 · caa-icaa-wso-2025-17",
+        "id": "caa-icaa-wso-2025-17"
+      },
+      {
+        "text": "In patients with ICH attributed to CAA, blood pressure (BP) should be regularly monitored to maintain a long-term target of <=130/80 mm Hg to reduce risk of ICH recurrence. Home BP monitoring may be helpful to empower patients, improve medication adherence, and allow more frequent and accurate BP measurements to avoid BP variability.",
+        "cor": "Strong",
+        "loe": "Ungraded",
+        "source": "ICAA/WSO CAA Statement 2025 · caa-icaa-wso-2025-24",
+        "id": "caa-icaa-wso-2025-24"
+      },
+      {
+        "text": "Regular long-term use of non-steroidal anti-inflammatory drugs (NSAIDs) in patients with CAA should be avoided because of increased ICH risk.",
+        "cor": "Weak",
+        "loe": "Ungraded",
+        "source": "ICAA/WSO CAA Statement 2025 · caa-icaa-wso-2025-27",
+        "id": "caa-icaa-wso-2025-27"
+      }
+    ],
     "consider": [
       "Transient focal episodes may be CAA rather than TIA — avoid reflex antithrombotics.",
       "Long-term BP <130/80 is reasonable after ICH (AHA 2022, 2a). RECAP-ICH (individual-participant meta-analysis of 4 trials; 2,944 ICH survivors, 75% Asian; postdates AHA 2022): BP-lowering treatment vs placebo or standard care (mean SBP difference 11.2 mmHg) reduced recurrent stroke (6.5 vs 10.4%; HR 0.62), driven by fewer recurrent ICH (2.2 vs 5.6%; HR 0.39), without excess serious adverse events.",
@@ -1917,7 +2004,37 @@
       "ASAP-TOO",
       "SIMPLAAFY"
     ],
-    "summary": "After ischemic stroke or TIA with AF, anticoagulate regardless of AF pattern (paroxysmal, persistent or permanent); use a DOAC over warfarin unless there is moderate-to-severe mitral stenosis or a mechanical valve (AHA 2021, COR 1). Do not routinely add an antiplatelet without active coronary disease or a recent stent (AHA 2026, harm). Device-detected subclinical AF: apixaban reduced stroke and embolism but increased major bleeding (ARTESiA), while edoxaban did not help (NOAH-AFNET 6). ACC/AHA 2023 (device-detected atrial high-rate episodes without a previous AF diagnosis, within shared decision-making; literature search May–November 2022, before NOAH-AFNET 6 and ARTESiA): anticoagulation is reasonable for episodes ≥24 h with CHA₂DS₂-VASc ≥2 (2a, B-NR), may be reasonable for 5 min–24 h with CHA₂DS₂-VASc ≥3 (2b, B-NR), and should not be given for episodes <5 min without another indication (3: No Benefit, B-NR). History of stroke or TIA (remote events per WSO 2025), in prespecified subgroups postdating the ACC/AHA 2023 and AHA 2021 guidelines: in ARTESiA (346 patients, 8.6%; 2025), stroke or systemic embolism was 1.20 vs 3.14% per year with apixaban vs aspirin (HR 0.40; 95% CI 0.17–0.95) and major bleeding 2.26 vs 1.16% per year (HR 1.94; 95% CI 0.77–4.87); NOAH-AFNET 6's subgroup (253 patients; edoxaban vs placebo) was inconclusive. Data are lacking for device-detected AF lasting <24 h and not confirmed on 12-lead ECG that is found after a recent stroke or TIA (WSO 2025, evidence statement, not a recommendation). Nonreversible contraindication to long-term anticoagulation (CHA₂DS₂-VASc ≥2): percutaneous left atrial appendage closure is reasonable (ACC/AHA 2023, 2a; AHA 2021 stroke guideline 2b if at least 45 days of anticoagulation can be tolerated); with high bleeding risk on anticoagulation it may be an alternative (ACC/AHA 2023, 2b). Postdating these (2026; AF populations not limited to stroke), device closure was not noninferior to physician-directed best medical care, including a DOAC if eligible, at high stroke and bleeding risk, with more primary events (16.8 vs 13.3 per 100 patient-years; CLOSURE-AF). Also in 2026, in anticoagulation candidates without stroke or TIA in the prior 30 days, closure was noninferior to a DOAC for 3-year cardiovascular death, stroke or systemic embolism (5.7 vs 4.8%; margin 4.8 points), with less non-procedural bleeding (10.9 vs 19.0%); reviews report numerically more ischemic strokes with closure (HR 1.61), and its 5-year ischemic stroke or embolism endpoint is pending (CHAMPION-AF). Pooling 6 RCTs of closure vs anticoagulation (7,004 patients with AF, not stroke-specific; 2026), closure had more ischemic strokes (3.2 vs 2.1%; RR 1.41, 95% CI 1.04–1.91) and less nonprocedural major bleeding (6.2 vs 10.7%), with no difference in any stroke, mortality or total major bleeding including procedural events; a second analysis of the same 6 trials rated the ischemic-stroke excess low certainty, sensitive to excluding single trials and short of the required information size. In patients judged unsuitable for anticoagulation (ASAP-TOO, JACC 2026; multinational; postdates these guidelines, not graded), Watchman closure (then 3 months of DAPT and aspirin to 12 months) vs single antiplatelet or no therapy was tested in 481 patients (34% with prior intracranial or subdural hemorrhage), but enrollment stopped early and the trial was underpowered: at up to 5 years, ischemic stroke or systemic embolism was 7.8 vs 11.4% (HR 0.73, 95% CI 0.35–1.52) and major bleeding 22.1 vs 15.7% (HR 1.64, 0.96–2.81), concentrated in the first 3 months. Rheumatic AF: rivaroxaban was worse than a VKA (INVICTUS).",
+    "summary": "After ischemic stroke or TIA with AF, anticoagulate regardless of AF pattern (paroxysmal, persistent or permanent); use a DOAC over warfarin unless there is moderate-to-severe mitral stenosis or a mechanical valve (AHA 2021, COR 1). Do not routinely add an antiplatelet without active coronary disease or a recent stent (AHA 2026, harm). Device-detected subclinical AF: apixaban reduced stroke and embolism but increased major bleeding (ARTESiA), while edoxaban did not help (NOAH-AFNET 6). ACC/AHA 2023 (device-detected atrial high-rate episodes without a previous AF diagnosis, within shared decision-making; literature search May–November 2022, before NOAH-AFNET 6 and ARTESiA): anticoagulation is reasonable for episodes ≥24 h with CHA₂DS₂-VASc ≥2 (2a, B-NR), may be reasonable for 5 min–24 h with CHA₂DS₂-VASc ≥3 (2b, B-NR), and should not be given for episodes <5 min without another indication (3: No Benefit, B-NR). History of stroke or TIA (remote events per WSO 2025), in prespecified subgroups postdating the ACC/AHA 2023 and AHA 2021 guidelines: in ARTESiA (346 patients, 8.6%; 2025), stroke or systemic embolism was 1.20 vs 3.14% per year with apixaban vs aspirin (HR 0.40; 95% CI 0.17–0.95) and major bleeding 2.26 vs 1.16% per year (HR 1.94; 95% CI 0.77–4.87); NOAH-AFNET 6's subgroup (253 patients; edoxaban vs placebo) was inconclusive. Data are lacking for device-detected AF lasting <24 h and not confirmed on 12-lead ECG that is found after a recent stroke or TIA (WSO 2025, evidence statement, not a recommendation). Nonreversible contraindication to long-term anticoagulation (CHA₂DS₂-VASc ≥2): percutaneous left atrial appendage closure is reasonable (ACC/AHA 2023, 2a; AHA 2021 stroke guideline 2b if at least 45 days of anticoagulation can be tolerated); with high bleeding risk on anticoagulation it may be an alternative (ACC/AHA 2023, 2b). Postdating these (2026; AF populations not limited to stroke), device closure was not noninferior to physician-directed best medical care, including a DOAC if eligible, at high stroke and bleeding risk, with more primary events (16.8 vs 13.3 per 100 patient-years; CLOSURE-AF). Also in 2026, in anticoagulation candidates without stroke or TIA in the prior 30 days, closure was noninferior to a DOAC for 3-year cardiovascular death, stroke or systemic embolism (5.7 vs 4.8%; margin 4.8 points), with less non-procedural bleeding (10.9 vs 19.0%); reviews report numerically more ischemic strokes with closure (HR 1.61), and its 5-year ischemic stroke or embolism endpoint is pending (CHAMPION-AF). Pooling 6 RCTs of closure vs anticoagulation (7,004 patients with AF, not stroke-specific; 2026), closure had more ischemic strokes (3.2 vs 2.1%; RR 1.41, 95% CI 1.04–1.91) and less nonprocedural major bleeding (6.2 vs 10.7%), with no difference in any stroke, mortality or total major bleeding including procedural events; a second analysis of the same 6 trials rated the ischemic-stroke excess low certainty, sensitive to excluding single trials and short of the required information size. In patients judged unsuitable for anticoagulation (ASAP-TOO, JACC 2026; multinational; postdates these guidelines, not graded), Watchman closure (then 3 months of DAPT and aspirin to 12 months) vs single antiplatelet or no therapy was tested in 481 patients (34% with prior intracranial or subdural hemorrhage), but enrollment stopped early and the trial was underpowered: at up to 5 years, ischemic stroke or systemic embolism was 7.8 vs 11.4% (HR 0.73, 95% CI 0.35–1.52) and major bleeding 22.1 vs 15.7% (HR 1.64, 0.96–2.81), concentrated in the first 3 months. Rheumatic AF: rivaroxaban was worse than a VKA (INVICTUS). Without prior stroke at intermediate risk (CHA₂DS₂-VASc 1 in men, 2 in women; SINGLE-AF, 2026, South Korea), a DOAC lowered stroke, systemic embolism, major bleeding or cardiovascular death versus no anticoagulation (0.5 vs 1.5% at 24 months; HR 0.31, few events).",
+    "recommendations": [
+      {
+        "text": "Oral anticoagulation (apixaban, dabigatran, edoxaban, rivaroxaban, or warfarin) is recommended for patients with nonvalvular AF and stroke or TIA to reduce recurrent stroke risk.",
+        "cor": "1",
+        "loe": "A",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-80 · p. 38",
+        "id": "secondary-prevention-2021-80"
+      },
+      {
+        "text": "Oral anticoagulation is recommended for AF patients with stroke or TIA to reduce recurrent stroke risk regardless of the AF pattern (paroxysmal, persistent, or permanent).",
+        "cor": "1",
+        "loe": "B-R",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-81 · p. 38",
+        "id": "secondary-prevention-2021-81"
+      },
+      {
+        "text": "In stroke or TIA patients with nonvalvular AF who have contraindications to lifelong anticoagulation but can tolerate at least 45 days, percutaneous left atrial appendage closure (e.g., Watchman device) may be reasonable to reduce recurrent stroke and bleeding risk.",
+        "cor": "2b",
+        "loe": "B-R",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-87 · p. 38",
+        "id": "secondary-prevention-2021-87"
+      },
+      {
+        "text": "In AF patients with stroke or TIA who have end-stage renal disease or are on dialysis, warfarin or dose-adjusted apixaban may be reasonable for anticoagulation to reduce recurrent stroke risk.",
+        "cor": "2b",
+        "loe": "B-NR",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-89 · p. 38",
+        "id": "secondary-prevention-2021-89"
+      }
+    ],
     "consider": [
       "Confirm how AF was documented, its clinical context and the actual thromboembolic indication. Review valve disease, renal function, interactions, prior bleeding and concurrent antiplatelets. For LAAO or device-detected AF, check the specific trial population and follow-up. After uncomplicated closure (SIMPLAAFY, JAMA 2026; 87 US sites, open-label; 1,857 patients with nonvalvular AF eligible for all three regimens, not stroke-specific; postdates the guidelines cited here, not graded), a reduced-dose NOAC for 3 months then aspirin and aspirin alone for 12 months were each noninferior to DAPT for 6 months then aspirin for 6-month death, stroke, systemic embolism or major bleeding (5.1 and 3.3 vs 6.9%); stroke rates were similar; major bleeding (2.7, 1.7 and 4.5%) and 45-day device-related thrombus (0.9, 2.7 and 3.4%) were exploratory end points. It does not test patients who cannot take any anticoagulant.",
       "2025 SCAI/HRS LAAO guideline (GRADE; AF populations, not stroke-specific; evidence review searched to January 2024, before CHAMPION-AF and CLOSURE-AF): suggests LAAO over no therapy when anticoagulation is contraindicated (conditional recommendation, very low certainty), and suggests anticoagulation or LAAO as options for patients pursuing stroke prevention (moderate-certainty evidence from 3 RCTs), naming elevated bleeding risk, prior bleeding or a strong wish to avoid long-term anticoagulation as reasons to choose LAAO; it left LAAO for patients without a contraindication to anticoagulation outside its scope pending trials.",
@@ -1965,6 +2082,22 @@
         "type": "Report",
         "checkedAt": "2026-10-22",
         "access": "Abstract read 2026-10-22: \"Ischemic stroke alone, however, was numerically more frequent with LAAC (HR 1.61)\". A second 2026 review (PMID 42739532, abstract) agrees on direction. Secondary source; the CHAMPION-AF full report was not reachable."
+      },
+      {
+        "title": "2021 Guideline for the Prevention of Stroke in Patients With Stroke and Transient Ischemic Attack: A Guideline From the American Heart Association/American Stroke Association",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34024117/",
+        "year": 2021,
+        "type": "Guideline",
+        "checkedAt": "2026-12-10",
+        "access": "PubMed record checked; recommendation wording, class and level from the repository's archived transcription reconciled against the full guideline PDF (2026-09-30)."
+      },
+      {
+        "title": "Anticoagulation for Atrial Fibrillation with Intermediate Stroke Risk (SINGLE-AF)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42663303/",
+        "year": 2026,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract verified via PubMed; summarized in its study card."
       }
     ],
     "related": [
@@ -2001,6 +2134,36 @@
       "lipoprotein(a)"
     ],
     "summary": "Atherosclerotic stroke or TIA: statin ± ezetimibe to LDL <70 mg/dL (AHA 2021, COR 1; Treat Stroke to Target events 8.5 vs 10.9%), but LDL-C <55 when very high risk (ischemic stroke plus another major ASCVD event or ≥2 high-risk conditions; ACC/AHA 2026, COR 1). No known coronary disease or major cardiac source and LDL >100: atorvastatin 80 mg (COR 1; SPARCL stroke 11.2 vs 13.1%, with more hemorrhagic strokes). ACC/AHA 2026, very high risk: high-intensity statin to LDL-C <55 and non-HDL-C <85 mg/dL, adding ezetimibe and/or a PCSK9 antibody as needed (COR 1); other atherosclerotic stroke: LDL-C <70 (COR 1), and adding a nonstatin toward <55 is reasonable (2a). Recheck lipids 4–12 weeks after starting or changing therapy.",
+    "recommendations": [
+      {
+        "text": "Atorvastatin 80 mg daily is recommended for ischemic stroke patients without known coronary heart disease, no major cardiac embolic source, and LDL-C above 100 mg/dL to reduce stroke recurrence.",
+        "cor": "1",
+        "loe": "A",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-31 · p. 21",
+        "id": "secondary-prevention-2021-31"
+      },
+      {
+        "text": "For ischemic stroke or TIA patients with atherosclerotic disease (intracranial, carotid, aortic, or coronary), lipid-lowering therapy with a statin (plus ezetimibe if needed) to achieve an LDL-C goal below 70 mg/dL is recommended to reduce major cardiovascular events.",
+        "cor": "1",
+        "loe": "A",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-32 · p. 21",
+        "id": "secondary-prevention-2021-32"
+      },
+      {
+        "text": "In very high-risk ischemic stroke patients (stroke plus another major ASCVD event or multiple high-risk conditions) on maximally tolerated statin and ezetimibe with LDL-C remaining above 70 mg/dL, PCSK9 inhibitor therapy is reasonable to prevent further ASCVD events.",
+        "cor": "2a",
+        "loe": "B-NR",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-33 · p. 21",
+        "id": "secondary-prevention-2021-33"
+      },
+      {
+        "text": "In stroke or TIA patients with hyperlipidemia, adherence to lifestyle modifications and LDL-C-lowering medication is recommended to be assessed by measuring fasting lipids and safety markers 4 to 12 weeks after statin initiation or dose change, then every 3 to 12 months thereafter.",
+        "cor": "1",
+        "loe": "A",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-34 · p. 21",
+        "id": "secondary-prevention-2021-34"
+      }
+    ],
     "consider": [
       "Clarify the vascular indication, lipid profile, prior treatment and adherence.",
       "Triglycerides 135–499 mg/dL on a statin: icosapent ethyl is reasonable in selected patients (2a). Lipoprotein(a): in Lp(a)HORIZON (NEJM 2026; international, placebo-controlled; 8,350 patients with preexisting cardiovascular disease and Lp(a) ≥70 mg/dL; published after the ACC/AHA 2026 guideline, not graded), monthly pelacarsen lowered Lp(a) (64.4 vs 233.4 nmol/L at 12 months) but not death from cardiovascular causes, nonfatal MI, nonfatal stroke or urgent coronary revascularization over a median 4.7 years (12.3 vs 12.1%; HR 1.02, 95% CI 0.90–1.15). The abstract does not give the share with prior stroke.",
@@ -2016,6 +2179,14 @@
         "type": "Guideline",
         "checkedAt": "2026-10-01",
         "access": "Primary abstract checked; section 4.2.6 (secondary prevention LDL-C goals) checked against the archived full-text transcription. Indexed correction(s) 42330109, 42709919 not reconciled."
+      },
+      {
+        "title": "2021 Guideline for the Prevention of Stroke in Patients With Stroke and Transient Ischemic Attack: A Guideline From the American Heart Association/American Stroke Association",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34024117/",
+        "year": 2021,
+        "type": "Guideline",
+        "checkedAt": "2026-12-10",
+        "access": "PubMed record checked; recommendation wording, class and level from the repository's archived transcription reconciled against the full guideline PDF (2026-09-30)."
       }
     ],
     "related": []
@@ -2038,6 +2209,29 @@
       "OPTIMAL-STROKE"
     ],
     "summary": "For long-term prevention after stroke or TIA (not the acute phase), target office BP <130/80 for most (AHA 2021, COR 1), and treat an average office BP ≥130/80 even without prior hypertension (2a). PROGRESS: perindopril plus indapamide lowered BP by 12/5 mmHg and stroke by 43%, whereas perindopril alone (5/3 mmHg) gave no clear reduction. After ICH, long-term SBP <130 and DBP <80 is reasonable (AHA 2022, 2a). Postdating it, the TRIDENT low-dose triple pill reduced recurrent stroke (4.6 vs 7.4%; HR 0.61). The RECAP-ICH individual-participant meta-analysis (4 trials, 2,944 patients, 75% Asian) compared fixed-dose or target-based BP lowering with placebo or standard care (mean SBP difference 11 mmHg). It found fewer recurrent strokes (6.5 vs 10.4%; HR 0.62), mainly through fewer recurrent ICH (2.2 vs 5.6%; HR 0.39). Lacunar stroke: SPS3 (<130) reduced ICH.",
+    "recommendations": [
+      {
+        "text": "Treatment with a thiazide diuretic, ACE inhibitor, or ARB is recommended for hypertensive patients with stroke or TIA to lower blood pressure and reduce recurrent stroke risk.",
+        "cor": "1",
+        "loe": "A",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-27 · p. 20",
+        "id": "secondary-prevention-2021-27"
+      },
+      {
+        "text": "An office BP goal of less than 130/80 mmHg is recommended for most hypertensive stroke or TIA patients to reduce recurrent stroke and vascular events.",
+        "cor": "1",
+        "loe": "B-R",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-28 · p. 20",
+        "id": "secondary-prevention-2021-28"
+      },
+      {
+        "text": "In stroke or TIA patients without a history of hypertension but with an average office BP of 130/80 mmHg or above, antihypertensive treatment can be beneficial to reduce the risk of recurrent stroke, ICH, and other vascular events.",
+        "cor": "2a",
+        "loe": "B-R",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-30 · p. 20",
+        "id": "secondary-prevention-2021-30"
+      }
+    ],
     "consider": [
       "Confirm measurement technique, home readings and possible orthostatic symptoms.",
       "Review adherence, reversible contributors and access to treatment.",
@@ -2053,6 +2247,14 @@
         "type": "Guideline",
         "checkedAt": "2026-10-02",
         "access": "Primary NLM identity and abstract checked; complete recommendations not reviewed. Publisher-indexed corrections 41259465 and 42160500 checked on 2026-10-02: resistant-hypertension/table text and labetalol repeat interval, not reproduced by this overview. Correction 41984986 and complete tables remain unreviewed; direct correction PDFs unavailable."
+      },
+      {
+        "title": "2021 Guideline for the Prevention of Stroke in Patients With Stroke and Transient Ischemic Attack: A Guideline From the American Heart Association/American Stroke Association",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34024117/",
+        "year": 2021,
+        "type": "Guideline",
+        "checkedAt": "2026-12-10",
+        "access": "PubMed record checked; recommendation wording, class and level from the repository's archived transcription reconciled against the full guideline PDF (2026-09-30)."
       }
     ],
     "related": [
@@ -2163,6 +2365,50 @@
       "antifibrinolytic"
     ],
     "summary": "Keep euvolemia (AHA 2023, 2a); induced hypervolemia and prophylactic hemodynamic augmentation are harmful (COR 3: Harm). Monitor for DCI with frequent neurological exams (COR 1); TCD, and CTA or CT perfusion with suspected vasospasm or an unreliable exam, are reasonable (2a). Symptomatic vasospasm: raising SBP may be reasonable; severe vasospasm: intra-arterial vasodilators or angioplasty may be reasonable (2b). ESO 2026 gives no evidence-based recommendation on these; its guidance reserves induced hypertension for after the aneurysm is secured and fluids have failed, and angioplasty for last-line rescue. Acute symptomatic hydrocephalus: EVD and/or lumbar drainage (COR 1) under a bundled EVD protocol. EARLYDRAIN (lumbar drain after securing) reduced poor outcome, but ESO 2026 makes no recommendation on prophylactic lumbar drainage.",
+    "recommendations": [
+      {
+        "text": "Close monitoring with goal-directed fluid management to maintain euvolemia is reasonable in aSAH patients.",
+        "cor": "2a",
+        "loe": "B-R",
+        "source": "AHA/ASA aSAH 2023 · sah-2023-38 · p. 20",
+        "id": "sah-2023-38"
+      },
+      {
+        "text": "Induced hypervolemia is potentially harmful in aSAH patients due to its association with excess morbidity.",
+        "cor": "3: Harm",
+        "loe": "B-R",
+        "source": "AHA/ASA aSAH 2023 · sah-2023-40 · p. 20",
+        "id": "sah-2023-40"
+      },
+      {
+        "text": "Elevating systolic blood pressure may be reasonable in aSAH patients with symptomatic vasospasm to reduce the progression and severity of DCI.",
+        "cor": "2b",
+        "loe": "B-NR",
+        "source": "AHA/ASA aSAH 2023 · sah-2023-56 · p. 26",
+        "id": "sah-2023-56"
+      },
+      {
+        "text": "Routine statin therapy is not recommended in aSAH patients for the purpose of improving outcomes.",
+        "cor": "3: No Benefit",
+        "loe": "A",
+        "source": "AHA/ASA aSAH 2023 · sah-2023-59 · p. 26",
+        "id": "sah-2023-59"
+      },
+      {
+        "text": "Routine intravenous magnesium therapy is not recommended in aSAH patients for improving neurological outcomes.",
+        "cor": "3: No Benefit",
+        "loe": "A",
+        "source": "AHA/ASA aSAH 2023 · sah-2023-60 · p. 26",
+        "id": "sah-2023-60"
+      },
+      {
+        "text": "Prophylactic hemodynamic augmentation is not recommended in aSAH patients at risk of DCI due to potential iatrogenic harm.",
+        "cor": "3: Harm",
+        "loe": "B-R",
+        "source": "AHA/ASA aSAH 2023 · sah-2023-61 · p. 26",
+        "id": "sah-2023-61"
+      }
+    ],
     "consider": [
       "Do not drain CSF for radiological hydrocephalus alone when consciousness is normal (ESO consensus).",
       "Liberal transfusion (Hb ≤10 g/dL) did not improve 12-month outcome (SAHaRA).",
@@ -2185,6 +2431,14 @@
         "type": "Consensus statement",
         "checkedAt": "2026-10-01",
         "access": "Primary abstract and source scope checked; full recommendation text not reviewed."
+      },
+      {
+        "title": "2023 Guideline for the Management of Patients With Aneurysmal Subarachnoid Hemorrhage: A Guideline From the American Heart Association/American Stroke Association",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37212182/",
+        "year": 2023,
+        "type": "Guideline",
+        "checkedAt": "2026-12-10",
+        "access": "PubMed record checked; recommendation wording, class and level from the repository's archived transcription reconciled against the full guideline PDF (2026-09-30)."
       }
     ],
     "related": [
@@ -2418,6 +2672,36 @@
       "hemostatic"
     ],
     "summary": "In ICH without anticoagulant use, no hemostatic drug has been shown to improve function (anticoagulant-associated ICH still needs rapid reversal: AHA 2022, COR 1). Recombinant factor VIIa within 2 h (FASTEST) slowed growth by 3.7 mL but did not change 180-day mRS (cOR 1.09) and increased life-threatening thromboembolism (RR 3.41); tranexamic acid (TICH-2) also gave no functional benefit (aOR 0.88). A 2026 individual-patient meta-analysis (5 trials, 2,860 patients treated within 12 h) confirmed no 90-day functional benefit (cOR 0.93) but found small reductions in hematoma expansion (OR 0.81) and 7-day mortality (aOR 0.70). Hydrocephalus contributing to reduced consciousness: ventricular drainage (AHA 2022, COR 1); large IVH with impaired consciousness: EVD rather than medical management alone (COR 1). CLEAR III (stable supratentorial ICH <30 mL or primary IVH; IVH obstructing the third or fourth ventricle; routine EVD): intraventricular alteplase lowered 180-day mortality (18 vs 29%) without improving mRS ≤3 and increased mRS 5 (17 vs 9%). AHA 2022, for GCS >3 with primary IVH or IVH extension from supratentorial ICH <30 mL requiring EVD: reasonable to reduce mortality (2a); functional benefit uncertain (2b).",
+    "recommendations": [
+      {
+        "text": "For adults with spontaneous ICH not associated with antithrombotic drug use, there is uncertainty about the balance of beneficial and adverse effects of rFVIIa, so we suggest against its routine use and suggest recruitment to ongoing randomised controlled trials.",
+        "cor": "Conditional",
+        "loe": "Very low",
+        "source": "ESO/EANS ICH 2025 · eso-ich-2025-pico3.1.1-r1 · PICO 3.1.1",
+        "id": "eso-ich-2025-pico3.1.1-r1"
+      },
+      {
+        "text": "TXA may be considered for reducing haematoma expansion, if enrolment in an ongoing randomised controlled trial is not possible.",
+        "cor": "Statement",
+        "loe": "Expert consensus",
+        "source": "ESO/EANS ICH 2025 · eso-ich-2025-pico3.1.2-c1 · PICO 3.1.2",
+        "id": "eso-ich-2025-pico3.1.2-c1"
+      },
+      {
+        "text": "In adults with ICH, intraventricular extension of the haemorrhage and hydrocephalus contributing to an impaired level of consciousness, the insertion of an external ventricular drainage (EVD) is recommended to reduce mortality.",
+        "cor": "Statement",
+        "loe": "Expert consensus",
+        "source": "ESO/EANS ICH 2025 · eso-ich-2025-pico4.2.1-c1 · PICO 4.2.1",
+        "id": "eso-ich-2025-pico4.2.1-c1"
+      },
+      {
+        "text": "In adults with intraventricular extension of the ICH who require an external ventricular drainage (EVD), we suggest for minimally invasive surgical evacuation of intraventricular blood to improve functional outcome and reduce shunt dependence.",
+        "cor": "Conditional",
+        "loe": "Very low",
+        "source": "ESO/EANS ICH 2025 · eso-ich-2025-pico4.2.3-r1 · PICO 4.2.3",
+        "id": "eso-ich-2025-pico4.2.3-r1"
+      }
+    ],
     "consider": [
       "Is the problem expansion, ventricular obstruction, hydrocephalus or mass effect?",
       "Repeat CT within 24 h, sooner with any decline, to catch expansion.",
@@ -2440,6 +2724,14 @@
         "type": "Randomized trial",
         "checkedAt": "2026-10-17",
         "access": "Primary abstract and registry (NCT00784134) checked 2026-10-17; no approval or availability inferred."
+      },
+      {
+        "title": "European Stroke Organisation (ESO) and European Association of Neurosurgical Societies (EANS) guideline on stroke due to spontaneous intracerebral haemorrhage",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40401775/",
+        "year": 2025,
+        "type": "Guideline",
+        "checkedAt": "2026-12-10",
+        "access": "PubMed record checked; recommendation wording and GRADE strength/certainty from the repository's archived source-compared transcription (reviewed 2026-09-30). Expert consensus statements are labeled as ungraded."
       }
     ],
     "related": [
@@ -2450,6 +2742,75 @@
       {
         "label": "ICH surgical options",
         "href": "#/evidence/ich-surgery"
+      }
+    ]
+  },
+  {
+    "id": "chronic-subdural-hematoma",
+    "title": "Chronic subdural hematoma: middle meningeal artery embolization",
+    "category": "Hemorrhage and neurocritical care",
+    "settings": [
+      "hospital",
+      "clinic"
+    ],
+    "keywords": [
+      "chronic subdural hematoma",
+      "cSDH",
+      "subdural",
+      "middle meningeal artery embolization",
+      "MMA embolization",
+      "burr hole",
+      "recurrence"
+    ],
+    "summary": "Three randomized trials published in 2024–2025 tested middle meningeal artery (MMA) embolization for symptomatic subacute or chronic subdural hematoma. Added to surgery, it reduced reoperation for recurrence or progression within 90 days (EMBOLISE: 4.1 vs 11.3%). Added to surgical or nonsurgical standard care, it reduced a 180-day treatment-failure composite (STEM: 16 vs 36%). In MAGIC-MT (78% burr-hole drainage), symptomatic recurrence or progression at 90 days was not significantly reduced (6.7 vs 9.9%), although serious adverse events were fewer (6.7 vs 11.6%). Decide with neurosurgery and neurointervention.",
+    "consider": [
+      "Does the hematoma need evacuation now for mass effect or deficit, with embolization as an adjunct rather than a substitute?",
+      "Embolization-related serious adverse events occurred in 2.0% in EMBOLISE, including 2 disabling strokes; has procedural risk been reviewed with the interventional team?",
+      "Are the indication for any antithrombotic and the plan for resuming it documented? These trials did not test antithrombotic timing."
+    ],
+    "caution": "The trials differ in population, comparator and end point (reoperation, symptomatic recurrence, or a composite that includes residual hematoma >10 mm); MAGIC-MT missed its primary end point, and longer-term safety needs study.",
+    "sources": [
+      {
+        "title": "Adjunctive Middle Meningeal Artery Embolization for Subdural Hematoma (EMBOLISE)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39565988/",
+        "year": 2024,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract verified via PubMed; summarized in its study card."
+      },
+      {
+        "title": "Middle Meningeal Artery Embolization for Nonacute Subdural Hematoma (MAGIC-MT)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39565989/",
+        "year": 2024,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract verified via PubMed; summarized in its study card."
+      },
+      {
+        "title": "Embolization of the Middle Meningeal Artery for Chronic Subdural Hematoma (STEM)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39565980/",
+        "year": 2025,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract verified via PubMed; summarized in its study card."
+      }
+    ],
+    "related": [
+      {
+        "label": "EMBOLISE",
+        "href": "#/evidence/embolise"
+      },
+      {
+        "label": "MAGIC-MT",
+        "href": "#/evidence/magic-mt"
+      },
+      {
+        "label": "STEM",
+        "href": "#/evidence/stem"
+      },
+      {
+        "label": "Antithrombotic reversal",
+        "href": "#/evidence/antithrombotic-reversal"
       }
     ]
   },
@@ -2474,6 +2835,29 @@
       "recurrent thrombosis"
     ],
     "summary": "APS assessment connects the clinical thrombotic history with persistent antiphospholipid antibodies. An isolated positive test does not establish APS; acute illness and anticoagulants can distort lupus-anticoagulant testing. In a 2026 meta-analysis of mostly hospital-based case-control studies (single-time testing; diagnosed APS excluded; most studies before 2010), about 1 in 5 ischemic stroke patients had at least one positive antiphospholipid antibody (19.1%; highly heterogeneous, possibly overestimated). Seropositivity was associated with first ischemic stroke (OR 2.93; strongest for lupus anticoagulant) but not significantly with recurrence in 9 cohorts (OR 1.20; 95% CI 0.87–1.67; not adjusted for post-stroke treatment), which the authors say is not evidence against its relevance.",
+    "recommendations": [
+      {
+        "text": "Antiplatelet therapy alone is recommended for patients with ischemic stroke or TIA who have an isolated antiphospholipid antibody but do not meet full criteria for antiphospholipid syndrome, to reduce recurrent stroke risk.",
+        "cor": "1",
+        "loe": "B-NR",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-120 · p. 54",
+        "id": "secondary-prevention-2021-120"
+      },
+      {
+        "text": "In ischemic stroke or TIA patients who meet criteria for antiphospholipid syndrome, anticoagulation with warfarin is reasonable to reduce recurrent stroke or TIA risk.",
+        "cor": "2a",
+        "loe": "C-LD",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-122 · p. 54",
+        "id": "secondary-prevention-2021-122"
+      },
+      {
+        "text": "Rivaroxaban is not recommended for ischemic stroke or TIA patients with antiphospholipid syndrome, thrombosis history, and triple-positive antiphospholipid antibodies (lupus anticoagulant, anticardiolipin, and anti-beta-2 glycoprotein-I), as it is associated with excess thrombotic events compared with warfarin.",
+        "cor": "3: Harm",
+        "loe": "B-R",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-123 · p. 54",
+        "id": "secondary-prevention-2021-123"
+      }
+    ],
     "consider": [
       "Does the stroke mechanism, age, vascular-risk profile or prior thrombotic/obstetric history justify targeted testing?",
       "Review the antibody profile, assay conditions and repeat testing at least 12 weeks apart with hematology and the laboratory.",
@@ -2488,6 +2872,14 @@
         "type": "Guideline",
         "checkedAt": "2026-10-02",
         "access": "BSH guideline, selected sections."
+      },
+      {
+        "title": "2021 Guideline for the Prevention of Stroke in Patients With Stroke and Transient Ischemic Attack: A Guideline From the American Heart Association/American Stroke Association",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34024117/",
+        "year": 2021,
+        "type": "Guideline",
+        "checkedAt": "2026-12-10",
+        "access": "PubMed record checked; recommendation wording, class and level from the repository's archived transcription reconciled against the full guideline PDF (2026-09-30)."
       }
     ],
     "related": [
@@ -2502,6 +2894,94 @@
       {
         "label": "Cerebral venous thrombosis",
         "href": "#/evidence/cvt"
+      }
+    ]
+  },
+  {
+    "id": "young-stroke-testing",
+    "title": "Young or cryptogenic stroke: thrombophilia and genetic testing",
+    "category": "Stroke mechanisms and vascular disorders",
+    "settings": [
+      "hospital",
+      "clinic"
+    ],
+    "keywords": [
+      "young stroke",
+      "stroke in young adults",
+      "thrombophilia",
+      "hypercoagulable workup",
+      "genetic testing",
+      "factor V Leiden",
+      "prothrombin mutation",
+      "protein C",
+      "protein S",
+      "antithrombin",
+      "Fabry",
+      "homocystinuria"
+    ],
+    "summary": "In cryptogenic stroke, testing for hypercoagulable states, CNS infection, vasculitis, substance use, systemic inflammation and genetic conditions is reasonable as clinically indicated (AHA 2021, 2a). If an inherited thrombophilia (prothrombin 20210A, activated protein C resistance, elevated factor VIII, or protein C, protein S or antithrombin deficiency) is found after an ischemic stroke or TIA of unknown source with no other thrombotic history, antiplatelet therapy is reasonable (2a). Antiphospholipid syndrome, CADASIL and other inherited arteriopathies have their own cards.",
+    "recommendations": [
+      {
+        "text": "In patients with cryptogenic stroke, additional testing for hypercoagulable states, CNS infections (e.g., HIV, syphilis), vasculitis-associated infections, substance use (e.g., cocaine, amphetamines), systemic inflammation markers, and genetic conditions associated with stroke is reasonable as clinically indicated.",
+        "cor": "2a",
+        "loe": "C-LD",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-10 · p. 10",
+        "id": "secondary-prevention-2021-10"
+      },
+      {
+        "text": "In patients with ischemic stroke or TIA of unknown source (despite thorough evaluation) and no other thrombotic history who are found to have prothrombin 20210A mutation, activated protein C resistance, elevated factor VIII, or deficiency of protein C, protein S, or antithrombin III, antiplatelet therapy is reasonable to reduce recurrent stroke risk.",
+        "cor": "2a",
+        "loe": "C-LD",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-119 · p. 53",
+        "id": "secondary-prevention-2021-119"
+      },
+      {
+        "text": "In ischemic stroke or TIA patients with cystathionine beta-synthase deficiency, pyridoxine (in responsive patients), a low-methionine and cysteine-enhanced diet, and supplementation with pyridoxine, vitamin B12, and folate are recommended to normalize plasma homocysteine levels and reduce recurrent stroke risk.",
+        "cor": "1",
+        "loe": "C-LD",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-134 · p. 60",
+        "id": "secondary-prevention-2021-134"
+      },
+      {
+        "text": "In ischemic stroke or TIA patients with Anderson-Fabry disease, the value of enzyme replacement therapy (agalsidase alfa or agalsidase beta) in preventing recurrent stroke is uncertain.",
+        "cor": "2b",
+        "loe": "B-NR",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-135 · p. 60",
+        "id": "secondary-prevention-2021-135"
+      }
+    ],
+    "consider": [
+      "Has the standard workup (vascular imaging, cardiac evaluation including shunt assessment, rhythm monitoring) been completed first?",
+      "Do venous thrombosis, pregnancy morbidity or family history point to antiphospholipid syndrome or a specific inherited disorder?",
+      "Anticoagulants and acute illness can distort lupus-anticoagulant testing; has the timing and interpretation been planned with hematology?"
+    ],
+    "caution": "The AHA 2021 recommendation for an inherited thrombophilia found after arterial stroke is antiplatelet therapy, not anticoagulation; confirm positive results and interpret them with hematology or genetics.",
+    "sources": [
+      {
+        "title": "2021 Guideline for the Prevention of Stroke in Patients With Stroke and Transient Ischemic Attack: A Guideline From the American Heart Association/American Stroke Association",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34024117/",
+        "year": 2021,
+        "type": "Guideline",
+        "checkedAt": "2026-12-10",
+        "access": "PubMed record checked; recommendation wording, class and level from the repository's archived transcription reconciled against the full guideline PDF (2026-09-30)."
+      }
+    ],
+    "related": [
+      {
+        "label": "Antiphospholipid syndrome",
+        "href": "#/evidence/antiphospholipid-syndrome"
+      },
+      {
+        "label": "Inherited arteriopathies",
+        "href": "#/evidence/inherited-arteriopathy"
+      },
+      {
+        "label": "PFO",
+        "href": "#/evidence/pfo"
+      },
+      {
+        "label": "Stroke mechanism and workup",
+        "href": "#/evidence/stroke-workup"
       }
     ]
   },
@@ -2625,6 +3105,85 @@
       {
         "label": "Long-term blood pressure prevention",
         "href": "#/evidence/bp-prevention"
+      }
+    ]
+  },
+  {
+    "id": "carotid-web",
+    "title": "Carotid web",
+    "category": "Stroke mechanisms and vascular disorders",
+    "settings": [
+      "hospital",
+      "clinic"
+    ],
+    "keywords": [
+      "carotid web",
+      "intimal fibromuscular dysplasia",
+      "shelf-like projection",
+      "carotid bulb",
+      "young cryptogenic stroke"
+    ],
+    "summary": "A carotid web, a shelf-like intimal projection into the carotid bulb regarded as focal fibromuscular dysplasia, can cause ipsilateral ischemic stroke in younger patients without conventional risk factors. With a web in the territory of an otherwise unexplained ischemic stroke or TIA, antiplatelet therapy is recommended (AHA 2021, COR 1), and stenting or endarterectomy may be considered for recurrence despite medical management (2b). In a 2025 meta-analysis of 17 observational studies, 32% (90/281) had ipsilateral recurrent stroke on medical management, and revascularization was associated with lower recurrence (RR 0.11) without a randomized comparison.",
+    "recommendations": [
+      {
+        "text": "Antiplatelet therapy is recommended for patients with a carotid web in the distribution of ischemic stroke or TIA, without other attributable causes, to prevent recurrent ischemic events.",
+        "cor": "1",
+        "loe": "B-NR",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-136 · p. 61",
+        "id": "secondary-prevention-2021-136"
+      },
+      {
+        "text": "In patients with a carotid web in the distribution of recurrent ischemic stroke refractory to medical management and no other identifiable stroke cause after comprehensive workup, carotid stenting or CEA may be considered to prevent recurrence.",
+        "cor": "2b",
+        "loe": "C-LD",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-137 · p. 61",
+        "id": "secondary-prevention-2021-137"
+      }
+    ],
+    "consider": [
+      "Has the carotid bulb been reviewed on CTA for a shelf-like intimal projection ipsilateral to the infarct?",
+      "Has the rest of the workup excluded other causes before attributing the stroke to the web?",
+      "Recurrence despite antiplatelet therapy: has stenting or endarterectomy been discussed with the vascular team?"
+    ],
+    "caution": "Revascularization evidence comes from small, heterogeneous observational cohorts with publication and reporting bias; no randomized trial compares medical and interventional management.",
+    "sources": [
+      {
+        "title": "2021 Guideline for the Prevention of Stroke in Patients With Stroke and Transient Ischemic Attack: A Guideline From the American Heart Association/American Stroke Association",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34024117/",
+        "year": 2021,
+        "type": "Guideline",
+        "checkedAt": "2026-12-10",
+        "access": "PubMed record checked; recommendation wording, class and level from the repository's archived transcription reconciled against the full guideline PDF (2026-09-30)."
+      },
+      {
+        "title": "Carotid Revascularization Versus Medical Management for Ischemic Stroke with Ipsilateral Carotid Web: A Systematic Review and Meta-Analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40503762/",
+        "year": 2025,
+        "type": "Meta-analysis",
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract read."
+      },
+      {
+        "title": "A Systematic Literature Review of Patients With Carotid Web and Acute Ischemic Stroke",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30571430/",
+        "year": 2018,
+        "type": "Meta-analysis",
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract read (systematic literature review, 158 patients)."
+      }
+    ],
+    "related": [
+      {
+        "label": "Fibromuscular dysplasia",
+        "href": "#/evidence/fibromuscular-dysplasia"
+      },
+      {
+        "label": "Stroke mechanism and workup",
+        "href": "#/evidence/stroke-workup"
+      },
+      {
+        "label": "Carotid stenosis",
+        "href": "#/evidence/carotid"
       }
     ]
   }

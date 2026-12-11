@@ -1,0 +1,42 @@
+name: Clinical content correction
+description: Report a claim on the site that a primary source contradicts or that has gone out of date.
+title: "Content: "
+labels: [content-correction]
+body:
+  - type: markdown
+    attributes:
+      value: Do not include patient information. Protocols-tab content follows its own review process.
+  - type: input
+    id: location
+    attributes:
+      label: Where on the site
+      description: Tab and card or calculator, or the page link (for example #/evidence/pfo).
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: Current wording
+      description: Quote the sentence, number or recommendation as the site shows it.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Primary source
+      description: PubMed, DOI, guideline, drug label or ClinicalTrials.gov link, with the section, table or page.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed wording
+    validations:
+      required: false
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: Could the current wording lead to harm?
+      options: ["No", "Possibly", "Yes"]
+    validations:
+      required: true

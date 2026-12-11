@@ -1,0 +1,71 @@
+# Currency checks for the Trials and Evidence content. Each job writes a report and opens (or updates)
+# a labeled issue for maintainer review; nothing here edits content.
+name: Currency watch
+
+on:
+  schedule:
+    - cron: '17 14 * * 1'   # weekly, Monday: registry status and last-update dates
+    - cron: '43 15 3 * *'   # monthly, day 3: literature, retraction and label watch
+  workflow_dispatch:
+    inputs:
+      check:
+        description: Which check to run
+        type: choice
+        options: [registry, citations, both]
+        default: both
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  registry:
+    if: github.event_name == 'workflow_dispatch' && inputs.check != 'citations' || github.event.schedule == '17 14 * * 1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Compare profiles with ClinicalTrials.gov
+        id: diff
+        run: node scripts/watch/registry-diff.mjs registry-diff.md
+      - name: Open or update the registry issue
+        if: steps.diff.outputs.changed == 'true'
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const body = require('fs').readFileSync('registry-diff.md', 'utf8');
+            await upsert(github, context, 'Registry changes in Trials profiles', 'registry-watch', body);
+            async function upsert(github, context, title, label, body) {
+              const { owner, repo } = context.repo;
+              await github.rest.issues.createLabel({ owner, repo, name: label, color: '1d76db' }).catch(() => {});
+              const open = await github.rest.issues.listForRepo({ owner, repo, state: 'open', labels: label });
+              if (open.data.length) await github.rest.issues.createComment({ owner, repo, issue_number: open.data[0].number, body });
+              else await github.rest.issues.create({ owner, repo, title, body, labels: [label] });
+            }
+
+  citations:
+    if: github.event_name == 'workflow_dispatch' && inputs.check != 'registry' || github.event.schedule == '43 15 3 * *'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Literature, retraction and label watch
+        id: watch
+        run: node scripts/watch/citation-watch.mjs citation-watch.md
+      - name: Open or update the citation issue
+        if: steps.watch.outputs.changed == 'true'
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const body = require('fs').readFileSync('citation-watch.md', 'utf8');
+            const { owner, repo } = context.repo, label = 'citation-watch';
+            await github.rest.issues.createLabel({ owner, repo, name: label, color: '5319e7' }).catch(() => {});
+            const open = await github.rest.issues.listForRepo({ owner, repo, state: 'open', labels: label });
+            if (open.data.length) await github.rest.issues.createComment({ owner, repo, issue_number: open.data[0].number, body });
+            else await github.rest.issues.create({ owner, repo, title: 'Citation watch: new evidence and flags to triage', body, labels: [label] });

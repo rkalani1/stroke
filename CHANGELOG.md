@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## v7.14.0 — 2026-12-10 — Evidence, calculators, trial references and Encounter additions (outside the Protocols tab)
+
+Implements the 2026-12-10 recommendations review. Protocols content, locks and snapshots are unchanged. Every addition was checked against its primary source; see [docs/evidence-ledger-2026-12-10.md](docs/evidence-ledger-2026-12-10.md).
+
+- **Evidence recommendations:** 63 graded items and ungraded statements from ESO/EANS ICH 2025 (ICH management, surgery, expansion/IVH and reversal), ICAA/WSO CAA 2025, ESO PFO 2024, AHA 2021 secondary prevention (PFO, AF, lipids, BP, sICAS, dissection, APS, sickle cell, carotid web, young stroke) and AHA 2023 aSAH critical care; 147 in all. ESO consensus statements show as ungraded; ICAA/WSO items keep native Strong/Weak strength.
+- **Evidence topics:** chronic subdural hematoma with middle meningeal artery embolization (EMBOLISE, MAGIC-MT, STEM), cerebral hyperperfusion syndrome after carotid revascularization, carotid web, and young or cryptogenic stroke testing; 96 topics.
+- **Study cards:** 18 added from their abstracts (CHOICE-2, ANGEL-TNK, PEARL, PRISMS, ESCAPE-NA1, CONVINCE, CHANCE-3, SPS3 antiplatelet, REDUCE, FOCUS, AFFINITY, EFFECTS, CHARM, BASIS, EMBOLISE, MAGIC-MT, STEM, SINGLE-AF); 108 in all. AF prevention adds SINGLE-AF as primary prevention only.
+- **Reading aids:** a "What changed" log generated from this CHANGELOG, a sources-checked date on every topic and study, and in-card jumps (Recommendations, At the bedside, Study summaries) on long topics.
+- **Calculators:** CHA₂DS₂-VA, Canadian TIA Score, RACE, LAMS, FAST-ED, Boston criteria v2.0, an AHA 2026 EVT recommendation map (ais-2026-114 to -123) and a DOAC label dose check for AF (U.S. dose tables); 24 worksheets. The empty search row shows the inventory. SMASH-U and a structured mRS interview were not built because their primary definitions could not be verified.
+- **Trials:** eleven reference-only registry profiles (ESTER-DOAC, EVEREST, ORION, ReMEDy2, autologous mitochondria, BLOCK-SAH, HARNESS, REACT-AF, ROXI-INCLINE, STAR, CADASIL cohort); 24 profiles. Registry site listings and a closed-study archive were not added (institution-clean rule; owner removals).
+- **Encounter:** Joint Commission STK measure checklist at discharge with open items flagged in the note; asundexian as an antithrombotic plan with its label checks; the post-thrombolysis neuro-check schedule in handoff, progress and transfer notes; a "Screen this Encounter for trials" link in Decision review.
+- **Currency automation:** a weekly registry check and a monthly literature, retraction and label watch (GitHub Actions) open issues for review; a clinical content-correction issue template.
+- **Tests:** DOM tests for the summary threshold (two sentences stay a paragraph; three become a list of the same three sentences), requested in review of #274.
+
 ## v7.13.0 — 2026-12-10 — Evidence currency and readability (outside the Protocols tab)
 
 Site-wide review outside Protocols (Protocols content, locks and snapshots are unchanged). All 568 PubMed identifiers cited outside Protocols resolved on 2026-12-10, matched their stored titles, and none carries a retraction, expression of concern or update notice. Every number in the 90 study cards was compared with its cited abstracts; the only values not in an abstract were enrollment counts that match the abstracts' arm totals. Calculators and source screens (NIHSS, GCS, ICH score, ABC/2, Cockcroft–Gault, alteplase, tenecteplase label bands, ABCD², CHA₂DS₂-VASc, HAS-BLED, RoPE, PASCAL, PHASES, WFNS, modified Fisher, mTICI, NASCET, ASPECTS, pc-ASPECTS, PHQ-2, STOP-BANG, DAWN, DEFUSE 3 and the DAPT screen) were rechecked against their primary definitions and the stored AHA/ASA 2026 text; no change was needed.

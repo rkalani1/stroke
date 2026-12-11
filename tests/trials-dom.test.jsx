@@ -192,7 +192,8 @@ describe('restored independent Trials workspace', () => {
     await page.getByRole('group', { name: 'Filter studies by status', exact: true }).getByRole('button', { name: /^Not enrolling/ }).click();
     expect(await page.locator('#trials-database-panel article').count()).toBe(0);
     await page.getByRole('button', { name: 'Clear search and filters', exact: true }).click();
-    expect(await page.locator('#trials-database-panel article').count()).toBe(13);
+    // 7.14.0: 13 profiles plus eleven registry references.
+    expect(await page.locator('#trials-database-panel article').count()).toBe(24);
     expect(await page.getByRole('searchbox').evaluate(el => el === document.activeElement)).toBe(true);
     // CAPTIVA and CAPPRICORN-1 (active, not recruiting) were removed on 2026-12-10, so no stored profile is closed.
     await page.getByRole('group', { name: 'Filter studies by status', exact: true }).getByRole('button', { name: /^Not enrolling/ }).click();
@@ -213,7 +214,7 @@ describe('restored independent Trials workspace', () => {
     const cards = page.locator(`[aria-label="${title} study cards"]`);
     expect(await cards.isVisible()).toBe(true);
     expect(await page.getByRole('table', { name: title, exact: true }).count()).toBe(0);
-    expect(await cards.locator('article').count()).toBe(2);
+    expect(await cards.locator('article').count()).toBe(7);
     expect(await cards.innerText()).toContain('STEP');
     expect(await cards.innerText()).toContain('PICASSO');
     expect(await cards.innerText()).toContain('not modeled in the screener');
