@@ -75,7 +75,8 @@ describe('Trials review 2026-10-17', () => {
     const insufficient = page.getByRole('region', { name: 'Insufficient information', exact: true });
     expect(await match.locator('article').count()).toBe(0);
     expect(await match.innerText()).toContain('No study has every modeled criterion met.');
-    expect(await insufficient.locator('article').count()).toBe(5);
+    // TELE-REHAB-2 is not yet open locally (2026-12-11), so it is listed under Later.
+    expect(await insufficient.locator('article').count()).toBe(4);
     expect(await insufficient.locator('article[data-trial="MINUTE"]').innerText()).toMatch(/\d+ modeled facts unknown/);
     expect(await page.getByRole('heading', { name: /possible candidates/i }).count()).toBe(1);
     // Answer every modeled MINUTE fact (FASTEST-2 carried this check until 2026-11-01).
@@ -99,12 +100,12 @@ describe('Trials review 2026-10-17', () => {
     expect(await page.getByRole('status').filter({ hasText: 'potential match' }).innerText()).toMatch(/^1 potential match · \d+ insufficient information · \d+ later · \d+ not met$/);
   }, 30000);
 
-  it('lists the ICH studies under the Database ICH filter (CAPPRICORN-1 removed 2026-12-10)', async () => {
+  it('lists the ICH studies under the Database ICH filter (CAPPRICORN-1 removed 2026-12-10; DISCOVERY not enrolling locally 2026-12-11)', async () => {
     await open();
     await page.getByRole('tab', { name: 'Database', exact: true }).click();
     await page.getByRole('group', { name: 'Filter studies by classification', exact: true }).getByRole('button', { name: 'Hemorrhage (ICH)', exact: true }).click();
     expect(await page.locator('#trials-database-panel article').evaluateAll(cards => cards.map(c => c.dataset.trial))).toEqual(['MINUTE', 'ASPIRE', 'SATURN', 'SCOUTS-3', 'TELE-REHAB-2', 'DISCOVERY']);
     await page.getByRole('group', { name: 'Filter studies by status', exact: true }).getByRole('button', { name: /^Not enrolling/ }).click();
-    expect(await page.locator('#trials-database-panel article').count()).toBe(0);
+    expect(await page.locator('#trials-database-panel article').evaluateAll(cards => cards.map(c => c.dataset.trial))).toEqual(['DISCOVERY']);
   }, 30000);
 });

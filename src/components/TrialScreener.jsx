@@ -14,7 +14,8 @@ const STATUS_TONE = {
   'Recruiting (registry)': 'bg-ok-50 text-ok-800 dark:bg-ok-950 dark:text-ok-200',
   'Recruiting (registry not yet updated)': 'bg-ok-50 text-ok-800 dark:bg-ok-950 dark:text-ok-200',
   'Before study window': 'bg-warn-50 text-warn-800 dark:bg-warn-950 dark:text-warn-200',
-  'Not yet recruiting (registry)': 'bg-info-50 text-info-800 dark:bg-info-950 dark:text-info-200'
+  'Not yet recruiting (registry)': 'bg-info-50 text-info-800 dark:bg-info-950 dark:text-info-200',
+  'Not yet open locally (registry: recruiting)': 'bg-info-50 text-info-800 dark:bg-info-950 dark:text-info-200'
 };
 const STATUS_FILTERS = [['all', 'All statuses'], ['enrolling', 'Recruiting'], ['soon', 'Not yet recruiting'], ['closed', 'Not enrolling']];
 // Cards omit their own check date only when every profile shares the single date stated once for the page.
@@ -39,7 +40,7 @@ function matchesClassification(trial, classification) {
 export function TrialSourceContext({ trial, now = null }) {
   const m = trial.externalMetadata || {};
   const age = registryCheckAgeText(m.verificationDate, now);
-  return <div className="mt-2 text-xs leading-relaxed text-mute" data-trial-source-context={trial.acronym}><p>Registry status at recorded check: {m.registryStatus?.replace(/_/g, ' ').toLowerCase() || 'Not verified'}. Recorded registry check: {m.verificationDate ? <><time dateTime={m.verificationDate}>{m.verificationDate}</time>{age && ` (${age})`}</> : 'Not recorded'}.{m.registryLastUpdatePosted && <> Last update posted, as recorded at that check: {m.registryLastUpdatePosted}; the live record may be newer.</>}{phaseLabel(m) && <> {phaseLabel(m)}.</>}</p><p>Local activation: not confirmed here. Confirm the current registry record and study-team availability; the recorded check does not establish complete eligibility.</p></div>;
+  return <div className="mt-2 text-xs leading-relaxed text-mute" data-trial-source-context={trial.acronym}><p>Registry status at recorded check: {m.registryStatus?.replace(/_/g, ' ').toLowerCase() || 'Not verified'}. Recorded registry check: {m.verificationDate ? <><time dateTime={m.verificationDate}>{m.verificationDate}</time>{age && ` (${age})`}</> : 'Not recorded'}.{m.registryLastUpdatePosted && <> Last update posted, as recorded at that check: {m.registryLastUpdatePosted}; the live record may be newer.</>}{phaseLabel(m) && <> {phaseLabel(m)}.</>}</p><p>{m.localActivationStatus === 'pending' ? <>Local activation: not yet open at the local study-team check of <time dateTime={m.localCheckDate}>{m.localCheckDate}</time>.</> : m.localActivationStatus === 'not_enrolling' ? <>Local enrollment: closed at the local study-team check of <time dateTime={m.localCheckDate}>{m.localCheckDate}</time>.</> : 'Local activation: not confirmed here.'} Confirm the current registry record and study-team availability; the recorded check does not establish complete eligibility.</p></div>;
 }
 
 function TrialDetailsModal({ trial, onClose, now = null }) {

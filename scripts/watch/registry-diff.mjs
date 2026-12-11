@@ -20,10 +20,14 @@ for (const trial of trials) {
   } catch (error) { errors.push(`- ${trial.acronym} (${meta.nct}): ${error.message}`); }
   await new Promise(resolve => setTimeout(resolve, 400));
 }
+const LOCAL_TEXT = { pending: 'not yet open locally', not_enrolling: 'not enrolling locally' };
+const local = trials.filter(trial => LOCAL_TEXT[trial.externalMetadata?.localActivationStatus]).map(trial => `- ${trial.acronym}: ${LOCAL_TEXT[trial.externalMetadata.localActivationStatus]} (checked ${trial.externalMetadata.localCheckDate || 'date not recorded'})`);
 const body = [
   `Registry check of ${trials.length} Trials profiles on ${new Date().toISOString().slice(0, 10)}.`, '',
   rows.length ? ['| Study | Registry | Status | Last update posted |', '|---|---|---|---|', ...rows].join('\n') : 'No status or last-update changes.',
-  ...(errors.length ? ['', 'Could not check:', ...errors] : []), '',
+  ...(errors.length ? ['', 'Could not check:', ...errors] : []),
+  // Local study-team statuses do not come from the registry; list them so they are rechecked with the study team.
+  ...(local.length ? ['', 'Local study-team statuses to recheck with the study team:', ...local] : []), '',
   'A changed record needs its full eligibility text re-read before the profile, its verification date and tests are updated. Registry status is not local activation.'
 ].join('\n');
 fs.writeFileSync(out, body + '\n');

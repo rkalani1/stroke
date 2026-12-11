@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## v7.14.2 — 2026-12-11 — Local study status on the Trials tab
+
+Reflects a local study-team review of the Trials tab (2026-12-11). Registry statuses are unchanged; a dated local status is now shown alongside them, always labelled "locally". Protocols unchanged.
+
+- **Not yet open locally:** INTERCEPT and TELE-REHAB-2 are recruiting on the registry but not yet open at this site. They now read "Not yet open locally (registry: recruiting)" and are listed under Later, not as candidates.
+- **Not enrolling locally:** DISCOVERY stays in Database for reference but leaves the criteria tables and reads "Not enrolling locally (registry: recruiting)".
+- **Not yet profiled:** the page names the MOCHA, NEXUS and Subtypes ischemic stroke imaging studies and other local imaging studies, which have no stored profile yet; ask the stroke research coordinator.
+- **Copied summary and tables:** the summary's status note names the "locally" marking when a listed study carries it; tables and the source line give the local check date.
+- **Weekly registry check:** the report also lists each local status and its check date, to recheck with the study team.
+
 ## v7.14.1 — 2026-12-10 — Verification pass on the 7.14.0 additions
 
 Every 7.14.0 addition was re-checked against its primary source (see the verification section of docs/evidence-ledger-2026-12-10.md). No number was wrong. Protocols unchanged.

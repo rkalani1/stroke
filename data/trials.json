@@ -2,8 +2,8 @@
   "_meta": {
     "endpoint": "trials",
     "schemaVersion": "2.0.0",
-    "appVersion": "7.14.1",
-    "checksum": "sha256:02a6d42dcd6bdb9871cdda612f9e30d4",
+    "appVersion": "7.14.2",
+    "checksum": "sha256:048df7cc597537ac228bb39e6f93cb99",
     "count": 24,
     "source": "Trial screener and table summaries with per-profile registry check dates",
     "license": "Synthetic educational reference content for qualified review. No warranty.",
@@ -735,12 +735,13 @@
         "acronym": "INTERCEPT",
         "exactFullStudyName": "Carotid Implants for PreveNtion of STrokE ReCurrEnce from Large Vessel Occlusion in Atrial Fibrillation Patients Treated with Oral Anticoagulation",
         "sourceHypothesisText": "To assess the efficacy and safety of bilateral carotid filters as an adjunct to OAC in AF patients who suffered an ischemic stroke in the previous year.",
-        "status": "enrolling",
+        "status": "soon",
         "sourceCompletenessStatus": "first_pass",
         "sourceGaps": [
           "First-pass ClinicalTrials.gov summary: not all registry criteria, protocol details, local activation requirements, or consent rules are encoded in this screening summary.",
           "CT.gov requires planned VKA/DOAC use for the trial duration, SAPT plus OAC tolerability, and detailed bilateral carotid anatomy criteria not fully encoded here.",
-          "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-08-19 (recorded 2026-12-10). This is the overall study status; local site activation, recruitment availability, and consent requirements have not been verified."
+          "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-08-19 (recorded 2026-12-10). This is the overall study status, not local availability.",
+          "Local study-team check 2026-12-11: not yet open at this site (activation in progress), although the registry lists the study as recruiting. Shown as not yet open until the local team confirms activation."
         ],
         "timeCategory": "subacute_chronic",
         "enrollmentWindowText": "< 6 weeks (any OAC status) or 6–52 weeks if on OAC at index stroke",
@@ -750,9 +751,10 @@
           "verificationDate": "2026-12-10",
           "registryStatus": "RECRUITING",
           "registryLastUpdatePosted": "2026-08-19",
-          "localActivationStatus": "not_assessed",
+          "localActivationStatus": "pending",
           "phase": "NA",
-          "studyType": "INTERVENTIONAL"
+          "studyType": "INTERVENTIONAL",
+          "localCheckDate": "2026-12-11"
         },
         "conciseBedsideSummary": "Bilateral carotid filters added to OAC in clinical AF after an imaging-positive ischemic stroke <6 weeks ago, or 6–52 weeks ago if already on OAC at the index stroke.",
         "pathway": "Consult Stroke Research Coordinator / Stroke Neurology",
@@ -1547,13 +1549,14 @@
         "acronym": "TELE-REHAB-2",
         "exactFullStudyName": "Telerehabilitation in the home after stroke",
         "sourceHypothesisText": "Adding a 6-week course of intensive Telerehabilitation to usual care after stroke results in superior functional outcomes compared to usual care alone.",
-        "status": "enrolling",
+        "status": "soon",
         "sourceCompletenessStatus": "first_pass",
         "sourceGaps": [
           "First-pass ClinicalTrials.gov summary: not all registry criteria, protocol details, local activation requirements, or consent rules are encoded in this screening summary.",
           "CT.gov requires ARAT 14-44, Box & Block affected arm >=1 block/60 seconds, ability to perform 3 exercise examples, and self-signed consent/behavioral contract, and lists depression, cognition, communication, spasticity, vision, language, travel-distance, MRI and isolation exclusions; these are listed for confirmation, not modeled.",
-          "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-12-09 (recorded 2026-12-10). Eligibility re-read 2026-12-10, unchanged. This is the overall study status; local site activation, recruitment availability, and consent requirements have not been verified.",
-          "The registry record read 2026-10-31 (last update posted 2026-10-26) lists wider eligibility than the version recorded at the 2026-10-21 check (last update posted 2026-10-09: age 18-80, onset 120±30 days prior to randomization, ARAT 18-44): age 18-85, onset 90-270 days prior to randomization and ARAT 14-44. The detailed description gives 6-8 weeks of therapy in one sentence and 6 weeks elsewhere. Version history was not accessible, so when each field changed is unverified; confirm the active protocol version with the study team."
+          "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-12-09 (recorded 2026-12-10). Eligibility re-read 2026-12-10, unchanged. This is the overall study status, not local availability.",
+          "The registry record read 2026-10-31 (last update posted 2026-10-26) lists wider eligibility than the version recorded at the 2026-10-21 check (last update posted 2026-10-09: age 18-80, onset 120±30 days prior to randomization, ARAT 18-44): age 18-85, onset 90-270 days prior to randomization and ARAT 14-44. The detailed description gives 6-8 weeks of therapy in one sentence and 6 weeks elsewhere. Version history was not accessible, so when each field changed is unverified; confirm the active protocol version with the study team.",
+          "Local study-team check 2026-12-11: not yet open at this site (activation in progress), although the registry lists the study as recruiting. Shown as not yet open until the local team confirms activation."
         ],
         "timeCategory": "subacute_chronic",
         "enrollmentWindowText": "90–270 days",
@@ -1563,10 +1566,11 @@
           "verificationDate": "2026-12-10",
           "registryStatus": "RECRUITING",
           "registryLastUpdatePosted": "2026-12-09",
-          "localActivationStatus": "not_assessed",
+          "localActivationStatus": "pending",
           "phase": "NA",
           "studyType": "INTERVENTIONAL",
-          "registryAcronym": "TR-2"
+          "registryAcronym": "TR-2",
+          "localCheckDate": "2026-12-11"
         },
         "conciseBedsideSummary": "6-week course of intensive home arm telerehabilitation in patients aged 18–85, 90–270 days after ischemic stroke or ICH.",
         "pathway": "Consult Rehab Research Coordinator",
@@ -1692,7 +1696,7 @@
         "acronym": "DISCOVERY",
         "exactFullStudyName": "Determinants of Incident Stroke Cognitive Outcomes and Vascular Effects on RecoverY",
         "sourceHypothesisText": "Prospective multicenter observational cohort studying post-stroke cognitive impairment and dementia after acute ischemic stroke, primary intracerebral hemorrhage or aneurysmal subarachnoid hemorrhage. Baseline assessments and blood collection are followed by cognitive and functional follow-up; Tier 2 adds MRI and additional assessments/blood collection, and Tier 3 adds amyloid- and tau-PET/CT.",
-        "status": "enrolling",
+        "status": "closed",
         "referenceOnly": true,
         "databaseClassifications": [
           "ischemic",
@@ -1702,8 +1706,9 @@
         "sourceGaps": [
           "First-pass ClinicalTrials.gov summary: not all registry criteria, protocol details, local activation requirements, or consent rules are encoded in this screening summary.",
           "Criteria-table and Database reference only: this observational study is not modeled in the screener. Confirm all core criteria, the applicable tier-specific criteria, the co-enrollment policy and local study-team availability before referral.",
-          "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-09-14 (recorded 2026-12-10). This is the overall study status; local site activation, recruitment availability and consent requirements have not been verified.",
-          "The registry also includes aneurysmal subarachnoid hemorrhage (aSAH). This app currently has ischemic-stroke and ICH study categories only; the reference does not add automatic aSAH screening."
+          "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-09-14 (recorded 2026-12-10). This is the overall study status, not local availability.",
+          "The registry also includes aneurysmal subarachnoid hemorrhage (aSAH). This app currently has ischemic-stroke and ICH study categories only; the reference does not add automatic aSAH screening.",
+          "Local study-team check 2026-12-11: no longer enrolling at this site, although the registry still lists the study as recruiting. Kept in Database for reference."
         ],
         "timeCategory": "acute_subacute",
         "enrollmentWindowText": "Baseline visit within 6 weeks of stroke onset",
@@ -1713,10 +1718,11 @@
           "verificationDate": "2026-12-10",
           "registryStatus": "RECRUITING",
           "registryLastUpdatePosted": "2026-09-14",
-          "localActivationStatus": "not_assessed",
+          "localActivationStatus": "not_enrolling",
           "phase": "NA",
           "studyType": "OBSERVATIONAL",
-          "registryAcronym": "DISCOVERY"
+          "registryAcronym": "DISCOVERY",
+          "localCheckDate": "2026-12-11"
         },
         "conciseBedsideSummary": "Observational study of cognitive recovery and dementia after AIS, primary ICH or aneurysmal SAH. Age ≥18, baseline within 6 weeks, no pre-stroke dementia; self or proxy consent and pre-stroke English/Spanish fluency. Additional MRI and PET/CT tiers have separate exclusions; not screened automatically.",
         "pathway": "Consult Stroke Research Coordinator / Stroke Neurology",
@@ -2324,6 +2330,8 @@
             "href": "https://clinicaltrials.gov/study/NCT06289985",
             "status": "enrolling",
             "registryStatus": "RECRUITING",
+            "localActivationStatus": "not_assessed",
+            "localCheckDate": null,
             "referenceOnly": false,
             "summary": "EVT vs medical management for NIHSS 0–5 with ICA/M1 occlusion, or NIHSS ≥8 with non-dominant/co-dominant M2 or M3 occlusion, ≤24 h. Excludes dominant M2.",
             "eligibility": [
@@ -2362,6 +2370,8 @@
             "href": "https://clinicaltrials.gov/study/NCT05611242",
             "status": "enrolling",
             "registryStatus": "RECRUITING",
+            "localActivationStatus": "not_assessed",
+            "localCheckDate": null,
             "referenceOnly": true,
             "summary": "Acute carotid stenting vs non-stenting approach during EVT for tandem/proximal ICA 70–100% lesions; age 18–79, NIHSS ≥4, ≤16 h, ASPECTS ≥7, IVT-ineligible or failed.",
             "eligibility": [
@@ -2393,6 +2403,8 @@
             "href": "https://clinicaltrials.gov/study/NCT07621796",
             "status": "soon",
             "registryStatus": "NOT_YET_RECRUITING",
+            "localActivationStatus": "not_assessed",
+            "localCheckDate": null,
             "referenceOnly": true,
             "summary": "IV tenecteplase vs placebo (1:1) for disabling ischemic stroke within 4.5 h after a DOAC dose within 48 h; ASPECTS ≥6; no planned EVT within 30 min of study drug.",
             "eligibility": [
@@ -2422,6 +2434,8 @@
             "href": "https://clinicaltrials.gov/study/NCT07356284",
             "status": "enrolling",
             "registryStatus": "RECRUITING",
+            "localActivationStatus": "not_assessed",
+            "localCheckDate": null,
             "referenceOnly": true,
             "summary": "Rescue stenting vs no stenting after thrombectomy for ICA/M1/proximal M2 occlusion with 70–99% residual stenosis; age 18–80, NIHSS ≥6, ASPECTS ≥6, pre-mRS 0–2; no AF.",
             "eligibility": [
@@ -2450,6 +2464,8 @@
             "href": "https://clinicaltrials.gov/study/NCT06990867",
             "status": "enrolling",
             "registryStatus": "RECRUITING",
+            "localActivationStatus": "not_assessed",
+            "localCheckDate": null,
             "referenceOnly": true,
             "summary": "JX10 vs placebo at 4.5–24 h for ICA, MCA (M1/M2/distal), ACA or PCA occlusion with salvageable tissue; age 18–90, NIHSS ≥5; no large core.",
             "eligibility": [
@@ -2478,6 +2494,8 @@
             "href": "https://clinicaltrials.gov/study/NCT05065216",
             "status": "enrolling",
             "registryStatus": "RECRUITING",
+            "localActivationStatus": "not_assessed",
+            "localCheckDate": null,
             "referenceOnly": true,
             "summary": "Rinvecalinase alfa vs placebo within 24 h for NIHSS 5–15 without LVO or thrombectomy; age 18–90, pre-mRS 0–1; after thrombolysis only with a persistent deficit ≥6 h later.",
             "eligibility": [
@@ -2506,6 +2524,8 @@
             "href": "https://clinicaltrials.gov/study/NCT04998357",
             "status": "enrolling",
             "registryStatus": "RECRUITING",
+            "localActivationStatus": "not_assessed",
+            "localCheckDate": null,
             "referenceOnly": true,
             "summary": "Safety study (target 20): autologous mitochondria infused intra-arterially during standard-of-care thrombectomy for LVO or angioplasty for post-aSAH vasospasm; age 18–85.",
             "eligibility": [
@@ -2542,6 +2562,8 @@
             "href": "https://clinicaltrials.gov/study/NCT05338697",
             "status": "enrolling",
             "registryStatus": "RECRUITING",
+            "localActivationStatus": "not_assessed",
+            "localCheckDate": null,
             "referenceOnly": false,
             "summary": "TMS and MRI predictors of upper extremity recovery. Requires consent within 24–96 h of stroke onset or last known well.",
             "eligibility": [
@@ -2582,6 +2604,8 @@
             "href": "https://clinicaltrials.gov/study/NCT05911568",
             "status": "enrolling",
             "registryStatus": "RECRUITING",
+            "localActivationStatus": "not_assessed",
+            "localCheckDate": null,
             "referenceOnly": false,
             "summary": "Cohort study comparing EVT with medical management in LVO-AIS with pre-stroke mRS 3–4.",
             "eligibility": [
@@ -2612,6 +2636,8 @@
             "href": "https://clinicaltrials.gov/study/NCT06722755",
             "status": "enrolling",
             "registryStatus": "RECRUITING",
+            "localActivationStatus": "not_assessed",
+            "localCheckDate": null,
             "referenceOnly": false,
             "summary": "Ischemic stroke or ICH ≤30 days, at inpatient rehabilitation admission: tests for obstructive sleep apnea (OSA), then randomizes those with OSA to intensive vs standard CPAP support. Known OSA is not required; positive airway pressure use within 14 days before the stroke excludes.",
             "eligibility": [
@@ -2639,46 +2665,13 @@
             ]
           },
           {
-            "acronym": "DISCOVERY",
-            "nct": "NCT04916210",
-            "href": "https://clinicaltrials.gov/study/NCT04916210",
-            "status": "enrolling",
-            "registryStatus": "RECRUITING",
-            "referenceOnly": true,
-            "summary": "Observational study of cognitive recovery and dementia after AIS, primary ICH or aneurysmal SAH. Age ≥18, baseline within 6 weeks, no pre-stroke dementia; self or proxy consent and pre-stroke English/Spanish fluency. Additional MRI and PET/CT tiers have separate exclusions; not screened automatically.",
-            "eligibility": [
-              "Age ≥18 years",
-              "Admitted to the enrolling clinical performance site (CPS) hospital with a diagnosis of acute ischemic stroke (AIS), intracerebral hemorrhage (ICH), or aneurysmal subarachnoid hemorrhage (aSAH)",
-              "Radiographic confirmatory evidence of: (1) AIS (based on a focal area of restricted diffusion on MRI), (2) non-traumatic primary ICH (based on evidence of acute parenchymal hemorrhage on CT or brain MRI) or (3) non-traumatic acute aSAH (based on evidence of subarachnoid hemorrhage on CT or MRI and evidence of aneurysm on CT angiography, MR angiography, or conventional catheter-based angiography)",
-              "Able to complete baseline visit in person or by phone within 6 weeks of stroke onset",
-              "Able to provide informed consent by self or proxy",
-              "Fluent in English or Spanish prior to stroke onset"
-            ],
-            "exclusions": [
-              "Documented history of pre-stroke dementia or fails dementia pre-screen",
-              "Concurrently enrolled into a study that is not approved under the DISCOVERY Co-Enrollment Policy",
-              "Unable to complete study protocol (advanced directives such as comfort measures only, or inability to complete the study due to severe medical/behavioral co-morbidities), as determined by physician investigator during screening process",
-              "Additional exclusion for Tier 2 participants: Contraindication to MRI: presence of electrically, magnetically, or mechanically activated implants (such as cardiac pacemakers, cochlear implants, implanted pumps); or metallic clips in the brain",
-              "Additional exclusion for Tier 3 participants: Age <50 years",
-              "Additional exclusion for Tier 3 participants: Biologically female individuals who are pregnant or seeking to become pregnant",
-              "Additional exclusion for Tier 3 participants: Known to have one of the following genetic conditions which can increase the risk of developing cancer: Cowden disease, Lynch syndrome, hypogammaglobulinemia, Wiskott-Aldrich syndrome, Down's syndrome."
-            ],
-            "sourceDate": "2026-12-10",
-            "phase": "NA",
-            "studyType": "OBSERVATIONAL",
-            "sourceGaps": [
-              "First-pass ClinicalTrials.gov summary: not all registry criteria, protocol details, local activation requirements, or consent rules are encoded in this screening summary.",
-              "Criteria-table and Database reference only: this observational study is not modeled in the screener. Confirm all core criteria, the applicable tier-specific criteria, the co-enrollment policy and local study-team availability before referral.",
-              "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-09-14 (recorded 2026-12-10). This is the overall study status; local site activation, recruitment availability and consent requirements have not been verified.",
-              "The registry also includes aneurysmal subarachnoid hemorrhage (aSAH). This app currently has ischemic-stroke and ICH study categories only; the reference does not add automatic aSAH screening."
-            ]
-          },
-          {
             "acronym": "CLARITY",
             "nct": "NCT07174414",
             "href": "https://clinicaltrials.gov/study/NCT07174414",
             "status": "enrolling",
             "registryStatus": "RECRUITING",
+            "localActivationStatus": "not_assessed",
+            "localCheckDate": null,
             "referenceOnly": false,
             "summary": "Phase 3 trial of cilostazol vs placebo added to single or dual antithrombotic therapy (aspirin, clopidogrel and/or ticagrelor) after ischemic stroke or high-risk TIA (ABCD2 ≥6) within 180 days, with ≥2 listed risk factors. Excludes atrial fibrillation, mechanical heart valve or LVAD.",
             "eligibility": [
@@ -2721,8 +2714,10 @@
             "acronym": "INTERCEPT",
             "nct": "NCT05723926",
             "href": "https://clinicaltrials.gov/study/NCT05723926",
-            "status": "enrolling",
+            "status": "soon",
             "registryStatus": "RECRUITING",
+            "localActivationStatus": "pending",
+            "localCheckDate": "2026-12-11",
             "referenceOnly": false,
             "summary": "Bilateral carotid filters added to OAC in clinical AF after an imaging-positive ischemic stroke <6 weeks ago, or 6–52 weeks ago if already on OAC at the index stroke.",
             "eligibility": [
@@ -2754,7 +2749,8 @@
             "sourceGaps": [
               "First-pass ClinicalTrials.gov summary: not all registry criteria, protocol details, local activation requirements, or consent rules are encoded in this screening summary.",
               "CT.gov requires planned VKA/DOAC use for the trial duration, SAPT plus OAC tolerability, and detailed bilateral carotid anatomy criteria not fully encoded here.",
-              "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-08-19 (recorded 2026-12-10). This is the overall study status; local site activation, recruitment availability, and consent requirements have not been verified."
+              "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-08-19 (recorded 2026-12-10). This is the overall study status, not local availability.",
+              "Local study-team check 2026-12-11: not yet open at this site (activation in progress), although the registry lists the study as recruiting. Shown as not yet open until the local team confirms activation."
             ]
           }
         ]
@@ -2771,6 +2767,8 @@
             "href": "https://clinicaltrials.gov/study/NCT07174414",
             "status": "enrolling",
             "registryStatus": "RECRUITING",
+            "localActivationStatus": "not_assessed",
+            "localCheckDate": null,
             "referenceOnly": false,
             "summary": "Phase 3 trial of cilostazol vs placebo added to single or dual antithrombotic therapy (aspirin, clopidogrel and/or ticagrelor) after ischemic stroke or high-risk TIA (ABCD2 ≥6) within 180 days, with ≥2 listed risk factors. Excludes atrial fibrillation, mechanical heart valve or LVAD.",
             "eligibility": [
@@ -2810,46 +2808,13 @@
             ]
           },
           {
-            "acronym": "DISCOVERY",
-            "nct": "NCT04916210",
-            "href": "https://clinicaltrials.gov/study/NCT04916210",
-            "status": "enrolling",
-            "registryStatus": "RECRUITING",
-            "referenceOnly": true,
-            "summary": "Observational study of cognitive recovery and dementia after AIS, primary ICH or aneurysmal SAH. Age ≥18, baseline within 6 weeks, no pre-stroke dementia; self or proxy consent and pre-stroke English/Spanish fluency. Additional MRI and PET/CT tiers have separate exclusions; not screened automatically.",
-            "eligibility": [
-              "Age ≥18 years",
-              "Admitted to the enrolling clinical performance site (CPS) hospital with a diagnosis of acute ischemic stroke (AIS), intracerebral hemorrhage (ICH), or aneurysmal subarachnoid hemorrhage (aSAH)",
-              "Radiographic confirmatory evidence of: (1) AIS (based on a focal area of restricted diffusion on MRI), (2) non-traumatic primary ICH (based on evidence of acute parenchymal hemorrhage on CT or brain MRI) or (3) non-traumatic acute aSAH (based on evidence of subarachnoid hemorrhage on CT or MRI and evidence of aneurysm on CT angiography, MR angiography, or conventional catheter-based angiography)",
-              "Able to complete baseline visit in person or by phone within 6 weeks of stroke onset",
-              "Able to provide informed consent by self or proxy",
-              "Fluent in English or Spanish prior to stroke onset"
-            ],
-            "exclusions": [
-              "Documented history of pre-stroke dementia or fails dementia pre-screen",
-              "Concurrently enrolled into a study that is not approved under the DISCOVERY Co-Enrollment Policy",
-              "Unable to complete study protocol (advanced directives such as comfort measures only, or inability to complete the study due to severe medical/behavioral co-morbidities), as determined by physician investigator during screening process",
-              "Additional exclusion for Tier 2 participants: Contraindication to MRI: presence of electrically, magnetically, or mechanically activated implants (such as cardiac pacemakers, cochlear implants, implanted pumps); or metallic clips in the brain",
-              "Additional exclusion for Tier 3 participants: Age <50 years",
-              "Additional exclusion for Tier 3 participants: Biologically female individuals who are pregnant or seeking to become pregnant",
-              "Additional exclusion for Tier 3 participants: Known to have one of the following genetic conditions which can increase the risk of developing cancer: Cowden disease, Lynch syndrome, hypogammaglobulinemia, Wiskott-Aldrich syndrome, Down's syndrome."
-            ],
-            "sourceDate": "2026-12-10",
-            "phase": "NA",
-            "studyType": "OBSERVATIONAL",
-            "sourceGaps": [
-              "First-pass ClinicalTrials.gov summary: not all registry criteria, protocol details, local activation requirements, or consent rules are encoded in this screening summary.",
-              "Criteria-table and Database reference only: this observational study is not modeled in the screener. Confirm all core criteria, the applicable tier-specific criteria, the co-enrollment policy and local study-team availability before referral.",
-              "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-09-14 (recorded 2026-12-10). This is the overall study status; local site activation, recruitment availability and consent requirements have not been verified.",
-              "The registry also includes aneurysmal subarachnoid hemorrhage (aSAH). This app currently has ischemic-stroke and ICH study categories only; the reference does not add automatic aSAH screening."
-            ]
-          },
-          {
             "acronym": "TELE-REHAB-2",
             "nct": "NCT06682429",
             "href": "https://clinicaltrials.gov/study/NCT06682429",
-            "status": "enrolling",
+            "status": "soon",
             "registryStatus": "RECRUITING",
+            "localActivationStatus": "pending",
+            "localCheckDate": "2026-12-11",
             "referenceOnly": false,
             "summary": "6-week course of intensive home arm telerehabilitation in patients aged 18–85, 90–270 days after ischemic stroke or ICH.",
             "eligibility": [
@@ -2874,8 +2839,9 @@
             "sourceGaps": [
               "First-pass ClinicalTrials.gov summary: not all registry criteria, protocol details, local activation requirements, or consent rules are encoded in this screening summary.",
               "CT.gov requires ARAT 14-44, Box & Block affected arm >=1 block/60 seconds, ability to perform 3 exercise examples, and self-signed consent/behavioral contract, and lists depression, cognition, communication, spasticity, vision, language, travel-distance, MRI and isolation exclusions; these are listed for confirmation, not modeled.",
-              "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-12-09 (recorded 2026-12-10). Eligibility re-read 2026-12-10, unchanged. This is the overall study status; local site activation, recruitment availability, and consent requirements have not been verified.",
-              "The registry record read 2026-10-31 (last update posted 2026-10-26) lists wider eligibility than the version recorded at the 2026-10-21 check (last update posted 2026-10-09: age 18-80, onset 120±30 days prior to randomization, ARAT 18-44): age 18-85, onset 90-270 days prior to randomization and ARAT 14-44. The detailed description gives 6-8 weeks of therapy in one sentence and 6 weeks elsewhere. Version history was not accessible, so when each field changed is unverified; confirm the active protocol version with the study team."
+              "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-12-09 (recorded 2026-12-10). Eligibility re-read 2026-12-10, unchanged. This is the overall study status, not local availability.",
+              "The registry record read 2026-10-31 (last update posted 2026-10-26) lists wider eligibility than the version recorded at the 2026-10-21 check (last update posted 2026-10-09: age 18-80, onset 120±30 days prior to randomization, ARAT 18-44): age 18-85, onset 90-270 days prior to randomization and ARAT 14-44. The detailed description gives 6-8 weeks of therapy in one sentence and 6 weeks elsewhere. Version history was not accessible, so when each field changed is unverified; confirm the active protocol version with the study team.",
+              "Local study-team check 2026-12-11: not yet open at this site (activation in progress), although the registry lists the study as recruiting. Shown as not yet open until the local team confirms activation."
             ]
           },
           {
@@ -2884,6 +2850,8 @@
             "href": "https://clinicaltrials.gov/study/NCT06506279",
             "status": "enrolling",
             "registryStatus": "RECRUITING",
+            "localActivationStatus": "not_assessed",
+            "localCheckDate": null,
             "referenceOnly": false,
             "summary": "Invasive cortical stimulation in chronic stroke patients (stroke ≥6 months prior, post-stroke mRS 3–4, available for 54 weeks).",
             "eligibility": [
@@ -2914,8 +2882,10 @@
             "acronym": "INTERCEPT",
             "nct": "NCT05723926",
             "href": "https://clinicaltrials.gov/study/NCT05723926",
-            "status": "enrolling",
+            "status": "soon",
             "registryStatus": "RECRUITING",
+            "localActivationStatus": "pending",
+            "localCheckDate": "2026-12-11",
             "referenceOnly": false,
             "summary": "Bilateral carotid filters added to OAC in clinical AF after an imaging-positive ischemic stroke <6 weeks ago, or 6–52 weeks ago if already on OAC at the index stroke.",
             "eligibility": [
@@ -2947,7 +2917,8 @@
             "sourceGaps": [
               "First-pass ClinicalTrials.gov summary: not all registry criteria, protocol details, local activation requirements, or consent rules are encoded in this screening summary.",
               "CT.gov requires planned VKA/DOAC use for the trial duration, SAPT plus OAC tolerability, and detailed bilateral carotid anatomy criteria not fully encoded here.",
-              "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-08-19 (recorded 2026-12-10). This is the overall study status; local site activation, recruitment availability, and consent requirements have not been verified."
+              "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-08-19 (recorded 2026-12-10). This is the overall study status, not local availability.",
+              "Local study-team check 2026-12-11: not yet open at this site (activation in progress), although the registry lists the study as recruiting. Shown as not yet open until the local team confirms activation."
             ]
           },
           {
@@ -2956,6 +2927,8 @@
             "href": "https://clinicaltrials.gov/study/NCT05591196",
             "status": "enrolling",
             "registryStatus": "RECRUITING",
+            "localActivationStatus": "not_assessed",
+            "localCheckDate": null,
             "referenceOnly": true,
             "summary": "Transcutaneous cervical spinal cord stimulation plus activity-based rehab vs rehab alone for moderate arm weakness ≥6 months after a single ischemic stroke; age 21–80; English speaking.",
             "eligibility": [
@@ -2992,6 +2965,8 @@
             "href": "https://clinicaltrials.gov/study/NCT07260916",
             "status": "enrolling",
             "registryStatus": "RECRUITING",
+            "localActivationStatus": "not_assessed",
+            "localCheckDate": null,
             "referenceOnly": false,
             "summary": "Ultra-early SCUBA endoscopic evacuation for basal-ganglia hemorrhage ≥20 mL by ABC/2, randomized within 16 h of LKW.",
             "eligibility": [
@@ -3039,6 +3014,8 @@
             "href": "https://clinicaltrials.gov/study/NCT03936361",
             "status": "enrolling",
             "registryStatus": "RECRUITING",
+            "localActivationStatus": "not_assessed",
+            "localCheckDate": null,
             "referenceOnly": false,
             "summary": "Statin continuation vs discontinuation after spontaneous lobar ICH (within 7 days) in patients taking a statin at onset.",
             "eligibility": [
@@ -3084,6 +3061,8 @@
             "href": "https://clinicaltrials.gov/study/NCT03936361",
             "status": "enrolling",
             "registryStatus": "RECRUITING",
+            "localActivationStatus": "not_assessed",
+            "localCheckDate": null,
             "referenceOnly": false,
             "summary": "Statin continuation vs discontinuation after spontaneous lobar ICH (within 7 days) in patients taking a statin at onset.",
             "eligibility": [
@@ -3121,6 +3100,8 @@
             "href": "https://clinicaltrials.gov/study/NCT06722755",
             "status": "enrolling",
             "registryStatus": "RECRUITING",
+            "localActivationStatus": "not_assessed",
+            "localCheckDate": null,
             "referenceOnly": false,
             "summary": "Ischemic stroke or ICH ≤30 days, at inpatient rehabilitation admission: tests for obstructive sleep apnea (OSA), then randomizes those with OSA to intensive vs standard CPAP support. Known OSA is not required; positive airway pressure use within 14 days before the stroke excludes.",
             "eligibility": [
@@ -3148,46 +3129,13 @@
             ]
           },
           {
-            "acronym": "DISCOVERY",
-            "nct": "NCT04916210",
-            "href": "https://clinicaltrials.gov/study/NCT04916210",
-            "status": "enrolling",
-            "registryStatus": "RECRUITING",
-            "referenceOnly": true,
-            "summary": "Observational study of cognitive recovery and dementia after AIS, primary ICH or aneurysmal SAH. Age ≥18, baseline within 6 weeks, no pre-stroke dementia; self or proxy consent and pre-stroke English/Spanish fluency. Additional MRI and PET/CT tiers have separate exclusions; not screened automatically.",
-            "eligibility": [
-              "Age ≥18 years",
-              "Admitted to the enrolling clinical performance site (CPS) hospital with a diagnosis of acute ischemic stroke (AIS), intracerebral hemorrhage (ICH), or aneurysmal subarachnoid hemorrhage (aSAH)",
-              "Radiographic confirmatory evidence of: (1) AIS (based on a focal area of restricted diffusion on MRI), (2) non-traumatic primary ICH (based on evidence of acute parenchymal hemorrhage on CT or brain MRI) or (3) non-traumatic acute aSAH (based on evidence of subarachnoid hemorrhage on CT or MRI and evidence of aneurysm on CT angiography, MR angiography, or conventional catheter-based angiography)",
-              "Able to complete baseline visit in person or by phone within 6 weeks of stroke onset",
-              "Able to provide informed consent by self or proxy",
-              "Fluent in English or Spanish prior to stroke onset"
-            ],
-            "exclusions": [
-              "Documented history of pre-stroke dementia or fails dementia pre-screen",
-              "Concurrently enrolled into a study that is not approved under the DISCOVERY Co-Enrollment Policy",
-              "Unable to complete study protocol (advanced directives such as comfort measures only, or inability to complete the study due to severe medical/behavioral co-morbidities), as determined by physician investigator during screening process",
-              "Additional exclusion for Tier 2 participants: Contraindication to MRI: presence of electrically, magnetically, or mechanically activated implants (such as cardiac pacemakers, cochlear implants, implanted pumps); or metallic clips in the brain",
-              "Additional exclusion for Tier 3 participants: Age <50 years",
-              "Additional exclusion for Tier 3 participants: Biologically female individuals who are pregnant or seeking to become pregnant",
-              "Additional exclusion for Tier 3 participants: Known to have one of the following genetic conditions which can increase the risk of developing cancer: Cowden disease, Lynch syndrome, hypogammaglobulinemia, Wiskott-Aldrich syndrome, Down's syndrome."
-            ],
-            "sourceDate": "2026-12-10",
-            "phase": "NA",
-            "studyType": "OBSERVATIONAL",
-            "sourceGaps": [
-              "First-pass ClinicalTrials.gov summary: not all registry criteria, protocol details, local activation requirements, or consent rules are encoded in this screening summary.",
-              "Criteria-table and Database reference only: this observational study is not modeled in the screener. Confirm all core criteria, the applicable tier-specific criteria, the co-enrollment policy and local study-team availability before referral.",
-              "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-09-14 (recorded 2026-12-10). This is the overall study status; local site activation, recruitment availability and consent requirements have not been verified.",
-              "The registry also includes aneurysmal subarachnoid hemorrhage (aSAH). This app currently has ischemic-stroke and ICH study categories only; the reference does not add automatic aSAH screening."
-            ]
-          },
-          {
             "acronym": "ASPIRE",
             "nct": "NCT03907046",
             "href": "https://clinicaltrials.gov/study/NCT03907046",
             "status": "enrolling",
             "registryStatus": "RECRUITING",
+            "localActivationStatus": "not_assessed",
+            "localCheckDate": null,
             "referenceOnly": false,
             "summary": "Apixaban vs aspirin in patients with recent ICH (randomized 14–180 days after onset) and non-valvular atrial fibrillation or flutter.",
             "eligibility": [
@@ -3224,6 +3172,8 @@
             "href": "https://clinicaltrials.gov/study/NCT03907046",
             "status": "enrolling",
             "registryStatus": "RECRUITING",
+            "localActivationStatus": "not_assessed",
+            "localCheckDate": null,
             "referenceOnly": false,
             "summary": "Apixaban vs aspirin in patients with recent ICH (randomized 14–180 days after onset) and non-valvular atrial fibrillation or flutter.",
             "eligibility": [
@@ -3247,46 +3197,13 @@
             ]
           },
           {
-            "acronym": "DISCOVERY",
-            "nct": "NCT04916210",
-            "href": "https://clinicaltrials.gov/study/NCT04916210",
-            "status": "enrolling",
-            "registryStatus": "RECRUITING",
-            "referenceOnly": true,
-            "summary": "Observational study of cognitive recovery and dementia after AIS, primary ICH or aneurysmal SAH. Age ≥18, baseline within 6 weeks, no pre-stroke dementia; self or proxy consent and pre-stroke English/Spanish fluency. Additional MRI and PET/CT tiers have separate exclusions; not screened automatically.",
-            "eligibility": [
-              "Age ≥18 years",
-              "Admitted to the enrolling clinical performance site (CPS) hospital with a diagnosis of acute ischemic stroke (AIS), intracerebral hemorrhage (ICH), or aneurysmal subarachnoid hemorrhage (aSAH)",
-              "Radiographic confirmatory evidence of: (1) AIS (based on a focal area of restricted diffusion on MRI), (2) non-traumatic primary ICH (based on evidence of acute parenchymal hemorrhage on CT or brain MRI) or (3) non-traumatic acute aSAH (based on evidence of subarachnoid hemorrhage on CT or MRI and evidence of aneurysm on CT angiography, MR angiography, or conventional catheter-based angiography)",
-              "Able to complete baseline visit in person or by phone within 6 weeks of stroke onset",
-              "Able to provide informed consent by self or proxy",
-              "Fluent in English or Spanish prior to stroke onset"
-            ],
-            "exclusions": [
-              "Documented history of pre-stroke dementia or fails dementia pre-screen",
-              "Concurrently enrolled into a study that is not approved under the DISCOVERY Co-Enrollment Policy",
-              "Unable to complete study protocol (advanced directives such as comfort measures only, or inability to complete the study due to severe medical/behavioral co-morbidities), as determined by physician investigator during screening process",
-              "Additional exclusion for Tier 2 participants: Contraindication to MRI: presence of electrically, magnetically, or mechanically activated implants (such as cardiac pacemakers, cochlear implants, implanted pumps); or metallic clips in the brain",
-              "Additional exclusion for Tier 3 participants: Age <50 years",
-              "Additional exclusion for Tier 3 participants: Biologically female individuals who are pregnant or seeking to become pregnant",
-              "Additional exclusion for Tier 3 participants: Known to have one of the following genetic conditions which can increase the risk of developing cancer: Cowden disease, Lynch syndrome, hypogammaglobulinemia, Wiskott-Aldrich syndrome, Down's syndrome."
-            ],
-            "sourceDate": "2026-12-10",
-            "phase": "NA",
-            "studyType": "OBSERVATIONAL",
-            "sourceGaps": [
-              "First-pass ClinicalTrials.gov summary: not all registry criteria, protocol details, local activation requirements, or consent rules are encoded in this screening summary.",
-              "Criteria-table and Database reference only: this observational study is not modeled in the screener. Confirm all core criteria, the applicable tier-specific criteria, the co-enrollment policy and local study-team availability before referral.",
-              "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-09-14 (recorded 2026-12-10). This is the overall study status; local site activation, recruitment availability and consent requirements have not been verified.",
-              "The registry also includes aneurysmal subarachnoid hemorrhage (aSAH). This app currently has ischemic-stroke and ICH study categories only; the reference does not add automatic aSAH screening."
-            ]
-          },
-          {
             "acronym": "TELE-REHAB-2",
             "nct": "NCT06682429",
             "href": "https://clinicaltrials.gov/study/NCT06682429",
-            "status": "enrolling",
+            "status": "soon",
             "registryStatus": "RECRUITING",
+            "localActivationStatus": "pending",
+            "localCheckDate": "2026-12-11",
             "referenceOnly": false,
             "summary": "6-week course of intensive home arm telerehabilitation in patients aged 18–85, 90–270 days after ischemic stroke or ICH.",
             "eligibility": [
@@ -3311,8 +3228,9 @@
             "sourceGaps": [
               "First-pass ClinicalTrials.gov summary: not all registry criteria, protocol details, local activation requirements, or consent rules are encoded in this screening summary.",
               "CT.gov requires ARAT 14-44, Box & Block affected arm >=1 block/60 seconds, ability to perform 3 exercise examples, and self-signed consent/behavioral contract, and lists depression, cognition, communication, spasticity, vision, language, travel-distance, MRI and isolation exclusions; these are listed for confirmation, not modeled.",
-              "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-12-09 (recorded 2026-12-10). Eligibility re-read 2026-12-10, unchanged. This is the overall study status; local site activation, recruitment availability, and consent requirements have not been verified.",
-              "The registry record read 2026-10-31 (last update posted 2026-10-26) lists wider eligibility than the version recorded at the 2026-10-21 check (last update posted 2026-10-09: age 18-80, onset 120±30 days prior to randomization, ARAT 18-44): age 18-85, onset 90-270 days prior to randomization and ARAT 14-44. The detailed description gives 6-8 weeks of therapy in one sentence and 6 weeks elsewhere. Version history was not accessible, so when each field changed is unverified; confirm the active protocol version with the study team."
+              "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-12-09 (recorded 2026-12-10). Eligibility re-read 2026-12-10, unchanged. This is the overall study status, not local availability.",
+              "The registry record read 2026-10-31 (last update posted 2026-10-26) lists wider eligibility than the version recorded at the 2026-10-21 check (last update posted 2026-10-09: age 18-80, onset 120±30 days prior to randomization, ARAT 18-44): age 18-85, onset 90-270 days prior to randomization and ARAT 14-44. The detailed description gives 6-8 weeks of therapy in one sentence and 6 weeks elsewhere. Version history was not accessible, so when each field changed is unverified; confirm the active protocol version with the study team.",
+              "Local study-team check 2026-12-11: not yet open at this site (activation in progress), although the registry lists the study as recruiting. Shown as not yet open until the local team confirms activation."
             ]
           }
         ]

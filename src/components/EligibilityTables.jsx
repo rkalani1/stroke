@@ -8,8 +8,8 @@ const escHtml = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt
 const escMd = value => String(value).replace(/\|/g, '\\|').replace(/\n/g, ' ');
 const studyPhase = trial => phaseLabel({ phase: trial.phase, studyType: trial.studyType });
 // A recruiting status confirmed ahead of the registry record names the registry status, as the card and dialog do.
-const statusLine = trial => trial.status === 'enrolling' && trial.registryStatus && trial.registryStatus !== 'RECRUITING' ? `Recruiting (registry not yet updated; ${trial.registryStatus.toLowerCase().replace(/_/g, ' ')} at recorded check)` : statusText[trial.status] || 'Unverified';
-const sourceRecord = trial => `${statusLine(trial)}${studyPhase(trial) ? ` · ${studyPhase(trial)}` : ''}${trial.referenceOnly ? ' · not modeled in the screener' : ''}. Recorded registry check: ${trial.sourceDate || 'not recorded in this table'}. Local activation is not confirmed.`;
+const statusLine = trial => trial.localActivationStatus === 'pending' ? `Not yet open locally at the ${trial.localCheckDate} study-team check (registry: recruiting)` : trial.status === 'enrolling' && trial.registryStatus && trial.registryStatus !== 'RECRUITING' ? `Recruiting (registry not yet updated; ${trial.registryStatus.toLowerCase().replace(/_/g, ' ')} at recorded check)` : statusText[trial.status] || 'Unverified';
+const sourceRecord = trial => `${statusLine(trial)}${studyPhase(trial) ? ` · ${studyPhase(trial)}` : ''}${trial.referenceOnly ? ' · not modeled in the screener' : ''}. Recorded registry check: ${trial.sourceDate || 'not recorded in this table'}. ${trial.localActivationStatus === 'pending' ? 'Local activation pending.' : 'Local activation is not confirmed.'}`;
 const sourceGaps = trial => trial.sourceGaps?.length ? `Source gaps / confirmation required: ${trial.sourceGaps.join('; ')}` : '';
 
 export function buildTableMarkdown(table) {

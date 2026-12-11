@@ -82,7 +82,9 @@ describe('screenerTrials — data integrity & compliance', () => {
       expect(t.externalMetadata.registryUrl).toBe(`https://clinicaltrials.gov/study/${t.externalMetadata.nct}`);
       expect(['NA', 'PHASE2', 'PHASE3', 'PHASE2/PHASE3']).toContain(t.externalMetadata.phase);
       expect(['INTERVENTIONAL', 'OBSERVATIONAL']).toContain(t.externalMetadata.studyType);
-      expect(t.externalMetadata.localActivationStatus).toBe('not_assessed');
+      // Only a dated local study-team report sets a local status (2026-12-11: INTERCEPT, TELE-REHAB-2, DISCOVERY).
+      expect(['not_assessed', 'pending', 'not_enrolling']).toContain(t.externalMetadata.localActivationStatus);
+      if (t.externalMetadata.localActivationStatus !== 'not_assessed') expect(t.externalMetadata.localCheckDate).toBe('2026-12-11');
     });
   });
 
@@ -267,7 +269,7 @@ describe('screening summary generation', () => {
     const res = evaluateAll(state);
     const text = res.briefingNote;
     // Every profile was rechecked on 2026-12-10 and CLARITY's registry record now reads RECRUITING, so no exception is named.
-    expect(text).toMatch(/^TRIAL SCREEN — first pass \(registry checked 2026-12-10\)\nStatuses are overall registry statuses at that check; local site activation is not confirmed\./);
+    expect(text).toMatch(/^TRIAL SCREEN — first pass \(registry checked 2026-12-10\)\nStatuses are overall registry statuses at that check, except where marked "locally" \(dated local study-team check\); local site activation is otherwise not confirmed\./);
     expect(text).toContain('- CLARITY (NCT07174414) · Recruiting (registry)');
     expect(text).not.toContain('registry not yet updated');
     expect(text).toContain('Inputs: Ischemic stroke · LKW 12.0 h · age 65 · NIHSS 8 · pre-mRS 0 · ASPECTS 8');
@@ -294,8 +296,10 @@ describe('screening summary generation', () => {
     // CLARITY's window ends at 180 days; INTERCEPT stays possible only if the
     // patient was on OAC at the index event (6–52-week group), which is unknown.
     expect(res.briefingNote).toContain('Inputs: TIA · LKW 6.7 mo');
-    expect(res.briefingNote).toMatch(/INSUFFICIENT INFORMATION \(1\) — at least one modeled fact unknown\n- INTERCEPT \(NCT05723926\)/);
-    expect(res.briefingNote).toContain('Confirm timing group: <6 weeks from index stroke (any OAC status) OR 6–52 weeks if on OAC at the index stroke');
+    // INTERCEPT is not yet open locally (2026-12-11), so it is listed under LATER with its local label.
+    expect(res.briefingNote).toContain('INSUFFICIENT INFORMATION (0) — at least one modeled fact unknown\n- None under the entered facts.');
+    expect(res.briefingNote).toContain('LATER (1)\n- INTERCEPT (NCT05723926) · Not yet open locally (registry: recruiting)');
+    expect(res.briefingNote.split('\n')[1]).toBe('Statuses are overall registry statuses at that check, except where marked "locally" (dated local study-team check); local site activation is otherwise not confirmed.');
     expect(res.briefingNote).toContain('DOES NOT MEET DOCUMENTED CRITERIA (1)\n- CLARITY: Stroke/TIA occurred > 180 days ago');
   });
 });

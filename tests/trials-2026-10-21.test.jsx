@@ -78,7 +78,8 @@ describe('registry re-verification on 2026-10-21 (statuses and dates rechecked 2
 
   it('keeps the recruiting statuses as registry statuses, never local availability', () => {
     // CLARITY's registry record reads RECRUITING at the 2026-12-10 check, so every screened label is a registry status.
-    for (const t of screenerTrials.filter(screenable)) expect(enrollmentLabel(t), t.acronym).toMatch(/^Recruiting \(registry\)$/);
+    // INTERCEPT and TELE-REHAB-2 carry a dated local "not yet open" status (2026-12-11), labelled as local.
+    for (const t of screenerTrials.filter(screenable)) expect(enrollmentLabel(t), t.acronym).toMatch(['INTERCEPT', 'TELE-REHAB-2'].includes(t.acronym) ? /^Not yet open locally \(registry: recruiting\)$/ : /^Recruiting \(registry\)$/);
     expect(trial('CLARITY').externalMetadata.registryStatus).toBe('RECRUITING');
     expect(enrollmentLabel({ ...trial('STEP'), status: 'closed', externalMetadata: { ...trial('STEP').externalMetadata, registryStatus: 'ACTIVE_NOT_RECRUITING' } })).toBe('Not enrolling (active, not recruiting)');
     const html = renderToStaticMarkup(<TrialSourceContext trial={trial('STEP')} now={new Date(2026, 11, 10, 9).getTime()} />);
@@ -100,7 +101,7 @@ describe('profile corrections from the registry text read on 2026-10-21', () => 
     const facts = { classification: 'ischemic', onsetVal: 120, onsetUnit: 'days', age: 60, preMrs: 1, ueWeakness: true, self_consent: true,
       exclusions: { exRecurrentStroke: false, exRecentStroke30d: false, exLifeExpectancy9m: false, exBotoxVns3m: false, exPregnancy: false } };
     const r = evaluate('TELE-REHAB-2', facts);
-    expect(r.status).toBe('pending');
+    expect(r.status).toBe('soon'); // not yet open locally (2026-12-11)
     expect(r.completeness).toBe('potential-match');
     const c = toConfirm(r).join(' ');
     for (const re of [/ARAT 14–44/, /Box & Block ≥ 1 block in 60 s/, /no surrogate consent/, /GDS > 10\/15/, /MoCA < 22/, /English or Spanish/, /1\.5-hour drive/, /MRI contraindication/, /isolation precautions/, /Negative pregnancy test required if of child-bearing potential/]) expect(c).toMatch(re);
@@ -248,7 +249,9 @@ describe('copied screening summary is truthful about what was used', () => {
       // No stored profile is ahead of its registry record after the 2026-12-10 recheck.
       const ahead = [...r.eligible, ...r.pending, ...r.soon].some(item => item.trial.status === 'enrolling' && item.trial.externalMetadata.registryStatus !== 'RECRUITING');
       expect(ahead).toBe(false);
-      expect(note.split('\n')[1]).toBe(ahead ? 'Statuses are overall registry statuses at that check, except where marked "registry not yet updated"; local site activation is not confirmed.' : 'Statuses are overall registry statuses at that check; local site activation is not confirmed.');
+      // A dated local study-team status (2026-12-11) adds the "locally" exception when such a study is listed.
+      const local = [...r.eligible, ...r.pending, ...r.soon].some(item => item.trial.externalMetadata.localActivationStatus !== 'not_assessed');
+      expect(note.split('\n')[1]).toBe(local ? 'Statuses are overall registry statuses at that check, except where marked "locally" (dated local study-team check); local site activation is otherwise not confirmed.' : 'Statuses are overall registry statuses at that check; local site activation is not confirmed.');
     }
   });
 });
