@@ -56,10 +56,10 @@ const options = () => page.locator('#quick-search-results [role="option"]').eval
 describe('global search reaches study profiles', () => {
   it('finds CLARITY by NCT number with its registry status first', async () => {
     await page.fill('dialog.quick-search input', 'NCT07174414');
-    expect(await options()).toEqual([{ group: 'Trials', title: 'CLARITY', meta: 'Recruiting (registry not yet updated) · Cilostazol for Prevention of Recurrent Stroke Trial', href: '#/trials/database?q=CLARITY' }]);
+    expect(await options()).toEqual([{ group: 'Trials', title: 'CLARITY', meta: 'Recruiting (registry) · Cilostazol for Prevention of Recurrent Stroke Trial', href: '#/trials/database?q=CLARITY' }]);
   });
-  // Registry statuses read on ClinicalTrials.gov 2026-10-17: NCT07174414 NOT_YET_RECRUITING,
-  // NCT05047172 ACTIVE_NOT_RECRUITING, NCT06682429 RECRUITING; NCT03936361 (SATURN) RECRUITING
+  // Registry statuses read on ClinicalTrials.gov 2026-12-10: NCT07174414 RECRUITING (NOT_YET_RECRUITING on 2026-10-17),
+  // NCT06682429 RECRUITING; NCT03936361 (SATURN) RECRUITING
   // at its recorded 2026-10-31 check. SATURN replaced SISTER here when SISTER left the catalog (2026-11-01).
   it('finds SATURN by acronym as a recruiting study', async () => {
     await page.fill('dialog.quick-search input', 'SATURN');
@@ -80,9 +80,11 @@ describe('global search reaches study profiles', () => {
     expect(await page.evaluate(() => location.hash)).toBe('#/trials/database?q=TELE-REHAB-2');
     expect(await page.locator('dialog.quick-search[open]').count()).toBe(0);
   });
-  it('labels studies that are not enrolling instead of listing them like open studies', async () => {
-    await page.fill('dialog.quick-search input', 'CAPTIVA');
-    expect((await options())[0]).toMatchObject({ title: 'CAPTIVA', meta: expect.stringMatching(/^Not enrolling \(active, not recruiting\) · /) });
+  it('no longer offers the removed CAPTIVA and CAPPRICORN-1 profiles (2026-12-10)', async () => {
+    for (const query of ['CAPTIVA', 'NCT05047172', 'CAPPRICORN-1', 'cAPPricorn-1', 'NCT06393712']) {
+      await page.fill('dialog.quick-search input', query);
+      expect((await options()).filter(option => option.group === 'Trials'), query).toEqual([]);
+    }
   });
   it('indexes every study profile by acronym and NCT number', async () => {
     for (const trial of screenerTrials) {

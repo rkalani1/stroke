@@ -191,25 +191,16 @@ describe('registry criteria added to stored profiles (M1, M2, M4, M5)', () => {
     expect(trial('VERIFY').exactExclusionCriteria).toEqual(expect.arrayContaining(['Pregnancy', 'Isolated cerebellar stroke', 'Unable to abduct the shoulder or extend the fingers of the non-paretic arm on verbal command']));
     expect(evaluate('VERIFY', { classification: 'ischemic', exclusions: { exPregnancy: true } }).exclusionReasons).toContain('Pregnancy');
   });
-  it('uses the registry brief title for CAPPRICORN-1 and keeps not-enrolling profiles out of screening', () => {
-    expect(trial('CAPPRICORN-1').exactFullStudyName).toBe('A Phase 2 Trial of ALN-APP in Patients With Cerebral Amyloid Angiopathy');
-    expect(trial('CAPPRICORN-1').externalMetadata.registryAcronym).toBe('cAPPricorn-1');
+  it('no longer stores the not-enrolling CAPTIVA and CAPPRICORN-1 profiles (removed 2026-12-10)', () => {
     for (const acronym of ['CAPPRICORN-1', 'CAPTIVA']) {
-      expect(trial(acronym).status).toBe('closed');
-      expect(trial(acronym).externalMetadata.registryStatus).toBe('ACTIVE_NOT_RECRUITING');
+      expect(trial(acronym)).toBeUndefined();
       expect(EXCLUSION_ITEMS.some(i => i.trials.includes(acronym))).toBe(false);
     }
   });
-  it('does not assert an unsourced CAPTIVA arm termination', () => {
-    const text = JSON.stringify(trial('CAPTIVA'));
-    expect(text).not.toMatch(/terminat/i);
-    expect(text).toMatch(/arm-level changes are not verified/);
-    // 2026-10-31: reports of a rivaroxaban-arm change were seen only as search excerpts, so nothing is asserted.
-    expect(text).not.toMatch(/was stopped|halted|discontinu/i);
-  });
   it('labels phase and study type for every profile', () => {
     const labels = Object.fromEntries(screenerTrials.map(t => [t.acronym, phaseLabel(t.externalMetadata)]));
-    expect(labels).toMatchObject({ STEP: 'Phase N/A', TESTED: 'Observational', MINUTE: 'Phase N/A', CLARITY: 'Phase 3', INTERCEPT: 'Phase N/A', ASPIRE: 'Phase 3', SATURN: 'Phase 3', 'CAPPRICORN-1': 'Phase 2', 'SCOUTS-3': 'Phase N/A', VERIFY: 'Observational', 'MR-PICS': 'Phase N/A', 'TELE-REHAB-2': 'Phase N/A', PICASSO: 'Phase 3', CAPTIVA: 'Phase 3' });
+    expect(Object.keys(labels).sort()).toEqual(['ASPIRE', 'CLARITY', 'DISCOVERY', 'INTERCEPT', 'MINUTE', 'MR-PICS', 'PICASSO', 'SATURN', 'SCOUTS-3', 'STEP', 'TELE-REHAB-2', 'TESTED', 'VERIFY']);
+    expect(labels).toMatchObject({ STEP: 'Phase N/A', TESTED: 'Observational', MINUTE: 'Phase N/A', CLARITY: 'Phase 3', INTERCEPT: 'Phase N/A', ASPIRE: 'Phase 3', SATURN: 'Phase 3', 'SCOUTS-3': 'Phase N/A', VERIFY: 'Observational', 'MR-PICS': 'Phase N/A', 'TELE-REHAB-2': 'Phase N/A', PICASSO: 'Phase 3' });
     expect(phaseLabel({ phase: 'PHASE2/PHASE3', studyType: 'INTERVENTIONAL' })).toBe('Phase 2/3');
   });
 });

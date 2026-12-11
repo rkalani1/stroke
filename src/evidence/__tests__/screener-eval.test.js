@@ -26,17 +26,20 @@ describe('screenerTrials — data integrity & compliance', () => {
   // PICASSO (recruiting) and CAPTIVA (active, not recruiting) moved from
   // table-only rows into reference-only profiles so Database can find them.
   // 2026-11-01: SISTER and FASTEST Part 2 were removed at the owner's request.
-  it('stores 15 study profiles with three reference-only profiles', () => {
-    expect(screenerTrials.length).toBe(15);
-    expect(screenerTrials.filter(t => t.referenceOnly).map(t => t.acronym).sort()).toEqual(['CAPTIVA', 'DISCOVERY', 'PICASSO']);
+  // 2026-12-10: CAPTIVA and CAPPRICORN-1 (both active, not recruiting) were removed at the owner's request.
+  it('stores 13 study profiles with two reference-only profiles', () => {
+    expect(screenerTrials.length).toBe(13);
+    expect(screenerTrials.filter(t => t.referenceOnly).map(t => t.acronym).sort()).toEqual(['DISCOVERY', 'PICASSO']);
   });
 
   it('includes the expected acronyms and no unregistered placeholders', () => {
     const acronyms = screenerTrials.map((t) => t.acronym);
     [
       'STEP', 'TESTED', 'VERIFY', 'ASPIRE', 'SATURN', 'MINUTE', 'CLARITY', 'INTERCEPT',
-      'CAPPRICORN-1', 'SCOUTS-3', 'MR-PICS', 'TELE-REHAB-2', 'PICASSO', 'CAPTIVA', 'DISCOVERY'
+      'SCOUTS-3', 'MR-PICS', 'TELE-REHAB-2', 'PICASSO', 'DISCOVERY'
     ].forEach((acr) => expect(acronyms).toContain(acr));
+    expect(acronyms).not.toContain('CAPTIVA');
+    expect(acronyms).not.toContain('CAPPRICORN-1');
     expect(acronyms).not.toContain('ESUS');
     expect(acronyms).not.toContain('MOCHA');
     expect(acronyms).not.toContain('SISTER');
@@ -205,9 +208,11 @@ describe('evaluateAll — bucketing on representative patients', () => {
     const res = evaluateAll(state);
     const all = ['eligible', 'pending', 'soon', 'excluded', 'closed', 'incomplete'].flatMap(k => res[k].map(i => i.trial.acronym));
     expect(all).not.toContain('PICASSO');
-    expect(all).not.toContain('CAPTIVA');
-    expect(res.closed.map(i => i.trial.acronym)).toEqual(['CAPPRICORN-1']);
-    expect([...res.eligible, ...res.pending].map(i => i.trial.acronym)).not.toContain('CAPPRICORN-1');
+    expect(all).not.toContain('DISCOVERY');
+    // No stored profile is closed after the 2026-12-10 removals; a closed profile is still never a candidate.
+    expect(res.closed).toEqual([]);
+    const closed = { ...trialByAcronym('TESTED'), status: 'closed' };
+    expect(evaluateAll(state, [closed]).closed.map(i => i.trial.acronym)).toEqual(['TESTED']);
   });
 });
 
@@ -260,9 +265,10 @@ describe('screening summary generation', () => {
     state.anteriorCirculation = true;
     const res = evaluateAll(state);
     const text = res.briefingNote;
-    // CLARITY is listed and marked recruiting ahead of its registry record, so the status line names that exception.
-    expect(text).toMatch(/^TRIAL SCREEN — first pass \(registry checked 2026-10-31 to 2026-11-14\)\nStatuses are overall registry statuses at that check, except where marked "registry not yet updated"; local site activation is not confirmed\./);
-    expect(text).toContain('- CLARITY (NCT07174414) · Recruiting (registry not yet updated)');
+    // Every profile was rechecked on 2026-12-10 and CLARITY's registry record now reads RECRUITING, so no exception is named.
+    expect(text).toMatch(/^TRIAL SCREEN — first pass \(registry checked 2026-12-10\)\nStatuses are overall registry statuses at that check; local site activation is not confirmed\./);
+    expect(text).toContain('- CLARITY (NCT07174414) · Recruiting (registry)');
+    expect(text).not.toContain('registry not yet updated');
     expect(text).toContain('Inputs: Ischemic stroke · LKW 12.0 h · age 65 · NIHSS 8 · pre-mRS 0 · ASPECTS 8');
     expect(res.pending.length).toBeGreaterThan(0);
     // Every pending study still has an unknown modeled fact, so none is a potential match.

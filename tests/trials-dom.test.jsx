@@ -90,7 +90,7 @@ describe('restored independent Trials workspace', () => {
     await page.getByRole('tab', { name: 'Database', exact: true }).click();
     // The registry date and activation caveat are stated once for the page,
     // and in full in each study's details, instead of on every card.
-    expect(body).toMatch(/First-pass registry screen \(registry checked 2026-10-31 to 2026-11-14(, (today|1 day ago|\d+ days ago))?\) — confirm full criteria, local activation and consent\./);
+    expect(body).toMatch(/First-pass registry screen \(registry checked 2026-12-10(, (today|1 day ago|\d+ days ago))?\) — confirm full criteria, local activation and consent\./);
     await page.getByRole('searchbox').fill('NCT06289985');
     expect(await page.locator('#trials-database-panel article').count()).toBe(1);
     const card = await page.locator('#trials-database-panel article').innerText();
@@ -99,7 +99,7 @@ describe('restored independent Trials workspace', () => {
     expect(card).not.toContain('Local activation');
     await page.getByRole('button', { name: 'Full criteria for STEP', exact: true }).click();
     const text = await page.getByRole('dialog').innerText();
-    expect(text).toContain('Recorded registry check: 2026-11-04');
+    expect(text).toContain('Recorded registry check: 2026-12-10');
     expect(text).toContain('Last update posted, as recorded at that check: 2025-12-04; the live record may be newer.');
     expect(text).toContain('Local activation: not confirmed');
     expect(text).toContain('Inclusion criteria'); expect(text).toContain('Exclusion criteria');
@@ -162,16 +162,17 @@ describe('restored independent Trials workspace', () => {
     expect(await later.isVisible()).toBe(true);
     expect(await later.locator('article').count()).toBeGreaterThan(1);
     expect(await later.innerText()).toContain('Before study window');
-    // CLARITY is marked recruiting ahead of its registry record, so it is screened now, not listed under Later.
+    // CLARITY is recruiting on the registry (2026-12-10 check), so it is screened now, not listed under Later.
     expect(await later.locator('article[data-trial="CLARITY"]').count()).toBe(0);
-    expect(await page.locator('#trials-screener-panel article[data-trial="CLARITY"]').innerText()).toContain('Recruiting (registry not yet updated)');
+    expect(await page.locator('#trials-screener-panel article[data-trial="CLARITY"]').innerText()).toContain('Recruiting (registry)');
+    expect(await page.locator('#trials-screener-panel').innerText()).not.toContain('registry not yet updated');
     const excluded = page.locator('#trials-screener-panel details').filter({ has: page.locator('summary', { hasText: /^Does not meet documented criteria/ }) });
     expect(await excluded.count()).toBe(0); // no informative miss yet; other stroke types are not listed
     expect(await page.locator('#trials-screener-panel').innerText()).not.toMatch(/Requires ICH/);
     await page.getByRole('button', { name: 'Copy screening summary', exact: true }).click();
     const copied = await page.evaluate(() => window.copies[0]);
     expect(copied).toContain('LATER (');
-    expect(copied).toContain('CLARITY (NCT07174414) · Recruiting (registry not yet updated)');
+    expect(copied).toContain('CLARITY (NCT07174414) · Recruiting (registry)');
     expect(copied).toBe(await page.locator('[aria-label="Screening summary preview"]').textContent());
     await page.getByRole('button', { name: 'Clear onset to unknown', exact: true }).click();
     // VERIFY (24–96 h) was before its window at < 4.5 h; with onset unknown it is a candidate again.
@@ -191,12 +192,11 @@ describe('restored independent Trials workspace', () => {
     await page.getByRole('group', { name: 'Filter studies by status', exact: true }).getByRole('button', { name: /^Not enrolling/ }).click();
     expect(await page.locator('#trials-database-panel article').count()).toBe(0);
     await page.getByRole('button', { name: 'Clear search and filters', exact: true }).click();
-    expect(await page.locator('#trials-database-panel article').count()).toBe(15);
+    expect(await page.locator('#trials-database-panel article').count()).toBe(13);
     expect(await page.getByRole('searchbox').evaluate(el => el === document.activeElement)).toBe(true);
+    // CAPTIVA and CAPPRICORN-1 (active, not recruiting) were removed on 2026-12-10, so no stored profile is closed.
     await page.getByRole('group', { name: 'Filter studies by status', exact: true }).getByRole('button', { name: /^Not enrolling/ }).click();
-    const closed = await page.locator('#trials-database-panel article').allInnerTexts();
-    expect(closed).toEqual([expect.stringContaining('CAPPRICORN-1'), expect.stringContaining('CAPTIVA')]);
-    expect(closed.every(text => text.includes('Not enrolling (active, not recruiting)'))).toBe(true);
+    expect(await page.locator('#trials-database-panel article').count()).toBe(0);
   });
 
   it('shows four-column tables on desktop and the same source content in stacked mobile cards', async () => {
@@ -206,7 +206,7 @@ describe('restored independent Trials workspace', () => {
     const table = page.getByRole('table', { name: title, exact: true });
     expect(await table.isVisible()).toBe(true);
     expect(await table.getByRole('columnheader').allTextContents()).toEqual(['Study', 'Summary', 'Inclusion criteria', 'Exclusion criteria']);
-    expect(await table.innerText()).toContain('Recorded registry check: 2026-10-31');
+    expect(await table.innerText()).toContain('Recorded registry check: 2026-12-10');
     expect(await table.innerText()).toContain('Recruiting at recorded check · Phase N/A');
     expect(await table.innerText()).toContain('Local activation is not confirmed');
     await page.setViewportSize({ width: 390, height: 844 });
@@ -217,7 +217,7 @@ describe('restored independent Trials workspace', () => {
     expect(await cards.innerText()).toContain('STEP');
     expect(await cards.innerText()).toContain('PICASSO');
     expect(await cards.innerText()).toContain('not modeled in the screener');
-    expect(await cards.innerText()).toContain('Recorded registry check: 2026-10-31');
+    expect(await cards.innerText()).toContain('Recorded registry check: 2026-12-10');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 
@@ -231,7 +231,7 @@ describe('restored independent Trials workspace', () => {
     for (const acronym of ['SISTER', 'FASTEST-2']) expect(text).not.toContain(acronym);
     expect(await overview.getByRole('button', { name: /^Full criteria for / }).count()).toBe(11);
     expect(text).toContain('Criteria-table reference only (not screened): PICASSO, DISCOVERY');
-    expect(text).toContain('Not enrolling: CAPPRICORN-1, CAPTIVA');
+    expect(text).not.toContain('Not enrolling:');
     await overview.getByRole('button', { name: 'Full criteria for MINUTE', exact: true }).click();
     expect(await page.getByRole('dialog').innerText()).toContain('Minimally Invasive Neuroendoscopic Ultra-Early Targeted ICH Evacuation');
   });
@@ -308,19 +308,17 @@ describe('restored independent Trials workspace', () => {
 
   it('finds registry acronyms and table-only studies in Database search', async () => {
     await page.getByRole('tab', { name: 'Database', exact: true }).click();
-    for (const [query, acronym] of [['TR-2', 'TELE-REHAB-2'], ['tr2', 'TELE-REHAB-2'], ['SCOUTS3', 'SCOUTS-3'], ['MRPICS', 'MR-PICS'], ['cAPPricorn-1', 'CAPPRICORN-1'], ['PICASSO', 'PICASSO'], ['captiva', 'CAPTIVA']]) {
+    for (const [query, acronym] of [['TR-2', 'TELE-REHAB-2'], ['tr2', 'TELE-REHAB-2'], ['SCOUTS3', 'SCOUTS-3'], ['MRPICS', 'MR-PICS'], ['PICASSO', 'PICASSO']]) {
       await page.getByRole('searchbox').fill(query);
       const cards = page.locator('#trials-database-panel article');
       expect(await cards.count(), query).toBe(1);
       expect(await cards.getAttribute('data-trial'), query).toBe(acronym);
     }
-    // The SISTER and FASTEST Part 2 profiles were removed on 2026-11-01.
-    for (const query of ['SISTER', 'NCT05948566', 'FASTEST Part 2', 'FASTEST-2', 'NCT07227246']) {
+    // The SISTER and FASTEST Part 2 profiles were removed on 2026-11-01; CAPTIVA and CAPPRICORN-1 on 2026-12-10.
+    for (const query of ['SISTER', 'NCT05948566', 'FASTEST Part 2', 'FASTEST-2', 'NCT07227246', 'captiva', 'NCT05047172', 'cAPPricorn-1', 'NCT06393712', 'ALN-APP']) {
       await page.getByRole('searchbox').fill(query);
       expect(await page.locator('#trials-database-panel article').count(), query).toBe(0);
     }
-    await page.getByRole('searchbox').fill('captiva');
-    expect(await page.locator('#trials-database-panel article').innerText()).toContain('Not enrolling');
     await page.getByRole('searchbox').fill('PICASSO');
     expect(await page.locator('#trials-database-panel article').innerText()).toContain('Not screened');
     await page.getByRole('searchbox').fill('STEP');

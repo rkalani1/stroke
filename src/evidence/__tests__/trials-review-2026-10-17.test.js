@@ -132,11 +132,16 @@ describe('tri-state: potential match / insufficient information / does not meet 
   it('labels registry status as overall registry status, not local availability', () => {
     expect(enrollmentLabel(trial('STEP'))).toBe('Recruiting (registry)');
     expect(enrollmentLabel({ ...trial('CLARITY'), status: 'soon' })).toBe('Not yet recruiting (registry)');
-    // CLARITY is marked recruiting (maintainer's report, 2026-10-31) while its registry record still reads NOT_YET_RECRUITING.
-    expect(enrollmentLabel(trial('CLARITY'))).toBe('Recruiting (registry not yet updated)');
+    // CLARITY's registry record reads RECRUITING at the 2026-12-10 check; a profile marked recruiting ahead of its
+    // registry record still gets the "registry not yet updated" wording.
+    expect(enrollmentLabel(trial('CLARITY'))).toBe('Recruiting (registry)');
+    const ahead = { ...trial('CLARITY'), externalMetadata: { ...trial('CLARITY').externalMetadata, registryStatus: 'NOT_YET_RECRUITING' } };
+    expect(enrollmentLabel(ahead)).toBe('Recruiting (registry not yet updated)');
     expect(evaluateAll(S({ classification: 'ich' })).briefingNote.split('\n')[1]).toBe('Statuses are overall registry statuses at that check; local site activation is not confirmed.');
     const note = evaluateAll(S({ classification: 'ischemic' })).briefingNote;
-    expect(note.split('\n')[1]).toBe('Statuses are overall registry statuses at that check, except where marked "registry not yet updated"; local site activation is not confirmed.');
+    expect(note.split('\n')[1]).toBe('Statuses are overall registry statuses at that check; local site activation is not confirmed.');
+    const aheadNote = evaluateAll(S({ classification: 'ischemic' }), screenerTrials.map(t => t.acronym === 'CLARITY' ? ahead : t)).briefingNote;
+    expect(aheadNote.split('\n')[1]).toBe('Statuses are overall registry statuses at that check, except where marked "registry not yet updated"; local site activation is not confirmed.');
   });
 });
 
@@ -304,7 +309,7 @@ describe('registry wording restored in to-confirm prompts', () => {
   it('TELE-REHAB-2 excludes a new symptomatic stroke, as the registry states', () => {
     // NCT06682429 exclusion 9: "A new symptomatic stroke has occurred since the index stroke".
     expect(EXCLUSION_ITEMS.find(i => i.id === 'exRecurrentStroke').label).toBe('New symptomatic stroke since the index stroke');
-    expect(trial('TELE-REHAB-2').exactExclusionCriteria).toContain('a new symptomatic stroke has occurred since the index stroke');
+    expect(trial('TELE-REHAB-2').exactExclusionCriteria).toContain('A new symptomatic stroke has occurred since the index stroke');
   });
 });
 
@@ -334,9 +339,9 @@ describe('CLARITY follows the 2026-10-15 registry version (TO-1)', () => {
     expect(t.exactExclusionCriteria[0]).toBe('Atrial fibrillation, mechanical heart valve, or left ventricular assist device');
     expect(t.exactExclusionCriteria).toContain('Modified Rankin Scale 5');
     expect(evaluate('CLARITY', base).pendingCriteria).toContain('Confirm single or dual antithrombotic therapy with aspirin, clopidogrel and/or ticagrelor per guidelines');
-    // Re-read 2026-10-31 (last update posted 2026-10-26): inclusion 4 and exclusion 1 still read as stored.
-    expect(t.externalMetadata.registryLastUpdatePosted).toBe('2026-10-26');
-    expect(t.sourceGaps.find(g => g.startsWith('CT.gov eligibility'))).toMatch(/^CT\.gov eligibility \(re-read 2026-11-04; last update posted 2026-10-26; criteria still match the stored wording\)/);
+    // Re-read 2026-12-10 (last update posted 2026-11-18): inclusion 4 and exclusion 1 still read as stored.
+    expect(t.externalMetadata.registryLastUpdatePosted).toBe('2026-11-18');
+    expect(t.sourceGaps.find(g => g.startsWith('CT.gov eligibility'))).toMatch(/^CT\.gov eligibility \(re-read 2026-12-10; last update posted 2026-11-18; criteria still match the stored wording\)/);
   });
   it('labels the heart-failure and ICH exclusions as the registry does', () => {
     expect(EXCLUSION_ITEMS.find(i => i.id === 'exCongestiveHeartFailure').label).not.toMatch(/moderate|severe/i);
@@ -385,8 +390,9 @@ describe('registry check dates are truthful per profile (TO-2, TO-3, TO-4)', () 
     // updated in between; the other 13 dates were re-established unchanged. Repeated on 2026-10-31:
     // CLARITY, TELE-REHAB-2 and CAPTIVA were updated on 2026-10-26; the other 13 dates matched exactly. Repeated on
     // 2026-11-14: TELE-REHAB-2 (2026-11-05), CAPTIVA (2026-11-10) and CAPPRICORN-1 (2026-11-13) were updated.
-    // SISTER and FASTEST-2 were removed from the catalog on 2026-11-01.
-    const expected = { STEP: '2025-12-04', PICASSO: '2026-10-02', TESTED: '2026-09-02', MINUTE: '2026-09-15', CLARITY: '2026-10-26', INTERCEPT: '2026-08-19', ASPIRE: '2026-05-08', SATURN: '2026-04-21', 'CAPPRICORN-1': '2026-11-13', 'SCOUTS-3': '2026-08-13', VERIFY: '2026-08-20', 'MR-PICS': '2026-04-13', 'TELE-REHAB-2': '2026-11-05', CAPTIVA: '2026-11-10', DISCOVERY: '2026-09-14' };
+    // SISTER and FASTEST-2 were removed from the catalog on 2026-11-01. Repeated on 2026-12-10 (full records read):
+    // CLARITY (2026-11-18), TESTED (2026-11-30) and TELE-REHAB-2 (2026-12-09) were updated; CAPTIVA and CAPPRICORN-1 were removed.
+    const expected = { STEP: '2025-12-04', PICASSO: '2026-10-02', TESTED: '2026-11-30', MINUTE: '2026-09-15', CLARITY: '2026-11-18', INTERCEPT: '2026-08-19', ASPIRE: '2026-05-08', SATURN: '2026-04-21', 'SCOUTS-3': '2026-08-13', VERIFY: '2026-08-20', 'MR-PICS': '2026-04-13', 'TELE-REHAB-2': '2026-12-09', DISCOVERY: '2026-09-14' };
     expect(screenerTrials.map(t => t.acronym).sort()).toEqual(Object.keys(expected).sort());
     for (const t of screenerTrials) {
       const m = t.externalMetadata;
@@ -404,15 +410,14 @@ describe('profile metadata hygiene (TO-5, TO-6, TO-7)', () => {
   it('stores no eligibility-favouring defaults for unknown facts', () => {
     expect(screenerTrials.filter(t => Object.hasOwn(t, 'optimisticDefaults')).map(t => t.acronym)).toEqual([]);
   });
-  it('gives every profile a Database classification and files CAPPRICORN-1 under ICH without screening it', () => {
+  it('gives every profile a Database classification', () => {
     for (const t of screenerTrials) {
       const values = trialClassifications(t);
       expect(values.length, t.acronym).toBeGreaterThan(0);
       expect(values.every(v => ['ischemic', 'tia', 'ich'].includes(v)), t.acronym).toBe(true);
     }
-    expect(trialClassifications(trial('CAPPRICORN-1'))).toEqual(['ich']);
     const r = evaluateAll(S({ classification: 'ich', onsetVal: 200, onsetUnit: 'days' }));
-    expect(r.closed.map(i => i.trial.acronym)).toEqual(['CAPPRICORN-1']);
+    expect(r.closed).toEqual([]);
   });
   it('leads every profile\'s source gaps with the shared first-pass note exactly once', async () => {
     const { CTGOV_FIRST_PASS_NOTE } = await import('../screenerTrials.js');
@@ -427,7 +432,7 @@ describe('profile metadata hygiene (TO-5, TO-6, TO-7)', () => {
     const { trialsEnvelopeCounts } = await import('../../../scripts/generate-agent-assets.mjs');
     const { eligibilityTables } = await import('../eligibilityTables.js');
     const counts = trialsEnvelopeCounts(screenerTrials, eligibilityTables);
-    expect(counts).toEqual({ count: 15, studyCount: 15, tableCount: eligibilityTables.length });
+    expect(counts).toEqual({ count: 13, studyCount: 13, tableCount: eligibilityTables.length });
     expect(counts.count).not.toBe(4); // studies, tables, scope, statusCurrency
   });
 });
