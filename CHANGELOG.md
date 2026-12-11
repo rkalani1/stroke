@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## v7.14.1 — 2026-12-10 — Verification pass on the 7.14.0 additions
+
+Every 7.14.0 addition was re-checked against its primary source (see the verification section of docs/evidence-ledger-2026-12-10.md). No number was wrong. Protocols unchanged.
+
+- **ESO strength wording:** ESO/EANS ICH 2025 and ESO PFO 2024 print GRADE strength as "Weak"; the ten items shown as "Conditional" now read "Weak" (certainty unchanged).
+- **Asundexian check:** the label limits use to noncardioembolic stroke and states no separate AF restriction; the Encounter check no longer says "not for AF".
+- **Calculator definitions:** CHA₂DS₂-VA items now carry the ESC 2024 definitions (including significant coronary disease on imaging and complex aortic plaque); Boston v2.0 states its white-matter thresholds and examples of other causes.
+- **Wording:** STK-5 reads "by end of hospital day two", as the Joint Commission lists it.
+
 ## v7.14.0 — 2026-12-10 — Evidence, calculators, trial references and Encounter additions (outside the Protocols tab)
 
 Implements the 2026-12-10 recommendations review. Protocols content, locks and snapshots are unchanged. Every addition was checked against its primary source; see [docs/evidence-ledger-2026-12-10.md](docs/evidence-ledger-2026-12-10.md).

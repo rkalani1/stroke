@@ -166,7 +166,10 @@ describe('Evidence content added 2026-12-10', () => {
     const recs = data.topics.flatMap(record => record.recommendations || []);
     const byId = id => recs.find(rec => rec.id === id);
     expect(byId('eso-ich-2025-pico1.1-r1')).toMatchObject({ cor: 'Strong', loe: 'Moderate' });
-    expect(byId('eso-ich-2025-pico4.1.3-r1')).toMatchObject({ cor: 'Conditional', loe: 'Low' });
+    // ESO prints GRADE strength as Weak (ESO/EANS ICH 2025 Table 2; ESO PFO 2024 Table 12), re-read 2026-12-10.
+    expect(byId('eso-ich-2025-pico4.1.3-r1')).toMatchObject({ cor: 'Weak', loe: 'Low' });
+    expect(byId('eso-pfo-2024-pico2-r3')).toMatchObject({ cor: 'Weak', loe: 'Low' });
+    expect(recs.filter(rec => rec.id.startsWith('eso-')).every(rec => ['Strong', 'Weak', 'Statement'].includes(rec.cor))).toBe(true);
     expect(byId('eso-ich-2025-pico2-c1')).toMatchObject({ cor: 'Statement', loe: 'Expert consensus' });
     expect(recommendationLabels(byId('eso-ich-2025-pico2-c1'))).toMatchObject({ cor: 'Ungraded statement', loe: 'Expert consensus' });
     expect(byId('caa-icaa-wso-2025-16')).toMatchObject({ cor: 'Weak', loe: 'Ungraded' });
@@ -217,7 +220,10 @@ describe('Encounter additions', () => {
     const state = { context: 'acute', note: { diagnosisCategory: 'ischemic' }, details: { antithromboticPlanType: 'Asundexian with antiplatelet therapy' } };
     const fields = getEncounterDetailGroups(state, 'safety').flatMap(group => group.fields);
     expect(fields.find(field => field.key === 'antithromboticPlanType').options.map(([value]) => value)).toContain('Asundexian with antiplatelet therapy');
-    expect(fields.find(field => field.key === 'asundexianLabelReview').label).toMatch(/not for AF; ≥24 h after thrombolysis; not Child-Pugh B\/C/);
+    // The label limits use to noncardioembolic stroke; it states no separate AF restriction (re-read 2026-12-10).
+    const label = fields.find(field => field.key === 'asundexianLabelReview').label;
+    expect(label).toMatch(/with antiplatelet therapy after recent noncardioembolic stroke NIHSS ≤15 or high-risk TIA; withheld ≥24 h after thrombolysis; not Child-Pugh B\/C/);
+    expect(label).not.toMatch(/not for AF/);
   });
   it('carries the post-thrombolysis neuro-check schedule into handoff, progress and transfer notes only', () => {
     const line = neurocheckScheduleLine('2026-12-10T08:00', Date.parse('2026-12-10T09:00'));
@@ -237,7 +243,7 @@ describe('Encounter additions', () => {
     } finally { if (prior === undefined) delete process.env.TZ; else process.env.TZ = prior; }
   });
   it('keeps an unmet asundexian label check in the team handoff (Copilot, #275)', () => {
-    const groups = [{ id: 'prevention', title: 'Secondary prevention & medication review', lines: ['Antithrombotic plan: Asundexian with antiplatelet therapy', 'Asundexian label checks (noncardioembolic stroke NIHSS ≤15 or high-risk TIA; not for AF; ≥24 h after thrombolysis; not Child-Pugh B/C; no combined P-gp and strong CYP3A4 inducer): A label check is not met — plan under review', 'Lipid results / clinician target / medication plan: x'] }];
+    const groups = [{ id: 'prevention', title: 'Secondary prevention & medication review', lines: ['Antithrombotic plan: Asundexian with antiplatelet therapy', 'Asundexian label checks (with antiplatelet therapy after recent noncardioembolic stroke NIHSS ≤15 or high-risk TIA; withheld ≥24 h after thrombolysis; not Child-Pugh B/C; no combined P-gp and strong CYP3A4 inducer): A label check is not met — plan under review', 'Lipid results / clinician target / medication plan: x'] }];
     const handoff = formatDocumentation({ documentFormat: 'handoff' }, 'Context', groups, '');
     expect(handoff).toContain('A label check is not met — plan under review');
     expect(handoff).not.toContain('Lipid results');

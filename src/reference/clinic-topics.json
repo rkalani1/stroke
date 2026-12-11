@@ -236,7 +236,7 @@
       },
       {
         "text": "In patients aged 18–60 years with unlikely PFO-related stroke according to the PASCAL classification, we suggest against PFO closure unless there is a high probability of clinical causality.",
-        "cor": "Conditional",
+        "cor": "Weak",
         "loe": "Low",
         "source": "ESO PFO 2024 · eso-pfo-2024-pico2-r3 · PICO 2",
         "id": "eso-pfo-2024-pico2-r3"

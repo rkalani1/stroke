@@ -1111,7 +1111,7 @@
       },
       {
         "text": "In adults with spontaneous ICH associated with antiplatelet drug use we suggest against the use of platelet transfusion.",
-        "cor": "Conditional",
+        "cor": "Weak",
         "loe": "Moderate",
         "source": "ESO/EANS ICH 2025 · eso-ich-2025-pico3.2.1-r1 · PICO 3.2.1",
         "id": "eso-ich-2025-pico3.2.1-r1"
@@ -2675,7 +2675,7 @@
     "recommendations": [
       {
         "text": "For adults with spontaneous ICH not associated with antithrombotic drug use, there is uncertainty about the balance of beneficial and adverse effects of rFVIIa, so we suggest against its routine use and suggest recruitment to ongoing randomised controlled trials.",
-        "cor": "Conditional",
+        "cor": "Weak",
         "loe": "Very low",
         "source": "ESO/EANS ICH 2025 · eso-ich-2025-pico3.1.1-r1 · PICO 3.1.1",
         "id": "eso-ich-2025-pico3.1.1-r1"
@@ -2696,7 +2696,7 @@
       },
       {
         "text": "In adults with intraventricular extension of the ICH who require an external ventricular drainage (EVD), we suggest for minimally invasive surgical evacuation of intraventricular blood to improve functional outcome and reduce shunt dependence.",
-        "cor": "Conditional",
+        "cor": "Weak",
         "loe": "Very low",
         "source": "ESO/EANS ICH 2025 · eso-ich-2025-pico4.2.3-r1 · PICO 4.2.3",
         "id": "eso-ich-2025-pico4.2.3-r1"

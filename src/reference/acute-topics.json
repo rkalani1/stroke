@@ -618,7 +618,7 @@
       },
       {
         "text": "In adults with acute spontaneous ICH, we recommend implementing a care bundle to reduce death or dependence (see Expert Consensus Statement for details and targets).",
-        "cor": "Conditional",
+        "cor": "Weak",
         "loe": "Low",
         "source": "ESO/EANS ICH 2025 · eso-ich-2025-pico5.2-r1 · PICO 5.2",
         "id": "eso-ich-2025-pico5.2-r1"
@@ -632,7 +632,7 @@
       },
       {
         "text": "In adults with spontaneous ICH, we suggest against treatment with anti-seizure medications for the primary prevention of acute/remote symptomatic epileptic seizures.",
-        "cor": "Conditional",
+        "cor": "Weak",
         "loe": "Moderate",
         "source": "ESO/EANS ICH 2025 · eso-ich-2025-pico5.1.7-r1 · PICO 5.1.7",
         "id": "eso-ich-2025-pico5.1.7-r1"
@@ -729,28 +729,28 @@
       },
       {
         "text": "In adults within 24 h after spontaneous supratentorial ICH onset, we suggest minimally invasive evacuation of the haematoma to reduce mortality and to improve functional outcome in adults with lobar ICH, whereas the effect in deep haematomas remains uncertain, so we encourage recruitment to ongoing randomised controlled trials.",
-        "cor": "Conditional",
+        "cor": "Weak",
         "loe": "Low",
         "source": "ESO/EANS ICH 2025 · eso-ich-2025-pico4.1.3-r1 · PICO 4.1.3",
         "id": "eso-ich-2025-pico4.1.3-r1"
       },
       {
         "text": "In non-comatose adults with acute spontaneous supratentorial lobar ICH where minimally invasive approaches are not available (see PICO 4.1.3), we suggest consideration of early surgical haematoma removal by means of open craniotomy and a standard surgical evacuation technique.",
-        "cor": "Conditional",
+        "cor": "Weak",
         "loe": "Very low",
         "source": "ESO/EANS ICH 2025 · eso-ich-2025-pico4.1.2-r1 · PICO 4.1.2",
         "id": "eso-ich-2025-pico4.1.2-r1"
       },
       {
         "text": "In adults aged 18-75 years within 72 h of severe deep spontaneous ICH (i.e. GCS 8-13, NIHSS 10-30, and stable ICH volume 30-100 mL), we suggest consideration of decompressive surgery without haematoma removal to reduce the risk of death or severe dependence (mRS 5-6).",
-        "cor": "Conditional",
+        "cor": "Weak",
         "loe": "Low",
         "source": "ESO/EANS ICH 2025 · eso-ich-2025-pico4.1.5-r1 · PICO 4.1.5",
         "id": "eso-ich-2025-pico4.1.5-r1"
       },
       {
         "text": "In adults with acute cerebellar haemorrhage, we suggest surgical evacuation of haematomas larger than 15 mL to improve survival.",
-        "cor": "Conditional",
+        "cor": "Weak",
         "loe": "Very low",
         "source": "ESO/EANS ICH 2025 · eso-ich-2025-pico4.3-r1 · PICO 4.3",
         "id": "eso-ich-2025-pico4.3-r1"
