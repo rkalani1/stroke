@@ -7,7 +7,7 @@ import { evaluateAll, CLASSIFICATION_NOTE_LABELS, createInitialScreenerState, an
 import { screenerPrefillFromEncounter, applyEncounterPrefill, applyAnticoagulant, answerFacts, importChanged } from '../evidence/screener-prefill.js';
 
 const CLASSIFICATIONS = Object.entries(CLASSIFICATION_NOTE_LABELS);
-const CLASS_SHORT = { ischemic: 'Ischemic', tia: 'TIA', ich: 'ICH' };
+const CLASS_SHORT = { ischemic: 'Ischemic', tia: 'TIA', ich: 'ICH', sah: 'SAH', af: 'AF (stroke not required)', other: 'Other population' };
 const buttonClass = 'min-h-[44px] rounded-md border border-line bg-card px-3 py-2 text-sm font-semibold focus-visible:ring-2 focus-visible:ring-cobalt-500';
 const chipClass = 'inline-flex items-center rounded-md px-2 py-0.5 text-xs font-semibold';
 const STATUS_TONE = {

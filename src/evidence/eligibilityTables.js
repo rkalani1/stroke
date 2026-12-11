@@ -12,7 +12,12 @@ const groups = [
     "title": "Ischemic Stroke — Acute (Onset ≤ 24 Hours)",
     "trials": [
       "STEP",
-      "PICASSO"
+      "PICASSO",
+      "ESTER-DOAC",
+      "EVEREST",
+      "ORION",
+      "ReMEDy2",
+      "Autologous mitochondria"
     ]
   },
   {
@@ -39,7 +44,8 @@ const groups = [
       "DISCOVERY",
       "TELE-REHAB-2",
       "MR-PICS",
-      "INTERCEPT"
+      "INTERCEPT",
+      "HARNESS"
     ]
   },
   {

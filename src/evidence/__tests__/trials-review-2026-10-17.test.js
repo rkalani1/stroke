@@ -392,7 +392,9 @@ describe('registry check dates are truthful per profile (TO-2, TO-3, TO-4)', () 
     // 2026-11-14: TELE-REHAB-2 (2026-11-05), CAPTIVA (2026-11-10) and CAPPRICORN-1 (2026-11-13) were updated.
     // SISTER and FASTEST-2 were removed from the catalog on 2026-11-01. Repeated on 2026-12-10 (full records read):
     // CLARITY (2026-11-18), TESTED (2026-11-30) and TELE-REHAB-2 (2026-12-09) were updated; CAPTIVA and CAPPRICORN-1 were removed.
-    const expected = { STEP: '2025-12-04', PICASSO: '2026-10-02', TESTED: '2026-11-30', MINUTE: '2026-09-15', CLARITY: '2026-11-18', INTERCEPT: '2026-08-19', ASPIRE: '2026-05-08', SATURN: '2026-04-21', 'SCOUTS-3': '2026-08-13', VERIFY: '2026-08-20', 'MR-PICS': '2026-04-13', 'TELE-REHAB-2': '2026-12-09', DISCOVERY: '2026-09-14' };
+    // 7.14.0 (full records read 2026-12-10): eleven reference profiles added with their recorded last-update dates.
+    const expected = { STEP: '2025-12-04', PICASSO: '2026-10-02', TESTED: '2026-11-30', MINUTE: '2026-09-15', CLARITY: '2026-11-18', INTERCEPT: '2026-08-19', ASPIRE: '2026-05-08', SATURN: '2026-04-21', 'SCOUTS-3': '2026-08-13', VERIFY: '2026-08-20', 'MR-PICS': '2026-04-13', 'TELE-REHAB-2': '2026-12-09', DISCOVERY: '2026-09-14',
+      'ESTER-DOAC': '2026-06-02', EVEREST: '2026-05-22', 'Autologous mitochondria': '2026-12-02', ORION: '2026-09-21', ReMEDy2: '2026-11-24', 'BLOCK-SAH': '2026-11-30', HARNESS: '2026-11-04', 'REACT-AF': '2026-11-03', 'ROXI-INCLINE': '2026-11-17', STAR: '2025-12-24', 'CADASIL cohort': '2026-01-15' };
     expect(screenerTrials.map(t => t.acronym).sort()).toEqual(Object.keys(expected).sort());
     for (const t of screenerTrials) {
       const m = t.externalMetadata;
@@ -414,7 +416,8 @@ describe('profile metadata hygiene (TO-5, TO-6, TO-7)', () => {
     for (const t of screenerTrials) {
       const values = trialClassifications(t);
       expect(values.length, t.acronym).toBeGreaterThan(0);
-      expect(values.every(v => ['ischemic', 'tia', 'ich'].includes(v)), t.acronym).toBe(true);
+      // Reference-only profiles outside the screened stroke types are labeled SAH, AF or other population (7.14.0).
+      expect(values.every(v => ['ischemic', 'tia', 'ich', ...(t.referenceOnly ? ['sah', 'af', 'other'] : [])].includes(v)), t.acronym).toBe(true);
     }
     const r = evaluateAll(S({ classification: 'ich', onsetVal: 200, onsetUnit: 'days' }));
     expect(r.closed).toEqual([]);
@@ -432,7 +435,7 @@ describe('profile metadata hygiene (TO-5, TO-6, TO-7)', () => {
     const { trialsEnvelopeCounts } = await import('../../../scripts/generate-agent-assets.mjs');
     const { eligibilityTables } = await import('../eligibilityTables.js');
     const counts = trialsEnvelopeCounts(screenerTrials, eligibilityTables);
-    expect(counts).toEqual({ count: 13, studyCount: 13, tableCount: eligibilityTables.length });
+    expect(counts).toEqual({ count: 24, studyCount: 24, tableCount: eligibilityTables.length });
     expect(counts.count).not.toBe(4); // studies, tables, scope, statusCurrency
   });
 });

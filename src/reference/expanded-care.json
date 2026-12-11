@@ -301,6 +301,22 @@
       "TCD"
     ],
     "summary": "New neurological symptoms in sickle cell disease need urgent joint stroke and hematology care, including transfusion decisions, and eligible adults can receive IVT without excess sICH or other thrombolytic complications (AHA 2026, 2a). ASH guidance covers overt stroke, silent cerebral injury and prevention; disease-modifying decisions belong with the treating specialists.",
+    "recommendations": [
+      {
+        "text": "Chronic blood transfusions to reduce hemoglobin S to below 30% of total hemoglobin are recommended for sickle cell disease patients with prior ischemic stroke or TIA to prevent recurrent ischemic stroke.",
+        "cor": "1",
+        "loe": "B-NR",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-126 · p. 57",
+        "id": "secondary-prevention-2021-126"
+      },
+      {
+        "text": "In sickle cell disease patients with prior ischemic stroke or TIA for whom transfusion therapy is unavailable or impractical, hydroxyurea is reasonable for preventing recurrent ischemic stroke.",
+        "cor": "2a",
+        "loe": "B-R",
+        "source": "AHA/ASA Secondary Prevention 2021 · secondary-prevention-2021-127 · p. 57",
+        "id": "secondary-prevention-2021-127"
+      }
+    ],
     "consider": [
       "Are the sickle cell genotype, prior cerebral events and preventive treatment history known?",
       "Is the age- and disease-specific screening and follow-up plan clear?"
@@ -314,6 +330,14 @@
         "type": "Guideline",
         "checkedAt": "2026-10-01",
         "access": "Primary abstract read via live NLM PubMed record (PMID32298430); official ASH page confirms a 2023 review retained the guideline with evidence monitoring. PMC full text was challenged; detailed treatment tables not reviewed here."
+      },
+      {
+        "title": "2021 Guideline for the Prevention of Stroke in Patients With Stroke and Transient Ischemic Attack: A Guideline From the American Heart Association/American Stroke Association",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34024117/",
+        "year": 2021,
+        "type": "Guideline",
+        "checkedAt": "2026-12-10",
+        "access": "PubMed record checked; recommendation wording, class and level from the repository's archived transcription reconciled against the full guideline PDF (2026-09-30)."
       }
     ],
     "related": []
@@ -479,6 +503,58 @@
       {
         "label": "ICH first-hour targets",
         "href": "#/evidence/ich-management"
+      }
+    ]
+  },
+  {
+    "id": "hyperperfusion-syndrome",
+    "title": "Cerebral hyperperfusion syndrome after carotid revascularization",
+    "category": "Inpatient care and complications",
+    "settings": [
+      "hospital"
+    ],
+    "keywords": [
+      "cerebral hyperperfusion syndrome",
+      "CHS",
+      "reperfusion syndrome",
+      "carotid stenting",
+      "carotid endarterectomy",
+      "headache after CEA",
+      "seizure after carotid stent"
+    ],
+    "summary": "After carotid endarterectomy (CEA) or stenting (CAS), new headache, seizure, focal deficit or intracerebral hemorrhage should prompt evaluation for cerebral hyperperfusion syndrome, which usually begins within the first 1–2 days. In a meta-analysis of 33 CAS studies (8,731 patients), pooled incidence was 4.6%; 47% of affected patients had a stroke, 54% of those fatal or disabling, and symptoms began a median 12 hours after the procedure (IQR 8–36 h). Impaired cerebrovascular reserve was associated with higher risk (RR 5.18), and symptomatic carotid status with lower risk (RR 0.20). Across 236,537 procedures, CEA carried higher odds of the syndrome than CAS (OR 1.43, driven by studies before 2012), ICH risk did not differ, and ICH was strongly associated with death.",
+    "consider": [
+      "Was cerebrovascular reserve impaired before the procedure?",
+      "New post-procedure headache, seizure or deficit: obtain urgent brain imaging to separate hemorrhage, edema and ischemia.",
+      "Are post-procedure blood-pressure targets and monitoring documented with the procedural team? These meta-analyses do not define them."
+    ],
+    "caution": "Evidence is observational and heterogeneous, definitions of the syndrome vary, and no randomized trial defines prevention or blood-pressure targets.",
+    "sources": [
+      {
+        "title": "Cerebral Hyperperfusion Syndrome After Carotid Artery Stenting: A Systematic Review and Meta-analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30196814/",
+        "year": 2018,
+        "type": "Meta-analysis",
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract read."
+      },
+      {
+        "title": "Cerebral hyperperfusion syndrome and intracranial hemorrhage after carotid endarterectomy or carotid stenting: A meta-analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28991720/",
+        "year": 2017,
+        "type": "Meta-analysis",
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract read."
+      }
+    ],
+    "related": [
+      {
+        "label": "Carotid stenosis",
+        "href": "#/evidence/carotid"
+      },
+      {
+        "label": "Post-IVT complications",
+        "href": "#/evidence/post-ivt-complications"
       }
     ]
   },

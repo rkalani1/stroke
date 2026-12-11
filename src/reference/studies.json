@@ -3150,5 +3150,577 @@
       }
     ],
     "relatedTopic": "cvt"
+  },
+  {
+    "id": "choice-2",
+    "title": "CHOICE-2 — intra-arterial alteplase after successful thrombectomy",
+    "headline": "mRS 0–1: 57.5 vs 42.5%; 90-day mortality 12.1 vs 6.4%",
+    "year": 2026,
+    "settings": [
+      "on-call",
+      "hospital"
+    ],
+    "keywords": [
+      "intra-arterial thrombolysis",
+      "adjunctive alteplase",
+      "thrombectomy",
+      "eTICI"
+    ],
+    "question": "After successful thrombectomy (eTICI 2b50–3), did adjunctive intra-arterial alteplase improve excellent outcome?",
+    "population": "440 patients with large vessel occlusion treated with thrombectomy within 24 hours at 14 centers in Spain (433 treated as randomized; median age 76).",
+    "comparison": "Intra-arterial alteplase 0.225 mg/kg (maximum 20 mg) over 15 minutes versus thrombectomy alone; open-label with blinded outcome assessment.",
+    "result": "mRS 0–1 at 90 days: 57.5% (123/214) versus 42.5% (93/219); adjusted risk difference 15.0% (95% CI 5.7 to 24.3). Residual hypoperfusion 28.6% versus 50.5%. Symptomatic ICH 1.4% versus 0.5% (not significant). Mortality at 90 days 12.1% versus 6.4% (adjusted difference 5.9%, 95% CI 0.5 to 11.3).",
+    "limits": "Open-label; 4 of 6 secondary outcomes showed no difference; the excess mortality is unexplained and the authors call for further study. Only 12% of thrombectomy patients were randomized.",
+    "sources": [
+      {
+        "title": "Adjunctive Intra-Arterial Alteplase After Successful Thrombectomy for Acute Ischemic Stroke: The CHOICE-2 Randomized Clinical Trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42096239/",
+        "year": 2026,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract checked."
+      }
+    ],
+    "relatedTopic": "neurointerventional-care"
+  },
+  {
+    "id": "angel-tnk",
+    "title": "ANGEL-TNK — intra-arterial tenecteplase after successful thrombectomy",
+    "headline": "mRS 0–1: 40.5 vs 26.4% (RR 1.44); no secondary end point supported it",
+    "year": 2025,
+    "settings": [
+      "on-call",
+      "hospital"
+    ],
+    "keywords": [
+      "intra-arterial tenecteplase",
+      "adjunctive thrombolysis",
+      "thrombectomy",
+      "eTICI"
+    ],
+    "question": "After successful thrombectomy (eTICI 2b–3) 4.5–24 hours from last known well, did intra-arterial tenecteplase improve excellent outcome?",
+    "population": "256 patients with anterior-circulation large vessel occlusion at 19 centers in China (median age 71.6; 255 completed).",
+    "comparison": "Intra-arterial tenecteplase 0.125 mg/kg versus standard medical treatment; open-label with blinded end point.",
+    "result": "mRS 0–1 at 90 days: 40.5% versus 26.4% (RR 1.44, 95% CI 1.06–1.95). Symptomatic ICH within 48 hours 5.6% versus 6.2%; 90-day mortality 21.4% versus 21.7%.",
+    "limits": "None of the 7 prespecified secondary efficacy end points differed; the authors state that further trials are needed to confirm the result.",
+    "sources": [
+      {
+        "title": "Intra-arterial Tenecteplase for Acute Stroke After Successful Endovascular Therapy: The ANGEL-TNK Randomized Clinical Trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40616323/",
+        "year": 2025,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract checked."
+      }
+    ],
+    "relatedTopic": "neurointerventional-care"
+  },
+  {
+    "id": "pearl",
+    "title": "PEARL — intra-arterial alteplase after successful reperfusion",
+    "headline": "mRS 0–1: 44.8 vs 30.2% (aRR 1.45); mortality 17.1 vs 11.3% (not significant)",
+    "year": 2025,
+    "settings": [
+      "on-call",
+      "hospital"
+    ],
+    "keywords": [
+      "intra-arterial alteplase",
+      "adjunctive thrombolysis",
+      "thrombectomy",
+      "eTICI"
+    ],
+    "question": "After successful reperfusion (eTICI ≥2b50) within 24 hours, did intra-arterial alteplase improve excellent outcome?",
+    "population": "324 patients with anterior-circulation large vessel occlusion at 28 hospitals in China (median age 68); guideline-based IVT was allowed.",
+    "comparison": "Intra-arterial alteplase 0.225 mg/kg (maximum 20 mg) versus standard treatment.",
+    "result": "mRS 0–1 at 90 days: 44.8% (73/163) versus 30.2% (48/159); adjusted RR 1.45 (95% CI 1.08–1.96). Symptomatic ICH within 36 hours 4.3% versus 5.0%; 90-day mortality 17.1% versus 11.3% (adjusted HR 1.60, 0.88–2.89); any ICH 32.9% versus 26.9%.",
+    "limits": "Mortality and any ICH were numerically higher with alteplase. Read with CHOICE-2 (higher mortality) and ANGEL-TNK before applying adjunctive intra-arterial thrombolysis.",
+    "sources": [
+      {
+        "title": "Intra-Arterial Alteplase After Successful Endovascular Reperfusion in Acute Stroke: The PEARL Randomized Clinical Trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42262770/",
+        "year": 2025,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract checked."
+      }
+    ],
+    "relatedTopic": "neurointerventional-care"
+  },
+  {
+    "id": "prisms",
+    "title": "PRISMS — alteplase versus aspirin for minor nondisabling stroke",
+    "headline": "mRS 0–1: 78.2 vs 81.5% (no benefit); sICH 3.2 vs 0%",
+    "year": 2018,
+    "settings": [
+      "on-call",
+      "hospital"
+    ],
+    "keywords": [
+      "minor stroke",
+      "nondisabling deficit",
+      "alteplase",
+      "aspirin",
+      "NIHSS 0-5"
+    ],
+    "question": "When NIHSS 0–5 deficits were not clearly disabling, did alteplase improve outcome over aspirin?",
+    "population": "313 patients (median NIHSS 2) treated within 3 hours at 53 U.S. stroke networks; 948 were planned before early termination.",
+    "comparison": "IV alteplase 0.9 mg/kg with oral placebo versus aspirin 325 mg with IV placebo (double-blind, double-dummy).",
+    "result": "mRS 0–1 at 90 days: 78.2% versus 81.5% (adjusted risk difference −1.1%, 95% CI −9.4 to 7.3). Symptomatic ICH within 36 hours: 3.2% (5 patients) versus 0.",
+    "limits": "Stopped early after enrolling a third of the planned sample, so it cannot exclude benefit; applies only to deficits judged not clearly disabling.",
+    "sources": [
+      {
+        "title": "Effect of Alteplase vs Aspirin on Functional Outcome for Patients With Acute Ischemic Stroke and Minor Nondisabling Neurologic Deficits: The PRISMS Randomized Clinical Trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29998337/",
+        "year": 2018,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract checked."
+      }
+    ],
+    "relatedTopic": "minor-stroke-antiplatelets"
+  },
+  {
+    "id": "escape-na1",
+    "title": "ESCAPE-NA1 — nerinetide with thrombectomy",
+    "headline": "mRS 0–2: 61.4 vs 59.2% (aRR 1.04)",
+    "year": 2020,
+    "settings": [
+      "on-call",
+      "hospital"
+    ],
+    "keywords": [
+      "neuroprotection",
+      "nerinetide",
+      "thrombectomy",
+      "cytoprotection"
+    ],
+    "question": "Did the neuroprotectant nerinetide improve outcome after rapid thrombectomy?",
+    "population": "1,105 patients with large vessel occlusion within 12 hours, ASPECTS >4 and moderate-to-good collaterals, all undergoing thrombectomy, at 48 hospitals in 8 countries.",
+    "comparison": "A single IV dose of nerinetide 2.6 mg/kg (maximum 270 mg) versus placebo; double-blind.",
+    "result": "mRS 0–2 at 90 days: 61.4% versus 59.2% (adjusted RR 1.04, 95% CI 0.96–1.14). Secondary outcomes and serious adverse events were similar; treatment effect appeared inhibited in patients who received alteplase.",
+    "limits": "Neutral primary result; the alteplase interaction is a subgroup finding that needs confirmation and does not establish benefit without alteplase.",
+    "sources": [
+      {
+        "title": "Efficacy and safety of nerinetide for the treatment of acute ischaemic stroke (ESCAPE-NA1): a multicentre, double-blind, randomised controlled trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32087818/",
+        "year": 2020,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract checked."
+      }
+    ],
+    "relatedTopic": "research-adjuncts"
+  },
+  {
+    "id": "convince",
+    "title": "CONVINCE — long-term colchicine after non-cardioembolic stroke",
+    "headline": "Recurrent vascular events 9.8 vs 11.7% (HR 0.84; not significant)",
+    "year": 2024,
+    "settings": [
+      "hospital",
+      "clinic"
+    ],
+    "keywords": [
+      "colchicine",
+      "anti-inflammatory",
+      "secondary prevention",
+      "non-cardioembolic"
+    ],
+    "question": "Did long-term colchicine reduce recurrent vascular events after non-cardioembolic stroke or high-risk TIA?",
+    "population": "3,144 patients analyzed (3,154 randomized) with non-severe, non-cardioembolic ischemic stroke or high-risk TIA.",
+    "comparison": "Colchicine 0.5 mg daily plus usual care versus usual care alone; open-label with blinded end-point assessment.",
+    "result": "First recurrent ischemic stroke, MI, cardiac arrest or unstable-angina hospitalization: 9.8% versus 11.7% (3.32 vs 3.92 per 100 person-years; HR 0.84, 95% CI 0.68–1.05). CRP was lower with colchicine through 3 years; serious adverse events were similar.",
+    "limits": "Ended before the planned 367 outcomes because of COVID-19-related budget constraints; open-label. The authors frame it as rationale for further trials, not an indication.",
+    "sources": [
+      {
+        "title": "Long-term colchicine for the prevention of vascular recurrent events in non-cardioembolic stroke (CONVINCE): a randomised controlled trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38857611/",
+        "year": 2024,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract checked."
+      }
+    ],
+    "relatedTopic": "secondary-prevention"
+  },
+  {
+    "id": "chance-3",
+    "title": "CHANCE-3 — colchicine after minor stroke or TIA with raised hsCRP",
+    "headline": "90-day stroke 6.3 vs 6.5% (HR 0.98)",
+    "year": 2024,
+    "settings": [
+      "on-call",
+      "hospital"
+    ],
+    "keywords": [
+      "colchicine",
+      "hsCRP",
+      "minor stroke",
+      "TIA",
+      "anti-inflammatory"
+    ],
+    "question": "Did colchicine started within 24 hours reduce 90-day stroke after minor-to-moderate stroke or TIA with hsCRP ≥2 mg/L?",
+    "population": "8,343 patients aged ≥40 years at 244 hospitals in China.",
+    "comparison": "Colchicine 0.5 mg twice daily on days 1–3, then 0.5 mg daily, versus placebo for 90 days.",
+    "result": "Any new stroke within 90 days: 6.3% versus 6.5% (HR 0.98, 95% CI 0.83–1.16). Serious adverse events 2.2% versus 2.1%.",
+    "limits": "Ninety-day treatment and follow-up in one country; it does not test longer-term anti-inflammatory therapy.",
+    "sources": [
+      {
+        "title": "Colchicine in patients with acute ischaemic stroke or transient ischaemic attack (CHANCE-3): multicentre, double blind, randomised, placebo controlled trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38925803/",
+        "year": 2024,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract checked."
+      }
+    ],
+    "relatedTopic": "secondary-prevention"
+  },
+  {
+    "id": "sps3-antiplatelet",
+    "title": "SPS3 antiplatelet — clopidogrel added to aspirin after lacunar stroke",
+    "headline": "Recurrent stroke 2.5 vs 2.7%/year; more major bleeding and death with long-term DAPT",
+    "year": 2012,
+    "settings": [
+      "clinic"
+    ],
+    "keywords": [
+      "lacunar stroke",
+      "small vessel disease",
+      "dual antiplatelet",
+      "clopidogrel",
+      "long-term DAPT"
+    ],
+    "question": "After recent lacunar stroke, did adding clopidogrel to aspirin long term reduce recurrent stroke?",
+    "population": "3,020 patients with recent MRI-confirmed symptomatic lacunar infarcts (mean age 63; 63% men).",
+    "comparison": "Clopidogrel 75 mg versus placebo, both with aspirin 325 mg daily; mean follow-up 3.4 years.",
+    "result": "Recurrent stroke 2.5% versus 2.7% per year (HR 0.92, 95% CI 0.72–1.16). Major hemorrhage 2.1% versus 1.1% per year (HR 1.97); all-cause death 113 versus 77 (HR 1.52, 95% CI 1.14–2.04), not explained by fatal hemorrhage.",
+    "limits": "Tests years of DAPT, not short-course DAPT started within 24 hours after minor stroke or TIA.",
+    "sources": [
+      {
+        "title": "Effects of clopidogrel added to aspirin in patients with recent lacunar stroke",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22931315/",
+        "year": 2012,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract checked."
+      }
+    ],
+    "relatedTopic": "lacunar-small-vessel"
+  },
+  {
+    "id": "reduce",
+    "title": "Gore REDUCE — PFO closure plus antiplatelet therapy",
+    "headline": "Clinical ischemic stroke 1.4 vs 5.4% (HR 0.23); AF 6.6% after closure",
+    "year": 2017,
+    "settings": [
+      "clinic"
+    ],
+    "keywords": [
+      "PFO closure",
+      "patent foramen ovale",
+      "cryptogenic stroke",
+      "septal occluder"
+    ],
+    "question": "After cryptogenic stroke with PFO, did closure plus antiplatelet therapy reduce recurrent stroke compared with antiplatelet therapy alone?",
+    "population": "664 patients (mean age 45.2; 81% moderate or large shunts), randomized 2:1.",
+    "comparison": "PFO closure plus antiplatelet therapy versus antiplatelet therapy alone; median follow-up 3.2 years.",
+    "result": "Clinical ischemic stroke 1.4% (6/441) versus 5.4% (12/223) (HR 0.23, 95% CI 0.09–0.62). New brain infarction 5.7% versus 11.3% (RR 0.51); silent infarction did not differ. Serious device-related events 1.4%; atrial fibrillation 6.6% after closure.",
+    "limits": "Open-label with 2:1 allocation and few events; closure added device complications and atrial fibrillation.",
+    "sources": [
+      {
+        "title": "Patent Foramen Ovale Closure or Antiplatelet Therapy for Cryptogenic Stroke",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28902580/",
+        "year": 2017,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract checked."
+      }
+    ],
+    "relatedTopic": "pfo"
+  },
+  {
+    "id": "focus",
+    "title": "FOCUS — fluoxetine for 6 months after stroke",
+    "headline": "mRS unchanged (cOR 0.951); less depression, more fractures",
+    "year": 2019,
+    "settings": [
+      "hospital",
+      "clinic"
+    ],
+    "keywords": [
+      "fluoxetine",
+      "SSRI",
+      "motor recovery",
+      "post-stroke depression"
+    ],
+    "question": "Did fluoxetine 20 mg for 6 months improve functional outcome after acute stroke?",
+    "population": "3,127 patients randomized 2–15 days after stroke with focal deficits at 103 UK hospitals.",
+    "comparison": "Fluoxetine 20 mg versus placebo daily for 6 months; double-blind.",
+    "result": "mRS distribution at 6 months similar (common OR 0.951, 95% CI 0.839–1.079). New depression 13.43% versus 17.21%; bone fractures 2.88% versus 1.47%.",
+    "limits": "Does not support routine fluoxetine to promote recovery or prevent depression; it did not test treatment of established depression.",
+    "sources": [
+      {
+        "title": "Effects of fluoxetine on functional outcomes after acute stroke (FOCUS): a pragmatic, double-blind, randomised, controlled trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30528472/",
+        "year": 2019,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract checked."
+      }
+    ],
+    "relatedTopic": "motor-recovery"
+  },
+  {
+    "id": "affinity",
+    "title": "AFFINITY — fluoxetine after stroke (Australia, New Zealand, Vietnam)",
+    "headline": "No functional benefit (cOR 0.94); more falls, fractures and seizures",
+    "year": 2020,
+    "settings": [
+      "hospital",
+      "clinic"
+    ],
+    "keywords": [
+      "fluoxetine",
+      "SSRI",
+      "motor recovery"
+    ],
+    "question": "Did fluoxetine 20 mg for 6 months improve functional outcome in an ethnically diverse population?",
+    "population": "1,280 patients 2–15 days after stroke with mRS ≥1 at 43 stroke units in Australia, New Zealand and Vietnam.",
+    "comparison": "Fluoxetine 20 mg versus placebo daily for 6 months; double-blind.",
+    "result": "mRS at 6 months similar (adjusted common OR 0.94, 95% CI 0.76–1.15). Falls 3% versus 1%, bone fractures 3% versus 1%, epileptic seizures 2% versus <1%.",
+    "limits": "Consistent with FOCUS and EFFECTS; does not address treatment of diagnosed depression.",
+    "sources": [
+      {
+        "title": "Safety and efficacy of fluoxetine on functional outcome after acute stroke (AFFINITY): a randomised, double-blind, placebo-controlled trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32702334/",
+        "year": 2020,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract checked."
+      }
+    ],
+    "relatedTopic": "motor-recovery"
+  },
+  {
+    "id": "effects",
+    "title": "EFFECTS — fluoxetine after stroke (Sweden)",
+    "headline": "No functional benefit (cOR 0.94); less depression, more fractures and hyponatremia",
+    "year": 2020,
+    "settings": [
+      "hospital",
+      "clinic"
+    ],
+    "keywords": [
+      "fluoxetine",
+      "SSRI",
+      "motor recovery",
+      "hyponatremia"
+    ],
+    "question": "Did fluoxetine 20 mg for 6 months improve functional outcome after ischemic stroke or ICH?",
+    "population": "1,500 patients 2–15 days after stroke with a persisting focal deficit at 35 Swedish centers.",
+    "comparison": "Fluoxetine 20 mg versus placebo daily for 6 months; double-blind.",
+    "result": "mRS at 6 months similar (adjusted common OR 0.94, 95% CI 0.78–1.13). New depression 7% versus 11%; bone fractures 4% versus 2%; hyponatremia 1% versus <1%.",
+    "limits": "Consistent with FOCUS and AFFINITY; does not address treatment of diagnosed depression.",
+    "sources": [
+      {
+        "title": "Safety and efficacy of fluoxetine on functional recovery after acute stroke (EFFECTS): a randomised, double-blind, placebo-controlled trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32702335/",
+        "year": 2020,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract checked."
+      }
+    ],
+    "relatedTopic": "motor-recovery"
+  },
+  {
+    "id": "charm",
+    "title": "CHARM — IV glibenclamide for large hemispheric infarction",
+    "headline": "mRS shift cOR 1.17 (not significant); stopped early",
+    "year": 2024,
+    "settings": [
+      "on-call",
+      "hospital"
+    ],
+    "keywords": [
+      "glibenclamide",
+      "glyburide",
+      "cerebral edema",
+      "large hemispheric infarction",
+      "malignant MCA"
+    ],
+    "question": "Did IV glibenclamide started within 10 hours improve 90-day outcome after large hemispheric infarction?",
+    "population": "535 randomized at 143 centers in 21 countries (ASPECTS 1–5 or core 80–300 mL); the primary analysis included the 431 aged 18–70.",
+    "comparison": "IV glibenclamide 8.6 mg over 72 hours versus placebo; double-blind.",
+    "result": "No favorable mRS shift at 90 days (common OR 1.17, 95% CI 0.80–1.71). 90-day mortality 32% versus 29% (HR 1.20, 0.85–1.70). Hypoglycemia 6% versus 2%.",
+    "limits": "Stopped early by the sponsor for slow enrollment, before unblinding, and underpowered.",
+    "sources": [
+      {
+        "title": "Intravenous glibenclamide for cerebral oedema after large hemispheric stroke (CHARM): a phase 3, double-blind, placebo-controlled, randomised trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39577921/",
+        "year": 2024,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract checked."
+      }
+    ],
+    "relatedTopic": "malignant-edema"
+  },
+  {
+    "id": "basis",
+    "title": "BASIS — balloon angioplasty for symptomatic intracranial stenosis",
+    "headline": "Primary composite 4.4 vs 13.5% (HR 0.32); 30-day stroke or death 3.2 vs 1.6%",
+    "year": 2024,
+    "settings": [
+      "hospital",
+      "clinic"
+    ],
+    "keywords": [
+      "intracranial stenosis",
+      "ICAS",
+      "balloon angioplasty",
+      "submaximal angioplasty"
+    ],
+    "question": "Did submaximal balloon angioplasty plus aggressive medical management outperform medical management for 70–99% symptomatic intracranial stenosis?",
+    "population": "501 eligible patients aged 35–80 with TIA within 90 days or stroke 14–90 days before enrollment, at 31 centers in China.",
+    "comparison": "Balloon angioplasty plus aggressive medical management (90 days of DAPT and risk-factor control) versus medical management alone.",
+    "result": "Stroke or death within 30 days, or qualifying-territory ischemic stroke or revascularization through 12 months: 4.4% versus 13.5% (HR 0.32, 95% CI 0.16–0.63). 30-day stroke or death 3.2% versus 1.6%; procedural complications 17.4% and dissection 14.5% with angioplasty.",
+    "limits": "Open-label, one country, experienced centers; the composite includes revascularization. Postdates AHA 2021 (stenting not first-line, COR 3: Harm).",
+    "sources": [
+      {
+        "title": "Balloon Angioplasty vs Medical Management for Intracranial Artery Stenosis: The BASIS Randomized Clinical Trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39235816/",
+        "year": 2024,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract checked."
+      }
+    ],
+    "relatedTopic": "sicas"
+  },
+  {
+    "id": "embolise",
+    "title": "EMBOLISE — middle meningeal artery embolization with surgery for subdural hematoma",
+    "headline": "Reoperation 4.1 vs 11.3% (RR 0.36)",
+    "year": 2024,
+    "settings": [
+      "hospital"
+    ],
+    "keywords": [
+      "chronic subdural hematoma",
+      "middle meningeal artery embolization",
+      "MMA",
+      "reoperation"
+    ],
+    "question": "With a surgical indication, did adding middle meningeal artery embolization reduce reoperation?",
+    "population": "400 patients with symptomatic subacute or chronic subdural hematoma and an indication for surgical evacuation (34% operated before randomization).",
+    "comparison": "Middle meningeal artery embolization plus surgery versus surgery alone.",
+    "result": "Recurrence or progression leading to repeat surgery within 90 days: 4.1% versus 11.3% (RR 0.36, 95% CI 0.11–0.80). Functional deterioration 11.9% versus 9.8% (noninferior). Mortality 5.1% versus 3.0%; embolization-related serious adverse events 2.0%, including 2 disabling strokes.",
+    "limits": "Industry funded; the authors call for further study of safety.",
+    "sources": [
+      {
+        "title": "Adjunctive Middle Meningeal Artery Embolization for Subdural Hematoma",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39565988/",
+        "year": 2024,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract checked."
+      }
+    ],
+    "relatedTopic": "chronic-subdural-hematoma"
+  },
+  {
+    "id": "magic-mt",
+    "title": "MAGIC-MT — middle meningeal artery embolization for nonacute subdural hematoma",
+    "headline": "Symptomatic recurrence 6.7 vs 9.9% (not significant); fewer serious adverse events",
+    "year": 2024,
+    "settings": [
+      "hospital"
+    ],
+    "keywords": [
+      "chronic subdural hematoma",
+      "middle meningeal artery embolization",
+      "burr hole"
+    ],
+    "question": "Did embolization reduce symptomatic recurrence or progression of nonacute subdural hematoma with mass effect?",
+    "population": "722 patients in China; 78.3% had burr-hole drainage, and craniotomy candidates were excluded.",
+    "comparison": "Middle meningeal artery embolization with liquid embolic material versus usual care, within surgical and nonsurgical strata; open-label.",
+    "result": "Symptomatic recurrence or progression within 90 days: 6.7% versus 9.9% (difference −3.3 points, 95% CI −7.4 to 0.8; P=0.10). Serious adverse events 6.7% versus 11.6% (P=0.02).",
+    "limits": "Primary end point not met; the serious-adverse-event difference is a secondary finding.",
+    "sources": [
+      {
+        "title": "Middle Meningeal Artery Embolization for Nonacute Subdural Hematoma",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39565989/",
+        "year": 2024,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract checked."
+      }
+    ],
+    "relatedTopic": "chronic-subdural-hematoma"
+  },
+  {
+    "id": "stem",
+    "title": "STEM — middle meningeal artery embolization for chronic subdural hematoma",
+    "headline": "Treatment failure 16 vs 36% (OR 0.36)",
+    "year": 2025,
+    "settings": [
+      "hospital"
+    ],
+    "keywords": [
+      "chronic subdural hematoma",
+      "middle meningeal artery embolization",
+      "nonsurgical management"
+    ],
+    "question": "As an adjunct to surgical or nonsurgical standard care, did embolization reduce treatment failure?",
+    "population": "310 patients (mean age 73; 70% men); surgical (189) or nonsurgical (121) standard treatment was chosen before randomization.",
+    "comparison": "Middle meningeal artery embolization plus standard treatment versus standard treatment alone.",
+    "result": "Recurrent or residual hematoma >10 mm at 180 days, reoperation or rescue, or major disabling stroke, MI or neurologic death: 16% (19/120) versus 36% (47/129) (OR 0.36, 95% CI 0.20–0.66). Disabling stroke or death within 30 days 3% in each group; deaths through 180 days 8% versus 5%.",
+    "limits": "The primary analysis included only patients with evaluable outcomes; industry funded; longer-term safety needs study.",
+    "sources": [
+      {
+        "title": "Embolization of the Middle Meningeal Artery for Chronic Subdural Hematoma",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39565980/",
+        "year": 2025,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract checked."
+      }
+    ],
+    "relatedTopic": "chronic-subdural-hematoma"
+  },
+  {
+    "id": "single-af",
+    "title": "SINGLE-AF — DOAC at intermediate AF stroke risk",
+    "headline": "Composite 0.5 vs 1.5% at 24 months (HR 0.31)",
+    "year": 2026,
+    "settings": [
+      "clinic"
+    ],
+    "keywords": [
+      "atrial fibrillation",
+      "CHA2DS2-VASc 1",
+      "intermediate risk",
+      "DOAC",
+      "primary prevention"
+    ],
+    "question": "With AF and CHA₂DS₂-VASc 1 (men) or 2 (women), did a DOAC reduce events compared with no anticoagulation?",
+    "population": "1,803 patients in South Korea (mean age 60.4; 23.7% women). These scores exclude prior stroke or TIA, which alone scores 2.",
+    "comparison": "DOAC versus no anticoagulation; open-label, adjudicator-masked.",
+    "result": "Stroke, systemic embolism, major bleeding or cardiovascular death at 24 months: 0.5% (4) versus 1.5% (13) (difference −1.0 points, 95% CI −2.0 to −0.1; HR 0.31, 0.10–0.94). Stroke 0.3% versus 1.1%; systemic embolism and major bleeding similar; no cardiovascular deaths.",
+    "limits": "Few events, open-label, one country. Primary prevention only: after stroke or TIA with AF, anticoagulation is already recommended (AHA 2021, COR 1).",
+    "sources": [
+      {
+        "title": "Anticoagulation for Atrial Fibrillation with Intermediate Stroke Risk",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42663303/",
+        "year": 2026,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract checked."
+      }
+    ],
+    "relatedTopic": "af-prevention"
   }
 ]

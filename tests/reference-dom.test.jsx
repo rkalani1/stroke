@@ -21,7 +21,7 @@ async function pageWith(options={}) {
   await page.setViewportSize(options.viewport || { width: 1000, height: 800 });
   await page.setContent('<div id="root"></div>');
   await page.evaluate(({envelope,options})=>{
-    window.envelope=envelope;window.requests=0;
+    window.envelope=options.envelope||envelope;window.requests=0;
     window.fetch=async()=>{window.requests++;if(options.fail && window.requests===1) throw Error('offline');return {ok:true,json:async()=>options.mismatch && window.requests===1?{...envelope,_meta:{...envelope._meta,appVersion:'old'}}:window.envelope};};
     Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:text=>{window.copied=text;if(options.deferred)return new Promise((resolve,reject)=>{window.resolveCopy=resolve;window.rejectCopy=reject;});if(options.denied)return Promise.reject(Error('denied'));return Promise.resolve();}}});
   },{envelope,options});
@@ -53,7 +53,7 @@ describe('curated reference integrity and interaction',()=>{
   it('filters questions, preserves sources in manual copy and limits related studies',async()=>{
     const page=await pageWith({denied:true});try{
       await page.getByLabel('Find a clinical question').fill('PFO');await page.getByLabel('Care setting').selectOption('clinic');await page.getByLabel('Clinical section').selectOption('Stroke mechanisms and vascular disorders');
-      const card=page.locator('[data-reference-id="pfo"]');await card.locator('summary').click();await card.getByRole('button').click();
+      const card=page.locator('[data-reference-id="pfo"]');await card.locator('summary').click();await card.getByRole('button',{name:/^Copy /}).click();
       const fallback=page.getByLabel('Evidence copy fallback');await fallback.waitFor();expect(await fallback.inputValue()).toContain('Limits:');expect(await fallback.inputValue()).toContain('https://');
       await page.getByLabel('Find a clinical question').fill('no matches xyz');expect(await fallback.count()).toBe(0);expect(await page.locator('.reference-card').count()).toBe(0);
       const session=await page.context().newCDPSession(page);await session.send('Emulation.setCPUThrottlingRate',{rate:4});
@@ -143,10 +143,10 @@ describe('curated reference integrity and interaction',()=>{
       await page.getByLabel('Find a clinical question').fill('RESTART');
       const topic=page.locator(`[data-reference-id="${study.relatedTopic}"]`);await topic.locator(':scope > summary').click();
       const card=topic.locator('[data-reference-id="restart"]');await card.locator(':scope > summary').click();
-      await card.getByRole('button').click();expect(await page.evaluate(()=>window.copied)).toBe(referenceText(study));
+      await card.getByRole('button',{name:/^Copy /}).click();expect(await page.evaluate(()=>window.copied)).toBe(referenceText(study));
       await card.locator(':scope > summary').click();await page.evaluate(()=>window.rejectCopy(Error('denied')));
       expect(await topic.evaluate(el=>el.open)).toBe(true);expect(await page.getByLabel('Evidence copy fallback').count()).toBe(0);
-      await card.locator(':scope > summary').click();await card.getByRole('button').click();await topic.locator(':scope > summary').click();
+      await card.locator(':scope > summary').click();await card.getByRole('button',{name:/^Copy /}).click();await topic.locator(':scope > summary').click();
       await page.evaluate(()=>window.rejectCopy(Error('denied')));await topic.locator(':scope > summary').click();
       expect(await page.getByLabel('Evidence copy fallback').count()).toBe(0);
     }finally{await page.close();}
@@ -160,10 +160,10 @@ describe('curated reference integrity and interaction',()=>{
   });
   it('ignores delayed clipboard results after navigation',async()=>{
     const page=await pageWith({deferred:true});try{
-      await page.locator('[data-reference-id="pfo"] > summary').click();await page.locator('[data-reference-id="pfo"]').getByRole('button').click();
+      await page.locator('[data-reference-id="pfo"] > summary').click();await page.locator('[data-reference-id="pfo"]').getByRole('button',{name:/^Copy /}).click();
       await page.locator('[data-reference-id="pfo"] > summary').click();await page.evaluate(()=>window.rejectCopy(Error('denied')));
       await page.locator('[data-reference-id="pfo"] > summary').click();expect(await page.getByLabel('Evidence copy fallback').count()).toBe(0);
-      await page.locator('[data-reference-id="pfo"]').getByRole('button').click();
+      await page.locator('[data-reference-id="pfo"]').getByRole('button',{name:/^Copy /}).click();
       await page.evaluate(()=>window.renderReference({active:false}));await page.evaluate(()=>window.rejectCopy(Error('denied')));
       expect(await page.getByLabel('Evidence copy fallback').count()).toBe(0);
       await page.evaluate(()=>window.renderReference({active:true}));expect(await page.getByText('Copied with sources and limits.').count()).toBe(0);
@@ -183,8 +183,9 @@ describe('curated reference integrity and interaction',()=>{
       expect(at('reference-summary')).toBeGreaterThan(-1);
       expect(at('reference-summary')).toBeLessThan(at('reference-recs'));
       expect(at('reference-recs')).toBeLessThan(at('reference-consider'));
-      expect(at('reference-consider')).toBeLessThan(order.indexOf('SECTION'));
-      expect(order.indexOf('SECTION')).toBeLessThan(at('reference-sources'));
+      // 7.14.0: the study summaries section is classed reference-studies (an in-card jump target).
+      expect(at('reference-consider')).toBeLessThan(at('reference-studies'));
+      expect(at('reference-studies')).toBeLessThan(at('reference-sources'));
       expect(await body.locator('.reference-consider > h3').innerText()).toBe('At the bedside');
       const topic=data.topics.find(record=>record.id==='acute-bp');
       const chips=await body.locator('.reference-recs .reference-chip:not(.reference-chip-loe)').evaluateAll(nodes=>nodes.map(node=>[node.textContent,node.className]));
@@ -205,5 +206,58 @@ describe('curated reference integrity and interaction',()=>{
       expect(await study.innerText()).toContain(data.studies.find(record=>record.id==='optimal-bp').headline);
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
     }finally{await page.close();}
+  });
+});
+
+// Copilot review on PR #274: the summary-list threshold, checked in the DOM. Two sentences stay one paragraph;
+// three become a list of exactly those three sentences, verbatim and in order. 7.14.0 adds in-card jumps, a
+// sources-checked line and the "What changed" log.
+describe('summary rendering threshold and 7.14.0 reading aids', () => {
+  const two = 'First sentence of two (AHA 2021, COR 1). Second sentence with 2.5 vs 3.1%.';
+  const three = 'Alpha holds a number, 4.6%. Beta cites a trial (TRIAL-1). Gamma closes with a caveat.';
+  async function withSummaries() {
+    const changed = structuredClone(envelope);
+    changed.data.topics.find(topic => topic.id === 'pfo').summary = two;
+    changed.data.topics.find(topic => topic.id === 'carotid').summary = three;
+    return pageWith({ envelope: changed });
+  }
+  it('keeps a two-sentence summary as one paragraph', async () => {
+    const page = await withSummaries();
+    try {
+      await page.evaluate(() => window.renderReference({ focusId: 'pfo' }));
+      const body = page.locator('[data-reference-id="pfo"] > .reference-body');
+      await body.waitFor();
+      expect(await body.locator(':scope > p.reference-summary').count()).toBe(1);
+      expect(await body.locator(':scope > p.reference-summary').textContent()).toBe(two);
+      expect(await body.locator(':scope > ul.reference-summary-list').count()).toBe(0);
+    } finally { await page.close(); }
+  });
+  it('turns a three-sentence summary into a list of the three sentences, verbatim', async () => {
+    const page = await withSummaries();
+    try {
+      await page.evaluate(() => window.renderReference({ focusId: 'carotid' }));
+      const list = page.locator('[data-reference-id="carotid"] > .reference-body > ul.reference-summary-list');
+      await list.waitFor();
+      expect(await list.locator(':scope > li').allTextContents()).toEqual(['Alpha holds a number, 4.6%.', 'Beta cites a trial (TRIAL-1).', 'Gamma closes with a caveat.']);
+      expect(await page.locator('[data-reference-id="carotid"] > .reference-body > p.reference-summary').count()).toBe(0);
+    } finally { await page.close(); }
+  });
+  it('jumps within a long topic, dates its sources and lists recent changes', async () => {
+    const page = await pageWith();
+    try {
+      await page.evaluate(() => window.renderReference({ focusId: 'ich-management' }));
+      const body = page.locator('[data-reference-id="ich-management"] > .reference-body');
+      await body.waitFor();
+      const jumps = body.locator(':scope > nav.reference-jumps button');
+      expect(await jumps.allTextContents()).toEqual(['Recommendations', 'At the bedside', 'Study summaries']);
+      await jumps.filter({ hasText: 'At the bedside' }).click();
+      expect(await page.evaluate(() => document.activeElement?.textContent)).toBe('At the bedside');
+      const topic = data.topics.find(record => record.id === 'ich-management');
+      expect(await body.locator('.reference-checked').textContent()).toBe(`Sources checked through ${topic.sources.map(source => source.checkedAt).sort().at(-1)}`);
+      const changes = page.locator('details.reference-changes');
+      expect(await changes.evaluate(node => node.open)).toBe(false);
+      await changes.locator(':scope > summary').click();
+      expect(await changes.locator('h2').first().textContent()).toBe(`${data.changes[0].date} v${data.changes[0].version} — ${data.changes[0].title}`);
+    } finally { await page.close(); }
   });
 });

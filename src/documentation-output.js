@@ -17,14 +17,15 @@ export function copyStatusMessage(result, label) {
 // Team handoff: safety-relevant lines from groups that otherwise stay out of the handoff.
 const HANDOFF_LINES = {
   // The antithrombotic plan (regimen, held/deferred, DAPT stop date) travels with the patient.
-  prevention: /^(Antithrombotic plan|Antithrombotic regimen|Documented DAPT start date|Planned DAPT stop date)/,
+  // An asundexian plan travels with its label-check status, so an unmet check is never dropped from the handoff.
+  prevention: /^(Antithrombotic plan|Antithrombotic regimen|Asundexian label checks|Documented DAPT start date|Planned DAPT stop date)/,
   // Weight provenance, allergies and contrast reactions bear on dosing, repeat imaging and orders.
   'context-details': /^(Weight estimated|Allergy review|Allergies and reported reactions|Prior iodinated contrast reaction|Contrast reaction)/,
   // Swallow, nutrition route and code status bear on the receiving team's first orders.
   'supportive-care': /^(Swallow screen|Current nutrition route|Goals-of-care discussion|Documented code status|Goals \/ code status)/,
   'special-context': /^/
 };
-export function formatDocumentation(state, consultation, groups, timeline) {
+export function formatDocumentation(state, consultation, groups, timeline, neurochecks = '') {
   const extras = groups.map(group => `${group.title}:\n${group.lines.join('\n')}`);
   if (timeline) extras.push(timeline);
   const format = DOCUMENT_FORMATS.some(([id]) => id === state.documentFormat) ? state.documentFormat : 'consultation';
@@ -36,7 +37,7 @@ export function formatDocumentation(state, consultation, groups, timeline) {
     const reversal = (timeline || '').split('\n').find(line => line.startsWith('ICH reversal administration:'));
     const withReversal = group => group.id === 'diagnosis-details' && reversal ? [...group.lines, reversal] : group.lines;
     const standaloneReversal = handoffGroups.some(group => group.id === 'diagnosis-details') ? null : reversal;
-    return [consultation, ...handoffGroups.map(group => `${group.title}:\n${withReversal(group).join('\n')}`), standaloneReversal].filter(Boolean).join('\n\n');
+    return [consultation, ...handoffGroups.map(group => `${group.title}:\n${withReversal(group).join('\n')}`), standaloneReversal, neurochecks].filter(Boolean).join('\n\n');
   }
   if (format === 'consultation') {
     if (!extras.length) return consultation;
@@ -66,5 +67,5 @@ export function formatDocumentation(state, consultation, groups, timeline) {
   const focusTitle = { 'follow-up': 'Interval events, function and follow-up', progress: 'Interval course and current plan', discharge: 'Hospital course and discharge arrangements', transfer: 'Transfer arrangements and receiving-team handoff', procedure: 'Procedure observations and recorded outcome' }[format];
   return [documentationLabel(state), `Clinical context:\n${consultation}`,
     ...(!groups.some(group => focus.includes(group.id)) ? [`${focusTitle}: not documented`] : []),
-    ...ordered.map(group => `${group.title}:\n${group.lines.join('\n')}`), timeline].filter(Boolean).join('\n\n');
+    ...ordered.map(group => `${group.title}:\n${group.lines.join('\n')}`), timeline, ['progress', 'transfer'].includes(format) ? neurochecks : ''].filter(Boolean).join('\n\n');
 }

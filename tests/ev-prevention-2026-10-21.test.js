@@ -33,7 +33,8 @@ describe('prevention evidence cards (2026-10-21 review)', () => {
       'af-timing': { 'ais-2026-154': ['2a', 'A'], 'secondary-prevention-2021-82': ['1', 'B-R'] },
       'secondary-prevention': { 'secondary-prevention-2021-144': ['1', 'A'], 'secondary-prevention-2021-28': ['1', 'B-R'], 'secondary-prevention-2021-32': ['1', 'A'] },
       carotid: { 'secondary-prevention-2021-60': ['1', 'A'], 'secondary-prevention-2021-66': ['2a', 'C-LD'] },
-      dissection: { 'ais-2026-142': ['2a', 'B-R'] },
+      // 7.14.0 adds secondary-prevention-2021-116 (I, C-EO) and -117 (IIa, B-R).
+      dissection: { 'ais-2026-142': ['2a', 'B-R'], 'secondary-prevention-2021-116': ['1', 'C-EO'], 'secondary-prevention-2021-117': ['2a', 'B-R'] },
       'minor-stroke-antiplatelets': { 'ais-2026-147': ['1', 'A'], 'ais-2026-148': ['2b', 'B-R'], 'ais-2026-149': ['2a', 'B-R'] }
     };
     for (const [id, recs] of Object.entries(expected)) {

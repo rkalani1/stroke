@@ -353,7 +353,8 @@ describe('shell behaviour in Chromium', { timeout: 60000 }, () => {
     const card = page.locator(`[data-reference-id="${topic.id}"]`);
     await card.waitFor();
     expect(await card.locator('.reference-bottom-line').textContent()).toBe(bottomLine(topic.summary));
-    const recs = topic.recommendations.length;
+    // Ungraded statements are counted apart from graded recommendations.
+    const recs = topic.recommendations.filter(rec => rec.cor !== 'Statement').length;
     expect(await card.locator('.reference-contents').textContent()).toContain(`${recs} guideline recommendation${recs === 1 ? '' : 's'}`);
     // Open, the summary paragraph repeats the sentence, so the preview steps aside (source rule:
     // the generated stylesheet is rebuilt at integration).

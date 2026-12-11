@@ -14,11 +14,14 @@ const changed = change => { const data = structuredClone(canonical); change(data
 
 describe('bounded clinical-reference data', () => {
   it('validates all topics, calculator presentations and completed studies against the source/route contract', () => {
-    expect(canonical.topics).toHaveLength(92);
+    // 7.14.0: + chronic subdural hematoma, hyperperfusion syndrome, carotid web and young-stroke testing topics.
+    expect(canonical.topics).toHaveLength(96);
     expect(new Set(canonical.topics.map(topic => topic.category)).size).toBe(9);
-    expect(canonical.calculators).toHaveLength(16);
+    // 7.14.0: + CHA₂DS₂-VA, Canadian TIA, RACE, LAMS, FAST-ED, Boston v2.0, the AHA 2026 EVT map and the DOAC label check.
+    expect(canonical.calculators).toHaveLength(24);
     // Currency 2026-10-31 (evt-acute-bp): + MILD-MT and LATE-MT study cards.
-    expect(canonical.studies).toHaveLength(90);
+    // 7.14.0: + 18 study cards (see docs/evidence-ledger-2026-12-10.md).
+    expect(canonical.studies).toHaveLength(108);
     expect(validate(canonical)).toEqual([]);
   });
 
@@ -189,8 +192,9 @@ describe('bounded clinical-reference data', () => {
   it('quotes a curated set of graded guideline recommendations on high-yield topics', () => {
     const recs = canonical.topics.flatMap(topic => (topic.recommendations || []).map(rec => ({ ...rec, topic: topic.id })));
     // 84 since 2026-10-22: pediatric-stroke quotes ais-2026-134 and -135 (archived transcription, table-28 p. 60).
-    expect(recs).toHaveLength(84);
-    for (const rec of recs) expect(rec.source).toMatch(/AHA|NCS|SVIN/);
+    // 147 since 2026-12-10: + ESO/EANS ICH 2025, ICAA/WSO CAA 2025, ESO PFO 2024, AHA 2021 secondary prevention and AHA 2023 aSAH items.
+    expect(recs).toHaveLength(147);
+    for (const rec of recs) expect(rec.source).toMatch(/AHA|NCS|SVIN|ESO|ICAA/);
     const tnk = recs.find(rec => rec.id === 'ais-2026-98' && rec.topic === 'acute-reperfusion');
     expect(tnk).toMatchObject({ cor: '1', loe: 'A' });
     expect(tnk.text).toContain('tenecteplase 0.25 mg/kg (max 25 mg) or alteplase 0.9 mg/kg (max 90 mg)');

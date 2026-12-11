@@ -127,7 +127,9 @@ export const ENCOUNTER_DETAIL_GROUPS = [
     text('etiologyPendingTests', 'Etiologic tests pending / responsible service')
   ] },
   { id: 'prevention', section: 'safety', title: 'Secondary prevention & medication review', when: diagnosis('ischemic', 'tia', 'ich', 'sah', 'cvt'), fields: [
-    choice('antithromboticPlanType', 'Antithrombotic plan', ['Single antiplatelet', 'Dual antiplatelet', 'Anticoagulant', 'Combination under specialist review', 'Held / deferred', 'Not indicated', 'Undecided']),
+    choice('antithromboticPlanType', 'Antithrombotic plan', ['Single antiplatelet', 'Dual antiplatelet', 'Asundexian with antiplatelet therapy', 'Anticoagulant', 'Combination under specialist review', 'Held / deferred', 'Not indicated', 'Undecided']),
+    // Asundexian (Sunharbo) U.S. label, 11/2026: noncardioembolic ischemic stroke (NIHSS ≤15) or high-risk TIA, with antiplatelet therapy.
+    choice('asundexianLabelReview', 'Asundexian label checks (noncardioembolic stroke NIHSS ≤15 or high-risk TIA; not for AF; ≥24 h after thrombolysis; not Child-Pugh B/C; no combined P-gp and strong CYP3A4 inducer)', ['All label checks reviewed', 'A label check is not met — plan under review', 'Not yet reviewed'], { when: is('antithromboticPlanType', 'Asundexian with antiplatelet therapy') }),
     text('antithromboticPlan', 'Antithrombotic regimen / indication / rationale'),
     date('daptStartDate', 'Documented DAPT start date', { when: dualAntiplateletPlan }),
     date('daptStopDate', 'Planned DAPT stop date', { when: dualAntiplateletPlan, after: 'daptStartDate', afterLabel: 'DAPT start' }),
@@ -243,7 +245,12 @@ export const ENCOUNTER_DETAIL_GROUPS = [
     text('dischargePendingTests', 'Pending results / owner / review plan', { when: dischargeEntered }),
     text('dischargeFollowup', 'Follow-up services / timing / appointment status', { when: dischargeEntered }),
     choice('educationStatus', 'Patient / caregiver education', ['Pending', 'Completed', 'Declined', 'Unable to complete'], { when: dischargeEntered }),
-    text('educationTopics', 'Education topics / understanding / return precautions discussed', { when: and(dischargeEntered, entered('educationStatus')) })
+    text('educationTopics', 'Education topics / understanding / return precautions discussed', { when: and(dischargeEntered, entered('educationStatus')) }),
+    // Joint Commission stroke (STK) measures, v2026A manual names. A documentation checklist, not abstraction.
+    ...[['stkVte', 'STK-1 Venous thromboembolism (VTE) prophylaxis', ['ischemic', 'ich']], ['stkAntithromboticDischarge', 'STK-2 Discharged on antithrombotic therapy', ['ischemic']],
+      ['stkAfAnticoagulation', 'STK-3 Anticoagulation therapy for atrial fibrillation/flutter', ['ischemic']], ['stkAntithromboticDay2', 'STK-5 Antithrombotic therapy by end of hospital day 2', ['ischemic']],
+      ['stkStatin', 'STK-6 Discharged on statin medication', ['ischemic']], ['stkEducation', 'STK-8 Stroke education', ['ischemic', 'ich']], ['stkRehab', 'STK-10 Assessed for rehabilitation', ['ischemic', 'ich']]]
+      .map(([key, label, types]) => choice(key, `Quality measure: ${label}`, [['Met', 'Met'], ['Not applicable', 'Not applicable / exclusion (reason documented)'], ['Open', 'Open — not yet met or documented']], { when: and(dischargeEntered, diagnosis(...types)), flag: state => state.details?.[key] === 'Open' ? ' [open quality-measure item]' : '' }))
   ] }
 ];
 

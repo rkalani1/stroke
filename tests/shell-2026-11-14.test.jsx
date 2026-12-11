@@ -25,9 +25,10 @@ const reference = read('data/clinical-reference.json');
 const { data } = JSON.parse(reference);
 
 describe('static markup and rules', () => {
-  it('renders the Calculators count region empty before any search, with no Clear button yet (a11y-06, ux-08)', () => {
+  // 7.14.0: before a search the fixed-height count row holds a one-line inventory hint instead of empty space.
+  it('renders the Calculators count region with the inventory hint before any search, with no Clear button yet (a11y-06, ux-08)', () => {
     const html = renderToStaticMarkup(<CalculatorDirectory state={newEncounter()} update={() => {}} definitions={data.calculators} />);
-    expect(html).toContain('<div class="workspace-status-row"><p role="status" class="workspace-help"></p></div>');
+    expect(html).toContain(`<div class="workspace-status-row"><p role="status" class="workspace-help">${data.calculators.length} worksheets · 8 Encounter calculators</p></div>`);
     expect(html).not.toContain('Clear search');
   });
   it('starts the phone section select at rest on "Choose a section"', () => {

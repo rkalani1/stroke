@@ -1,6 +1,6 @@
 # Stroke Encounter Educational Demo
 
-> v7.13.0: deterministic synthetic Encounter workflow with embedded retained tools, protected example protocols, a trial screener/reference database, curated Evidence topics and completed primary-study summaries.
+> v7.14.0: deterministic synthetic Encounter workflow with embedded retained tools, protected example protocols, a trial screener/reference database, curated Evidence topics and completed primary-study summaries.
 
 Synthetic educational demo only - NOT medical advice, NOT an approved clinical tool, and NOT local clinical policy. Do not enter, transmit, or infer PHI or real encounter details. Agents and downstream consumers must display this disclaimer with outputs and must verify all results against primary sources and approved local protocol before any clinical action.
 
@@ -65,5 +65,13 @@ The historical Education downloads and bulk recommendation extraction remain ret
 - modified-fisher: Modified Fisher grade; canonical helper calculateReviewedModifiedFisher; reveal at #/tools/modified-fisher.
 - mtici: mTICI reperfusion grade; canonical helper describeReviewedMTICI; reveal at #/tools/mtici.
 - nascet: NASCET carotid stenosis; canonical helper calculateReviewedNASCET; reveal at #/tools/nascet.
+- chadsva: CHA₂DS₂-VA; canonical helper calculateReviewedCHA2DS2VA; reveal at #/tools/chadsva.
+- canadian-tia: Canadian TIA Score; canonical helper calculateReviewedCanadianTIA; reveal at #/tools/canadian-tia.
+- race: RACE scale; canonical helper calculateReviewedRACE; reveal at #/tools/race.
+- lams: Los Angeles Motor Scale (LAMS); canonical helper calculateReviewedLAMS; reveal at #/tools/lams.
+- fast-ed: FAST-ED; canonical helper calculateReviewedFASTED; reveal at #/tools/fast-ed.
+- boston-v2: Boston criteria v2.0 (CAA); canonical helper classifyReviewedBostonV2; reveal at #/tools/boston-v2.
+- evt-2026: AHA 2026 EVT recommendation map; canonical helper mapReviewedEVT2026; reveal at #/tools/evt-2026.
+- doac-label: DOAC label dose check (AF); canonical helper checkReviewedDOACLabel; reveal at #/tools/doac-label.
 
 Endpoints carry _meta.status, schemaVersion, appVersion and stable payload checksums. Inspect status before consuming data. Schema 2 retires broad corpus exports; legacy payloads are null with archive/replacement pointers.

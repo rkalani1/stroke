@@ -51,13 +51,16 @@ describe('registry re-verification on 2026-10-21 (statuses and dates rechecked 2
   // Overall status of each full record read with get_trial_details on 2026-10-21; unchanged at the 2026-10-31 recheck.
   // SISTER and FASTEST-2 were removed from the catalog on 2026-11-01.
   // Full records re-read 2026-12-10: CLARITY now RECRUITING; CAPTIVA and CAPPRICORN-1 removed from the catalog.
-  const status = { STEP: 'RECRUITING', PICASSO: 'RECRUITING', TESTED: 'RECRUITING', MINUTE: 'RECRUITING', CLARITY: 'RECRUITING', INTERCEPT: 'RECRUITING', ASPIRE: 'RECRUITING', SATURN: 'RECRUITING', 'SCOUTS-3': 'RECRUITING', VERIFY: 'RECRUITING', 'MR-PICS': 'RECRUITING', 'TELE-REHAB-2': 'RECRUITING', DISCOVERY: 'RECRUITING' };
+  const status = { STEP: 'RECRUITING', PICASSO: 'RECRUITING', TESTED: 'RECRUITING', MINUTE: 'RECRUITING', CLARITY: 'RECRUITING', INTERCEPT: 'RECRUITING', ASPIRE: 'RECRUITING', SATURN: 'RECRUITING', 'SCOUTS-3': 'RECRUITING', VERIFY: 'RECRUITING', 'MR-PICS': 'RECRUITING', 'TELE-REHAB-2': 'RECRUITING', DISCOVERY: 'RECRUITING',
+    // 7.14.0 reference profiles (full records read 2026-12-10).
+    'ESTER-DOAC': 'NOT_YET_RECRUITING', EVEREST: 'RECRUITING', 'Autologous mitochondria': 'RECRUITING', ORION: 'RECRUITING', ReMEDy2: 'RECRUITING', 'BLOCK-SAH': 'RECRUITING', HARNESS: 'RECRUITING', 'REACT-AF': 'RECRUITING', 'ROXI-INCLINE': 'RECRUITING', STAR: 'RECRUITING', 'CADASIL cohort': 'RECRUITING' };
   // Exact-day AREA[LastUpdatePostDate] queries rerun on 2026-10-31: a RANGE[2026-10-21,MAX] query over all 16 NCT IDs
   // returned only CLARITY, TELE-REHAB-2 and CAPTIVA (each last updated 2026-10-26); the other 13 dates matched exactly.
   // Rerun on 2026-11-14: TELE-REHAB-2 (2026-11-05), CAPTIVA (2026-11-10) and CAPPRICORN-1 (2026-11-13) were updated
   // with status and eligibility unchanged; the other 12 dates matched exactly. Rerun on 2026-12-10 (full records):
   // CLARITY (2026-11-18), TESTED (2026-11-30) and TELE-REHAB-2 (2026-12-09) were updated; eligibility text unchanged.
-  const lastUpdate = { STEP: '2025-12-04', PICASSO: '2026-10-02', TESTED: '2026-11-30', MINUTE: '2026-09-15', CLARITY: '2026-11-18', INTERCEPT: '2026-08-19', ASPIRE: '2026-05-08', SATURN: '2026-04-21', 'SCOUTS-3': '2026-08-13', VERIFY: '2026-08-20', 'MR-PICS': '2026-04-13', 'TELE-REHAB-2': '2026-12-09', DISCOVERY: '2026-09-14' };
+  const lastUpdate = { STEP: '2025-12-04', PICASSO: '2026-10-02', TESTED: '2026-11-30', MINUTE: '2026-09-15', CLARITY: '2026-11-18', INTERCEPT: '2026-08-19', ASPIRE: '2026-05-08', SATURN: '2026-04-21', 'SCOUTS-3': '2026-08-13', VERIFY: '2026-08-20', 'MR-PICS': '2026-04-13', 'TELE-REHAB-2': '2026-12-09', DISCOVERY: '2026-09-14',
+    'ESTER-DOAC': '2026-06-02', EVEREST: '2026-05-22', 'Autologous mitochondria': '2026-12-02', ORION: '2026-09-21', ReMEDy2: '2026-11-24', 'BLOCK-SAH': '2026-11-30', HARNESS: '2026-11-04', 'REACT-AF': '2026-11-03', 'ROXI-INCLINE': '2026-11-17', STAR: '2025-12-24', 'CADASIL cohort': '2026-01-15' };
 
   it('records the re-read date, status and last update of all profiles consistently', () => {
     expect(screenerTrials.map(t => t.acronym).sort()).toEqual(Object.keys(status).sort());

@@ -23,7 +23,7 @@ export function CalculatorDirectory({ state, update, tool, definitions: calculat
     <div className="calculator-search"><label className="workspace-field"><span>Find a calculator</span><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Name or abbreviation" /></label></div>
     {/* The count and Clear search share a row of fixed height, so typing never moves the list below; the
         count region is always rendered, so each change is announced. */}
-    <div className="workspace-status-row"><p role="status" className="workspace-help">{query.trim() ? resultCount ? `${resultCount} calculator${resultCount === 1 ? '' : 's'} found.` : 'No calculators found. Try a name or abbreviation, or clear the search.' : ''}</p>
+    <div className="workspace-status-row"><p role="status" className="workspace-help">{query.trim() ? resultCount ? `${resultCount} calculator${resultCount === 1 ? '' : 's'} found.` : 'No calculators found. Try a name or abbreviation, or clear the search.' : `${calculatorDefinitions.length} worksheets · ${ENCOUNTER_TOOLS.length} Encounter calculators`}</p>
       {query && <button type="button" className="workspace-secondary-action" onClick={() => setQuery('')}>Clear search</button>}
     </div>
     <div hidden={!encounterTools.length}><h2>Encounter calculators</h2>

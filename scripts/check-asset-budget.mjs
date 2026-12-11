@@ -184,6 +184,11 @@ const precache = corePrecacheBytes();
 // accessibility state, and the 7.11.0 memoization already removed the dead weight we found. Reviewed ceilings keep
 // ~2% headroom: initial 133 KB gzip / 390 KB raw, all JS 268 KB gzip / 884 KB raw. Route-level splitting of the
 // Encounter worksheets remains the lever before another raise.
+// 2026-12-10 v7.14.0 (reviewed raise, deferred code only): eight Calculators-only worksheets (moved to
+// supplementary-calculators-extra.js so the initial graph stays at 130.75 KB gzip / 383.7 KB raw, under its
+// ceilings), eleven Trials reference profiles, Evidence reading aids and the STK discharge checklist. Measured at
+// the release build: all JS 270.2 KB gzip / 898.5 KB raw (2.2 KB and 14.5 KB over). Reviewed ceilings keep ~2%
+// headroom: all JS 276 KB gzip / 916 KB raw. The initial-graph ceilings are unchanged.
 const checks = [
   {
     id: 'app-js-gzip',
@@ -206,12 +211,12 @@ const checks = [
   {
     id: 'all-js-gzip', label: 'All offline JavaScript (gzip)',
     actual: sumSizes(manifest.files.map(file => file.path), gzipSizeOf),
-    budget: 268 * KB, unit: KB, unitLabel: 'KB', note: 'Deferred modules still count toward the whole payload',
+    budget: 276 * KB, unit: KB, unitLabel: 'KB', note: 'Deferred modules still count toward the whole payload', // 7.14.0 (measured 270.2 KB); 7.12.0 was 268 KB
   },
   {
     id: 'all-js-raw', label: 'All offline JavaScript (raw)',
     actual: sumSizes(manifest.files.map(file => file.path), sizeOf),
-    budget: 884 * KB, unit: MB, unitLabel: 'MB', note: '',
+    budget: 916 * KB, unit: MB, unitLabel: 'MB', note: '', // 7.14.0 (measured 898.5 KB); 7.12.0 was 884 KB
   },
   {
     id: 'tailwind-css',

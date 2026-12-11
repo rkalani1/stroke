@@ -36,9 +36,10 @@ describe('eligibilityTables — structure & integrity', () => {
   it('has the expected trial count per table', () => {
     const counts = Object.fromEntries(eligibilityTables.map((t) => [`${t.category}-${t.phase}`, t.trials.length]));
     expect(counts).toEqual({
-      'ischemic-acute': 2,
+      // 7.14.0: + ESTER-DOAC, EVEREST, ORION, ReMEDy2 and autologous mitochondria (acute); HARNESS (outpatient).
+      'ischemic-acute': 7,
       'ischemic-inpatient': 6,
-      'ischemic-outpatient': 5,
+      'ischemic-outpatient': 6,
       'ich-acute': 2,
       'ich-inpatient': 4,
       'ich-outpatient': 3
@@ -97,8 +98,8 @@ describe('eligibilityTables — recruitment status (2026-10-03 registry audit)',
 
   it('lists the acute profiles and keeps PICASSO as a flagged criteria reference', () => {
     expect(eligibilityTables.find(t => t.id === 'ich-acute').trials.map(t => t.acronym)).toEqual(['MINUTE', 'SATURN']);
-    expect(eligibilityTables.find(t => t.id === 'ischemic-acute').trials.map(t => t.acronym)).toEqual(['STEP', 'PICASSO']);
-    expect([...new Set(allTrials.filter(t => t.referenceOnly).map(t => t.acronym))].sort()).toEqual(['DISCOVERY', 'PICASSO']);
+    expect(eligibilityTables.find(t => t.id === 'ischemic-acute').trials.map(t => t.acronym)).toEqual(['STEP', 'PICASSO', 'ESTER-DOAC', 'EVEREST', 'ORION', 'ReMEDy2', 'Autologous mitochondria']);
+    expect([...new Set(allTrials.filter(t => t.referenceOnly).map(t => t.acronym))].sort()).toEqual(['Autologous mitochondria', 'DISCOVERY', 'ESTER-DOAC', 'EVEREST', 'HARNESS', 'ORION', 'PICASSO', 'ReMEDy2'].sort());
     expect(allTrials.some(t => t.unverified)).toBe(false);
   });
 });
