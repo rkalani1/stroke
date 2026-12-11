@@ -4,7 +4,7 @@ Every clinical addition in 7.14.0, with the primary source it was checked agains
 
 ## Method
 
-- **Guideline recommendations** come from the repository's archived, source-compared transcriptions (`archive/pre-encounter-first-20261001-4f8e99d`, `data/guidelines/*.json`, reviewed 2026-09-30). Class, level, strength and certainty are copied as transcribed; the archive's grading notes ("Quality of evidence…", "Source note…") are removed and never shown as guideline text. AHA class 3 keeps its archived note (Harm or No Benefit). ESO GRADE items keep Strong/Conditional with their certainty; ESO expert consensus statements are shown as "Ungraded statement · Expert consensus". ICAA/WSO 2025 items keep their native Strong/Weak strength with no certainty grade. As before, the stored wording is the transcription's close rendering of each recommendation, anchored by its ID and page; check the source before quoting it verbatim.
+- **Guideline recommendations** come from the repository's archived, source-compared transcriptions (`archive/pre-encounter-first-20261001-4f8e99d`, `data/guidelines/*.json`, reviewed 2026-09-30). Class, level, strength and certainty are copied as transcribed; the archive's grading notes ("Quality of evidence…", "Source note…") are removed and never shown as guideline text. AHA class 3 keeps its archived note (Harm or No Benefit). ESO GRADE items show the strength ESO prints (Strong or Weak) with their certainty; ESO expert consensus statements are shown as "Ungraded statement · Expert consensus". ICAA/WSO 2025 items keep their native Strong/Weak strength with no certainty grade. As before, the stored wording is the transcription's close rendering of each recommendation, anchored by its ID and page; check the source before quoting it verbatim.
 - **Study cards** use only numbers in the PubMed abstract (efetch, 2026-12-10).
 - **Calculators** were checked against the primary publication, its published table or the current U.S. label, as listed below. Anything that could not be checked was not built.
 - **Trials references** come from the full ClinicalTrials.gov API v2 record of each study, read 2026-12-10. Sponsors and site lists are not stored (institution-clean rule).
@@ -48,6 +48,16 @@ Eleven reference-only profiles (not screened): ESTER-DOAC (NCT07621796, not yet 
 
 ## Encounter
 
-- Joint Commission STK measures at discharge use the v2026A manual names (STK-1, -2, -3, -5, -6, -8, -10), per [the Joint Commission stroke measure list](https://jointcommission.org/measurement/measures/stroke); the checklist is documentation, not abstraction.
+- Joint Commission STK measures at discharge use the names on [the Joint Commission stroke measure list](https://jointcommission.org/measurement/measures/stroke) (STK-1, -2, -3, -5, -6, -8, -10); the checklist is documentation, not abstraction.
 - Asundexian plan checks follow the November 2026 U.S. label already cited on the OCEANIC-STROKE card.
 - The post-thrombolysis neuro-check schedule reuses `computeNeurocheckSchedule` (q15 min × 2 h, q30 min × 6 h, hourly to 24 h).
+
+## Verification pass (7.14.1, 2026-12-10)
+
+Every 7.14.0 addition was re-checked against its primary source after release.
+
+- **Recommendations:** all 73 archive-derived items on the site (the 63 new ones and 10 earlier AHA 2021/2023 items) match the archived transcription in text, class, level and page. ESO grades were compared with the printed tables ([ESO/EANS ICH 2025, Table 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC12098356/); [ESO PFO 2024, Table 12](https://pmc.ncbi.nlm.nih.gov/articles/PMC11569559/)): strength and certainty agree, but ESO prints "Weak", which 7.14.0 showed as "Conditional". **Corrected** to Weak (10 items).
+- **Study cards and new topics:** every number in the 18 cards and the three trial-based topics was matched to its PubMed abstract by script; no mismatch (the only unmatched tokens were guideline years, "8 countries" written as "eight", and the derived "first 1–2 days" from an onset IQR of 8–36 h).
+- **Calculators:** FAST-ED items ([PMC4961538](https://pmc.ncbi.nlm.nih.gov/articles/PMC4961538/)), LAMS items ([PMC2743906](https://pmc.ncbi.nlm.nih.gov/articles/PMC2743906/)), Boston v2.0 rules and thresholds ([PMC9389452](https://pmc.ncbi.nlm.nih.gov/articles/PMC9389452/)) and Canadian TIA weights and bands confirmed. **Improved:** the Boston white-matter thresholds (>20 CSO perivascular spaces in one hemisphere; >10 bilateral subcortical FLAIR dots) and the CHA₂DS₂-VA item definitions (ESC 2024 heart failure, hypertension, diabetes and vascular disease, including significant CAD on imaging and complex aortic plaque) are now in the field labels.
+- **Trials:** all eleven profiles re-read from the live registry: status and last-update dates unchanged; every number in the stored criteria appears in the registry record.
+- **Encounter:** STK names match the Joint Commission list; "STK-5 … day two" now matches its wording. The [Sunharbo label](https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/221291Orig1s000lbl.pdf) limits use to noncardioembolic stroke but states no separate AF restriction; **corrected** the asundexian check, which said "not for AF".
