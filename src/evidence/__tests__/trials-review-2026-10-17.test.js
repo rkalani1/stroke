@@ -137,11 +137,13 @@ describe('tri-state: potential match / insufficient information / does not meet 
     expect(enrollmentLabel(trial('CLARITY'))).toBe('Recruiting (registry)');
     const ahead = { ...trial('CLARITY'), externalMetadata: { ...trial('CLARITY').externalMetadata, registryStatus: 'NOT_YET_RECRUITING' } };
     expect(enrollmentLabel(ahead)).toBe('Recruiting (registry not yet updated)');
-    expect(evaluateAll(S({ classification: 'ich' })).briefingNote.split('\n')[1]).toBe('Statuses are overall registry statuses at that check; local site activation is not confirmed.');
+    // TELE-REHAB-2 and INTERCEPT carry a dated local "not yet open" status (2026-12-11), so both notes name the "locally" marking.
+    expect(evaluateAll(S({ classification: 'ich' })).briefingNote.split('\n')[1]).toBe('Statuses are overall registry statuses at that check, except where marked "locally" (dated local study-team check); local site activation is otherwise not confirmed.');
     const note = evaluateAll(S({ classification: 'ischemic' })).briefingNote;
-    expect(note.split('\n')[1]).toBe('Statuses are overall registry statuses at that check; local site activation is not confirmed.');
+    expect(note.split('\n')[1]).toBe('Statuses are overall registry statuses at that check, except where marked "locally" (dated local study-team check); local site activation is otherwise not confirmed.');
+    expect(evaluateAll(S({ classification: 'ich' }), screenerTrials.filter(t => t.externalMetadata.localActivationStatus === 'not_assessed')).briefingNote.split('\n')[1]).toBe('Statuses are overall registry statuses at that check; local site activation is not confirmed.');
     const aheadNote = evaluateAll(S({ classification: 'ischemic' }), screenerTrials.map(t => t.acronym === 'CLARITY' ? ahead : t)).briefingNote;
-    expect(aheadNote.split('\n')[1]).toBe('Statuses are overall registry statuses at that check, except where marked "registry not yet updated"; local site activation is not confirmed.');
+    expect(aheadNote.split('\n')[1]).toBe('Statuses are overall registry statuses at that check, except where marked "registry not yet updated" or "locally" (dated local study-team check); local site activation is otherwise not confirmed.');
   });
 });
 
@@ -290,7 +292,7 @@ describe('registry wording restored in to-confirm prompts', () => {
   it('INTERCEPT lists its device-specific registry exclusions (TO-11)', () => {
     // NCT05723926 exclusions 1, 4-8, 10-12.
     const r = evaluate('INTERCEPT', { classification: 'ischemic', onsetVal: 10, onsetUnit: 'days', afibHistory: true });
-    expect(r.status).toBe('pending');
+    expect(r.status).toBe('soon'); // not yet open locally (2026-12-11)
     const c = toConfirm(r).join(' ');
     for (const re of [/percutaneous left atrial appendage occlusion/, /planned left atrial appendage occlusion/, /nickel or titanium/, /aneurysm ≥6 mm/, /free-floating/, /neck surgery or radiation/, /overt systemic infection/, /another investigational drug or device/, /coagulation disorder/]) expect(c).toMatch(re);
     expect(trial('INTERCEPT').exactExclusionCriteria).not.toContain('Left atrial appendage occlusion device implanted after the most recent ischemic stroke, or planned LAA occlusion');
@@ -321,7 +323,7 @@ describe('CLARITY follows the 2026-10-15 registry version (TO-1)', () => {
     const [group, item] = find(r, 'CLARITY');
     expect(group).toBe('excluded');
     expect(item.exclusionReasons.join(' ')).toMatch(/atrial fibrillation/);
-    expect(find(r, 'INTERCEPT')[0]).toBe('pending');
+    expect(find(r, 'INTERCEPT')[0]).toBe('soon'); // possible, but not yet open locally (2026-12-11)
   });
   it('keeps the valve/LVAD prompt when AF is absent and the full prompt when AF is unknown', () => {
     expect(evaluate('CLARITY', { ...base, afibHistory: false }).pendingCriteria).toContain('Confirm no mechanical heart valve or left ventricular assist device');

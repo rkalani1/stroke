@@ -506,8 +506,22 @@ export function phaseLabel(metadata = {}) {
 // A profile the maintainer marked recruiting before its registry record says so (noted in its sourceGaps).
 const aheadOfRegistry = trial => trial.status === 'enrolling' && Boolean(trial.externalMetadata?.registryStatus) && trial.externalMetadata.registryStatus !== 'RECRUITING';
 
+// A local study-team check (recorded with its date) overrides the registry wording for this site only.
+export const LOCAL_STATUS_LABELS = { pending: 'Not yet open locally (registry: recruiting)', not_enrolling: 'Not enrolling locally (registry: recruiting)' };
+export const localStatus = trial => LOCAL_STATUS_LABELS[trial?.externalMetadata?.localActivationStatus] ? trial.externalMetadata.localActivationStatus : null;
+
+// The note's exceptions name only the markings that appear among the listed studies.
+const statusNote = items => {
+  const ahead = items.some(item => aheadOfRegistry(item.trial)), local = items.some(item => localStatus(item.trial));
+  if (!ahead && !local) return 'Statuses are overall registry statuses at that check; local site activation is not confirmed.';
+  const marks = [ahead && '"registry not yet updated"', local && '"locally" (dated local study-team check)'].filter(Boolean).join(' or ');
+  return `Statuses are overall registry statuses at that check, except where marked ${marks}; local site activation is otherwise not confirmed.`;
+};
+
 export function enrollmentLabel(trial, result) {
-  // Registry status is the overall study status, never local site availability.
+  // Registry status is the overall study status; a dated local check is labelled as local.
+  const local = localStatus(trial);
+  if (local) return LOCAL_STATUS_LABELS[local];
   if (result?.notYetEnrolling || trial.status === 'soon') return 'Not yet recruiting (registry)';
   if (result?.beforeWindow) return 'Before study window';
   if (trial.status === 'enrolling') return aheadOfRegistry(trial) ? 'Recruiting (registry not yet updated)' : 'Recruiting (registry)';
@@ -672,9 +686,7 @@ export function buildBriefingNote(state, buckets, nowMs = null, { staleImport = 
   };
 
   const lines = ['TRIAL SCREEN — first pass' + (checkLabel ? ` (${checkLabel})` : ''), staleImport === true ? STALE_IMPORT_NOTE : staleImport, conflictNote(state, nowMs),
-    [...eligible, ...pending, ...soon].some(item => aheadOfRegistry(item.trial))
-      ? 'Statuses are overall registry statuses at that check, except where marked "registry not yet updated"; local site activation is not confirmed.'
-      : 'Statuses are overall registry statuses at that check; local site activation is not confirmed.', 'Inputs: ' + inputs.join(' · ')].filter(Boolean);
+    statusNote([...eligible, ...pending, ...soon]), 'Inputs: ' + inputs.join(' · ')].filter(Boolean);
   if (recorded.length) lines.push('Exclusions recorded: ' + recorded.join('; '));
   lines.push('Anything not listed was not entered and remains unknown.', '');
 

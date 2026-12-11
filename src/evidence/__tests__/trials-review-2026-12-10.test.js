@@ -13,9 +13,10 @@ const evaluate = (acronym, facts) => {
 
 describe('catalog after the 2026-12-10 review', () => {
   // 7.14.0 adds eleven reference profiles (still none closed).
-  it('keeps 24 profiles, none closed, and no trace of the removed studies', () => {
+  it('keeps 24 profiles, only DISCOVERY closed (locally), and no trace of the removed studies', () => {
     expect(screenerTrials).toHaveLength(24);
-    expect(screenerTrials.filter(t => t.status === 'closed')).toEqual([]);
+    // DISCOVERY closed locally on 2026-12-11 (study-team report); nothing else is closed.
+    expect(screenerTrials.filter(t => t.status === 'closed').map(t => t.acronym)).toEqual(['DISCOVERY']);
     const text = JSON.stringify(screenerTrials);
     for (const gone of ['CAPTIVA', 'NCT05047172', 'CAPPRICORN', 'NCT06393712', 'ALN-APP']) expect(text).not.toContain(gone);
   });

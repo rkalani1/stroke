@@ -146,11 +146,12 @@ describe('MINUTE anticoagulant and pregnancy exclusions (H2)', () => {
 });
 
 describe('INTERCEPT timing groups as an OR criterion (M3)', () => {
+  // Not yet open locally (2026-12-11), so a criteria-compatible result sits in the "soon" bucket.
   const base = { classification: 'ischemic', afibHistory: true, onsetUnit: 'days' };
   it('accepts <6 weeks regardless of OAC at the index stroke', () => {
     for (const takingOac of [true, false, 'unselected']) {
       const r = evaluate('INTERCEPT', { ...base, onsetVal: 20, takingOac });
-      expect(r.status).toBe('pending');
+      expect(r.status).toBe('soon');
       expect(r.matchedCriteria).toContain('Timing group: index stroke <6 weeks before enrollment (any OAC status)');
     }
   });
@@ -160,13 +161,13 @@ describe('INTERCEPT timing groups as an OR criterion (M3)', () => {
     expect(off.status).toBe('excluded');
     expect(off.exclusionReasons.join(' ')).toMatch(/6–52 weeks only if on OAC/);
     const unknown = evaluate('INTERCEPT', { ...base, onsetVal: 100 });
-    expect(unknown.status).toBe('pending');
+    expect(unknown.status).toBe('soon');
     expect(unknown.pendingCriteria).toContain('Confirm timing group: <6 weeks from index stroke (any OAC status) OR 6–52 weeks if on OAC at the index stroke');
     expect(evaluate('INTERCEPT', { ...base, onsetVal: 400, takingOac: true }).status).toBe('excluded');
   });
   it('allows a TIA classification but requires imaging-positive confirmation', () => {
     const r = evaluate('INTERCEPT', { ...base, classification: 'tia', onsetVal: 10 });
-    expect(r.status).toBe('pending');
+    expect(r.status).toBe('soon');
     expect(toConfirm(r).join(' ')).toMatch(/TIA-classified event .* qualifies only with an imaging-positive infarct/);
     expect(EXCLUSION_ITEMS.filter(i => i.trials.includes('INTERCEPT')).every(i => i.classifications.includes('tia'))).toBe(true);
   });

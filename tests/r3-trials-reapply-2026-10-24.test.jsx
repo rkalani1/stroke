@@ -164,6 +164,8 @@ describe('choosing a classification ends the import and keeps only the user\'s o
     expect([answerFacts(restarted, { afibHistory: false }).afibHistory, conflictNote(answerFacts(restarted, { afibHistory: false }), null)]).toEqual([false, '']);
   });
 
+  // INTERCEPT is not yet open locally (2026-12-11), which moves it to LATER; these checks reopen it so the AF gate is still exercised.
+  const openCatalog = screenerTrials.map(t => t.acronym === 'INTERCEPT' ? { ...t, status: 'enrolling', externalMetadata: { ...t.externalMetadata, localActivationStatus: 'not_assessed' } } : t);
   // Third verifier, round 4 (r1-reclassify, browser-r1): TIA, age 70, LKW 3 days, Encounter "no AF documented".
   it.each(['tia', 'ischemic'])('AF documented Yes against the Encounter\'s "no AF", then %s chosen: AF stays unknown and listed, and INTERCEPT never becomes a potential match on it', to => {
     const e = encounter({ diagnosisCategory: 'tia', age: '70', ...lkwAt(now - 72 * HOUR) }, { details: { afDetected: 'no' } });
@@ -176,13 +178,13 @@ describe('choosing a classification ends the import and keeps only the user\'s o
     state = answerFacts(state, { onsetVal: 3, onsetUnit: 'days', onsetRangeHours: [24, 168], onsetAnchorMs: null });
     state = answerFacts(state, { exclusions: Object.fromEntries(refinerItems(state, null).map(item => [item.id, false])) });
     expect([state.afibHistory, conflictNote(state, null)]).toEqual(['unselected', AF_NOTE]);
-    const r = evaluateAll(state, screenerTrials, null);
+    const r = evaluateAll(state, openCatalog, null);
     expect(potentialMatches(r).map(i => i.trial.acronym)).not.toContain('INTERCEPT');
     expect(r.briefingNote.split('\n')).toContain(AF_NOTE);
     expect(r.briefingNote).not.toMatch(/^Inputs: .*atrial fibrillation/m);
     expect(r.briefingNote).toContain('Confirm documented clinical atrial fibrillation');
     // Control: once the user answers AF documented, the same screen is a potential match, so AF was the only gate.
-    expect(potentialMatches(evaluateAll(answerFacts(state, { afibHistory: true }), screenerTrials, null)).map(i => i.trial.acronym)).toContain('INTERCEPT');
+    expect(potentialMatches(evaluateAll(answerFacts(state, { afibHistory: true }), openCatalog, null)).map(i => i.trial.acronym)).toContain('INTERCEPT');
   });
 
   it('AF or flutter No against an Encounter AF, ICH chosen again: both stay unknown and listed, and AF or flutter is not derived', () => {
@@ -354,17 +356,17 @@ describe('the same reproductions on the real controls in a browser', () => {
       await open$('Optional exclusion review');
       const refiner = 'details:has(summary:has-text("Optional exclusion review")) select';
       for (const label of await page.locator(refiner).evaluateAll(els => els.map(el => el.getAttribute('aria-label')))) await select(label, 'false');
-      expect([await value('Atrial fibrillation documented'), await status(), await card('INTERCEPT').getAttribute('data-completeness')]).toEqual(['', AF_NOTE, 'insufficient-information']);
+      expect([await value('Atrial fibrillation documented'), await status(), await card('INTERCEPT').getAttribute('data-completeness')]).toEqual(['', AF_NOTE, null]);
       for (const answer of ['true', 'false']) {
         await select('On oral anticoagulant at index stroke', answer);
-        expect([await value('Atrial fibrillation documented'), await status(), await card('INTERCEPT').getAttribute('data-completeness')], answer).toEqual(['', AF_NOTE, 'insufficient-information']);
+        expect([await value('Atrial fibrillation documented'), await status(), await card('INTERCEPT').getAttribute('data-completeness')], answer).toEqual(['', AF_NOTE, null]);
       }
       const note = await copied();
       expect(note.split('\n')).toContain(AF_NOTE);
       expect(note).not.toMatch(/POTENTIAL MATCH \(\d+\)[^\n]*\n- INTERCEPT/);
-      // Answering AF documented itself settles it.
+      // Answering AF documented itself settles it. (INTERCEPT is not yet open locally since 2026-12-11, so its card sits under Later with no completeness grade; the AF gate itself is checked in the unit test above with INTERCEPT reopened.)
       await select('Atrial fibrillation documented', 'true');
-      expect([await status(), await card('INTERCEPT').getAttribute('data-completeness')]).toEqual(['', 'potential-match']);
+      expect([await status(), await card('INTERCEPT').getAttribute('data-completeness')]).toEqual(['', null]);
     } finally { await page.close(); }
     expect(errors).toEqual([]);
   }, 30000);
@@ -381,7 +383,7 @@ describe('the same reproductions on the real controls in a browser', () => {
       const allAbsent = async () => { for (const label of await page.locator(refiner).evaluateAll(els => els.map(el => el.getAttribute('aria-label')))) await select(label, 'false'); };
       await open$('Optional exclusion review');
       await allAbsent();
-      expect([await value('Atrial fibrillation documented'), await card('INTERCEPT').getAttribute('data-completeness')]).toEqual(['', 'insufficient-information']);
+      expect([await value('Atrial fibrillation documented'), await card('INTERCEPT').getAttribute('data-completeness')]).toEqual(['', null]);
       for (const name of ['TIA', 'Ischemic stroke']) {
         await page.getByRole('button', { name, exact: true }).click();
         expect(await value('Atrial fibrillation documented'), name).toBe('');
@@ -392,14 +394,14 @@ describe('the same reproductions on the real controls in a browser', () => {
       await page.getByRole('button', { name: /^24h – 7d/ }).click();
       if (!(await page.locator('details:has(summary:has-text("Optional exclusion review"))').evaluate(d => d.open))) await open$('Optional exclusion review');
       await allAbsent();
-      expect([await value('Atrial fibrillation documented'), await status(), await card('INTERCEPT').getAttribute('data-completeness')]).toEqual(['', AF_NOTE, 'insufficient-information']);
+      expect([await value('Atrial fibrillation documented'), await status(), await card('INTERCEPT').getAttribute('data-completeness')]).toEqual(['', AF_NOTE, null]);
       const note = await copied();
       expect(note.split('\n')).toContain(AF_NOTE);
       expect(note).not.toMatch(/^Inputs: .*atrial fibrillation/m);
       expect(note).toMatch(/^POTENTIAL MATCH \(0\)/m);
-      // Answering AF documented settles the conflict, and only then is INTERCEPT a potential match.
+      // Answering AF documented settles the conflict. (INTERCEPT sits under Later, not yet open locally since 2026-12-11.)
       await select('Atrial fibrillation documented', 'true');
-      expect([await status(), await card('INTERCEPT').getAttribute('data-completeness')]).toEqual(['', 'potential-match']);
+      expect([await status(), await card('INTERCEPT').getAttribute('data-completeness')]).toEqual(['', null]);
     } finally { await page.close(); }
     expect(errors).toEqual([]);
   }, 30000);

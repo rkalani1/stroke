@@ -6,7 +6,10 @@
 //
 // COMPLIANCE: every object is institution-clean — zero identifiers, every
 // trial carries `noContactInfo: true`, pathways are generic ("Consult Stroke
-// Research Coordinator …"), and `localActivationStatus` is never asserted.
+// Research Coordinator …"). `localActivationStatus` stays `not_assessed`
+// unless the local study team has reported otherwise; then it is `pending`
+// (not yet open) or `not_enrolling`, with `localCheckDate` and a sourceGaps
+// note, and the label says "locally" so it is never read as registry status.
 // Profiles flagged `referenceOnly` (criteria-table/Database references) and
 // profiles that are not enrolling are never offered as screening candidates.
 

@@ -29,7 +29,6 @@ const groups = [
       "VERIFY",
       "TESTED",
       "SCOUTS-3",
-      "DISCOVERY",
       "CLARITY",
       "INTERCEPT"
     ]
@@ -41,7 +40,6 @@ const groups = [
     "title": "Ischemic Stroke — Outpatient (Day 14 Onward)",
     "trials": [
       "CLARITY",
-      "DISCOVERY",
       "TELE-REHAB-2",
       "MR-PICS",
       "INTERCEPT",
@@ -66,7 +64,6 @@ const groups = [
     "trials": [
       "SATURN",
       "SCOUTS-3",
-      "DISCOVERY",
       "ASPIRE"
     ]
   },
@@ -77,7 +74,6 @@ const groups = [
     "title": "Intracerebral Hemorrhage (ICH) — Outpatient (Day 14 Onward)",
     "trials": [
       "ASPIRE",
-      "DISCOVERY",
       "TELE-REHAB-2"
     ]
   }
@@ -90,7 +86,8 @@ const referenceTrial = acronym => {
   if (!['enrolling', 'soon'].includes(profile.status)) throw new Error(`Criteria tables list enrolling profiles only: ${acronym}`);
   return {
     acronym, nct: profile.externalMetadata.nct || '', href: profile.externalMetadata.registryUrl || '',
-    status: profile.status, registryStatus: profile.externalMetadata.registryStatus || null, referenceOnly: Boolean(profile.referenceOnly), summary: profile.conciseBedsideSummary,
+    status: profile.status, registryStatus: profile.externalMetadata.registryStatus || null,
+    localActivationStatus: profile.externalMetadata.localActivationStatus || 'not_assessed', localCheckDate: profile.externalMetadata.localCheckDate || null, referenceOnly: Boolean(profile.referenceOnly), summary: profile.conciseBedsideSummary,
     eligibility: profile.exactInclusionCriteria, exclusions: profile.exactExclusionCriteria,
     sourceDate: profile.externalMetadata.verificationDate || null,
     phase: profile.externalMetadata.phase || null, studyType: profile.externalMetadata.studyType || null,

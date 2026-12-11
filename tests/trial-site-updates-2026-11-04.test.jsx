@@ -79,26 +79,32 @@ describe('DISCOVERY is a registry reference rather than an automated eligibility
     expect(discovery).not.toHaveProperty('localActivation');
   });
 
-  it('appears in ischemic and ICH phase references but never in candidate results', () => {
-    expect(eligibilityTables.filter(table => table.trials.some(item => item.acronym === 'DISCOVERY')).map(table => table.id)).toEqual(['ischemic-inpatient', 'ischemic-outpatient', 'ich-inpatient', 'ich-outpatient']);
+  it('stays in Database only once not enrolling locally (2026-12-11), never in tables or candidate results', () => {
+    const discovery = trial('DISCOVERY');
+    expect(eligibilityTables.filter(table => table.trials.some(item => item.acronym === 'DISCOVERY'))).toEqual([]);
+    expect(discovery.status).toBe('closed');
+    expect(discovery.externalMetadata).toMatchObject({ localActivationStatus: 'not_enrolling', localCheckDate: '2026-12-11', registryStatus: 'RECRUITING' });
     for (const classification of ['ischemic', 'ich', 'tia']) {
       const results = evaluateAll(state({ classification, onsetVal: 7, onsetUnit: 'days', age: 60 }));
       expect([...results.pending, ...results.eligible, ...results.soon, ...results.excluded].map(item => item.trial.acronym)).not.toContain('DISCOVERY');
       expect(results.briefingNote).not.toContain('DISCOVERY');
     }
-    const reference = eligibilityTables.find(table => table.id === 'ich-inpatient');
-    expect(buildTableMarkdown(reference)).toContain('DISCOVERY NCT04916210');
-    expect(buildTableMarkdown(reference)).toContain('not modeled in the screener');
+    expect(buildTableMarkdown(eligibilityTables.find(table => table.id === 'ich-inpatient'))).not.toContain('DISCOVERY');
   });
 });
 
 
 describe('public profiles keep local participation private', () => {
-  it('contains no local activation record and retains the unconfirmed public scope', () => {
+  it('records local status only as a dated, unnamed study-team check and retains the unconfirmed public scope', () => {
+    const local = {};
     for (const profile of screenerTrials) {
       expect(profile).not.toHaveProperty('localActivation');
-      expect(profile.externalMetadata.localActivationStatus).toBe('not_assessed');
+      expect(profile.noContactInfo).toBe(true);
+      const m = profile.externalMetadata;
+      if (m.localActivationStatus !== 'not_assessed') local[profile.acronym] = [m.localActivationStatus, m.localCheckDate];
     }
-    expect(evaluateAll(state({ classification: 'ich' })).briefingNote).toContain('local site activation is not confirmed.');
+    // Local study-team report, 2026-12-11: INTERCEPT and TELE-REHAB-2 not yet open; DISCOVERY no longer enrolling.
+    expect(local).toEqual({ INTERCEPT: ['pending', '2026-12-11'], 'TELE-REHAB-2': ['pending', '2026-12-11'], DISCOVERY: ['not_enrolling', '2026-12-11'] });
+    expect(evaluateAll(state({ classification: 'ich' })).briefingNote).toMatch(/local site activation is (otherwise )?not confirmed\./);
   });
 });

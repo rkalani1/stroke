@@ -73,7 +73,7 @@ describe('global search reaches study profiles', () => {
   });
   it('finds TELE-REHAB-2 by its registry acronym and opens the study database', async () => {
     await page.fill('dialog.quick-search input', 'tr2');
-    expect(await options()).toEqual([{ group: 'Trials', title: 'TELE-REHAB-2', meta: 'Recruiting (registry) · Telerehabilitation in the home after stroke', href: '#/trials/database?q=TELE-REHAB-2' }]);
+    expect(await options()).toEqual([{ group: 'Trials', title: 'TELE-REHAB-2', meta: 'Not yet open locally (registry: recruiting) · Telerehabilitation in the home after stroke', href: '#/trials/database?q=TELE-REHAB-2' }]);
     await page.fill('dialog.quick-search input', 'NCT06682429');
     await page.keyboard.press('Enter');
     // Since r3-trials the pick carries the study, so the Database opens filtered to it.
