@@ -99,12 +99,12 @@ describe('Trials review 2026-10-17', () => {
     expect(await page.getByRole('status').filter({ hasText: 'potential match' }).innerText()).toMatch(/^1 potential match · \d+ insufficient information · \d+ later · \d+ not met$/);
   }, 30000);
 
-  it('lists CAPPRICORN-1 under the Database ICH filter', async () => {
+  it('lists the ICH studies under the Database ICH filter (CAPPRICORN-1 removed 2026-12-10)', async () => {
     await open();
     await page.getByRole('tab', { name: 'Database', exact: true }).click();
     await page.getByRole('group', { name: 'Filter studies by classification', exact: true }).getByRole('button', { name: 'Hemorrhage (ICH)', exact: true }).click();
-    expect(await page.locator('#trials-database-panel article').evaluateAll(cards => cards.map(c => c.dataset.trial))).toEqual(['MINUTE', 'ASPIRE', 'SATURN', 'CAPPRICORN-1', 'SCOUTS-3', 'TELE-REHAB-2', 'DISCOVERY']);
+    expect(await page.locator('#trials-database-panel article').evaluateAll(cards => cards.map(c => c.dataset.trial))).toEqual(['MINUTE', 'ASPIRE', 'SATURN', 'SCOUTS-3', 'TELE-REHAB-2', 'DISCOVERY']);
     await page.getByRole('group', { name: 'Filter studies by status', exact: true }).getByRole('button', { name: /^Not enrolling/ }).click();
-    expect(await page.locator('#trials-database-panel article').innerText()).toContain('Not enrolling (active, not recruiting)');
+    expect(await page.locator('#trials-database-panel article').count()).toBe(0);
   }, 30000);
 });

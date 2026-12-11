@@ -427,7 +427,7 @@ async function main() {
         await screen.getByRole('button', { name: 'Ischemic stroke', exact: true }).click();
         assert.equal(await nihss.count(), 0);
         note = await summary.innerText();
-        assert(note.includes('CLARITY') && note.includes('Recruiting (registry not yet updated)'));
+        assert(note.includes('CLARITY (NCT07174414) · Recruiting (registry)') && !note.includes('registry not yet updated'));
         for (const term of ['receive study drug by mail', 'signed and dated informed consent', 'compulsory detention', 'surrogate (family member/friend) or health care practitioner']) assert(note.includes(term), term);
         assert(!note.includes('DISCOVERY'));
         await screen.getByRole('button', { name: 'Hemorrhage (ICH)', exact: true }).click();

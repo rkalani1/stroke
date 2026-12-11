@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "appVersion": "7.12.0",
+  "appVersion": "7.12.1",
   "buildTarget": "public",
   "entry": "app.js",
   "initial": [
@@ -23,7 +23,7 @@
       "path": "app.js",
       "bytes": 111459,
       "gzipBytes": 34768,
-      "sha256": "a3a889d03d48d65fd5cd55bee02386078016f689bccb31508feee1d3229edfb0"
+      "sha256": "06a57d70dccd7b5c59bfda647230ff940d986d0e1041c1083d84243d39b1f293"
     },
     {
       "path": "chunks/chunk-3C5ZDFRN.js",
@@ -42,6 +42,12 @@
       "bytes": 69271,
       "gzipBytes": 24775,
       "sha256": "48a8a0b077398a51e53c30c5cbc4a2e783013ef7622ba64ad27e9a6b53a2c3e5"
+    },
+    {
+      "path": "chunks/chunk-6T7NUGSM.js",
+      "bytes": 100427,
+      "gzipBytes": 26725,
+      "sha256": "d318ab731d835d793364a16dacbbea11a4f9b64e807aebda112cb2d91b7becdb"
     },
     {
       "path": "chunks/chunk-7SXTYVYK.js",
@@ -84,12 +90,6 @@
       "bytes": 33063,
       "gzipBytes": 11270,
       "sha256": "7c44f79bafb29bc3c0ee326943e3190c1fd626a9d2322f0adc11c0a22da8b816"
-    },
-    {
-      "path": "chunks/chunk-M4PQKUHH.js",
-      "bytes": 105534,
-      "gzipBytes": 28131,
-      "sha256": "69d49f673816dd213cb3be44cfad1dca2bded449c79acec84c08dfc1affbfb94"
     },
     {
       "path": "chunks/chunk-QPJ3MHXX.js",
@@ -146,10 +146,10 @@
       "sha256": "34516ec162e1a7dff8bf71420233c7f0a0e5c74de3e2ad6f8221d9c730d22d86"
     },
     {
-      "path": "chunks/QuickSearch-5TV4W4R7.js",
+      "path": "chunks/QuickSearch-EFMXHR3G.js",
       "bytes": 13911,
-      "gzipBytes": 5613,
-      "sha256": "9d5b0ede71be9076e95fe40bd7aec0cd5eb4f44e7a45659f1faae33dd587b0c8"
+      "gzipBytes": 5615,
+      "sha256": "e45e568cfbdc4d66667f8ada8eef35ed20cd0ca5df0db49d4d3d0c0473179515"
     },
     {
       "path": "chunks/Reference-7ZG34KAP.js",
@@ -164,10 +164,10 @@
       "sha256": "b6f29a8c779632525110bd6860caa3c5c288bd198486609021bda3825af70918"
     },
     {
-      "path": "chunks/Trials-Y6BLXOZ7.js",
+      "path": "chunks/Trials-GPTNM33W.js",
       "bytes": 47487,
-      "gzipBytes": 14250,
-      "sha256": "f819b5cf3152bf2306d4ad1327e7643a1421e32dbca9aff235bbec9746e08f91"
+      "gzipBytes": 14249,
+      "sha256": "790a73b96fc29fdd884985730a692b1ee78be7f84f9364be5eef21e33e73b8b4"
     }
   ]
 }

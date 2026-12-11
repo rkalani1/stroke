@@ -52,11 +52,11 @@ describe('MINUTE displays the complete formal-source criteria with a partial mod
 });
 
 describe('CLARITY keeps confirmed recruitment distinct from the dated registry status', () => {
-  it('keeps the recruiting profile while recording the maintainer confirmation generically', () => {
+  it('keeps the recruiting profile, now matching its registry record (2026-12-10)', () => {
     const clarity = trial('CLARITY');
     expect(clarity.status).toBe('enrolling');
-    expect(clarity.externalMetadata).toMatchObject({ registryStatus: 'NOT_YET_RECRUITING', verificationDate: '2026-11-04', registryLastUpdatePosted: '2026-10-26', localActivationStatus: 'not_assessed' });
-    expect(clarity.sourceGaps.join('\n')).toContain('maintainer confirmed the study is actively enrolling on 2026-11-04');
+    expect(clarity.externalMetadata).toMatchObject({ registryStatus: 'RECRUITING', verificationDate: '2026-12-10', registryLastUpdatePosted: '2026-11-18', localActivationStatus: 'not_assessed' });
+    expect(clarity.sourceGaps.join('\n')).not.toMatch(/maintainer confirmed|ahead of the registry/);
     expect(clarity).not.toHaveProperty('localActivation');
     expect(clarity.exactInclusionCriteria.join('\n')).toContain('Signed and dated informed consent');
   });
@@ -66,7 +66,7 @@ describe('DISCOVERY is a registry reference rather than an automated eligibility
   it('retains the full core and tier-specific criteria without asserting site activation', () => {
     const discovery = trial('DISCOVERY');
     expect(discovery.referenceOnly).toBe(true);
-    expect(discovery.externalMetadata).toMatchObject({ nct: 'NCT04916210', studyType: 'OBSERVATIONAL', registryStatus: 'RECRUITING', verificationDate: '2026-11-04', registryLastUpdatePosted: '2026-09-14' });
+    expect(discovery.externalMetadata).toMatchObject({ nct: 'NCT04916210', studyType: 'OBSERVATIONAL', registryStatus: 'RECRUITING', verificationDate: '2026-12-10', registryLastUpdatePosted: '2026-09-14' });
     expect(discovery.exactInclusionCriteria).toHaveLength(6);
     expect(discovery.exactInclusionCriteria.join('\n')).toMatch(/within 6 weeks of stroke onset/);
     expect(discovery.exactInclusionCriteria.join('\n')).toContain('informed consent by self or proxy');

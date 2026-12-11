@@ -113,9 +113,11 @@ describe('November 2026 study criteria in screening results', () => {
       /compulsory detention.*psychiatric/i
     ]);
     expect(item.trial.status).toBe('enrolling');
-    expect(item.trial.externalMetadata.registryStatus).toBe('NOT_YET_RECRUITING');
-    expect(enrollmentLabel(item.trial, item)).toBe('Recruiting (registry not yet updated)');
-    expect(results.briefingNote).toContain('Recruiting (registry not yet updated)');
+    // Registry record read 2026-12-10: RECRUITING (last update posted 2026-11-18), so no ahead-of-registry label remains.
+    expect(item.trial.externalMetadata.registryStatus).toBe('RECRUITING');
+    expect(enrollmentLabel(item.trial, item)).toBe('Recruiting (registry)');
+    expect(results.briefingNote).not.toContain('registry not yet updated');
+    expect(item.trial.eligibility.manualPending.join(' ')).not.toMatch(/NOT_YET_RECRUITING|maintainer/);
   });
 
   it('shows STEP imaging and residual exclusions without inventing the unresolved numerical rules', () => {

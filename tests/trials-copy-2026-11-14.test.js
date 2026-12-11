@@ -53,7 +53,7 @@ describe('bedside summaries and window labels (copy-05)', () => {
     expect(trial('TELE-REHAB-2').enrollmentWindowText).toBe('90–270 days');
   });
   it('leaves the verbatim registry criteria as recorded', () => {
-    expect(trial('ASPIRE').exactInclusionCriteria).toContain('can be randomized within 14-180 days of stroke onset');
+    expect(trial('ASPIRE').exactInclusionCriteria).toContain('Can be randomized within 14-180 days of stroke onset');
     expect(trial('TESTED').exactInclusionCriteria).toContain('mRS 3-4 for at least 3 months prior to stroke onset');
     expect(trial('VERIFY').exactInclusionCriteria.join(' ')).toContain('within 24-96 hours of stroke onset or last known well');
   });

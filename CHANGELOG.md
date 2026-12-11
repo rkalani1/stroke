@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## v7.12.1 — 2026-12-10 — Trials registry recheck and catalog cleanup
+
+Trials tab only. Every remaining profile was re-read against its full ClinicalTrials.gov record on 2026-12-10.
+
+- **Catalog:** CAPTIVA (NCT05047172) and CAPPRICORN-1 (NCT06393712), both active and not recruiting, are removed at the owner's request. The tab now holds 13 profiles (11 screened; PICASSO and DISCOVERY as criteria references).
+- **CLARITY:** the registry record now reads RECRUITING (last update posted 2026-11-18). The ahead-of-registry caveats, the "registry not yet updated" label and the manual confirmation about the old status are gone. The hypothesis now states 180 days as the randomization window and the aim as a lower risk of the MACE composite (time to first event, up to 5 years). The ischemic-stroke pathway of the qualifying-event criterion has a label, so a met criterion is no longer silent.
+- **Registry dates:** every recorded check is 2026-12-10. TESTED (2026-11-30) and TELE-REHAB-2 (2026-12-09) had newer records; their status and eligibility text are unchanged. MINUTE's registry criteria were re-read unchanged.
+- **VERIFY:** adds registry exclusions 7, 10 and 11 (co-enrollment in an acute-treatment or rehabilitation/recovery trial after VERIFY baseline, a major condition substantially affecting function, and a non-cerebrovascular diagnosis making 90-day survival unlikely) to the stored criteria and the confirmation prompts.
+- **Wording:** STEP branch 2 uses the registry term "Medium/distal vessel occlusion"; SCOUTS-3 and TELE-REHAB-2 use generic consult pathways; stored criteria start with a capital letter (abbreviations such as mRS excepted).
+
 ## v7.12.0 — 2026-11-15 — Accuracy, evidence, search and offline-update fixes (outside the Protocols tab)
 
 From a second round of read-only audits (clinical logic, offline/PWA behaviour, evidence currency, the trial registries, engineering and copy). The Protocols tab is unchanged. Its source lock, Example Protocols snapshot and rendered locks (desktop and phone) are the guard. The record is [docs/review-2026-11-14.md](docs/review-2026-11-14.md).
