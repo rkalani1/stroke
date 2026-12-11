@@ -2233,7 +2233,7 @@
       "glenzocimab",
       "ACTISAVE"
     ],
-    "summary": "Asundexian (factor XIa inhibitor; confirm regulatory status), added to antiplatelets within 72 h of noncardioembolic ischemic stroke or high-risk TIA with a nonlacunar infarct or atherosclerosis, reduced ischemic stroke (OCEANIC-STROKE 6.2 vs 8.4%; major bleeding 1.9 vs 1.7%) but was worse than apixaban in AF (OCEANIC-AF). Adjunctive IV argatroban or eptifibatide after IVT did not help and increased mortality (MOST: 24% and 12% vs 8%). Nerinetide (ESCAPE-NEXT; post hoc signals of benefit when given within 3 h, at 90 days in a pooled 3-trial analysis and at 1 year, are hypothesis-generating), prehospital remote ischemic conditioning (RESIST) and colchicine (CONVINCE, CHANCE-3) were neutral; SERIC-EVT (conditioning after EVT) was positive, but EnTRIPS (postconditioning after EVT) was neutral.",
+    "summary": "Asundexian (factor XIa inhibitor; US-approved November 2026 with antiplatelet therapy after noncardioembolic stroke with NIHSS ≤15 or high-risk TIA; not for AF), added to antiplatelets within 72 h of noncardioembolic ischemic stroke or high-risk TIA with a nonlacunar infarct or atherosclerosis, reduced ischemic stroke (OCEANIC-STROKE 6.2 vs 8.4%; major bleeding 1.9 vs 1.7%) but was worse than apixaban in AF (OCEANIC-AF). Adjunctive IV argatroban or eptifibatide after IVT did not help and increased mortality (MOST: 24% and 12% vs 8%). Nerinetide (ESCAPE-NEXT; post hoc signals of benefit when given within 3 h, at 90 days in a pooled 3-trial analysis and at 1 year, are hypothesis-generating), prehospital remote ischemic conditioning (RESIST) and colchicine (CONVINCE, CHANCE-3) were neutral; SERIC-EVT (conditioning after EVT) was positive, but EnTRIPS (postconditioning after EVT) was neutral.",
     "consider": [
       "Compare the population, background therapy and primary endpoint with your patient before applying a new result. Separate confirmatory results from subgroup signals, and look for independent replication.",
       "Confirm regulatory approval and local availability before using any new agent.",
@@ -2257,6 +2257,14 @@
         "type": "Randomized trial",
         "checkedAt": "2026-10-21",
         "access": "Primary abstract checked; no approval or availability inferred."
+      },
+      {
+        "title": "Sunharbo (asundexian) US prescribing information",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/221291Orig1s000lbl.pdf",
+        "year": 2026,
+        "type": "Drug label",
+        "checkedAt": "2026-12-10",
+        "access": "FDA label (initial US approval November 2026) read 2026-12-10: sections 1, 2.1, 2.4, 2.5, 7, 8.6 and 14."
       },
       {
         "title": "ESCAPE-NEXT: Nerinetide with EVT without previous thrombolysis",

@@ -40,7 +40,7 @@ const NEW_RECORDS = {
 
 describe('evidence currency 2026-11-14: records and contract', () => {
   it('validates at the review date and links every new record to its cards', () => {
-    expect(validateClinicalReference(data, { now: new Date('2026-11-14T23:59:59Z') })).toEqual([]);
+    expect(validateClinicalReference(data, { now: new Date('2026-12-10T23:59:59Z') })).toEqual([]);
     for (const [id, expected] of Object.entries(NEW_RECORDS)) {
       const entry = sourceRecord(id);
       expect(entry, id).toMatchObject({ url: pubmed(expected.pmid), year: 2026, type: expected.type, checkedAt: '2026-11-14', topicIds: expected.topicIds });
@@ -213,19 +213,15 @@ describe('evidence currency 2026-11-14: new trial and review text', () => {
 });
 
 describe('evidence currency 2026-11-14: asundexian and LIBREXIA-STROKE (EV-CUR-04)', () => {
-  it('updates only the registry-verified LIBREXIA-STROKE phrase and claims no approval', () => {
-    // NCT05702034 (ClinicalTrials.gov connector, 2026-11-14): status ACTIVE_NOT_RECRUITING; primary completion 2026-10-15;
-    // has_results false. LIBREXIA-ACS, N Engl J Med 2026, PMID 42670965, doi 10.1056/NEJMoa2608717: "384 patients (5.4%) ... 365
-    // patients (5.1%) ... (hazard ratio, 1.05". The FDA label was not readable, so the regulatory wording stays as it was.
+  it('records the LIBREXIA-STROKE registry status, superseded on 2026-12-10 by the US approval and completed registry record', () => {
+    // 2026-11-14: NCT05702034 ACTIVE_NOT_RECRUITING and no readable FDA label. 2026-12-10: Sunharbo label (NDA 221291,
+    // November 2026) read; NCT05702034 COMPLETED (last update posted 2026-12-01), no results. See evidence-2026-12-10.test.js.
     const oceanic = study('oceanic-stroke');
-    expect(oceanic.limits).toContain('Its stroke trial (LIBREXIA-STROKE) had not reported as of November 2026 (registry: active, not recruiting, no results).');
     expect(oceanic.limits).not.toContain('as of October 2026');
-    expect(oceanic.limits).toMatch(/^Industry-funded; regulatory status and availability are separate questions\./);
-    expect(source(oceanic, '42670965')).toMatchObject({ checkedAt: '2026-11-14', access: expect.stringContaining('NCT05702034 re-checked 2026-11-14') });
+    expect(oceanic.limits).not.toMatch(/regulatory status and availability are separate questions/);
+    expect(source(oceanic, '42670965')).toMatchObject({ checkedAt: '2026-12-10', access: expect.stringContaining('NCT05702034 re-checked 2026-12-10') });
     const adjuncts = topic('research-adjuncts');
-    expect(adjuncts.summary).toContain('confirm regulatory status');
+    expect(adjuncts.summary).not.toContain('confirm regulatory status');
     expect(adjuncts.consider).toContain('Confirm regulatory approval and local availability before using any new agent.');
-    expect(JSON.stringify(data)).not.toMatch(/Sunharbo/);
-    expect(JSON.stringify([oceanic, adjuncts])).not.toMatch(/FDA[- ]approv|approved by the FDA|approved in the US/i);
   });
 });

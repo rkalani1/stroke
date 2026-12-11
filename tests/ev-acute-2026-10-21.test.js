@@ -20,7 +20,7 @@ const labelDose = kg => LABEL_BANDS.find(([low, high]) => kg >= low && kg < high
 describe('ev-acute Evidence cards (2026-10-21)', () => {
   it('still validates against the reference contract on the review date', () => {
     // Review cutoff moved to 2026-11-14: the evidence-currency passes re-read and re-dated sources on 2026-10-31 and 2026-11-14.
-    expect(validateClinicalReference(data, { now: new Date('2026-11-14T23:59:59Z') })).toEqual([]);
+    expect(validateClinicalReference(data, { now: new Date('2026-12-10T23:59:59Z') })).toEqual([]);
   });
 
   it('separates the US label scope and weight bands from the guideline dose on the thrombolytic-choice card', () => {

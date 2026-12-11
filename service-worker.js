@@ -8,9 +8,9 @@
    Old app caches are retired only on activation. Fetch policy is independent.
 */
 
-const APP_VERSION = '7.12.1';
+const APP_VERSION = '7.13.0';
 const CACHE_PREFIX = 'stroke-cache-v';
-const CACHE_NAME  = 'stroke-cache-v7-12-1-utility-review-20261001';
+const CACHE_NAME  = 'stroke-cache-v7-13-0-utility-review-20261001';
 
 // Retired teaching figures and documents must not be served from a stale browser cache or
 // a bookmarked URL after this worker takes control. Every retired file sits under one of
@@ -59,25 +59,25 @@ const APP_CHUNKS = [
   "./chunks/chunk-3EH37YPU.js",
   "./chunks/chunk-5NSCPMXF.js",
   "./chunks/chunk-6T7NUGSM.js",
-  "./chunks/chunk-7SXTYVYK.js",
   "./chunks/chunk-CCC5QWPU.js",
   "./chunks/chunk-DXV6LRZM.js",
   "./chunks/chunk-FVADEUQC.js",
   "./chunks/chunk-HOFJI2PN.js",
   "./chunks/chunk-IT4TLS54.js",
   "./chunks/chunk-JCWM7WLY.js",
+  "./chunks/chunk-N2X6TZIH.js",
   "./chunks/chunk-QPJ3MHXX.js",
-  "./chunks/chunk-R2CHXKEA.js",
   "./chunks/chunk-RKNMGIFI.js",
+  "./chunks/chunk-STPJ4HQX.js",
   "./chunks/chunk-SXBELJP7.js",
   "./chunks/chunk-YVXZAEH2.js",
   "./chunks/chunk-ZNN2ILDH.js",
   "./chunks/InstallAppButton-NWUBLKJU.js",
   "./chunks/ProtectedProtocols-VIKFN25Q.js",
   "./chunks/QuickReference-TLWEC62O.js",
-  "./chunks/QuickSearch-EFMXHR3G.js",
-  "./chunks/Reference-7ZG34KAP.js",
-  "./chunks/Tools-G2UQJ5L6.js",
+  "./chunks/QuickSearch-NYVXVBZF.js",
+  "./chunks/Reference-HTDRE72C.js",
+  "./chunks/Tools-PLWEFDQD.js",
   "./chunks/Trials-GPTNM33W.js"
 ];
 // END GENERATED APP CHUNKS
@@ -88,15 +88,15 @@ const APP_CHUNKS = [
 // pair this worker with a previous release's bytes; install refuses anything else.
 // BEGIN GENERATED PRECACHE SHA256
 const PRECACHE_SHA256 = {
-  "./": "1d830688212fda1b650f912b2d5ede31a080ca1247cfafa970cd2dea2d31e830",
-  "./index.html": "1d830688212fda1b650f912b2d5ede31a080ca1247cfafa970cd2dea2d31e830",
+  "./": "89feb1a24c087c2df6430b6d4092e6b6b6ce298c00ca8b588dba3f4296ca241b",
+  "./index.html": "89feb1a24c087c2df6430b6d4092e6b6b6ce298c00ca8b588dba3f4296ca241b",
   "./manifest.json": "de988e2e32ae65173d8ec0bf647c17ec3d74a01decdb69c50330bdbc56aa2268",
   "./icon-192.png": "9cd667cf2a5e3c84b0e656417a59b4aac9f0453fea57c8a893e72de2b536553a",
   "./icon-512.png": "4fb24ddf6e0f1fc890c58da553079281d381d725100cfe997f5b5526f5b3c9b6",
-  "./app.js": "06a57d70dccd7b5c59bfda647230ff940d986d0e1041c1083d84243d39b1f293",
-  "./tailwind.css": "f1c61327a8daeaff357cf2f4925b901a4d71577d6dedf17b86c29199bd021b78",
+  "./app.js": "e045fa30ff9c0d5b5a08bcc546b914c09d6bb21db51e84dd09ac26c303a6dcdc",
+  "./tailwind.css": "dd859345907c2077c6cc6d18f934d38d80e136640851a0f75c31dd561d744245",
   "./offline.html": "0f3f147994c4a8dba8e325285648be9a80e6d0e48ea9d29b13de14c4e69bb3c9",
-  "./data/clinical-reference.json": "d18e1e6fbfaba8ae9f466d847b91e24ba3b73317427b940b7ca64a6e7441a6c2",
+  "./data/clinical-reference.json": "8265d4c4e36ce08f8ed510dc2988b356c30bbc5eace64f8ac21f595c1c4eb996",
   "./assets/fonts/bricolage-700.woff2": "5f91a977f90763e3899434454af4f6f3755cb364ae1fde4b708937da2979a621",
   "./assets/fonts/ibmplexmono-400.woff2": "f2a033ab563914090b225cfeb959c8e1efa3b8e7d8816af693dcd6cd6fcc33b0",
   "./assets/fonts/ibmplexmono-600.woff2": "f874cf3f1f67e1f9b6235e1d3636a7d39d4528a0fc0350b7b3f12ca0ff1e66b9",
@@ -109,31 +109,31 @@ const PRECACHE_SHA256 = {
   "./chunks/chunk-3EH37YPU.js": "66957d47a47b4de12113930062c1549314c59557bb78106035e401aaf80568ee",
   "./chunks/chunk-5NSCPMXF.js": "48a8a0b077398a51e53c30c5cbc4a2e783013ef7622ba64ad27e9a6b53a2c3e5",
   "./chunks/chunk-6T7NUGSM.js": "d318ab731d835d793364a16dacbbea11a4f9b64e807aebda112cb2d91b7becdb",
-  "./chunks/chunk-7SXTYVYK.js": "e34752a2d8e7e7a2c9dff4d602f13f1492d67d9ddae10d45fc69733adca95a55",
   "./chunks/chunk-CCC5QWPU.js": "6f78f53c8acbaf4dc62713d445c3b48ba61407d115596e6507a4252151ebde42",
   "./chunks/chunk-DXV6LRZM.js": "e53b76097ab7b6ad561bdc6a921075c340a55a623f41f405af1698cc971118aa",
   "./chunks/chunk-FVADEUQC.js": "c393bea5801c370e5cbd8e00757cf0927fca5385b4aed2a926fb048af8578f09",
   "./chunks/chunk-HOFJI2PN.js": "9530002bc008361147c1335f1710d2ae9c74305ebb2508b243fd0e685f55b206",
   "./chunks/chunk-IT4TLS54.js": "88630fc941c2d504169f28756882f83f42d47be20bcccc68c82d42499df82ca4",
   "./chunks/chunk-JCWM7WLY.js": "7c44f79bafb29bc3c0ee326943e3190c1fd626a9d2322f0adc11c0a22da8b816",
+  "./chunks/chunk-N2X6TZIH.js": "185e304d9ae0434bbc8cf17fc60d47c3a3e499ec30e710ea854e7ffbc6f6353c",
   "./chunks/chunk-QPJ3MHXX.js": "2be9a4161de905d1f345d92b6f290e30c55f980326a49b293bf8906590d2fc52",
-  "./chunks/chunk-R2CHXKEA.js": "ecd07c9412649b7c2bd6cc587847c7f0b41752164475d824f4db56e07cac1095",
   "./chunks/chunk-RKNMGIFI.js": "f3a521614dd2de2232e60e22b48dfa0dc2027464fa2ac80d8a7717c352bf71b3",
+  "./chunks/chunk-STPJ4HQX.js": "a3a7494c5444f434996d0f7a2600d9eec4dcadfeac47e2daee3a93014c91d865",
   "./chunks/chunk-SXBELJP7.js": "e869bf8a197d76272a97117d85e8b1fd7b6332023db01450387588c05ba33618",
   "./chunks/chunk-YVXZAEH2.js": "6fd2ddc8bcbcad4af3d291308164749be4f1d62f40658538891ff2acc7bc08cf",
   "./chunks/chunk-ZNN2ILDH.js": "af57021d28e893898c1c3a8d4667926dcd990a8e50bd91970d3b7260c81e7057",
   "./chunks/InstallAppButton-NWUBLKJU.js": "7c754029f8723c1e9c509d7137dc975db2c0a9f178696e1657c45ce5ce703090",
   "./chunks/ProtectedProtocols-VIKFN25Q.js": "42047375641e635b0a320410d83e2cf846743ba03b14a4152c101162f7fdf6c9",
   "./chunks/QuickReference-TLWEC62O.js": "34516ec162e1a7dff8bf71420233c7f0a0e5c74de3e2ad6f8221d9c730d22d86",
-  "./chunks/QuickSearch-EFMXHR3G.js": "e45e568cfbdc4d66667f8ada8eef35ed20cd0ca5df0db49d4d3d0c0473179515",
-  "./chunks/Reference-7ZG34KAP.js": "e485352ee30cba874b18927fb820c4b1d44fa1363127aad6be26e873276ab58a",
-  "./chunks/Tools-G2UQJ5L6.js": "b6f29a8c779632525110bd6860caa3c5c288bd198486609021bda3825af70918",
+  "./chunks/QuickSearch-NYVXVBZF.js": "9d704117ccd9c5c5601c76b683c247ec3d0e6a82837344b0a604b78db0467100",
+  "./chunks/Reference-HTDRE72C.js": "a135cc16c5e7bf6c3689bb0f52585fa55f33f917a710a1deeaa5677414b0bc6c",
+  "./chunks/Tools-PLWEFDQD.js": "8d138f8cebe00f1b27dc2327b25192aec5a12aa1799b527c01bf3ec03b6ecfab",
   "./chunks/Trials-GPTNM33W.js": "790a73b96fc29fdd884985730a692b1ee78be7f84f9364be5eef21e33e73b8b4"
 };
 // END GENERATED PRECACHE SHA256
 
 // BEGIN GENERATED REFERENCE VALIDATION
-var ReferenceValidation=(()=>{var l=Object.defineProperty;var u=Object.getOwnPropertyDescriptor;var h=Object.getOwnPropertyNames;var b=Object.prototype.hasOwnProperty;var y=(t,s)=>{for(var e in s)l(t,e,{get:s[e],enumerable:!0})},$=(t,s,e,a)=>{if(s&&typeof s=="object"||typeof s=="function")for(let n of h(s))!b.call(t,n)&&n!==e&&l(t,n,{get:()=>s[n],enumerable:!(a=u(s,n))||a.enumerable});return t};var f=t=>$(l({},"__esModule",{value:!0}),t);var A={};y(A,{validReferenceData:()=>m});var i=t=>typeof t=="string"&&t.trim().length>0,r=t=>Array.isArray(t)&&t.every(i),c=t=>i(t)&&/^[a-z0-9-]+$/.test(t),p=t=>typeof t=="string"&&/^https:\/\/[^\s]+$/.test(t),v=t=>t===void 0||Array.isArray(t)&&t.length>0&&t.every(s=>s&&["text","cor","loe","source","id"].every(e=>i(s[e])))&&new Set(t.map(s=>s.id)).size===t.length;function d(t){return Array.isArray(t)&&t.length>0&&new Set(t.map(s=>s?.id)).size===t.length&&t.every(s=>s&&c(s.id)&&["name","category","limits","sourceLabel","reviewScope"].every(e=>i(s[e]))&&p(s.sourceUrl)&&(!s.verificationUrl||p(s.verificationUrl))&&Array.isArray(s.fields)&&s.fields.every(e=>e&&i(e.key)&&i(e.label)&&["truth","select","number"].includes(e.type)&&(e.type!=="select"?e.options===void 0:Array.isArray(e.options)&&e.options.length>0&&e.options.every(a=>Array.isArray(a)&&a.length===2&&a.every(i))))&&(!s.shared||Array.isArray(s.shared)&&s.shared.every(e=>["age","sex","bp","mrs","gcs","weight","height","mtici","sahCause"].includes(e)))&&(!s.regions||Array.isArray(s.regions)&&s.regions.every(e=>e&&i(e.key)&&i(e.label)&&[1,2].includes(e.weight))))}function m(t,s){let e=t?.data;return t?._meta?.appVersion===s&&t?._meta?.schemaVersion==="2.0.0"&&d(e?.calculators)&&["topics","studies"].every(a=>Array.isArray(e?.[a])&&e[a].length>0&&new Set(e[a].map(n=>n?.id)).size===e[a].length&&e[a].every(n=>n&&c(n.id)&&i(n.title)&&r(n.keywords)&&r(n.settings)&&n.settings.length&&n.settings.every(o=>["on-call","hospital","clinic"].includes(o))&&Array.isArray(n.sources)&&n.sources.length&&n.sources.every(o=>o&&["title","type","checkedAt","access"].every(g=>i(o[g]))&&Number.isInteger(o.year)&&typeof o.url=="string"&&/^https:\/\/[^\s]+$/.test(o.url))&&(a==="topics"?i(n.category)&&["summary","caution"].every(o=>i(n[o]))&&r(n.consider)&&n.consider.length&&v(n.recommendations)&&Array.isArray(n.related)&&n.related.every(o=>i(o.label)&&/^#\/(?:encounter|tools|protocols|evidence|trials)(?:\/[a-z0-9-]+){0,2}$/.test(o.href)):["question","population","comparison","result","limits"].every(o=>i(n[o]))&&(n.headline===void 0||i(n.headline))&&Number.isInteger(n.year)&&(n.relatedTopic===""||c(n.relatedTopic)))))&&e.studies.every(a=>!e.topics.some(n=>n.id===a.id))&&e.studies.every(a=>a.relatedTopic===""||e.topics.some(n=>n.id===a.relatedTopic))}return f(A);})();
+var ReferenceValidation=(()=>{var l=Object.defineProperty;var h=Object.getOwnPropertyDescriptor;var g=Object.getOwnPropertyNames;var b=Object.prototype.hasOwnProperty;var y=(t,n)=>{for(var e in n)l(t,e,{get:n[e],enumerable:!0})},$=(t,n,e,a)=>{if(n&&typeof n=="object"||typeof n=="function")for(let s of g(n))!b.call(t,s)&&s!==e&&l(t,s,{get:()=>n[s],enumerable:!(a=h(n,s))||a.enumerable});return t};var f=t=>$(l({},"__esModule",{value:!0}),t);var x={};y(x,{validReferenceData:()=>m});var i=t=>typeof t=="string"&&t.trim().length>0,r=t=>Array.isArray(t)&&t.every(i),c=t=>i(t)&&/^[a-z0-9-]+$/.test(t),p=t=>typeof t=="string"&&/^https:\/\/[^\s]+$/.test(t),v=t=>t===void 0||Array.isArray(t)&&t.length>0&&t.every(n=>n&&["text","cor","loe","source","id"].every(e=>i(n[e])))&&new Set(t.map(n=>n.id)).size===t.length;function d(t){return Array.isArray(t)&&t.length>0&&new Set(t.map(n=>n?.id)).size===t.length&&t.every(n=>n&&c(n.id)&&["name","category","limits","sourceLabel","reviewScope"].every(e=>i(n[e]))&&p(n.sourceUrl)&&(!n.verificationUrl||p(n.verificationUrl))&&Array.isArray(n.fields)&&n.fields.every(e=>e&&i(e.key)&&i(e.label)&&["truth","select","number"].includes(e.type)&&(e.type!=="select"?e.options===void 0:Array.isArray(e.options)&&e.options.length>0&&e.options.every(a=>Array.isArray(a)&&a.length===2&&a.every(i))))&&(!n.shared||Array.isArray(n.shared)&&n.shared.every(e=>["age","sex","bp","mrs","gcs","weight","height","mtici","sahCause"].includes(e)))&&(!n.regions||Array.isArray(n.regions)&&n.regions.every(e=>e&&i(e.key)&&i(e.label)&&[1,2].includes(e.weight))))}function m(t,n){let e=t?.data;return t?._meta?.appVersion===n&&t?._meta?.schemaVersion==="2.0.0"&&d(e?.calculators)&&["topics","studies"].every(a=>Array.isArray(e?.[a])&&e[a].length>0&&new Set(e[a].map(s=>s?.id)).size===e[a].length&&e[a].every(s=>s&&c(s.id)&&i(s.title)&&r(s.keywords)&&r(s.settings)&&s.settings.length&&s.settings.every(o=>["on-call","hospital","clinic"].includes(o))&&Array.isArray(s.sources)&&s.sources.length&&s.sources.every(o=>o&&["title","type","checkedAt","access"].every(u=>i(o[u]))&&Number.isInteger(o.year)&&typeof o.url=="string"&&/^https:\/\/[^\s]+$/.test(o.url))&&(a==="topics"?i(s.category)&&["summary","caution"].every(o=>i(s[o]))&&r(s.consider)&&s.consider.length&&v(s.recommendations)&&Array.isArray(s.related)&&s.related.every(o=>i(o.label)&&/^#\/(?:encounter|tools|protocols|evidence|trials)(?:\/[a-z0-9-]+){0,2}$/.test(o.href)):["question","population","comparison","result","limits"].every(o=>i(s[o]))&&(s.headline===void 0||i(s.headline))&&Number.isInteger(s.year)&&(s.relatedTopic===""||c(s.relatedTopic)))))&&e.studies.every(a=>!e.topics.some(s=>s.id===a.id))&&e.studies.every(a=>a.relatedTopic===""||e.topics.some(s=>s.id===a.relatedTopic))}return f(x);})();
 // END GENERATED REFERENCE VALIDATION
 const validReferenceEnvelope = reference => ReferenceValidation.validReferenceData(reference, APP_VERSION);
 

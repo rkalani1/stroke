@@ -474,7 +474,7 @@ html[data-theme="dark"] .workspace-field :is(input, select, textarea), html[data
 .reference-surface { max-width: 100%; }
 :is(.reference-surface, .tools-surface, .trials-surface) h2 { font: 700 var(--display-sm)/var(--leading-snug) var(--font-display); letter-spacing: -.01em; }
 /* Cap prose width only; nested study cards and sources use the full card. */
-.reference-body > :is(p, ul, ol, dl, blockquote, .reference-recs) { max-width: 78ch; }
+.reference-body > :is(p, ul, ol, dl, blockquote, .reference-recs, .reference-consider) { max-width: 78ch; }
 .reference-filters { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(120px, .6fr) minmax(0, 1fr); align-items: end; gap: var(--space-6); margin: var(--space-10) 0 var(--space-6); }
 .reference-card { margin: var(--space-6) 0; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); overflow-wrap: anywhere; }
 .reference-card > summary { min-height: 56px; padding: var(--space-7) var(--space-8); border-radius: calc(var(--radius-card) - 1px); font-weight: 700; cursor: pointer; }
@@ -490,6 +490,10 @@ html[data-theme="dark"] .workspace-field :is(input, select, textarea), html[data
 .reference-body dt { font-weight: 700; }
 .reference-body dd { margin: var(--space-1) 0 var(--space-6); }
 .reference-limits { border-left: 3px solid var(--line); padding-left: var(--space-6); }
+/* 7.13.0: long topic summaries read as one verbatim sentence per item; bedside questions get their own heading. */
+.reference-body .reference-summary-list li::marker { color: rgb(var(--c-accent)); }
+.reference-consider { margin: var(--space-6) 0; }
+.reference-consider > ul { margin-top: var(--space-4); }
 .reference-sources { margin: var(--space-8) 0; padding-top: var(--space-6); border-top: 1px solid var(--line); font-size: var(--text-sm); }
 .reference-sources h3 { font-weight: 700; }
 .reference-sources > div + div { margin-top: var(--space-6); }

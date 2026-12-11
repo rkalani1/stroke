@@ -99,7 +99,7 @@
       "loop recorder",
       "echocardiography"
     ],
-    "summary": "Complete or start the etiologic workup within 48 h of onset to guide prevention: brain CT or MRI, ECG, and CBC, coagulation, glucose, HbA1c, creatinine and lipids (AHA 2021, COR 1), plus carotid imaging for revascularization candidates (COR 1) and intracranial and vertebrobasilar imaging (2a). Cryptogenic stroke: echocardiography and prolonged rhythm monitoring are reasonable (2a) — CRYSTAL AF found AF in 12.4 vs 2.0% at 12 months with an implantable monitor. ESUS: antiplatelet, not empiric anticoagulation — NAVIGATE ESUS (rivaroxaban), RE-SPECT ESUS (dabigatran) and ARCADIA (apixaban for atrial cardiopathy) were neutral.",
+    "summary": "Complete or start the etiologic workup within 48 h of onset to guide prevention: brain CT or MRI, ECG, and CBC, coagulation, glucose, HbA1c, creatinine and lipids (AHA 2021, COR 1), plus carotid imaging for revascularization candidates (COR 1) and intracranial and vertebrobasilar imaging (2a). Cryptogenic stroke: echocardiography and prolonged rhythm monitoring are reasonable (2a) — CRYSTAL AF found AF in 12.4 vs 2.0% at 12 months with an implantable monitor. ESUS: antiplatelet, not empiric anticoagulation — NAVIGATE ESUS (rivaroxaban), RE-SPECT ESUS (dabigatran) and ARCADIA (apixaban for atrial cardiopathy) were neutral. Pooling individual data from 4 trials (13,970 patients; Lancet Neurology 2026), recurrent stroke was 4.6 vs 4.8 per 100 patient-years with a DOAC vs aspirin (HR 0.94; 95% CI 0.78–1.14); a left-atrial-enlargement subgroup signal is hypothesis-generating only.",
     "consider": [
       "Classify the mechanism (TOAST); an incomplete workup leaves it undetermined and does not establish ESUS.",
       "ESUS: TEE, cardiac CT or cardiac MRI might be reasonable to find cardioaortic sources (2b).",
@@ -114,6 +114,14 @@
         "type": "Guideline",
         "checkedAt": "2026-10-01",
         "access": "Official AHA summary page."
+      },
+      {
+        "title": "Anticoagulants vs aspirin in ESUS: individual participant data meta-analysis of randomised trials (Lancet Neurology 2026)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43063957/",
+        "year": 2026,
+        "type": "Meta-analysis",
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract read 2026-12-10: four RCTs, 13,970 participants; recurrent stroke and major bleeding results; subgroup statement."
       }
     ],
     "related": [
@@ -320,9 +328,12 @@
       "SAMMPRIS",
       "BASIS",
       "angioplasty",
-      "DAPT"
+      "DAPT",
+      "PIPERS",
+      "PCSK9",
+      "CAPTIVA"
     ],
-    "summary": "Severe (70–99%) intracranial stenosis with stroke or TIA within 30 days: aspirin plus clopidogrel for up to 90 days (AHA 2021, 2a; AAN 2022, when hemorrhagic-transformation risk is low), plus high-intensity statin with LDL <70 mg/dL, long-term SBP <140 and exercise (COR 1). No angioplasty or stenting as first treatment (COR 3: Harm) — SAMMPRIS: 30-day stroke or death 14.7 vs 5.8% with stenting. BASIS (China, 2024; after AHA 2021 and AAN 2022): at ages 35–80 with TIA within 90 days or stroke 14–90 days earlier, submaximal balloon angioplasty plus medical therapy lowered a 1-year composite that included later revascularization of the qualifying artery (4.4 vs 13.5%), but 30-day stroke or death was 3.2 vs 1.6% and dissection occurred in 14.5%. AAN 2022 advises against routine angioplasty alone outside trials, and ESO 2022 against first-line angioplasty or stenting.",
+    "summary": "Severe (70–99%) intracranial stenosis with stroke or TIA within 30 days: aspirin plus clopidogrel for up to 90 days (AHA 2021, 2a; AAN 2022, when hemorrhagic-transformation risk is low), plus high-intensity statin with LDL <70 mg/dL, long-term SBP <140 and exercise (COR 1). No angioplasty or stenting as first treatment (COR 3: Harm) — SAMMPRIS: 30-day stroke or death 14.7 vs 5.8% with stenting. BASIS (China, 2024; after AHA 2021 and AAN 2022): at ages 35–80 with TIA within 90 days or stroke 14–90 days earlier, submaximal balloon angioplasty plus medical therapy lowered a 1-year composite that included later revascularization of the qualifying artery (4.4 vs 13.5%), but 30-day stroke or death was 3.2 vs 1.6% and dissection occurred in 14.5%. AAN 2022 advises against routine angioplasty alone outside trials, and ESO 2022 against first-line angioplasty or stenting. Postdating these guidelines (not graded): in PIPERS (China, open-label, blinded adjudication; 1,460 patients within 3 days of stroke or high-risk TIA with sICAS and LDL ≥70 mg/dL), adding a PCSK9 inhibitor to high-intensity statin lowered 1-month recurrent stroke or TIA (3.2 vs 10.3%; HR 0.37, 95% CI 0.23–0.59); follow-up was 1 month. In CAPTIVA, NINDS stopped the low-dose rivaroxaban-plus-aspirin arm in early 2026 after more safety events and futility at an interim review; enrollment has closed and the ticagrelor and clopidogrel arms remain in follow-up.",
     "consider": [
       "Confirm the stenosis is symptomatic and in the right territory; 50–69% stenosis gets medical therapy (stenting is harmful).",
       "Write the DAPT stop date and the single agent to continue.",
@@ -345,6 +356,22 @@
         "type": "Randomized trial",
         "checkedAt": "2026-10-21",
         "access": "Primary abstract re-read 2026-10-21: population, primary result, 30-day risk and dissection rate; protocol not reviewed."
+      },
+      {
+        "title": "PIPERS: PCSK9 inhibitors and early stroke recurrence in sICAS (JAMA Neurology 2026)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43147541/",
+        "year": 2026,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-10",
+        "access": "Primary abstract read 2026-12-10: population, 1-month primary outcome, mortality and mRS results."
+      },
+      {
+        "title": "NIH halts arm of clinical trial evaluating a potential stroke treatment (CAPTIVA, NINDS news release)",
+        "url": "https://www.ninds.nih.gov/news-events/news/press-releases/nih-halts-arm-clinical-trial-evaluating-potential-stroke-treatment",
+        "year": 2026,
+        "type": "Report",
+        "checkedAt": "2026-12-10",
+        "access": "NINDS release read 2026-12-10: DSMB-recommended discontinuation of the low-dose rivaroxaban arm for increased safety events and futility. No trial results reported."
       }
     ],
     "related": [

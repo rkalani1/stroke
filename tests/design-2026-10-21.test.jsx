@@ -338,7 +338,9 @@ describe('shell behaviour in Chromium', { timeout: 60000 }, () => {
     await pane.waitFor();
     expect(await pane.getAttribute('data-reference-id')).toBe(first.id);
     expect(await pane.locator('.reference-bottom-line').textContent()).toBe(bottomLine(first.summary));
-    expect(await pane.locator('.reference-summary').textContent()).toBe(first.summary);
+    // 7.13.0: three or more sentences render one verbatim sentence per item; rejoined they are the stored summary.
+    const parts = await pane.locator('.reference-summary li').allTextContents();
+    expect(parts.length ? parts.join(' ') : await pane.locator('.reference-summary').textContent()).toBe(first.summary);
     // The index lists titles only, so no sentence is ever shown cut off.
     expect(await page.locator('.reading-index .reference-bottom-line').count()).toBe(0);
   });

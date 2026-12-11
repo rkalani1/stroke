@@ -8,7 +8,7 @@ import { readClinicalReference } from '../scripts/reference-data.mjs';
 const read = path => JSON.parse(fs.readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
 const canonical = readClinicalReference();
 // Review cutoff: source checkedAt dates may not postdate the latest evidence review (2026-11-14).
-const now = new Date('2026-11-14T23:59:59Z');
+const now = new Date('2026-12-10T23:59:59Z');
 const validate = data => validateClinicalReference(data, { now });
 const changed = change => { const data = structuredClone(canonical); change(data); return data; };
 
