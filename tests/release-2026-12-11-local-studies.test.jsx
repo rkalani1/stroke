@@ -11,7 +11,8 @@ import { evaluateAll, createInitialScreenerState } from '../src/evidence/screene
 import Trials from '../src/Trials.jsx';
 
 const trial = acronym => screenerTrials.find(t => t.acronym === acronym);
-const IDENTIFIERS = /harborview|montlake|uwmc|university of washington|\bUW\b|balu|tirschwell|pimentel|klein|neutz|kalani|@|\(206\)|\d{3}-\d{4}/i;
+// Contact-shaped text only; institution and person names are checked by the CI leak guard (private denylist).
+const IDENTIFIERS = /@|\(\d{3}\)|\d{3}[-.\s]\d{4}|local pi|principal investigator|who to call/i;
 
 describe('local studies without a registry record', () => {
   it('lists the ESUS imaging study, MOCHA, NEXUS and Subtypes, each with a dated status', () => {
@@ -33,7 +34,7 @@ describe('local studies without a registry record', () => {
     for (const s of [nexus, subtypes]) expect([s.inclusion, s.exclusion, s.statusLabel]).toEqual([[], [], 'Active per local study team (2026-12-11); criteria not yet provided']);
   });
 
-  it('stays institution-clean: no investigator, site or contact details', () => {
+  it('stays institution-clean: no investigator or contact details', () => {
     expect(JSON.stringify(localStudies)).not.toMatch(IDENTIFIERS);
     expect(renderToStaticMarkup(<LocalStudies />)).not.toMatch(IDENTIFIERS);
   });
@@ -66,7 +67,7 @@ describe('TESTED enrollment window (local study team, 2026-05-26)', () => {
 });
 
 describe('VERIFY campus note (local study team, 2025-12-22)', () => {
-  it('records that it is not recruited at every local campus, without naming a campus', () => {
+  it('records that it is not recruited at every local campus, without contact details', () => {
     const note = trial('VERIFY').sourceGaps.at(-1);
     expect(note).toBe('Local study-team note 2025-12-22: not recruited at every local campus because of equipment and timing; confirm the campus with the study team.');
     expect(note).not.toMatch(IDENTIFIERS);
