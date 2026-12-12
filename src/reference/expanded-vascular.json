@@ -72,7 +72,7 @@
       "Pin down last known well, symptom discovery and the imaging route (MRI mismatch vs automated perfusion). Wake-up stroke selected by non-contrast CT alone: tenecteplase did not improve mRS (TWIST, aOR 1.18; 95% CI 0.88–1.58); ESO 2023 recommends against it (strong recommendation, low-quality evidence).",
       "ETERNAL-LVO (Australia; EVT-eligible hemispheric LVO with CT-perfusion mismatch within 24 h of onset, so the early window was included; controls had standard care, which could include IV alteplase; 79% had EVT; stopped early, n=242; postdates the AHA 2026 literature cutoff): tenecteplase did not improve mRS 0–1 or return to baseline (37 vs 43%; aRR 0.90, 0.66–1.21); sICH 4 vs 1%."
     ],
-    "caution": "Benefit beyond 9 h comes from imaging-selected trials in China (TRACE-III, OPTION, HOPE, EXPECTS); the 2a grades rest on WAKE-UP and EXTEND. Late IVT costs more sICH: in a 2026 meta-analysis of 18 RCTs beyond 4.5 h (11 perfusion- or MRI-selected, 7 allowing NCCT/CTA selection), sICH 3.2 vs 1.4% without higher 90-day mortality (13.7 vs 13.0%); in trial-level meta-regression, benefit was smaller where more patients had EVT.",
+    "caution": "Benefit beyond 9 h comes from trials in China: perfusion-selected TRACE-III, OPTION and HOPE, and EXPECTS (posterior circulation, selected on non-contrast CT without extensive hypodensity); the 2a grades rest on WAKE-UP and EXTEND. Late IVT costs more sICH: in a 2026 meta-analysis of 18 RCTs beyond 4.5 h (11 perfusion- or MRI-selected, 7 allowing NCCT/CTA selection), sICH 3.2 vs 1.4% without higher 90-day mortality (13.7 vs 13.0%); in trial-level meta-regression, benefit was smaller where more patients had EVT.",
     "sources": [
       {
         "title": "European Stroke Organisation (ESO) guidelines on intravenous thrombolysis for acute ischaemic stroke",
@@ -519,7 +519,7 @@
       "LASTE",
       "TESLA"
     ],
-    "summary": "Large cores still benefit (AHA 2026): in anterior LVO (ICA or M1) with NIHSS ≥6 and prestroke mRS 0–1, EVT is COR 1 for ASPECTS 3–5 within 6 h (no age criterion) and at 6–24 h (age <80, no significant mass effect), and reasonable (2a) for ASPECTS 0–2 within 6 h (age <80, no significant mass effect). SELECT2: generalized OR 1.51 (mRS 0–2 20 vs 7%); ANGEL-ASPECT: GOR 1.37; RESCUE-Japan LIMIT: mRS 0–3 31.0 vs 12.7%; TENSION: cOR 2.58 with lower mortality; LASTE (ASPECTS ≤5 within 6.5 h): mortality 36.1 vs 55.5%; TESLA (NCCT ASPECTS 2–5, ≤24 h) missed its 90-day primary endpoint (posterior probability 0.96; 0.975 required), though at 1 year the utility-weighted mRS favored EVT (difference 1.18; 95% CI 0.42–1.93; reported by SVIN 2025). Expect more hemorrhage (ANGEL-ASPECT sICH 6.1 vs 2.7%).",
+    "summary": "Large cores still benefit (AHA 2026): in anterior LVO (ICA or M1) with NIHSS ≥6 and prestroke mRS 0–1, EVT is COR 1 for ASPECTS 3–5 within 6 h (no age criterion) and at 6–24 h (age <80, no significant mass effect), and reasonable (2a) for ASPECTS 0–2 within 6 h (age <80, no significant mass effect). SELECT2: generalized OR 1.51 (mRS 0–2 20 vs 7%); ANGEL-ASPECT: GOR 1.37; RESCUE-Japan LIMIT: mRS 0–3 31.0 vs 12.7%; TENSION: cOR 2.58 with lower mortality; LASTE (ASPECTS ≤5 within 6.5 h): mortality 36.1 vs 55.5%; TESLA (NCCT ASPECTS 2–5, ≤24 h) missed its 90-day primary endpoint (posterior probability 0.96; 0.975 required), though at 1 year the utility-weighted mRS favored EVT (difference 1.18; 95% CI 0.42–1.93; reported by SVIN 2025 and since published in JAMA 2026). Expect more hemorrhage (ANGEL-ASPECT sICH 6.1 vs 2.7%).",
     "atAGlance": [
       {
         "situation": "ASPECTS 3–5, within 6 h",
@@ -701,7 +701,7 @@
       "DISCOUNT",
       "ORIENTAL-MeVO"
     ],
-    "summary": "Routine EVT for medium or distal occlusion is not supported — AHA 2026 rates nondominant or codominant M2, distal MCA, ACA and PCA occlusion COR 3: No Benefit — but EVT is reasonable for a disabling dominant proximal M2 occlusion within 6 h with NIHSS ≥6, ASPECTS ≥6 and prestroke mRS 0–1 (AHA 2026, 2a). DISTAL (n=543) and ESCAPE-MeVO (n=530; mortality 13.3 vs 8.4%) showed no functional benefit, and DISCOUNT (n=244) stopped for futility and excess sICH (11 vs 3% among those treated). ORIENTAL-MeVO (China, NIHSS ≥6, ≤24 h) is the only positive trial (mRS 0–2 58.6 vs 46.6%; sICH 4.7 vs 2.2%). SVIN 2026 says EVT may be considered (2b) for distal, codominant or nondominant M2 with a disabling deficit and NIHSS ≥6, and rates disabling proximal and/or dominant M2 2a.",
+    "summary": "Routine EVT for medium or distal occlusion is not supported — AHA 2026 rates nondominant or codominant M2, distal MCA, ACA and PCA occlusion COR 3: No Benefit — but EVT is reasonable, with uncertain benefit, for a dominant proximal M2 occlusion within 6 h with NIHSS ≥6, ASPECTS ≥6 and prestroke mRS 0–1 (AHA 2026, 2a). DISTAL (n=543) and ESCAPE-MeVO (n=530; mortality 13.3 vs 8.4%) showed no functional benefit, and DISCOUNT (n=244) stopped for futility and excess sICH (11 vs 3% among those treated). ORIENTAL-MeVO (China, NIHSS ≥6, ≤24 h) is the only positive trial (mRS 0–2 58.6 vs 46.6%; sICH 4.7 vs 2.2%). SVIN 2026 says EVT may be considered (2b) for distal, codominant or nondominant M2 with a disabling deficit and NIHSS ≥6, and rates disabling proximal and/or dominant M2 2a.",
     "atAGlance": [
       {
         "situation": "Dominant proximal M2, within 6 h",
@@ -1029,7 +1029,7 @@
       "INTERACT4",
       "prehospital"
     ],
-    "summary": "Before IVT <185/110 (AHA 2026, COR 1); EVT without IVT: ≤185/110 before the procedure (AHA 2026, 2a); after IVT <180/105 for at least 24 h (COR 1); during and for 24 h after EVT ≤180/105 (AHA 2026, 2a; ESO 2025 update: <180/105), but do not target SBP <140 for 72 h after successful (mTICI 2b–3) anterior-LVO EVT (COR 3: Harm). The ESO 2025 update also advises against SBP <140 in the first 24 h after successful EVT (high certainty): ENCHANTED2/MT (<120) worsened mRS (OR 1.37), OPTIMAL-BP (<140) lowered mRS 0–2 from 54.4 to 39.4%, and Cochrane 2026 (9 RCTs after IVT or EVT; intensive targets <160, mostly <140, vs mostly <180) found probably higher mortality (RR 1.19, 95% CI 1.08–1.32). HOPE (2026, post-guideline; open-label, stopped early, hypothesis-generating) favored reperfusion-guided targets but does not override COR 3: Harm. No reperfusion and <220/120: starting treatment in the first 48–72 h does not help; ≥220/120: benefit uncertain (AHA 2026, 2b; ESO 2025 expert consensus: if lowered, reduce SBP by <15% over 24 h). No routine prehospital lowering (AHA 2026, COR 3: No Benefit; ESO 2025, moderate certainty; INTERACT4 ischemic stroke cOR 1.30).",
+    "summary": "Before IVT <185/110 (AHA 2026, COR 1); EVT without IVT: ≤185/110 before the procedure (AHA 2026, 2a); after IVT <180/105 for at least 24 h (COR 1); during and for 24 h after EVT ≤180/105 (AHA 2026, 2a; ESO 2025 update: <180/105), but do not target SBP <140 for 72 h after successful (mTICI 2b–3) anterior-LVO EVT (COR 3: Harm). The ESO 2025 update also advises against SBP <140 in the first 24 h after successful EVT (high certainty): ENCHANTED2/MT (<120) worsened mRS (OR 1.37), OPTIMAL-BP (<140) lowered mRS 0–2 from 54.4 to 39.4%, and Cochrane 2026 (9 RCTs after IVT or EVT; intensive targets <160, mostly <140, vs mostly <180) found probably higher mortality (RR 1.19, 95% CI 1.08–1.32). HOPE (2026, post-guideline; open-label, stopped early, hypothesis-generating) favored reperfusion-guided targets but does not override COR 3: Harm. No reperfusion and <220/120: starting treatment in the first 48–72 h does not help; ≥220/120: benefit of starting treatment in the first 48–72 h uncertain (AHA 2026, 2b), though the guideline text says lowering is still generally done, starting with about a 15% reduction (ESO 2025 expert consensus: by <15% over 24 h). No routine prehospital lowering (AHA 2026, COR 3: No Benefit; ESO 2025, moderate certainty; INTERACT4 ischemic stroke cOR 1.30).",
     "atAGlance": [
       {
         "situation": "Before IVT",
@@ -1063,7 +1063,7 @@
       },
       {
         "situation": "No IVT or EVT, BP 220/120 or higher",
-        "action": "Benefit of lowering uncertain; if lowered, reduce SBP by less than 15% over 24 h",
+        "action": "Benefit of starting treatment in 48–72 h uncertain; if lowered, initial reduction about 15% (ESO: <15% over 24 h)",
         "grade": "AHA 2026 · COR 2b; ESO 2025 consensus"
       }
     ],
@@ -1206,8 +1206,13 @@
       },
       {
         "situation": "Warfarin, INR ≥2.0",
-        "action": "4F-PCC over FFP (30–50 IU/kg; 10 IU/kg if INR 1.3–1.9) plus vitamin K 10 mg IV",
-        "grade": "AHA 2022 · COR 1 · ich-2022-27; ESO/EANS 2025 dose"
+        "action": "4F-PCC over FFP (30–50 IU/kg, ESO/EANS 2025 consensus dose) plus vitamin K 10 mg IV",
+        "grade": "AHA 2022 · COR 1 · ich-2022-27"
+      },
+      {
+        "situation": "Warfarin, INR 1.3–1.9",
+        "action": "4F-PCC may be reasonable (10 IU/kg, ESO/EANS 2025 consensus dose) plus vitamin K",
+        "grade": "AHA 2022 · COR 2b"
       },
       {
         "situation": "Dabigatran",
@@ -1425,7 +1430,7 @@
       "Transient focal episodes may be CAA rather than TIA — avoid reflex antithrombotics.",
       "Long-term BP <130/80 is reasonable after ICH (AHA 2022, 2a). RECAP-ICH (individual-participant meta-analysis of 4 trials; 2,944 ICH survivors, 75% Asian; postdates AHA 2022): BP-lowering treatment vs placebo or standard care (mean SBP difference 11.2 mmHg) reduced recurrent stroke (6.5 vs 10.4%; HR 0.62), driven by fewer recurrent ICH (2.2 vs 5.6%; HR 0.39), without excess serious adverse events.",
       "Ask about antiamyloid therapy; CAA changes those decisions.",
-      "ENRICH-AF (edoxaban vs no anticoagulation, antiplatelet monotherapy allowed, in AF after intracranial hemorrhage; 948 enrolled; completed July 2026; no peer-reviewed report as of October 2026): after a safety review of the first 699 patients, its DSMB advised halting enrollment of patients with lobar ICH (174) or isolated convexity SAH (34), subtypes typically caused by CAA and now excluded in the registry criteria, and stopping study drug in that subgroup (WSO 2025). A 2025 meta-analysis attributes this to excess recurrent intracranial bleeding; WSO 2025 notes that the data behind the recommendation were unpublished, and that an earlier individual-patient meta-analysis of four trials (412 patients) found no treatment interaction with lobar ICH or convexity SAH."
+      "ENRICH-AF (edoxaban vs no anticoagulation, antiplatelet monotherapy allowed, in AF after intracranial hemorrhage; 948 randomized; presented at ESC Congress, August 2026; no peer-reviewed report as of December 2026): over a mean 28 months edoxaban did not reduce stroke or systemic embolism (11.8 vs 12.8%; HR 0.88, 95% CI 0.61–1.26) and raised ISTH major bleeding (11.6 vs 5.2%; HR 2.23, 95% CI 1.39–3.59), with fewer ischemic strokes offset by almost three times as many hemorrhagic strokes (ESC press release; presentation-level data). Earlier, after a safety review of the first 699 patients, its DSMB advised halting enrollment of patients with lobar ICH (174) or isolated convexity SAH (34), subtypes typically caused by CAA and now excluded in the registry criteria, and stopping study drug in that subgroup (WSO 2025). A 2025 meta-analysis attributes this to excess recurrent intracranial bleeding; WSO 2025 notes that the data behind the recommendation were unpublished, and that an earlier individual-patient meta-analysis of four trials (412 patients) found no treatment interaction with lobar ICH or convexity SAH."
     ],
     "caution": "Recurrence estimates are population averages, not an individual prognosis.",
     "sources": [
@@ -1436,6 +1441,14 @@
         "type": "Scientific statement",
         "checkedAt": "2026-10-22",
         "access": "Primary abstract read; recommendations 1 (suspect CAA at age ≥50) and 4 (blood-sensitive MRI) from the archived transcription; full statement not reviewed."
+      },
+      {
+        "title": "ENRICH-AF results, ESC Congress 2026 Hot Line (ESC press release)",
+        "url": "https://www.escardio.org/news/press/press-releases/safer-stroke-prevention-strategies-are-needed-for-patients-with-atrial-fibrillation-after-intracranial-haemorrhage/",
+        "year": 2026,
+        "type": "Report",
+        "checkedAt": "2026-12-12",
+        "access": "Press release read 2026-12-12; no peer-reviewed report indexed in PubMed on that date."
       }
     ],
     "related": [
@@ -1532,7 +1545,7 @@
       "After an unprovoked poststroke seizure, choose the antiseizure drug by patient factors (AHA 2026, COR 1).",
       "Document the indication and a review date for any antiseizure drug continued at discharge.",
       "High seizure risk (SeLECT ≥5 after ischemic stroke or CAVE ≥2 after ICH) is not an indication for prophylaxis outside trials: in a phase 2a trial (125 patients, underpowered), eslicarbazepine 800 mg/day for 30 days, started within 96–120 h, did not significantly reduce first unprovoked seizure, death or discontinuation at 6 months (28 vs 37%; OR 0.66, 95% CI 0.31–1.40); all 5 deaths were in the drug arm (judged unrelated).",
-      "aSAH with a seizure at onset: treat for no more than 7 days; longer courses do not reduce later seizures."
+      "aSAH presenting with a seizure: antiseizure treatment for 7 days or less is reasonable (AHA 2023, 2a); without prior epilepsy, longer courses do not reduce later seizures (COR 3: No Benefit)."
     ],
     "caution": "Permissive prophylaxis recommendations do not justify indefinite treatment.",
     "sources": [
@@ -2132,7 +2145,7 @@
       "Age ≥70 without cardiovascular disease, diabetes or dementia: in STAREE (Australia, 9,971 adults, median 5.9 years), atorvastatin 40 mg vs placebo lowered major cardiovascular events (CV death, nonfatal MI or stroke, or coronary revascularization; 10.9 vs 15.5 per 1,000 person-years; HR 0.70) but did not extend disability-free survival (HR 0.94). Musculoskeletal, hepatobiliary and diabetes-related adverse events were more common. It postdates AHA/ASA 2024. Deprescribing: in STREAM (NEJM 2026; international, open-label; 1,880 adults aged ≥70 taking a statin for primary prevention, with ≥2 chronic conditions and no known cardiovascular disease; postdates AHA/ASA 2024, not graded), stopping the statin met the noninferiority margin for 2-year event-free time (difference −2.0 weeks, 95% CI −3.7 to −0.3; margin −5.2 weeks), but nonfatal MI, nonfatal ischemic stroke or death occurred in 12.7 vs 9.2% over a median 103 weeks, and serious adverse events in 43.0 vs 39.8%.",
       "Atherosclerosis or diabetes without prior MI or stroke and LDL ≥90 mg/dL: evolocumab vs placebo lowered CHD death, MI or ischemic stroke (VESALIUS-CV, 12,257 patients; 5-year estimate 6.2 vs 8.0%; HR 0.75). Patients with prior stroke were excluded. It postdates AHA/ASA 2024."
     ],
-    "caution": "Evidence for a metabolic drug in one population does not establish an indication in every stroke-risk group.",
+    "caution": "Evidence for a metabolic drug in one population does not establish an indication in every stroke-risk group. The 2026 ACC/AHA multisociety guideline on primary prevention of cardiovascular disease (December 2026) replaces the 2019 guideline; its recommendations have not yet been reviewed here.",
     "sources": [
       {
         "title": "2024 Guideline for the Primary Prevention of Stroke: A Guideline From the American Heart Association/American Stroke Association",
@@ -2141,6 +2154,14 @@
         "type": "Guideline",
         "checkedAt": "2026-10-21",
         "access": "Primary abstract checked; full recommendation tables not reviewed. Indexed correction(s) 39585937, 39869715 not reconciled."
+      },
+      {
+        "title": "2026 ACC/AHA/AAFP/AANP/ACCP/ACOG/AMA/ASPC/PCNA Guideline on the Primary Prevention of Cardiovascular Disease",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43165698/",
+        "year": 2026,
+        "type": "Guideline",
+        "checkedAt": "2026-12-12",
+        "access": "Abstract read 2026-12-12 (retires and replaces the 2019 guideline); recommendation tables not read."
       }
     ],
     "related": []
@@ -2330,7 +2351,7 @@
     ],
     "consider": [
       "Clarify the vascular indication, lipid profile, prior treatment and adherence.",
-      "Triglycerides 135–499 mg/dL on a statin: icosapent ethyl is reasonable in selected patients (2a). Lipoprotein(a): in Lp(a)HORIZON (NEJM 2026; international, placebo-controlled; 8,350 patients with preexisting cardiovascular disease and Lp(a) ≥70 mg/dL; published after the ACC/AHA 2026 guideline, not graded), monthly pelacarsen lowered Lp(a) (64.4 vs 233.4 nmol/L at 12 months) but not death from cardiovascular causes, nonfatal MI, nonfatal stroke or urgent coronary revascularization over a median 4.7 years (12.3 vs 12.1%; HR 1.02, 95% CI 0.90–1.15). The abstract does not give the share with prior stroke.",
+      "Triglycerides 135–499 mg/dL with LDL-C 41–100 on a statin, HbA1c <10% and no pancreatitis, AF or severe heart failure: icosapent ethyl 2 g twice daily is reasonable (AHA 2021, 2a). Lipoprotein(a): in Lp(a)HORIZON (NEJM 2026; international, placebo-controlled; 8,350 patients with preexisting cardiovascular disease and Lp(a) ≥70 mg/dL; published after the ACC/AHA 2026 guideline, not graded), monthly pelacarsen lowered Lp(a) (64.4 vs 233.4 nmol/L at 12 months) but not death from cardiovascular causes, nonfatal MI, nonfatal stroke or urgent coronary revascularization over a median 4.7 years (12.3 vs 12.1%; HR 1.02, 95% CI 0.90–1.15). The abstract does not give the share with prior stroke.",
       "After ICH, weigh statin benefit against hemorrhage risk individually (AHA 2022, 2b).",
       "Published after the ACC/AHA 2026 guideline (evidence search Oct–Dec 2024): in Ez-PAVE (South Korea, open-label; 3,048 adults aged 19–80 with ASCVD, stroke or TIA eligible), targeting LDL-C <55 rather than <70 mg/dL (achieved median 56 vs 66) lowered the 3-year composite of cardiovascular death, nonfatal MI, nonfatal stroke, any revascularization or unstable-angina admission (6.6 vs 9.7%; HR 0.67). The share with prior stroke and stroke-specific results were not reviewed."
     ],
@@ -2528,7 +2549,7 @@
       "transfusion",
       "antifibrinolytic"
     ],
-    "summary": "Keep euvolemia (AHA 2023, 2a); induced hypervolemia and prophylactic hemodynamic augmentation are harmful (COR 3: Harm). Monitor for DCI with frequent neurological exams (COR 1); TCD, and CTA or CT perfusion with suspected vasospasm or an unreliable exam, are reasonable (2a). Symptomatic vasospasm: raising SBP may be reasonable; severe vasospasm: intra-arterial vasodilators or angioplasty may be reasonable (2b). ESO 2026 gives no evidence-based recommendation on these; its guidance reserves induced hypertension for after the aneurysm is secured and fluids have failed, and angioplasty for last-line rescue. Acute symptomatic hydrocephalus: EVD and/or lumbar drainage (COR 1) under a bundled EVD protocol. EARLYDRAIN (lumbar drain after securing) reduced poor outcome, but ESO 2026 makes no recommendation on prophylactic lumbar drainage.",
+    "summary": "Keep euvolemia (AHA 2023, 2a); induced hypervolemia and prophylactic hemodynamic augmentation are harmful (COR 3: Harm). Monitor for DCI with frequent neurological exams (COR 1); TCD, and CTA or CT perfusion with suspected vasospasm or an unreliable exam, are reasonable (2a). Symptomatic vasospasm: raising SBP may be reasonable; severe vasospasm: intra-arterial vasodilators or angioplasty may be reasonable (2b). ESO 2026 gives no evidence-based recommendation on these; its guidance reserves induced hypertension for after the aneurysm is secured and fluids have failed, and angioplasty for last-line rescue. Acute symptomatic hydrocephalus: EVD and/or lumbar drainage (COR 1; lumbar route only for communicating hydrocephalus without obstruction or major mass effect, per ESO 2026 text) under a bundled EVD protocol. EARLYDRAIN (lumbar drain after securing) reduced poor outcome, but ESO 2026 makes no recommendation on prophylactic lumbar drainage.",
     "recommendations": [
       {
         "text": "Close monitoring with goal-directed fluid management to maintain euvolemia is reasonable in aSAH patients.",
@@ -2652,14 +2673,17 @@
       "ACTISAVE",
       "intra-arterial cooling",
       "cold saline",
-      "hypothermia"
+      "hypothermia",
+      "ReCCLAIM II",
+      "branch atheromatous disease",
+      "STRATEGY"
     ],
-    "summary": "Asundexian (factor XIa inhibitor; US-approved November 2026 with antiplatelet therapy after noncardioembolic stroke with NIHSS ≤15 or high-risk TIA; not for AF), added to antiplatelets within 72 h of noncardioembolic ischemic stroke or high-risk TIA with a nonlacunar infarct or atherosclerosis, reduced ischemic stroke (OCEANIC-STROKE 6.2 vs 8.4%; major bleeding 1.9 vs 1.7%) but was worse than apixaban in AF (OCEANIC-AF). Adjunctive IV argatroban or eptifibatide after IVT did not help and increased mortality (MOST: 24% and 12% vs 8%). Nerinetide (ESCAPE-NEXT; post hoc signals of benefit when given within 3 h, at 90 days in a pooled 3-trial analysis and at 1 year, are hypothesis-generating), prehospital remote ischemic conditioning (RESIST) and colchicine (CONVINCE, CHANCE-3) were neutral; SERIC-EVT (conditioning after EVT) was positive, but EnTRIPS (postconditioning after EVT) was neutral.",
+    "summary": "Asundexian (factor XIa inhibitor; US-approved November 2026 with antiplatelet therapy after noncardioembolic stroke with NIHSS ≤15 or high-risk TIA; 50 mg once daily; withhold for at least 24 h after thrombolysis; not for AF), added to antiplatelets within 72 h of noncardioembolic ischemic stroke or high-risk TIA with a nonlacunar infarct or atherosclerosis, reduced ischemic stroke (OCEANIC-STROKE 6.2 vs 8.4%; major bleeding 1.9 vs 1.7%) but was worse than apixaban in AF (OCEANIC-AF). Adjunctive IV argatroban or eptifibatide after IVT did not help and increased mortality (MOST: 24% and 12% vs 8%). Nerinetide (ESCAPE-NEXT; post hoc signals of benefit when given within 3 h, at 90 days in a pooled 3-trial analysis and at 1 year, are hypothesis-generating), prehospital remote ischemic conditioning (RESIST) and colchicine (CONVINCE, CHANCE-3) were neutral; SERIC-EVT (conditioning after EVT) was positive, but EnTRIPS (postconditioning after EVT) was neutral.",
     "consider": [
       "Compare the population, background therapy and primary endpoint with your patient before applying a new result. Separate confirmatory results from subgroup signals, and look for independent replication.",
       "Confirm regulatory approval and local availability before using any new agent.",
-      "Cytoprotection RCTs published after the AHA 2026 literature cutoff (March 2025), all double-blind, placebo-controlled and run only in China (replication awaited): minocycline orally within 72 h, NIHSS 4–25 (EMPHASIS: mRS 0–1 52.6 vs 47.4%); IV loberamisal within 48 h, NIHSS 7–20 (LAIS: 69.7 vs 56.3%); oral edaravone (TTYP01) within 24 h for disabling anterior-circulation stroke without reperfusion therapy (ERASE-STROKE: 65.4 vs 47.1%); edaravone dexborneol started before EVT for anterior LVO was borderline (TASTE-2: mRS 0–2 55.0 vs 49.6%; RR 1.11, 1.00–1.23; P=0.05). Minocycline after successful EVT did not reduce infarct growth (MIST-A, open-label phase 2), and the antiplatelet glenzocimab added to IVT did not improve outcome (ACTISAVE, international phase 2/3). AHA 2026 does not grade these trials. Intra-arterial cold saline during EVT (two trials from China, both published December 2026, conflicting): 350 mL of 4 °C saline versus room-temperature saline raised 90-day mRS 0–2 (54.7 vs 39.8%; adjusted RR 1.36, 95% CI 1.05–1.76; 262 patients), while FOCUS (490 mL of 4 °C saline versus EVT alone; 258 patients) found no mRS shift (adjusted cOR 1.16, 95% CI 0.75–1.79). Neither is a graded recommendation; await replication.",
-      "Tirofiban (Chinese RCTs) improved 90-day function as an IV infusion after IVT in noncardioembolic stroke without EVT (ASSET-IT, mRS 0–1 65.9 vs 54.9%; sICH 1.7 vs 0%) or after inadequate response to tenecteplase without LVO, MeVO or cardioembolism (INSTANT, 63.8 vs 52.2%), and as an intra-arterial bolus plus IV infusion after successful EVT (ATTRACTION, mRS 0–2 49 vs 43%; sICH 12 vs 9%, not significant); IV tirofiban before EVT was neutral (RESCUE BT), and AHA 2026 rates preprocedural tirofiban before EVT as not useful (COR 3: No Benefit, B-R). With literature through March 2025, before ASSET-IT, INSTANT and ATTRACTION, AHA 2026 rates IV tirofiban efficacy as not well established (COR 2b, B-R)."
+      "Cytoprotection RCTs published after the AHA 2026 literature cutoff (March 2025), all double-blind, placebo-controlled and run only in China (replication awaited): minocycline orally within 72 h, NIHSS 4–25 (EMPHASIS: mRS 0–1 52.6 vs 47.4%); IV loberamisal within 48 h, NIHSS 7–20 (LAIS: 69.7 vs 56.3%); oral edaravone (TTYP01) within 24 h for disabling anterior-circulation stroke without reperfusion therapy (ERASE-STROKE: 65.4 vs 47.1%); edaravone dexborneol started before EVT for anterior LVO was borderline (TASTE-2: mRS 0–2 55.0 vs 49.6%; RR 1.11, 1.00–1.23; P=0.05). Minocycline after successful EVT did not reduce infarct growth (MIST-A, open-label phase 2), and the antiplatelet glenzocimab added to IVT did not improve outcome (ACTISAVE, international phase 2/3). AHA 2026 does not grade these trials. Intra-arterial cold saline during EVT (two trials from China, both published December 2026, conflicting): 350 mL of 4 °C saline versus room-temperature saline raised 90-day mRS 0–2 (54.7 vs 39.8%; adjusted RR 1.36, 95% CI 1.05–1.76; 262 patients), while FOCUS (490 mL of 4 °C saline versus EVT alone; 258 patients) found no mRS shift (adjusted cOR 1.16, 95% CI 0.75–1.79). Neither is a graded recommendation; await replication. A US phase 2 feasibility RCT of systemic intravascular cooling during EVT (ReCCLAIM II, 66 randomized) reached the target temperature within 1 h in 91% but had more serious adverse events (45.5 vs 24.2%; not powered for efficacy).",
+      "Tirofiban (Chinese RCTs) improved 90-day function as an IV infusion after IVT in noncardioembolic stroke without EVT (ASSET-IT, mRS 0–1 65.9 vs 54.9%; sICH 1.7 vs 0%) or after inadequate response to tenecteplase without LVO, MeVO or cardioembolism (INSTANT, 63.8 vs 52.2%), and as an intra-arterial bolus plus IV infusion after successful EVT (ATTRACTION, mRS 0–2 49 vs 43%; sICH 12 vs 9%, not significant); IV tirofiban before EVT was neutral (RESCUE BT), and in branch atheromatous disease stroke within 48 h two Chinese RCTs were neutral (STRATEGY, tirofiban plus aspirin vs aspirin: early deterioration or stroke 17.1 vs 19.6%, HR 0.88; a 513-patient open-label trial of tirofiban alone vs oral antiplatelets: mRS 0–1 70.2 vs 69.8%), and AHA 2026 rates preprocedural tirofiban before EVT as not useful (COR 3: No Benefit, B-R). With literature through March 2025, before ASSET-IT, INSTANT and ATTRACTION, AHA 2026 rates IV tirofiban efficacy as not well established (COR 2b, B-R)."
     ],
     "caution": "AHA 2026 does not recommend neuroprotective agents to improve function (COR 3: No Benefit, LOE A), adjunctive argatroban with IVT (COR 3: No Benefit, LOE A) or adjunctive IV eptifibatide in patients given IVT within 3 h of onset (COR 3: No Benefit, LOE B-R).",
     "sources": [
@@ -2790,6 +2814,22 @@
         "type": "Randomized trial",
         "checkedAt": "2026-12-12",
         "access": "PubMed abstract read 2026-12-12."
+      },
+      {
+        "title": "Tirofiban vs standard antiplatelet therapy in branch atheromatous disease stroke (Lancet Reg Health West Pac 2026)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42894564/",
+        "year": 2026,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-12",
+        "access": "Primary abstract verified via PubMed 2026-12-12."
+      },
+      {
+        "title": "ReCCLAIM II: intravascular hypothermia during thrombectomy (Stroke 2026)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42852505/",
+        "year": 2026,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-12",
+        "access": "Primary abstract verified via PubMed 2026-12-12."
       }
     ],
     "related": []
@@ -2944,15 +2984,18 @@
       "MMA embolization",
       "burr hole",
       "recurrence",
-      "OTEMACS"
+      "OTEMACS",
+      "EMPROTECT",
+      "EMMA-Can",
+      "MEMBRANE"
     ],
-    "summary": "Four randomized trials published in 2024–2026 tested middle meningeal artery (MMA) embolization for symptomatic subacute or chronic subdural hematoma. Added to surgery, it reduced reoperation for recurrence or progression within 90 days (EMBOLISE: 4.1 vs 11.3%). Added to surgical or nonsurgical standard care, it reduced a 180-day treatment-failure composite (STEM: 16 vs 36%). In MAGIC-MT (78% burr-hole drainage), symptomatic recurrence or progression at 90 days was not significantly reduced (6.7 vs 9.9%), although serious adverse events were fewer (6.7 vs 11.6%). Early embolization after standard treatment lowered a 90-day composite of reoperation, residual hematoma >10 mm or death (OTEMACS: 32.7 vs 49.0%; reoperation 7.3 vs 18.3%), but the trial stopped early without crossing its efficacy boundary. Decide with neurosurgery and neurointervention.",
+    "summary": "At least seven randomized trials published in 2024–2026 tested middle meningeal artery (MMA) embolization for symptomatic subacute or chronic subdural hematoma, with mixed results. Added to surgery, it reduced reoperation for recurrence or progression within 90 days (EMBOLISE: 4.1 vs 11.3%). Added to surgical or nonsurgical standard care, it reduced a 180-day treatment-failure composite (STEM: 16 vs 36%). In MAGIC-MT (78% burr-hole drainage), symptomatic recurrence or progression at 90 days was not significantly reduced (6.7 vs 9.9%), although serious adverse events were fewer (6.7 vs 11.6%). Early embolization after standard treatment lowered a 90-day composite of reoperation, residual hematoma >10 mm or death (OTEMACS: 32.7 vs 49.0%; reoperation 7.3 vs 18.3%), but the trial stopped early without crossing its efficacy boundary. After surgery, microparticle embolization within 7 days did not significantly reduce 6-month recurrence (EMPROTECT: 14.8 vs 21.0%); Onyx within 72 h after drainage reduced 90-day symptomatic recurrence (EMMA-Can: 4.3 vs 28%); n-BCA embolization reduced a 6-month composite of residual hematoma >10 mm or surgery (MEMBRANE: 11.6 vs 22.1%). Decide with neurosurgery and neurointervention.",
     "consider": [
       "Does the hematoma need evacuation now for mass effect or deficit, with embolization as an adjunct rather than a substitute?",
       "Embolization-related serious adverse events occurred in 2.0% in EMBOLISE, including 2 disabling strokes; has procedural risk been reviewed with the interventional team?",
       "Are the indication for any antithrombotic and the plan for resuming it documented? These trials did not test antithrombotic timing."
     ],
-    "caution": "The trials differ in population, comparator and end point (reoperation, symptomatic recurrence, or a composite that includes residual hematoma >10 mm); MAGIC-MT missed its primary end point, OTEMACS stopped early with a nonconfirmatory P value, and longer-term safety needs study.",
+    "caution": "The trials differ in population, comparator and end point (reoperation, symptomatic recurrence, or a composite that includes residual hematoma >10 mm); MAGIC-MT and EMPROTECT missed their primary end points, embolic agents differed (Onyx, n-BCA, microparticles), OTEMACS stopped early with a nonconfirmatory P value, and longer-term safety needs study.",
     "sources": [
       {
         "title": "Adjunctive Middle Meningeal Artery Embolization for Subdural Hematoma (EMBOLISE)",
@@ -2985,6 +3028,30 @@
         "type": "Randomized trial",
         "checkedAt": "2026-12-12",
         "access": "PubMed abstract read 2026-12-12."
+      },
+      {
+        "title": "EMPROTECT (JAMA 2025)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40471557/",
+        "year": 2025,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-12",
+        "access": "Primary abstract verified via PubMed 2026-12-12."
+      },
+      {
+        "title": "EMMA-Can (JAMA 2026)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42060283/",
+        "year": 2026,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-12",
+        "access": "Primary abstract verified via PubMed 2026-12-12."
+      },
+      {
+        "title": "MEMBRANE (JAMA Neurol 2026)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42295790/",
+        "year": 2026,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-12",
+        "access": "Primary abstract verified via PubMed 2026-12-12."
       }
     ],
     "related": [

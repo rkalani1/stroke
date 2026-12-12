@@ -69,7 +69,7 @@ describe('r3 ev-evt: large core and thrombectomy selection', () => {
     // "did not meet its primary end point at 3 months but showed clinical benefit at the 1-year mark"; re-read 2026-10-31:
     // "treatment benefit 1.18 [95% CI: 0.42–1.93]" in utility-weighted mRS at 1 year (missed#10).
     const summary = topic('large-core-evt').summary;
-    expect(summary).toContain('TESLA (NCCT ASPECTS 2–5, ≤24 h) missed its 90-day primary endpoint (posterior probability 0.96; 0.975 required), though at 1 year the utility-weighted mRS favored EVT (difference 1.18; 95% CI 0.42–1.93; reported by SVIN 2025).');
+    expect(summary).toContain('TESLA (NCCT ASPECTS 2–5, ≤24 h) missed its 90-day primary endpoint (posterior probability 0.96; 0.975 required), though at 1 year the utility-weighted mRS favored EVT (difference 1.18; 95% CI 0.42–1.93; reported by SVIN 2025 and since published in JAMA 2026).');
   });
 
   it('evt-selection gives DIRECT ANGIO its population and its imprecision (evt-b-selection-largecore#2)', () => {
@@ -122,7 +122,7 @@ describe('r3 ev-evt: MeVO, basilar and EVT technique', () => {
     // ais-2026-132 (3: No Benefit, B-R) for preprocedural tirofiban before EVT; ais-2026-138 (2b, B-R) for IV tirofiban.
     // RESCUE BT 2022 (PMID 35943471) predates the guideline; ASSET-IT 2025-07-04 (PMID 40616232) postdates its window.
     const line = topic('research-adjuncts').consider[3];
-    expect(line).toContain('IV tirofiban before EVT was neutral (RESCUE BT), and AHA 2026 rates preprocedural tirofiban before EVT as not useful (COR 3: No Benefit, B-R).');
+    expect(line).toContain('IV tirofiban before EVT was neutral (RESCUE BT), and in branch atheromatous disease stroke within 48 h two Chinese RCTs were neutral (STRATEGY, tirofiban plus aspirin vs aspirin: early deterioration or stroke 17.1 vs 19.6%, HR 0.88; a 513-patient open-label trial of tirofiban alone vs oral antiplatelets: mRS 0–1 70.2 vs 69.8%), and AHA 2026 rates preprocedural tirofiban before EVT as not useful (COR 3: No Benefit, B-R).');
     expect(line).toContain('With literature through March 2025, before ASSET-IT, INSTANT and ATTRACTION, AHA 2026 rates IV tirofiban efficacy as not well established (COR 2b, B-R).');
     expect(line).not.toContain('predating these trials');
   });

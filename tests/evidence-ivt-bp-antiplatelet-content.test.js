@@ -54,7 +54,7 @@ describe('thrombolysis Evidence cards', () => {
     // OPTION (JAMA 2026) and HOPE (JAMA 2025) post-date the March 2025 evidence cutoff.
     expect(card.consider[0]).toMatch(/both postdate the AHA 2026 evidence review \(to March 2025\) and are not graded there/);
     expect(card.summary).toContain('(TIMELESS; TNK-PLUS; basilar: ATTENTION LATE)');
-    expect(card.caution).toMatch(/^Benefit beyond 9 h comes from imaging-selected trials in China/);
+    expect(card.caution).toMatch(/^Benefit beyond 9 h comes from trials in China: perfusion-selected TRACE-III, OPTION and HOPE, and EXPECTS/);
     expect(card.consider).toHaveLength(4);
     for (const pmid of ['36549308', '37021186', '42776543']) expect(urls(card)).toContain(`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`);
   });
@@ -104,7 +104,7 @@ describe('acute blood pressure Evidence cards', () => {
     // HOPE: open-label, stopped early, hypothesis-generating per the authors.
     expect(card.summary).toContain('HOPE (2026, post-guideline; open-label, stopped early, hypothesis-generating) favored reperfusion-guided targets but does not override COR 3: Harm');
     // ESO >220/120 statement is expert consensus; ais-2026-70 is 2b; ais-2026-13 is 3: No Benefit.
-    expect(card.summary).toContain('ESO 2025 expert consensus: if lowered, reduce SBP by <15% over 24 h');
+    expect(card.summary).toContain('ESO 2025 expert consensus: by <15% over 24 h');
     expect(card.summary).toContain('No routine prehospital lowering (AHA 2026, COR 3: No Benefit; ESO 2025, moderate certainty');
   });
 

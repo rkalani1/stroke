@@ -185,10 +185,10 @@ describe('restored independent Trials workspace', () => {
     await page.getByRole('group', { name: 'Filter studies by classification', exact: true }).getByRole('button', { name: 'TIA', exact: true }).click();
     expect(await page.locator('#trials-database-panel article').count()).toBe(2);
     expect(await page.locator('#trials-database-panel article').allInnerTexts()).toEqual([expect.stringContaining('CLARITY'), expect.stringContaining('INTERCEPT')]);
-    // INTERCEPT is not yet open locally (2026-12-11), so it moves from Recruiting to Not yet recruiting.
+    // INTERCEPT is not yet open locally (2026-12-11), so it moves from Recruiting to Not yet open.
     await page.getByRole('group', { name: 'Filter studies by status', exact: true }).getByRole('button', { name: /^Recruiting/ }).click();
     expect(await page.locator('#trials-database-panel article').count()).toBe(1);
-    await page.getByRole('group', { name: 'Filter studies by status', exact: true }).getByRole('button', { name: /^Not yet recruiting/ }).click();
+    await page.getByRole('group', { name: 'Filter studies by status', exact: true }).getByRole('button', { name: /^Not yet open/ }).click();
     expect(await page.locator('#trials-database-panel article').allInnerTexts()).toEqual([expect.stringContaining('Not yet open locally (registry: recruiting)')]);
     await page.getByRole('group', { name: 'Filter studies by status', exact: true }).getByRole('button', { name: /^Not enrolling/ }).click();
     expect(await page.locator('#trials-database-panel article').count()).toBe(0);
@@ -232,7 +232,7 @@ describe('restored independent Trials workspace', () => {
     // Removed from the catalog on 2026-11-01.
     for (const acronym of ['SISTER', 'FASTEST-2']) expect(text).not.toContain(acronym);
     expect(await overview.getByRole('button', { name: /^Full criteria for / }).count()).toBe(11);
-    expect(text).toContain('Criteria-table reference only (not screened): PICASSO, EVEREST');
+    expect(text).toContain('Criteria-table reference only (not screened): PICASSO, ESTER-DOAC, EVEREST');
     expect(text).toContain('Not enrolling: DISCOVERY.');
     await overview.getByRole('button', { name: 'Full criteria for MINUTE', exact: true }).click();
     expect(await page.getByRole('dialog').innerText()).toContain('Minimally Invasive Neuroendoscopic Ultra-Early Targeted ICH Evacuation');

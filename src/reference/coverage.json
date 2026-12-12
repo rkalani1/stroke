@@ -282,7 +282,7 @@
     "year": 2026,
     "type": "Scientific statement",
     "checkedAt": "2026-10-31",
-    "access": "Abstract read 2026-10-31 (updates the 2015 AHA statement); full text not read, so its neurologic-complication, thrombolysis/thrombectomy and surgical-timing content and any recommendation grading were not reviewed; correction 42862916 (Oct 2026) not reconciled.",
+    "access": "Abstract read 2026-10-31 (updates the 2015 AHA statement); full text not read, so its neurologic-complication, thrombolysis/thrombectomy and surgical-timing content and any recommendation grading were not reviewed; correction 42862916 (Oct 2026) not reconciled. Indexed correction 43038437 (November 2026) not reconciled.",
     "topicIds": [
       "endocarditis"
     ]
@@ -1318,7 +1318,7 @@
     "year": 2016,
     "type": "Guideline",
     "checkedAt": "2026-10-01",
-    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Interpret with newer evidence.",
+    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Interpret with newer evidence. Partly superseded: the 2026 NCS/SCCM focused update replaces its factor Xa inhibitor, platelet-transfusion and desmopressin recommendations; other sections remain the current NCS/SCCM text.",
     "topicIds": [
       "antithrombotic-reversal"
     ]
@@ -1418,7 +1418,7 @@
     "year": 2025,
     "type": "Guideline",
     "checkedAt": "2026-10-31",
-    "access": "PMC full text (PMC12485513) read 2026-10-31: recommendations 1.1 and 2.1 with their remarks and evidence certainty, and the statement that LAAO without a contraindication to anticoagulation is outside its scope; other recommendations not reviewed. Co-published in Heart Rhythm (PMID 40758072). Evidence search through January 5, 2024, per the companion SCAI/HRS technical review abstract (PMID 40758073).",
+    "access": "PMC full text (PMC12485513) read 2026-10-31: recommendations 1.1 and 2.1 with their remarks and evidence certainty, and the statement that LAAO without a contraindication to anticoagulation is outside its scope; other recommendations not reviewed. Co-published in Heart Rhythm (PMID 40758072). Evidence search through January 5, 2024, per the companion SCAI/HRS technical review abstract (PMID 40758073). Indexed correction 41726062 not reconciled.",
     "topicIds": [
       "af-prevention"
     ]

@@ -18,7 +18,7 @@ const STATUS_TONE = {
   'Not yet recruiting (registry)': 'bg-info-50 text-info-800 dark:bg-info-950 dark:text-info-200',
   'Not yet open locally (registry: recruiting)': 'bg-info-50 text-info-800 dark:bg-info-950 dark:text-info-200'
 };
-const STATUS_FILTERS = [['all', 'All statuses'], ['enrolling', 'Recruiting'], ['soon', 'Not yet recruiting'], ['closed', 'Not enrolling']];
+const STATUS_FILTERS = [['all', 'All statuses'], ['enrolling', 'Recruiting'], ['soon', 'Not yet open'], ['closed', 'Not enrolling']];
 // Cards omit their own check date only when every profile shares the single date stated once for the page.
 const CHECK_DATES = new Set(screenerTrials.map(trial => trial.externalMetadata?.verificationDate || null));
 const SHARED_CHECK = CHECK_DATES.size === 1 ? [...CHECK_DATES][0] : null;
@@ -190,7 +190,7 @@ function TimingSection({ state, change, nowMs, lkwChanged }) {
 // results column is useful immediately.
 function StudyOverview({ onDetails }) {
   const listed = screenerTrials.filter(screenable);
-  const reference = screenerTrials.filter(trial => trial.referenceOnly && trial.status === 'enrolling');
+  const reference = screenerTrials.filter(trial => trial.referenceOnly && trial.status !== 'closed');
   const closed = screenerTrials.filter(trial => trial.status === 'closed');
   return <section aria-label="Studies in this screener" className="space-y-2"><div className="flex items-center justify-between gap-3 border-b-2 border-cobalt-600 pb-1"><h2 className="text-base font-bold">Studies in this screener</h2><span className="rounded-pill bg-cobalt-600 px-2 py-0.5 font-mono text-xs text-white">{listed.length}</span></div>
     <ul className="divide-y divide-line rounded-lg border border-line bg-card">{listed.map(trial => <li key={trial.acronym} className="flex flex-wrap items-center gap-x-2 gap-y-1 px-3 py-1"><button type="button" className="min-h-[44px] text-left font-bold text-link-600 underline" aria-label={`Full criteria for ${trial.acronym}`} onClick={() => onDetails(trial)}>{trial.acronym}</button><span className="text-xs text-mute">{trialClassifications(trial).map(c => CLASS_SHORT[c] || c).join(' · ')} · {trial.enrollmentWindowText}</span><span className="ml-auto flex flex-wrap gap-1"><Chips trial={trial} /></span><p className="basis-full pb-2 text-sm">{trial.conciseBedsideSummary}</p></li>)}</ul>
@@ -254,7 +254,7 @@ export function TrialScreener({ copyToClipboard, initialState, onStateChange, ac
             <CandidateSubgroup title="Potential match" label="Potential match" description="Every modeled criterion is met. Not a definitive match: confirm the remaining registry items, protocol, local activation and consent." empty="No study has every modeled criterion met." items={matches} onDetails={setModal} />
             <CandidateSubgroup title="Insufficient information" label="Insufficient information" description="At least one modeled fact is unknown; confirm and enter it before treating the study as a potential match." empty="None." items={insufficient} onDetails={setModal} />
           </ResultGroup>
-          {later.length > 0 && <ResultGroup title="Later · before window or not yet recruiting" label="Later" items={later} onDetails={setModal} />}
+          {later.length > 0 && <ResultGroup title="Later · before window or not yet open" label="Later" items={later} onDetails={setModal} />}
           {notMet.length > 0 && <details className="rounded-lg border border-line bg-paper-2 p-3"><summary className="min-h-[44px] cursor-pointer font-semibold">{NOT_MET_TEXT} ({notMet.length})</summary><ul className="mt-1 space-y-1">{notMet.map(item => <li key={item.trial.acronym} className="flex flex-wrap items-center gap-x-2 text-sm"><button type="button" className="min-h-[44px] font-bold text-link-600 underline" aria-label={`Full criteria for ${item.trial.acronym}`} onClick={() => setModal(item.trial)}>{item.trial.acronym}</button><span className="min-w-0 flex-1">{item.exclusionReasons.join('; ')}</span></li>)}</ul></details>}
           {state.classification === 'ischemic' && picasso && <p className="text-xs text-mute">Not modeled here: {picasso.acronym} ({picasso.externalMetadata.nct}, acute carotid stenting with EVT for tandem/proximal ICA lesions) — criteria in Tables.</p>}
           {state.classification === 'ischemic' && <p className="text-xs text-mute" data-local-studies-note>Not screened here: local imaging studies with no registry record ({localStudyNames(localStudies)}) — listed at the end of Database.</p>}

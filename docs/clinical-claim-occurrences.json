@@ -331,10 +331,10 @@
       "id": "dapt-duration-population:src/calculators-extended.js:4",
       "groupId": "dapt-duration-population",
       "file": "src/calculators-extended.js",
-      "line": 185,
-      "excerpt": "class: useTicagrelor ? 'Class 2b/B-R, 2026 AHA/ASA AIS \u00a74.7; CHANCE-2 postdates the 2021 secondary-prevention guideline' : 'COR 1, LOE A (AHA/ASA 2026 AIS): DAPT with loading dose within 24 h for 21 days, then single antiplatelet therapy'",
-      "sha256": "9d930461fd1fa9bf0151fab4ff42af81dc87f97d16e9c5199acc0606db3e20a3",
-      "reason": "2026-10-03 clinical audit: AHA/ASA 2026 guideline-tier fallback (ais-2026-147/148/149/150 grades verified in the archived recommendation records) before trial-population mismatch; trial loading doses added."
+      "line": 214,
+      "excerpt": "class: useTicagrelor ? 'Class 2b/B-R, 2026 AHA/ASA AIS \u00a74.8; CHANCE-2 postdates the 2021 secondary-prevention guideline' : 'COR 1, LOE A (AHA/ASA 2026 AIS): DAPT with loading dose within 24 h for 21 days, then single antiplatelet therapy'",
+      "sha256": "fbb8331e4d19a1fe7905f3b9565a3b8507c42670f6cfc0268ccd44b38f142a3c",
+      "reason": "2026-10-03 clinical audit: AHA/ASA 2026 guideline-tier fallback (ais-2026-147/148/149/150 grades verified in the archived recommendation records) before trial-population mismatch; trial loading doses added. 2026-12-12: section citation corrected to AHA/ASA 2026 AIS \u00a74.8 (Antiplatelet Treatment), checked against the guideline text; wording otherwise unchanged."
     },
     {
       "id": "tnk-stroke-dose:src/evidence/recommendations.js:1",

@@ -89,7 +89,7 @@ describe('Trials review 2026-10-17', () => {
     await page.getByLabel('Volume (mL)').fill('20');
     await page.getByLabel('ICH location').selectOption('bg');
     await page.locator('summary', { hasText: 'Optional exclusion review' }).click();
-    const exclusions = ['Suspected secondary cause for ICH (AVM, aneurysm, tumor, SAH, trauma, coagulopathy)', 'Midbrain extension or infratentorial/thalamic location', 'DOAC or LMWH at ICH onset', 'Pregnancy'];
+    const exclusions = ['Suspected secondary cause for ICH (vascular malformation incl. cavernous malformation or AVM, aneurysm, neoplasm, hemorrhagic transformation of an infarct, venous infarct)', 'Midbrain extension or infratentorial/thalamic location', 'DOAC or LMWH at ICH onset', 'Pregnancy'];
     for (const label of exclusions.slice(0, -1)) await page.getByLabel(label, { exact: true }).selectOption('false');
     // One modeled exclusion still unknown keeps it out of the potential matches.
     expect(await match.locator('article').count()).toBe(0);

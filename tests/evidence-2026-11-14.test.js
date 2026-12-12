@@ -163,7 +163,7 @@ describe('evidence currency 2026-11-14: new trial and review text', () => {
     // "511 patients (12.3%) ... 503 (12.1%) ... (hazard ratio, 1.02, 95% confidence interval [CI], 0.90 to 1.15".
     const lipid = topic('lipid-management');
     expect(lipid.consider).toHaveLength(4);
-    expect(lipid.consider[1]).toMatch(/^Triglycerides 135–499 mg\/dL on a statin: icosapent ethyl is reasonable in selected patients \(2a\)\. Lipoprotein\(a\): in Lp\(a\)HORIZON/);
+    expect(lipid.consider[1]).toMatch(/^Triglycerides 135–499 mg\/dL with LDL-C 41–100 on a statin, HbA1c <10% and no pancreatitis, AF or severe heart failure: icosapent ethyl 2 g twice daily is reasonable \(AHA 2021, 2a\)\. Lipoprotein\(a\): in Lp\(a\)HORIZON/);
     expect(lipid.consider[1]).toContain('8,350 patients with preexisting cardiovascular disease and Lp(a) ≥70 mg/dL; published after the ACC/AHA 2026 guideline, not graded');
     expect(lipid.consider[1]).toContain('monthly pelacarsen lowered Lp(a) (64.4 vs 233.4 nmol/L at 12 months)');
     expect(lipid.consider[1]).toContain('over a median 4.7 years (12.3 vs 12.1%; HR 1.02, 95% CI 0.90–1.15). The abstract does not give the share with prior stroke.');

@@ -107,12 +107,12 @@ export function checkReviewedDOACLabel(input = {}) {
   }
   if (input.doac === 'rivaroxaban') {
     if (input.dialysis) return out('15 mg once daily with the evening meal', 'Dialysis: label 8.6 reports ROCKET AF–like concentrations; outcomes unknown');
-    return crcl > 50 ? out('20 mg once daily with the evening meal', 'CrCl >50 mL/min (label Table 1)') : out('15 mg once daily with the evening meal', `CrCl ≤50 mL/min (label Table 1)${crcl < 15 ? '; CrCl <15: review label 8.6 before use' : ''}`);
+    return crcl > 50 ? out('20 mg once daily with the evening meal', 'CrCl >50 mL/min (label Table 1)') : out('15 mg once daily with the evening meal', `CrCl ≤50 mL/min (label Table 1)${crcl < 30 ? '; CrCl <30 was not studied in ROCKET AF (label 8.6)' : ''}${crcl < 15 ? '; CrCl <15: review label 8.6 before use' : ''}`);
   }
   if (input.doac === 'dabigatran') {
     if (input.dialysis || crcl < 15) return out('No label dosing recommendation', 'CrCl <15 mL/min or dialysis');
     if (input.labelInteraction && crcl < 30) return out('Avoid coadministration', 'CrCl <30 mL/min with a P-gp inhibitor');
-    if (crcl <= 30) return out('75 mg twice daily', 'CrCl 15–30 mL/min');
+    if (crcl <= 30) return out('75 mg twice daily', 'CrCl 15–30 mL/min; avoid with any P-gp inhibitor (label 2.2, 7)');
     if (input.labelInteraction && crcl <= 50) return out('75 mg twice daily', 'CrCl 30–50 mL/min with dronedarone or systemic ketoconazole');
     return out('150 mg twice daily', 'CrCl >30 mL/min');
   }

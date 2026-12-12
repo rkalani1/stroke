@@ -2,8 +2,8 @@
   "_meta": {
     "endpoint": "sources",
     "schemaVersion": "2.0.0",
-    "appVersion": "7.15.1",
-    "checksum": "sha256:3051e084d966dbb596933bed66307dee",
+    "appVersion": "7.15.2",
+    "checksum": "sha256:fd1a7ce5ee9816c81872df899e333906",
     "count": 34,
     "source": "Canonical clinical claims, source identities and retained primary-source projections",
     "license": "Synthetic educational reference content for qualified review. No warranty.",
@@ -393,7 +393,7 @@
         "population": "Five NIHSS-derived items (0–9). In the derivation cohort FAST-ED ≥4 had sensitivity 0.60 and specificity 0.89 for LVO; it was not field-validated in that report. A screen, not an imaging substitute.",
         "limits": "Five NIHSS-derived items (0–9). In the derivation cohort FAST-ED ≥4 had sensitivity 0.60 and specificity 0.89 for LVO; it was not field-validated in that report. A screen, not an imaging substitute.",
         "reviewedAt": "2026-12-10",
-        "reviewScope": "Item ranges and the ≥4 cut-point checked against the source abstract."
+        "reviewScope": "The ≥4 cut-point checked against the source abstract; item ranges and descriptors follow the full-text table."
       },
       {
         "id": "boston-v2-instrument",
@@ -430,8 +430,8 @@
         "sourceUrl": "https://packageinserts.bms.com/pi/pi_eliquis.pdf",
         "sourceLabel": "U.S. labels: Eliquis 08/2026, Xarelto 03/2026, Pradaxa 06/2025, Savaysa 10/2023",
         "url": "https://packageinserts.bms.com/pi/pi_eliquis.pdf",
-        "population": "Nonvalvular AF stroke-prevention dose tables only (not VTE, pediatric or perioperative dosing). Enter Cockcroft–Gault CrCl from the Renal calculation tool and serum creatinine. Interaction field: apixaban — combined P-gp and strong CYP3A4 inhibitor; dabigatran — dronedarone or systemic ketoconazole; ignored for rivaroxaban and edoxaban, whose interaction sections still apply. Confirm with the full label and a pharmacist.",
-        "limits": "Nonvalvular AF stroke-prevention dose tables only (not VTE, pediatric or perioperative dosing). Enter Cockcroft–Gault CrCl from the Renal calculation tool and serum creatinine. Interaction field: apixaban — combined P-gp and strong CYP3A4 inhibitor; dabigatran — dronedarone or systemic ketoconazole; ignored for rivaroxaban and edoxaban, whose interaction sections still apply. Confirm with the full label and a pharmacist.",
+        "population": "Nonvalvular AF stroke-prevention dose tables only (not VTE, pediatric or perioperative dosing). Enter Cockcroft–Gault CrCl from the Renal calculation tool and serum creatinine. Interaction field: apixaban — combined P-gp and strong CYP3A4 inhibitor; dabigatran — dronedarone or systemic ketoconazole (CrCl 30–50), or any P-gp inhibitor (CrCl <30); ignored for rivaroxaban and edoxaban, whose interaction sections still apply. Confirm with the full label and a pharmacist.",
+        "limits": "Nonvalvular AF stroke-prevention dose tables only (not VTE, pediatric or perioperative dosing). Enter Cockcroft–Gault CrCl from the Renal calculation tool and serum creatinine. Interaction field: apixaban — combined P-gp and strong CYP3A4 inhibitor; dabigatran — dronedarone or systemic ketoconazole (CrCl 30–50), or any P-gp inhibitor (CrCl <30); ignored for rivaroxaban and edoxaban, whose interaction sections still apply. Confirm with the full label and a pharmacist.",
         "reviewedAt": "2026-12-10",
         "reviewScope": "AF dose tables checked against the current U.S. labels (Eliquis 2.1/2.6, Xarelto Table 1/8.6, Pradaxa 2/7, Savaysa 1.1/2.1/8.6); not a complete label review.",
         "verificationUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e77d3400-56ad-11e3-949a-0800200c9a66"
