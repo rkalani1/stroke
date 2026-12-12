@@ -1,0 +1,70 @@
+[
+  {
+    "id": "esus-imaging",
+    "name": "ESUS imaging study",
+    "fullName": "Qualitative model-based ESUS reclassification using cardiac and cerebral vessel wall MRI",
+    "classification": "ischemic",
+    "kind": "Imaging study",
+    "summary": "Cardiac and cerebral vessel wall MRI used to reclassify embolic stroke of undetermined source (ESUS) as cardioembolic or large-artery atherosclerosis.",
+    "window": "Scan within 6 months of stroke onset",
+    "inclusion": [
+      "Acute ischemic stroke of ESUS, cardioembolic or large-artery atherosclerosis etiology",
+      "Able to have the study MRI within 6 months of stroke onset"
+    ],
+    "exclusion": [
+      "Age under 35",
+      "eGFR under 35",
+      "Contraindication to MRI with gadolinium contrast",
+      "Surgery within 30 days before stroke onset"
+    ],
+    "statusLabel": "Enrolling per local study team list (2026-05-13); not reconfirmed since",
+    "checkDate": "2026-05-13"
+  },
+  {
+    "id": "mocha",
+    "name": "MOCHA",
+    "fullName": "Automated Intracranial Vessel Wall Analysis Pipeline for Multi-contrast Multi-platform Applications",
+    "classification": "ischemic",
+    "kind": "Imaging study",
+    "summary": "Intracranial vessel wall MRI combined with clinical findings to identify the etiology of embolic stroke of undetermined source (ESUS).",
+    "window": "Scan within 4 months of stroke onset",
+    "inclusion": [
+      "Acute ischemic stroke of ESUS etiology",
+      "Able to have the study MRI within 4 months of stroke onset"
+    ],
+    "exclusion": [
+      "Age under 35",
+      "eGFR under 35",
+      "Contraindication to MRI with gadolinium contrast",
+      "History of bilateral carotid revascularization"
+    ],
+    "statusLabel": "Active per local study team (2026-12-11); criteria from the 2026-05-13 list",
+    "checkDate": "2026-12-11"
+  },
+  {
+    "id": "nexus",
+    "name": "NEXUS",
+    "fullName": "",
+    "classification": "ischemic",
+    "kind": "Imaging study",
+    "summary": "Ischemic stroke imaging study. Criteria have not been provided by the local study team yet.",
+    "window": "",
+    "inclusion": [],
+    "exclusion": [],
+    "statusLabel": "Active per local study team (2026-12-11); criteria not yet provided",
+    "checkDate": "2026-12-11"
+  },
+  {
+    "id": "subtypes",
+    "name": "Subtypes",
+    "fullName": "",
+    "classification": "ischemic",
+    "kind": "Imaging study",
+    "summary": "Ischemic stroke imaging study. Criteria have not been provided by the local study team yet.",
+    "window": "",
+    "inclusion": [],
+    "exclusion": [],
+    "statusLabel": "Active per local study team (2026-12-11); criteria not yet provided",
+    "checkDate": "2026-12-11"
+  }
+]

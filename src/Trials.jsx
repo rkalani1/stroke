@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { TrialScreener, StudyDatabase } from './components/TrialScreener.jsx';
 import { EligibilityTables } from './components/EligibilityTables.jsx';
+import { LocalStudies } from './components/LocalStudies.jsx';
+import { localStudies, localStudyNames } from './evidence/localStudies.js';
 import { screenerTrials } from './evidence/screenerTrials.js';
 import { SCREEN_CAVEAT, registryCheckLabel, registryCheckAgeText } from './evidence/screener-eval.js';
 
@@ -10,8 +12,8 @@ const CHECK_DATES = screenerTrials.map(trial => trial.externalMetadata?.verifica
 const CHECK_LABEL = registryCheckLabel(CHECK_DATES);
 const OLDEST_CHECK = CHECK_DATES[0] || null;
 const RECRUITING = screenerTrials.filter(trial => trial.status === 'enrolling').length;
-// Local studies reported by the study team that have no stored profile yet (no registry record to source criteria from).
-export const UNPROFILED_NOTE = 'Not yet profiled here: the MOCHA, NEXUS and Subtypes ischemic stroke imaging studies and other local imaging studies. Ask the stroke research coordinator about these.';
+// Local studies with no registry record are listed (not screened) at the end of Database.
+export const UNPROFILED_NOTE = `Local imaging studies with no registry record (${localStudyNames(localStudies)}) are listed at the end of Database; they are not screened. Ask the stroke research coordinator about other local imaging studies.`;
 // One page-level statement replaces the registry/activation boilerplate that
 // used to repeat on every card. The age refers to the oldest check shown.
 const pageCaveat = now => {
@@ -56,7 +58,7 @@ export default function Trials({ sub = 'screener', onNavigate, active = true, en
     <div id="trials-screener-panel" role="tabpanel" aria-labelledby="trials-screener-tab" hidden={view !== 'screener'}><TrialScreener copyToClipboard={copyToClipboard} onStateChange={clearCopy} active={active && view === 'screener'} encounter={encounter} now={now} /></div>
     <div id="trials-tables-panel" role="tabpanel" aria-labelledby="trials-tables-tab" hidden={view !== 'tables'}><EligibilityTables copyToClipboard={copyToClipboard} onStateChange={clearCopy} /></div>
     {/* The panel's h2 keeps the study cards (h3) one level below the page h1. */}
-    <div id="trials-database-panel" role="tabpanel" aria-labelledby="trials-database-tab" hidden={view !== 'database'}><h2 className="sr-only">Study database</h2><StudyDatabase active={active && view === 'database'} now={now} /></div>
+    <div id="trials-database-panel" role="tabpanel" aria-labelledby="trials-database-tab" hidden={view !== 'database'}><h2 className="sr-only">Study database</h2><StudyDatabase active={active && view === 'database'} now={now} /><div className="mt-6"><LocalStudies /></div></div>
     {/* Always rendered (out of the flow while empty), so each copy outcome is announced; a live region inserted with its text often is not. */}
     <div role="status" className={copyState ? 'workspace-result' : 'sr-only'}>{copyState && (copyState.failed ? <><p>Clipboard unavailable. Select the text below and copy it manually.</p><textarea ref={fallback} aria-label="Trial copy fallback" readOnly rows={8} value={copyState.text} /></> : `${copyState.label} copied.`)}</div>
   </section>;

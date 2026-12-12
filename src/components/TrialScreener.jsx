@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { localStudies, localStudyNames } from '../evidence/localStudies.js';
 import { createPortal } from 'react-dom';
 import { useDialogChrome } from './use-dialog-chrome.js';
 import { screenerTrials } from '../evidence/screenerTrials.js';
@@ -256,6 +257,7 @@ export function TrialScreener({ copyToClipboard, initialState, onStateChange, ac
           {later.length > 0 && <ResultGroup title="Later · before window or not yet recruiting" label="Later" items={later} onDetails={setModal} />}
           {notMet.length > 0 && <details className="rounded-lg border border-line bg-paper-2 p-3"><summary className="min-h-[44px] cursor-pointer font-semibold">{NOT_MET_TEXT} ({notMet.length})</summary><ul className="mt-1 space-y-1">{notMet.map(item => <li key={item.trial.acronym} className="flex flex-wrap items-center gap-x-2 text-sm"><button type="button" className="min-h-[44px] font-bold text-link-600 underline" aria-label={`Full criteria for ${item.trial.acronym}`} onClick={() => setModal(item.trial)}>{item.trial.acronym}</button><span className="min-w-0 flex-1">{item.exclusionReasons.join('; ')}</span></li>)}</ul></details>}
           {state.classification === 'ischemic' && picasso && <p className="text-xs text-mute">Not modeled here: {picasso.acronym} ({picasso.externalMetadata.nct}, acute carotid stenting with EVT for tandem/proximal ICA lesions) — criteria in Tables.</p>}
+          {state.classification === 'ischemic' && <p className="text-xs text-mute" data-local-studies-note>Not screened here: local imaging studies with no registry record ({localStudyNames(localStudies)}) — listed at the end of Database.</p>}
           <details className="rounded-lg border border-line bg-card"><summary className="min-h-[44px] cursor-pointer px-3 py-2 text-sm font-semibold">Preview screening summary</summary><pre aria-label="Screening summary preview" tabIndex={0} className="max-h-72 overflow-y-auto whitespace-pre-wrap break-words border-t border-line p-3 font-mono text-xs leading-relaxed">{results.briefingNote}</pre></details>
         </>}
       </div>

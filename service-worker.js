@@ -8,9 +8,9 @@
    Old app caches are retired only on activation. Fetch policy is independent.
 */
 
-const APP_VERSION = '7.14.2';
+const APP_VERSION = '7.14.3';
 const CACHE_PREFIX = 'stroke-cache-v';
-const CACHE_NAME  = 'stroke-cache-v7-14-2-utility-review-20261001';
+const CACHE_NAME  = 'stroke-cache-v7-14-3-utility-review-20261001';
 
 // Retired teaching figures and documents must not be served from a stale browser cache or
 // a bookmarked URL after this worker takes control. Every retired file sits under one of
@@ -57,10 +57,10 @@ const CORE_ASSETS = [
 const APP_CHUNKS = [
   "./chunks/chunk-3C5ZDFRN.js",
   "./chunks/chunk-3EH37YPU.js",
-  "./chunks/chunk-62IVO2DD.js",
   "./chunks/chunk-CCC5QWPU.js",
   "./chunks/chunk-DSNPTH5S.js",
   "./chunks/chunk-DXV6LRZM.js",
+  "./chunks/chunk-HAO2PBGF.js",
   "./chunks/chunk-HC5URIHV.js",
   "./chunks/chunk-HOFJI2PN.js",
   "./chunks/chunk-IT4TLS54.js",
@@ -75,10 +75,10 @@ const APP_CHUNKS = [
   "./chunks/InstallAppButton-NWUBLKJU.js",
   "./chunks/ProtectedProtocols-VIKFN25Q.js",
   "./chunks/QuickReference-TLWEC62O.js",
-  "./chunks/QuickSearch-6GKFYC2S.js",
+  "./chunks/QuickSearch-PGZUBRCG.js",
   "./chunks/Reference-OSMJ5SCW.js",
   "./chunks/Tools-756ITAT6.js",
-  "./chunks/Trials-KHMJSHJM.js"
+  "./chunks/Trials-47ARHX5U.js"
 ];
 // END GENERATED APP CHUNKS
 
@@ -88,15 +88,15 @@ const APP_CHUNKS = [
 // pair this worker with a previous release's bytes; install refuses anything else.
 // BEGIN GENERATED PRECACHE SHA256
 const PRECACHE_SHA256 = {
-  "./": "4a16e8d5f74024b807dbef2f2c1f7d6d9a2fe63df9f482bd7fc5b91467ad0d40",
-  "./index.html": "4a16e8d5f74024b807dbef2f2c1f7d6d9a2fe63df9f482bd7fc5b91467ad0d40",
+  "./": "0ee87e2124afed9a38d9be9b0ea05990b29b4c188c6d1928f0f674648f9b0bf9",
+  "./index.html": "0ee87e2124afed9a38d9be9b0ea05990b29b4c188c6d1928f0f674648f9b0bf9",
   "./manifest.json": "de988e2e32ae65173d8ec0bf647c17ec3d74a01decdb69c50330bdbc56aa2268",
   "./icon-192.png": "9cd667cf2a5e3c84b0e656417a59b4aac9f0453fea57c8a893e72de2b536553a",
   "./icon-512.png": "4fb24ddf6e0f1fc890c58da553079281d381d725100cfe997f5b5526f5b3c9b6",
-  "./app.js": "53404cfbefbe6d5ac2f2c23c9995fbb03291070c1bb7c9422375bb0dcd4aba34",
-  "./tailwind.css": "784c99a4ee6e50de13be70b073042467feca3cd2be9cf2828e911b66650b3808",
+  "./app.js": "0a9ba573de469d8eea49b448c613ff073eabfe6f8a5d75b83cb2ee89acb97860",
+  "./tailwind.css": "c400570ca1c584ab2a52881c28a699d4264eef277d21931aa80bdae5ce08f51c",
   "./offline.html": "0f3f147994c4a8dba8e325285648be9a80e6d0e48ea9d29b13de14c4e69bb3c9",
-  "./data/clinical-reference.json": "4b7195be85122ea04aaca6085ee487592b8e419700a4807c19da05d40432b8a9",
+  "./data/clinical-reference.json": "b832538adc75fe2891c5344858715f1e66e34c7eda72726969820cff2ac96334",
   "./assets/fonts/bricolage-700.woff2": "5f91a977f90763e3899434454af4f6f3755cb364ae1fde4b708937da2979a621",
   "./assets/fonts/ibmplexmono-400.woff2": "f2a033ab563914090b225cfeb959c8e1efa3b8e7d8816af693dcd6cd6fcc33b0",
   "./assets/fonts/ibmplexmono-600.woff2": "f874cf3f1f67e1f9b6235e1d3636a7d39d4528a0fc0350b7b3f12ca0ff1e66b9",
@@ -107,10 +107,10 @@ const PRECACHE_SHA256 = {
   "./assets/fonts/publicsans-normal-700.woff2": "af0324417d2f7b5016905515d73dd4a5511465ac18a4edd6875905c611d2b780",
   "./chunks/chunk-3C5ZDFRN.js": "6dfd04038db54f5381f723ce8b829c4237fd9379a29ee4794550b8ac0a0e81d1",
   "./chunks/chunk-3EH37YPU.js": "66957d47a47b4de12113930062c1549314c59557bb78106035e401aaf80568ee",
-  "./chunks/chunk-62IVO2DD.js": "7311121c38cd5a967fc0cc3f72967116e3683a769661def9ec0210643392df75",
   "./chunks/chunk-CCC5QWPU.js": "6f78f53c8acbaf4dc62713d445c3b48ba61407d115596e6507a4252151ebde42",
   "./chunks/chunk-DSNPTH5S.js": "22695f6795478b8b4847ffdc1c21c29c7b7b4f2de2f24e32409c331033afd9f6",
   "./chunks/chunk-DXV6LRZM.js": "e53b76097ab7b6ad561bdc6a921075c340a55a623f41f405af1698cc971118aa",
+  "./chunks/chunk-HAO2PBGF.js": "37e38f5675e06f15200937eaff2de9b9cf3cc59840564975cac397d6dfc9fdff",
   "./chunks/chunk-HC5URIHV.js": "370a5fc042956c13a655817396b1e06f03ea483692b49b349902db39fe7bdb47",
   "./chunks/chunk-HOFJI2PN.js": "9530002bc008361147c1335f1710d2ae9c74305ebb2508b243fd0e685f55b206",
   "./chunks/chunk-IT4TLS54.js": "88630fc941c2d504169f28756882f83f42d47be20bcccc68c82d42499df82ca4",
@@ -125,10 +125,10 @@ const PRECACHE_SHA256 = {
   "./chunks/InstallAppButton-NWUBLKJU.js": "7c754029f8723c1e9c509d7137dc975db2c0a9f178696e1657c45ce5ce703090",
   "./chunks/ProtectedProtocols-VIKFN25Q.js": "42047375641e635b0a320410d83e2cf846743ba03b14a4152c101162f7fdf6c9",
   "./chunks/QuickReference-TLWEC62O.js": "34516ec162e1a7dff8bf71420233c7f0a0e5c74de3e2ad6f8221d9c730d22d86",
-  "./chunks/QuickSearch-6GKFYC2S.js": "04931f147529fb2ae2eaa842afe7abe8db14324dd6e1a45f4008107fe471ae1d",
+  "./chunks/QuickSearch-PGZUBRCG.js": "d4299628824647dbfffca11c4d1d0bb6a45f97a70dfc8652c1513a3535f3a575",
   "./chunks/Reference-OSMJ5SCW.js": "8efc63c1ad02567398d3d4bf2027ffbda6a3fa958e39838cbe2f1745c0134647",
   "./chunks/Tools-756ITAT6.js": "68b0d8917804b23fa70505055212f0d2b18dd474469993d89d723c31cd39310b",
-  "./chunks/Trials-KHMJSHJM.js": "d27ae1178f1de8077bd55273978dc9b12e7b7dcaa7f22d38282662d50e99472c"
+  "./chunks/Trials-47ARHX5U.js": "4f3d2bcefc847da48cc4e0254ae9bb92cfb55134f9a38ff0ea5f8f10891219a7"
 };
 // END GENERATED PRECACHE SHA256
 
