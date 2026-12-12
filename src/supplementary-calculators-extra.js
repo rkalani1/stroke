@@ -124,7 +124,33 @@ export function checkReviewedDOACLabel(input = {}) {
   return null;
 }
 
-const extraEngines = { chadsva:calculateReviewedCHA2DS2VA, 'canadian-tia':calculateReviewedCanadianTIA, race:calculateReviewedRACE, lams:calculateReviewedLAMS, 'fast-ed':calculateReviewedFASTED, 'boston-v2':classifyReviewedBostonV2, 'evt-2026':mapReviewedEVT2026, 'doac-label':checkReviewedDOACLabel };
+
+// Heidelberg Bleeding Classification (von Kummer et al., Stroke 2015;46:2981–6): anatomic class, and symptomatic
+// when the hemorrhage comes with NIHSS worsening of ≥4 points (or ≥2 in one category) or a major intervention, and
+// nothing else explains the deterioration. SITS-MOST sICH (Wahlgren et al., Lancet 2007): parenchymal hematoma
+// type 2 with NIHSS worsening ≥4 within 24 h of treatment.
+export const HEIDELBERG_CLASSES = {
+  '1a': ['Class 1a (HI1)', 'Hemorrhagic transformation of infarcted tissue: scattered small petechiae, no mass effect'],
+  '1b': ['Class 1b (HI2)', 'Hemorrhagic transformation of infarcted tissue: confluent petechiae, no mass effect'],
+  '1c': ['Class 1c (PH1)', 'Hematoma within infarcted tissue, occupying <30%, no substantive mass effect'],
+  '2': ['Class 2 (PH2)', 'Hematoma occupying ≥30% of the infarcted tissue, with obvious mass effect'],
+  '3a': ['Class 3a', 'Parenchymal hematoma remote from infarcted brain tissue'],
+  '3b': ['Class 3b', 'Intraventricular hemorrhage'],
+  '3c': ['Class 3c', 'Subarachnoid hemorrhage'],
+  '3d': ['Class 3d', 'Subdural hemorrhage']
+};
+export function classifyReviewedHeidelberg(input = {}) {
+  input = inputObject(input);
+  const cls = HEIDELBERG_CLASSES[input.hbcClass];
+  if (!cls || !complete(input, ['hbcNihss4', 'hbcItem2', 'hbcIntervention', 'hbcOtherCause'])) return null;
+  const worsened = input.hbcNihss4 || input.hbcItem2 || input.hbcIntervention;
+  const symptomatic = worsened && !input.hbcOtherCause;
+  const sitsMost = input.hbcClass === '2' && input.hbcNihss4;
+  const why = !worsened ? 'no qualifying clinical deterioration' : input.hbcOtherCause ? 'another cause explains the deterioration' : [input.hbcNihss4 && 'NIHSS worse by ≥4', input.hbcItem2 && '≥2 points in one NIHSS category', input.hbcIntervention && 'major intervention'].filter(Boolean).join(', ');
+  return { category: `${cls[0]} · ${symptomatic ? 'symptomatic' : 'asymptomatic'} (Heidelberg)`, detail: `${cls[1]}. ${symptomatic ? 'Symptomatic' : 'Not symptomatic'}: ${why}.${sitsMost ? ' Also meets SITS-MOST sICH if within 24 h of treatment (PH2 with NIHSS worse by ≥4).' : ''}` };
+}
+
+const extraEngines = { chadsva:calculateReviewedCHA2DS2VA, 'canadian-tia':calculateReviewedCanadianTIA, race:calculateReviewedRACE, lams:calculateReviewedLAMS, 'fast-ed':calculateReviewedFASTED, 'boston-v2':classifyReviewedBostonV2, 'evt-2026':mapReviewedEVT2026, 'doac-label':checkReviewedDOACLabel, 'heidelberg-bleeding':classifyReviewedHeidelberg };
 export { EXTRA_SUPPLEMENTARY_IDS };
 // Live result from the worksheet answers and the shared Encounter age and weight.
 export function extraSupplementaryResult(state, id) {

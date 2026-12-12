@@ -7,6 +7,7 @@ import { computeNeurocheckSchedule } from '../calculators-extended.js';
 import { useCurrentTime } from '../use-current-time.js';
 import { revealProtocolTarget } from '../protocol-navigation.js';
 import { formatElapsed } from '../clinical/encounter-time.js';
+import { timelineIntervals } from '../encounter-timeline.js';
 
 const SHORT_DX = { ischemic: 'Ischemic', ich: 'ICH', sah: 'SAH', tia: 'TIA', cvt: 'CVT', mimic: 'Mimic', other: 'Other' };
 export const ANTICOAGULANT_LABELS = { apixaban: 'Apixaban', rivaroxaban: 'Rivaroxaban', dabigatran: 'Dabigatran', edoxaban: 'Edoxaban', warfarin: 'Warfarin', heparin: 'Heparin', lmwh: 'LMWH', other: 'Anticoagulant' };
@@ -87,7 +88,21 @@ export function caseSummary(state, nowMs) {
     : acuteIschemic && ivtDeclined && state.decisions?.evt === 'Not recommended' ? sbp >= 220 || dbp >= 120 ? 'At or above 220/120 without IVT or EVT: the benefit of starting treatment in the first 48–72 h is uncertain (AHA/ASA 2026, COR 2b)' : null
     : acuteIschemic && ivtDeclined ? sbp > 185 || dbp > 110 ? 'Above 185/110 (before EVT without IVT)' : null
     : acuteIschemic && (sbp >= 185 || dbp >= 110) ? 'Not below 185/110 (pre-IVT)' : null;
+  // Door clock (acute care): a completed door-to-puncture or door-to-needle interval once that treatment is recorded,
+  // else door-in to door-out, else minutes running since a recorded ED arrival. Same intervals as the event timeline.
+  const intervals = state.context === 'acute' ? timelineIntervals(state, nowMs) : [];
+  const interval = label => intervals.find(item => item.label === label && item.minutes !== null);
+  const arrival = state.context === 'acute' && state.timeline?.arrival ? validTimestamp(state.timeline.arrival, nowMs) : null;
+  const toPuncture = interval('Door to puncture'), toNeedle = interval('Door to IVT'), dido = interval('Door-in to door-out');
+  const door = toPuncture ? { label: 'Door–puncture', short: 'D–P', value: `${toPuncture.minutes} min` }
+    : toNeedle ? { label: 'Door–needle', short: 'D–N', value: `${toNeedle.minutes} min`, flag: toNeedle.minutes > 60 ? 'caution' : undefined, title: toNeedle.minutes > 60 ? 'Door-to-needle above 60 minutes' : 'Door-to-needle (recorded arrival to recorded IVT administration)' }
+    : dido ? { label: 'Door-in–out', short: 'DIDO', value: `${dido.minutes} min` }
+    : arrival && nowMs >= arrival.getTime() ? { label: 'Door', value: formatElapsed(Math.floor((nowMs - arrival.getTime()) / 60000)), detail: 'since arrival', title: 'Minutes since the recorded ED arrival' } : null;
+  // Estimated weight: show the dose for ±10 kg so a band change is visible before mixing.
+  const weightRange = dose && state.details?.weightEstimated === 'yes' && weight !== null ? [Math.max(30, weight - 10), weight + 10].map(value => state.drug === 'Alteplase' ? calculateAlteplaseDoseReviewed(value)?.totalDose : calculateTNKDoseReviewed(value, state.doseAuthority)?.calculatedDose) : null;
   return {
+    door,
+    doseRange: weightRange && weightRange.every(value => value !== undefined && value !== null) ? `±10 kg: ${weightRange[0]}–${weightRange[1]} mg` : '',
     dx: SHORT_DX[n.diagnosisCategory] || '', dxKey: n.diagnosisCategory || '',
     demographics: [age !== null ? String(age) : '', n.sex === 'M' || n.sex === 'F' ? n.sex : ''].filter(Boolean).join(' '),
     timeLabel: n.lkwUnknown ? 'Discovery' : 'LKW',
@@ -194,10 +209,11 @@ export default function CaseBar({ state, documentLabel, blocked, onCopy, copySta
     <div className="case-bar__items">
       {c.gcs ? <Item label="GCS" value={c.gcs} /> : null}
       <Item label="NIHSS" value={c.nihss} detail={c.nihssPartial ? 'partial' : undefined} flag={c.nihssPartial ? 'partial' : undefined} title={c.nihssPartial ? `Partial itemized sum: ${c.nihssDocumented} of 15 items documented` : undefined} />
-      <Item label="BP" value={c.bp} flag={c.bpHigh ? 'caution' : undefined} title={c.bpTitle} />
+      {c.bpHigh && bpLink ? <a className="case-bar__item-link" href={bpHref} onClick={revealIfCurrent(bpHref, 'qr-bp')} aria-label={`BP ${c.bp}: ${c.bpTitle}. Open BP targets`}><Item label="BP" value={c.bp} flag="caution" title={c.bpTitle} /></a> : <Item label="BP" value={c.bp} flag={c.bpHigh ? 'caution' : undefined} title={c.bpTitle} />}
       <Item label="Glucose" short="Glu" value={c.glucose} flag={c.glucoseFlag ? 'caution' : undefined} title={c.glucoseFlag ? 'Glucose outside 50–400 mg/dL' : undefined} />
       <Item label="Weight" short="Wt" value={c.weight && `${c.weight} kg`} />
-      {(acuteIschemic || c.administered) && <Item label={c.dose?.label || 'Dose'} value={c.dose?.value} detail={c.dose?.detail} flag={c.dose?.flag} title={c.dose?.title || (c.dose ? 'Dose arithmetic only; not an eligibility decision' : c.doseNote)} />}
+      {(acuteIschemic || c.administered) && <Item label={c.dose?.label || 'Dose'} value={c.dose?.value} detail={c.doseRange || c.dose?.detail} flag={c.dose?.flag} title={c.dose?.title || (c.dose ? `Dose arithmetic only; not an eligibility decision${c.doseRange ? `. Weight estimated; ${c.doseRange}` : ''}` : c.doseNote)} />}
+      {c.door && <Item label={c.door.label} short={c.door.short} value={c.door.value} detail={c.door.detail} flag={c.door.flag} title={c.door.title} />}
     </div>
     <div className="case-bar__actions">
       {/* Thrombolytic dosing only where it can apply: acute ischemic stroke, a recorded administration, or no diagnosis yet. */}

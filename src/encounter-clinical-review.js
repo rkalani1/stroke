@@ -25,7 +25,7 @@ export function calculatorField(values = {}, key, encounterValue, sync) {
   return Object.hasOwn(values, key) ? values[key] : (sync ? encounterValue ?? '' : '');
 }
 
-const hoursSince = (value, now) => {
+export const hoursSince = (value, now) => {
   const clock = computeLKWCountdown(value, new Date(now).getTime());
   return clock ? (new Date(now).getTime() - new Date(value).getTime()) / 3600000 : null;
 };

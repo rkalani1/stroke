@@ -8,7 +8,7 @@ import { readClinicalReference } from '../scripts/reference-data.mjs';
 const read = path => JSON.parse(fs.readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
 const canonical = readClinicalReference();
 // Review cutoff: source checkedAt dates may not postdate the latest evidence review (2026-11-14).
-const now = new Date('2026-12-10T23:59:59Z');
+const now = new Date('2026-12-12T23:59:59Z');
 const validate = data => validateClinicalReference(data, { now });
 const changed = change => { const data = structuredClone(canonical); change(data); return data; };
 
@@ -18,7 +18,7 @@ describe('bounded clinical-reference data', () => {
     expect(canonical.topics).toHaveLength(96);
     expect(new Set(canonical.topics.map(topic => topic.category)).size).toBe(9);
     // 7.14.0: + CHA₂DS₂-VA, Canadian TIA, RACE, LAMS, FAST-ED, Boston v2.0, the AHA 2026 EVT map and the DOAC label check.
-    expect(canonical.calculators).toHaveLength(24);
+    expect(canonical.calculators).toHaveLength(25);
     // Currency 2026-10-31 (evt-acute-bp): + MILD-MT and LATE-MT study cards.
     // 7.14.0: + 18 study cards (see docs/evidence-ledger-2026-12-10.md).
     expect(canonical.studies).toHaveLength(108);

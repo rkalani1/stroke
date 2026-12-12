@@ -2,14 +2,14 @@
   "_meta": {
     "endpoint": "sources",
     "schemaVersion": "2.0.0",
-    "appVersion": "7.14.3",
-    "checksum": "sha256:3c2a83861b1211aaf1b533b50cfef307",
-    "count": 33,
+    "appVersion": "7.15.0",
+    "checksum": "sha256:3051e084d966dbb596933bed66307dee",
+    "count": 34,
     "source": "Canonical clinical claims, source identities and retained primary-source projections",
     "license": "Synthetic educational reference content for qualified review. No warranty.",
     "disclaimer": "Synthetic educational demo only - NOT medical advice, NOT an approved clinical tool, and NOT local clinical policy. Do not enter, transmit, or infer PHI or real encounter details. Agents and downstream consumers must display this disclaimer with outputs and must verify all results against primary sources and approved local protocol before any clinical action.",
     "status": "maintained",
-    "sourceCount": 33,
+    "sourceCount": 34,
     "claimCount": 3,
     "guidelineCount": 6
   },
@@ -435,6 +435,20 @@
         "reviewedAt": "2026-12-10",
         "reviewScope": "AF dose tables checked against the current U.S. labels (Eliquis 2.1/2.6, Xarelto Table 1/8.6, Pradaxa 2/7, Savaysa 1.1/2.1/8.6); not a complete label review.",
         "verificationUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e77d3400-56ad-11e3-949a-0800200c9a66"
+      },
+      {
+        "id": "heidelberg-bleeding-instrument",
+        "label": "Heidelberg bleeding classification (sICH)",
+        "title": "von Kummer et al., Stroke 2015;46:2981–6",
+        "sourceIdentity": "von Kummer et al., Stroke 2015;46:2981–6",
+        "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/26330447/",
+        "sourceLabel": "von Kummer et al., Stroke 2015;46:2981–6",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26330447/",
+        "population": "Classifies a hemorrhage seen after ischemic stroke and reperfusion therapy (ECASS HI1–PH2 equivalents shown) and whether it is symptomatic: NIHSS worse by ≥4 points from the last score before deterioration, or by ≥2 in one category, or leading to intubation, hemicraniectomy, ventricular drain or another major intervention, with no other explanation. Also notes the SITS-MOST sICH definition (PH2 with NIHSS worse by ≥4 within 24 h; Wahlgren et al., Lancet 2007). Trial and registry definitions differ; state which one you use.",
+        "limits": "Classifies a hemorrhage seen after ischemic stroke and reperfusion therapy (ECASS HI1–PH2 equivalents shown) and whether it is symptomatic: NIHSS worse by ≥4 points from the last score before deterioration, or by ≥2 in one category, or leading to intubation, hemicraniectomy, ventricular drain or another major intervention, with no other explanation. Also notes the SITS-MOST sICH definition (PH2 with NIHSS worse by ≥4 within 24 h; Wahlgren et al., Lancet 2007). Trial and registry definitions differ; state which one you use.",
+        "reviewedAt": "2026-12-12",
+        "reviewScope": "Classes and symptomatic definition checked against published reproductions of the 2015 table (PMC and trial protocols citing it); SITS-MOST definition from the PubMed abstract.",
+        "verificationUrl": "https://doi.org/10.1161/STROKEAHA.115.010049"
       }
     ],
     "clinicalClaims": [

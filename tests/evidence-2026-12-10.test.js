@@ -15,7 +15,7 @@ const LABEL = 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/221291O
 
 describe('evidence currency 2026-12-10', () => {
   it('validates on the review date', () => {
-    expect(validateClinicalReference(data, { now: new Date('2026-12-10T23:59:59Z') })).toEqual([]);
+    expect(validateClinicalReference(data, { now: new Date('2026-12-12T23:59:59Z') })).toEqual([]);
   });
 
   it('states the asundexian US approval as labeled, and the LIBREXIA-STROKE registry status', () => {

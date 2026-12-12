@@ -748,3 +748,42 @@ html[data-theme="dark"] .workspace-external a:hover { color: var(--accent-ink); 
    safe area for it, so a short page no longer scrolls by that much. Protocols keeps its 100vh. */
 @media (max-width: 768px) { html:not([data-surface="protocols"]) .workspace-shell { min-height: calc(100dvh - 68px - env(safe-area-inset-bottom)); } }
 html[data-theme="dark"] .workspace-inline-links > button { color: rgb(var(--link-400)); }
+/* 7.15.0: one-tap IVT safety answers from entered values */
+.safety-prefill { display: grid; gap: var(--space-3); margin-block: var(--space-4); }
+.safety-prefill__button { justify-self: start; border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
+/* 7.15.0: a flagged BP in the case bar opens the BP targets card (the link buttons are hidden on phones). */
+.case-bar__item-link { display: inline-flex; color: inherit; text-decoration: none; border-radius: var(--radius-md); }
+.case-bar__item-link:focus-visible { outline: 2px solid rgb(var(--c-focus)); outline-offset: 2px; }
+/* 7.15.0: Code stroke view. The strip summarises the IVT and EVT screens; closed detail panels, the calculator
+   list and the section jump fold away so the decision-driving fields sit together. Opened panels stay. */
+.encounter-view-switch { margin-top: var(--space-3); }
+.code-stroke-strip { display: grid; gap: var(--space-3); margin-block: var(--space-5); padding: var(--space-6); border: 1px solid var(--accent); border-radius: var(--radius-lg); background: var(--accent-soft); }
+.code-stroke-strip h2 { margin: 0; font-size: var(--text-lg); }
+.code-stroke-jumps { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.code-stroke-jumps a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-5); border: 1px solid rgb(var(--c-line-control)); border-radius: var(--radius-md); background: var(--surface); color: var(--ink); font-weight: 600; text-decoration: none; }
+.encounter-workflow[data-view="code"] .workflow-section details:not(.code-keep):not([open]),
+.encounter-workflow[data-view="code"] > details:not([open]),
+.encounter-workflow[data-view="code"] .encounter-section-select,
+.encounter-workflow[data-view="code"] .documentation-prompts:not([open]) { display: none; }
+/* 7.15.0: opt-in keeping of the Encounter (More panel) */
+.utility-check { display: flex; align-items: flex-start; gap: var(--space-4); min-height: 44px; padding-block: var(--space-3); font-weight: 600; }
+.utility-check input { margin-top: 3px; width: 20px; height: 20px; flex-shrink: 0; }
+.utility-check small { display: block; font-weight: 400; color: var(--mute); }
+/* 7.15.0: Evidence "At a glance" tables (acute topics) */
+.reference-glance { margin-block: var(--space-4) var(--space-6); }
+.reference-glance h3 { margin: 0 0 var(--space-3); font-size: var(--text-md); }
+.reference-glance table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.reference-glance th, .reference-glance td { padding: var(--space-3) var(--space-4); border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.reference-glance thead th { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .04em; color: var(--mute); border-top: 0; }
+.reference-glance tbody th { font-weight: 600; }
+.reference-glance tbody td:last-child { color: var(--mute); white-space: normal; }
+@media (max-width: 680px) {
+  .reference-glance thead { display: none; }
+  .reference-glance tr { display: grid; gap: 2px; padding-block: var(--space-3); border-top: 1px solid var(--line); }
+  .reference-glance th, .reference-glance td { border: 0; padding: 0 var(--space-2); }
+  .reference-glance tbody td:first-of-type { font-weight: 700; color: var(--ink); }
+}
+.acute-trial-prompt p + p { margin-top: var(--space-3); }
+/* 7.15.0: local imaging-study note folds under the Trials caveat. */
+.trials-unprofiled > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: var(--text-sm); color: var(--ink-2, inherit); }
+.trials-unprofiled > summary:focus-visible { outline: 2px solid rgb(var(--c-focus)); outline-offset: 2px; }

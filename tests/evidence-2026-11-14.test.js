@@ -40,7 +40,7 @@ const NEW_RECORDS = {
 
 describe('evidence currency 2026-11-14: records and contract', () => {
   it('validates at the review date and links every new record to its cards', () => {
-    expect(validateClinicalReference(data, { now: new Date('2026-12-10T23:59:59Z') })).toEqual([]);
+    expect(validateClinicalReference(data, { now: new Date('2026-12-12T23:59:59Z') })).toEqual([]);
     for (const [id, expected] of Object.entries(NEW_RECORDS)) {
       const entry = sourceRecord(id);
       expect(entry, id).toMatchObject({ url: pubmed(expected.pmid), year: 2026, type: expected.type, checkedAt: '2026-11-14', topicIds: expected.topicIds });

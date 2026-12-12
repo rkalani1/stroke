@@ -52,6 +52,7 @@ export function validateClinicalReference(data, { now = new Date() } = {}) {
       if (!checkedDate(source?.checkedAt, now)) fail('source checkedAt must be a valid, nonfuture date');
     }
     if (kind === 'topics') {
+      if (record.atAGlance !== undefined && (!Array.isArray(record.atAGlance) || record.atAGlance.length < 3 || record.atAGlance.length > 8 || !record.atAGlance.every(row => row && ['situation', 'action', 'grade'].every(field => text(row[field])) && Object.keys(row).length === 3))) fail('atAGlance must be 3–8 rows of situation, action and grade');
       if (!['summary', 'caution'].every(field => text(record[field])) || !strings(record.consider) || record.consider.length < 2 || record.consider.length > 4) fail('summary, caution and 2–4 review questions required');
       if (!validRecommendations(record.recommendations)) fail('recommendations must be a nonempty list of {text, cor, loe, source, id} with unique ids');
       if (record.recommendations?.some(rec => !COR_VALUES.test(rec.cor))) fail('recommendation class must be ACC/AHA 1/2a/2b/3, GRADE Strong/Conditional, ICAA/WSO Strong/Weak or Statement');

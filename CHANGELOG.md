@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## v7.15.0 — 2026-12-12 — Point-of-care pass
+
+Implements the 2026-12-12 point-of-care review for acute consultation use. Protocols unchanged.
+
+- **Safety review from entered values:** the IVT safety review offers "Fill n from entered values" for items an entered value already decides (CT hemorrhage review, BP below 185/110, platelets, glucose, aPTT, anticoagulant exposure and last-dose time). Each filled item shows the value it came from; blank fields and high BP stay with the clinician.
+- **Code stroke view:** a Full encounter / Code stroke switch. Code stroke shows the IVT and EVT screens, safety status, acute studies to consider and jump links at the top, and folds closed sections that are not time-critical. The choice lasts for the tab.
+- **Keep this encounter after a reload (opt-in):** off by default. When turned on in More, the Encounter is kept in this browser tab only for 12 h and is cleared by New encounter or by turning it off. A restored Encounter says so.
+- **Case bar:** door-to-needle (flagged above 60 min), door-to-puncture, door-in–out or a running door clock from the recorded arrival; the TNK/alteplase dose for ±10 kg when the weight is estimated; a flagged BP links to the BP targets.
+- **At a glance:** 11 Evidence topics open with a short table of situation, target or action and source/grade, drawn from each topic's own recommendations. Stroke program quality adds the AHA Target: Stroke Phase III door-to-needle and door-to-device goals.
+- **Heidelberg bleeding classification:** new Calculators worksheet (von Kummer et al., Stroke 2015) giving the class (HI1–PH2 and 3a–3d) and whether a hemorrhage is symptomatic, and noting the SITS-MOST sICH definition.
+- **Acute studies prompt:** for acute ischemic stroke and ICH the Encounter lists hyperacute and acute-window studies the entered facts do not rule out. This is a first-pass registry screen; the study team decides.
+- **Search:** bedside wording (LKW, tPA, TNK, febrile, sICH, bleed, hypotension, wake-up) finds the matching records, and topics rank ahead of study cards on an equal match.
+- **Trials:** the local imaging-study note folds under its summary, so the Screener starts higher on a phone.
+
 ## v7.14.3 — 2026-12-11 — Local imaging studies and two criteria fixes
 
 Brings the Trials tab in line with the local study team's lists (2026-05-13 summary, 2026-05-26 review, 2025-12-22 note, 2026-12-11 update). Protocols unchanged.
