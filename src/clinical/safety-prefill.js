@@ -24,7 +24,8 @@ export function safetyAnswersFromEntries(note = {}, now = new Date()) {
 
   const platelets = numericInput(note.plateletCount, { min: 0 });
   const plateletsK = platelets === null ? null : platelets >= 2000 ? platelets / 1000 : platelets;
-  if (plateletsK !== null) set('lowPlatelets', plateletsK < 100, `platelets ${Number(plateletsK.toPrecision(6))} K/µL`);
+  // 1,000–1,999 is ambiguous between units, so the item is left for the clinician.
+  if (plateletsK !== null && !(platelets >= 1000 && platelets < 2000)) set('lowPlatelets', plateletsK < 100, `platelets ${Number(plateletsK.toPrecision(6))} K/µL`);
 
   const glucose = numericInput(note.glucose, { min: 1 });
   if (glucose !== null) {

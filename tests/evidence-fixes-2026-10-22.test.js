@@ -63,7 +63,7 @@ describe('evidence-fixes 2026-10-22: high-severity items', () => {
     // ich-2022-25 (3: Harm) stays in the next sentence with its population.
     expect(topic('ich-management').summary).toContain('Do not acutely lower SBP below 130 in mild-to-moderate ICH presenting with SBP >150 (AHA 2022, harm;');
     // ESO/EANS 2025 PICO 2 consensus (archive): caution with SBP >220, hematoma >30 mL or planned evacuation (R1-60/61).
-    expect(topic('ich-management').caution).toBe('Intensive targets are less certain with SBP >220 mmHg, hematomas >30 mL or planned evacuation; avoid SBP drops >70 mmHg or below 110 (ESO 2025 consensus).');
+    expect(topic('ich-management').caution).toBe('Intensive targets are less certain with SBP >220 mmHg, hematomas >30 mL or planned evacuation; avoid SBP drops >70 mmHg or below 110 (ESO 2025 consensus). The AHA 2022 floor is 130 (target 140, range 130–150); the ESO limit of 110 is a wider safety boundary, not a lower target.');
     // Re-dated 2026-10-31: abstract and plain-language summary re-read for the ICH surgery card; BP consensus still from the archive.
     expect(coverage('eso-ich-2025')).toMatchObject({ checkedAt: '2026-10-31' });
     expect(coverage('eso-ich-2025').access).toContain('from the archived transcription');
@@ -131,7 +131,7 @@ describe('evidence-fixes 2026-10-22: medium-severity bottom lines', () => {
     // ais-2026-116 (1, A): 6–24 h, ASPECTS 3–5, age <80, no significant mass effect.
     expect(line('evt-selection')).toContain('or ASPECTS 3–5 with age <80 and no significant mass effect (AHA 2026, COR 1)');
     // ais-2026-120 (2a) and -121 (3: No Benefit).
-    expect(line('medium-distal-evt')).toBe('Routine EVT for medium or distal occlusion is not supported — AHA 2026 rates nondominant or codominant M2, distal MCA, ACA and PCA occlusion COR 3: No Benefit — but EVT is reasonable for a disabling dominant proximal M2 occlusion within 6 h with NIHSS ≥6, ASPECTS ≥6 and prestroke mRS 0–1 (AHA 2026, 2a).');
+    expect(line('medium-distal-evt')).toBe('Routine EVT for medium or distal occlusion is not supported — AHA 2026 rates nondominant or codominant M2, distal MCA, ACA and PCA occlusion COR 3: No Benefit — but EVT is reasonable, with uncertain benefit, for a dominant proximal M2 occlusion within 6 h with NIHSS ≥6, ASPECTS ≥6 and prestroke mRS 0–1 (AHA 2026, 2a).');
     // ais-2026-111 (2b, C-LD); AHA 2021 CRAO statement (archive): immediate ED triage, arteritis screening.
     expect(line('retinal-ischemia')).toContain('although IVT within 4.5 h for non-arteritic CRAO is of uncertain usefulness (AHA 2026, COR 2b)');
     // ais-2026-72/-74 (1), -73/-76 (2a), -77 (3: Harm, anterior LVO, mTICI 2b–3, 72 h).
@@ -150,7 +150,7 @@ describe('evidence-fixes 2026-10-22: medium-severity bottom lines', () => {
     expect(line('bp-prevention')).toMatch(/^For long-term prevention after stroke or TIA \(not the acute phase\)/);
     // OCEANIC-STROKE abstract: randomized within 72 h; nonlacunar infarct or atherosclerosis required.
     // 2026-12-10: the regulatory qualifier now names the US approval and its population (Sunharbo label, NDA 221291).
-    expect(line('research-adjuncts')).toContain('US-approved November 2026 with antiplatelet therapy after noncardioembolic stroke with NIHSS ≤15 or high-risk TIA; not for AF');
+    expect(line('research-adjuncts')).toContain('US-approved November 2026 with antiplatelet therapy after noncardioembolic stroke with NIHSS ≤15 or high-risk TIA; 50 mg once daily; withhold for at least 24 h after thrombolysis; not for AF');
     expect(line('research-adjuncts')).toContain('within 72 h of noncardioembolic ischemic stroke or high-risk TIA with a nonlacunar infarct or atherosclerosis');
   });
 });

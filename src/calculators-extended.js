@@ -135,7 +135,7 @@ export const recommendAcuteDAPT = ({ age, anticoagulationExcluded, nihss, abcd2,
     rationale: a !== null && a >= 0 && a < 18
       ? 'Pediatric stroke/TIA: use specialist antithrombotic assessment; these adult DAPT source screens do not apply.'
       : 'Document a valid adult age before applying these DAPT source screens.',
-    source: 'POINT (PMID 29766750); AHA/ASA 2026 AIS §4.7'
+    source: 'POINT (PMID 29766750); AHA/ASA 2026 AIS §4.8'
   };
 
   if (anticoagulationExcluded !== true) return {
@@ -159,7 +159,7 @@ export const recommendAcuteDAPT = ({ age, anticoagulationExcluded, nihss, abcd2,
     };
   }
 
-  if (![noncardioembolicConfirmed, hemorrhageExcluded, reperfusionExcluded, antiplateletContraindicationsReviewed].every(v => v === true)) return { regimen: '—', duration: null, dosing: null, rationale: 'Confirm noncardioembolic mechanism, hemorrhage exclusion, no reperfusion treatment, and antiplatelet contraindication review before selecting a modeled DAPT regimen.', source: 'AHA/ASA 2026 AIS §4.7' };
+  if (![noncardioembolicConfirmed, hemorrhageExcluded, reperfusionExcluded, antiplateletContraindicationsReviewed].every(v => v === true)) return { regimen: '—', duration: null, dosing: null, rationale: 'Confirm noncardioembolic mechanism, hemorrhage exclusion, no reperfusion treatment, and antiplatelet contraindication review before selecting a modeled DAPT regimen.', source: 'AHA/ASA 2026 AIS §4.8' };
 
   // AHA/ASA 2026 AIS recommendations carry no age limit for these DAPT tiers. When
   // age falls outside a source trial's enrollment, report the guideline tier and
@@ -178,7 +178,7 @@ export const recommendAcuteDAPT = ({ age, anticoagulationExcluded, nihss, abcd2,
       duration: '30 days',
       dosing: 'Ticagrelor 180 mg load, then 90 mg BID + ASA 300-325 mg load then 75-100 mg daily',
       rationale: `Minor-to-moderate noncardioembolic stroke (NIHSS ${n}) within 24h: THALES (NIHSS ≤5 or high-risk TIA; patients treated with thrombolysis or thrombectomy excluded) reported stroke or death at 30 d in 5.5% vs 6.6% (HR 0.83) with more severe bleeding (0.5% vs 0.1%).`,
-      source: 'Johnston NEJM 2020;383:207-17 (THALES); AHA/ASA 2026 AIS §4.7; INSPIRES NEJM 2023;389:2413-24 alternative for atherosclerotic LVD',
+      source: 'Johnston NEJM 2020;383:207-17 (THALES); AHA/ASA 2026 AIS §4.8; INSPIRES NEJM 2023;389:2413-24 alternative for atherosclerotic LVD',
       class: 'COR 2b, LOE B-R (AHA/ASA 2026 AIS) for selected ticagrelor-aspirin patients; discuss bleeding risk and alternatives'
     };
     if (a < 40) return guidelineTier(thales, 'THALES', 'patients age ≥40', 'COR 2b, LOE B-R (AHA/ASA 2026 AIS)');
@@ -191,7 +191,7 @@ export const recommendAcuteDAPT = ({ age, anticoagulationExcluded, nihss, abcd2,
       regimen: 'clopidogrel+ASA', duration: '21 days',
       dosing: 'Clopidogrel 300 mg load then 75 mg daily; aspirin 100–300 mg on day 1 then 100 mg daily for 21 days (INSPIRES trial regimen)',
       rationale: `INSPIRES-style screen: ${isTIA ? `high-risk TIA (ABCD² ${ab})` : `NIHSS ${n}`} within ${elapsed} and presumed atherosclerotic cause. Verify qualifying stenosis/multiple infarcts, age 35–80, and all exclusions. Clopidogrel continued through day 90; bleeding increased. A CYP2C19 result does not validate substituting the CHANCE-2 regimen in this extended population.`,
-      source: 'Gao NEJM 2023;389:2413–24 (INSPIRES, PMID 38157499); AHA/ASA 2026 AIS §4.7',
+      source: 'Gao NEJM 2023;389:2413–24 (INSPIRES, PMID 38157499); AHA/ASA 2026 AIS §4.8',
       class: 'COR 2a, LOE B-R (AHA/ASA 2026 AIS) for selected noncardioembolic minor stroke or high-risk TIA with presumed atherosclerotic cause; a partial screen, not complete treatment eligibility'
     };
     if (a < 35 || a > 80) return guidelineTier(inspires, 'INSPIRES', 'patients age 35–80', 'COR 2a, LOE B-R (AHA/ASA 2026 AIS)');
@@ -210,8 +210,8 @@ export const recommendAcuteDAPT = ({ age, anticoagulationExcluded, nihss, abcd2,
       rationale: useTicagrelor
         ? 'Known CYP2C19 LOF carrier — CHANCE-2 showed ticagrelor+ASA superior to clopidogrel+ASA.'
         : `${isTIA ? `High-risk TIA (ABCD² ${ab} ≥4)` : `Minor stroke (NIHSS ${n} ≤3)`} within ${elapsed}: ${a < 40 ? 'POINT enrolled adults ≥18 within 12h; CHANCE enrolled age ≥40 within 24h.' : 'CHANCE/POINT showed reduced 90-d stroke risk.'} Short-course guidance favors 21 d of DAPT to limit bleeding; confirm the full applicable source.`,
-      source: useTicagrelor ? 'Wang NEJM 2021;385:2520-30 (CHANCE-2); AHA/ASA 2026 AIS §4.7' : 'Wang NEJM 2013;369:11-19 (CHANCE); Johnston NEJM 2018;379:215-25 (POINT); AHA/ASA 2026 AIS §4.7',
-      class: useTicagrelor ? 'Class 2b/B-R, 2026 AHA/ASA AIS §4.7; CHANCE-2 postdates the 2021 secondary-prevention guideline' : 'COR 1, LOE A (AHA/ASA 2026 AIS): DAPT with loading dose within 24 h for 21 days, then single antiplatelet therapy'
+      source: useTicagrelor ? 'Wang NEJM 2021;385:2520-30 (CHANCE-2); AHA/ASA 2026 AIS §4.8' : 'Wang NEJM 2013;369:11-19 (CHANCE); Johnston NEJM 2018;379:215-25 (POINT); AHA/ASA 2026 AIS §4.8',
+      class: useTicagrelor ? 'Class 2b/B-R, 2026 AHA/ASA AIS §4.8; CHANCE-2 postdates the 2021 secondary-prevention guideline' : 'COR 1, LOE A (AHA/ASA 2026 AIS): DAPT with loading dose within 24 h for 21 days, then single antiplatelet therapy'
     };
     if (useTicagrelor && a < 40) return guidelineTier(classic, 'CHANCE-2', 'patients age ≥40', 'COR 2b, LOE B-R (AHA/ASA 2026 AIS)');
     if (!useTicagrelor && a < 40 && tH > 12) return guidelineTier(classic, 'CHANCE / POINT', 'patients age ≥40 within 24h (CHANCE), or age ≥18 within 12h (POINT)', 'COR 1, LOE A (AHA/ASA 2026 AIS)');
@@ -226,7 +226,7 @@ export const recommendAcuteDAPT = ({ age, anticoagulationExcluded, nihss, abcd2,
       duration: '30 days',
       dosing: 'Ticagrelor 180 mg load, then 90 mg BID + ASA 300-325 mg load then 75-100 mg daily',
       rationale: `TIA with symptomatic stenosis >=50% within ${elapsed} (ABCD² ${ab}): AHA/ASA 2026 treats this as high-risk TIA for ticagrelor plus aspirin for 30 days (THALES enrolled TIA with symptomatic >=50% stenosis regardless of ABCD²; more severe bleeding). Discuss carotid revascularization timing separately.`,
-      source: 'Johnston NEJM 2020;383:207-17 (THALES); AHA/ASA 2026 AIS §4.7 (ais-2026-148)',
+      source: 'Johnston NEJM 2020;383:207-17 (THALES); AHA/ASA 2026 AIS §4.8 (ais-2026-148)',
       class: 'COR 2b, LOE B-R (AHA/ASA 2026 AIS)'
     };
     if (a < 40) return guidelineTier(stenosisTia, 'THALES', 'patients age ≥40', 'COR 2b, LOE B-R (AHA/ASA 2026 AIS)');

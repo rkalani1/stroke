@@ -400,7 +400,7 @@
       "dysphagia",
       "antibiotics"
     ],
-    "summary": "Diagnose stroke-associated pneumonia with standardized criteria (e.g., PISCES probable or definite), not from a risk score; chest CT or CRP may add value in selected cases (ESO 2026). Prevent it with swallow screening, oral care, positioning and early mobilization within 48 h (ESO 2026), avoiding high-dose, very early mobilization within 24 h of onset (AHA/ASA AIS 2026, COR 3: Harm); do not give prophylactic antibiotics (AHA/ASA AIS 2026, COR 3: No Benefit; ESO 2026). Once SAP is diagnosed, take cultures where feasible and start empirical antibiotics promptly under local protocols for aspiration-associated pathogens (onset >7 days after stroke: hospital-acquired pneumonia protocols); give at least 5 days guided by response and stop early if SAP is refuted (ESO 2026 expert consensus).",
+    "summary": "Diagnose stroke-associated pneumonia with standardized criteria (e.g., PISCES probable or definite), not from a risk score; chest CT or CRP may add value in selected cases (ESO 2026). Prevent it with swallow screening and oral care (neither assessed by ESO 2026), positioning and early mobilization within 48 h (ESO 2026), avoiding high-dose, very early mobilization within 24 h of onset (AHA/ASA AIS 2026, COR 3: Harm); do not give prophylactic antibiotics (AHA/ASA AIS 2026, COR 3: No Benefit; ESO 2026). Once SAP is diagnosed, take cultures where feasible and start empirical antibiotics promptly under local protocols for aspiration-associated pathogens (onset >7 days after stroke: hospital-acquired pneumonia protocols); give at least 5 days guided by response and stop early if SAP is refuted (ESO 2026 expert consensus).",
     "consider": [
       "Is pneumonia diagnosed by standardized criteria rather than a risk score or CRP alone?",
       "Have swallowing, positioning, mobility and nutritional needs been reviewed?",
@@ -435,7 +435,7 @@
       "mobility",
       "discharge education"
     ],
-    "summary": "Care for all ages in an organized stroke unit with a trained interdisciplinary team and standardized orders (AHA 2026, COR 1). Nurse-initiated fever, glucose and swallowing protocols reduced death or dependency (QASC: 42 vs 58%). Make phase-specific monitoring and escalation explicit and carry unresolved issues into discharge planning. After IVT, in patients clinically stable with NIHSS <10 within 2 h of starting thrombolysis, a low-intensity schedule (neurological and vital-sign checks every 15 min for 2 h, every 2 h for 8 h, then every 4 h to 24 h) gave similar 90-day mRS 2–6 to standard monitoring (31.7 vs 30.9%; RR 1.03, 95% CI 0.92–1.15, noninferiority margin 1.15; OPTIMISTmain, 4,922 patients, stepped-wedge cluster RCT); the investigators call this only weak evidence of noninferiority, and it postdates the AHA 2026 evidence review.",
+    "summary": "Care for all ages in an organized stroke unit with a trained interdisciplinary team and standardized orders (AHA 2026, COR 1). Nurse-initiated fever, glucose and swallowing protocols reduced death or dependency (QASC: 42 vs 58%). Make phase-specific monitoring and escalation explicit and carry unresolved issues into discharge planning. After IVT, in patients clinically stable with NIHSS <10 within 2 h of starting thrombolysis, a low-intensity schedule (neurological and vital-sign checks every 15 min for 2 h, every 2 h for 8 h, then every 4 h to 24 h) had 90-day mRS 2–6 of 31.7 vs 30.9% with standard monitoring (RR 1.03, 95% CI 0.92–1.15; noninferiority margin 1.15, P for noninferiority 0.057; OPTIMISTmain, 4,922 patients, stepped-wedge cluster RCT); the investigators call this only weak evidence of noninferiority, and it postdates the AHA 2026 evidence review.",
     "consider": [
       "Are phase-specific monitoring and escalation responsibilities clear?",
       "Have functional needs, safety concerns and family teaching been incorporated into daily care?",
@@ -522,7 +522,7 @@
       "headache after CEA",
       "seizure after carotid stent"
     ],
-    "summary": "After carotid endarterectomy (CEA) or stenting (CAS), new headache, seizure, focal deficit or intracerebral hemorrhage should prompt evaluation for cerebral hyperperfusion syndrome, which usually begins within the first 1–2 days. In a meta-analysis of 33 CAS studies (8,731 patients), pooled incidence was 4.6%; 47% of affected patients had a stroke, 54% of those fatal or disabling, and symptoms began a median 12 hours after the procedure (IQR 8–36 h). Impaired cerebrovascular reserve was associated with higher risk (RR 5.18), and symptomatic carotid status with lower risk (RR 0.20). Across 236,537 procedures, CEA carried higher odds of the syndrome than CAS (OR 1.43, driven by studies before 2012), ICH risk did not differ, and ICH was strongly associated with death.",
+    "summary": "After carotid endarterectomy (CEA) or stenting (CAS), new headache, seizure, focal deficit or intracerebral hemorrhage should prompt evaluation for cerebral hyperperfusion syndrome. Timing differs by procedure: in a 4,494-patient series onset peaked within 12 hours after CAS but on postoperative day 6 after CEA, so an uneventful first 48 hours after CEA does not exclude it. In a meta-analysis of 33 CAS studies (8,731 patients), pooled incidence was 4.6%; 47% of affected patients had a stroke, 54% of those fatal or disabling, and symptoms began an average 12 hours after the procedure (IQR 8–36 h). Impaired cerebrovascular reserve was associated with higher risk (RR 5.18), and symptomatic carotid status with lower risk (RR 0.20). Across 236,537 procedures, CEA carried higher odds of the syndrome than CAS (OR 1.43, driven by studies before 2012), ICH risk did not differ, and ICH was strongly associated with death.",
     "consider": [
       "Was cerebrovascular reserve impaired before the procedure?",
       "New post-procedure headache, seizure or deficit: obtain urgent brain imaging to separate hemorrhage, edema and ischemia.",
@@ -545,6 +545,14 @@
         "type": "Meta-analysis",
         "checkedAt": "2026-12-10",
         "access": "Primary abstract read."
+      },
+      {
+        "title": "Cerebral hyperperfusion syndrome after carotid endarterectomy and stenting: timing of onset (J Neurosurg 2007)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18077950/",
+        "year": 2007,
+        "type": "Observational study",
+        "checkedAt": "2026-12-12",
+        "access": "Abstract read 2026-12-12: onset peaked on postoperative day 6 after CEA and within 12 hours after CAS."
       }
     ],
     "related": [
@@ -725,9 +733,11 @@
       "balance",
       "sit to stand",
       "exercise",
-      "mobility"
+      "mobility",
+      "levodopa",
+      "dopamine agonist"
     ],
-    "summary": "ESO 2025: add at least 20 h of repetitive upper-limb practice (weak, very low certainty) to improve arm capacity; offer high-intensity gait training to improve walking endurance in chronic stroke with stable cardiovascular status (strong, moderate certainty); add sit-to-stand training for balance (weak, moderate certainty). In subacute inpatient rehabilitation in Canada (12 units; mean 29 days after stroke), a structured, progressive walking protocol (at least 30 min of walking-related activity per session, progressed by heart rate and step count) improved 6-minute walk distance by 43.6 m (95% CI 12.7–76.1) more than usual care at 4 weeks, with no serious adverse events during sessions (Walk 'n Watch, stepped-wedge cluster RCT, 306 patients; postdates ESO 2025, not graded).",
+    "summary": "ESO 2025: add at least 20 h of repetitive upper-limb practice (weak, very low certainty) to improve arm capacity; offer high-intensity gait training to improve walking endurance in chronic stroke with stable cardiovascular status (strong, moderate certainty); add sit-to-stand training for balance (weak, moderate certainty). In subacute inpatient rehabilitation in Canada (12 units; mean 29 days after stroke), a structured, progressive walking protocol (at least 30 min of walking-related activity per session, progressed by heart rate and step count) improved 6-minute walk distance by 43.6 m (95% CI 12.7–76.1) more than usual care at 4 weeks, with no serious adverse events during sessions (Walk 'n Watch, stepped-wedge cluster RCT, 306 patients; postdates ESO 2025, not graded). Levodopa or dopamine agonists did not improve motor function (Cochrane 2026, 12 RCTs, 1,860 participants; in the two low-risk-of-bias trials SMD 0.02, 95% CI −0.10 to 0.14).",
     "consider": [
       "Which movement and participation goals are being measured over time?",
       "Is practice linked to tasks the patient needs in daily life?",
@@ -742,6 +752,14 @@
         "type": "Guideline",
         "checkedAt": "2026-10-21",
         "access": "Primary abstract read; PMC returned no body text."
+      },
+      {
+        "title": "Levodopa and dopamine agonists for motor function after stroke (Cochrane review 2026)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42954433/",
+        "year": 2026,
+        "type": "Meta-analysis",
+        "checkedAt": "2026-12-12",
+        "access": "Abstract read 2026-12-12."
       }
     ],
     "related": []
@@ -927,7 +945,7 @@
       "Are sleep-disordered breathing, insomnia or other sleep symptoms affecting recovery?",
       "Does screening warrant diagnostic evaluation rather than an assumed diagnosis?",
       "Are sleep symptoms and treatment feasibility included in follow-up?",
-      "Post-stroke PAP (postdating AHA 2024): a meta-analysis of 21 RCTs (1,457 patients in total) found fewer recurrent vascular events (OR 0.45) and less neurological deficit, but no gain in functional independence. The Sleep SMART trial of CPAP after ischemic stroke (registry enrollment 3,062) had not reported as of October 2026 (registry: active, not recruiting)."
+      "Post-stroke PAP (postdating AHA 2024): a meta-analysis of 21 RCTs (1,457 patients in total) found fewer recurrent vascular events (OR 0.45) and less neurological deficit, but no gain in functional independence. The Sleep SMART trial of CPAP after ischemic stroke is complete (registry: completed July 2026, updated December 2026) but had not posted or published results as of December 12, 2026."
     ],
     "caution": "A screening questionnaire does not diagnose sleep apnea, and association does not prove that treatment prevents stroke or dementia.",
     "sources": [
@@ -963,7 +981,7 @@
       "environment",
       "prevention"
     ],
-    "summary": "Address the vascular, sleep, mental-health and social factors relevant to the person's goals without overinterpreting observational findings; the 2026 AHA framework separates established knowledge from research questions.",
+    "summary": "Alongside vascular risk control (covered by other AHA statements), address the sleep, mental-health, chronic-illness, environmental and social factors relevant to the person's goals without overinterpreting observational findings; the 2026 AHA statement covers these nonvascular influences and reviews how strong the evidence is for each.",
     "consider": [
       "Which vascular, sleep, mental-health or social factors are relevant to this person’s goals?",
       "Does the proposed intervention have evidence for the outcome being claimed?"

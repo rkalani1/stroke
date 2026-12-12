@@ -273,7 +273,7 @@ describe('the same reproductions on the real controls in a browser', () => {
     await page.getByLabel('Volume (mL)', { exact: true }).fill('25');
     await select('Anticoagulant at onset', 'none');
     await open$('Optional exclusion review');
-    for (const label of ['Suspected secondary cause for ICH (AVM, aneurysm, tumor, SAH, trauma, coagulopathy)', 'Midbrain extension or infratentorial/thalamic location', 'Pregnancy']) await select(label, 'false');
+    for (const label of ['Suspected secondary cause for ICH (vascular malformation incl. cavernous malformation or AVM, aneurysm, neoplasm, hemorrhagic transformation of an infarct, venous infarct)', 'Midbrain extension or infratentorial/thalamic location', 'Pregnancy']) await select(label, 'false');
   };
 
   it('MINUTE: the DOAC answer keeps DOAC/LMWH at onset present after the Encounter clears its LMWH (finding 1)', async () => {

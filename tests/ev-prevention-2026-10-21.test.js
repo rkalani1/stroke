@@ -202,7 +202,7 @@ describe('prevention evidence cards (2026-10-21 review)', () => {
     expect(oceanic.result).toContain('lower gastrointestinal bleeding 1.7% vs 1.0% (csHR 1.75)');
     // Currency 2026-10-31 (secondary-prevention#8): + LIBREXIA-ACS (PMID 42670965) for the milvexian limits sentence.
     // 2026-12-10: + the US Sunharbo label for the regulatory sentence.
-    expect(urls(oceanic)).toEqual([pubmed('41985132'), pubmed('42866879'), 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/221291Orig1s000lbl.pdf', pubmed('42670965')]);
+    expect(urls(oceanic)).toEqual([pubmed('41985132'), pubmed('42866879'), 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/221291Orig1s000lbl.pdf', pubmed('39225267'), pubmed('42670965')]);
   });
 
   it('dates only re-read sources to the review day and says what was read', () => {

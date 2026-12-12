@@ -122,7 +122,7 @@ describe('notes, calculators and content', () => {
   });
   it('keeps the reference cards on the current guideline grades', () => {
     const vascular = fs.readFileSync(new URL('../src/reference/expanded-vascular.json', import.meta.url), 'utf8');
-    expect(vascular).toContain('EVT is reasonable for a disabling dominant proximal M2 occlusion within 6 h with NIHSS ≥6, ASPECTS ≥6 and prestroke mRS 0–1 (AHA 2026, 2a).');
+    expect(vascular).toContain('EVT is reasonable, with uncertain benefit, for a dominant proximal M2 occlusion within 6 h with NIHSS ≥6, ASPECTS ≥6 and prestroke mRS 0–1 (AHA 2026, 2a).');
     expect(vascular).not.toContain('disabling dominant or proximal M2 occlusion (AHA 2026, 2a');
     expect(vascular).toContain('LDL-C <55 and non-HDL-C <85 mg/dL, adding ezetimibe and/or a PCSK9 antibody as needed (COR 1)');
     expect(vascular).toContain('percutaneous left atrial appendage closure is reasonable (ACC/AHA 2023, 2a; AHA 2021 stroke guideline 2b if at least 45 days of anticoagulation can be tolerated); with high bleeding risk on anticoagulation it may be an alternative (ACC/AHA 2023, 2b).');

@@ -2,8 +2,8 @@
   "_meta": {
     "endpoint": "trials",
     "schemaVersion": "2.0.0",
-    "appVersion": "7.15.1",
-    "checksum": "sha256:10e769d1b0587acba786a4408a32d432",
+    "appVersion": "7.15.2",
+    "checksum": "sha256:69ae8ca3c82527eec74b85516ca8dec6",
     "count": 24,
     "source": "Trial screener and table summaries with per-profile registry check dates",
     "license": "Synthetic educational reference content for qualified review. No warranty.",
@@ -290,6 +290,7 @@
           "First-pass ClinicalTrials.gov summary: not all registry criteria, protocol details, local activation requirements, or consent rules are encoded in this screening summary.",
           "Assessment of pre-stroke disability during hospitalization and investigator determination that disability is not temporary are not encoded in this screening summary.",
           "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-11-30 (recorded 2026-12-10). Eligibility re-read 2026-12-10, unchanged. This is the overall study status; local site activation, recruitment availability, and consent requirements have not been verified.",
+          "Registry study-population text (checked 2026-12-12) gives consent up to 72 hours after stroke onset; the local study-team note allows enrollment up to 5 days after presentation. Confirm the current consent window with the study team.",
           "Local study-team note 2026-05-26: presentation must be within 24 h of onset, but enrollment can occur up to 5 days after presentation (not an acute-only study). The screen allows up to 6 days from LKW; confirm exact enrollment timing with the study team."
         ],
         "timeCategory": "acute_subacute",
@@ -1799,7 +1800,8 @@
           "Bleeding disorder, advanced liver disease, INR >1.7 within 6 h, platelets <100,000, therapeutic heparin with elevated PTT or LMWH",
           "eGFR <30 mL/min; suspected aortic dissection or endocarditis",
           "Surgery within 2 weeks, intracranial/intraspinal surgery, major head trauma or ischemic stroke within 3 months; active bleeding or GI/GU hemorrhage within 3 weeks",
-          "Planned EVT starting within 30 min of study drug; life expectancy <3 months; pregnancy"
+          "Planned EVT starting within 30 min of study drug; life expectancy <3 months; pregnancy",
+          "Intracranial neoplasm, arteriovenous malformation or cavernous malformation; any condition precluding thrombolysis per the site investigator"
         ],
         "databaseClassifications": [
           "ischemic"
@@ -2257,7 +2259,7 @@
         "pathway": "Consult Stroke Research Coordinator / On-Call Endovascular Team",
         "noContactInfo": true,
         "exactInclusionCriteria": [
-          "Undergoing surgical or endovascular intervention for a central nervous system vascular lesion",
+          "Undergoing surgical intervention for a central nervous system vascular lesion (registry wording; the registry title also covers thrombectomy and aneurysm treatment)",
           "Age 1–120 years"
         ],
         "exactExclusionCriteria": [
@@ -2419,7 +2421,8 @@
               "Bleeding disorder, advanced liver disease, INR >1.7 within 6 h, platelets <100,000, therapeutic heparin with elevated PTT or LMWH",
               "eGFR <30 mL/min; suspected aortic dissection or endocarditis",
               "Surgery within 2 weeks, intracranial/intraspinal surgery, major head trauma or ischemic stroke within 3 months; active bleeding or GI/GU hemorrhage within 3 weeks",
-              "Planned EVT starting within 30 min of study drug; life expectancy <3 months; pregnancy"
+              "Planned EVT starting within 30 min of study drug; life expectancy <3 months; pregnancy",
+              "Intracranial neoplasm, arteriovenous malformation or cavernous malformation; any condition precluding thrombolysis per the site investigator"
             ],
             "sourceDate": "2026-12-10",
             "phase": "PHASE3",
@@ -2631,6 +2634,7 @@
               "First-pass ClinicalTrials.gov summary: not all registry criteria, protocol details, local activation requirements, or consent rules are encoded in this screening summary.",
               "Assessment of pre-stroke disability during hospitalization and investigator determination that disability is not temporary are not encoded in this screening summary.",
               "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-11-30 (recorded 2026-12-10). Eligibility re-read 2026-12-10, unchanged. This is the overall study status; local site activation, recruitment availability, and consent requirements have not been verified.",
+              "Registry study-population text (checked 2026-12-12) gives consent up to 72 hours after stroke onset; the local study-team note allows enrollment up to 5 days after presentation. Confirm the current consent window with the study team.",
               "Local study-team note 2026-05-26: presentation must be within 24 h of onset, but enrollment can occur up to 5 days after presentation (not an acute-only study). The screen allows up to 6 days from LKW; confirm exact enrollment timing with the study team."
             ]
           },

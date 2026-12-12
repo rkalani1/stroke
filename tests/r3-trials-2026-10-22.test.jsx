@@ -143,7 +143,7 @@ describe('the copied summary reports only exclusion answers the refiner shows (t
   // Checked on SISTER's thrombolysis item until SISTER left the catalog (2026-11-01); MINUTE is now the
   // only study asking the shared secondary-cause item.
   it('drops an answer once its only study is excluded by timing, and restores it when the study returns', () => {
-    const label = 'Suspected secondary cause for ICH (AVM, aneurysm, tumor, SAH, trauma, coagulopathy)';
+    const label = 'Suspected secondary cause for ICH (vascular malformation incl. cavernous malformation or AVM, aneurysm, neoplasm, hemorrhagic transformation of an infarct, venous infarct)';
     const at = hours => S({ classification: 'ich', onsetVal: hours, onsetUnit: 'hours', exclusions: { exSecondaryIch: true } });
     expect(refinerItems(at(10)).map(i => i.id)).toContain('exSecondaryIch');
     expect(evaluateAll(at(10)).briefingNote).toContain(`Exclusions recorded: ${label}: present`);

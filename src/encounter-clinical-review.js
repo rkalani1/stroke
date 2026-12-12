@@ -49,7 +49,8 @@ export function evaluateWakeUpScreen(note = {}, now = new Date()) {
   const discoveryHours = hoursSince(encounterClockTimestamp(note, 'discovery'), now);
   const onsetHours = note.lkwUnknown ? null : hoursSince(encounterClockTimestamp(note, 'lkw'), now);
   const midpointHours = hoursSince(workflow.sleepMidpoint, now);
-  const withinExtendTime = note.lkwUnknown === true ? midpointHours !== null && midpointHours <= 9 : onsetHours !== null && onsetHours >= 4.5 && onsetHours <= 9;
+  // EXTEND timed wake-up stroke from the sleep midpoint (≤9 h); a recorded midpoint qualifies even when a bedtime LKW is entered.
+  const withinExtendTime = (midpointHours !== null && midpointHours <= 9) || (note.lkwUnknown !== true && onsetHours !== null && onsetHours >= 4.5 && onsetHours <= 9);
   const perfusionCoreOk = core !== null && core < 70;
   const perfusionMismatchVolOk = mismatchVolume !== null && mismatchVolume > 10;
   const common = age !== null && nihss !== null && note.ctHemorrhageStatus === 'absent';
@@ -118,8 +119,12 @@ export function ivtLabConcerns(note = {}) {
   const concerns = [];
   const platelets = numericInput(note.plateletCount, { min: 0 });
   if (platelets !== null) {
-    const thousands = platelets >= 2000 ? platelets / 1000 : platelets;
-    if (thousands < 100) concerns.push(`platelets ${Number(thousands.toPrecision(6))} K/µL (<100)`);
+    // 1,000–1,999 is ambiguous (thrombocytosis in K/µL, or severe thrombocytopenia typed per µL): ask for units.
+    if (platelets >= 1000 && platelets < 2000) concerns.push(`platelet entry ${platelets}: confirm units (K/µL or per µL)`);
+    else {
+      const thousands = platelets >= 2000 ? platelets / 1000 : platelets;
+      if (thousands < 100) concerns.push(`platelets ${Number(thousands.toPrecision(6))} K/µL (<100)`);
+    }
   }
   const inr = numericInput(note.inr, { min: 0.1 });
   if (inr !== null && inr > 1.7) concerns.push(`INR ${inr} (>1.7)`);
@@ -145,7 +150,8 @@ export function safetyChecklistSignals(note = {}, now = new Date(), details = {}
   if (sbp !== null && sbp >= 185 || dbp !== null && dbp >= 110) flag('severeUncontrolledHTN', `BP ${note.presentingBP}`, false);
   const platelets = numericInput(note.plateletCount, { min: 0 });
   const plateletsK = platelets === null ? null : platelets >= 2000 ? platelets / 1000 : platelets;
-  if (plateletsK !== null && plateletsK < 100) flag('lowPlatelets', `platelets ${Number(plateletsK.toPrecision(6))} K/µL`);
+  if (platelets !== null && platelets >= 1000 && platelets < 2000) flag('lowPlatelets', `platelet entry ${platelets}: confirm units`);
+  else if (plateletsK !== null && plateletsK < 100) flag('lowPlatelets', `platelets ${Number(plateletsK.toPrecision(6))} K/µL`);
   const inr = numericInput(note.inr, { min: 0.1 }), pt = numericInput(note.pt, { min: 1 }), ptt = numericInput(note.ptt, { min: 1 });
   const drug = note.lastDOACType;
   const coagulation = [inr !== null && inr > 1.7 && `INR ${inr}`, pt !== null && pt > 15 && `PT ${pt} s`].filter(Boolean);
@@ -259,7 +265,8 @@ export function evaluateVideoTreatment({ note = {}, clock, aspects, pcAspects, c
     else if (aspects >= 3) evt = review(age < 80 ? 'ICA/M1 at 6–24 h, ASPECTS 3–5: EVT is recommended only with age <80, NIHSS ≥6, premorbid mRS 0–1 and no significant mass effect (AHA/ASA 2026 COR 1, LOE A); confirm mass effect on imaging.' : 'ICA/M1 at 6–24 h, ASPECTS 3–5, age ≥80: outside the AHA/ASA 2026 COR 1 criteria (age <80); individualized neurointerventional review.');
     else evt = review('ICA/M1 at 6–24 h, ASPECTS 0–2: no AHA/ASA 2026 recommendation covers this core size beyond 6 h; individualized neurointerventional review.');
   } else if (vessels.length === 1 && vessels[0] === 'M2' && note.m2Segment) {
-    if (note.m2Segment === 'dominant-proximal') evt = hours <= 6 && nihss >= 6 && assessedAspects >= 6
+    if (note.m2Segment === 'dominant-proximal' && hours <= 6 && nihss >= 6 && assessedAspects === null) evt = pending('Document assessed ASPECTS.');
+    else if (note.m2Segment === 'dominant-proximal') evt = hours <= 6 && nihss >= 6 && assessedAspects >= 6
       ? review('Dominant proximal M2 within 6 h, NIHSS ≥6, ASPECTS ≥6 and premorbid mRS 0–1: EVT is reasonable, though benefit is uncertain (AHA/ASA 2026 COR 2a, LOE B-NR). Confirm with the neurointerventional team.')
       : review('Dominant proximal M2 outside the AHA/ASA 2026 2a criteria (within 6 h, NIHSS ≥6, ASPECTS ≥6): individualized neurointerventional review.');
     else evt = review(`${{ codominant: 'Codominant', nondominant: 'Nondominant', distal: 'Distal' }[note.m2Segment] || 'Nondominant'} M2 occlusion: AHA/ASA 2026 rates EVT COR 3: No Benefit (LOE A); SVIN 2026 says it may be considered (2b) with a disabling deficit and NIHSS ≥6. Discuss with the neurointerventional team.`);
