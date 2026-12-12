@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "appVersion": "7.15.0",
+  "appVersion": "7.15.1",
   "buildTarget": "public",
   "entry": "app.js",
   "initial": [
@@ -24,7 +24,7 @@
       "path": "app.js",
       "bytes": 121557,
       "gzipBytes": 38123,
-      "sha256": "2021191d928e16e6fd0936ba5f1d8443688a33e3ca709940026837c7d84c55c9"
+      "sha256": "09ed0b251bc1ef4625c9962e20e10f8c79671083bc5aa01f8942d01955946a4b"
     },
     {
       "path": "chunks/chunk-3C5ZDFRN.js",

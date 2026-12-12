@@ -787,3 +787,10 @@ html[data-theme="dark"] .workspace-inline-links > button { color: rgb(var(--link
 /* 7.15.0: local imaging-study note folds under the Trials caveat. */
 .trials-unprofiled > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: var(--text-sm); color: var(--ink-2, inherit); }
 .trials-unprofiled > summary:focus-visible { outline: 2px solid rgb(var(--c-focus)); outline-offset: 2px; }
+/* 7.15.1: short landscape screens (phones turned sideways, small laptop windows): tighter page padding and header
+   so the first screen reaches the page content. Tap targets keep 44 px. The Protocols surface is unchanged. */
+@media (max-height: 500px) and (min-width: 681px) {
+  html:not([data-surface="protocols"]) body { padding-top: var(--space-4); padding-bottom: var(--space-4); }
+  html:not([data-surface="protocols"]) .workspace-header { padding-top: var(--space-3); padding-bottom: var(--space-3); }
+  html:not([data-surface="protocols"]) .workspace-external { padding: var(--space-2) 0; margin-bottom: var(--space-2); }
+}

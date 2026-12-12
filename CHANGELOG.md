@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## v7.15.1 — 2026-12-12 — Accuracy and layout review
+
+Full review of everything outside the Protocols tab (unchanged): layout at ten screen sizes from 320 px phones to 1920 px desktops, accessibility scans, calculator formulas against their sources, and the evidence against publications since the last pass.
+
+- **New evidence (published Nov 14–Dec 12, 2026):** study cards for two conflicting December 2026 JAMA trials of intra-arterial cold saline during EVT (one positive for 90-day mRS 0–2, FOCUS neutral) and OTEMACS (early middle meningeal artery embolization for chronic subdural hematoma, stopped early). New and adjunct therapies and Chronic subdural hematoma now cite them. Asundexian's November 2026 US approval, OPTIMAL-STROKE, PIPERS, MILD-MT, LATE-MT and the ESUS anticoagulation meta-analysis were already covered.
+- **Short landscape screens:** on phones turned sideways the page padding and header are tighter, so the first screen reaches the content.
+- **Checked, no change needed:** all 35 calculators (scoring tables, cut-points, TNK/alteplase dosing, DOAC label doses); no console errors, document-level horizontal scrolling, undersized tap targets or automated accessibility violations at any tested size.
+
 ## v7.15.0 — 2026-12-12 — Point-of-care pass
 
 Implements the 2026-12-12 point-of-care review for acute consultation use. Protocols unchanged.

@@ -21,7 +21,7 @@ describe('bounded clinical-reference data', () => {
     expect(canonical.calculators).toHaveLength(25);
     // Currency 2026-10-31 (evt-acute-bp): + MILD-MT and LATE-MT study cards.
     // 7.14.0: + 18 study cards (see docs/evidence-ledger-2026-12-10.md).
-    expect(canonical.studies).toHaveLength(108);
+    expect(canonical.studies).toHaveLength(111);
     expect(validate(canonical)).toEqual([]);
   });
 
@@ -56,9 +56,10 @@ describe('bounded clinical-reference data', () => {
     // record (PMID 42848972) was replaced in place as study-source-ich-bp-location-ipd, not added twice.
     // Currency 2026-11-14: + 8 (OPTIMAL-STROKE, INSIST-IT, BRETIS-TNK2, ASAP-TOO, the 2026 thrombolysis-in-pregnancy review,
     // STREAM, Lp(a)HORIZON, SIMPLAAFY); see docs/evidence-ledger-2026-11-14.md.
-    expect(sources).toHaveLength(343);
-    expect(new Set(sources.map(source => source.url)).size).toBe(343);
-    expect(new Set(sources.map(source => source.id)).size).toBe(343);
+    // Currency 2026-12-12: + 3 (intra-arterial cooled saline, FOCUS, OTEMACS).
+    expect(sources).toHaveLength(346);
+    expect(new Set(sources.map(source => source.url)).size).toBe(346);
+    expect(new Set(sources.map(source => source.id)).size).toBe(346);
     for (const source of sources) {
       expect(source.topicIds.length).toBeGreaterThan(0);
       expect(source.access).toContain('bibliographic');

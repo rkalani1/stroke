@@ -4188,5 +4188,41 @@
     "type": "Randomized trial",
     "checkedAt": "2026-11-14",
     "access": "PubMed abstract and PMC Key Points (PMC13728957; article body not available there) read 2026-11-14; bibliographic record checked. Open-label, 3 groups; 87 US sites; NCT06521463. Bleeding and device-related thrombus were exploratory end points."
+  },
+  {
+    "id": "study-source-ia-cooled-saline-2026",
+    "topicIds": [
+      "research-adjuncts"
+    ],
+    "title": "Intra-Arterial Cooled Saline During Endovascular Thrombectomy for Acute Ischemic Stroke: A Randomized Clinical Trial (JAMA, published online 2026-12-11)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43170720/",
+    "year": 2026,
+    "type": "Randomized trial",
+    "checkedAt": "2026-12-12",
+    "access": "Primary abstract verified via PubMed; bibliographic record checked; summarized in its study card; full text not reviewed."
+  },
+  {
+    "id": "study-source-focus-ia-cooling",
+    "topicIds": [
+      "research-adjuncts"
+    ],
+    "title": "FOCUS — Selective Intra-Arterial Cooling With Endovascular Thrombectomy for Acute Ischemic Stroke: The FOCUS Randomized Clinical Trial (JAMA, published online 2026-12-11)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43170719/",
+    "year": 2026,
+    "type": "Randomized trial",
+    "checkedAt": "2026-12-12",
+    "access": "Primary abstract verified via PubMed; bibliographic record checked; summarized in its study card; full text not reviewed."
+  },
+  {
+    "id": "study-source-otemacs",
+    "topicIds": [
+      "chronic-subdural-hematoma"
+    ],
+    "title": "OTEMACS — Early middle meningeal artery embolisation plus standard treatment versus standard treatment alone for chronic subdural haematoma in France (Lancet Neurol 2026)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43051187/",
+    "year": 2026,
+    "type": "Randomized trial",
+    "checkedAt": "2026-12-12",
+    "access": "Primary abstract verified via PubMed; bibliographic record checked; summarized in its study card; full text not reviewed."
   }
 ]
