@@ -26,6 +26,23 @@
       "ETERNAL-LVO"
     ],
     "summary": "Unknown onset within 4.5 h of symptom recognition with DWI–FLAIR mismatch and a DWI lesion <1/3 of the MCA territory: IVT can be beneficial (AHA 2026, 2a; WAKE-UP: mRS 0–1 53.3 vs 41.8%). Perfusion mismatch at 4.5–9 h, or within 9 h of the sleep midpoint, in patients ineligible for EVT: IVT can be beneficial (2a; EXTEND: 35.4 vs 29.5%, sICH 6.2 vs 0.9%). LVO at 4.5–24 h with salvageable tissue and no EVT access: IVT may be beneficial (2b; TRACE-III tenecteplase 33.0 vs 24.2%, sICH 3.0 vs 0.8%). With EVT planned, late tenecteplase added nothing (TIMELESS; TNK-PLUS; basilar: ATTENTION LATE).",
+    "atAGlance": [
+      {
+        "situation": "Unknown onset, within 4.5 h of symptom recognition",
+        "action": "IVT: DWI lesion under 1/3 MCA territory, no marked FLAIR change",
+        "grade": "AHA 2026 · COR 2a · ais-2026-100"
+      },
+      {
+        "situation": "4.5–9 h from LKW (or 9 h from sleep midpoint), not EVT-eligible",
+        "action": "IVT: salvageable penumbra on automated perfusion",
+        "grade": "AHA 2026 · COR 2a · ais-2026-101"
+      },
+      {
+        "situation": "LVO 4.5–24 h, cannot receive EVT",
+        "action": "IVT may be beneficial, directed by thrombolysis experts",
+        "grade": "AHA 2026 · COR 2b · ais-2026-102"
+      }
+    ],
     "recommendations": [
       {
         "text": "In AIS patients with unknown onset time who are within 4.5 hours of symptom recognition and have a DWI lesion smaller than one-third of MCA territory with no marked FLAIR signal change, IVT within 4.5 hours of symptom recognition can be beneficial to improve functional outcomes.",
@@ -372,6 +389,28 @@
       "beyond 24 hours"
     ],
     "summary": "Anterior LVO (ICA or M1), NIHSS ≥6, prestroke mRS 0–1: EVT within 6 h if ASPECTS 3–10, and at 6–24 h if ASPECTS ≥6, or ASPECTS 3–5 with age <80 and no significant mass effect (AHA 2026, COR 1). HERMES (5 RCTs, ≤12 h): mRS shift cOR 2.49; DAWN (6–24 h, clinical–core mismatch): mRS 0–2 49 vs 13%; DEFUSE 3 (6–16 h, perfusion mismatch): 45 vs 17%. Give IVT first when eligible and do not delay EVT; BRIDGE-TNK (China, ≤4.5 h) favored tenecteplase first (mRS 0–2 52.9 vs 44.1%). Outside these criteria, two open-label, perfusion-selected Chinese RCTs postdating AHA 2026 (not graded) found benefit with harms: MILD-MT (NIHSS <6, ≤24 h; mRS 0–1 69.4 vs 50.0%; serious procedural complications 13.2%) and LATE-MT (24–72 h; mRS shift cOR 1.74; sICH 4.8 vs 0%; 90-day mortality 6.0 vs 1.8%).",
+    "atAGlance": [
+      {
+        "situation": "ICA or M1, within 6 h",
+        "action": "EVT: NIHSS ≥6, prestroke mRS 0–1, ASPECTS 3–10",
+        "grade": "AHA 2026 · COR 1 · ais-2026-114"
+      },
+      {
+        "situation": "ICA or M1, 6–24 h",
+        "action": "EVT: NIHSS ≥6, prestroke mRS 0–1, ASPECTS ≥6",
+        "grade": "AHA 2026 · COR 1 · ais-2026-115"
+      },
+      {
+        "situation": "ICA or M1 within 6 h, prestroke mRS 2",
+        "action": "EVT reasonable: NIHSS ≥6, ASPECTS ≥6",
+        "grade": "AHA 2026 · COR 2a · ais-2026-118"
+      },
+      {
+        "situation": "ICA or M1 within 6 h, prestroke mRS 3–4",
+        "action": "EVT might be reasonable: NIHSS ≥6, ASPECTS ≥6",
+        "grade": "AHA 2026 · COR 2b · ais-2026-119"
+      }
+    ],
     "recommendations": [
       {
         "text": "In AIS patients with anterior circulation proximal LVO (ICA or M1), presenting within 6 hours of symptom onset, with NIHSS 6 or greater, prestroke mRS 0-1, and ASPECTS 3-10, EVT (endovascular thrombectomy) is recommended to improve functional outcomes and reduce mortality.",
@@ -481,6 +520,23 @@
       "TESLA"
     ],
     "summary": "Large cores still benefit (AHA 2026): in anterior LVO (ICA or M1) with NIHSS ≥6 and prestroke mRS 0–1, EVT is COR 1 for ASPECTS 3–5 within 6 h (no age criterion) and at 6–24 h (age <80, no significant mass effect), and reasonable (2a) for ASPECTS 0–2 within 6 h (age <80, no significant mass effect). SELECT2: generalized OR 1.51 (mRS 0–2 20 vs 7%); ANGEL-ASPECT: GOR 1.37; RESCUE-Japan LIMIT: mRS 0–3 31.0 vs 12.7%; TENSION: cOR 2.58 with lower mortality; LASTE (ASPECTS ≤5 within 6.5 h): mortality 36.1 vs 55.5%; TESLA (NCCT ASPECTS 2–5, ≤24 h) missed its 90-day primary endpoint (posterior probability 0.96; 0.975 required), though at 1 year the utility-weighted mRS favored EVT (difference 1.18; 95% CI 0.42–1.93; reported by SVIN 2025). Expect more hemorrhage (ANGEL-ASPECT sICH 6.1 vs 2.7%).",
+    "atAGlance": [
+      {
+        "situation": "ASPECTS 3–5, within 6 h",
+        "action": "EVT: ICA or M1, NIHSS ≥6, prestroke mRS 0–1 (no age criterion)",
+        "grade": "AHA 2026 · COR 1 · ais-2026-114"
+      },
+      {
+        "situation": "ASPECTS 3–5, 6–24 h",
+        "action": "EVT: age under 80, NIHSS ≥6, prestroke mRS 0–1, no significant mass effect",
+        "grade": "AHA 2026 · COR 1 · ais-2026-116"
+      },
+      {
+        "situation": "ASPECTS 0–2, within 6 h",
+        "action": "EVT reasonable: age under 80, NIHSS ≥6, prestroke mRS 0–1, no significant mass effect",
+        "grade": "AHA 2026 · COR 2a · ais-2026-117"
+      }
+    ],
     "recommendations": [
       {
         "text": "In AIS patients with anterior circulation proximal LVO (ICA or M1), presenting within 6 hours of symptom onset, with NIHSS 6 or greater, prestroke mRS 0-1, and ASPECTS 3-10, EVT (endovascular thrombectomy) is recommended to improve functional outcomes and reduce mortality.",
@@ -558,6 +614,23 @@
       "INSIST-IT"
     ],
     "summary": "Basilar occlusion with NIHSS ≥10, pc-ASPECTS ≥6 and baseline mRS 0–1: EVT within 24 h (AHA 2026, COR 1). ATTENTION (≤12 h): mRS 0–3 46 vs 23%, mortality 37 vs 55%; BAOCHE (6–24 h): 46 vs 24%. NIHSS 6–9: benefit not established (2b; ESO suggests best medical treatment for NIHSS <10). Give IVT if eligible (ESO suggests IVT plus EVT over direct EVT); TRACE-5 tenecteplase within 24 h improved mRS 0–1 or return to baseline (38 vs 29%), but ATTENTION LATE found no gain from tenecteplase before EVT at 4.5–24 h (30 vs 30%).",
+    "atAGlance": [
+      {
+        "situation": "NIHSS ≥10, pc-ASPECTS ≥6, baseline mRS 0–1",
+        "action": "EVT within 24 h",
+        "grade": "AHA 2026 · COR 1 · ais-2026-122"
+      },
+      {
+        "situation": "NIHSS 6–9, pc-ASPECTS ≥6, baseline mRS 0–1",
+        "action": "Benefit of EVT within 24 h not well established",
+        "grade": "AHA 2026 · COR 2b · ais-2026-123"
+      },
+      {
+        "situation": "IVT-eligible",
+        "action": "Give IVT (ESO suggests IVT plus EVT over direct EVT)",
+        "grade": "ESO suggestion (in summary)"
+      }
+    ],
     "recommendations": [
       {
         "text": "In AIS patients with basilar artery occlusion, baseline mRS 0-1, NIHSS 10 or greater, and PC-ASPECTS 6 or greater (mild ischemic damage), EVT within 24 hours of symptom onset is recommended to achieve better functional outcome and reduce mortality.",
@@ -629,6 +702,23 @@
       "ORIENTAL-MeVO"
     ],
     "summary": "Routine EVT for medium or distal occlusion is not supported — AHA 2026 rates nondominant or codominant M2, distal MCA, ACA and PCA occlusion COR 3: No Benefit — but EVT is reasonable for a disabling dominant proximal M2 occlusion within 6 h with NIHSS ≥6, ASPECTS ≥6 and prestroke mRS 0–1 (AHA 2026, 2a). DISTAL (n=543) and ESCAPE-MeVO (n=530; mortality 13.3 vs 8.4%) showed no functional benefit, and DISCOUNT (n=244) stopped for futility and excess sICH (11 vs 3% among those treated). ORIENTAL-MeVO (China, NIHSS ≥6, ≤24 h) is the only positive trial (mRS 0–2 58.6 vs 46.6%; sICH 4.7 vs 2.2%). SVIN 2026 says EVT may be considered (2b) for distal, codominant or nondominant M2 with a disabling deficit and NIHSS ≥6, and rates disabling proximal and/or dominant M2 2a.",
+    "atAGlance": [
+      {
+        "situation": "Dominant proximal M2, within 6 h",
+        "action": "EVT reasonable: NIHSS ≥6, ASPECTS ≥6, prestroke mRS 0–1",
+        "grade": "AHA 2026 · COR 2a · ais-2026-120"
+      },
+      {
+        "situation": "Nondominant or codominant M2, distal MCA, ACA, PCA",
+        "action": "Routine EVT not recommended",
+        "grade": "AHA 2026 · COR 3: No Benefit · ais-2026-121"
+      },
+      {
+        "situation": "Distal, codominant or nondominant M2 with disabling deficit, NIHSS ≥6",
+        "action": "EVT may be considered",
+        "grade": "SVIN 2026 · COR 2b"
+      }
+    ],
     "recommendations": [
       {
         "text": "In AIS patients with occlusion of the dominant proximal M2 division of the MCA presenting within 6 hours, prestroke mRS 0-1, NIHSS 6 or greater, and ASPECTS 6 or greater, EVT is reasonable to improve functional outcomes, though benefits are uncertain.",
@@ -940,6 +1030,43 @@
       "prehospital"
     ],
     "summary": "Before IVT <185/110 (AHA 2026, COR 1); EVT without IVT: ≤185/110 before the procedure (AHA 2026, 2a); after IVT <180/105 for at least 24 h (COR 1); during and for 24 h after EVT ≤180/105 (AHA 2026, 2a; ESO 2025 update: <180/105), but do not target SBP <140 for 72 h after successful (mTICI 2b–3) anterior-LVO EVT (COR 3: Harm). The ESO 2025 update also advises against SBP <140 in the first 24 h after successful EVT (high certainty): ENCHANTED2/MT (<120) worsened mRS (OR 1.37), OPTIMAL-BP (<140) lowered mRS 0–2 from 54.4 to 39.4%, and Cochrane 2026 (9 RCTs after IVT or EVT; intensive targets <160, mostly <140, vs mostly <180) found probably higher mortality (RR 1.19, 95% CI 1.08–1.32). HOPE (2026, post-guideline; open-label, stopped early, hypothesis-generating) favored reperfusion-guided targets but does not override COR 3: Harm. No reperfusion and <220/120: starting treatment in the first 48–72 h does not help; ≥220/120: benefit uncertain (AHA 2026, 2b; ESO 2025 expert consensus: if lowered, reduce SBP by <15% over 24 h). No routine prehospital lowering (AHA 2026, COR 3: No Benefit; ESO 2025, moderate certainty; INTERACT4 ischemic stroke cOR 1.30).",
+    "atAGlance": [
+      {
+        "situation": "Before IVT",
+        "action": "Below 185/110",
+        "grade": "AHA 2026 · COR 1 · ais-2026-72"
+      },
+      {
+        "situation": "After IVT, first 24 h",
+        "action": "Below 180/105",
+        "grade": "AHA 2026 · COR 1 · ais-2026-74"
+      },
+      {
+        "situation": "EVT planned without IVT",
+        "action": "At or below 185/110 before the procedure",
+        "grade": "AHA 2026 · COR 2a"
+      },
+      {
+        "situation": "During EVT and 24 h after",
+        "action": "At or below 180/105",
+        "grade": "AHA 2026 · COR 2a · ais-2026-76"
+      },
+      {
+        "situation": "After successful anterior-LVO EVT (mTICI 2b–3)",
+        "action": "Do not target SBP below 140 for 72 h",
+        "grade": "AHA 2026 · COR 3: Harm · ais-2026-77"
+      },
+      {
+        "situation": "No IVT or EVT, BP below 220/120",
+        "action": "Starting treatment in the first 48–72 h does not help",
+        "grade": "AHA 2026 · COR 3: No Benefit"
+      },
+      {
+        "situation": "No IVT or EVT, BP 220/120 or higher",
+        "action": "Benefit of lowering uncertain; if lowered, reduce SBP by less than 15% over 24 h",
+        "grade": "AHA 2026 · COR 2b; ESO 2025 consensus"
+      }
+    ],
     "recommendations": [
       {
         "text": "AIS patients with elevated BP who are otherwise eligible for IVT are recommended to have SBP lowered below 185 mmHg and DBP below 110 mmHg before initiating IVT therapy to reduce hemorrhagic complications.",
@@ -1066,6 +1193,43 @@
       "dabigatran"
     ],
     "summary": "Anticoagulant-associated ICH: stop the anticoagulant and reverse it as soon as ICH is diagnosed (AHA 2022, COR 1); antiplatelet-associated ICH: no platelet transfusion unless neurosurgery is planned (NCS/SCCM 2026, conditional; AHA 2022 COR 3: Harm for aspirin). Factor Xa inhibitor: 4F-PCC rather than andexanet (NCS/SCCM 2026, conditional); andexanet (Andexxa) was withdrawn from the US market effective December 22, 2025. Warfarin with INR ≥2.0: 4F-PCC over FFP, then IV vitamin K (COR 1). Dabigatran: idarucizumab (2a). Unfractionated heparin: protamine (2a); LMWH: protamine may partially reverse (2b). On aspirin and going to neurosurgery: platelet transfusion (conditional). No recommendation on desmopressin or on reversal in small ICH.",
+    "atAGlance": [
+      {
+        "situation": "Any anticoagulant",
+        "action": "Stop it and reverse immediately",
+        "grade": "AHA 2022 · COR 1 · ich-2022-26"
+      },
+      {
+        "situation": "Factor Xa inhibitor",
+        "action": "4F-PCC rather than andexanet (andexanet withdrawn from the US market Dec 22, 2025)",
+        "grade": "NCS/SCCM 2026 · Conditional"
+      },
+      {
+        "situation": "Warfarin, INR ≥2.0",
+        "action": "4F-PCC over FFP (30–50 IU/kg; 10 IU/kg if INR 1.3–1.9) plus vitamin K 10 mg IV",
+        "grade": "AHA 2022 · COR 1 · ich-2022-27; ESO/EANS 2025 dose"
+      },
+      {
+        "situation": "Dabigatran",
+        "action": "Idarucizumab 2 × 2.5 g IV",
+        "grade": "AHA 2022 · COR 2a · ich-2022-31"
+      },
+      {
+        "situation": "Antiplatelet, no neurosurgery",
+        "action": "No platelet transfusion",
+        "grade": "NCS/SCCM 2026 · Conditional"
+      },
+      {
+        "situation": "Aspirin, neurosurgery planned",
+        "action": "Platelet transfusion",
+        "grade": "NCS/SCCM 2026 · Conditional"
+      },
+      {
+        "situation": "Unfractionated heparin; LMWH",
+        "action": "Protamine (2a); for LMWH, protamine may partially reverse (2b)",
+        "grade": "AHA 2022"
+      }
+    ],
     "recommendations": [
       {
         "text": "Immediate discontinuation of anticoagulation and rapid reversal are recommended as soon as possible after diagnosis of anticoagulant-associated spontaneous ICH to improve survival.",

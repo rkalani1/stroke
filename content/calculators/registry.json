@@ -475,5 +475,19 @@
     ],
     "scope": "Label dose-table lookup for nonvalvular AF; not a prescription or a treatment selection",
     "limits": "Nonvalvular AF stroke-prevention dose tables only (not VTE, pediatric or perioperative dosing). Enter Cockcroft–Gault CrCl from the Renal calculation tool and serum creatinine. Interaction field: apixaban — combined P-gp and strong CYP3A4 inhibitor; dabigatran — dronedarone or systemic ketoconazole; ignored for rivaroxaban and edoxaban, whose interaction sections still apply. Confirm with the full label and a pharmacist."
+  },
+  {
+    "id": "heidelberg-bleeding",
+    "name": "Heidelberg bleeding classification (sICH)",
+    "category": "Hemorrhage",
+    "fn": "classifyReviewedHeidelberg",
+    "module": "supplementary-calculators-extra",
+    "route": "#/tools/heidelberg-bleeding",
+    "sourceEndpoint": "data/sources.json",
+    "sourceIds": [
+      "heidelberg-bleeding-instrument"
+    ],
+    "scope": "Reviewed instrument score or grade only; no treatment selection or individualized prognosis",
+    "limits": "Classifies a hemorrhage seen after ischemic stroke and reperfusion therapy (ECASS HI1–PH2 equivalents shown) and whether it is symptomatic: NIHSS worse by ≥4 points from the last score before deterioration, or by ≥2 in one category, or leading to intubation, hemicraniectomy, ventricular drain or another major intervention, with no other explanation. Also notes the SITS-MOST sICH definition (PH2 with NIHSS worse by ≥4 within 24 h; Wahlgren et al., Lancet 2007). Trial and registry definitions differ; state which one you use."
   }
 ]

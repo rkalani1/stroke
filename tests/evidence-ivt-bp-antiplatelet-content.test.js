@@ -15,7 +15,7 @@ const urls = record => record.sources.map(source => source.url);
 describe('thrombolysis Evidence cards', () => {
   it('stays inside the structural contract on the review date', () => {
     // Review cutoff moved to 2026-11-14: the evidence-currency passes re-read and re-dated sources on 2026-10-31 and 2026-11-14.
-    expect(validateClinicalReference(data, { now: new Date('2026-12-10T23:59:59Z') })).toEqual([]);
+    expect(validateClinicalReference(data, { now: new Date('2026-12-12T23:59:59Z') })).toEqual([]);
   });
 
   it('separates the AHA 2026 imaging grade from the perfusion-selected IVT treatment grades', () => {

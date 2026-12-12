@@ -23,6 +23,33 @@
       "ECASS III"
     ],
     "summary": "Disabling deficit within 4.5 h of onset or last known well in an otherwise IVT-eligible adult: give IVT as fast as possible — tenecteplase 0.25 mg/kg (max 25 mg) or alteplase 0.9 mg/kg (max 90 mg) (AHA 2026, COR 1); tenecteplase was noninferior in AcT, ATTEST-2, TRACE-2 and ORIGINAL. Do not give IVT for mild non-disabling deficits: PRISMS (stopped early) found no benefit (sICH 3.2 vs 0%) and ARAMIS found DAPT noninferior. LVO: give IVT if eligible and start EVT without waiting for a response. EVT is recommended for ICA/M1 occlusion with NIHSS ≥6 and prestroke mRS 0–1 within 6 h if ASPECTS 3–10, and at 6–24 h if ASPECTS ≥6 or ASPECTS 3–5 with age <80 and no significant mass effect (COR 1), and within 24 h for basilar occlusion with NIHSS ≥10, prestroke mRS 0–1 and pc-ASPECTS ≥6 (COR 1); ASPECTS 0–2 within 6 h (age <80, no significant mass effect) is 2a.",
+    "atAGlance": [
+      {
+        "situation": "Disabling deficit within 4.5 h of onset or LKW",
+        "action": "IVT as fast as possible",
+        "grade": "AHA 2026 · COR 1 · ais-2026-98, -84"
+      },
+      {
+        "situation": "Tenecteplase",
+        "action": "0.25 mg/kg, maximum 25 mg",
+        "grade": "AHA 2026 · COR 1 · ais-2026-98"
+      },
+      {
+        "situation": "Alteplase",
+        "action": "0.9 mg/kg, maximum 90 mg",
+        "grade": "AHA 2026 · COR 1 · ais-2026-98"
+      },
+      {
+        "situation": "Mild non-disabling deficit within 4.5 h",
+        "action": "IVT not recommended (DAPT instead)",
+        "grade": "AHA 2026 · COR 3: No Benefit · ais-2026-91"
+      },
+      {
+        "situation": "Eligible for both IVT and EVT",
+        "action": "Give IVT without waiting for a response or delaying EVT",
+        "grade": "AHA 2026 · COR 1 · ais-2026-113"
+      }
+    ],
     "recommendations": [
       {
         "text": "In adult AIS patients with disabling deficits (regardless of NIHSS score) who are eligible for IVT, faster treatment is recommended as it improves functional outcomes.",
@@ -326,9 +353,40 @@
       "cryoprecipitate",
       "fibrinogen",
       "angioedema",
-      "orolingual"
+      "orolingual",
+      "Heidelberg",
+      "HI1",
+      "PH2",
+      "sICH definition"
     ],
     "summary": "Neurological worsening during or after IVT: stop any running thrombolytic and get an emergent CT. If hemorrhage is suspected or seen, follow the post-lytic ICH protocol: send urgent labs including fibrinogen, and correct the fibrinolytic coagulopathy early — the mainstay of treatment, though based on expert opinion (AHA 2017). Angioedema occurred in about 1% (6 patients per arm) with tenecteplase or alteplase in ATTEST-2; assess the airway first. Teams must be ready to treat bleeding and angioedema (AHA 2026, COR 1).",
+    "atAGlance": [
+      {
+        "situation": "Worsening during or after IVT",
+        "action": "Stop any running thrombolytic; emergent CT",
+        "grade": "Summary (AHA 2017 expert opinion)"
+      },
+      {
+        "situation": "Hemorrhage suspected or seen",
+        "action": "Urgent labs including fibrinogen; correct the fibrinolytic coagulopathy early",
+        "grade": "Summary (AHA 2017 expert opinion)"
+      },
+      {
+        "situation": "Angioedema",
+        "action": "Airway first; about 1% with tenecteplase or alteplase (ATTEST-2)",
+        "grade": "Summary"
+      },
+      {
+        "situation": "Every IVT",
+        "action": "Team prepared to treat bleeding and angioedema",
+        "grade": "AHA 2026 · COR 1 · ais-2026-86"
+      },
+      {
+        "situation": "Classifying a hemorrhage after IVT or EVT",
+        "action": "Heidelberg classes 1a–3d; symptomatic if NIHSS worse by ≥4 (or ≥2 in one item) or a major intervention, with no other cause. See the Calculators worksheet",
+        "grade": "von Kummer 2015, Stroke"
+      }
+    ],
     "recommendations": [
       {
         "text": "Healthcare professionals are recommended to be prepared to treat potential emergent adverse effects of IVT, including bleeding complications and angioedema (which may cause partial airway obstruction), to reduce poor clinical outcomes.",
@@ -566,6 +624,33 @@
       "DNAR"
     ],
     "summary": "Run the care bundle in the first hours (INTERACT3: better 6-month mRS, cOR 0.86): SBP <140 started early and reached within 1 h (stop lowering at 130); glucose 6.1–7.8 mmol/L (≈110–140 mg/dL; 7.8–10.0 mmol/L ≈140–180 mg/dL with diabetes); temperature ≤37.5 °C; INR <1.5 after warfarin. Do not acutely lower SBP below 130 in mild-to-moderate ICH presenting with SBP >150 (AHA 2022, harm; ATACH-2 at 110–139 gave no benefit and more renal adverse events, 9.0 vs 4.0%). Reverse anticoagulation immediately (see the reversal card). Severity scores frame discussion but must not alone limit care; defer new DNAR orders until at least the second full day.",
+    "atAGlance": [
+      {
+        "situation": "SBP 150–220 (mild to moderate ICH)",
+        "action": "Target 140, keeping 130–150",
+        "grade": "AHA 2022 · COR 2b · ich-2022-23"
+      },
+      {
+        "situation": "BP timing",
+        "action": "Start within 2 h of onset; reach the target within 1 h",
+        "grade": "AHA 2022 · COR 2a · ich-2022-22"
+      },
+      {
+        "situation": "BP floor",
+        "action": "Avoid acute lowering below SBP 130",
+        "grade": "AHA 2022 · COR 3: Harm · ich-2022-25"
+      },
+      {
+        "situation": "Care bundle (INTERACT3)",
+        "action": "Glucose about 110–140 mg/dL (140–180 with diabetes); temperature ≤37.5 °C; INR below 1.5 after warfarin",
+        "grade": "ESO/EANS 2025 · Weak"
+      },
+      {
+        "situation": "Limits on care",
+        "action": "No new DNAR or withdrawal until at least the second full day",
+        "grade": "AHA 2022 · COR 2a · ich-2022-95"
+      }
+    ],
     "recommendations": [
       {
         "text": "Initiating acute BP treatment within 2 hours of ICH onset and reaching the target within 1 hour can be beneficial to reduce hemorrhage expansion risk and improve functional outcome.",

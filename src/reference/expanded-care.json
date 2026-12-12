@@ -1217,9 +1217,30 @@
       "quality improvement",
       "staffing",
       "program development",
-      "rehabilitation standards"
+      "rehabilitation standards",
+      "door-to-needle",
+      "door-to-device",
+      "DTN",
+      "Target: Stroke"
     ],
-    "summary": "Match staffing and expertise to the services the program promises, and measure processes and outcomes with named responsibility; certification alone does not establish capability (AHA program guidance). In a cluster RCT at 77 hospitals in China (21,603 patients with acute ischemic stroke), an AI-assisted clinical decision support system improved adherence to performance measures and lowered 3-month new vascular events (2.9 vs 3.9%; adjusted HR 0.74, 95% CI 0.58–0.93), without a difference in disability or mortality (GOLDEN BRIDGE II).",
+    "summary": "Match staffing and expertise to the services the program promises, and measure processes and outcomes with named responsibility; certification alone does not establish capability (AHA program guidance). In a cluster RCT at 77 hospitals in China (21,603 patients with acute ischemic stroke), an AI-assisted clinical decision support system improved adherence to performance measures and lowered 3-month new vascular events (2.9 vs 3.9%; adjusted HR 0.74, 95% CI 0.58–0.93), without a difference in disability or mortality (GOLDEN BRIDGE II). AHA Target: Stroke Phase III goals: door-to-needle ≤60 min in ≥85%, ≤45 min in ≥75% and ≤30 min in ≥50% of patients treated with IV thrombolysis; door-to-device ≤90 min for direct arrivals and ≤60 min for transfers in ≥50% of patients treated with thrombectomy.",
+    "atAGlance": [
+      {
+        "situation": "Door-to-needle (IV thrombolysis)",
+        "action": "≤60 min in ≥85%, ≤45 min in ≥75%, ≤30 min in ≥50% of treated patients",
+        "grade": "AHA Target: Stroke Phase III goal"
+      },
+      {
+        "situation": "Door-to-device, direct arrival",
+        "action": "≤90 min in ≥50% of patients treated with thrombectomy",
+        "grade": "AHA Target: Stroke Phase III goal"
+      },
+      {
+        "situation": "Door-to-device, transfer",
+        "action": "≤60 min in ≥50% of patients treated with thrombectomy",
+        "grade": "AHA Target: Stroke Phase III goal"
+      }
+    ],
     "consider": [
       "Do staffing, expertise and operating arrangements match the services the program promises?",
       "Are processes and outcomes measured with clear responsibility for improvement?",
@@ -1242,6 +1263,14 @@
         "type": "Clinical policy",
         "checkedAt": "2026-10-21",
         "access": "Primary abstract checked; full recommendation tables not reviewed."
+      },
+      {
+        "title": "Target: Stroke Phase III (American Heart Association)",
+        "url": "https://www.heart.org/en/professional/quality-improvement/target-stroke/introducing-target-stroke-phase-iii",
+        "year": 2019,
+        "type": "Clinical policy",
+        "checkedAt": "2026-12-12",
+        "access": "Program goals checked against the AHA page and a peer-reviewed summary of the phase goals."
       }
     ],
     "related": []

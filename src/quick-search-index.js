@@ -8,7 +8,13 @@ import { STOPWORDS, normalizeSearch as normalize, hasTerm, wordStart } from './r
 // The Evidence normalizer and alias table (afib, rt-PA, DOAC, LVO, ABC/2…), so both searches agree.
 const compact = value => normalize(value).replace(/ /g, '');
 
-const TERM_SYNONYMS = { alteplase: ['thrombolysis'], tenecteplase: ['thrombolysis'] };
+// Bedside wording → the terms the records use. A synonym-only match ranks below every literal match.
+const TERM_SYNONYMS = {
+  alteplase: ['thrombolysis'], tenecteplase: ['thrombolysis'], tpa: ['alteplase', 'thrombolysis'], tnk: ['tenecteplase'],
+  lkw: ['last known well', 'onset', 'wake'], febrile: ['fever', 'temperature'], fever: ['temperature'], pyrexia: ['fever'],
+  hypotension: ['hypovolemia', 'vasopressor'], wakeup: ['wake'], bleed: ['hemorrhage'], haemorrhage: ['hemorrhage'],
+  sich: ['symptomatic intracranial hemorrhage', 'post lytic', 'heidelberg']
+};
 
 export const SEARCH_GROUPS = ['Go to', 'Protocols', 'Calculators', 'Evidence', 'Studies', 'Trials', 'External'];
 const NAVIGATION_GROUPS = SEARCH_GROUPS.slice(0, 3);
@@ -114,6 +120,8 @@ export function searchIndex(index, query, limit = 40) {
     if (record._title === phrase || record._titleCompact === phraseCompact) { score += 20; exact = true; }
     else if (record._title.startsWith(phrase)) score += 8;
     if (NAVIGATION_GROUPS.includes(record.group)) score += 1;
+    // A topic answers the question; on an equal match it comes before a study card that names the same term.
+    if (record.group === 'Evidence') score += 1;
     // Named: the title is the query or begins with it as whole words ("DIRECT-MT", "CT perfusion").
     // Phrase: the title or keywords hold the query's words in order, filler words aside.
     scored.push([score + (exact ? 100 : 0) - (viaSynonym ? 50 : 0), { ...record, exact, named: record._titleCompact === phraseCompact || `${record._title} `.startsWith(`${phrase} `), phrase: [record._title, record._keys].some(text => ` ${text} `.includes(wording)) }]);
