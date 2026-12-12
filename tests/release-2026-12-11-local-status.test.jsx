@@ -54,8 +54,9 @@ describe('local study-team status (2026-12-11)', () => {
     expect(markdown).toContain('Local activation pending.');
   });
 
-  it('names the site imaging studies that have no stored profile yet', () => {
-    expect(UNPROFILED_NOTE).toBe('Not yet profiled here: the MOCHA, NEXUS and Subtypes ischemic stroke imaging studies and other local imaging studies. Ask the stroke research coordinator about these.');
+  it('points to the local imaging studies listed in Database', () => {
+    // 7.14.3: the four local imaging studies are now listed at the end of Database.
+    expect(UNPROFILED_NOTE).toBe('Local imaging studies with no registry record (ESUS imaging study, MOCHA, NEXUS and Subtypes) are listed at the end of Database; they are not screened. Ask the stroke research coordinator about other local imaging studies.');
     expect(renderToStaticMarkup(<Trials />)).toContain(UNPROFILED_NOTE);
     expect(screenerTrials.some(t => /MOCHA|NEXUS/.test(t.acronym))).toBe(false);
   });

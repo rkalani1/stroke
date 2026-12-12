@@ -2,8 +2,8 @@
   "_meta": {
     "endpoint": "trials",
     "schemaVersion": "2.0.0",
-    "appVersion": "7.14.2",
-    "checksum": "sha256:048df7cc597537ac228bb39e6f93cb99",
+    "appVersion": "7.14.3",
+    "checksum": "sha256:10e769d1b0587acba786a4408a32d432",
     "count": 24,
     "source": "Trial screener and table summaries with per-profile registry check dates",
     "license": "Synthetic educational reference content for qualified review. No warranty.",
@@ -289,10 +289,11 @@
         "sourceGaps": [
           "First-pass ClinicalTrials.gov summary: not all registry criteria, protocol details, local activation requirements, or consent rules are encoded in this screening summary.",
           "Assessment of pre-stroke disability during hospitalization and investigator determination that disability is not temporary are not encoded in this screening summary.",
-          "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-11-30 (recorded 2026-12-10). Eligibility re-read 2026-12-10, unchanged. This is the overall study status; local site activation, recruitment availability, and consent requirements have not been verified."
+          "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-11-30 (recorded 2026-12-10). Eligibility re-read 2026-12-10, unchanged. This is the overall study status; local site activation, recruitment availability, and consent requirements have not been verified.",
+          "Local study-team note 2026-05-26: presentation must be within 24 h of onset, but enrollment can occur up to 5 days after presentation (not an acute-only study). The screen allows up to 6 days from LKW; confirm exact enrollment timing with the study team."
         ],
         "timeCategory": "acute_subacute",
-        "enrollmentWindowText": "Presentation ≤ 24 hours",
+        "enrollmentWindowText": "Presentation ≤ 24 hours; enroll ≤ 5 days after presentation",
         "externalMetadata": {
           "nct": "NCT05911568",
           "registryUrl": "https://clinicaltrials.gov/study/NCT05911568",
@@ -372,9 +373,9 @@
             {
               "field": "onsetDays",
               "operator": "<=",
-              "value": 30,
-              "error": "Beyond the app's 30-day inpatient screening window (registry requires presentation ≤ 24 h of last known well and in-hospital assessment; confirm enrollment timing with the study team)",
-              "matchedLabel": "Within the inpatient screening window; presentation ≤ 24 h of LKW is checked separately"
+              "value": 6,
+              "error": "Beyond the enrollment window: presentation within 24 h of LKW, then enrollment within 5 days of presentation (local study team)",
+              "matchedLabel": "Within the enrollment window (presentation ≤ 24 h of LKW, then ≤ 5 days to enroll); presentation timing is checked separately"
             },
             {
               "field": "presentedWithin24h",
@@ -1245,7 +1246,8 @@
         "sourceGaps": [
           "First-pass ClinicalTrials.gov summary: not all registry criteria, protocol details, local activation requirements, or consent rules are encoded in this screening summary.",
           "CT.gov requires SAFE score <=8 within 48-96 hours, Day 90 in-person availability, and MRI/TMS contraindication screening not fully encoded here. The co-enrollment, major-comorbidity and 90-day-survival exclusions are listed for confirmation, not modeled.",
-          "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-08-20 (recorded 2026-12-10). This is the overall study status; local site activation, recruitment availability, and consent requirements have not been verified."
+          "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-08-20 (recorded 2026-12-10). This is the overall study status; local site activation, recruitment availability, and consent requirements have not been verified.",
+          "Local study-team note 2025-12-22: not recruited at every local campus because of equipment and timing; confirm the campus with the study team."
         ],
         "timeCategory": "acute_subacute",
         "enrollmentWindowText": "24–96 hours",
@@ -2595,7 +2597,8 @@
             "sourceGaps": [
               "First-pass ClinicalTrials.gov summary: not all registry criteria, protocol details, local activation requirements, or consent rules are encoded in this screening summary.",
               "CT.gov requires SAFE score <=8 within 48-96 hours, Day 90 in-person availability, and MRI/TMS contraindication screening not fully encoded here. The co-enrollment, major-comorbidity and 90-day-survival exclusions are listed for confirmation, not modeled.",
-              "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-08-20 (recorded 2026-12-10). This is the overall study status; local site activation, recruitment availability, and consent requirements have not been verified."
+              "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-08-20 (recorded 2026-12-10). This is the overall study status; local site activation, recruitment availability, and consent requirements have not been verified.",
+              "Local study-team note 2025-12-22: not recruited at every local campus because of equipment and timing; confirm the campus with the study team."
             ]
           },
           {
@@ -2627,7 +2630,8 @@
             "sourceGaps": [
               "First-pass ClinicalTrials.gov summary: not all registry criteria, protocol details, local activation requirements, or consent rules are encoded in this screening summary.",
               "Assessment of pre-stroke disability during hospitalization and investigator determination that disability is not temporary are not encoded in this screening summary.",
-              "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-11-30 (recorded 2026-12-10). Eligibility re-read 2026-12-10, unchanged. This is the overall study status; local site activation, recruitment availability, and consent requirements have not been verified."
+              "Registry status rechecked 2026-12-10: RECRUITING; last update posted 2026-11-30 (recorded 2026-12-10). Eligibility re-read 2026-12-10, unchanged. This is the overall study status; local site activation, recruitment availability, and consent requirements have not been verified.",
+              "Local study-team note 2026-05-26: presentation must be within 24 h of onset, but enrollment can occur up to 5 days after presentation (not an acute-only study). The screen allows up to 6 days from LKW; confirm exact enrollment timing with the study team."
             ]
           },
           {

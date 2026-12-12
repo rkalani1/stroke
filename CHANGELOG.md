@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## v7.14.3 — 2026-12-11 — Local imaging studies and two criteria fixes
+
+Brings the Trials tab in line with the local study team's lists (2026-05-13 summary, 2026-05-26 review, 2025-12-22 note, 2026-12-11 update). Protocols unchanged.
+
+- **Local studies without a registry record:** Database now ends with reference cards for the ESUS imaging study, MOCHA, NEXUS and Subtypes. ESUS and MOCHA carry the study team's criteria; NEXUS and Subtypes say criteria are not yet provided. They are not screened and not counted as profiles, and they name no investigators, sites or contacts.
+- **Pointers:** the page note and the ischemic screener name these studies and point to Database.
+- **TESTED:** enrollment can occur up to 5 days after presentation (presentation still within 24 h of LKW). The screen now allows up to 6 days from LKW instead of 30, and the window reads "Presentation ≤ 24 hours; enroll ≤ 5 days after presentation".
+- **VERIFY:** notes that it is not recruited at every local campus; confirm the campus with the study team.
+
 ## v7.14.2 — 2026-12-11 — Local study status on the Trials tab
 
 Reflects a local study-team review of the Trials tab (2026-12-11). Registry statuses are unchanged; a dated local status is now shown alongside them, always labelled "locally". Protocols unchanged.
