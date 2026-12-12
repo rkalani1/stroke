@@ -3722,5 +3722,111 @@
       }
     ],
     "relatedTopic": "af-prevention"
+  },
+  {
+    "id": "ia-cooled-saline-2026",
+    "title": "Intra-arterial cooled saline during EVT (26-center trial, China)",
+    "headline": "mRS 0–2 54.7 vs 39.8% (adjusted RR 1.36); sICH 7.0 vs 9.0%",
+    "year": 2026,
+    "settings": [
+      "on-call",
+      "hospital"
+    ],
+    "keywords": [
+      "EVT",
+      "thrombectomy",
+      "intra-arterial cooling",
+      "cold saline",
+      "hypothermia",
+      "neuroprotection",
+      "cytoprotection",
+      "adjunct"
+    ],
+    "question": "Does intra-arterial 4 °C saline given during EVT improve 90-day function in anterior-circulation LVO?",
+    "population": "262 adults aged 18–85 at 26 centers in China with intracranial ICA or M1 occlusion within 24 h of onset and NIHSS ≥6 (mean NIHSS 15), randomized January–June 2025.",
+    "comparison": "Intra-arterial 4 °C saline, 350 mL (50 mL before and 300 mL after EVT), versus room-temperature (22–25 °C) saline given the same way.",
+    "result": "90-day mRS 0–2: 54.7% versus 39.8% (difference 14.8 percentage points, 95% CI 2.7–26.4; adjusted RR 1.36, 95% CI 1.05–1.76). mRS 0–1 38.3% versus 26.3%. Symptomatic ICH 7.0% versus 9.0%; death 13.3% versus 18.0%; pneumonia 42.6% versus 37.6%.",
+    "limits": "Open-label with blinded outcome assessment; single country. The authors call for independent confirmation. FOCUS, published the same day, found no benefit with a different cooling protocol. Postdates AHA/ASA 2026; not a graded recommendation.",
+    "sources": [
+      {
+        "title": "Intra-Arterial Cooled Saline During Endovascular Thrombectomy for Acute Ischemic Stroke: A Randomized Clinical Trial (JAMA, published online 2026-12-11)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43170720/",
+        "year": 2026,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-12",
+        "access": "PubMed abstract read 2026-12-12; JAMA full text not reviewed."
+      }
+    ],
+    "relatedTopic": "research-adjuncts"
+  },
+  {
+    "id": "focus-ia-cooling",
+    "title": "FOCUS — selective intra-arterial cooling with EVT",
+    "headline": "90-day mRS shift not significant (adjusted cOR 1.16, 95% CI 0.75–1.79)",
+    "year": 2026,
+    "settings": [
+      "on-call",
+      "hospital"
+    ],
+    "keywords": [
+      "EVT",
+      "thrombectomy",
+      "intra-arterial cooling",
+      "cold saline",
+      "hypothermia",
+      "neuroprotection",
+      "cytoprotection",
+      "adjunct",
+      "FOCUS"
+    ],
+    "question": "Does selective intra-arterial cold saline during EVT improve the 90-day mRS distribution?",
+    "population": "258 adults aged 18–80 at 12 comprehensive stroke centers in China with intracranial ICA or M1 occlusion, NIHSS 6–25 and EVT started within 24 h of last known well.",
+    "comparison": "Intra-arterial 4 °C saline, 490 mL in 3 phases during EVT, versus EVT alone; usual medical care in both.",
+    "result": "Median 90-day mRS 2 versus 3 (adjusted common OR 1.16, 95% CI 0.75–1.79; P = .51). Symptomatic ICH 3.1% versus 6.2%; any ICH 26.9% versus 45.3%; procedure-related complications 8.5% versus 4.7%.",
+    "limits": "Assessor-blinded, single country; no saline control in the comparator. Same name as the FOCUS fluoxetine trial (unrelated). Conflicts with a 262-patient cooled-saline trial published the same day.",
+    "sources": [
+      {
+        "title": "FOCUS — Selective Intra-Arterial Cooling With Endovascular Thrombectomy for Acute Ischemic Stroke: The FOCUS Randomized Clinical Trial (JAMA, published online 2026-12-11)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43170719/",
+        "year": 2026,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-12",
+        "access": "PubMed abstract read 2026-12-12; JAMA full text not reviewed. Registry NCT06485427."
+      }
+    ],
+    "relatedTopic": "research-adjuncts"
+  },
+  {
+    "id": "otemacs",
+    "title": "OTEMACS — early MMA embolization after standard treatment for chronic subdural hematoma",
+    "headline": "90-day composite 32.7 vs 49.0%; reoperation 7.3 vs 18.3% (stopped early)",
+    "year": 2026,
+    "settings": [
+      "hospital"
+    ],
+    "keywords": [
+      "chronic subdural hematoma",
+      "middle meningeal artery embolization",
+      "MMA",
+      "reoperation",
+      "Onyx",
+      "OTEMACS"
+    ],
+    "question": "Does early adjunctive MMA embolization reduce recurrence after standard treatment of symptomatic chronic subdural hematoma?",
+    "population": "247 adults with symptomatic chronic subdural hematoma at 6 hospitals in France (2021–2025); 214 in the modified intention-to-treat analysis.",
+    "comparison": "Standard treatment plus MMA embolization with Onyx (within 5 days of surgery when surgery was done) versus standard treatment alone.",
+    "result": "90-day composite of reoperation or surgical rescue, residual hematoma >10 mm or death: 32.7% versus 49.0% (risk difference −16.3 points, 95% CI −29.3 to −3.3; nominal P = .015). Reoperation 7.3% versus 18.3%. Death 4.5% versus 3.8%; no embolization-related deaths or ischemic strokes.",
+    "limits": "Open-label; stopped early on DSMB advice without crossing the efficacy boundary, and the primary analysis excluded patients without an assessable outcome, so the P value is not confirmatory and benefit may be overestimated (authors). Industry co-funded.",
+    "sources": [
+      {
+        "title": "OTEMACS — Early middle meningeal artery embolisation plus standard treatment versus standard treatment alone for chronic subdural haematoma in France (Lancet Neurol 2026)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43051187/",
+        "year": 2026,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-12",
+        "access": "PubMed abstract read 2026-12-12; full text not reviewed."
+      }
+    ],
+    "relatedTopic": "chronic-subdural-hematoma"
   }
 ]
