@@ -52,7 +52,7 @@ export default function Trials({ sub = 'screener', onNavigate, active = true, en
     <header className="workspace-heading"><h1 id="trials-title">Trials</h1><span className="text-sm text-mute">{RECRUITING} marked recruiting · {screenerTrials.length} study profiles</span></header>
     <p className="workspace-help">{pageCaveat(now)} Screening does not determine treatment eligibility.</p>
     {/* Folded so the Screener starts higher on a phone; the summary still names what is inside. */}
-    <details className="trials-unprofiled" data-unprofiled-studies><summary>Local imaging studies not screened ({localStudies.length})</summary><p className="workspace-help">{UNPROFILED_NOTE}</p></details>
+    <details className="trials-unprofiled" data-unprofiled-studies><summary>Local imaging studies not screened ({localStudies.length})</summary><p className="workspace-help">{UNPROFILED_NOTE}</p><ul className="workspace-help list-disc pl-5" data-local-study-hints>{localStudies.map(study => <li key={study.id}><strong>{study.name}</strong> (recruiting locally as of {study.checkDate}): {study.screenerHint}</li>)}</ul></details>
     <div role="tablist" aria-label="Trials sub-view" onKeyDown={moveTab} className="grid grid-cols-3 gap-1 rounded-lg border border-line bg-paper-2 p-1">
       {VIEWS.map(([id, label]) => <button key={id} type="button" id={`trials-${id}-tab`} role="tab" tabIndex={view === id ? 0 : -1} aria-selected={view === id} aria-controls={`trials-${id}-panel`} className={`min-h-[44px] rounded-md px-2 sm:px-4 text-sm font-semibold ${view === id ? 'bg-card text-ink shadow-card' : 'text-mute hover:text-ink-2'}`} onClick={() => navigate(id)}>{label}</button>)}
     </div>

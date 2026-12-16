@@ -2,7 +2,7 @@
   "_meta": {
     "endpoint": "trials",
     "schemaVersion": "2.0.0",
-    "appVersion": "7.15.2",
+    "appVersion": "7.15.3",
     "checksum": "sha256:69ae8ca3c82527eec74b85516ca8dec6",
     "count": 24,
     "source": "Trial screener and table summaries with per-profile registry check dates",

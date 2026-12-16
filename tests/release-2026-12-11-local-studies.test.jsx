@@ -15,23 +15,12 @@ const trial = acronym => screenerTrials.find(t => t.acronym === acronym);
 const IDENTIFIERS = /@|\(\d{3}\)|\d{3}[-.\s]\d{4}|local pi|principal investigator|who to call/i;
 
 describe('local studies without a registry record', () => {
-  it('lists the ESUS imaging study, MOCHA, NEXUS and Subtypes, each with a dated status', () => {
-    expect(localStudies.map(s => s.name)).toEqual(['ESUS imaging study', 'MOCHA', 'NEXUS', 'Subtypes']);
-    expect(localStudyNames(localStudies)).toBe('ESUS imaging study, MOCHA, NEXUS and Subtypes');
+  it('lists the local studies, each with a dated status (superseded by the 2026-12-15 list; see release-2026-12-15-local-studies)', () => {
+    expect(localStudies.map(s => s.name)).toEqual(['ESUS Subtypes', 'MOCHA', 'NEXUS', 'MYELIN']);
     for (const s of localStudies) {
       expect(s.statusLabel, s.id).toMatch(/local study team.*20\d\d-\d\d-\d\d/);
-      expect(s.checkDate, s.id).toMatch(/^2026-(05-13|12-11)$/);
       expect(s.classification).toBe('ischemic');
     }
-  });
-
-  it('carries the study team criteria for ESUS and MOCHA and says criteria are pending for NEXUS and Subtypes', () => {
-    const [esus, mocha, nexus, subtypes] = localStudies;
-    expect(esus.window).toBe('Scan within 6 months of stroke onset');
-    expect(esus.exclusion).toEqual(['Age under 35', 'eGFR under 35', 'Contraindication to MRI with gadolinium contrast', 'Surgery within 30 days before stroke onset']);
-    expect(mocha.window).toBe('Scan within 4 months of stroke onset');
-    expect(mocha.exclusion).toContain('History of bilateral carotid revascularization');
-    for (const s of [nexus, subtypes]) expect([s.inclusion, s.exclusion, s.statusLabel]).toEqual([[], [], 'Active per local study team (2026-12-11); criteria not yet provided']);
   });
 
   it('stays institution-clean: no investigator or contact details', () => {
@@ -41,7 +30,7 @@ describe('local studies without a registry record', () => {
 
   it('renders in Database after the registry profiles, outside the profile counts and the screener', () => {
     const html = renderToStaticMarkup(<Trials sub="database" onNavigate={() => {}} />);
-    expect(html).toContain('Local studies without a registry record (4)');
+    expect(html).toContain(`Local studies without a registry record (${localStudies.length})`);
     expect(html.indexOf('data-local-studies')).toBeGreaterThan(html.indexOf('trials-database-panel'));
     expect(html).toContain(`${screenerTrials.length} study profiles`);
     const names = localStudies.map(s => s.name);

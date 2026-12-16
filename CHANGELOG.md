@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## v7.15.3 — 2026-12-16 — Local imaging studies from the study team's 2026-12-15 list
+
+Brings the local studies in Database in line with the study team's list of 2026-12-15: four prospective, single-site, investigator-initiated observational imaging studies, all recruiting, none registered on ClinicalTrials.gov (a registry search found none). The Protocols tab is unchanged.
+
+- **ESUS Subtypes:** the "ESUS imaging study" and "Subtypes" cards described the same study and are now one card, with the current criteria: ischemic stroke, age over 35, clinical acute stroke MRI with vessel wall imaging completed, one cardiac MRI within 4 months; the exclusions now include prior intracranial or bilateral carotid surgery or stenting, eGFR below 30, recent cardiac surgery and prior left-heart ablation (the May list's 6-month window and eGFR 35 are superseded).
+- **MOCHA:** ESUS, age over 35; now excludes large-artery stenosis over 49%, AF or another cardiac source, prior intracranial stenting, eGFR below 30 and pregnancy (the May list's bilateral carotid item belongs to ESUS Subtypes). Purpose and target enrollment added.
+- **NEXUS:** criteria now provided: ESUS, age over 35, cardiac MRI within 6 months; excludes stenosis over 49% and AF or another cardiac source.
+- **MYELIN (new):** macromolecular proton fraction MRI of demyelination and remyelination after ischemic stroke; four non-contrast MRIs over 6 months; arm weakness (NIHSS Motor Arm ≥ 1) or aphasia (Best Language ≥ 1), enrolled within 5 days of inpatient rehabilitation admission or 2 days before discharge to a skilled nursing facility or home.
+- **Cards:** each card now shows the design, study visits, window and target enrollment.
+- **Key gates:** the folded local-studies note on the Trials page and the ischemic screener now give a one-line gate per study; the studies are still not screened and not counted as profiles. Cards stay institution-clean (no investigators, contacts or order codes).
+
 ## v7.15.2 — 2026-12-12 — Multi-agent accuracy review
 
 Parallel reviewers checked every study card, topic card, calculator, the trial screener and the guideline library against primary sources (PubMed, ClinicalTrials.gov, FDA labels, guideline full texts); each finding was re-checked against its source before any change. The Protocols tab, and content that renders inside it, is unchanged.
