@@ -56,8 +56,8 @@ describe('local study-team status (2026-12-11)', () => {
 
   it('points to the local imaging studies listed in Database', () => {
     // 7.14.3: the four local imaging studies are now listed at the end of Database.
-    expect(UNPROFILED_NOTE).toBe('Local imaging studies with no registry record (ESUS imaging study, MOCHA, NEXUS and Subtypes) are listed at the end of Database; they are not screened. Ask the stroke research coordinator about other local imaging studies.');
+    expect(UNPROFILED_NOTE).toBe('Local imaging studies with no registry record (ESUS Subtypes, MOCHA, NEXUS and MYELIN) are listed at the end of Database; they are not screened. Ask the stroke research coordinator about other local imaging studies.');
     expect(renderToStaticMarkup(<Trials />)).toContain(UNPROFILED_NOTE);
-    expect(screenerTrials.some(t => /MOCHA|NEXUS/.test(t.acronym))).toBe(false);
+    expect(screenerTrials.some(t => /MOCHA|NEXUS|MYELIN/.test(t.acronym))).toBe(false);
   });
 });

@@ -1,24 +1,33 @@
 [
   {
-    "id": "esus-imaging",
-    "name": "ESUS imaging study",
+    "id": "esus-subtypes",
+    "name": "ESUS Subtypes",
     "fullName": "Qualitative model-based ESUS reclassification using cardiac and cerebral vessel wall MRI",
     "classification": "ischemic",
     "kind": "Imaging study",
-    "summary": "Cardiac and cerebral vessel wall MRI used to reclassify embolic stroke of undetermined source (ESUS) as cardioembolic or large-artery atherosclerosis.",
-    "window": "Scan within 6 months of stroke onset",
+    "design": "Prospective observational imaging study; single site, investigator-initiated",
+    "summary": "Among patients whose ischemic stroke is classified as ESUS after the usual work-up, new risk markers from intracranial vessel wall MRI and cardiac MRI are tested for reclassifying a subset as large-artery atherosclerosis or cardioembolic.",
+    "schedule": "One complete cardiac MRI",
+    "window": "Cardiac MRI within 4 months of the stroke",
+    "enrollmentTarget": "480",
+    "screenerHint": "ischemic stroke, age over 35, clinical stroke MRI with vessel wall imaging done; cardiac MRI within 4 months",
     "inclusion": [
-      "Acute ischemic stroke of ESUS, cardioembolic or large-artery atherosclerosis etiology",
-      "Able to have the study MRI within 6 months of stroke onset"
+      "Ischemic stroke",
+      "Clinical acute stroke brain MRI with vessel wall imaging, without and with contrast, completed",
+      "Age over 35"
     ],
     "exclusion": [
-      "Age under 35",
-      "eGFR under 35",
-      "Contraindication to MRI with gadolinium contrast",
-      "Surgery within 30 days before stroke onset"
+      "Prior bilateral carotid surgery or stenting",
+      "Prior intracranial arterial surgery or stenting",
+      "Contraindication to MRI (for example an implanted pacemaker or defibrillator)",
+      "eGFR below 30 mL/min/1.73 m²",
+      "Contraindication to gadolinium contrast, such as prior allergy",
+      "Pregnancy",
+      "Cardiac surgery, including surgical or percutaneous valve replacement, within the preceding month",
+      "Prior ablation in the left atrium or left ventricle"
     ],
-    "statusLabel": "Enrolling per local study team list (2026-05-13); not reconfirmed since",
-    "checkDate": "2026-05-13"
+    "statusLabel": "Recruiting per local study team (2026-12-15)",
+    "checkDate": "2026-12-15"
   },
   {
     "id": "mocha",
@@ -26,20 +35,27 @@
     "fullName": "Automated Intracranial Vessel Wall Analysis Pipeline for Multi-contrast Multi-platform Applications",
     "classification": "ischemic",
     "kind": "Imaging study",
-    "summary": "Intracranial vessel wall MRI combined with clinical findings to identify the etiology of embolic stroke of undetermined source (ESUS).",
-    "window": "Scan within 4 months of stroke onset",
+    "design": "Prospective observational imaging study; single site, investigator-initiated",
+    "summary": "Develops, validates and tests an AI-assisted pipeline for multi-planar, multi-contrast intracranial vessel wall MRI analysis (AI-MOCHA), to improve diagnosis of intracranial atherosclerotic disease and allow serial studies of its progression.",
+    "schedule": "One brain MRI with intracranial vessel wall imaging",
+    "window": "Single study MRI (the 2026-05-13 list gave within 4 months of stroke onset)",
+    "enrollmentTarget": "120 (60 on each of two MRI vendor platforms)",
+    "screenerHint": "ESUS, age over 35, no stenosis over 49% and no AF or other cardiac source",
     "inclusion": [
-      "Acute ischemic stroke of ESUS etiology",
-      "Able to have the study MRI within 4 months of stroke onset"
+      "Ischemic stroke of ESUS etiology",
+      "Age over 35"
     ],
     "exclusion": [
-      "Age under 35",
-      "eGFR under 35",
-      "Contraindication to MRI with gadolinium contrast",
-      "History of bilateral carotid revascularization"
+      "Large-artery atherosclerotic stenosis over 49%",
+      "Atrial fibrillation or another possible cardiac source of stroke",
+      "Prior intracranial arterial surgery or stenting",
+      "Contraindication to MRI (for example an implanted pacemaker or defibrillator)",
+      "eGFR below 30 mL/min/1.73 m²",
+      "Contraindication to gadolinium contrast, such as prior allergy",
+      "Pregnancy"
     ],
-    "statusLabel": "Active per local study team (2026-12-11); criteria from the 2026-05-13 list",
-    "checkDate": "2026-12-11"
+    "statusLabel": "Recruiting per local study team (2026-12-15)",
+    "checkDate": "2026-12-15"
   },
   {
     "id": "nexus",
@@ -47,24 +63,54 @@
     "fullName": "",
     "classification": "ischemic",
     "kind": "Imaging study",
-    "summary": "Ischemic stroke imaging study. Criteria have not been provided by the local study team yet.",
-    "window": "",
-    "inclusion": [],
-    "exclusion": [],
-    "statusLabel": "Active per local study team (2026-12-11); criteria not yet provided",
-    "checkDate": "2026-12-11"
+    "design": "Prospective observational imaging study; single site, investigator-initiated",
+    "summary": "Cardiac MRI after embolic stroke of undetermined source (ESUS).",
+    "schedule": "One complete cardiac MRI",
+    "window": "Cardiac MRI within 6 months of the stroke",
+    "enrollmentTarget": "",
+    "screenerHint": "ESUS, age over 35, no stenosis over 49% and no AF or other cardiac source; cardiac MRI within 6 months",
+    "inclusion": [
+      "Ischemic stroke of ESUS etiology",
+      "Age over 35"
+    ],
+    "exclusion": [
+      "Large-artery atherosclerotic stenosis over 49%",
+      "Atrial fibrillation or another possible cardiac source of stroke"
+    ],
+    "statusLabel": "Recruiting per local study team (2026-12-15)",
+    "checkDate": "2026-12-15"
   },
   {
-    "id": "subtypes",
-    "name": "Subtypes",
-    "fullName": "",
+    "id": "myelin",
+    "name": "MYELIN",
+    "fullName": "Quantitative clinical imaging of demyelination and remyelination in ischemic stroke",
     "classification": "ischemic",
-    "kind": "Imaging study",
-    "summary": "Ischemic stroke imaging study. Criteria have not been provided by the local study team yet.",
-    "window": "",
-    "inclusion": [],
-    "exclusion": [],
-    "statusLabel": "Active per local study team (2026-12-11); criteria not yet provided",
-    "checkDate": "2026-12-11"
+    "kind": "Imaging study · recovery",
+    "design": "Prospective observational imaging study; single site, investigator-initiated; three cohorts (inpatient rehabilitation, skilled nursing facility, home)",
+    "summary": "Macromolecular proton fraction (MPF) MRI to quantify myelin loss and recovery after ischemic stroke, relate demyelination and remyelination to clinical factors, and test whether remyelination tracks functional recovery during rehabilitation.",
+    "schedule": "Four non-contrast brain MPF MRIs over 6 months",
+    "window": "First MRI within 2 weeks of the stroke (or within 5 days of inpatient rehabilitation admission)",
+    "enrollmentTarget": "90 over 3 years",
+    "screenerHint": "arm weakness or aphasia; within 5 days of inpatient rehabilitation admission, or 2 days before discharge to a skilled nursing facility or home",
+    "inclusion": [
+      "Ischemic stroke",
+      "Age over 18",
+      "Within 5 days of inpatient rehabilitation admission, or 2 days before discharge to a skilled nursing facility or home",
+      "Upper-limb motor impairment (NIHSS Motor Arm ≥ 1), aphasia (NIHSS Best Language ≥ 1), or both"
+    ],
+    "exclusion": [
+      "Any contraindication to MRI",
+      "Primary intracerebral hemorrhage or subarachnoid hemorrhage",
+      "Incidental significant brain abnormality unrelated to the stroke",
+      "Other neurological disorder affecting arm motor function (such as multiple sclerosis or Parkinson disease)",
+      "Injury or condition affecting arm function before the stroke",
+      "Dementia documented before the stroke",
+      "Aphasia before the stroke",
+      "Active cancer treatment",
+      "Terminal illness with life expectancy under 6 months",
+      "Pregnancy"
+    ],
+    "statusLabel": "Recruiting per local study team (2026-12-15)",
+    "checkDate": "2026-12-15"
   }
 ]
