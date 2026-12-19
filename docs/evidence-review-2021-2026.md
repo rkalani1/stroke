@@ -130,6 +130,20 @@
   - For selected lobar moderate-large ICH, early minimally invasive evacuation pathways should be considered at capable centers.
 - Evidence strength: Guideline-grade + RCT-supported + Observational/Consensus.
 
+### AUTO-UPDATE 2026-12-19 - New society guideline: verification-gated additive block (AHA/ASA 2026 ICH guideline)
+<!-- machine-drafted 2026-12-19; verification-gated; published on physician merge -->
+<!-- AUTO-UPDATE 2026-12-19: AHA/ASA 2026 ICH GUIDELINE VERIFIED ADDITIVE BLOCK START -->
+
+#### 2026 AHA/ASA Guideline for the Management of Spontaneous Intracerebral Hemorrhage
+- Inclusion class: new full society guideline (American Heart Association/American Stroke Association), published in *Stroke* December 17, 2026. Verified against the PubMed record (PMID and DOI confirmed; abstract retrieved). Writing group listed on PubMed includes Ziai WC and Sheth KN.
+- Replaces: verbatim from the abstract, "The \"2026 Guideline for the Management of Spontaneous Intracerebral Hemorrhage\" replaces the \"2022 Guideline for the Management of Spontaneous Intracerebral Hemorrhage.\"" (2022 guideline: PMID 35579034.)
+- Evidence window (verbatim): "A search for literature ... was conducted between May and July 2025. Additional high-impact studies and articles published through June 2026 were added later, where appropriate."
+- Key updates named in the abstract (verbatim): "the incorporation of new evidence related to the development of standardized \"Code ICH\" bundled care protocols with time sensitive coordination of neuroimaging, anticoagulation reversal, neurosurgical consultation, and blood pressure (BP) management; determination of eligibility for surgical evacuation of lobar ICH with minimally invasive surgery; prophylactic therapies to prevent or treat medical complications; consideration of increased risk of not only recurrent ICH, but also major adverse cardiovascular and cerebrovascular events (MACE) after ICH, and the approach to secondary prevention with combination BP medications."
+- Content boundary: the full recommendation tables (COR/LOE, BP targets, reversal agents, surgical criteria) were not retrieved in this pass and are intentionally NOT summarized here. Existing ICH recommendations in this document and in `src/guidelines/ich-2022.json` are unchanged and still cite the 2022 guideline; reconciling them to the 2026 recommendations requires physician review of the full text.
+- Verified source: PMID: 43202381 (https://pubmed.ncbi.nlm.nih.gov/43202381/); DOI: 10.1161/STR.0000000000000541 (https://doi.org/10.1161/STR.0000000000000541).
+
+<!-- AUTO-UPDATE 2026-12-19: AHA/ASA 2026 ICH GUIDELINE VERIFIED ADDITIVE BLOCK END -->
+
 ## 4) SAH management essentials and aneurysm workflows
 - Practical recommendation:
   - Early aneurysm securement, nimodipine, BP control before securement, ICU-level monitoring for delayed cerebral ischemia, and complication prevention bundles.
