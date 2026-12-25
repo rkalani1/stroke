@@ -99,7 +99,7 @@ const PRECACHE_SHA256 = {
   "./manifest.json": "de988e2e32ae65173d8ec0bf647c17ec3d74a01decdb69c50330bdbc56aa2268",
   "./icon-192.png": "9cd667cf2a5e3c84b0e656417a59b4aac9f0453fea57c8a893e72de2b536553a",
   "./icon-512.png": "4fb24ddf6e0f1fc890c58da553079281d381d725100cfe997f5b5526f5b3c9b6",
-  "./app.js": "7bc834be2cbac5f039d94202eee413758fb705e8ea734ff6505360682cf208d5",
+  "./app.js": "0cce02b263989d7bf55b0e2a5874f00da4007870a3a8053b341578fd0a66a269",
   "./tailwind.css": "7796deb024d2cb5ca718f08e733ea9db76e201cb064f3c11b8da71042d97baa1",
   "./offline.html": "c6a3ece39d8c64a90a201888f255628a974b917c727eced3eefb6c3aa16a8921",
   "./data/clinical-reference.json": "a0e16b9b676f6e7eef9f25220eaa4ebef19a774b795ec843beb61e1a24bd17d9",

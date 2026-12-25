@@ -111,9 +111,18 @@ function App() {
     // already half visible where it is, under the docked nav or update notice. The root scroll padding
     // and each field's scroll margin reserve that chrome, and scrollIntoView honours both, so the whole
     // field and its focus ring come into view. The frozen Protocols tab is left as is.
-    const reveal = ({ key, target }) => key === 'Tab' && !target.closest?.('#tabpanel-protocols')
-      && (target.tagName === 'TEXTAREA' || target.closest?.('.encounter-workflow'))
-      && target.scrollIntoView({ block: 'nearest' });
+    const reveal = ({ key, target }) => {
+      if (key !== 'Tab' || target.closest?.('#tabpanel-protocols')) return;
+      if (target.tagName !== 'TEXTAREA' && !target.closest?.('.encounter-workflow')) return;
+      target.scrollIntoView({ block: 'nearest' });
+      // A bar pinned to an edge can still cover it: move by what it covers, up or down.
+      for (const bar of document.querySelectorAll('.encounter-section-nav, .workspace-update, .workspace-secondary')) {
+        if (getComputedStyle(bar).position !== 'fixed') continue;
+        const edge = bar.getBoundingClientRect(), field = target.getBoundingClientRect();
+        if (edge.bottom <= field.top || edge.top >= field.bottom) continue;
+        window.scrollBy(0, edge.top <= field.top ? field.top - edge.bottom : field.bottom - edge.top);
+      }
+    };
     window.addEventListener('keydown', onKey); window.addEventListener('keyup', reveal);
     return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('keyup', reveal); };
   }, []);
