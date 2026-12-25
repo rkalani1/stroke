@@ -115,12 +115,13 @@ function App() {
       if (key !== 'Tab' || target.closest?.('#tabpanel-protocols')) return;
       if (target.tagName !== 'TEXTAREA' && !target.closest?.('.encounter-workflow')) return;
       target.scrollIntoView({ block: 'nearest' });
-      // A bar pinned to an edge can still cover it: move by what it covers, up or down.
+      // A bar pinned to an edge can still cover it: move the page by what that bar covers. Which way follows the
+      // edge the bar sits at, not the overlap: a field can disappear entirely behind a bar at the lower edge.
       for (const bar of document.querySelectorAll('.encounter-section-nav, .workspace-update, .workspace-secondary')) {
         if (getComputedStyle(bar).position !== 'fixed') continue;
         const edge = bar.getBoundingClientRect(), field = target.getBoundingClientRect();
         if (edge.bottom <= field.top || edge.top >= field.bottom) continue;
-        window.scrollBy(0, edge.top <= field.top ? field.top - edge.bottom : field.bottom - edge.top);
+        window.scrollBy(0, edge.top + edge.bottom > innerHeight ? field.bottom - edge.top : field.top - edge.bottom);
       }
     };
     window.addEventListener('keydown', onKey); window.addEventListener('keyup', reveal);
