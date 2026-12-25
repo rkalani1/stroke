@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## v7.16.1 — 2026-12-25 — Keep the place on a slow device
+
+- **Where a page was left:** reopening Calculators or Evidence on a slow device returned to the top instead of the place you left; the app now waits for the page to arrive before it restores the position (up to five seconds). Measured with the processor slowed 10 and 20 times.
+- **Why this is its own version:** 7.16.0 shipped twice with the same version number. A tab that had deferred an update could then be served the newer files under the old version, so a release that changes any file now always carries its own number.
+
 ## v7.16.0 — 2026-12-25 — 2026 ICH guideline and December accuracy review
 
 Moves the ICH content outside the Protocols tab to the AHA/ASA guideline of December 17, 2026, and corrects what a review of the rest of the site against its sources found on December 25, 2026: 96 topic cards, 111 study cards, 147 guideline recommendations, 24 trial records, 33 calculators and screens, and the Encounter (68 synthetic cases). A second reviewer checked each finding. The [evidence ledger](docs/evidence-ledger-2026-12-25.md) gives the source of each audited change and what was read of it. Most papers were read as PubMed abstracts and most guidelines as the stored transcriptions; [source limits](docs/source-limits.md) and [remaining work](REMAINING-WORK.md) name what could not be opened. The Protocols tab is unchanged.
