@@ -204,7 +204,9 @@ describe('Encounter in Chromium', { timeout: 60000 }, () => {
         const focused = document.activeElement, target = (focused.matches('[type="radio"], [type="checkbox"]') && focused.closest('label')) || focused, { top, bottom } = target.getBoundingClientRect();
         if (!focused.closest('.workflow-section')) return '';
         // Half a pixel of overlap is the rounding of a scroll position, not a hidden control.
-        return top < document.querySelector('.case-bar').getBoundingClientRect().bottom - 0.5 || bottom > document.querySelector('.encounter-section-nav').getBoundingClientRect().top + 0.5 ? `${focused.getAttribute('aria-label') || focused.textContent} ${top}-${bottom}` : '';
+        const bar = document.querySelector('.case-bar').getBoundingClientRect(), nav = document.querySelector('.encounter-section-nav').getBoundingClientRect();
+        return top < bar.bottom - 0.5 || bottom > nav.top + 0.5
+          ? `${focused.getAttribute('aria-label') || focused.textContent} ${top}-${bottom} (bar ends ${bar.bottom}, nav starts ${nav.top} and is ${nav.height} tall, window ${innerHeight}, scrolled ${scrollY} of ${document.documentElement.scrollHeight})` : '';
       });
       expect(covered, key).toBe('');
     }

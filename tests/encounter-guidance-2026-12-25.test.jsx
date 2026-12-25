@@ -419,7 +419,12 @@ describe('the gate states what its button changes, and waits for a deliberate pr
 });
 
 describe('a tap on the open tab returns to the top (17)', { timeout: 60000 }, () => {
-  const down = async () => { await poll(() => page.evaluate(() => { window.scrollTo(0, 900); return scrollY; })).toBeGreaterThan(300); return page.evaluate(() => scrollY); };
+  // The page must be long enough to scroll before the scroll itself can be measured.
+  const down = async () => {
+    await poll(() => page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBeGreaterThan(300);
+    await poll(() => page.evaluate(() => { window.scrollTo(0, 900); return scrollY; })).toBeGreaterThan(300);
+    return page.evaluate(() => scrollY);
+  };
   // By the mouse alone: the driver's own click may first scroll the page to a pinned element.
   const press = async (selector, key) => {
     const box = await page.locator(selector).boundingBox();
