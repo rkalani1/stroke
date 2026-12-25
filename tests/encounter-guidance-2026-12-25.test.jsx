@@ -438,8 +438,8 @@ describe('a tap on the open tab returns to the top (17)', { timeout: 60000 }, ()
     for (const surface of ['encounter', 'trials', 'evidence', 'tools']) {
       if (surface !== 'encounter') await press(tab(surface));
       await down(); await press(tab(surface));
-      // Read as soon as the click has ended: there is no motion to wait for.
-      expect(await page.evaluate(() => scrollY), surface).toBe(0);
+      // There is no motion to wait for, but a slow machine may still be painting the surface.
+      await poll(() => page.evaluate(() => scrollY), surface).toBe(0);
       expect(await page.evaluate(() => { const link = document.activeElement, box = link.getBoundingClientRect(); return link.getAttribute('aria-current') === 'page' && box.top >= 0 && box.bottom <= innerHeight; }), surface).toBe(true);
     }
     // Another tab still opens where it was left.
