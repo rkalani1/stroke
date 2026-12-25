@@ -223,10 +223,11 @@ function App() {
     if (memory.pending?.surface !== route.surface) return;
     const { y } = memory.pending;
     memory.pending = null;
-    // Lazily mounted surfaces grow after the first paint; retry briefly until the
-    // saved offset fits, and stop as soon as the user scrolls or types.
+    // Lazily mounted surfaces grow after the first paint; retry until the saved offset
+    // fits, and stop as soon as the user scrolls or types. A slow device needs the longer
+    // window: with a tenth of the speed the content of a surface arrives well after a second.
     let frames = 0, frame = 0;
-    const attempt = () => { window.scrollTo(0, y); if (Math.abs(window.scrollY - y) > 2 && frames++ < 60) frame = requestAnimationFrame(attempt); };
+    const attempt = () => { window.scrollTo(0, y); if (Math.abs(window.scrollY - y) > 2 && frames++ < 300) frame = requestAnimationFrame(attempt); };
     const stop = () => cancelAnimationFrame(frame);
     const events = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
     events.forEach(type => window.addEventListener(type, stop, { passive: true }));
