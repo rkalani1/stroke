@@ -84,7 +84,7 @@ const APP_CHUNKS = [
   "./chunks/screener-eval-CGGK7K5T.js",
   "./chunks/screener-prefill-VB5I7EVX.js",
   "./chunks/Tools-NJ5FOGD2.js",
-  "./chunks/Trials-W6DLW5U2.js"
+  "./chunks/Trials-27JO62P2.js"
 ];
 // END GENERATED APP CHUNKS
 
@@ -99,7 +99,7 @@ const PRECACHE_SHA256 = {
   "./manifest.json": "de988e2e32ae65173d8ec0bf647c17ec3d74a01decdb69c50330bdbc56aa2268",
   "./icon-192.png": "9cd667cf2a5e3c84b0e656417a59b4aac9f0453fea57c8a893e72de2b536553a",
   "./icon-512.png": "4fb24ddf6e0f1fc890c58da553079281d381d725100cfe997f5b5526f5b3c9b6",
-  "./app.js": "992414b871ecfb8eb182abeab70d8f1d0d68aa1d4ff282c2abc47c5d7a376c9e",
+  "./app.js": "b63c8cfd7a8f877211d06c8182c9308023e79fdacc086be3cb20ee8b202c75d8",
   "./tailwind.css": "6f35c246fb44780f4a74b82f6a6925032a93f686b534a84dad85f9ad6fa601b7",
   "./offline.html": "c6a3ece39d8c64a90a201888f255628a974b917c727eced3eefb6c3aa16a8921",
   "./data/clinical-reference.json": "a0e16b9b676f6e7eef9f25220eaa4ebef19a774b795ec843beb61e1a24bd17d9",
@@ -138,7 +138,7 @@ const PRECACHE_SHA256 = {
   "./chunks/screener-eval-CGGK7K5T.js": "7fb77cf713843536d3b0014269e8caca80caaa8f6f91e9d5e5a6301fed84e49d",
   "./chunks/screener-prefill-VB5I7EVX.js": "6062cb23b0c6e8c833869f81ae0bf7fcedd64f8e74942b02f095f7fb85551c77",
   "./chunks/Tools-NJ5FOGD2.js": "ba4c41fdc83c3fa51b125f3309a170f0e9d6dd7576498b9b3db34eeb7a74e558",
-  "./chunks/Trials-W6DLW5U2.js": "ad52de6472d997b0a3974880a5d55b1a2fc40b8fa66427cf03af72014a5ca33e"
+  "./chunks/Trials-27JO62P2.js": "96ca7d1cc17bfb358ae509492425a68fc71a688749fd2d07c3cc1ff7375a96cd"
 };
 // END GENERATED PRECACHE SHA256
 

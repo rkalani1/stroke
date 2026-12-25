@@ -201,7 +201,7 @@ const precache = corePrecacheBytes();
 // hold by time since LKW, BP cues for low values and beyond 24 h, the recorded-dose check, more drug names in the
 // safety list, the 2026 ICH limits), search in the words clinicians use, worksheet questions that were asked elsewhere,
 // and the layout and accessibility rules for them. Measured at the release build: initial 145.9 KB gzip /
-// 424.1 KB raw; all JS 300.2 KB gzip / 978.5 KB raw; tailwind.css 125.3 KB. The smaller fonts
+// 424.1 KB raw; all JS 300.2 KB gzip / 978.6 KB raw; tailwind.css 125.3 KB. The smaller fonts
 // save 45 KB, so a first visit still downloads less than 7.15.3 did. Nothing safety-related was trimmed. Reviewed ceilings
 // keep 1–2% headroom: initial 148 KB gzip / 432 KB raw, all JS 306 KB gzip / 996 KB raw, CSS 128 KB.
 const checks = [
@@ -231,7 +231,7 @@ const checks = [
   {
     id: 'all-js-raw', label: 'All offline JavaScript (raw)',
     actual: sumSizes(manifest.files.map(file => file.path), sizeOf),
-    budget: 996 * KB, unit: MB, unitLabel: 'MB', note: '', // 7.16.0 (measured 978.5 KB); before 7.16.0 936 KB: 7.15.0 (measured 920.0 KB); 7.14.0 was 916 KB: 7.14.0 (measured 898.5 KB); 7.12.0 was 884 KB
+    budget: 996 * KB, unit: MB, unitLabel: 'MB', note: '', // 7.16.0 (measured 978.6 KB); before 7.16.0 936 KB: 7.15.0 (measured 920.0 KB); 7.14.0 was 916 KB: 7.14.0 (measured 898.5 KB); 7.12.0 was 884 KB
   },
   {
     id: 'tailwind-css',

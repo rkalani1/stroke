@@ -14,6 +14,7 @@ import EncounterDetails from '../src/components/EncounterDetails.jsx';
 import { SAFETY_ITEMS } from '../src/clinical/safety-items.js';
 import { localTimestamp } from '../src/encounter-timeline.js';
 import { newEncounter } from '../src/workspace-state.js';
+import { withShippedFonts, fontsApplied } from './shipped-fonts.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const now = Date.parse('2026-12-25T10:00:00-08:00');
@@ -132,13 +133,14 @@ async function open({ width, height = width > 480 ? 900 : 844 }, diagnosis, view
   await page.route(`${ORIGIN}**`, route => {
     const relative = new URL(route.request().url()).pathname.slice(1);
     if (relative === '') return route.fulfill({ contentType: 'text/html', body: '<!doctype html><html><head><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="tailwind.css"></head><body><div id="root"></div><script type="module" src="app.js"></script></body></html>' });
-    if (relative === 'tailwind.css') return route.fulfill({ contentType: 'text/css', body: css });
+    if (relative === 'tailwind.css') return route.fulfill({ contentType: 'text/css', body: withShippedFonts(css) });
     if (files.has(relative)) return route.fulfill({ contentType: 'text/javascript', body: files.get(relative) });
     return route.fulfill({ status: 404, body: 'Not found' });
   });
   await page.clock.setFixedTime(new Date(now));
   await page.goto(`${ORIGIN}#/encounter`);
   await page.locator('#input-age').waitFor();
+  await fontsApplied(page);
   if (view === 'code') await page.getByRole('radio', { name: 'Code stroke' }).check({ force: true });
   if (diagnosis) { await field('Working diagnosis').selectOption(diagnosis); await page.fill('#input-age', '71'); await page.fill('#input-weight', '82'); }
   await page.evaluate(() => { document.activeElement.blur(); scrollTo(0, 0); });

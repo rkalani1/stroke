@@ -443,8 +443,9 @@ describe('study-specific facts have screener controls (TR-11 follow-up)', () => 
       expect(html, cls).toContain(`Study-specific facts <span class="font-normal text-mute">(0 of ${facts.length} answered)</span>`);
       for (const [key, studies] of facts) {
         expect(html, `${cls} ${key}`).toContain(`aria-label="${LABELS[key]}"`);
-        // Each study name stays on one line with its dot (TELE-REHAB-2 never breaks at its hyphen).
-        expect(html, `${cls} ${key}`).toContain(`<small id="trial-${key}-note" class="block text-xs font-normal text-mute">${studies.map((s, i) => `<span class="inline-block">${s}${i < studies.length - 1 ? ' ·' : ''}</span>`).join(' ')}</small>`);
+        // Each study name stays on one line with its dot (TELE-REHAB-2 never breaks at its hyphen), and no line starts
+        // with a dot: the separator cannot break away from the name before it.
+        expect(html, `${cls} ${key}`).toContain(`<small id="trial-${key}-note" class="block text-xs font-normal text-mute">${studies.map((s, i) => `<span class="inline-block">${s}${i < studies.length - 1 ? '<span class="whitespace-nowrap"> ·</span>' : ''}</span>`).join(' ')}</small>`);
         expect(html, `${cls} ${key}`).toMatch(new RegExp(`aria-describedby="trial-${key}-note"`));
       }
       for (const key of Object.keys(LABELS).filter(k => !facts.some(([f]) => f === k))) expect(html, `${cls} hides ${key}`).not.toContain(`aria-label="${LABELS[key]}"`);

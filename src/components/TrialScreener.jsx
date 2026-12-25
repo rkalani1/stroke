@@ -41,7 +41,7 @@ function matchesClassification(trial, classification) {
 }
 
 // "a · b · c": a line breaks after a dot, never before one, and inside an item only when the item is longer than the line.
-const DotList = ({ items }) => items.map((item, i) => <React.Fragment key={i}>{i > 0 && ' '}<span className="inline-block">{item}{i < items.length - 1 && ' ·'}</span></React.Fragment>);
+const DotList = ({ items }) => items.map((item, i) => <React.Fragment key={i}>{i > 0 && ' '}<span className="inline-block">{item}{i < items.length - 1 && <span className="whitespace-nowrap"> ·</span>}</span></React.Fragment>);
 const DateText = ({ date }) => <time dateTime={date}>{longDates(date)}</time>;
 export function TrialSourceContext({ trial, now = null }) {
   const m = trial.externalMetadata || {};

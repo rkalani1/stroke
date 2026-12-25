@@ -7,6 +7,7 @@ import { buildTableHtml, buildTableMarkdown } from '../src/components/Eligibilit
 import { eligibilityTables } from '../src/evidence/eligibilityTables.js';
 import { screenerTrials } from '../src/evidence/screenerTrials.js';
 import { longDates, shownPhase } from '../src/components/trial-display.js';
+import { withShippedFonts, fontsApplied } from './shipped-fonts.mjs';
 
 const record = screenerTrials.find(trial => trial.acronym === 'STEP').externalMetadata;
 let browser, page, script, css;
@@ -34,7 +35,7 @@ beforeEach(async () => {
   page = await browser.newPage({ timezoneId: 'UTC' }); // as on CI: the LKW below is built from the real clock
   page.setDefaultTimeout(10000);
   await page.setContent('<div id="root"></div>');
-  await page.addStyleTag({ content: css });
+  await page.addStyleTag({ content: withShippedFonts(css) });
   await page.evaluate(() => {
     window.copies = []; window.denyClipboard = false;
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async text => {
@@ -43,6 +44,7 @@ beforeEach(async () => {
     } } });
   });
   await page.addScriptTag({ content: script });
+  await fontsApplied(page);
   await page.getByRole('heading', { name: 'Trials', exact: true }).waitFor();
 });
 afterEach(async () => { await page?.close(); });

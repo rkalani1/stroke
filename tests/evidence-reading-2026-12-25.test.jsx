@@ -9,6 +9,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { build } from 'esbuild';
 import { chromium } from 'playwright';
 import { namesTopic, recommendationGroups, referenceText, searchReference } from '../src/reference-search.js';
+import { withShippedFonts, fontsApplied } from './shipped-fonts.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
@@ -39,12 +40,13 @@ async function open(viewport, id = '', options = {}) {
   await page.route(`${ORIGIN}**`, route => {
     const name = new URL(route.request().url()).pathname.slice(1);
     if (!name) return route.fulfill({ contentType: 'text/html', body: '<!doctype html><html><head><link rel="stylesheet" href="tailwind.css"></head><body><div id="root"></div><script type="module" src="app.js"></script></body></html>' });
-    if (name === 'tailwind.css') return route.fulfill({ contentType: 'text/css', body: css });
+    if (name === 'tailwind.css') return route.fulfill({ contentType: 'text/css', body: withShippedFonts(css) });
     if (name.startsWith('data/clinical-reference.json')) return route.fulfill({ contentType: 'application/json', body: reference });
     return files.has(name) ? route.fulfill({ contentType: 'text/javascript', body: files.get(name) }) : route.fulfill({ status: 404, body: 'Not found' });
   });
   await page.goto(`${ORIGIN}#/evidence${id && `/${id}`}`);
   await search().waitFor();
+  await fontsApplied(page);
   if (id) await page.waitForFunction(target => document.activeElement?.closest('[data-reference-id]')?.dataset.referenceId === target, id);
 }
 const search = () => page.getByLabel('Find a clinical question');

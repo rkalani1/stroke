@@ -12,6 +12,7 @@ import { build } from 'esbuild';
 import { chromium } from 'playwright';
 import CaseBar from '../src/components/CaseBar.jsx';
 import { newEncounter } from '../src/workspace-state.js';
+import { withShippedFonts, fontsApplied } from './shipped-fonts.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
@@ -28,7 +29,7 @@ beforeAll(async () => {
   });
   files = new Map(result.outputFiles.map(file => [path.relative(outdir, file.path).split(path.sep).join('/'), file.text]));
   // The committed tailwind.css is regenerated at integration; the current shell sources come last, as in src/styles.css.
-  css = [read('tailwind.css'), read('src/design/tokens.css'), read('src/design/shell.css')].join('\n');
+  css = withShippedFonts([read('tailwind.css'), read('src/design/tokens.css'), read('src/design/shell.css')].join('\n'));
   browser = await chromium.launch();
 }, 120000);
 afterEach(async () => { await context?.close(); context = null; });
@@ -54,7 +55,7 @@ async function open(hash, viewport, options) {
   await serve(viewport, options);
   await page.goto(`${ORIGIN}${hash}`);
   await page.locator('#tabpanel-encounter').waitFor({ state: 'attached' });
-  await page.evaluate(() => document.fonts.ready);
+  await fontsApplied(page);
 }
 const enlarge = percent => page.evaluate(size => { document.documentElement.style.fontSize = `${size}%`; return new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))); }, percent);
 const box = selector => page.locator(selector).evaluate(node => { const { left, top, right, bottom, width, height } = node.getBoundingClientRect(); return { left, top, right, bottom, width, height }; });
