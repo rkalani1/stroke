@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { beforeAll, afterAll, afterEach, describe, expect, it } from 'vitest';
 import { build } from 'esbuild';
 import { chromium } from 'playwright';
+import { RENDER_ARGS } from './shipped-fonts.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
@@ -26,7 +27,7 @@ beforeAll(async () => {
   files = new Map(result.outputFiles.map(file => [path.relative(outdir, file.path).split(path.sep).join('/'), file.text]));
   // The committed tailwind.css is regenerated at integration; the current shell sources come last, as in src/styles.css.
   css = [read('tailwind.css'), read('src/design/tokens.css'), read('src/design/shell.css')].join('\n');
-  browser = await chromium.launch();
+  browser = await chromium.launch({ args: RENDER_ARGS });
 }, 120000);
 afterEach(async () => { await context?.close(); context = null; });
 afterAll(async () => { await browser?.close(); });

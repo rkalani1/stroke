@@ -18,7 +18,7 @@ import { encounterHoldCue, encounterOverview } from '../src/encounter-overview.j
 import { hasEntries, KEEP_KEY, SAVED_KEY, KEEP_TTL_MS } from '../src/encounter-persistence.js';
 import { DOCUMENT_FORMATS } from '../src/documentation-output.js';
 import { buildSummary, newEncounter, setEncounterContext, updateEncounter } from '../src/workspace-state.js';
-import { withShippedFonts, fontsApplied } from './shipped-fonts.mjs';
+import { withShippedFonts, fontsApplied, RENDER_ARGS } from './shipped-fonts.mjs';
 
 const NOW = new Date('2026-12-25T12:00:00').getTime();
 const make = (patch = {}) => {
@@ -274,7 +274,7 @@ beforeAll(async () => {
   });
   files = new Map(result.outputFiles.map(file => [path.relative(outdir, file.path).split(path.sep).join('/'), file.text]));
   css = withShippedFonts([read('tailwind.css'), read('src/design/tokens.css'), read('src/design/shell.css')].join('\n'));
-  browser = await chromium.launch();
+  browser = await chromium.launch({ args: RENDER_ARGS });
 }, 120000);
 afterEach(async () => { await context?.close(); context = null; });
 afterAll(async () => { await browser?.close(); });

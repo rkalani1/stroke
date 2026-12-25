@@ -14,7 +14,7 @@ import EncounterDetails from '../src/components/EncounterDetails.jsx';
 import { SAFETY_ITEMS } from '../src/clinical/safety-items.js';
 import { localTimestamp } from '../src/encounter-timeline.js';
 import { newEncounter } from '../src/workspace-state.js';
-import { withShippedFonts, fontsApplied } from './shipped-fonts.mjs';
+import { withShippedFonts, fontsApplied, RENDER_ARGS } from './shipped-fonts.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const now = Date.parse('2026-12-25T10:00:00-08:00');
@@ -118,7 +118,7 @@ beforeAll(async () => {
     define: { __STROKE_BUILD_PUBLIC_DEMO__: 'true' }, logLevel: 'silent'
   });
   files = new Map(result.outputFiles.map(file => [path.relative(path.join(root, '.encounter-layout-test'), file.path).split(path.sep).join('/'), file.text]));
-  browser = await chromium.launch();
+  browser = await chromium.launch({ args: RENDER_ARGS });
 }, 120000);
 afterEach(async () => { await context?.close(); context = null; });
 afterAll(async () => { await browser?.close(); });

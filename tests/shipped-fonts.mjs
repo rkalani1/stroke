@@ -28,6 +28,10 @@ export function withShippedFonts(css = fs.readFileSync(path.join(root, 'tailwind
   return embedded(sheet) + css.replace(FACES, '') + ONLY_SHIPPED;
 }
 
+// Text metrics also follow the machine's own font settings: the build runner hints fully and measures the same line 239 px
+// where this one measures 235.16 px. Every browser test that weighs pixels launches with these, so all machines agree.
+export const RENDER_ARGS = ['--font-render-hinting=none', '--disable-font-subpixel-positioning', '--disable-lcd-text'];
+
 // What one line of text measures, so a machine that still renders its own font says so instead of failing a layout rule.
 const REFERENCE = { text: 'Calculators OpenEvidence 0123', font: '400 16px "Public Sans"', width: 235.16 };
 

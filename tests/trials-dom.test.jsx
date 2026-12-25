@@ -7,7 +7,7 @@ import { buildTableHtml, buildTableMarkdown } from '../src/components/Eligibilit
 import { eligibilityTables } from '../src/evidence/eligibilityTables.js';
 import { screenerTrials } from '../src/evidence/screenerTrials.js';
 import { longDates, shownPhase } from '../src/components/trial-display.js';
-import { withShippedFonts, fontsApplied } from './shipped-fonts.mjs';
+import { withShippedFonts, fontsApplied, RENDER_ARGS } from './shipped-fonts.mjs';
 
 const record = screenerTrials.find(trial => trial.acronym === 'STEP').externalMetadata;
 let browser, page, script, css;
@@ -29,7 +29,7 @@ beforeAll(async () => {
     `,
   } });
   script = result.outputFiles[0].text;
-  browser = await chromium.launch();
+  browser = await chromium.launch({ args: RENDER_ARGS });
 });
 beforeEach(async () => {
   page = await browser.newPage({ timezoneId: 'UTC' }); // as on CI: the LKW below is built from the real clock

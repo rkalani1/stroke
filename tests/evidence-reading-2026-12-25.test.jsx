@@ -9,7 +9,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { build } from 'esbuild';
 import { chromium } from 'playwright';
 import { namesTopic, recommendationGroups, referenceText, searchReference } from '../src/reference-search.js';
-import { withShippedFonts, fontsApplied } from './shipped-fonts.mjs';
+import { withShippedFonts, fontsApplied, RENDER_ARGS } from './shipped-fonts.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
@@ -27,7 +27,7 @@ beforeAll(async () => {
   });
   files = new Map(result.outputFiles.map(file => [path.relative(outdir, file.path).split(path.sep).join('/'), file.text]));
   css = ['tailwind.css', 'src/design/tokens.css', 'src/design/shell.css'].map(read).join('\n');
-  browser = await chromium.launch();
+  browser = await chromium.launch({ args: RENDER_ARGS });
 }, 120000);
 afterEach(async () => { await page?.context().close(); page = null; });
 afterAll(async () => { await browser?.close(); });
