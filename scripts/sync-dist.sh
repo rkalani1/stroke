@@ -34,6 +34,10 @@ for (const file of checked) {
 await fs.copyFile('app-assets.json', 'dist/app-assets.json');
 JS
 cp index.html tailwind.css manifest.json service-worker.js offline.html "$DIST/"
+# The service worker installs only if every file it precaches is there, these included.
+mkdir -p "$DIST/data" "$DIST/assets/fonts"
+cp data/clinical-reference.json "$DIST/data/"
+cp assets/fonts/* "$DIST/assets/fonts/"   # the font files and their license
 cp icon-192.png icon-512.png "$DIST/" 2>/dev/null || true
 cp screenshot1.png "$DIST/" 2>/dev/null || true
 

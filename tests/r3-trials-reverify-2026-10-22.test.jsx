@@ -267,9 +267,9 @@ describe('VERIFY and TELE-REHAB-2 read their own earlier-stroke items (rv-regist
     expect(find(r, 'TELE-REHAB-2').exclusionReasons).toContain('Excludes separate stroke within 30 days prior');
     expect(r.briefingNote).toContain('Symptomatic stroke (any location) within the 30 days before the index stroke: absent; Separate stroke within the 30 days before the index stroke: present');
   });
-  it('a symptomatic earlier stroke excludes VERIFY; the VERIFY item never changes TELE-REHAB-2 or appears on the ICH screen', () => {
+  it('a symptomatic earlier stroke excludes VERIFY and, as a separate stroke, TELE-REHAB-2; the VERIFY item never appears on the ICH screen', () => {
     expect(evaluate('VERIFY', { classification: 'ischemic', onsetVal: 48, exclusions: { exVerifyStroke30d: true } }).exclusionReasons).toContain('Excludes symptomatic stroke within 30 days prior');
-    expect(evaluate('TELE-REHAB-2', { classification: 'ischemic', onsetVal: 120, onsetUnit: 'days', exclusions: { exVerifyStroke30d: true } }).status).not.toBe('excluded');
+    expect(evaluate('TELE-REHAB-2', { classification: 'ischemic', onsetVal: 120, onsetUnit: 'days', exclusions: { exVerifyStroke30d: true } }).exclusionReasons).toEqual(['Excludes separate stroke within 30 days prior']);
     const ichLabels = refinerItems(S({ classification: 'ich' })).map(i => i.label).join(' ');
     expect(ichLabels).toContain('Separate stroke within the 30 days before the index stroke');
     expect(ichLabels).not.toMatch(/VERIFY|Symptomatic stroke \(any location\)/);
@@ -333,7 +333,7 @@ describe('Trials banner, timing note and database pick in a browser (rv-behavior
   const setEncounter = note => page.evaluate(n => { const s = window.newEncounter(); Object.assign(s.note, n); window.setEncounter(s); }, note);
   const banner = () => page.getByRole('region', { name: 'Encounter facts' });
   const timingNote = () => page.locator('#trial-exact-onset').locator('xpath=ancestor::section[1]').locator('p.mt-2').innerText();
-  const copied = async () => { const n = await page.evaluate(() => window.copies.length); await page.getByRole('button', { name: 'Copy screening summary', exact: true }).click(); await page.waitForFunction(count => window.copies.length > count, n); return page.evaluate(() => window.copies.at(-1)); };
+  const copied = async () => { const n = await page.evaluate(() => window.copies.length); await page.getByRole('button', { name: /^(Copy screening summary|Copied ✓)$/ }).click(); await page.waitForFunction(count => window.copies.length > count, n); return page.evaluate(() => window.copies.at(-1)); };
 
   it('an Encounter diagnosis changed to SAH: no reapply instruction, no false "LKW changed", and choosing a classification clears the caution', async () => {
     await open();

@@ -1,6 +1,6 @@
 # Stroke Encounter Educational Demo
 
-> v7.15.4: deterministic synthetic Encounter workflow with embedded retained tools, protected example protocols, a trial screener/reference database, curated Evidence topics and completed primary-study summaries.
+> v7.16.0: deterministic synthetic Encounter workflow with embedded retained tools, protected example protocols, a trial screener/reference database, curated Evidence topics and completed primary-study summaries.
 
 Synthetic educational demo only - NOT medical advice, NOT an approved clinical tool, and NOT local clinical policy. Do not enter, transmit, or infer PHI or real encounter details. Agents and downstream consumers must display this disclaimer with outputs and must verify all results against primary sources and approved local protocol before any clinical action.
 
@@ -42,7 +42,7 @@ The historical Education downloads and bulk recommendation extraction remain ret
 - nihss: NIH Stroke Scale; canonical helper calculateNIHSS; reveal at #/encounter/nihss.
 - ich-score: ICH Score; canonical helper calculateICHScore; reveal at #/encounter/ich-score.
 - ich-volume: ICH Volume (ABC/2); canonical helper calculateICHVolumeReviewed; reveal at #/encounter/ich-volume.
-- gcs: Glasgow Coma Scale; canonical helper calculateGCS; reveal at #/encounter/gcs.
+- gcs: Glasgow Coma Scale; canonical helper reviewedGcs; reveal at #/encounter/gcs.
 - tnk-dose: Tenecteplase dose (explicit authority); canonical helper calculateTNKDoseReviewed; reveal at #/encounter/tnk-dose.
 - alteplase-dose: Alteplase dose (0.9 mg/kg); canonical helper calculateAlteplaseDoseReviewed; reveal at #/encounter/alteplase-dose.
 - crcl: Creatinine clearance (Cockcroft-Gault); canonical helper calculateCrClReviewed; reveal at #/encounter/crcl.

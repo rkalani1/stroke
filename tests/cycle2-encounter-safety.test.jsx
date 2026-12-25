@@ -48,9 +48,9 @@ describe('source applicability and negative vessel findings', () => {
     const note = { age: 65, nihss: 12, premorbidMRS: 0, diagnosisCategory: 'ischemic', ctHemorrhageStatus: 'absent', vesselOcclusion: ['None'] };
     const result = evaluateVideoTreatment({ note, clock: { total: 2, label: 'LKW' }, aspects: 8 }).evt;
     expect(result.eligible).toBe(false);
-    expect(result.reason).toContain('No occlusion explicitly documented');
+    expect(result.reason).toContain('Vessel imaging is recorded as showing no occlusion');
     expect(result.reason).not.toContain('Medium/distal or other occlusion');
-    expect(evaluateVideoTreatment({ note: { ...note, vesselOcclusion: [] }, clock: { total: 2, label: 'LKW' }, aspects: 8 }).evt.reason).not.toContain('No occlusion explicitly documented');
+    expect(evaluateVideoTreatment({ note: { ...note, vesselOcclusion: [] }, clock: { total: 2, label: 'LKW' }, aspects: 8 }).evt.reason).not.toContain('showing no occlusion');
   });
 });
 
@@ -217,11 +217,11 @@ describe('shared anticoagulant history and compact handoff continuity', () => {
     state.context = 'follow-up';
     const followup = buildSummary(state, now);
     expect(followup).not.toContain('Core: 10 mL');
-    // Recorded post-treatment observations stay after a context change (2026-10-22), flagged for reconciliation;
+    // Recorded post-treatment observations stay after a context change (2026-10-22), as history of the index stroke (2026-12-25);
     // the review names IV thrombolysis while no administration is recorded.
     expect(followup).toContain('Post-treatment examination / observations: New tongue swelling observed.');
     expect(followup).toContain('Post-treatment review: After IV thrombolysis [no IVT administration recorded; reconcile]');
-    expect(followup).toContain('Recorded reperfusion treatment: [follow-up / review context, not acute ischemic stroke; reconcile]');
+    expect(followup).toContain('Recorded reperfusion treatment: from the index stroke (follow-up encounter); confirm against the acute record');
     expect(followup).toContain('CTP: Perfusion report reviewed.');
   });
   it('does not fabricate perfusion or post-treatment findings when not entered', () => {

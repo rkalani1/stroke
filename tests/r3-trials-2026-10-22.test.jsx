@@ -348,9 +348,11 @@ describe('registry wording re-read on 2026-10-22', () => {
     expect(confirm).toMatch(/known or possible CSF leak or pneumocephalus/);
   });
 
-  it('SATURN reads its own secondary-cause list, not the shared one that adds coagulopathy (NCT03936361 exclusion 1)', () => {
+  it('SATURN asks its own secondary-cause question, and a cause recorded for MINUTE rules it out too (NCT03936361 exclusion 1)', () => {
     const facts = { classification: 'ich', onsetVal: 3, onsetUnit: 'days', ichLocation: 'lobar', age: 72, statin: true, preMrs: 1 };
-    expect(evaluate('SATURN', { ...facts, exclusions: { exSecondaryIch: true } }).status).not.toBe('excluded');
+    // MINUTE's item names only causes that SATURN also excludes; SATURN's adds trauma, so "absent" leaves its question open.
+    expect(evaluate('SATURN', { ...facts, exclusions: { exSecondaryIch: true } }).exclusionReasons).toEqual(['Excludes a suspected secondary cause for the qualifying ICH']);
+    expect(toConfirm(evaluate('SATURN', { ...facts, exclusions: { exSecondaryIch: false } })).join(' ')).toMatch(/no suspected secondary cause for the qualifying ICH/);
     expect(evaluate('SATURN', { ...facts, exclusions: { exSaturnSecondaryCause: true } }).exclusionReasons).toContain('Excludes a suspected secondary cause for the qualifying ICH');
     expect(item('exSecondaryIch').trials).not.toContain('SATURN');
     expect(refinerItems(S(facts)).map(i => i.id)).toContain('exSaturnSecondaryCause');
@@ -443,7 +445,7 @@ describe('Encounter import and global-search pick in a browser', () => {
   const setEncounter = (note, rest = {}) => page.evaluate(([n, r]) => { const s = window.newEncounter(); Object.assign(s.note, n); Object.assign(s, r); window.setEncounter(s); }, [note, rest]);
   const banner = () => page.getByRole('region', { name: 'Encounter facts' });
   const timingNote = () => page.locator('#trial-exact-onset').locator('xpath=ancestor::section[1]').locator('p.mt-2').innerText();
-  const copied = async () => { await page.getByRole('button', { name: 'Copy screening summary', exact: true }).click(); await page.waitForFunction(n => window.copies.length === n, 1 + await page.evaluate(() => window.copies.length) - 1); return page.evaluate(() => window.copies.at(-1)); };
+  const copied = async () => { await page.getByRole('button', { name: /^(Copy screening summary|Copied ✓)$/ }).click(); await page.waitForFunction(n => window.copies.length === n, 1 + await page.evaluate(() => window.copies.length) - 1); return page.evaluate(() => window.copies.at(-1)); };
 
   it('withdraws "Applied" and "live" when the Encounter LKW changes, and reapplies on request', async () => {
     await open();

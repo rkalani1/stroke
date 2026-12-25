@@ -194,7 +194,7 @@ describe('one elapsed-time format (ux-09)', () => {
   it.each([['10:25', '1 h 35 min'], ['11:30', '30 min']])('the case bar, the Encounter LKW result and the Trials banner agree (LKW %s)', (lkwTime, text) => {
     const state = make({ note: { diagnosisCategory: 'ich', lkwDate: '2026-10-01', lkwTime } });
     expect(caseSummary(state, now).elapsed).toBe(text);
-    expect(render(state)).toContain(`LKW: ${text} elapsed. Remaining time is on the case bar.`);
+    expect(render(state)).toContain(`LKW: ${text} elapsed.<`);
     expect(screenerPrefillFromEncounter(state, now).summary).toContain(`LKW ${text}`);
   });
 });
@@ -304,7 +304,8 @@ describe('number entries in the running Encounter', { timeout: 60000 }, () => {
     const systolic = page.getByLabel('First BP after TIA: systolic (mmHg)', { exact: true });
     await systolic.fill('4001');
     expect(await accessible('#calc-abcd2 input[aria-label="First BP after TIA: systolic (mmHg)"]')).toEqual({ invalid: true, description: 'Out of range: enter 1 to 400.' });
-    expect(await page.locator('#calc-abcd2').getByRole('status').innerText()).toContain('First BP after TIA: systolic (mmHg) out of range · 5 items unanswered');
+    // Age is one of the six: the worksheet asks for it while the Encounter has none.
+    expect(await page.locator('#calc-abcd2').getByRole('status').innerText()).toContain('First BP after TIA: systolic (mmHg) out of range · 6 items unanswered');
     await systolic.fill('140');
     expect(await accessible('#calc-abcd2 input[aria-label="First BP after TIA: systolic (mmHg)"]')).toEqual({ invalid: false, description: '' });
   });

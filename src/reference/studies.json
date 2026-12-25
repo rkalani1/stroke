@@ -17,7 +17,7 @@
     "population": "2,013 people with acute ischemic stroke and atrial fibrillation.",
     "comparison": "Earlier: within 48 hours (minor or moderate stroke) or days 6–7 (major). Later: days 3–4 (minor), days 6–7 (moderate) or days 12–14 (major).",
     "result": "The 30-day composite of recurrent ischemic stroke, systemic embolism, major extracranial bleeding, symptomatic intracranial hemorrhage or vascular death was 2.9% versus 4.1% (risk difference −1.18 percentage points; 95% CI −2.84 to 0.47). Symptomatic intracranial hemorrhage was 0.2% in both groups.",
-    "limits": "The confidence interval includes no difference. Trial severity categories and exclusions require review; this is not an automatic start-date rule.",
+    "limits": "Open-label with blinded outcome assessment. The confidence interval includes no difference. Trial severity categories and exclusions require review; this is not an automatic start-date rule.",
     "sources": [
       {
         "title": "ELAN primary report",
@@ -117,6 +117,7 @@
     "population": "4,881 adults with minor ischemic stroke (NIHSS ≤3) or high-risk TIA (ABCD² ≥4), randomized within 12 hours at 269 sites in 10 countries (82.8% in the US).",
     "comparison": "Clopidogrel plus aspirin versus aspirin alone for the 90-day trial period.",
     "result": "Major ischemic events (ischemic stroke, myocardial infarction or ischemic vascular death) occurred in 5.0% versus 6.5% at 90 days (HR 0.75; 95% CI 0.59–0.95). Major hemorrhage occurred in 0.9% versus 0.4% (HR 2.32; 95% CI 1.10–4.87).",
+    "later": "In a secondary analysis (Circulation 2019), the benefit came mainly in the first 21 days (major ischemic events HR 0.65; 95% CI 0.50–0.85; days 22–90 HR 1.38; 95% CI 0.81–2.35).",
     "limits": "Stopped early. Most ischemic events occurred in the first week; the 90-day design alone does not establish the optimal DAPT duration or eligibility for other stroke populations.",
     "sources": [
       {
@@ -126,6 +127,14 @@
         "type": "Randomized trial",
         "checkedAt": "2026-10-17",
         "access": "Primary abstract and PMC full text (PMC6193486) checked."
+      },
+      {
+        "title": "POINT time course of benefit and risk",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31238700/",
+        "year": 2019,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PubMed abstract read 2026-12-25; secondary analysis of the randomized population."
       }
     ],
     "relatedTopic": "minor-stroke-antiplatelets"
@@ -149,6 +158,7 @@
     "population": "451 patients with recent TIA or stroke attributed to 70–99% stenosis of a major intracranial artery.",
     "comparison": "Aggressive medical management plus angioplasty/Wingspan stenting versus aggressive medical management alone.",
     "result": "Stroke or death by 30 days was 14.7% with stenting versus 5.8% with medical management. Estimated one-year primary-event rates were 20.0% versus 12.2%; that endpoint included early stroke/death and later qualifying-territory stroke.",
+    "later": "In the final report (Lancet 2014; median 32.4 months), the primary endpoint occurred in 23% with stenting versus 15% with medical management (P=0.025), and major hemorrhage in 13% versus 4%.",
     "limits": "Enrollment stopped for safety concerns. This tested a specified stent strategy; it does not directly test balloon angioplasty alone or every later device and selection strategy.",
     "sources": [
       {
@@ -158,6 +168,14 @@
         "type": "Randomized trial",
         "checkedAt": "2026-10-01",
         "access": "Primary abstract and corrected NEJM report read; source updated July 2012. Protocol and supplements not reviewed."
+      },
+      {
+        "title": "SAMMPRIS final results",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24168957/",
+        "year": 2014,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PubMed abstract read 2026-12-25; final follow-up of the original randomized population."
       }
     ],
     "relatedTopic": "sicas"
@@ -181,7 +199,7 @@
     "population": "663 patients aged 16–60 with recent stroke attributed to PFO and an atrial septal aneurysm or large shunt.",
     "comparison": "Closure plus antiplatelet therapy versus antiplatelets alone; the study also included a separate anticoagulation comparison.",
     "result": "Over mean follow-up of 5.3 years, stroke occurred in 0/238 closure patients versus 14/235 antiplatelet-only patients (HR 0.03; 95% CI 0–0.26). Procedural complications occurred in 5.9%; AF occurred in 4.6% versus 0.9%.",
-    "limits": "Selected younger population with an attributed PFO mechanism. These findings do not make an incidental PFO an indication for closure or establish closure superiority to anticoagulation.",
+    "limits": "Open-label, in a selected younger population with an attributed PFO mechanism. These findings do not make an incidental PFO an indication for closure or establish closure superiority to anticoagulation.",
     "sources": [
       {
         "title": "CLOSE primary report",
@@ -214,6 +232,7 @@
     "population": "194 adults with symptomatic, MRI-confirmed cervical artery dissection within two weeks; 173 were analyzed per protocol.",
     "comparison": "Aspirin versus a vitamin K antagonist for 90 days.",
     "result": "The clinical/MRI composite occurred in 23% versus 15% (absolute difference 8 percentage points; 95% CI −4 to 21). Aspirin noninferiority was not established. Seven ischemic strokes occurred with aspirin and none with anticoagulation.",
+    "later": "In participant-level pooling with CADISS (444 patients; JAMA Neurol 2024), 90-day ischemic stroke, death or major bleeding occurred in 1.4% with anticoagulation versus 4.4% with antiplatelets (OR 0.33; 95% CI 0.08–1.05; not significant), with fewer strokes (OR 0.14; 95% CI 0.02–0.61) but 2 versus 0 bleeding events.",
     "limits": "Small open-label trial; the primary composite included MRI lesions at 14 days and clinical outcomes through 90 days. Failure of noninferiority does not establish universal anticoagulant superiority; DOACs were not tested.",
     "sources": [
       {
@@ -223,6 +242,14 @@
         "type": "Randomized trial",
         "checkedAt": "2026-10-21",
         "access": "Primary abstract checked."
+      },
+      {
+        "title": "CADISS and TREAT-CAD individual patient data meta-analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38739383/",
+        "year": 2024,
+        "type": "Meta-analysis",
+        "checkedAt": "2026-12-25",
+        "access": "PubMed abstract read 2026-12-25."
       }
     ],
     "relatedTopic": "dissection"
@@ -247,7 +274,8 @@
     "population": "352 patients with ICA/M1 occlusion within 24 hours and ASPECTS 3–5 or imaging core ≥50 mL.",
     "comparison": "Thrombectomy plus medical care versus medical care alone.",
     "result": "The 90-day mRS distribution favored thrombectomy (generalized OR 1.51; 95% CI 1.20–1.89). Functional independence, a secondary outcome, was 20% versus 7%.",
-    "limits": "Stopped early for efficacy; vascular complications occurred. Review complete selection criteria. The 2024 correction clarified core-volume measurement substitutions and stated that outcome direction and significance were unchanged. At 1 year (Lancet 2024), the mRS distribution still favored thrombectomy (generalized OR 1.43; 95% CI 1.14–1.78); 1-year mortality was 45% vs 52% (RR 0.89; 95% CI 0.71–1.11).",
+    "later": "At 1 year (Lancet 2024), the mRS distribution still favored thrombectomy (generalized OR 1.43; 95% CI 1.14–1.78); 1-year mortality was 45% vs 52% (RR 0.89; 95% CI 0.71–1.11).",
+    "limits": "Open-label with blinded outcome assessment, stopped early for efficacy; vascular complications occurred. Review complete selection criteria. The 2024 correction clarified core-volume measurement substitutions and stated that outcome direction and significance were unchanged.",
     "sources": [
       {
         "title": "SELECT2 primary report",
@@ -287,7 +315,8 @@
     "population": "456 patients in China; about 28% received IVT.",
     "comparison": "EVT plus medical management versus medical management alone.",
     "result": "The 90-day mRS shifted toward better outcomes with EVT (generalized OR 1.37; 95% CI 1.11–1.69). Symptomatic ICH 6.1% vs 2.7%; any ICH 49.1% vs 17.3%.",
-    "limits": "Stopped early for efficacy; open-label, single-country trial. At 1 year (Stroke 2025; 425 of 455 analyzed), the mRS shift still favored EVT (generalized OR 1.25; 95% CI 1.01–1.56; mRS 0–2 30.4 vs 17.1%), with mortality 31.3 vs 26.5% (RR 1.12; 95% CI 0.82–1.53); the mRS 0–2 difference narrowed from 18.5 to 13.3 points as the medical arm improved.",
+    "later": "At 1 year (Stroke 2025; 425 of 455 analyzed), the mRS shift still favored EVT (generalized OR 1.25; 95% CI 1.01–1.56; mRS 0–2 30.4 vs 17.1%), with mortality 31.3 vs 26.5% (RR 1.12; 95% CI 0.82–1.53). The mRS 0–2 difference narrowed from 18.5 to 13.3 points as the medical arm improved.",
+    "limits": "Open-label with blinded outcome assessment; single-country trial, stopped early for efficacy.",
     "sources": [
       {
         "title": "ANGEL-ASPECT primary report",
@@ -361,7 +390,8 @@
     "population": "253 patients in Europe and Canada within 12 hours of onset.",
     "comparison": "EVT plus medical treatment versus medical treatment alone.",
     "result": "The 90-day mRS shifted toward better outcomes (adjusted cOR 2.58; 95% CI 1.60–4.15) with lower mortality (HR 0.67; 95% CI 0.46–0.98). Symptomatic ICH 6% vs 5%.",
-    "limits": "Stopped early for efficacy after the first interim analysis; open-label.",
+    "later": "At 12 months (Lancet Neurol 2024), the mRS shift still favored EVT (adjusted cOR 2.39; 95% CI 1.47–3.90); mortality was lower in the treatment-received analysis (adjusted HR 0.70; 95% CI 0.50–0.99).",
+    "limits": "Open-label with blinded outcome assessment; stopped early for efficacy after the first interim analysis.",
     "sources": [
       {
         "title": "TENSION primary report",
@@ -370,6 +400,14 @@
         "type": "Randomized trial",
         "checkedAt": "2026-10-21",
         "access": "Primary abstract verified via PubMed."
+      },
+      {
+        "title": "TENSION 12-month outcomes",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39074480/",
+        "year": 2024,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PubMed abstract read 2026-12-25; prespecified 12-month follow-up of the original randomized population (survival analyzed by treatment received)."
       }
     ],
     "relatedTopic": "large-core-evt"
@@ -393,7 +431,8 @@
     "population": "333 randomized patients (324 analyzed); about 35% received thrombolysis.",
     "comparison": "EVT plus medical care versus medical care alone.",
     "result": "Median 90-day mRS was 4 vs 6 (generalized OR 1.63; 95% CI 1.29–2.06). Mortality 36.1% vs 55.5% (adjusted RR 0.65; 95% CI 0.50–0.84). Symptomatic ICH 9.6% vs 5.7%.",
-    "limits": "Stopped early because similar trials favored EVT; benefit was mainly less severe disability and death. The registry required ASPECTS 3–5 at age ≥80, NIHSS >6 and prestroke mRS ≤1 (NCT03811769).",
+    "later": "Post hoc in ASPECTS 0–2 (181 patients, age ≤80; Stroke 2026), the mRS shift still favored EVT (generalized OR 1.81; 95% CI 1.32–2.47; mRS 0–3 31.4% vs 8.5%), with mortality 38.4% vs 59.6%. Symptomatic ICH was 12.9% vs 4.5% (RR 2.85; 95% CI 0.94–8.60).",
+    "limits": "Open-label with blinded outcome assessment; stopped early because similar trials favored EVT. The benefit was mainly fewer deaths and less severe disability. Age ≥80 required ASPECTS 4–5 (published protocol; registry: 3–5); the registry also required NIHSS >6 and prestroke mRS ≤1 (NCT03811769).",
     "sources": [
       {
         "title": "LASTE primary report",
@@ -410,6 +449,22 @@
         "type": "Report",
         "checkedAt": "2026-12-12",
         "access": "Registry eligibility criteria read 2026-12-12."
+      },
+      {
+        "title": "LASTE protocol",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37462028/",
+        "year": 2024,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PubMed abstract read 2026-12-25."
+      },
+      {
+        "title": "LASTE ASPECTS 0–2 analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41979451/",
+        "year": 2026,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PubMed abstract read 2026-12-25; post hoc subgroup of the randomized population."
       }
     ],
     "relatedTopic": "large-core-evt"
@@ -433,7 +488,8 @@
     "question": "Does IV alteplase started within 3 hours improve outcome after ischemic stroke?",
     "population": "624 patients in two parts (291 and 333) treated within 3 hours of onset.",
     "comparison": "IV alteplase versus placebo, double-blind.",
-    "result": "Part 2 confirmed 3-month benefit (global OR for favorable outcome 1.7; 95% CI 1.2–2.6); alteplase patients were at least 30% more likely to have minimal or no disability. Symptomatic ICH within 36 hours was 6.4% vs 0.6%; 3-month mortality 17% vs 21% (P=0.30). Part 1 showed no difference in 24-hour neurological improvement.",
+    "result": "Part 2 confirmed 3-month benefit (global OR for favorable outcome 1.7; 95% CI 1.2–2.6); alteplase patients were at least 30% more likely to have minimal or no disability. Symptomatic ICH within 36 hours was 6.4% vs 0.6%; 3-month mortality 17% vs 21% (P=0.30). Part 1 showed no significant difference in 24-hour neurological improvement.",
+    "later": "In both parts combined, benefit persisted at 12 months (NEJM 1999; global OR 1.7; 95% CI 1.2–2.3); mortality was 24% vs 28% (P=0.29).",
     "limits": "Treatment within 3 hours only; the 24-hour primary outcome of part 1 was neutral. Higher sICH requires the full eligibility and BP protocol.",
     "sources": [
       {
@@ -443,6 +499,14 @@
         "type": "Randomized trial",
         "checkedAt": "2026-10-21",
         "access": "Primary abstract verified via PubMed."
+      },
+      {
+        "title": "NINDS rt-PA 12-month outcomes",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/10362821/",
+        "year": 1999,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PubMed abstract read 2026-12-25; 12-month follow-up of the original randomized population."
       }
     ],
     "relatedTopic": "acute-reperfusion"
@@ -467,7 +531,8 @@
     "population": "821 patients without brain hemorrhage or major infarction on CT; median treatment time 3 h 59 min.",
     "comparison": "Alteplase 0.9 mg/kg versus placebo, double-blind.",
     "result": "mRS 0–1 at 90 days occurred in 52.4% vs 45.2% (OR 1.34; 95% CI 1.02–1.76). Symptomatic ICH 2.4% vs 0.2%; any ICH 27.0% vs 17.6%. Mortality 7.7% vs 8.4%.",
-    "limits": "Excluded major infarction on CT; the trial population and exclusions shape applicability beyond 3 hours.",
+    "later": "Participant-level pooling of nine trials, including ECASS III (Lancet 2014), favored alteplase at 3–4.5 h (mRS 0–1 35.3% vs 30.1%; OR 1.26; 95% CI 1.05–1.51). A 2020 reanalysis of ECASS III adjusting for the baseline imbalances found no significant benefit but a persistent symptomatic ICH excess.",
+    "limits": "Excluded major infarction on CT; the trial population and exclusions shape applicability beyond 3 hours. Baseline imbalances favored alteplase (less prior stroke, lower NIHSS).",
     "sources": [
       {
         "title": "ECASS III primary report",
@@ -476,6 +541,22 @@
         "type": "Randomized trial",
         "checkedAt": "2026-10-21",
         "access": "Primary abstract verified via PubMed."
+      },
+      {
+        "title": "Alteplase individual patient data meta-analysis (nine trials)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25106063/",
+        "year": 2014,
+        "type": "Meta-analysis",
+        "checkedAt": "2026-12-25",
+        "access": "PubMed abstract read 2026-12-25; 6,756 patients in nine trials."
+      },
+      {
+        "title": "ECASS III reanalysis adjusted for baseline imbalances",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32430395/",
+        "year": 2020,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PMC full text (PMC7548536) read 2026-12-25; independent reanalysis of the trial data."
       }
     ],
     "relatedTopic": "acute-reperfusion"
@@ -497,16 +578,16 @@
     "question": "Does late-window basilar thrombectomy improve functional outcome?",
     "population": "217 analyzed patients in China with basilar-artery stroke presenting 6–24 hours after symptom onset.",
     "comparison": "Thrombectomy plus medical treatment versus medical treatment alone.",
-    "result": "At 90 days, mRS 0–3 occurred in 46% versus 24% (adjusted rate ratio 1.81; 95% CI 1.26–2.60). Symptomatic intracranial hemorrhage was 6% versus 1%; procedural complications occurred in 11% of thrombectomy recipients.",
-    "limits": "Stopped at an interim analysis. The primary endpoint changed from mRS 0–4 to 0–3; the original endpoint did not show a conclusive difference. Review the trial’s full clinical/imaging selection rather than applying its time window alone.",
+    "result": "At 90 days, mRS 0–3 occurred in 46% versus 24% (adjusted rate ratio 1.81; 95% CI 1.26–2.60). Mortality was 31% versus 42% (adjusted risk ratio 0.75; 95% CI 0.54–1.04). Symptomatic intracranial hemorrhage was 6% versus 1%; procedural complications occurred in 11% of thrombectomy recipients.",
+    "limits": "Open-label (blinded endpoint), single-country trial stopped early for superiority at a prespecified interim analysis. The primary endpoint changed from mRS 0–4 to 0–3; the original endpoint did not show a conclusive difference. The registry required age 18–80, NIHSS ≥6 and prestroke mRS ≤1, and excluded extensive infarction (pc-ASPECTS <6 and pons–midbrain index ≥3) (NCT02737189).",
     "sources": [
       {
         "title": "BAOCHE primary report",
         "url": "https://pubmed.ncbi.nlm.nih.gov/36239645/",
         "year": 2022,
         "type": "Randomized trial",
-        "checkedAt": "2026-10-21",
-        "access": "Primary abstract checked."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract checked; registry eligibility and open-label, blinded-endpoint design (NCT02737189) checked 2026-12-25."
       }
     ],
     "relatedTopic": "basilar-occlusion"
@@ -530,7 +611,8 @@
     "population": "340 patients at 36 Chinese centers; about one third received IVT.",
     "comparison": "EVT versus best medical care (2:1 randomization).",
     "result": "mRS 0–3 at 90 days occurred in 46% vs 23% (adjusted rate ratio 2.06; 95% CI 1.46–2.91). Mortality 37% vs 55%; symptomatic ICH 5% vs 0%; procedural complications 14%.",
-    "limits": "Single-country trial; it required NIHSS ≥10, pc-ASPECTS ≥6 and prestroke mRS 0–2, and for age ≥80 pc-ASPECTS ≥8 and prestroke mRS 0 (registry NCT04751708). At 3 years (JAMA Neurol 2026; 307 of 340 followed), mRS 0–3 was 38.4% vs 18.3% (adjusted RR 2.05; 95% CI 1.35–3.11) and cumulative mortality 55.7% vs 73.1%; in a prespecified subgroup, no treatment effect was demonstrated at age ≥70.",
+    "later": "At 3 years (JAMA Neurol 2026; 307 of 340 followed), mRS 0–3 was 38.4% vs 18.3% (adjusted RR 2.05; 95% CI 1.35–3.11) and cumulative mortality 55.7% vs 73.1%. In a prespecified subgroup, no treatment effect was demonstrated at age ≥70.",
+    "limits": "Open-label with blinded outcome assessment; single-country trial. It required NIHSS ≥10, pc-ASPECTS ≥6 and prestroke mRS 0–2, and for age ≥80 pc-ASPECTS ≥8 and prestroke mRS 0 (registry NCT04751708).",
     "sources": [
       {
         "title": "ATTENTION primary report",
@@ -638,7 +720,8 @@
     "population": "543 participants within 24 hours; nondominant/codominant M2 or selected more distal MCA, ACA or PCA occlusions. Median NIHSS was 6.",
     "comparison": "EVT plus best medical treatment versus best medical treatment alone.",
     "result": "The 90-day mRS distribution did not improve significantly (common OR 0.90; 95% CI 0.67–1.22). Symptomatic intracranial hemorrhage was 5.9% versus 2.6%; mortality was 15.5% versus 14.0%.",
-    "limits": "A neutral trial in its selected vessel/severity population; it does not establish equivalence or settle every medium-vessel treatment question. Dominant M2 was outside the stated M2 population. At 12 months there was still no benefit (adjusted common OR for better mRS 0.81; 95% CI 0.59–1.12; Lancet Neurol 2026).",
+    "later": "At 12 months there was still no benefit (adjusted common OR for better mRS 0.81; 95% CI 0.59–1.12; Lancet Neurol 2026).",
+    "limits": "Open-label with blinded outcome assessment. A neutral trial in its selected vessel/severity population; it does not establish equivalence or settle every medium-vessel treatment question. Dominant M2 was outside the stated M2 population.",
     "sources": [
       {
         "title": "DISTAL primary report",
@@ -678,7 +761,7 @@
     "population": "530 patients in five countries within 12 hours of last known well, with favorable baseline imaging; most occlusions were MCA branches.",
     "comparison": "EVT plus usual care versus usual care alone.",
     "result": "At 90 days, mRS 0–1 occurred in 41.6% versus 43.1% (adjusted rate ratio 0.95; 95% CI 0.79–1.15). Mortality was 13.3% versus 8.4% (adjusted HR 1.82; 95% CI 1.06–3.12); symptomatic intracranial hemorrhage was 5.4% versus 2.2%.",
-    "limits": "No primary-outcome benefit in this population. Vessel definition, imaging and time window matter; do not extrapolate large-vessel benefit automatically or infer a universal rule from one trial.",
+    "limits": "Open-label with blinded outcome assessment. No primary-outcome benefit in this population. Vessel definition, imaging and time window matter; do not extrapolate large-vessel benefit automatically or infer a universal rule from one trial.",
     "sources": [
       {
         "title": "ESCAPE-MeVO primary report",
@@ -775,15 +858,15 @@
     "population": "530 patients with acute ICH (0.5–60 mL; GCS ≥7; NIHSS ≤35; baseline scan within 6 h of onset; no surgery planned within 12 h) after factor Xa inhibitor use within 15 hours; the interim efficacy analysis included 452.",
     "comparison": "Andexanet versus usual care; 85.5% of usual-care patients received PCC.",
     "result": "Composite hemostatic efficacy was 67.0% versus 53.1% (adjusted difference 13.4 percentage points; 95% CI 4.6–22.2). Thrombotic events occurred in 10.3% versus 5.6%, including ischemic stroke in 6.5% versus 1.5%. No appreciable difference in 30-day mRS or mortality was reported.",
-    "limits": "Hemostatic efficacy is not functional benefit. NCS/SCCM 2026 conditionally recommends 4F-PCC rather than andexanet, and andexanet was withdrawn from the US market effective December 22, 2025.",
+    "limits": "Open-label with blinded adjudication of the primary outcome. Hemostatic efficacy is not functional benefit. NCS/SCCM 2026 conditionally recommends 4F-PCC rather than andexanet, and andexanet is not available in the US: sales ended by December 22, 2025, and the FDA revoked the license for reasons of safety, purity or potency.",
     "sources": [
       {
         "title": "ANNEXA-I primary report",
         "url": "https://pubmed.ncbi.nlm.nih.gov/38749032/",
         "year": 2024,
         "type": "Randomized trial",
-        "checkedAt": "2026-10-17",
-        "access": "Primary abstract checked; registry eligibility (NCT03661528) checked 2026-10-17."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract checked; registry eligibility (NCT03661528) checked 2026-10-17 and open-label design 2026-12-25."
       },
       {
         "title": "NCS/SCCM 2026 focused update: antithrombotic-associated intracranial hemorrhage",
@@ -798,8 +881,16 @@
         "url": "https://www.fda.gov/vaccines-blood-biologics/safety-availability-biologics/update-safety-andexxa",
         "year": 2025,
         "type": "Report",
-        "checkedAt": "2026-12-12",
-        "access": "FDA page read 2026-12-12: US commercial sales ended by December 22, 2025; voluntary BLA withdrawal requested."
+        "checkedAt": "2026-12-25",
+        "access": "FDA page re-read 2026-12-25: the FDA considers the risks to outweigh the benefits; US commercial sales ended by December 22, 2025."
+      },
+      {
+        "title": "Federal Register notice: Andexxa license revoked (91 FR 79711)",
+        "url": "https://www.federalregister.gov/documents/2026/12/04/2026-24603/astrazeneca-ab-determination-that-the-license-for-andexxa-coagulation-factor-xa-recombinant",
+        "year": 2026,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "Notice record read 2026-12-25 (title, abstract and dates, not the full text): license revoked as of December 23, 2025; the FDA determined that this was for reasons of safety, purity or potency."
       }
     ],
     "relatedTopic": "antithrombotic-reversal"
@@ -823,7 +914,7 @@
     "population": "319 survivors of spontaneous ICH with AF, an anticoagulation indication and mRS ≤4; median follow-up 1.4 years.",
     "comparison": "A DOAC versus no anticoagulation.",
     "result": "First ischemic stroke favored DOACs (HR 0.05; 95% CI 0.01–0.36), while recurrent ICH noninferiority was not established (HR 10.89; 90% CI 1.95–60.72). All-event rates per 100 patient-years were 0.83 versus 8.60 for ischemic stroke and 5.00 versus 0.82 for ICH.",
-    "limits": "The ischemic benefit and hemorrhagic harm require individualized assessment; this trial does not establish a universal restart date. Two indexed corrections could not be fully accessed.",
+    "limits": "Open-label; only event adjudication was masked. The ischemic benefit and hemorrhagic harm require individualized assessment; this trial does not establish a universal restart date. Two indexed corrections could not be fully accessed.",
     "sources": [
       {
         "title": "PRESTIGE-AF primary report",
@@ -855,15 +946,15 @@
     "population": "236 adults aged 18–80 with 20–80 mL supratentorial ICH, NIHSS ≥6 and GCS 5–15; 69.5% had primarily deep hemorrhage.",
     "comparison": "Minimally invasive surgery within 72 hours plus medical management versus medical management alone.",
     "result": "There was no demonstrated improvement in 180-day ordinal mRS (OR 1.03; 96% CI 0.62–1.72). Thirty-day mortality was 7.2% versus 9.8% (difference −2.5 percentage points; 95% CI −11.7 to 4.8).",
-    "limits": "Enrollment stopped early after a feasibility analysis. Imprecision limits conclusions; do not treat the result as proof of equivalence or interchange its technique and timing with ENRICH.",
+    "limits": "Open-label with blinded 180-day mRS assessment. Enrollment stopped early after a feasibility analysis. Imprecision limits conclusions; do not treat the result as proof of equivalence or interchange its technique and timing with ENRICH.",
     "sources": [
       {
         "title": "MIND primary report",
         "url": "https://pubmed.ncbi.nlm.nih.gov/40892424/",
         "year": 2025,
         "type": "Randomized trial",
-        "checkedAt": "2026-10-01",
-        "access": "Primary abstract checked."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract checked; PMC full text (PMC12406146) read 2026-12-25 for blinding."
       }
     ],
     "relatedTopic": "ich-surgery"
@@ -887,7 +978,7 @@
     "population": "Adults aged 18–75 with severe basal ganglia or thalamic ICH (GCS 8–13, NIHSS 10–30, stable volume 30–100 mL) randomized within 66 hours of onset; 201 randomized, 197 analyzed after delayed consent (median volume 57 mL).",
     "comparison": "Decompressive craniectomy plus best medical treatment versus best medical treatment alone.",
     "result": "At 180 days, mRS 5–6 occurred in 44% versus 58% (adjusted risk ratio 0.77; 95% CI 0.59–1.01; p=0.057). The report characterized the evidence as weak.",
-    "limits": "Stopped early for funding; survival often involved severe disability. This is a decompression study in deep ICH, not evidence for every hemorrhage location or evacuation technique. Two indexed correction bodies were inaccessible.",
+    "limits": "Open-label with blinded outcome assessment, stopped early for lack of funding; survival often involved severe disability. This is a decompression study in deep ICH, not evidence for every hemorrhage location or evacuation technique. Two indexed correction bodies were inaccessible.",
     "sources": [
       {
         "title": "SWITCH primary report",
@@ -986,6 +1077,7 @@
     "population": "2,860 patients with recent ischemic stroke/TIA and cerebrovascular or coronary atherosclerosis in France and South Korea.",
     "comparison": "LDL target below 70 versus 90–110 mg/dL, using statin, ezetimibe or both.",
     "result": "Over median 3.5 years, ischemic stroke, MI, urgent coronary/carotid revascularization or cardiovascular death occurred in 8.5% versus 10.9% (adjusted HR 0.78; 95% CI 0.61–0.98). Intracranial hemorrhage and new diabetes did not differ significantly.",
+    "later": "In the French cohort (2,148 patients; median 5.3 years; Stroke 2020), the primary endpoint occurred in 9.6% versus 12.9% (HR 0.74; 95% CI 0.57–0.94).",
     "limits": "Stopped administratively before the planned event count. This composite is broader than recurrent stroke; nonsignificant safety differences do not prove equivalence. The trial did not test a target below 55 mg/dL.",
     "sources": [
       {
@@ -995,6 +1087,14 @@
         "type": "Randomized trial",
         "checkedAt": "2026-10-21",
         "access": "Primary abstract read via PubMed/NLM; online publication 2019, print issue 2020. Full report and supplements not reviewed."
+      },
+      {
+        "title": "Treat Stroke to Target French cohort",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32078484/",
+        "year": 2020,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PubMed abstract read 2026-12-25; French subset of the original randomized population."
       }
     ],
     "relatedTopic": "lipid-management"
@@ -1185,7 +1285,8 @@
     "population": "1,015 patients with cryptogenic stroke and atrial cardiopathy defined by ECG, NT-proBNP or indexed left-atrial diameter; no AF at randomization.",
     "comparison": "Apixaban, with dose reduction when indicated, versus aspirin 81 mg daily.",
     "result": "Recurrent stroke was 4.4% per year in both groups (HR 1.00; 95% CI 0.64–1.55). Symptomatic intracranial hemorrhage occurred in 0 versus 7 patients; other major hemorrhage in 5 versus 5.",
-    "limits": "Stopped for futility; mean follow-up 1.8 years. A 2026 secondary bleeding analysis reported fewer intracranial hemorrhages with apixaban than aspirin (annualized difference −1.4% in the on-treatment safety sample; −1.0% by intention to treat); the symptomatic ICH difference was not significant by intention to treat, other major and minor bleeding did not differ, and event counts were small, so this does not establish a safety advantage or change the neutral efficacy result. Biomarker-defined atrial cardiopathy is distinct from documented AF.",
+    "later": "A 2026 secondary analysis reported fewer intracranial hemorrhages with apixaban than aspirin (0 vs 9 on treatment, annualized difference −1.4%; 3 vs 12 by intention to treat, −1.0%). Symptomatic ICH by intention to treat (2 vs 8) and other major or minor bleeding did not differ significantly; these few events do not establish a safety advantage.",
+    "limits": "Stopped for futility; mean follow-up 1.8 years. Biomarker-defined atrial cardiopathy is distinct from documented AF.",
     "sources": [
       {
         "title": "ARCADIA primary report",
@@ -1200,8 +1301,8 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/41741942/",
         "year": 2026,
         "type": "Report",
-        "checkedAt": "2026-10-31",
-        "access": "PubMed abstract read 2026-10-31; secondary analysis (primary safety sample censored at permanent study-drug discontinuation; intention-to-treat sensitivity analysis)."
+        "checkedAt": "2026-12-25",
+        "access": "PMC full text (PMC13757971) read 2026-12-25; secondary analysis (safety sample: events until 30 days after permanent study-drug discontinuation; intention-to-treat sensitivity analysis)."
       }
     ],
     "relatedTopic": "stroke-workup"
@@ -1226,6 +1327,7 @@
     "population": "441 patients aged at least 40 with cryptogenic stroke, no AF on at least 24-hour ECG monitoring, randomized within 90 days.",
     "comparison": "Insertable cardiac monitor versus conventional follow-up.",
     "result": "The primary endpoint, detection of AF lasting over 30 seconds within six months, occurred in 8.9% versus 1.4% (HR 6.4; 95% CI 1.9–21.7). At 12 months, detection was 12.4% versus 2.0%.",
+    "later": "At 36 months (2016 report), AF detection was 30.0% versus 3.0%.",
     "limits": "This was a detection trial, not proof of reduced recurrent stroke or a universal anticoagulation threshold for every device-detected episode. The abstract does not detail implantation harms.",
     "sources": [
       {
@@ -1235,6 +1337,14 @@
         "type": "Randomized trial",
         "checkedAt": "2026-10-21",
         "access": "Primary abstract checked."
+      },
+      {
+        "title": "CRYSTAL AF 3-year results",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26763225/",
+        "year": 2016,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PubMed abstract read 2026-12-25; follow-up of the original randomized population to 36 months."
       }
     ],
     "relatedTopic": "stroke-workup"
@@ -1258,32 +1368,33 @@
     "question": "Did adding revascularization improve outcomes on intensive medical therapy?",
     "population": "Two parallel trials of ≥70% stenosis without carotid-territory stroke, TIA or amaurosis fugax for 180 days: 1,245 in the stenting trial and 1,240 in the endarterectomy trial.",
     "comparison": "Each procedure plus intensive medical management versus intensive medical management alone.",
-    "result": "The four-year composite of stroke/death through day 44 or later ipsilateral ischemic stroke was 2.8% versus 6.0% with stenting (P=0.02), and 3.7% versus 5.3% with endarterectomy (P=0.24). Early events included seven strokes and one death with stenting versus none medically; nine versus three strokes in the endarterectomy trial. Prespecified cognitive outcomes (2,165 US patients, up to 4 years) did not differ with either procedure (composite z-score differences 0.03 and 0.02). In the CREST-H substudy (392 enrolled), 1-year cognitive change did not differ by baseline hemodynamic impairment (interaction P=0.40).",
-    "limits": "Separate trials did not compare stenting directly with endarterectomy. Only certified high-volume operators took part, and 17–18% of medical-therapy patients later underwent revascularization. Results concern selected asymptomatic disease and include procedural harms; they do not establish a universal procedure choice.",
+    "result": "The four-year composite of stroke/death through day 44 or later ipsilateral ischemic stroke was 2.8% versus 6.0% with stenting (difference 3.2 points; 95% CI 0.6–5.9; P=0.02), and 3.7% versus 5.3% with endarterectomy (difference 1.6 points; 95% CI −1.1 to 4.3; P=0.24). Early events included seven strokes and one death with stenting versus none medically; nine versus three strokes in the endarterectomy trial.",
+    "later": "Prespecified cognitive outcomes (2,165 US patients, up to 4 years) did not differ significantly with either procedure (composite z-score differences 0.03 and 0.02). In the CREST-H substudy (392 enrolled; primary analysis in 51 with reduced baseline cognition), revascularization did not improve 1-year cognition, and the effect did not vary significantly with baseline hemodynamic impairment (interaction P=0.40).",
+    "limits": "Patients and treating physicians were not blinded (stroke adjudicators were), stenting was transfemoral (transcarotid revascularization, or TCAR, was not tested), and the trials did not compare stenting with endarterectomy. Only certified high-volume operators took part, and 17–18% of medical-therapy patients later underwent revascularization. In a tipping-point analysis, the stenting result lost significance with three more events in the stenting group or four fewer in the medical group.",
     "sources": [
       {
         "title": "CREST-2 primary report",
         "url": "https://pubmed.ncbi.nlm.nih.gov/41269206/",
         "year": 2026,
         "type": "Randomized trial",
-        "checkedAt": "2026-10-21",
-        "access": "PMC full text (PMC13148431) read 2026-10-21; online publication 2025, print issue 2026. Supplement not reviewed."
+        "checkedAt": "2026-12-25",
+        "access": "PMC full text (PMC13148431) read 2026-12-25; online publication 2025, print issue 2026. Supplement not reviewed."
       },
       {
         "title": "CREST-2 cognitive outcomes",
         "url": "https://pubmed.ncbi.nlm.nih.gov/42747844/",
         "year": 2026,
         "type": "Report",
-        "checkedAt": "2026-10-31",
-        "access": "Primary abstract read 2026-10-31; prespecified secondary outcomes of both randomized trials."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read 2026-12-25; prespecified secondary outcomes of both randomized trials."
       },
       {
         "title": "CREST-H hemodynamic-impairment substudy",
         "url": "https://pubmed.ncbi.nlm.nih.gov/42747834/",
         "year": 2026,
         "type": "Report",
-        "checkedAt": "2026-10-31",
-        "access": "Primary abstract read 2026-10-31; randomized substudy of CREST-2."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read 2026-12-25; randomized substudy of CREST-2."
       }
     ],
     "relatedTopic": "carotid"
@@ -1291,7 +1402,7 @@
   {
     "id": "ecst-2",
     "title": "ECST-2 — two-year interim carotid revascularization evidence",
-    "headline": "Lower-risk carotid stenosis: no difference at 2 years",
+    "headline": "Lower-risk carotid stenosis: no significant difference at 2 years",
     "year": 2025,
     "settings": [
       "clinic",
@@ -1308,7 +1419,7 @@
     "question": "Did revascularization add benefit in lower-risk carotid stenosis?",
     "population": "429 randomized patients with ≥50% asymptomatic or symptomatic stenosis and CAR-score predicted five-year ipsilateral stroke risk below 20%.",
     "comparison": "Optimized medical therapy alone versus medical therapy plus revascularization.",
-    "result": "At two years, the hierarchical composite of periprocedural death/fatal stroke/fatal MI, nonfatal stroke, nonfatal MI and new silent infarction showed no difference (medical/procedure win ratio 1.01; 95% CI 0.60–1.70). One periprocedural death followed endarterectomy.",
+    "result": "At two years, the hierarchical composite of periprocedural death/fatal stroke/fatal MI, nonfatal stroke, nonfatal MI and new silent infarction did not differ significantly (medical/procedure win ratio 1.01; 95% CI 0.60–1.70). One periprocedural death followed endarterectomy.",
     "limits": "Interim analysis with wide uncertainty, a selected risk population and an endpoint that includes silent infarction. It does not establish equivalence or negate benefit in higher-risk symptomatic disease.",
     "sources": [
       {
@@ -1342,7 +1453,8 @@
     "population": "108 patients with moderate-to-severe arm weakness at least nine months after ischemic stroke.",
     "comparison": "Implanted active versus sham vagus stimulation paired with six weeks of rehabilitation; all participants received implants.",
     "result": "The primary Fugl-Meyer upper-extremity improvement immediately after therapy was 5.0 versus 2.4 points (difference 2.6; 95% CI 1.0–4.2). One serious surgery-related vocal-cord paresis occurred in the sham group.",
-    "limits": "Small, selected chronic-stroke trial. The endpoint measures impairment, not independent living; both arms carried implantation risks. Trial efficacy does not establish individual candidacy, device availability or coverage. A 2026 Cochrane review (10 RCTs, 7 transcutaneous; mostly high risk of bias) rated the arm-motor evidence very uncertain; 2-year gains (post hoc) are uncontrolled because both arms then received active stimulation.",
+    "later": "At 2 years (Neurology 2026; post hoc), the Fugl-Meyer score was 7.5 points above baseline (95% CI 5.8–9.2) in the 49 of 108 patients assessed. There was no control group: by then both arms had received active stimulation.",
+    "limits": "Small, selected chronic-stroke trial; the endpoint measures impairment, not independent living, and both arms carried implantation risks. Trial efficacy does not establish individual candidacy, device availability or coverage. A 2026 Cochrane review (10 RCTs, 7 transcutaneous; mostly high risk of bias) rated the arm-motor evidence very uncertain.",
     "sources": [
       {
         "title": "VNS-REHAB primary report",
@@ -1357,8 +1469,8 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/42447422/",
         "year": 2026,
         "type": "Report",
-        "checkedAt": "2026-10-21",
-        "access": "Primary abstract read."
+        "checkedAt": "2026-12-25",
+        "access": "PMC full text (PMC13382849) read 2026-12-25; uncontrolled 2-year follow-up (49 of 108 participants)."
       },
       {
         "title": "Cochrane review of VNS for post-stroke motor function",
@@ -1390,7 +1502,8 @@
     "population": "2,104 adults with ischemic or hemorrhagic stroke meeting physiological criteria at 56 stroke units.",
     "comparison": "Frequent, higher-dose very early mobilization plus usual care versus usual stroke-unit care.",
     "result": "At three months, mRS 0–2 was less frequent with the intervention: 46% versus 50% (adjusted OR 0.73; 95% CI 0.59–0.90). Mortality was 8% versus 7% (OR 1.34; 95% CI 0.93–1.93). Nonfatal serious adverse events were 19% versus 20%.",
-    "limits": "This tests a timing-and-dose package, not a mandate for bed rest or an isolated timing threshold. Most usual-care patients also mobilized within 24 hours. Detailed protocol and 2015 correction effects remain unverified.",
+    "later": "The 2017 full report gave the same primary estimate. In a prespecified nonrandomized dose–response analysis, shorter, more frequent sessions were associated with better outcome.",
+    "limits": "This tests a timing-and-dose package, not a mandate for bed rest or an isolated timing threshold. Most usual-care patients also mobilized within 24 hours.",
     "sources": [
       {
         "title": "AVERT primary report",
@@ -1399,6 +1512,22 @@
         "type": "Randomized trial",
         "checkedAt": "2026-10-01",
         "access": "Primary abstract read via PubMed/NLM. The 2017 correction changes licensing only; the 2015 correction body was inaccessible. Full protocol and supplements not reviewed."
+      },
+      {
+        "title": "AVERT full trial report",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28967376/",
+        "year": 2017,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PubMed abstract read 2026-12-25; full report not reviewed."
+      },
+      {
+        "title": "AVERT prespecified dose–response analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26888985/",
+        "year": 2016,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PubMed abstract read 2026-12-25; analyzed irrespective of assigned group, so not a randomized comparison. One indexed correction; its text was not accessible."
       }
     ],
     "relatedTopic": "inpatient-care"
@@ -1456,7 +1585,7 @@
     "population": "206 participants with intracranial ICA or proximal MCA occlusion, last known well 6–24 hours earlier, and age-dependent mismatch between clinical deficit and infarct volume.",
     "comparison": "Thrombectomy plus standard care versus standard care alone.",
     "result": "At 90 days, the coprimary outcomes favored thrombectomy: utility-weighted mRS (0–10 scale) 5.5 versus 3.4 and mRS 0–2 in 49% versus 13% (adjusted difference 33 percentage points; 95% credible interval 24–44). Symptomatic intracranial hemorrhage was 6% versus 3%; mortality was 19% versus 18%, without significant differences.",
-    "limits": "Stopped early after a prespecified interim analysis. Age, deficit and core criteria matter; clinical–core mismatch is not interchangeable with perfusion mismatch.",
+    "limits": "Open-label with blinded outcome assessment; stopped early after a prespecified interim analysis. Age, deficit and core criteria matter; clinical–core mismatch is not interchangeable with perfusion mismatch.",
     "sources": [
       {
         "title": "DAWN primary report",
@@ -1465,6 +1594,14 @@
         "type": "Randomized trial",
         "checkedAt": "2026-10-01",
         "access": "Primary abstract and indexed notices checked."
+      },
+      {
+        "title": "DAWN trial methods",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28569123/",
+        "year": 2017,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PubMed abstract read 2026-12-25; cited here for the open-label, blinded-endpoint design."
       }
     ],
     "relatedTopic": "evt-selection"
@@ -1472,7 +1609,7 @@
   {
     "id": "defuse-3",
     "title": "DEFUSE 3 — perfusion selection at 6–16 hours",
-    "headline": "6–16 h perfusion mismatch: mRS 0–2 45 vs 17%",
+    "headline": "6–16 h perfusion mismatch: mRS shift OR 2.77; mRS 0–2 45 vs 17%",
     "year": 2018,
     "settings": [
       "on-call",
@@ -1487,7 +1624,7 @@
     "population": "182 participants with ICA or proximal MCA occlusion, last known well 6–16 hours earlier, core <70 mL and perfusion lesion-to-core ratio ≥1.8.",
     "comparison": "Thrombectomy plus standard medical therapy versus medical therapy alone.",
     "result": "The primary 90-day mRS shift favored thrombectomy (odds ratio 2.77; P<0.001). Functional independence was 45% versus 17%; mortality 14% versus 26% (P=0.05). Symptomatic intracranial hemorrhage was 7% versus 4% (P=0.75).",
-    "limits": "Stopped early for efficacy. This is a selected mismatch population; the abbreviated criteria here do not replace the complete imaging and eligibility protocol.",
+    "limits": "Open-label with blinded outcome assessment; stopped early for efficacy. This is a selected mismatch population; the abbreviated criteria here do not replace the complete imaging and eligibility protocol.",
     "sources": [
       {
         "title": "DEFUSE 3 primary report",
@@ -1583,7 +1720,7 @@
     "population": "656 Chinese patients with anterior-circulation LVO at 41 academic centers.",
     "comparison": "EVT alone versus IV alteplase within 4.5 hours followed by EVT.",
     "result": "EVT alone was noninferior for the mRS distribution (adjusted cOR 1.07; 95% CI 0.81–1.40) with a 20% margin, but successful reperfusion was lower before EVT (2.4% vs 7.0%) and overall (79.4% vs 84.5%). Mortality 17.7% vs 18.8%.",
-    "limits": "Wide noninferiority margin; European and Canadian trials (SWIFT DIRECT, MR CLEAN-NO IV) did not confirm noninferiority.",
+    "limits": "Open-label with blinded outcome assessment. Wide noninferiority margin; European and Canadian trials (SWIFT DIRECT, MR CLEAN-NO IV) did not confirm noninferiority.",
     "sources": [
       {
         "title": "DIRECT-MT primary report",
@@ -1592,6 +1729,14 @@
         "type": "Randomized trial",
         "checkedAt": "2026-10-21",
         "access": "Primary abstract verified via PubMed."
+      },
+      {
+        "title": "DIRECT-MT protocol",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31663831/",
+        "year": 2020,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PubMed abstract read 2026-12-25; cited here for the open-label, blinded-endpoint design."
       }
     ],
     "relatedTopic": "evt-selection"
@@ -1649,17 +1794,17 @@
     ],
     "question": "Does EVT help mild (NIHSS <6) anterior-circulation LVO stroke with a small core and a large perfusion mismatch within 24 hours?",
     "population": "304 randomized in China (300 in the modified intention-to-treat analysis: 144 EVT, 156 medical) within 24 hours of onset or last known well, with NIHSS <6 and ICA, M1 or M2 occlusion, core ≤50 mL and perfusion mismatch ≥50 mL (protocol); the registry also lists age 18–80, prestroke mRS 0 and ASPECTS ≥6.",
-    "comparison": "EVT plus medical management versus medical management alone.",
+    "comparison": "EVT plus medical management versus medical management alone; the registry allowed rescue EVT in the medical arm for an NIHSS rise ≥4 within 24 hours of onset.",
     "result": "mRS 0–1 at 90 days occurred in 69.4% vs 50.0% (OR 2.32; 95% CI 1.41–3.81). Symptomatic ICH within 48 h occurred in 3 patients in each group; serious procedure-related complications occurred in 19 EVT patients (13.2%); one death overall (EVT group).",
-    "limits": "Open-label (blinded endpoint per protocol), single-country and perfusion-selected. It postdates AHA/ASA 2026, whose graded anterior-circulation EVT recommendations require NIHSS ≥6, so it is not a graded recommendation. Serious procedural complications were frequent. Eligibility is from the registry and protocol abstract; the full NEJM report was not reviewed.",
+    "limits": "Open-label (blinded endpoint per protocol), single-country and perfusion-selected. It postdates AHA/ASA 2026, whose graded anterior-circulation EVT recommendations require NIHSS ≥6, so it is not a graded recommendation. Eligibility is from the registry and protocol abstract; the full NEJM report was not reviewed.",
     "sources": [
       {
         "title": "MILD-MT primary report",
         "url": "https://pubmed.ncbi.nlm.nih.gov/42929671/",
         "year": 2026,
         "type": "Randomized trial",
-        "checkedAt": "2026-10-31",
-        "access": "PubMed abstract read 2026-10-31; NEJM full text not reachable. Registry eligibility (NCT06179017) read 2026-10-31."
+        "checkedAt": "2026-12-25",
+        "access": "PubMed abstract read 2026-12-25; NEJM full text not reviewed. Registry eligibility and rescue-EVT rule (NCT06179017) read 2026-12-25."
       },
       {
         "title": "MILD-MT protocol",
@@ -1765,8 +1910,8 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/36774935/",
         "year": 2023,
         "type": "Randomized trial",
-        "checkedAt": "2026-10-03",
-        "access": "Primary abstract verified via PubMed."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract verified via PubMed. A correction is indexed (Lancet 2023;401:1078); its text was not accessible."
       }
     ],
     "relatedTopic": "thrombolytic-choice"
@@ -1896,7 +2041,8 @@
     "population": "516 Chinese patients with MCA or ICA occlusion and perfusion mismatch, 4.5–24 hours from last known well; under 2% had rescue EVT.",
     "comparison": "Tenecteplase 0.25 mg/kg (max 25 mg) versus standard medical treatment.",
     "result": "mRS 0–1 at 90 days occurred in 33.0% vs 24.2% (relative rate 1.37; 95% CI 1.04–1.81). Mortality 13.3% vs 13.1%; symptomatic ICH within 36 hours 3.0% vs 0.8%.",
-    "limits": "Single-country trial without EVT access; it does not apply when EVT is available (see TIMELESS).",
+    "later": "Post hoc (Stroke 2026), the effect did not differ significantly between wake-up stroke (185 patients; mRS 0–1 28.7% vs 22.6%) and witnessed onset (292 patients; 35.7% vs 25.5%; interaction P=0.76), but it was not significant in either subgroup alone.",
+    "limits": "Open-label (blinded endpoint), single-country trial without EVT access; it does not apply when EVT is available (see TIMELESS).",
     "sources": [
       {
         "title": "TRACE-III primary report",
@@ -1905,14 +2051,22 @@
         "type": "Randomized trial",
         "checkedAt": "2026-10-03",
         "access": "Primary abstract verified via PubMed."
+      },
+      {
+        "title": "TRACE-III wake-up versus witnessed-onset analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43237123/",
+        "year": 2026,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PubMed abstract read 2026-12-25; post hoc analysis, also cited here for the open-label, blinded-endpoint design."
       }
     ],
     "relatedTopic": "extended-window-ivt"
   },
   {
     "id": "timeless",
-    "title": "TIMELESS — tenecteplase at 4.5–24 hours before planned EVT",
-    "headline": "Late tenecteplase with EVT: no benefit (cOR 1.13)",
+    "title": "TIMELESS — tenecteplase at 4.5–24 hours, with or without EVT",
+    "headline": "Late tenecteplase, most with EVT: no benefit (cOR 1.13)",
     "year": 2024,
     "settings": [
       "on-call",
@@ -1996,7 +2150,8 @@
     "question": "What were the benefits and harms of 30-day ticagrelor–aspirin?",
     "population": "11,016 participants with noncardioembolic stroke (NIHSS ≤5) or qualifying TIA, treated within 24 hours; thrombolysis and thrombectomy recipients were excluded.",
     "comparison": "Ticagrelor plus aspirin versus aspirin alone for 30 days.",
-    "result": "Stroke or death at 30 days occurred in 5.5% versus 6.6% (hazard ratio 0.83; 95% CI 0.71–0.96). Severe bleeding occurred in 0.5% versus 0.1%. Disability did not differ significantly.",
+    "result": "Stroke or death at 30 days occurred in 5.5% versus 6.6% (hazard ratio 0.83; 95% CI 0.71–0.96). Severe bleeding occurred in 0.5% versus 0.1%. Overall disability did not differ significantly.",
+    "later": "In an exploratory analysis (JAMA Neurol 2020), disabling stroke or death by 30 days was less frequent with ticagrelor (4.0% versus 4.7%; HR 0.83; 95% CI 0.69–0.99).",
     "limits": "This trial did not compare ticagrelor with clopidogrel. Review the qualifying TIA criteria and bleeding exclusions; do not extrapolate to reperfusion-treated patients or long-term dual therapy.",
     "sources": [
       {
@@ -2006,6 +2161,14 @@
         "type": "Randomized trial",
         "checkedAt": "2026-10-01",
         "access": "Primary abstract and indexed notices checked."
+      },
+      {
+        "title": "THALES disabling-stroke analysis (exploratory)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33159526/",
+        "year": 2020,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PMC full text (PMC7648910) read 2026-12-25. One correction is indexed (\"Error in Figure\", PMID 33346782); its body could not be retrieved."
       }
     ],
     "relatedTopic": "minor-stroke-antiplatelets"
@@ -2063,7 +2226,7 @@
     "population": "12,327 patients within 72 hours of noncardioembolic ischemic stroke or high-risk TIA with atherosclerosis or nonlacunar infarct.",
     "comparison": "Asundexian 50 mg daily versus placebo, on top of single or dual antiplatelet therapy.",
     "result": "Ischemic stroke 6.2% vs 8.4% (cause-specific HR 0.74; 95% CI 0.65–0.84). Major bleeding 1.9% vs 1.7% (HR 1.10; 95% CI 0.85–1.44); lower gastrointestinal bleeding 1.7% vs 1.0% (csHR 1.75).",
-    "limits": "Industry-funded. US approval (November 2026, Sunharbo): 50 mg once daily with antiplatelet therapy after recent noncardioembolic ischemic stroke (NIHSS ≤15) or high-risk TIA; not studied within 48 h before thrombolysis and withheld for at least 24 h after it; held at least 24 h before elective procedures; not recommended in Child-Pugh B or C; avoid combined P-gp and strong CYP3A4 inducers. Label: major bleeding was numerically higher in the first 90 days (4.5 vs 3.1 per 100 person-years; HR 1.46, 95% CI 0.99–2.16), over age 75 (2.6 vs 1.7) and after high-risk TIA (2.9 vs 1.0). Not approved for AF: asundexian was inferior to apixaban there (OCEANIC-AF: stroke or systemic embolism 1.3 vs 0.4%; HR 3.79; stopped early). Milvexian, a different factor XIa inhibitor, was stopped for futility after acute coronary syndrome (LIBREXIA-ACS: cardiovascular death, MI or ischemic stroke 5.4 vs 5.1%; HR 1.05). Its stroke trial (LIBREXIA-STROKE) is listed as completed on the registry (December 2026) with no results posted or published.",
+    "limits": "Industry-funded. US approval (November 2026, Sunharbo): 50 mg once daily with antiplatelet therapy after recent noncardioembolic ischemic stroke (NIHSS ≤15) or high-risk TIA; not studied within 48 h before thrombolysis and withheld for at least 24 h after it; held at least 24 h before elective procedures; not recommended in Child-Pugh B or C; avoid combined P-gp and strong CYP3A4 inducers. Label: major bleeding was numerically higher in the first 90 days (4.5 vs 3.1 per 100 person-years; HR 1.46, 95% CI 0.99–2.16), over age 75 (2.6 vs 1.7) and after high-risk TIA (2.9 vs 1.0). Not approved for AF: asundexian was inferior to apixaban there (OCEANIC-AF: stroke or systemic embolism 1.3 vs 0.4%; HR 3.79; stopped early). Milvexian, a different factor XIa inhibitor, was stopped for futility after acute coronary syndrome (LIBREXIA-ACS: cardiovascular death, MI or ischemic stroke 5.4 vs 5.1%; HR 1.05). Its stroke trial (LIBREXIA-STROKE; 12,523 participants) missed its primary end point, time to ischemic stroke: numerically fewer strokes than placebo, superiority not established (sponsor announcement, December 2026; no figures published).",
     "sources": [
       {
         "title": "OCEANIC-STROKE primary report",
@@ -2102,8 +2265,16 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/42670965/",
         "year": 2026,
         "type": "Randomized trial",
-        "checkedAt": "2026-12-10",
-        "access": "Primary abstract re-read 2026-11-14; ACS population, not stroke. LIBREXIA-STROKE registry NCT05702034 re-checked 2026-12-10 (ClinicalTrials.gov API): completed, last update posted 2026-12-01, no results posted. No LIBREXIA-STROKE report found in PubMed on 2026-12-10."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read 2026-11-14; ACS population, not stroke. LIBREXIA-STROKE registry NCT05702034 re-checked 2026-12-25 (ClinicalTrials.gov connector): completed October 21, 2026, 12,523 enrolled, no results posted. No LIBREXIA-STROKE report found in PubMed on 2026-12-25."
+      },
+      {
+        "title": "LIBREXIA-STROKE topline announcement (milvexian after stroke or TIA)",
+        "url": "https://www.businesswire.com/news/home/20261213297901/en/Update-on-Phase-3-LIBREXIA-Stroke-Trial",
+        "year": 2026,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "Sponsor press release, December 2026. Read 2026-12-25 only as extracts in web search results; the page could not be opened. Not peer reviewed; no event rates given."
       }
     ],
     "relatedTopic": "research-adjuncts"
@@ -2124,26 +2295,35 @@
       "adjunct"
     ],
     "question": "Does adding IV argatroban or eptifibatide to thrombolysis reduce disability?",
-    "population": "514 patients given IVT within 3 hours at 57 US sites; 44% had EVT.",
+    "population": "514 patients with NIHSS ≥6 given IVT within 3 hours at 57 US sites; 44% had EVT.",
     "comparison": "Argatroban or eptifibatide versus placebo, within 75 minutes of thrombolysis.",
     "result": "Neither improved utility-weighted mRS (0–10): 5.2 with argatroban, 6.3 with eptifibatide, 6.8 with placebo. Symptomatic ICH 4%, 3% and 2%; mortality 24%, 12% and 8%.",
-    "limits": "Adaptive design with a small argatroban arm; results do not support routine adjunctive antithrombotics. In the prespecified thrombectomy cohort (254 planned for EVT), neither agent improved reperfusion or 90-day outcome.",
+    "later": "In the prespecified thrombectomy cohort (254 planned for EVT; JAMA Neurol 2025), neither agent improved reperfusion or 90-day outcome. In the prespecified IVT-only cohort (260 patients; Neurology 2025), neither improved outcome and mortality was higher: argatroban 14.3%, eptifibatide 11.4%, placebo 3.4%.",
+    "limits": "Stopped early for futility (514 of a maximum 1,200 enrolled); single-blind, adaptive design with a small argatroban arm (59 patients). Results do not support routine adjunctive antithrombotics.",
     "sources": [
       {
         "title": "MOST primary report",
         "url": "https://pubmed.ncbi.nlm.nih.gov/39231343/",
         "year": 2024,
         "type": "Randomized trial",
-        "checkedAt": "2026-10-21",
-        "access": "Primary abstract verified via PubMed."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract verified via PubMed. PMC full text (PMC11528349) read 2026-12-25 for planned sample size, early stop, blinding and NIHSS entry criterion."
       },
       {
         "title": "MOST thrombectomy-cohort analysis (preplanned)",
         "url": "https://pubmed.ncbi.nlm.nih.gov/40824660/",
         "year": 2025,
         "type": "Report",
-        "checkedAt": "2026-10-31",
-        "access": "PubMed abstract read 2026-10-31 (PMC12362272 not read)."
+        "checkedAt": "2026-12-25",
+        "access": "PubMed abstract re-read 2026-12-25 (full text, PMC12362272, not read). One correction is indexed (\"Error in Figure\", JAMA Neurol 2025;82:1077); its body could not be retrieved."
+      },
+      {
+        "title": "MOST IVT-only cohort analysis (prespecified)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41071964/",
+        "year": 2025,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PubMed abstract read 2026-12-25."
       }
     ],
     "relatedTopic": "research-adjuncts"
@@ -2234,31 +2414,40 @@
     "population": "886 patients with NIHSS 0–5 and intracranial occlusion or focal perfusion abnormality at 48 hospitals in 10 countries, enrolled within 12 hours.",
     "comparison": "Tenecteplase 0.25 mg/kg versus non-thrombolytic standard care.",
     "result": "Return to baseline mRS at 90 days occurred in 72% vs 75% (RR 0.96; 95% CI 0.88–1.04). Deaths 5% vs 1% (adjusted HR 3.8; 1.4–10.2); symptomatic ICH 2% vs <1%.",
-    "limits": "Stopped early for futility; open-label. In a secondary analysis (JAMA Neurol 2025), the 100 patients with disabling deficits (TREAT Task Force definition) showed no benefit either (return to baseline 54.7 vs 68.1%; aRR 0.81, 0.60–1.10; interaction P=.32), but most were treated after 4.5 h (median onset to treatment 411 min), so it says little about disabling deficits within 4.5 h. A prespecified analysis by baseline occlusion (Eur Stroke J 2026; 881 patients) found no benefit with complete occlusion (aRR 1.00, 0.89–1.12), near occlusion (0.85, 0.71–1.01) or a perfusion deficit without visible occlusion (1.03, 0.90–1.18), and with near occlusion 90-day mortality was 6.5 vs 0% (exploratory); it was not powered for subgroups, and most occlusions were medium-vessel (LVO about 1 in 6), so it says little about minor stroke with LVO.",
+    "later": "Secondary analyses found no benefit with disabling deficits (JAMA Neurol 2025; 100 patients; return to baseline 54.7 vs 68.1%; aRR 0.81, 0.60–1.10) or in any baseline-occlusion subgroup (Eur Stroke J 2026; complete aRR 1.00, 0.89–1.12; near 0.85, 0.71–1.01; perfusion deficit only 1.03, 0.90–1.18), and with near occlusion 90-day deaths were higher with tenecteplase (6.5 vs 0%; exploratory). Post hoc (Neurology 2026), the 208 patients older than 80 did worse with tenecteplase (mRS 0–1 46.2 vs 59.8%; aRR 0.83, 0.72–0.97) and had more serious adverse events.",
+    "limits": "Stopped early for futility; open-label. Most patients with disabling deficits were treated after 4.5 h (median 411 min), so the trial says little about disabling deficits within 4.5 h. Only about 1 in 6 occlusions was an LVO, so it also says little about minor stroke with LVO.",
     "sources": [
       {
         "title": "TEMPO-2 primary report",
         "url": "https://pubmed.ncbi.nlm.nih.gov/38768626/",
         "year": 2024,
         "type": "Randomized trial",
-        "checkedAt": "2026-10-17",
-        "access": "Primary abstract verified via PubMed."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract verified via PubMed. One correction is indexed (Lancet 2024;403:2596); its body could not be retrieved, so its scope is unresolved."
       },
       {
         "title": "TEMPO-2 secondary analysis by disabling deficit (TREAT Task Force definition)",
         "url": "https://pubmed.ncbi.nlm.nih.gov/41143808/",
         "year": 2025,
         "type": "Report",
-        "checkedAt": "2026-10-31",
-        "access": "Primary abstract read via PubMed on 2026-10-31; secondary analysis of the original randomized population (884 analyzed), not a new trial; PMC full text (PMC12560024) not reviewed."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read via PubMed on 2026-12-25; secondary analysis of the original randomized population (884 analyzed), not a new trial; PMC full text (PMC12560024) not reviewed."
       },
       {
         "title": "TEMPO-2 secondary analysis by baseline occlusion status",
         "url": "https://pubmed.ncbi.nlm.nih.gov/42734928/",
         "year": 2026,
         "type": "Report",
-        "checkedAt": "2026-10-31",
-        "access": "PMC full text (PMC13573578) read 2026-10-31; prespecified secondary analysis of the original randomized population, not a new trial."
+        "checkedAt": "2026-12-25",
+        "access": "PMC full text (PMC13573578) re-read 2026-12-25; prespecified secondary analysis of the original randomized population, not a new trial."
+      },
+      {
+        "title": "TEMPO-2 post hoc analysis of patients older than 80",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41980227/",
+        "year": 2026,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PubMed abstract read 2026-12-25; post hoc analysis of the original randomized population, not a new trial."
       }
     ],
     "relatedTopic": "minor-stroke-antiplatelets"
@@ -2283,7 +2472,7 @@
     "population": "1,382 Chinese patients treated with IVT, NIHSS 4–10.",
     "comparison": "Aspirin plus ticagrelor started before, during or after IVT (ticagrelor through day 7) versus placebo; open-label aspirin from day 2.",
     "result": "mRS 0–1 at 90 days occurred in 68.7% vs 62.0% (RR 1.11; 95% CI 1.03–1.20). Symptomatic ICH within 36 hours 0.9% vs 0.7% (RR 1.20; 95% CI 0.37–3.93).",
-    "limits": "Single-country trial; the wide sICH confidence interval cannot exclude harm, and it challenges the usual 24-hour wait after IVT.",
+    "limits": "Single-country trial; the wide sICH confidence interval cannot exclude harm. It challenges the usual 24-hour wait after IVT, but EAST (China; NIHSS 0–5; clopidogrel plus aspirin within 6 h after IVT; 995 analyzed) found no benefit (mRS 0–1 89.7 vs 89.6%).",
     "sources": [
       {
         "title": "TAPIS primary report",
@@ -2292,6 +2481,14 @@
         "type": "Randomized trial",
         "checkedAt": "2026-10-03",
         "access": "Primary abstract verified via PubMed."
+      },
+      {
+        "title": "EAST: clopidogrel plus aspirin after IVT for minor stroke",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40973702/",
+        "year": 2026,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read via PubMed 2026-12-25."
       }
     ],
     "relatedTopic": "minor-stroke-antiplatelets"
@@ -2315,7 +2512,8 @@
     "question": "How did anticoagulation affect stroke and bleeding in subclinical AF?",
     "population": "4,012 participants with subclinical AF lasting six minutes to 24 hours; mean CHA₂DS₂-VASc 3.9.",
     "comparison": "Apixaban versus aspirin; trial therapy stopped and anticoagulation begun if AF exceeded 24 hours or clinical AF developed.",
-    "result": "Over mean follow-up of 3.5 years, stroke or systemic embolism was 0.78% versus 1.24% per patient-year (hazard ratio 0.63; 95% CI 0.45–0.88; intention-to-treat). Major bleeding was 1.71% versus 0.94% per patient-year (hazard ratio 1.80; 95% CI 1.26–2.57; on-treatment). Prespecified subanalyses: with prior stroke or TIA (346 patients; intention to treat), stroke or systemic embolism was 1.20 vs 3.14% per year (HR 0.40; 95% CI 0.17–0.95) and major bleeding 2.26 vs 1.16% per year (HR 1.94; 95% CI 0.77–4.87). In the on-treatment bleeding analysis, intracranial (0.33 vs 0.40 per 100 patient-years; HR 0.82) and fatal bleeding were similar, gastrointestinal bleeding was higher with apixaban (0.89 vs 0.40; HR 2.23), and most major bleeds were nonemergency hemoglobin drops of ≥2 g/dL.",
+    "result": "Over mean follow-up of 3.5 years, stroke or systemic embolism was 0.78% versus 1.24% per patient-year (hazard ratio 0.63; 95% CI 0.45–0.88; intention-to-treat). Major bleeding was 1.71% versus 0.94% per patient-year (hazard ratio 1.80; 95% CI 1.26–2.57; on-treatment).",
+    "later": "With prior stroke or TIA (prespecified; 346 patients; Lancet Neurol 2025), stroke or systemic embolism was 1.20 vs 3.14% per year (HR 0.40; 95% CI 0.17–0.95) and major bleeding 2.26 vs 1.16% per year (HR 1.94; 95% CI 0.77–4.87). In the on-treatment bleeding analysis (JAMA Cardiol 2025), intracranial (0.33 vs 0.40 per 100 patient-years; HR 0.82; 95% CI 0.43–1.57) and fatal bleeding did not differ significantly, gastrointestinal bleeding was higher with apixaban (0.89 vs 0.40; HR 2.23; 95% CI 1.32–3.78), and most major bleeds were nonemergency hemoglobin drops of ≥2 g/dL.",
     "limits": "Benefit and harm use different analysis populations. These are annualized rates, not cumulative risks; findings concern selected subclinical AF and require individualized risk assessment.",
     "sources": [
       {
@@ -2339,8 +2537,8 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/41222953/",
         "year": 2025,
         "type": "Report",
-        "checkedAt": "2026-10-31",
-        "access": "PubMed abstract read 2026-10-31 (PMC12613090 not read); prespecified on-treatment subanalysis (3,961 patients)."
+        "checkedAt": "2026-12-25",
+        "access": "PubMed abstract read 2026-12-25 (PMC12613090 not read); prespecified on-treatment subanalysis (3,961 patients)."
       }
     ],
     "relatedTopic": "af-prevention"
@@ -2363,8 +2561,9 @@
     ],
     "question": "Did device-detected atrial high-rate episodes justify edoxaban?",
     "population": "2,536 participants aged ≥65 years with implanted-device episodes ≥6 minutes and another stroke risk factor, without ECG-documented AF.",
-    "comparison": "Edoxaban versus placebo.",
+    "comparison": "Edoxaban versus placebo (double-dummy); placebo patients with an indication for aspirin received aspirin 100 mg daily.",
     "result": "Cardiovascular death, stroke or systemic embolism was 3.2% versus 4.0% per patient-year (hazard ratio 0.81; 95% CI 0.60–1.08). Death or major bleeding was 5.9% versus 4.5% per patient-year (hazard ratio 1.31; 95% CI 1.02–1.67). Stroke was about 1% per year in both groups.",
+    "later": "Pooled with ARTESiA (study-level; Circulation 2024), anticoagulation reduced ischemic stroke (RR 0.68; 95% CI 0.50–0.92) and increased major bleeding (RR 1.62; 95% CI 1.05–2.50). With prior stroke or TIA (253 patients; hypothesis-generating; J Am Heart Assoc 2024), the primary outcome was 5.7% versus 6.3% per patient-year and major bleeding 8/122 versus 2/131.",
     "limits": "Stopped early for safety concerns and futility assessment. Its composite efficacy and safety endpoints differ from ARTESiA; it does not test anticoagulation for established clinical AF.",
     "sources": [
       {
@@ -2374,6 +2573,30 @@
         "type": "Randomized trial",
         "checkedAt": "2026-10-01",
         "access": "Primary abstract and indexed notices checked."
+      },
+      {
+        "title": "NOAH-AFNET 6 analysis of episodes ≥24 h",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37956458/",
+        "year": 2024,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "Abstract and PMC full text (PMC10919916) read 2026-12-25, for the aspirin rule in the placebo group. Prespecified secondary analysis, not a new trial."
+      },
+      {
+        "title": "NOAH-AFNET 6 and ARTESiA study-level meta-analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37952187/",
+        "year": 2024,
+        "type": "Meta-analysis",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read via PubMed 2026-12-25."
+      },
+      {
+        "title": "NOAH-AFNET 6 prior stroke or TIA analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39190564/",
+        "year": 2024,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read via PubMed 2026-12-25."
       }
     ],
     "relatedTopic": "af-prevention"
@@ -2495,6 +2718,7 @@
     "population": "2,839 patients with spontaneous ICH within six hours and elevated systolic BP; 2,794 had primary-outcome data.",
     "comparison": "SBP target <140 mmHg within one hour versus <180 mmHg, using clinician-selected agents.",
     "result": "Death or major disability (mRS 3–6) was 52.0% versus 55.6% (OR 0.87; 95% CI 0.75–1.01; P=0.06). The prespecified ordinal analysis favored intensive treatment (OR for greater disability 0.87; 95% CI 0.77–1.00; P=0.04). Mortality was 11.9% versus 12.0%; nonfatal serious adverse events were similar.",
+    "later": "Pooled with INTERACT1, 3 and 4 (Lancet Neurol 2025; 11,312 patients, most from the INTERACT3 care-bundle trial), intensive lowering reduced mRS 3–6 (OR 0.85; 95% CI 0.78–0.91).",
     "limits": "The dichotomous primary outcome was not statistically significant. Distinguish the tested early ICH strategy from post-EVT BP targets and from more aggressive lowering in ATACH-2.",
     "sources": [
       {
@@ -2504,6 +2728,14 @@
         "type": "Randomized trial",
         "checkedAt": "2026-10-01",
         "access": "Primary abstract and indexed notices checked."
+      },
+      {
+        "title": "INTERACT1–4 pooled analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40541207/",
+        "year": 2025,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read via PubMed 2026-12-25. Individual-patient pooled analysis, not a new trial; INTERACT3 (7,036 of 11,312 patients) tested a care bundle."
       }
     ],
     "relatedTopic": "ich-management"
@@ -2524,9 +2756,9 @@
       "renal injury"
     ],
     "question": "Was an SBP target of 110–139 better than 140–179 mmHg?",
-    "population": "1,000 patients with acute ICH <60 cm³ and GCS ≥5; IV nicardipine began within 4.5 hours of symptom onset.",
+    "population": "1,000 patients with supratentorial ICH <60 cm³, GCS ≥5 and at least one SBP ≥180 mmHg; IV nicardipine began within 4.5 hours of symptom onset.",
     "comparison": "SBP target 110–139 versus 140–179 mmHg.",
-    "result": "Death or disability (mRS 4–6) at three months was 38.7% versus 37.7% (adjusted RR 1.04; 95% CI 0.85–1.27). Renal adverse events within seven days were more frequent with intensive treatment: 9.0% versus 4.0% (P=0.002).",
+    "result": "Death or disability (mRS 4–6) at three months was 38.7% versus 37.7% (adjusted RR 1.04; 95% CI 0.85–1.27). Renal adverse events within seven days (post hoc grouping) were more frequent with intensive treatment: 9.0% versus 4.0% (P=0.002).",
     "limits": "Stopped for futility. The selected volume/GCS population and different BP targets limit comparison with INTERACT2; these results do not support pushing all acute ICH patients to the lower tested range.",
     "sources": [
       {
@@ -2534,8 +2766,8 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/27276234/",
         "year": 2016,
         "type": "Randomized trial",
-        "checkedAt": "2026-10-01",
-        "access": "Primary abstract and indexed notices checked."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract and indexed notices checked. PMC full text (PMC5345109) read 2026-12-25 for eligibility and the post hoc grouping of renal events."
       }
     ],
     "relatedTopic": "ich-management"
@@ -2600,7 +2832,7 @@
     "question": "Does recombinant factor VIIa within 2 hours improve outcome after spontaneous ICH?",
     "population": "626 adults aged 18–80 with ICH 2–60 mL, limited IVH, GCS ≥8, treated within 2 hours.",
     "comparison": "Recombinant factor VIIa 80 µg/kg versus placebo.",
-    "result": "No difference in 180-day mRS (adjusted cOR 1.09; 95% CI 0.79–1.51); stopped for futility. Life-threatening thromboembolism within 4 days: RR 3.41 (1.14–10.15). ICH growth was 3.7 mL less at 24 hours.",
+    "result": "No significant difference in 180-day mRS (0–2, 3 or 4–6; adjusted cOR 1.09; 95% CI 0.79–1.51); stopped for futility. Life-threatening thromboembolism within 4 days: 15 of 328 vs 4 of 298 (RR 3.41; 95% CI 1.14–10.15). ICH growth was 3.7 mL less at 24 hours.",
     "limits": "Excluded recent anticoagulation and large hematomas; slowed growth did not translate into function.",
     "sources": [
       {
@@ -2608,8 +2840,8 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/41653933/",
         "year": 2026,
         "type": "Randomized trial",
-        "checkedAt": "2026-10-03",
-        "access": "Primary abstract verified via PubMed."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract verified via PubMed. One correction is indexed (Lancet 2026;407:2502); its body could not be retrieved, so its scope is unresolved."
       }
     ],
     "relatedTopic": "ich-expansion-ivh"
@@ -2674,7 +2906,8 @@
     "population": "306 randomized patients with large-vessel ischemic stroke, mTICI ≥2b reperfusion and SBP ≥140 mmHg on two readings within 2 h of recanalization, at 19 South Korean centers; 305 were confirmed eligible.",
     "comparison": "SBP <140 versus 140–180 mmHg for 24 hours after enrollment.",
     "result": "Three-month independence (mRS 0–2) was 39.4% versus 54.4% (adjusted OR 0.56; 95% CI 0.33–0.96). Symptomatic ICH was 9.0% versus 8.1%; the difference was not significant. Stroke-related death was 7.7% versus 5.4%, also not significantly different.",
-    "limits": "Stopped early for safety concerns. The result concerns the tested lowering strategy after successful reperfusion; it does not establish a universal target for unsuccessful EVT or individualized reperfusion-guided management. At 1 year (Stroke 2026; 294 of 306 followed), mRS 0–2 was 40.5% with SBP <140 vs 52.7% with 140–180 (adjusted OR 0.59; 95% CI 0.34–1.00; P=.051; per-protocol 41.1 vs 54.7%, adjusted OR 0.56; 95% CI 0.32–0.97); 1-year mortality did not differ.",
+    "later": "At 1 year (Stroke 2026; 294 of 306 followed), mRS 0–2 was 40.5% with SBP <140 vs 52.7% with 140–180 (adjusted OR 0.59; 95% CI 0.34–1.00; P=.051; per-protocol 41.1 vs 54.7%, adjusted OR 0.56; 95% CI 0.32–0.97); 1-year mortality did not differ significantly.",
+    "limits": "Stopped early for safety concerns. The result concerns the tested lowering strategy after successful reperfusion; it does not establish a universal target for unsuccessful EVT or individualized reperfusion-guided management.",
     "sources": [
       {
         "title": "OPTIMAL-BP primary report",
@@ -2711,18 +2944,18 @@
       "reperfusion-guided"
     ],
     "question": "Do reperfusion-guided SBP targets after successful EVT improve outcome?",
-    "population": "440 previously independent adults (prestroke mRS 0–2) with anterior-circulation LVO and mTICI ≥2b after EVT within 24 h at 11 Spanish centers (mean age 75); elevated SBP was not required.",
-    "comparison": "SBP 140–160 for mTICI 2b or 100–140 for 2c/3 for 72 hours, using antihypertensives or vasopressors as needed, versus guideline management (SBP <180).",
-    "result": "mRS 0–2 at 90 days occurred in 60.0% vs 47.1% (difference 13.3 points; 95% CI 4.1–22.6). Hemorrhagic transformation 22.3% vs 31.6%; symptomatic ICH 3.5% vs 3.9%; mortality 15.4% vs 15.6% (abstract figures).",
-    "limits": "Open-label, single-country, stopped early for lack of funding (446 of 786 planned; 440 analyzed). Only 9.8% had mTICI 2b, with no clear benefit in that subgroup. The authors call it hypothesis-generating. It postdates AHA/ASA 2026 (COR 3: Harm for SBP <140 after mTICI 2b–3) and does not change that guidance.",
+    "population": "440 previously independent adults (prestroke mRS 0–2) with anterior-circulation LVO and mTICI ≥2b after EVT within 24 h at 11 Spanish centers (mean age 75); elevated SBP was not required. Excluded: congestive heart failure, arterial dissection and residual stenosis ≥50%.",
+    "comparison": "SBP 140–160 mmHg for mTICI 2b or 100–140 mmHg for mTICI 2c/3, for 72 hours, using antihypertensives or vasopressors as needed, versus guideline management (SBP <180 mmHg).",
+    "result": "mRS 0–2 at 90 days occurred in 60.0% vs 47.1% (difference 13.3 points; 95% CI 4.1–22.6). Hemorrhagic transformation 22.3% vs 31.6%; symptomatic ICH 3.5% vs 3.9%; mortality 15.4% vs 15.6% (abstract figures). Serious adverse events 15.8% vs 12.0% (not significant).",
+    "limits": "Open-label, single-country, stopped early for lack of funding (446 of 786 planned; 440 analyzed); the authors call it hypothesis-generating. Only 9.8% had mTICI 2b, with no clear benefit in that subgroup, and controls had more terminal ICA occlusions (13.3 vs 7.0%) and a higher median NIHSS (17 vs 15). It postdates AHA/ASA 2026 (COR 3: Harm for SBP <140 after mTICI 2b–3) and does not change that guidance.",
     "sources": [
       {
         "title": "HOPE (post-EVT BP) primary report",
         "url": "https://pubmed.ncbi.nlm.nih.gov/42258192/",
         "year": 2026,
         "type": "Randomized trial",
-        "checkedAt": "2026-10-17",
-        "access": "Primary abstract and PMC full text (PMC13247842) read."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract and PMC full text (PMC13247842) read; full text re-read 2026-12-25 for exclusions, baseline balance and serious adverse events."
       }
     ],
     "relatedTopic": "acute-bp"
@@ -2779,6 +3012,7 @@
     "population": "2,876 acute stroke patients unable to walk to the toilet without another person’s help, enrolled during admission days 0–3 at 94 UK centers.",
     "comparison": "Intermittent pneumatic compression plus routine care versus no IPC.",
     "result": "Proximal DVT, detected by screening ultrasound or symptomatic imaging within 30 days, occurred in 8.5% versus 12.1% (absolute reduction 3.6 percentage points; 95% CI 1.4–5.8). Skin breaks were more frequent with IPC: 3% versus 1%. The 30-day mortality difference was not statistically significant.",
+    "later": "At 6 months, survival was better with IPC (HR 0.86; 95% CI 0.73–0.99; final report, 2015), but disability did not differ significantly (Oxford Handicap Scale 0–2 versus 3–6: adjusted OR 0.98; 95% CI 0.80–1.19; Lancet Neurol 2014).",
     "limits": "The endpoint includes asymptomatic DVT. This evaluates IPC rather than graduated compression stockings; device suitability and skin monitoring remain important.",
     "sources": [
       {
@@ -2788,6 +3022,22 @@
         "type": "Randomized trial",
         "checkedAt": "2026-10-01",
         "access": "Primary abstract and indexed notices checked. Two corrections are indexed (Lancet 2013;382:506 and 1020); their full bodies could not be retrieved, so correction scope is unresolved."
+      },
+      {
+        "title": "CLOTS 3 disability and cost analysis (6 months)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25453458/",
+        "year": 2014,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read via PubMed 2026-12-25."
+      },
+      {
+        "title": "CLOTS 3 final report (Health Technology Assessment)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26418530/",
+        "year": 2015,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read via PubMed 2026-12-25: survival to 6 months HR 0.86 (95% CI 0.73–0.99; P=0.042); no improvement in disability."
       }
     ],
     "relatedTopic": "vte-prevention"
@@ -2884,6 +3134,7 @@
     "population": "19 Australian stroke units, with 687 patients before and 1,009 after implementation; adults with ischemic stroke or ICH presenting within 48 hours.",
     "comparison": "Nurse-initiated fever, glucose and swallowing protocols plus multidisciplinary implementation workshops versus abridged guideline provision; units were randomized.",
     "result": "At 90 days, death or dependency (mRS ≥2) was 42% versus 58% in post-intervention cohorts (adjusted absolute difference 15.7 percentage points; 95% CI 5.8–25.4). Mortality alone did not differ significantly.",
+    "later": "Over a median 4.1 years (Stroke 2017), mortality was significantly lower only after adjustment (adjusted HR 0.77; 95% CI 0.59–0.99; unadjusted HR 0.79; 95% CI 0.58–1.07).",
     "limits": "Cluster randomization and pre/post cohorts differ from individual patient randomization. This supports implementation of the package; it cannot isolate which component produced benefit or establish an intensive glucose target.",
     "sources": [
       {
@@ -2893,6 +3144,14 @@
         "type": "Randomized trial",
         "checkedAt": "2026-10-01",
         "access": "Primary abstract and indexed notices checked."
+      },
+      {
+        "title": "QASC long-term mortality follow-up",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28389609/",
+        "year": 2017,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PubMed abstract read 2026-12-25."
       }
     ],
     "relatedTopic": "stroke-unit-nursing"
@@ -2933,7 +3192,7 @@
   {
     "id": "restart",
     "title": "RESTART — antiplatelet therapy after antithrombotic-associated ICH",
-    "headline": "Antiplatelet restart after ICH: recurrent ICH 4 vs 9% (NS)",
+    "headline": "Antiplatelet restart after ICH: recurrent ICH 4 vs 9% over 2 years, 8 vs 9% over 3 (NS)",
     "year": 2019,
     "settings": [
       "hospital",
@@ -2950,6 +3209,7 @@
     "population": "537 ICH survivors previously taking antithrombotic therapy for occlusive vascular disease; randomized a median of 76 days after ICH.",
     "comparison": "Start versus avoid antiplatelet therapy.",
     "result": "Over a median two years, recurrent symptomatic ICH occurred in 12/268 (4%) versus 23/268 (9%) (adjusted HR 0.51; 95% CI 0.25–1.03). Major hemorrhagic events were 7% versus 9%; major occlusive events were 15% versus 14%, without significant differences.",
+    "later": "At extended follow-up (median 3.0 years; JAMA Neurol 2021), recurrent ICH was 8.2% versus 9.3% (adjusted HR 0.87; 95% CI 0.49–1.55) and major vascular events 26.8% versus 32.5% (HR 0.79; 95% CI 0.58–1.08).",
     "limits": "The confidence interval does not prove antiplatelets prevent recurrent ICH. This selected survivor cohort does not establish immediate restart timing, safety for every CAA phenotype, or anticoagulant resumption. The smaller STATICH-Antiplatelets trial (Stroke 2026; 69 ICH survivors with an antiplatelet indication; stopped early for slow recruitment) had numerically more recurrent ICH with antiplatelets (5/34 [15%] vs 1/35 [3%]) and fewer major ischemic events (3/34 [9%] vs 7/35 [20%]), with wide confidence intervals.",
     "sources": [
       {
@@ -2967,6 +3227,14 @@
         "type": "Randomized trial",
         "checkedAt": "2026-10-31",
         "access": "PubMed abstract read 2026-10-31; full text not read. Stopped early for slow recruitment (69 of 500 planned)."
+      },
+      {
+        "title": "RESTART extended follow-up",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34477823/",
+        "year": 2021,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read via PubMed 2026-12-25. Extended follow-up of the original randomized population, not a new trial."
       }
     ],
     "relatedTopic": "caa-ich-recurrence"
@@ -2990,16 +3258,16 @@
     "question": "Did early lumbar drainage improve outcome after aneurysm treatment?",
     "population": "287 analyzable adults with aneurysmal SAH across clinical grades; aneurysms were clipped or coiled within 48 hours.",
     "comparison": "Additional lumbar drainage at 5 mL/hour, begun within 72 hours, versus standard care.",
-    "result": "Six-month mRS 3–6 occurred in 32.6% versus 44.8% (RR 0.73; 95% CI 0.52–0.98). Secondary infarction at discharge was 28.5% versus 39.9%. Drain complications included a pressure gradient stopping drainage, a local skin infection needing excision and a torn-off drain needing surgical removal.",
-    "limits": "Lumbar-drain contraindications included absent/compressed basal cisterns and therapeutic anticoagulation. Use the full neurosurgical drainage and pressure-monitoring protocol; this was not unrestricted drainage for every SAH presentation.",
+    "result": "Six-month mRS 3–6 occurred in 32.6% versus 44.8% (RR 0.73; 95% CI 0.52–0.98). Secondary infarction at discharge was 28.5% versus 39.9%. Drain complications (one patient each): a pressure gradient stopping drainage, a local skin infection needing excision and a torn-off drain needing surgical removal.",
+    "limits": "Open-label with blinded outcome assessment; 75.7% of the drain group were drained as specified, and outcomes beyond the primary were exploratory. Lumbar-drain contraindications included absent/compressed basal cisterns and therapeutic anticoagulation. Use the full neurosurgical drainage and pressure-monitoring protocol; this was not unrestricted drainage for every SAH presentation.",
     "sources": [
       {
         "title": "EARLYDRAIN primary report",
         "url": "https://pubmed.ncbi.nlm.nih.gov/37330974/",
         "year": 2023,
         "type": "Randomized trial",
-        "checkedAt": "2026-10-01",
-        "access": "Primary abstract, full-report eligibility and adverse-event passages read via NLM/Europe PMC. August 2023 correction body read: lumbar-drain mRS-5 figure count changed from 24 to 9. Supplementary protocol not comprehensively reviewed."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract, full-report eligibility and adverse-event passages read via NLM/Europe PMC. August 2023 correction body read: lumbar-drain mRS-5 figure count changed from 24 to 9. Full-report design and adherence passages read 2026-12-25. Supplementary protocol not comprehensively reviewed."
       },
       {
         "title": "EARLYDRAIN figure correction",
@@ -3015,7 +3283,7 @@
   {
     "id": "sahara",
     "title": "SAHaRA — liberal versus restrictive transfusion in aSAH",
-    "headline": "Liberal transfusion in aSAH: no benefit (33.5 vs 37.7%)",
+    "headline": "Liberal transfusion in aSAH: poor outcome 33.5 vs 37.7%, not significant",
     "year": 2025,
     "settings": [
       "on-call",
@@ -3066,6 +3334,7 @@
     "population": "250 patients with symptomatic extracranial carotid or vertebral dissection within seven days; central imaging review did not confirm dissection in 52.",
     "comparison": "Clinician-selected antiplatelet versus anticoagulant treatment for three months.",
     "result": "Ipsilateral stroke or death occurred in 3/126 versus 1/124 patients (P=0.63); there were no deaths. One major bleed, a subarachnoid hemorrhage, occurred with anticoagulation.",
+    "later": "At 1 year (JAMA Neurol 2019), recurrent stroke was 2.4% (6/250), with no significant difference between groups. In participant-level pooling with TREAT-CAD (444 patients; JAMA Neurol 2024), ischemic stroke, death or major bleeding at 90 days was 1.4% with anticoagulation versus 4.4% with antiplatelets (OR 0.33; 95% CI 0.08–1.05; not significant), with fewer strokes (OR 0.14; 95% CI 0.02–0.61) but 2 versus 0 bleeding events.",
     "limits": "Very few events and wide uncertainty prevent an equivalence conclusion. This extracranial-dissection study does not settle intracranial dissection management or which individual drug is best; consider it alongside TREAT-CAD.",
     "sources": [
       {
@@ -3083,6 +3352,22 @@
         "type": "Report",
         "checkedAt": "2026-10-01",
         "access": "Correction identity and link verified in NLM; publisher body inaccessible and correction scope not determined."
+      },
+      {
+        "title": "CADISS final 1-year results",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30801621/",
+        "year": 2019,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read via PubMed 2026-12-25."
+      },
+      {
+        "title": "CADISS and TREAT-CAD individual patient data meta-analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38739383/",
+        "year": 2024,
+        "type": "Meta-analysis",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read via PubMed 2026-12-25."
       }
     ],
     "relatedTopic": "dissection"
@@ -3090,7 +3375,7 @@
   {
     "id": "respect",
     "title": "RESPECT — PFO closure, extended follow-up",
-    "headline": "PFO closure: recurrent stroke HR 0.55 over 5.9 years",
+    "headline": "PFO closure: recurrent stroke HR 0.55 over 5.9 years (exploratory; 2013 primary analysis NS)",
     "year": 2017,
     "settings": [
       "hospital",
@@ -3105,7 +3390,7 @@
     "population": "980 patients aged 18–60 with PFO and cryptogenic ischemic stroke (mean age 45.9), followed a median 5.9 years.",
     "comparison": "PFO closure versus medical therapy (antiplatelet or warfarin).",
     "result": "Recurrent ischemic stroke 0.58 vs 1.07 per 100 patient-years (HR 0.55; 95% CI 0.31–0.999); stroke of undetermined cause HR 0.38 (0.18–0.79). Venous thromboembolism was more common with closure.",
-    "limits": "Extended follow-up analysis was exploratory; unequal dropout between groups.",
+    "limits": "Extended follow-up analysis was exploratory; the original primary intention-to-treat analysis (NEJM 2013) was not significant (HR 0.49; 95% CI 0.22–1.11). Unequal dropout between groups.",
     "sources": [
       {
         "title": "RESPECT extended follow-up primary report",
@@ -3114,6 +3399,14 @@
         "type": "Randomized trial",
         "checkedAt": "2026-10-21",
         "access": "Primary abstract verified via PubMed."
+      },
+      {
+        "title": "RESPECT primary analysis (2013)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23514286/",
+        "year": 2013,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read via PubMed 2026-12-25."
       }
     ],
     "relatedTopic": "pfo"
@@ -3202,7 +3495,7 @@
     "population": "440 patients with large vessel occlusion treated with thrombectomy within 24 hours at 14 centers in Spain (433 treated as randomized; median age 76).",
     "comparison": "Intra-arterial alteplase 0.225 mg/kg (maximum 20 mg) over 15 minutes versus thrombectomy alone; open-label with blinded outcome assessment.",
     "result": "mRS 0–1 at 90 days: 57.5% (123/214) versus 42.5% (93/219); adjusted risk difference 15.0% (95% CI 5.7 to 24.3). Residual hypoperfusion 28.6% versus 50.5%. Symptomatic ICH 1.4% versus 0.5% (not significant). Mortality at 90 days 12.1% versus 6.4% (adjusted difference 5.9%, 95% CI 0.5 to 11.3).",
-    "limits": "Open-label; 4 of 6 secondary outcomes showed no difference; the excess mortality is unexplained and the authors call for further study. Only 12% of thrombectomy patients were randomized.",
+    "limits": "Open-label; 4 of 6 secondary outcomes showed no significant difference; the excess mortality is unexplained and the authors call for further study. Only 12% of thrombectomy patients were randomized.",
     "sources": [
       {
         "title": "Adjunctive Intra-Arterial Alteplase After Successful Thrombectomy for Acute Ischemic Stroke: The CHOICE-2 Randomized Clinical Trial",
@@ -3231,18 +3524,19 @@
       "eTICI"
     ],
     "question": "After successful thrombectomy (eTICI 2b–3) 4.5–24 hours from last known well, did intra-arterial tenecteplase improve excellent outcome?",
-    "population": "256 patients with anterior-circulation large vessel occlusion at 19 centers in China (median age 71.6; 255 completed).",
+    "population": "256 patients with anterior-circulation large vessel occlusion, ASPECTS ≥6 and perfusion mismatch at 19 centers in China (median age 71.6; 255 completed). Patients given IVT were excluded.",
     "comparison": "Intra-arterial tenecteplase 0.125 mg/kg versus standard medical treatment; open-label with blinded end point.",
     "result": "mRS 0–1 at 90 days: 40.5% versus 26.4% (RR 1.44, 95% CI 1.06–1.95). Symptomatic ICH within 48 hours 5.6% versus 6.2%; 90-day mortality 21.4% versus 21.7%.",
-    "limits": "None of the 7 prespecified secondary efficacy end points differed; the authors state that further trials are needed to confirm the result. A 1-year follow-up was published (JAMA research letter, September 2026); its figures have not yet been verified here.",
+    "later": "A 1-year follow-up was published (JAMA research letter, September 2026); its figures have not yet been verified here.",
+    "limits": "None of the 7 prespecified secondary efficacy end points differed; the authors state that further trials are needed to confirm the result. Two larger trials of intra-arterial tenecteplase were neutral: POST-TNK (0.0625 mg/kg, half the ANGEL-TNK dose, after eTICI 2c–3 reperfusion; mRS 0–1 49.1% versus 44.1%; aRR 1.15, 95% CI 0.97–1.36) and BRETIS-TNK2 (during thrombectomy; mRS 0–2 40.0% versus 46.8%; OR 0.76, 95% CI 0.50–1.14). BRETIS-TNK2 also had more in-hospital deaths with tenecteplase (11.5% versus 5.3%); 90-day mortality did not differ significantly (18.4% versus 14.5%).",
     "sources": [
       {
         "title": "Intra-arterial Tenecteplase for Acute Stroke After Successful Endovascular Therapy: The ANGEL-TNK Randomized Clinical Trial",
         "url": "https://pubmed.ncbi.nlm.nih.gov/40616323/",
         "year": 2025,
         "type": "Randomized trial",
-        "checkedAt": "2026-12-10",
-        "access": "Primary abstract checked."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract checked; registry eligibility (NCT05624190) checked 2026-12-25."
       },
       {
         "title": "ANGEL-TNK one-year outcomes (JAMA research letter 2026)",
@@ -3251,6 +3545,22 @@
         "type": "Randomized trial",
         "checkedAt": "2026-12-12",
         "access": "PubMed record read 2026-12-12; no abstract; full text under embargo."
+      },
+      {
+        "title": "POST-TNK primary report",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39804681/",
+        "year": 2025,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read via PubMed 2026-12-25."
+      },
+      {
+        "title": "BRETIS-TNK2 primary report",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42995186/",
+        "year": 2026,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract and PMC full text (PMC13743779) read 2026-12-25."
       }
     ],
     "relatedTopic": "neurointerventional-care"
@@ -3339,7 +3649,7 @@
     "population": "1,105 patients with large vessel occlusion within 12 hours, ASPECTS >4 and moderate-to-good collaterals, all undergoing thrombectomy, at 48 hospitals in 8 countries.",
     "comparison": "A single IV dose of nerinetide 2.6 mg/kg (maximum 270 mg) versus placebo; double-blind.",
     "result": "mRS 0–2 at 90 days: 61.4% versus 59.2% (adjusted RR 1.04, 95% CI 0.96–1.14). Secondary outcomes and serious adverse events were similar; treatment effect appeared inhibited in patients who received alteplase.",
-    "limits": "Neutral primary result; the alteplase interaction is a subgroup finding that needs confirmation and does not establish benefit without alteplase.",
+    "limits": "Neutral primary result. The apparent benefit without alteplase was a subgroup finding and was not confirmed: ESCAPE-NEXT (Lancet 2025; 850 patients having thrombectomy without prior thrombolysis) found no benefit (mRS 0–2 45% versus 46%; OR 0.97, 95% CI 0.72–1.30).",
     "sources": [
       {
         "title": "Efficacy and safety of nerinetide for the treatment of acute ischaemic stroke (ESCAPE-NA1): a multicentre, double-blind, randomised controlled trial",
@@ -3348,6 +3658,14 @@
         "type": "Randomized trial",
         "checkedAt": "2026-12-10",
         "access": "Primary abstract checked."
+      },
+      {
+        "title": "ESCAPE-NEXT primary report",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39955119/",
+        "year": 2025,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read via PubMed 2026-12-25."
       }
     ],
     "relatedTopic": "research-adjuncts"
@@ -3401,9 +3719,9 @@
       "anti-inflammatory"
     ],
     "question": "Did colchicine started within 24 hours reduce 90-day stroke after minor-to-moderate stroke or TIA with hsCRP ≥2 mg/L?",
-    "population": "8,343 patients aged ≥40 years at 244 hospitals in China.",
+    "population": "8,343 patients aged ≥40 years with noncardioembolic stroke or TIA at 244 hospitals in China.",
     "comparison": "Colchicine 0.5 mg twice daily on days 1–3, then 0.5 mg daily, versus placebo for 90 days.",
-    "result": "Any new stroke within 90 days: 6.3% versus 6.5% (HR 0.98, 95% CI 0.83–1.16). Serious adverse events 2.2% versus 2.1%.",
+    "result": "Any new stroke within 90 days: 6.3% versus 6.5% (HR 0.98, 95% CI 0.83–1.16). Serious adverse events 2.2% versus 2.1%. Diarrhea 1.7% versus 0.7%; abnormal liver function 0.3% versus 0.1%.",
     "limits": "Ninety-day treatment and follow-up in one country; it does not test longer-term anti-inflammatory therapy.",
     "sources": [
       {
@@ -3411,8 +3729,8 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/38925803/",
         "year": 2024,
         "type": "Randomized trial",
-        "checkedAt": "2026-12-10",
-        "access": "Primary abstract checked."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract checked. PMC full text (PMC11200154) read 2026-12-25 for adverse events."
       }
     ],
     "relatedTopic": "secondary-prevention"
@@ -3475,6 +3793,7 @@
     "population": "664 patients (mean age 45.2; 81% moderate or large shunts), randomized 2:1.",
     "comparison": "PFO closure plus antiplatelet therapy versus antiplatelet therapy alone; median follow-up 3.2 years.",
     "result": "Clinical ischemic stroke 1.4% (6/441) versus 5.4% (12/223) (HR 0.23, 95% CI 0.09–0.62). New brain infarction 5.7% versus 11.3% (RR 0.51); silent infarction did not differ. Serious device-related events 1.4%; atrial fibrillation 6.6% after closure.",
+    "later": "Five-year outcomes were published as a letter (NEJM 2021;384:970–971); its figures have not been verified here.",
     "limits": "Open-label with 2:1 allocation and few events; closure added device complications and atrial fibrillation.",
     "sources": [
       {
@@ -3482,8 +3801,16 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/28902580/",
         "year": 2017,
         "type": "Randomized trial",
-        "checkedAt": "2026-12-10",
-        "access": "Primary abstract checked."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract checked. One correction is indexed (NEJM 2020;382:978); its body could not be retrieved, so its scope is unresolved."
+      },
+      {
+        "title": "REDUCE five-year outcomes (NEJM letter 2021)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33704944/",
+        "year": 2021,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PubMed record read 2026-12-25; no abstract; full text not read."
       }
     ],
     "relatedTopic": "pfo"
@@ -3507,15 +3834,15 @@
     "population": "3,127 patients randomized 2–15 days after stroke with focal deficits at 103 UK hospitals.",
     "comparison": "Fluoxetine 20 mg versus placebo daily for 6 months; double-blind.",
     "result": "mRS distribution at 6 months similar (common OR 0.951, 95% CI 0.839–1.079). New depression 13.43% versus 17.21%; bone fractures 2.88% versus 1.47%.",
-    "limits": "Does not support routine fluoxetine to promote recovery or prevent depression; it did not test treatment of established depression.",
+    "limits": "Does not support routine fluoxetine to promote recovery or prevent depression; it did not test treatment of established depression. Over 12 months the difference in new depression was no longer significant.",
     "sources": [
       {
         "title": "Effects of fluoxetine on functional outcomes after acute stroke (FOCUS): a pragmatic, double-blind, randomised, controlled trial",
         "url": "https://pubmed.ncbi.nlm.nih.gov/30528472/",
         "year": 2019,
         "type": "Randomized trial",
-        "checkedAt": "2026-12-10",
-        "access": "Primary abstract checked."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract checked. PMC full text (PMC6336936) read 2026-12-25 for new depression over 12 months."
       }
     ],
     "relatedTopic": "motor-recovery"
@@ -3538,6 +3865,7 @@
     "population": "1,280 patients 2–15 days after stroke with mRS ≥1 at 43 stroke units in Australia, New Zealand and Vietnam.",
     "comparison": "Fluoxetine 20 mg versus placebo daily for 6 months; double-blind.",
     "result": "mRS at 6 months similar (adjusted common OR 0.94, 95% CI 0.76–1.15). Falls 3% versus 1%, bone fractures 3% versus 1%, epileptic seizures 2% versus <1%.",
+    "later": "At 12 months (Stroke 2021), mRS was still similar (cOR 0.93; 95% CI 0.76–1.14), and falls, fractures and seizures no longer differed significantly.",
     "limits": "Consistent with FOCUS and EFFECTS; does not address treatment of diagnosed depression.",
     "sources": [
       {
@@ -3547,6 +3875,14 @@
         "type": "Randomized trial",
         "checkedAt": "2026-12-10",
         "access": "Primary abstract checked."
+      },
+      {
+        "title": "AFFINITY 12-month outcomes",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34015940/",
+        "year": 2021,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read via PubMed 2026-12-25."
       }
     ],
     "relatedTopic": "motor-recovery"
@@ -3570,6 +3906,7 @@
     "population": "1,500 patients 2–15 days after stroke with a persisting focal deficit at 35 Swedish centers.",
     "comparison": "Fluoxetine 20 mg versus placebo daily for 6 months; double-blind.",
     "result": "mRS at 6 months similar (adjusted common OR 0.94, 95% CI 0.78–1.13). New depression 7% versus 11%; bone fractures 4% versus 2%; hyponatremia 1% versus <1%.",
+    "later": "At 12 months (Stroke 2021), neither mRS (cOR 0.92; 95% CI 0.76–1.10) nor depression differed significantly.",
     "limits": "Consistent with FOCUS and AFFINITY; does not address treatment of diagnosed depression.",
     "sources": [
       {
@@ -3579,6 +3916,14 @@
         "type": "Randomized trial",
         "checkedAt": "2026-12-10",
         "access": "Primary abstract checked."
+      },
+      {
+        "title": "EFFECTS 12-month outcomes",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34465201/",
+        "year": 2021,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read via PubMed 2026-12-25."
       }
     ],
     "relatedTopic": "motor-recovery"
@@ -3610,8 +3955,8 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/39577921/",
         "year": 2024,
         "type": "Randomized trial",
-        "checkedAt": "2026-12-10",
-        "access": "Primary abstract checked."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract checked. One correction is indexed (Lancet Neurol 2025;24:e1); its body could not be retrieved, so its scope is unresolved."
       }
     ],
     "relatedTopic": "malignant-edema"
@@ -3634,16 +3979,17 @@
     "question": "Did submaximal balloon angioplasty plus aggressive medical management outperform medical management for 70–99% symptomatic intracranial stenosis?",
     "population": "501 eligible patients aged 35–80 with TIA within 90 days or stroke 14–90 days before enrollment, at 31 centers in China.",
     "comparison": "Balloon angioplasty plus aggressive medical management (90 days of DAPT and risk-factor control) versus medical management alone.",
-    "result": "Stroke or death within 30 days, or qualifying-territory ischemic stroke or revascularization through 12 months: 4.4% versus 13.5% (HR 0.32, 95% CI 0.16–0.63). 30-day stroke or death 3.2% versus 1.6%; procedural complications 17.4% and dissection 14.5% with angioplasty.",
-    "limits": "Open-label, one country, experienced centers; the composite includes revascularization. Postdates AHA 2021 (stenting not first-line, COR 3: Harm). A 3-year secondary analysis was published (JAMA, December 2026); its figures have not yet been verified here.",
+    "result": "Stroke or death within 30 days, or qualifying-territory ischemic stroke or revascularization through 12 months: 4.4% versus 13.5% (HR 0.32, 95% CI 0.16–0.63). 30-day stroke or death 3.2% versus 1.6%; symptomatic ICH 1.2% versus 0.4%; procedural complications 17.4% and dissection 14.5% with angioplasty.",
+    "later": "A 3-year secondary analysis was published (JAMA, December 2026); its figures have not yet been verified here.",
+    "limits": "Open-label, one country, experienced centers; the composite includes revascularization (beyond 30 days: revascularization 1.2% versus 8.3%, territory ischemic stroke 0.4% versus 7.5%). Postdates AHA 2021 (angioplasty and stenting not first-line, COR 3: Harm).",
     "sources": [
       {
         "title": "Balloon Angioplasty vs Medical Management for Intracranial Artery Stenosis: The BASIS Randomized Clinical Trial",
         "url": "https://pubmed.ncbi.nlm.nih.gov/39235816/",
         "year": 2024,
         "type": "Randomized trial",
-        "checkedAt": "2026-12-10",
-        "access": "Primary abstract checked."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract checked. Two corrections are indexed (\"Errors in Reported Laboratory Values\", JAMA 2024;332:2119; \"Error in Table\", JAMA 2025;333:2025); their bodies could not be retrieved."
       },
       {
         "title": "BASIS 3-year outcomes (JAMA 2026)",
@@ -3652,6 +3998,14 @@
         "type": "Randomized trial",
         "checkedAt": "2026-12-12",
         "access": "PubMed record read 2026-12-12; no abstract; full text not read."
+      },
+      {
+        "title": "BASIS protocol",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37202152/",
+        "year": 2024,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PMC full text (PMC10956109) read 2026-12-25 for center selection."
       }
     ],
     "relatedTopic": "sicas"
@@ -3673,7 +4027,7 @@
     "question": "With a surgical indication, did adding middle meningeal artery embolization reduce reoperation?",
     "population": "400 patients with symptomatic subacute or chronic subdural hematoma and an indication for surgical evacuation (34% operated before randomization).",
     "comparison": "Middle meningeal artery embolization plus surgery versus surgery alone.",
-    "result": "Recurrence or progression leading to repeat surgery within 90 days: 4.1% versus 11.3% (RR 0.36, 95% CI 0.11–0.80). Functional deterioration 11.9% versus 9.8% (noninferior). Mortality 5.1% versus 3.0%; embolization-related serious adverse events 2.0%, including 2 disabling strokes.",
+    "result": "Recurrence or progression leading to repeat surgery within 90 days: 4.1% versus 11.3% (RR 0.36, 95% CI 0.11–0.80). Functional deterioration 11.9% versus 9.8% (difference 2.1 points, 95% CI −4.8 to 8.9; noninferior at a 15-point margin). Mortality 5.1% versus 3.0%; embolization-related serious adverse events 2.0%, including 2 disabling strokes.",
     "limits": "Industry funded; the authors call for further study of safety.",
     "sources": [
       {
@@ -3734,6 +4088,7 @@
     "population": "310 patients (mean age 73; 70% men); surgical (189) or nonsurgical (121) standard treatment was chosen before randomization.",
     "comparison": "Middle meningeal artery embolization plus standard treatment versus standard treatment alone.",
     "result": "Recurrent or residual hematoma >10 mm at 180 days, reoperation or rescue, or major disabling stroke, MI or neurologic death: 16% (19/120) versus 36% (47/129) (OR 0.36, 95% CI 0.20–0.66). Disabling stroke or death within 30 days 3% in each group; deaths through 180 days 8% versus 5%.",
+    "later": "Registry results: deaths through 1 year were 13 of 144 with embolization versus 12 of 166 without (by treatment received).",
     "limits": "The primary analysis included only patients with evaluable outcomes; industry funded; longer-term safety needs study.",
     "sources": [
       {
@@ -3743,6 +4098,14 @@
         "type": "Randomized trial",
         "checkedAt": "2026-12-10",
         "access": "Primary abstract checked."
+      },
+      {
+        "title": "STEM registry record with results (NCT04410146)",
+        "url": "https://clinicaltrials.gov/study/NCT04410146",
+        "year": 2026,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "Posted results read 2026-12-25 (all-cause deaths over 1 year, by treatment received)."
       }
     ],
     "relatedTopic": "chronic-subdural-hematoma"
@@ -3803,7 +4166,7 @@
     "population": "262 adults aged 18–85 at 26 centers in China with ICA or M1 occlusion within 24 h of onset and NIHSS ≥6 (mean NIHSS 15), randomized January–June 2025.",
     "comparison": "Intra-arterial 4 °C saline, 350 mL (50 mL before and 300 mL after EVT), versus room-temperature (22–25 °C) saline given the same way.",
     "result": "90-day mRS 0–2: 54.7% versus 39.8% (difference 14.8 percentage points, 95% CI 2.7–26.4; adjusted RR 1.36, 95% CI 1.05–1.76). mRS 0–1 38.3% versus 26.3%. Symptomatic ICH 7.0% versus 9.0%; death 13.3% versus 18.0%; pneumonia 42.6% versus 37.6%.",
-    "limits": "Open-label with blinded outcome assessment; single country. The authors call for independent confirmation. FOCUS, published the same day, found no benefit with a different cooling protocol. Postdates AHA/ASA 2026; not a graded recommendation.",
+    "limits": "Open-label with blinded outcome assessment; single country; the authors call for independent confirmation. FOCUS, published the same day, did not significantly improve function with a different cooling protocol. Postdates AHA/ASA 2026; not a graded recommendation.",
     "sources": [
       {
         "title": "Intra-Arterial Cooled Saline During Endovascular Thrombectomy for Acute Ischemic Stroke: A Randomized Clinical Trial (JAMA, published online 2026-12-11)",

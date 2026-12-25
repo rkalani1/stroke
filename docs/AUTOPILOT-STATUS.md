@@ -1,5 +1,7 @@
 # Stroke CDS — Autopilot Status & Cross-Device Handoff
 
+> **Historical.** Last updated June 19, 2026, before the 7.0.0 redesign, and no longer maintained. Do not resume work from it: see [README.md](../README.md) and [REMAINING-WORK.md](../REMAINING-WORK.md).
+
 **Living doc.** Updated each phase so this work can be resumed from any device
 (desktop, web `claude.ai/code`, or the Claude mobile app). Last update: 2026-06-19.
 

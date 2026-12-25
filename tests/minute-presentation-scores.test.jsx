@@ -77,11 +77,13 @@ describe('MINUTE uses presentation scores rather than the current Encounter asse
     expect(reapplied).toMatchObject({ nihss: 2, gcs: 14, minutePresentationNihss: '8', minutePresentationGcs: '10' });
   });
 
-  it('clears presentation scores on classification changes and reset rather than leaking them into a later screen', () => {
+  it('keeps a presentation score only on a screen that shows it, and clears both on reset', () => {
     const answered = S({ minutePresentationNihss: 8, minutePresentationGcs: 10 });
+    // The ischemic screen shows the NIHSS at presentation (TESTED) but not the GCS; the TIA screen shows neither.
     const ischemic = withClassification(answered, 'ischemic');
-    expect(ischemic).toMatchObject({ minutePresentationNihss: 'unselected', minutePresentationGcs: 'unselected' });
-    expect(withClassification(ischemic, 'ich')).toMatchObject({ minutePresentationNihss: 'unselected', minutePresentationGcs: 'unselected' });
+    expect(ischemic).toMatchObject({ minutePresentationNihss: 8, minutePresentationGcs: 'unselected' });
+    expect(withClassification(ischemic, 'ich')).toMatchObject({ minutePresentationNihss: 8, minutePresentationGcs: 'unselected' });
+    expect(withClassification(answered, 'tia')).toMatchObject({ minutePresentationNihss: 'unselected', minutePresentationGcs: 'unselected' });
     expect(initial()).toMatchObject({ minutePresentationNihss: 'unselected', minutePresentationGcs: 'unselected' });
   });
 
@@ -89,7 +91,9 @@ describe('MINUTE uses presentation scores rather than the current Encounter asse
     const state = S({ ...base, nihss: 1, gcs: 3, minutePresentationNihss: 8, minutePresentationGcs: 14 });
     expect(STUDY_FACTS.ich.find(([key]) => key === 'minutePresentationNihss')?.[3]).toEqual(['MINUTE']);
     expect(STUDY_FACTS.ich.find(([key]) => key === 'minutePresentationGcs')?.[3]).toEqual(['MINUTE']);
-    expect(VISIBLE_FACTS.ischemic).not.toContain('minutePresentationNihss');
+    expect(STUDY_FACTS.ischemic.find(([key]) => key === 'minutePresentationNihss')?.[3]).toEqual(['TESTED']);
+    expect(VISIBLE_FACTS.ischemic).not.toContain('minutePresentationGcs');
+    expect(VISIBLE_FACTS.tia).not.toContain('minutePresentationNihss');
     expect(VISIBLE_FACTS.ich).not.toContain('gcs');
     const html = renderToStaticMarkup(<TrialScreener initialState={state} />);
     expect(html).toMatch(/aria-label="NIHSS at presentation"[^>]*min="0" max="42"/);

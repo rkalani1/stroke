@@ -1,5 +1,7 @@
 # E2E Test Infra: Stroke CDS Application
 
+> **Historical.** Describes the app before the 7.0.0 redesign (October 1, 2026) and is not maintained. For the current app see [README.md](README.md).
+
 ## Test Philosophy
 - Opaque-box, requirement-driven. Derived from ORIGINAL_REQUEST.md and clinical specifications without dependency on internal implementation design.
 - Methodology: Category-Partition + Boundary Value Analysis (BVA) + Pairwise Combinatorial Testing + Real-World Workload Testing.

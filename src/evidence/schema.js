@@ -1,7 +1,6 @@
 // Schema/validation for the maintained citation, claim and source recommendation closure.
 // Historical trial factories and recruitment/matcher schemas are retired.
 export const CERTAINTY_VALUES = ['high', 'moderate', 'low', 'very-low'];
-export const EVIDENCE_TYPE_VALUES = ['rct', 'meta-analysis', 'observational', 'guideline', 'consensus'];
 export const CLASS_VALUES = ['I', 'IIa', 'IIb', 'III-no-benefit', 'III-harm'];
 export const LOE_VALUES = ['A', 'B-R', 'B-NR', 'C-LD', 'C-EO'];
 export const SETTING_VALUES = ['inpatient', 'outpatient', 'pre-facility', 'all'];
@@ -30,26 +29,6 @@ const clone = (v) => (v == null ? v : JSON.parse(JSON.stringify(v)));
 const arrOr = (v, fallback = []) => (Array.isArray(v) ? clone(v) : clone(fallback));
 const strOr = (v, fallback = '') => (typeof v === 'string' ? v : fallback);
 
-export function makeCitation(input = {}) {
-  return {
-    id: strOr(input.id),
-    type: strOr(input.type, 'journal-article'),
-    authors: strOr(input.authors),
-    title: strOr(input.title),
-    journal: strOr(input.journal),
-    year: Number.isFinite(input.year) ? input.year : 0,
-    volume: strOr(input.volume),
-    pages: strOr(input.pages),
-    pmid: strOr(input.pmid),
-    doi: strOr(input.doi),
-    url: strOr(input.url),
-    verificationStatus: VERIFICATION_VALUES.includes(input.verificationStatus)
-      ? input.verificationStatus
-      : TODO_VERIFY_STATUS,
-    verificationNotes: strOr(input.verificationNotes)
-  };
-}
-
 export function makeRecommendation(input = {}) {
   const gradingSystem = strOr(input.gradingSystem, 'AHA');
   const isAha = gradingSystem === 'AHA';
@@ -75,35 +54,6 @@ export function makeRecommendation(input = {}) {
     verificationStatus: VERIFICATION_VALUES.includes(input.verificationStatus)
       ? input.verificationStatus
       : TODO_VERIFY_STATUS,
-    verificationNotes: strOr(input.verificationNotes)
-  };
-}
-
-export function makeClaim(input = {}) {
-  return {
-    id: strOr(input.id),
-    statement: strOr(input.statement),
-    topic: strOr(input.topic),
-    citationIds: arrOr(input.citationIds),
-    certainty: CERTAINTY_VALUES.includes(input.certainty) ? input.certainty : 'moderate',
-    conflictNotes: strOr(input.conflictNotes),
-    lastReviewed: strOr(input.lastReviewed)
-  };
-}
-
-export function makeGuideline(input = {}) {
-  return {
-    id: strOr(input.id),
-    name: strOr(input.name),
-    organization: strOr(input.organization),
-    year: Number.isFinite(input.year) ? input.year : 0,
-    topic: strOr(input.topic),
-    url: strOr(input.url),
-    citationId: strOr(input.citationId),
-    verificationStatus: VERIFICATION_VALUES.includes(input.verificationStatus)
-      ? input.verificationStatus
-      : 'verified-guideline',
-    lastReviewed: strOr(input.lastReviewed),
     verificationNotes: strOr(input.verificationNotes)
   };
 }

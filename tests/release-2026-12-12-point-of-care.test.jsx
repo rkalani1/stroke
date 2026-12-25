@@ -122,7 +122,7 @@ describe('Heidelberg bleeding classification worksheet', () => {
 });
 
 describe('at-a-glance tables', () => {
-  const now = new Date('2026-12-12T23:59:59Z');
+  const now = new Date('2026-12-25T23:59:59Z');
   it('ships on the core acute topics and passes the reference contract', () => {
     const withGlance = reference.topics.filter(topic => topic.atAGlance).map(topic => topic.id);
     for (const id of ['acute-bp', 'acute-reperfusion', 'evt-selection', 'ich-management', 'antithrombotic-reversal', 'post-ivt-complications', 'stroke-program-quality']) expect(withGlance).toContain(id);

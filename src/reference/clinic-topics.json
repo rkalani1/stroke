@@ -22,9 +22,49 @@
       "when to start",
       "start timing",
       "TIMING",
-      "START"
+      "START",
+      "infarct size",
+      "hemorrhagic transformation",
+      "parenchymal hematoma"
     ],
-    "summary": "Early oral anticoagulation is reasonable and low risk versus a delayed start in carefully selected (e.g., milder) AF-associated ischemic stroke (AHA 2026, 2a), although its efficacy against early recurrence is not established. CATALYST (5,441 patients from 4 trials; published after the AHA 2026 evidence-review cutoff): starting within 4 days vs day 5 or later reduced 30-day recurrent ischemic stroke, sICH or unclassified stroke (2.1 vs 3.0%; OR 0.70), with identical sICH (0.4%). ELAN schedule: within 48 h for minor or moderate and day 6–7 for major imaging-defined infarcts. OPTIMAS: within 4 days was noninferior to days 7–14 (3.3% each).",
+    "summary": "In carefully selected patients with AF and ischemic stroke, start the DOAC within 48 h of a minor or moderate infarct and on day 6–7 after a major one (ELAN schedule): an early start is reasonable and low risk, for example after milder stroke (AHA 2026, 2a; efficacy against early recurrence not established). CATALYST (5,441 patients from 4 trials; published after the AHA 2026 evidence-review cutoff): starting within 4 days vs day 5 or later reduced 30-day recurrent ischemic stroke, sICH or unclassified stroke (2.1 vs 3.0%; OR 0.70), with identical sICH (0.4%). OPTIMAS: within 4 days was noninferior to days 7–14 (3.3% each).",
+    "atAGlance": [
+      {
+        "situation": "Minor infarct (≤1.5 cm)",
+        "action": "Start the DOAC within 48 h",
+        "grade": "ELAN early arm; early start AHA 2026 · COR 2a"
+      },
+      {
+        "situation": "Moderate infarct",
+        "action": "Start within 48 h. Moderate: one cortical branch of the MCA, ACA or PCA, the deep MCA branch or the internal border zone",
+        "grade": "ELAN early arm"
+      },
+      {
+        "situation": "Major infarct",
+        "action": "Start on day 6–7. Major: a whole MCA, ACA or PCA territory, two or more MCA branches, more than one artery territory (such as MCA plus ACA), or brainstem or cerebellum >1.5 cm",
+        "grade": "ELAN early arm"
+      },
+      {
+        "situation": "After IVT",
+        "action": "No DOAC in the first 24 h",
+        "grade": "ESO 2021 · strong, low certainty"
+      },
+      {
+        "situation": "Hemorrhagic transformation",
+        "action": "Decide case by case; with a parenchymal hematoma, an early start may worsen function",
+        "grade": "AHA 2026 · COR 2b · ais-2026-157; ELAN subanalysis"
+      },
+      {
+        "situation": "High risk of hemorrhagic conversion",
+        "action": "Waiting more than 14 days is reasonable (advice from before ELAN, OPTIMAS and CATALYST)",
+        "grade": "AHA 2021 · COR 2a · p. 38"
+      },
+      {
+        "situation": "TIA with nonvalvular AF",
+        "action": "Start immediately",
+        "grade": "AHA 2021 · COR 2a (expert opinion) · p. 38"
+      }
+    ],
     "recommendations": [
       {
         "text": "In carefully selected (e.g., milder severity) AIS patients with atrial fibrillation, a strategy of early oral anticoagulation post-stroke is low risk and is reasonable compared with delayed anticoagulation, although the efficacy of early anticoagulation for preventing early recurrent stroke is not established.",
@@ -42,42 +82,94 @@
       }
     ],
     "consider": [
-      "Size the infarct on imaging (ELAN categories), not by NIHSS alone; brain imaging before starting may be considered (AHA 2021, 2b). ELAN infarct size: minor ≤1.5 cm; moderate involves a cortical superficial branch of the MCA, ACA or PCA, a deep MCA branch or the internal border zone; major involves an entire MCA, ACA or PCA territory, two or more MCA cortical branches, cortical plus deep MCA branches, or a brainstem or cerebellar lesion >1.5 cm (ELAN, NEJM 2023).",
-      "Larger infarcts: in a prespecified OPTIMAS analysis (3,572 participants; segmented infarct volume), the effect of starting a DOAC within 4 days vs days 7–14 did not vary with infarct volume, and sICH with infarcts >25 mL was 3/238 early vs 5/239 delayed; only 187 had infarcts >50 mL. In ELAN, prior IVT or thrombectomy did not modify the early-vs-late effect. Both are secondary analyses within each trial's selected patients.",
-      "Hemorrhagic transformation: starting or continuing anticoagulation may be considered case by case (AHA 2026, 2b).",
-      "TIA with nonvalvular AF: starting anticoagulation immediately is reasonable (AHA 2021, 2a, expert opinion)."
+      "Size the infarct on imaging, not by NIHSS alone; brain imaging before starting may be considered (AHA 2021, 2b). The trials enrolled mainly mild to moderate strokes (CATALYST: median NIHSS 5, IQR 3–10).",
+      "Larger infarcts (secondary analyses of selected patients): in OPTIMAS (3,572 participants), the effect of starting within 4 days vs days 7–14 did not vary with infarct volume, and sICH was 3/238 early vs 5/239 delayed above 25 mL, but only 187 infarcts were >50 mL. After a major infarct in ELAN, day 6–7 vs days 12–14 gave 3.7 vs 7.0% primary events (OR 0.52, 95% CI 0.21–1.18). Prior IVT or thrombectomy did not modify the early-vs-late effect in ELAN.",
+      "Hemorrhagic transformation: ELAN admitted only petechial changes, and OPTIMAS excluded PH2. On core-laboratory review of ELAN, early vs late start made no clear difference with petechial hemorrhage, but with a parenchymal hematoma (56 participants) an early start was followed by more poor 90-day outcomes (mRS 3–6: +25.1 percentage points, 95% CI 0.2–50.0).",
+      "Until the DOAC starts: aspirin within 48 h of onset is recommended after ischemic stroke (AHA 2026, COR 1), usually not in the first 24 h after IVT; the 54% of ELAN patients who took an antiplatelet first had no clear benefit or net harm (post hoc). Once it starts, do not add an antiplatelet routinely without active coronary disease or a recent stent (COR 3: Harm)."
     ],
-    "caution": "Trial schedules guide but do not set an individual start date for very large infarcts or significant hemorrhagic transformation. Outside AF, early anticoagulation within 48 h of onset is not recommended (AHA 2026, COR 3: No Benefit); the early-start data apply to AF with selected, milder strokes.",
+    "caution": "Trial schedules guide but do not set an individual start date for very large infarcts or significant hemorrhagic transformation. Outside AF, early anticoagulation within 48 h of onset is not recommended (AHA 2026, COR 3: No Benefit).",
     "sources": [
       {
         "title": "ELAN: imaging-based analysis of the randomized trial",
         "url": "https://pubmed.ncbi.nlm.nih.gov/38805207/",
         "year": 2024,
         "type": "Randomized trial",
-        "checkedAt": "2026-10-21",
-        "access": "Primary abstract verified via PubMed (post hoc imaging analysis of ELAN)."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read via PubMed 2026-12-25 (post hoc imaging analysis of ELAN); PMC holds no article text."
       },
       {
         "title": "OPTIMAS randomized trial",
         "url": "https://pubmed.ncbi.nlm.nih.gov/39491870/",
         "year": 2024,
         "type": "Randomized trial",
-        "checkedAt": "2026-10-21",
-        "access": "Primary abstract verified via PubMed."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read via PubMed 2026-12-25."
       },
       {
         "title": "CATALYST individual-participant meta-analysis",
         "url": "https://pubmed.ncbi.nlm.nih.gov/40570866/",
         "year": 2025,
         "type": "Meta-analysis",
-        "checkedAt": "2026-10-21",
-        "access": "Primary abstract verified via PubMed."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read via PubMed 2026-12-25."
+      },
+      {
+        "title": "ELAN subanalysis: early versus late DOAC start with hemorrhagic transformation (Circulation 2024)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38753452/",
+        "year": 2024,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read via PubMed 2026-12-25; the title says prespecified and the abstract post hoc. A correction (PMID 38950115) has no abstract and was not read."
+      },
+      {
+        "title": "ELAN net-benefit analysis (JAMA Netw Open 2025)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39874037/",
+        "year": 2025,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PMC full text (PMC11775740) read 2026-12-25 for the ELAN eligibility rules on hemorrhagic transformation and its short version of the infarct size classes."
+      },
+      {
+        "title": "ELAN analysis of antiplatelet use before the DOAC (J Stroke 2025)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40494580/",
+        "year": 2025,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PMC full text (PMC12152450) and abstract read 2026-12-25; post hoc, not randomized for antiplatelet use."
+      },
+      {
+        "title": "RAF-NOACs study: infarct size classes",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29220330/",
+        "year": 2017,
+        "type": "Observational study",
+        "checkedAt": "2026-12-25",
+        "access": "PMC full text (PMC5779022) read 2026-12-25 for the size classes only. Search extracts of the NEJM paper and of the ELAN protocol (PMC9720853, Table 2) give the same classes; ELAN's own tables could not be opened."
       }
     ],
     "related": [
       {
-        "label": "Renal calculation",
+        "label": "Creatinine clearance (Cockcroft–Gault)",
         "href": "#/encounter/crcl"
+      },
+      {
+        "label": "DOAC label dose check (AF)",
+        "href": "#/tools/doac-label"
+      },
+      {
+        "label": "CHA₂DS₂-VASc",
+        "href": "#/tools/chadsvasc"
+      },
+      {
+        "label": "HAS-BLED",
+        "href": "#/tools/has-bled"
+      },
+      {
+        "label": "AF stroke prevention",
+        "href": "#/evidence/af-prevention"
+      },
+      {
+        "label": "Anticoagulation after ICH",
+        "href": "#/evidence/caa-ich-recurrence"
       }
     ]
   },
@@ -99,11 +191,47 @@
       "loop recorder",
       "echocardiography"
     ],
-    "summary": "Complete or start the etiologic workup within 48 h of onset to guide prevention: brain CT or MRI, ECG, and CBC, coagulation, glucose, HbA1c, creatinine and lipids (AHA 2021, COR 1), plus carotid imaging for revascularization candidates (COR 1) and intracranial and vertebrobasilar imaging (2a). Cryptogenic stroke: echocardiography and prolonged rhythm monitoring are reasonable (2a) — CRYSTAL AF found AF in 12.4 vs 2.0% at 12 months with an implantable monitor. ESUS: antiplatelet, not empiric anticoagulation — NAVIGATE ESUS (rivaroxaban), RE-SPECT ESUS (dabigatran) and ARCADIA (apixaban for atrial cardiopathy) were neutral. Pooling individual data from 4 trials (13,970 patients; Lancet Neurology 2026), recurrent stroke was 4.6 vs 4.8 per 100 patient-years with a DOAC vs aspirin (HR 0.94; 95% CI 0.78–1.14); a left-atrial-enlargement subgroup signal is hypothesis-generating only.",
+    "summary": "Complete or start the etiologic workup within 48 h of onset to guide prevention: brain CT or MRI, ECG and blood tests (AHA 2021, COR 1), plus vessel imaging. After cryptogenic stroke, an implantable monitor found AF in 12.4 vs 2.0% with conventional follow-up at 12 months (CRYSTAL AF). In pooled individual data from 4 ESUS trials (13,970 patients), recurrent stroke was 4.6 vs 4.8 per 100 patient-years with a DOAC vs aspirin (HR 0.94; 95% CI 0.78–1.14). In ESUS, rivaroxaban raised major bleeding (NAVIGATE ESUS, 1.8 vs 0.7% per year). Atrial cardiopathy without AF is no reason to anticoagulate either: apixaban did not reduce recurrent stroke (ARCADIA), and a possible benefit with left atrial enlargement is hypothesis-generating only.",
+    "atAGlance": [
+      {
+        "situation": "Every ischemic stroke or TIA, within 48 h of onset",
+        "action": "Brain CT or MRI, ECG, CBC, coagulation, glucose, HbA1c, creatinine and lipids",
+        "grade": "AHA 2021 · COR 1"
+      },
+      {
+        "situation": "Arteries",
+        "action": "Carotid imaging for revascularization candidates; intracranial and vertebrobasilar imaging is reasonable",
+        "grade": "AHA 2021 · COR 1; COR 2a"
+      },
+      {
+        "situation": "Cryptogenic stroke",
+        "action": "Echocardiography and prolonged rhythm monitoring are reasonable",
+        "grade": "AHA 2021 · COR 2a"
+      },
+      {
+        "situation": "ESUS: search for a cardioaortic source",
+        "action": "TEE, cardiac CT or cardiac MRI might be reasonable",
+        "grade": "AHA 2021 · COR 2b"
+      },
+      {
+        "situation": "ESUS: treatment",
+        "action": "Antiplatelet other than ticagrelor; no empiric anticoagulation",
+        "grade": "AHA 2021 · COR 3: No Benefit (DOACs, ticagrelor)"
+      },
+      {
+        "situation": "Aortic arch atheroma",
+        "action": "Antiplatelet therapy and LDL <70 mg/dL",
+        "grade": "AHA 2021 · COR 1"
+      },
+      {
+        "situation": "Recently symptomatic extracranial vertebral stenosis",
+        "action": "Intensive medical therapy; if symptoms persist, the usefulness of stenting is not well established",
+        "grade": "AHA 2021 · COR 1; stenting COR 2b"
+      }
+    ],
     "consider": [
       "Classify the mechanism (TOAST); an incomplete workup leaves it undetermined and does not establish ESUS.",
-      "ESUS: TEE, cardiac CT or cardiac MRI might be reasonable to find cardioaortic sources (2b).",
-      "Who reviews the monitor and acts on AF?"
+      "Risk persists after cryptogenic stroke or TIA: on standard care, 7% had a recurrent stroke or TIA at 1–2 years and 10% at >2–5 years (2026 meta-analysis)."
     ],
     "caution": "A brief negative ECG does not exclude paroxysmal AF.",
     "sources": [
@@ -120,14 +248,26 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/43063957/",
         "year": 2026,
         "type": "Meta-analysis",
-        "checkedAt": "2026-12-10",
-        "access": "Primary abstract read 2026-12-10: four RCTs, 13,970 participants; recurrent stroke and major bleeding results; subgroup statement."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read 2026-12-25: four RCTs, 13,970 participants; recurrent stroke and major bleeding results; subgroup statement."
+      },
+      {
+        "title": "Long-term cardiovascular risks after cryptogenic stroke: systematic review and meta-analysis (JAMA Neurol 2026)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43185222/",
+        "year": 2026,
+        "type": "Meta-analysis",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read via PubMed 2026-12-25; full text not read."
       }
     ],
     "related": [
       {
         "label": "TOAST classification",
         "href": "#/evidence/stroke-classification"
+      },
+      {
+        "label": "Young or cryptogenic stroke testing",
+        "href": "#/evidence/young-stroke-testing"
       },
       {
         "label": "PFO",
@@ -159,7 +299,7 @@
       "lateral medullary",
       "Wallenberg"
     ],
-    "summary": "TOAST sorts ischemic stroke into five subtypes (large-artery atherosclerosis, cardioembolism, small-vessel occlusion, other determined etiology and undetermined etiology), with possible or probable diagnoses by the clinician's certainty; in its original test two neurologists agreed in 19 of 20 patients. Assign the subtype after brain imaging, vessel imaging and cardiac evaluation, because the mechanism decides prevention (antiplatelet or anticoagulant, revascularization, PFO closure).",
+    "summary": "Assign a TOAST subtype after brain imaging, vessel imaging and cardiac evaluation, because the mechanism decides prevention (antiplatelet or anticoagulant, revascularization, PFO closure). The five subtypes are large-artery atherosclerosis, cardioembolism, small-vessel occlusion, other determined etiology and undetermined etiology, with possible or probable diagnoses by the clinician's certainty; in the original test, two neurologists agreed in 19 of 20 patients.",
     "consider": [
       "An incomplete workup leaves the mechanism undetermined; it does not establish ESUS.",
       "DWI pattern helps: a single deep lacune suggests small-vessel disease, scattered emboli in several territories a cardiac source, and a watershed pattern large-artery disease (AHA TIA statement).",
@@ -206,12 +346,55 @@
     "keywords": [
       "patent foramen ovale",
       "RoPE",
+      "RoPE score",
       "PASCAL",
       "atrial septal aneurysm",
       "shunt",
       "cryptogenic stroke"
     ],
-    "summary": "PFO closure with long-term antiplatelet therapy is reasonable for ages 18–60 with nonlacunar stroke of undetermined cause after a full evaluation and a PFO with high-risk anatomic features (AHA 2021, 2a); without them AHA rates the benefit uncertain (2b), but ESO 2024 recommends closure when PASCAL rates the PFO possibly or probably causal. RESPECT: recurrent ischemic stroke 0.58 vs 1.07 per 100 patient-years (HR 0.55) over a median 5.9 years; CLOSE: 0/238 vs 14/235 strokes over a mean 5.3 years. Closure adds AF (CLOSE 4.6 vs 0.9%) and venous thromboembolism (RESPECT).",
+    "summary": "After a nonlacunar stroke of undetermined cause at age 18–60, PFO closure plus antiplatelet therapy is reasonable with high-risk anatomy (AHA 2021, 2a) and recommended if PASCAL is possible or probable (ESO 2024). Closure lowered recurrent stroke: RESPECT 0.58 vs 1.07 per 100 patient-years (HR 0.55; exploratory extended follow-up, median 5.9 years); CLOSE 0/238 vs 14/235 (mean 5.3 years). In pooled trial data (SCOPE), closure reduced stroke when PASCAL rated the PFO possible or probable (HR 0.38 and 0.10) but not unlikely (HR 1.14). Closure adds venous thromboembolism (RESPECT) and AF (CLOSE 4.6 vs 0.9%); AF beyond day 45 rose with closure in the unlikely (+4.4%) and possible (+1.5%) categories.",
+    "atAGlance": [
+      {
+        "situation": "Age 18–60, cryptogenic nonlacunar stroke, high-risk PFO anatomy",
+        "action": "Closure plus long-term antiplatelet therapy is reasonable after a full evaluation",
+        "grade": "AHA 2021 · COR 2a"
+      },
+      {
+        "situation": "Age 18–60, cryptogenic nonlacunar stroke, no high-risk anatomy",
+        "action": "Benefit of closure is not well established",
+        "grade": "AHA 2021 · COR 2b"
+      },
+      {
+        "situation": "Age 18–60, PASCAL possible or probable",
+        "action": "Closure in addition to antiplatelet therapy is recommended",
+        "grade": "ESO 2024 · Strong, moderate certainty"
+      },
+      {
+        "situation": "Age 18–60, PASCAL unlikely",
+        "action": "Suggest against closure unless clinical causality is highly probable",
+        "grade": "ESO 2024 · Weak, low certainty"
+      },
+      {
+        "situation": "Closure or long-term anticoagulation, PASCAL possible or probable",
+        "action": "Closure plus antiplatelet therapy is suggested over anticoagulation alone",
+        "grade": "ESO 2024 · low certainty"
+      },
+      {
+        "situation": "Closure chosen",
+        "action": "Within 6 months of the stroke, as early as infarct size and risk allow; DAPT for 1–6 months, then one antiplatelet for at least 5 years",
+        "grade": "ESO 2024 expert consensus"
+      },
+      {
+        "situation": "Closure declined",
+        "action": "Individualize antiplatelet vs anticoagulant therapy",
+        "grade": "ESO 2024 expert consensus"
+      },
+      {
+        "situation": "Who decides",
+        "action": "Patient, cardiologist and neurologist together",
+        "grade": "AHA 2021 · COR 1"
+      }
+    ],
     "recommendations": [
       {
         "text": "In patients aged 18-60 with nonlacunar ischemic stroke of undetermined cause (after thorough evaluation) and a PFO with high-risk anatomic features, transcatheter PFO closure with long-term antiplatelet therapy is reasonable over antiplatelet therapy alone for preventing recurrent stroke.",
@@ -244,8 +427,8 @@
     ],
     "consider": [
       "Exclude competing causes first: vessel imaging, prolonged rhythm monitoring and echocardiography with a bubble study.",
-      "Use RoPE and PASCAL to judge causality: in pooled trial data (SCOPE), closure reduced stroke when PASCAL rated the PFO possible or probable (HR 0.38 and 0.10) but not unlikely (HR 1.14); AF beyond day 45 rose with closure in unlikely (+4.4%) and possible (+1.5%) categories.",
-      "Discuss procedural risk, AF and the long-term antiplatelet plan with the closure team. ESO 2024 suggests closure plus antiplatelet therapy over long-term anticoagulation alone (possible or probable PASCAL; low certainty); if closure is declined, individualize antiplatelet versus anticoagulant therapy (expert consensus)."
+      "Judge causality with RoPE and PASCAL before discussing closure.",
+      "Expect AF after closure: on implantable monitors, 27.7% within 2 months and 34.0% by 24 months, mostly early and self-limited; 6 of 77 with AF in the first year had it again later (PFO-AF, 2026; 238 patients, no unclosed comparator)."
     ],
     "caution": "Evidence over age 60 and for an incidental PFO is limited.",
     "sources": [
@@ -278,8 +461,16 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/38752755/",
         "year": 2024,
         "type": "Guideline",
-        "checkedAt": "2026-12-10",
-        "access": "PubMed record checked; recommendation wording and GRADE strength/certainty from the repository's archived source-compared transcription (2026-09-30)."
+        "checkedAt": "2026-12-25",
+        "access": "Recommendation wording and GRADE strength/certainty, and the expert-consensus statements on closure timing and on antiplatelet therapy after closure, from the repository's archived source-compared transcription (2026-09-30), re-read 2026-12-25."
+      },
+      {
+        "title": "PFO-AF: natural history of atrial fibrillation after patent foramen ovale closure (JAMA Cardiol 2026)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43231475/",
+        "year": 2026,
+        "type": "Observational study",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read via PubMed 2026-12-25; full text not read."
       }
     ],
     "related": [
@@ -313,9 +504,55 @@
       "timing",
       "within 2 weeks",
       "symptomatic stenosis",
-      "CREST-H"
+      "CREST-H",
+      "asymptomatic carotid stenosis",
+      "TCAR",
+      "restenosis",
+      "ECST-2"
     ],
-    "summary": "TIA or nondisabling stroke within 6 months with ipsilateral 70–99% stenosis: endarterectomy if perioperative stroke or death risk is <6% (AHA 2021, COR 1), ideally within 2 weeks (2a); 50–69%: endarterectomy depending on patient factors (COR 1); <50%: no revascularization (COR 3: No Benefit). At age ≥70 or within the first week, endarterectomy is preferred over stenting (2a). Asymptomatic: for >70% stenosis, AHA 2024 recommends shared decision-making on revascularization versus medical management (COR 1); at low perioperative risk, adding revascularization to intensive medical therapy may be reasonable (2b). ESO 2021 recommends endarterectomy for 60–99% stenosis at increased stroke risk on best medical therapy (moderate-quality evidence). Postdating both, CREST-2 (≥70%) found fewer 4-year events with stenting plus intensive medical management (2.8 vs 6.0%) but no significant benefit from endarterectomy (3.7 vs 5.3%); ACST-2 (2021) found stenting and endarterectomy similar (5-year non-procedural stroke 5.3 vs 4.5%).",
+    "summary": "TIA or nondisabling stroke within 6 months with ipsilateral 70–99% stenosis: endarterectomy, ideally within 2 weeks (2a), if the perioperative stroke or death risk is <6% (AHA 2021, COR 1); 50–69%: endarterectomy depending on patient factors (COR 1); <50%: no revascularization (COR 3: No Benefit). Asymptomatic: AHA 2024 recommends a shared decision above 70% (COR 1); ESO 2021 recommends endarterectomy for 60–99% stenosis at increased stroke risk on best medical therapy (moderate-quality evidence). Postdating both, CREST-2 (≥70%) found fewer 4-year events with stenting plus intensive medical management (2.8 vs 6.0%), despite 7 strokes and 1 death by day 44 (none with medical therapy), but no significant benefit from endarterectomy (3.7 vs 5.3%), with 9 vs 3 strokes by day 44. ACST-2 (2021) found stenting and endarterectomy similar (5-year non-procedural stroke 5.3 vs 4.5%). With ≥50% stenosis and a predicted 5-year stroke risk <20%, symptomatic or not, adding revascularization to medical therapy showed no benefit at 2 years (ECST-2, interim; 429 patients).",
+    "atAGlance": [
+      {
+        "situation": "Symptomatic 70–99%: TIA or nondisabling stroke within 6 months, same side",
+        "action": "Endarterectomy if the perioperative stroke or death risk is <6%",
+        "grade": "AHA 2021 · COR 1 · p. 32"
+      },
+      {
+        "situation": "Symptomatic 50–69%",
+        "action": "Endarterectomy depending on age, sex and comorbidities, within the same <6% limit",
+        "grade": "AHA 2021 · COR 1 · p. 32"
+      },
+      {
+        "situation": "Symptomatic <50%",
+        "action": "No endarterectomy or stenting",
+        "grade": "AHA 2021 · COR 3: No Benefit · p. 33"
+      },
+      {
+        "situation": "Timing",
+        "action": "Within 2 weeks of the event; no emergency endarterectomy within 48 h for acute stroke or unstable deficits without intracranial occlusion",
+        "grade": "AHA 2021 · COR 2a · p. 32; AHA 2026 · COR 3: No Benefit · p. 72"
+      },
+      {
+        "situation": "Endarterectomy or stenting",
+        "action": "Endarterectomy at age ≥70 or within 1 week of the stroke; stenting for ≥70% stenosis if radiation, restenosis or another condition raises surgical risk; TCAR uncertain (2b)",
+        "grade": "AHA 2021 · COR 2a · p. 32–33"
+      },
+      {
+        "situation": "Every symptomatic patient",
+        "action": "Antiplatelet, lipid-lowering and BP treatment, with or without a procedure",
+        "grade": "AHA 2021 · COR 1 · p. 32"
+      },
+      {
+        "situation": "Asymptomatic >70%",
+        "action": "Shared decision: revascularization or medical management; at low perioperative risk, adding revascularization may be reasonable (2b)",
+        "grade": "AHA 2024 · COR 1; COR 2b · p. 26"
+      },
+      {
+        "situation": "Asymptomatic >50%, follow-up",
+        "action": "Duplex every 6–12 months might be reasonable",
+        "grade": "AHA 2024 · COR 2b · p. 26"
+      }
+    ],
     "recommendations": [
       {
         "text": "CEA is recommended for patients with TIA or nondisabling ischemic stroke within the past 6 months and ipsilateral severe (70-99%) carotid stenosis to reduce future stroke risk, provided the estimated perioperative morbidity and mortality is below 6%.",
@@ -335,10 +572,10 @@
     "consider": [
       "How was the stenosis measured (NASCET), and does the lesion explain the event?",
       "Large or disabling infarct, hemorrhage or near-occlusion: individualize timing with vascular surgery.",
-      "Everyone gets intensive medical therapy: antiplatelet, statin and BP control (COR 1).",
-      "Revascularizing to improve cognition: in CREST-2 (≥70% asymptomatic stenosis), neither stenting nor endarterectomy added to intensive medical management improved cognition over up to 4 years (prespecified secondary outcome; 2,165 US patients). In the CREST-H substudy (51 patients with reduced baseline cognition), revascularization did not improve 1-year cognition, and the effect did not differ by baseline hemodynamic impairment (JAMA 2026)."
+      "Acute stroke with a high-grade stenosis on the same side, or a nonocclusive thrombus in the neck: the value of urgent or short-term anticoagulation is not well established (AHA 2026, 2b).",
+      "Do not revascularize to improve cognition: in CREST-2 (≥70% asymptomatic stenosis; 2,165 US patients; prespecified secondary outcome), neither procedure improved it over up to 4 years, nor did revascularization over 1 year in the CREST-H substudy (51 patients with reduced baseline cognition; JAMA 2026)."
     ],
-    "caution": "CREST-2 ran two separate trials, so it does not compare stenting directly with endarterectomy.",
+    "caution": "CREST-2 ran two separate trials, so it does not compare stenting directly with endarterectomy; its stenting was transfemoral, not transcarotid (TCAR).",
     "sources": [
       {
         "title": "ESO carotid endarterectomy and stenting guideline",
@@ -353,6 +590,10 @@
       {
         "label": "NASCET carotid stenosis",
         "href": "#/tools/nascet"
+      },
+      {
+        "label": "Hyperperfusion after revascularization",
+        "href": "#/evidence/hyperperfusion-syndrome"
       },
       {
         "label": "Ischemic stroke protocol",
@@ -377,9 +618,47 @@
       "DAPT",
       "PIPERS",
       "PCSK9",
-      "CAPTIVA"
+      "CAPTIVA",
+      "CASSISS"
     ],
-    "summary": "Severe (70–99%) intracranial stenosis with stroke or TIA within 30 days: aspirin plus clopidogrel for up to 90 days (AHA 2021, 2a; AAN 2022, when hemorrhagic-transformation risk is low), plus high-intensity statin with LDL <70 mg/dL, long-term SBP <140 and exercise (COR 1). No angioplasty or stenting as first treatment (COR 3: Harm) — SAMMPRIS: 30-day stroke or death 14.7 vs 5.8% with stenting. BASIS (China, 2024; after AHA 2021 and AAN 2022): at ages 35–80 with TIA within 90 days or stroke 14–90 days earlier, submaximal balloon angioplasty plus medical therapy lowered a 1-year composite that included later revascularization of the qualifying artery (4.4 vs 13.5%), but 30-day stroke or death was 3.2 vs 1.6% and dissection occurred in 14.5%. AAN 2022 advises against routine angioplasty alone outside trials, and ESO 2022 against first-line angioplasty or stenting. Postdating these guidelines (not graded): in PIPERS (China, open-label, blinded adjudication; 1,460 patients within 3 days of stroke or high-risk TIA with sICAS and LDL ≥70 mg/dL), adding a PCSK9 inhibitor to high-intensity statin lowered 1-month recurrent stroke or TIA (3.2 vs 10.3%; HR 0.37, 95% CI 0.23–0.59); follow-up was 1 month. In CAPTIVA, NINDS stopped the low-dose rivaroxaban-plus-aspirin arm in early 2026 after more safety events and futility at an interim review; enrollment has closed and the ticagrelor and clopidogrel arms remain in follow-up.",
+    "summary": "Severe (70–99%) intracranial stenosis with stroke or TIA within 30 days: aspirin plus clopidogrel for up to 90 days if hemorrhagic-transformation risk is low (AHA 2021, 2a; AAN 2022), risk-factor control and no angioplasty or stenting as first treatment (COR 3: Harm). Stenting vs medical therapy: 30-day stroke or death was 14.7 vs 5.8% in SAMMPRIS; CASSISS (China, 2022), which waited more than 3 weeks after the last event, found no benefit either (30-day stroke or death, or stroke in the territory to 1 year: 8.0 vs 7.2%). Submaximal balloon angioplasty plus medical therapy (BASIS, China, 2024) lowered a 1-year composite that included later revascularization of the qualifying artery (4.4 vs 13.5%), but 30-day stroke or death was 3.2 vs 1.6% and dissection occurred in 14.5%.",
+    "atAGlance": [
+      {
+        "situation": "70–99% stenosis, stroke or TIA within 30 days",
+        "action": "Aspirin + clopidogrel 75 mg daily for up to 90 days, when the risk of hemorrhagic transformation is low",
+        "grade": "AHA 2021 · COR 2a; AAN 2022"
+      },
+      {
+        "situation": "50–99% stenosis, antithrombotic",
+        "action": "Aspirin 325 mg daily rather than warfarin",
+        "grade": "AHA 2021 · COR 1"
+      },
+      {
+        "situation": "50–99% stenosis, risk factors",
+        "action": "High-intensity statin with LDL <70 mg/dL (<55 at very high risk), long-term SBP <140 mmHg and exercise",
+        "grade": "AHA 2021 · COR 1; <55: ACC/AHA 2026"
+      },
+      {
+        "situation": "Angioplasty or stenting as first treatment",
+        "action": "Do not: harmful at 70–99% and at 50–69% stenosis",
+        "grade": "AHA 2021 · COR 3: Harm"
+      },
+      {
+        "situation": "Angioplasty alone",
+        "action": "Not routinely outside trials, and not first-line (both positions predate BASIS)",
+        "grade": "AAN 2022; ESO 2022"
+      },
+      {
+        "situation": "Recurrent events despite therapy",
+        "action": "Recheck adherence and mechanism; the usefulness of angioplasty or stenting is unknown",
+        "grade": "AHA 2021 · COR 2b"
+      },
+      {
+        "situation": "Extracranial-intracranial bypass",
+        "action": "Bypass surgery is not recommended",
+        "grade": "AHA 2021 · COR 3: No Benefit"
+      }
+    ],
     "recommendations": [
       {
         "text": "In patients with recent stroke or TIA (within 30 days) attributable to severe intracranial stenosis (70-99%), adding clopidogrel 75 mg/d to aspirin for up to 90 days is reasonable to further reduce recurrent stroke risk.",
@@ -411,9 +690,9 @@
       }
     ],
     "consider": [
-      "Confirm the stenosis is symptomatic and in the right territory; 50–69% stenosis gets medical therapy (stenting is harmful).",
-      "Write the DAPT stop date and the single agent to continue.",
-      "Recurrent events despite therapy: recheck adherence and mechanism; the usefulness of angioplasty or stenting is unknown (2b)."
+      "Confirm the stenosis is symptomatic and in the right territory. Write the DAPT stop date and the single agent to continue.",
+      "LDL ≥70 mg/dL in the first 3 days (not graded): in PIPERS (China, open-label; 1,460 patients with stroke or high-risk TIA), adding a PCSK9 inhibitor to high-intensity statin lowered 1-month recurrent stroke or TIA (3.2 vs 10.3%; HR 0.37, 95% CI 0.23–0.59); follow-up was 1 month.",
+      "In CAPTIVA, NINDS stopped the low-dose rivaroxaban-plus-aspirin arm in early 2026 (more safety events, futility); enrollment has closed and the ticagrelor and clopidogrel arms remain in follow-up."
     ],
     "caution": "Long-term BP targets do not apply in the acute, perfusion-dependent phase.",
     "sources": [
@@ -479,9 +758,53 @@
       "vertebral dissection",
       "neck pain",
       "arteriopathy",
-      "antithrombotic"
+      "antithrombotic",
+      "STOP-CAD",
+      "mural hematoma"
     ],
-    "summary": "Extracranial carotid or vertebral dissection with stroke or TIA: give antithrombotic therapy for at least 3 months (AHA 2021, COR 1) — antiplatelet or anticoagulant are both reasonable (AHA 2026, 2a), but a large infarct, hemorrhagic transformation or intradural extension may favor antiplatelet therapy (AHA 2024). CADISS found no difference (stroke or death 3/126 vs 1/124); TREAT-CAD did not show aspirin noninferior to a vitamin K antagonist (composite 23 vs 15%; 7 ischemic strokes vs none). Pooled CADISS/TREAT-CAD participant data (444 patients): 90-day ischemic stroke, death or major bleeding 1.4% with anticoagulation vs 4.4% with antiplatelets (P=0.06, not significant), with fewer strokes (OR 0.14) but 2 vs 0 bleeding events. AHA 2024 suggests individualizing the choice for at least 3–6 months.",
+    "summary": "Extracranial carotid or vertebral dissection with stroke or TIA: start an antiplatelet or an anticoagulant (either is reasonable; AHA 2026, 2a) as soon as it is safe, for 3–6 months (AHA 2024). Pooled CADISS/TREAT-CAD participant data (444 patients): 90-day ischemic stroke, death or major bleeding 1.4% with anticoagulation vs 4.4% with antiplatelets (P=0.06, not significant), with fewer strokes (OR 0.14) but 2 vs 0 bleeding events. In STOP-CAD (observational, 3,636 patients), anticoagulation was associated with fewer strokes only in occlusive dissection (adjusted HR 0.40, 95% CI 0.18–0.88) and with more major hemorrhage by day 180 (adjusted HR 5.56, 1.53–20.13).",
+    "atAGlance": [
+      {
+        "situation": "Acute stroke from cervical dissection",
+        "action": "IVT, and EVT for an LVO, are reasonable if otherwise eligible; IVT with intracranial extension: risk and benefit not well established",
+        "grade": "AHA 2024 statement (ungraded)"
+      },
+      {
+        "situation": "CTA negative but suspicion high",
+        "action": "Look for a mural hematoma on fat-suppressed MRI/MRA",
+        "grade": "AHA 2024 statement (ungraded)"
+      },
+      {
+        "situation": "Drug choice",
+        "action": "Antiplatelet or anticoagulant, by ischemic and bleeding risk",
+        "grade": "AHA 2026 · COR 2a"
+      },
+      {
+        "situation": "Start and duration",
+        "action": "As soon as it is safe, for 3–6 months (at least 3 months: COR 1)",
+        "grade": "AHA 2024 statement; AHA 2021 · COR 1"
+      },
+      {
+        "situation": "Severe stenosis, occlusion or intraluminal thrombus",
+        "action": "With low bleeding risk, anticoagulation may be warranted",
+        "grade": "AHA 2024 statement (ungraded)"
+      },
+      {
+        "situation": "Large infarct, hemorrhagic transformation or intradural extension",
+        "action": "Antiplatelet therapy may be favored",
+        "grade": "AHA 2024 statement (ungraded)"
+      },
+      {
+        "situation": "Antiplatelet chosen after a minor stroke or TIA",
+        "action": "DAPT for 21–90 days, then one agent, might be preferred",
+        "grade": "AHA 2024 statement (weak evidence)"
+      },
+      {
+        "situation": "Recurrent events despite antithrombotics",
+        "action": "Endovascular therapy may be considered",
+        "grade": "AHA 2021 · COR 2b"
+      }
+    ],
     "recommendations": [
       {
         "text": "In AIS patients with extracranial carotid or vertebral arterial dissection, treatment with either antiplatelet or anticoagulant therapy for at least 3 months is reasonable to prevent recurrent stroke.",
@@ -506,11 +829,10 @@
       }
     ],
     "consider": [
-      "Confirm on CTA or MRI/MRA and separate cervical from intracranial or aortic dissection.",
-      "Recurrent events despite antithrombotics: endovascular therapy may be considered (AHA 2021, 2b).",
-      "Look for an underlying arteriopathy such as FMD when the history suggests it."
+      "On an anticoagulant: 8 of 11 ESO 2021 experts accept a DOAC in place of warfarin, and the STOP-CAD authors would switch to an antiplatelet before day 180.",
+      "Confirm on CTA or MRI/MRA and separate cervical from intracranial or aortic dissection. Look for an underlying arteriopathy such as FMD when the history suggests it."
     ],
-    "caution": "Neither trial was powered to prove equivalence, and DOACs were not tested.",
+    "caution": "Neither CADISS nor TREAT-CAD was powered to prove equivalence, and neither tested DOACs; STOP-CAD was not randomized.",
     "sources": [
       {
         "title": "AHA cervical artery dissection statement: overview",
@@ -533,6 +855,10 @@
       {
         "label": "Ischemic protocol",
         "href": "#/protocols/ischemic"
+      },
+      {
+        "label": "Fibromuscular dysplasia",
+        "href": "#/evidence/fibromuscular-dysplasia"
       }
     ]
   },
@@ -553,9 +879,54 @@
       "adherence",
       "smoking",
       "DAPT transition",
-      "cholesterol"
+      "cholesterol",
+      "asundexian",
+      "Sunharbo",
+      "GLP-1 receptor agonist"
     ],
-    "summary": "Noncardioembolic stroke or TIA: antiplatelet rather than anticoagulant (COR 1); DAPT only short term (minor stroke [NIHSS ≤3] or high-risk TIA [ABCD² ≥4] without IVT, started within 24 h: 21 days, AHA 2026 COR 1; severe intracranial stenosis: up to 90 days). BP <130/80 for most (AHA 2021, COR 1); postdating it (not graded), OPTIMAL-STROKE (Brazil, open-label) found that targeting SBP <120 vs <140 mmHg in patients with elevated BP after ischemic stroke or TIA lowered major cardiovascular events (10.9 vs 13.5%; HR 0.79, 95% CI 0.67–0.94), with renal composite events more common. Atherosclerotic stroke: statin ± ezetimibe to LDL <70 mg/dL (COR 1); no known coronary disease or major cardiac source and LDL >100: atorvastatin 80 mg (SPARCL). Diabetes: glucose-lowering drugs with proven cardiovascular benefit (AHA 2021, COR 1). Recheck lipids 4–12 weeks after a change, then every 3–12 months.",
+    "summary": "Noncardioembolic stroke or TIA: antiplatelet rather than anticoagulant; after a minor stroke (NIHSS ≤3) or high-risk TIA (ABCD² ≥4) without IVT, start aspirin plus clopidogrel within 24 h for 21 days, then one agent (AHA 2026, COR 1). Asundexian added to antiplatelet therapy within 72 h lowered ischemic stroke after a nonlacunar infarct or with atherosclerosis (OCEANIC-STROKE: 6.2 vs 8.4%; HR 0.74, 95% CI 0.65–0.84); US-approved in November 2026, not yet graded. OPTIMAL-STROKE (Brazil, open-label; not graded): SBP <120 rather than <140 mmHg in patients with elevated BP lowered major cardiovascular events (10.9 vs 13.5%; HR 0.79, 95% CI 0.67–0.94), but renal events were more common. After a stroke on aspirin, switching was not clearly better over a median of about 19 months (9 RCTs, 5,459 patients; recurrent ischemic stroke RR 0.88, 95% CI 0.76–1.03).",
+    "atAGlance": [
+      {
+        "situation": "Noncardioembolic stroke or TIA",
+        "action": "Antiplatelet therapy, not an anticoagulant",
+        "grade": "AHA 2021 · COR 1"
+      },
+      {
+        "situation": "Noncardioembolic minor stroke (NIHSS ≤3) or high-risk TIA (ABCD² ≥4), no IVT",
+        "action": "Aspirin + clopidogrel within 24 h for 21 days, then one agent",
+        "grade": "AHA 2026 · COR 1"
+      },
+      {
+        "situation": "Presumed atherosclerotic cause, no IVT",
+        "action": "DAPT for 21 days is reasonable at 24–72 h (NIHSS ≤5 or ABCD² ≥4) or within 24 h (NIHSS 4–5)",
+        "grade": "AHA 2026 · COR 2a"
+      },
+      {
+        "situation": "Noncardioembolic stroke while taking aspirin",
+        "action": "A higher dose or a switch is of unproven value; short-term DAPT is a separate question",
+        "grade": "AHA 2026 · COR 2b"
+      },
+      {
+        "situation": "Long-term BP in hypertension",
+        "action": "Long-term target <130/80 mmHg for most patients",
+        "grade": "AHA 2021 · COR 1"
+      },
+      {
+        "situation": "LDL in atherosclerotic stroke",
+        "action": "Statin ± ezetimibe to <70 mg/dL; <55 at very high risk (another major ASCVD event or ≥2 high-risk conditions)",
+        "grade": "AHA 2021 · COR 1; <55: ACC/AHA 2026 · COR 1"
+      },
+      {
+        "situation": "LDL >100, no known coronary disease or major cardiac source",
+        "action": "Atorvastatin 80 mg (SPARCL)",
+        "grade": "AHA 2021 · COR 1"
+      },
+      {
+        "situation": "Diabetes",
+        "action": "Glucose-lowering drugs with proven cardiovascular benefit",
+        "grade": "AHA 2021 · COR 1"
+      }
+    ],
     "recommendations": [
       {
         "text": "Antiplatelet therapy is recommended over oral anticoagulation for patients with noncardioembolic ischemic stroke or TIA to reduce recurrent ischemic stroke and other cardiovascular events while minimizing bleeding risk.",
@@ -580,12 +951,12 @@
       }
     ],
     "consider": [
-      "Is the mechanism settled, and does it change the drug (AF, PFO, dissection, intracranial stenosis)? Check adherence, cost, smoking, diet and activity at every visit.",
-      "Very high risk (stroke plus another major ASCVD event, or ≥2 high-risk conditions): ACC/AHA 2026 goal LDL-C <55 mg/dL; add ezetimibe and/or a PCSK9 antibody as needed (COR 1).",
-      "Noncardioembolic stroke while taking aspirin: over a median of about 19 months, switching to another antithrombotic was not clearly better than continuing aspirin (network meta-analysis of 9 RCTs, 5,459 patients; recurrent ischemic stroke RR 0.88, 95% CI 0.76–1.03). Trials with only ≤90-day outcomes were excluded, so this does not address short-term DAPT after minor stroke or high-risk TIA.",
-      "Type 2 diabetes with minor stroke (NIHSS ≤3) or high-risk TIA (ABCD² ≥4): in LAMP (China, open-label with blinded end points; 636 patients randomized within 24 h), 90 days of liraglutide reduced 90-day stroke recurrence (7.9 vs 13.8%; HR 0.56); its authors call the trial underpowered. It postdates AHA 2021 and does not establish an acute indication. A 2026 meta-analysis of four randomized trials of early GLP-1 receptor agonists after ischemic stroke or high-risk TIA (LAMP, GALLOP-1, GALLOP-2, TEXAIS; 1,514 patients) found only a fragile gain in 90-day mRS 0–2 (RR 1.06, 1.01–1.11) that was not significant without LAMP (RR 1.07, 0.92–1.24)."
+      "Settle the mechanism first, because it can change the drug: AF, PFO, dissection or severe intracranial stenosis (DAPT for up to 90 days; AHA 2021, 2a). At every visit check adherence, cost, smoking, diet and activity. Recheck lipids 4–12 weeks after a change, then every 6–12 months (ACC/AHA 2026, COR 1).",
+      "Asundexian (Sunharbo), US label: 50 mg once daily with antiplatelet therapy after recent noncardioembolic ischemic stroke (NIHSS ≤15) or high-risk TIA. Withhold for at least 24 h after thrombolysis; not recommended in Child-Pugh B or C; avoid combined P-gp and strong CYP3A4 inducers. It is not for AF, where it was inferior to apixaban (OCEANIC-AF).",
+      "Bleeding with asundexian: lower GI 1.7 vs 1.0% (HR 1.75, 95% CI 1.27–2.41); major 1.9 vs 1.7% (not significant), numerically higher in the first 90 days (4.5 vs 3.1 per 100 person-years; HR 1.46, 95% CI 0.99–2.16), over age 75 (2.6 vs 1.7) and after high-risk TIA (2.9 vs 1.0).",
+      "GLP-1 receptor agonists have no acute stroke indication: LAMP (China, open-label; type 2 diabetes with minor stroke or high-risk TIA) found less 90-day recurrence with liraglutide (7.9 vs 13.8%) but was underpowered, and four pooled early-treatment trials show only a fragile gain in function. Labels must now warn of a potential increased risk of NAION (ischemic optic neuropathy); refer sudden painless vision loss promptly to ophthalmology (FDA, November 2026)."
     ],
-    "caution": "Avoid indefinite DAPT or antiplatelet-plus-anticoagulant combinations without a separate indication.",
+    "caution": "Avoid indefinite DAPT or antiplatelet-plus-anticoagulant combinations without a separate indication; asundexian added to antiplatelet therapy is a separately tested exception.",
     "sources": [
       {
         "title": "AHA/ASA secondary stroke prevention guideline: overview",
@@ -602,6 +973,30 @@
         "type": "Guideline",
         "checkedAt": "2026-10-01",
         "access": "Official AHA summary page."
+      },
+      {
+        "title": "Sunharbo (asundexian) US prescribing information",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/221291Orig1s000lbl.pdf",
+        "year": 2026,
+        "type": "Drug label",
+        "checkedAt": "2026-12-10",
+        "access": "FDA label (initial US approval November 2026) read 2026-12-10: sections 1, 2.1, 2.4, 2.5, 7, 8.6 and 14."
+      },
+      {
+        "title": "Bleeding With Asundexian Versus Placebo in Patients With Noncardioembolic Ischemic Stroke or High-Risk TIA: OCEANIC-STROKE Randomized Trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42866879/",
+        "year": 2026,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PubMed abstract read 2026-12-25."
+      },
+      {
+        "title": "FDA Drug Safety Communication: GLP-1 receptor agonist labels to warn of potential NAION risk",
+        "url": "https://www.fda.gov/drugs/drug-safety-communications/fda-requires-safety-labeling-changes-glucagon-peptide-1-receptor-agonists-glp-1-ras-due-potential",
+        "year": 2026,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "FDA page (content current as of November 9, 2026) read 2026-12-25. FDA does not call the link causal."
       }
     ],
     "related": [
@@ -610,12 +1005,28 @@
         "href": "#/encounter/dapt"
       },
       {
-        "label": "Encounter",
-        "href": "#/encounter"
+        "label": "ABCD²",
+        "href": "#/tools/abcd2"
+      },
+      {
+        "label": "Minor stroke DAPT",
+        "href": "#/evidence/minor-stroke-antiplatelets"
+      },
+      {
+        "label": "New and adjunct therapies",
+        "href": "#/evidence/research-adjuncts"
       },
       {
         "label": "Long-term BP targets",
         "href": "#/evidence/bp-prevention"
+      },
+      {
+        "label": "Lipids and follow-up",
+        "href": "#/evidence/lipid-management"
+      },
+      {
+        "label": "Intracranial stenosis",
+        "href": "#/evidence/sicas"
       }
     ]
   },
@@ -635,15 +1046,57 @@
       "anxiety",
       "caregiver",
       "participation",
-      "telehealth"
+      "telehealth",
+      "early supported discharge"
     ],
-    "summary": "AHA/ASA AIS 2026: formal inpatient interdisciplinary assessment and rehabilitation matched to the patient (COR 1); no high-dose, very early mobilization within 24 h of stroke onset (COR 3: Harm); screen for depression with a structured inventory and treat diagnosed depression (COR 1). CSBPR 2025 (Canada) adds: begin mobilization once medically stable, ideally 24–48 h after stroke, with caution and clinical judgment (strong recommendation; moderate-quality evidence). SSRIs are not recommended for motor or functional recovery (COR 3: No Benefit): fluoxetine 20 mg daily for 6 months did not improve mRS and increased fractures (FOCUS, AFFINITY, EFFECTS), when started 2–15 days after stroke; this does not apply to treating diagnosed depression. Levodopa/carbidopa 100/25 mg three times daily for 39 days, added to task-oriented inpatient rehabilitation after acute ischemic or hemorrhagic stroke with hemiparesis, did not improve 3-month Fugl-Meyer scores, with similar serious adverse events (ESTREL RCT, Switzerland, 610 patients: −0.9 points, 95% CI −3.8 to 2.0; postdates the AIS 2026 evidence review, not graded). Reassess function, mood and goals at follow-up.",
+    "summary": "After ischemic stroke, provide formal inpatient interdisciplinary assessment and rehabilitation matched to the patient (AHA/ASA AIS 2026, COR 1), but no high-dose, very early mobilization within 24 h of stroke onset (COR 3: Harm). Fluoxetine 20 mg daily for 6 months did not improve mRS and increased fractures (FOCUS, AFFINITY, EFFECTS), when started 2–15 days after stroke. Reassess function, mood and goals at follow-up.",
+    "atAGlance": [
+      {
+        "situation": "Ischemic stroke",
+        "action": "Formal inpatient interdisciplinary assessment and rehabilitation matched to the patient",
+        "grade": "AHA/ASA AIS 2026 · COR 1"
+      },
+      {
+        "situation": "Ischemic stroke, first 24 h",
+        "action": "No high-dose, very early mobilization",
+        "grade": "AHA/ASA AIS 2026 · COR 3: Harm"
+      },
+      {
+        "situation": "When to begin mobilization",
+        "action": "Once medically stable, ideally 24–48 h after stroke, with caution and clinical judgment",
+        "grade": "CSBPR 2025 · strong, moderate quality"
+      },
+      {
+        "situation": "ICH",
+        "action": "Multidisciplinary rehabilitation with team meetings and discharge planning; early supported discharge if mild to moderate",
+        "grade": "AHA/ASA ICH 2026 · COR 1"
+      },
+      {
+        "situation": "ICH, first 24 h",
+        "action": "No intensive rehabilitation: linked to a lower chance of good recovery",
+        "grade": "AHA/ASA ICH 2026 · COR 3: Harm"
+      },
+      {
+        "situation": "Moderate ICH, 24–48 h after onset",
+        "action": "Starting rehabilitation may help",
+        "grade": "AHA/ASA ICH 2026 · COR 2b"
+      },
+      {
+        "situation": "Mood",
+        "action": "Screen for depression with a structured inventory and treat diagnosed depression",
+        "grade": "AHA/ASA AIS 2026 · COR 1"
+      },
+      {
+        "situation": "SSRI after ischemic stroke",
+        "action": "No SSRI for motor or functional recovery; this does not apply to treating diagnosed depression",
+        "grade": "AHA/ASA AIS 2026 · COR 3: No Benefit"
+      }
+    ],
     "consider": [
-      "Which impairments, daily activities and participation goals need assessment or renewed therapy?",
-      "Have the patient and care partner received education, training and support?",
-      "Is follow-up feasible (transport, access, telehealth), and who reassesses progress?"
+      "Levodopa/carbidopa for 39 days, added to inpatient rehabilitation after ischemic or hemorrhagic stroke with hemiparesis, did not improve 3-month Fugl-Meyer scores (ESTREL, 610 patients: −0.9 points, 95% CI −3.8 to 2.0; postdates the AIS 2026 evidence review, not graded).",
+      "Before discharge, train and support the care partner, and check that follow-up is feasible (transport, access, telehealth) and who will reassess progress."
     ],
-    "caution": "A screening score is not a diagnosis, and this card gives no driving, work or travel clearance. Grades are from AHA/ASA AIS 2026 (acute ischemic stroke) unless labeled CSBPR 2025; the August 2026 AHA/ASA rehabilitation guideline was not reviewed.",
+    "caution": "A screening score is not a diagnosis, and this card gives no driving, work or travel clearance. Grades are from AHA/ASA AIS 2026 (acute ischemic stroke) unless labeled CSBPR 2025 or AHA/ASA ICH 2026; the August 2026 AHA/ASA rehabilitation guideline was not reviewed.",
     "sources": [
       {
         "title": "2026 AHA/ASA adult stroke rehabilitation and recovery guideline: overview",

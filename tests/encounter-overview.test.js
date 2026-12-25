@@ -4,11 +4,13 @@ import { newEncounter } from '../src/workspace-state.js';
 import { NIHSS_ITEMS } from '../src/clinical/nihss-items.js';
 
 const now = new Date('2026-10-01T12:00:00').getTime();
+const labels = state => encounterOverview(state, now).missing.map(item => item.label);
 describe('encounter navigation readout', () => {
   it('keeps missing data explicit and points to the first missing input', () => {
-    const result = encounterOverview(newEncounter(), now);
-    expect(result).toMatchObject({ diagnosis: 'Not documented', examination: '0/15 items · incomplete', timing: 'Not documented' });
-    expect(result.missing[0]).toEqual({ label: 'Working diagnosis', target: 'input-diagnosis' });
+    const { missing, next } = encounterOverview(newEncounter(), now);
+    expect(missing[0]).toEqual({ label: 'Working diagnosis', target: 'input-diagnosis' });
+    expect(next).toBe(missing[0]);
+    expect(labels(newEncounter())).toEqual(expect.arrayContaining(['NIHSS examination', 'LKW date and time']));
   });
   it('recognizes zero values while retaining invalid numeric entries as missing', () => {
     const s = newEncounter(); Object.assign(s.note, { diagnosisCategory: 'mimic', age: '0', weight: '0', premorbidMRS: '0' });
@@ -20,23 +22,22 @@ describe('encounter navigation readout', () => {
   });
   it('does not present a partial or untestable NIHSS as complete', () => {
     const s = newEncounter(); s.nihss = Object.fromEntries(NIHSS_ITEMS.map(item => [item.id, item.options[0]]));
-    expect(encounterOverview(s, now).examination).toBe('0/42');
-    // A documented UN item completes the examination; the UN count stays visible.
+    expect(labels(s)).not.toContain('NIHSS examination');
+    // A documented UN item completes the examination.
     s.nihss.dysarthria = 'Intubated/other (UN)';
-    expect(encounterOverview(s, now)).toMatchObject({ examination: '0/42 · 1 UN' });
-    expect(encounterOverview(s, now).missing.map(item => item.label)).not.toContain('NIHSS examination');
+    expect(labels(s)).not.toContain('NIHSS examination');
     s.nihss.sensory = '';
-    expect(encounterOverview(s, now)).toMatchObject({ examination: '14/15 items · incomplete' });
     expect(encounterOverview(s, now).missing).toContainEqual({ label: 'NIHSS examination', target: 'nihss-sensory' });
   });
   it('keeps discovery distinct from onset, ignores retained LKW while unknown, and flags invalid time', () => {
-    const s = newEncounter(); Object.assign(s.note, { lkwDate: '2026-10-01', lkwTime: '10:00' });
-    expect(encounterOverview(s, now).timing).toBe('120 min elapsed');
+    const s = newEncounter(); Object.assign(s.note, { diagnosisCategory: 'ischemic', lkwDate: '2026-10-01', lkwTime: '10:00' });
+    expect(labels(s).join()).not.toMatch(/LKW|Discovery/);
     s.note.lkwUnknown = true;
-    expect(encounterOverview(s, now)).toMatchObject({ timingLabel: 'Discovery · LKW unknown', timing: 'Onset unknown' });
+    expect(labels(s)).toContain('Discovery time');
     Object.assign(s.note, { discoveryDate: '2026-10-01', discoveryTime: '11:00' });
-    expect(encounterOverview(s, now).timing).toBe('60 min elapsed');
-    s.note.discoveryTime = '13:00'; expect(encounterOverview(s, now).timing).toBe('Invalid / future time');
+    expect(labels(s).join()).not.toMatch(/LKW|Discovery/);
+    s.note.discoveryTime = '13:00'; expect(labels(s)).toContain('Discovery time (check entry)');
+    Object.assign(s.note, { lkwUnknown: false, lkwTime: '13:00' }); expect(labels(s)).toContain('LKW date and time (check entry)');
   });
   it('points the next cue at the same field as an IVT hold', () => {
     const s = newEncounter();
@@ -48,9 +49,9 @@ describe('encounter navigation readout', () => {
     s.note.diagnosisCategory = 'ich';
     expect(encounterHoldCue(s, now)).toBeNull();
   });
-  it('does not require acute-only entries for follow-up or mutate state', () => {
-    const s = newEncounter(); s.context = 'follow-up'; const before = JSON.stringify(s);
-    expect(encounterOverview(s, now).missing.map(item => item.label)).toEqual(['Working diagnosis', 'Age', 'Weight', 'Baseline mRS', 'Disposition']);
+  it('asks a follow-up for what a clinic visit decides on, not for acute entries, and does not mutate state', () => {
+    const s = newEncounter(); Object.assign(s, { context: 'follow-up' }); s.note.diagnosisCategory = 'ischemic'; const before = JSON.stringify(s);
+    expect(labels(s)).toEqual(['Age', 'Recurrent events', 'Current mRS', 'Blood pressure', 'Antithrombotic plan']);
     expect(JSON.stringify(s)).toBe(before);
   });
 });

@@ -16,7 +16,7 @@ Arithmetic does not establish treatment eligibility or administration.
 | `calc_crcl` | Adult Cockcroft–Gault, raw threshold value and rounded display; stable creatinine and weight convention require review. An implausible height returns `heightWarning` and no adjusted-weight estimate |
 | `calc_dawn_eligibility` | Partial historical screen; never complete EVT eligibility |
 | `calc_defuse3_eligibility` | Partial historical screen; `penumbraMl` is legacy total hypoperfused volume including core; `perfusionModality` (`ct` default, `mri`) decides whether the CT-perfusion NCCT ASPECTS <6 exclusion applies |
-| `list_calculators` | 26 workspace tool contracts and reveal routes |
+| `list_calculators` | The app's calculator catalog with routes; only entries with an `mcpTool` can be called through this server |
 | `get_sources` | Bounded source/claim records, original review scopes and unresolved correction limitations |
 | `search_reference` | Local Evidence topics and completed primary-study summaries, with source-access notes and card limitations |
 
@@ -49,7 +49,9 @@ names and input contracts remain available; alteplase now rejects malformed or
 out-of-range input and uses the exact formula split before display rounding.
 Protected institutional instructions are not promoted into universal agent doses.
 
-Old static atlas/trial/guideline JSON URLs return explicit retirement envelopes
+The retired static URLs (`data/guidelines/*.json`, and `active-trials`,
+`completed-trials`, `labels` and `topics` in `data/atlas/`; full list in
+`docs/retired-endpoints.json`) return explicit retirement envelopes
 with `data: null`, `_meta.status: "retired"`, replacement `/data/sources.json`,
 and archive `archive/pre-encounter-first-20261001-4f8e99d`. Pages may still use HTTP
 200 for these static files: inspect the status. Full historical content is at the

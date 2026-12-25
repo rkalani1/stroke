@@ -77,18 +77,34 @@ export const EVT_2026_RECOMMENDATIONS = [
   { id: 'ais-2026-122', cor: '1', loe: 'A', site: 'basilar', time: 'basilar', mrs: ['0-1'], nihss: [10, 42], aspects: [6, 10] },
   { id: 'ais-2026-123', cor: '2b', loe: 'B-R', site: 'basilar', time: 'basilar', mrs: ['0-1'], nihss: [6, 9], aspects: [6, 10] }
 ];
+// The guideline numbers its recommendations per table: ais-2026-114 to -121 are Table 25, 1–8; -122 and -123 are Table 26, 1–2.
+const printedNumber = id => { const number = Number(id.slice(-3)); return number < 122 ? `Table 25, recommendation ${number - 113}` : `Table 26, recommendation ${number - 121}`; };
+const EVT_WINDOWS = { early: '≤6 h', late: '>6–24 h', basilar: '≤24 h' };
 const within = (value, [low, high]) => value >= low && value <= high;
+const rangeText = ([low, high], top) => high === top ? `≥${low}` : `${low}–${high}`;
 export function mapReviewedEVT2026(input = {}) {
   input = inputObject(input);
   const site = input.evtSite, time = input.evtTime, mrs = input.evtMrs;
   const nihss = numericInput(input.evtNihss, { min: 0, max: 42, integer: true }), aspects = numericInput(input.evtAspects, { min: 0, max: 10, integer: true });
   if (!['proximal', 'dominantM2', 'medium', 'basilar'].includes(site) || !['early', 'late', 'beyond'].includes(time) || !['0-1', '2', '3-4', '5'].includes(mrs) ||
-    nihss === null || aspects === null || !complete(input, ['evtUnder80', 'evtMassEffect'])) return null;
-  const matches = EVT_2026_RECOMMENDATIONS.filter(rec => rec.site === site && (rec.site === 'medium' || (
-    (rec.time === 'basilar' ? time !== 'beyond' : rec.time === time) && rec.mrs.includes(mrs) && within(nihss, rec.nihss) && within(aspects, rec.aspects) &&
-    (!rec.under80 || input.evtUnder80) && (!rec.noMassEffect || !input.evtMassEffect))));
-  if (!matches.length) return { category: 'No 2026 EVT recommendation matches', detail: 'These inputs fall outside the stated criteria of ais-2026-114 to -123; this is not a contraindication', matches: [] };
-  return { category: matches.map(rec => `COR ${rec.cor}`).join(' / '), detail: matches.map(rec => `${rec.id} (COR ${rec.cor}, LOE ${rec.loe})`).join('; '), matches: matches.map(rec => rec.id) };
+    nihss === null || aspects === null) return null;
+  const rated = EVT_2026_RECOMMENDATIONS.filter(rec => rec.site === site).map(rec => {
+    // Each criterion's wording beside whether the entry meets it.
+    const criteria = rec.site === 'medium' ? [] : [
+      [EVT_WINDOWS[rec.time], rec.time === 'basilar' ? time !== 'beyond' : rec.time === time],
+      [`NIHSS ${rangeText(rec.nihss, 42)}`, within(nihss, rec.nihss)],
+      [`mRS ${rec.mrs[0].replace('-', '–')}`, rec.mrs.includes(mrs)],
+      [`${rec.site === 'basilar' ? 'pc-' : ''}ASPECTS ${rangeText(rec.aspects, 10)}`, within(aspects, rec.aspects)]
+    ];
+    return { ...rec, unmet: criteria.filter(([, met]) => !met).length,
+      stated: [...criteria.map(([text]) => text), rec.under80 && 'age <80', rec.noMassEffect && 'no significant mass effect'].filter(Boolean).join(', ') };
+  });
+  const fewest = Math.min(...rated.map(rec => rec.unmet)), closest = rated.filter(rec => rec.unmet === fewest);
+  const matches = closest.filter(rec => !rec.unmet && !(rec.under80 && input.evtUnder80 === false) && !(rec.noMassEffect && input.evtMassEffect === true));
+  if (!matches.length) return { category: 'No 2026 EVT recommendation matches', detail: `Closest criteria: ${closest.map(rec => `${rec.stated} (COR ${rec.cor})`).join('; ')}. No match is not a contraindication`, matches: [] };
+  // Only low-ASPECTS recommendations state age and mass effect, so the two answers are needed only when one of those otherwise matches.
+  if (matches.some(rec => rec.under80) && !complete(input, ['evtUnder80', 'evtMassEffect'])) return null;
+  return { category: matches.map(rec => `COR ${rec.cor}`).join(' / '), detail: matches.map(rec => `${printedNumber(rec.id)} (COR ${rec.cor}, LOE ${rec.loe})`).join('; '), matches: matches.map(rec => rec.id) };
 }
 
 // U.S. label AF dose tables (Eliquis 08/2026, Xarelto 03/2026, Pradaxa capsules 06/2025, Savaysa 10/2023). Label lookup only.
@@ -102,24 +118,26 @@ export function checkReviewedDOACLabel(input = {}) {
     const criteria = [age >= 80 && 'age ≥80', weight <= 60 && 'weight ≤60 kg', creatinine >= 1.5 && 'creatinine ≥1.5 mg/dL'].filter(Boolean);
     const reduced = criteria.length >= 2, base = reduced ? '2.5 mg twice daily' : '5 mg twice daily';
     const met = `${criteria.length} of 3 reduction criteria${criteria.length ? ` (${criteria.join(', ')})` : ''}`;
-    if (input.labelInteraction) return reduced ? out('Avoid coadministration', `${met}; already 2.5 mg with a combined P-gp and strong CYP3A4 inhibitor (label 2.6)`) : out('2.5 mg twice daily', `${met}; 50% reduction for a combined P-gp and strong CYP3A4 inhibitor (label 2.6)`);
+    if (input.labelInteraction) return reduced ? out('Avoid coadministration', `${met}; already 2.5 mg with a combined P-gp and strong CYP3A4 inhibitor (label 2.6); does not apply to clarithromycin`) : out('2.5 mg twice daily', `${met}; 50% reduction for a combined P-gp and strong CYP3A4 inhibitor (label 2.6); does not apply to clarithromycin`);
     return out(base, `${met}${input.dialysis ? '; dialysis: label 8.6 gives pharmacokinetics only, outcomes unknown' : ''}`);
   }
   if (input.doac === 'rivaroxaban') {
-    if (input.dialysis) return out('15 mg once daily with the evening meal', 'Dialysis: label 8.6 reports ROCKET AF–like concentrations; outcomes unknown');
-    return crcl > 50 ? out('20 mg once daily with the evening meal', 'CrCl >50 mL/min (label Table 1)') : out('15 mg once daily with the evening meal', `CrCl ≤50 mL/min (label Table 1)${crcl < 30 ? '; CrCl <30 was not studied in ROCKET AF (label 8.6)' : ''}${crcl < 15 ? '; CrCl <15: review label 8.6 before use' : ''}`);
+    const interaction = input.labelInteraction ? `; interaction not applied to this dose: avoid with combined P-gp and strong CYP3A4 inhibitors (e.g. ketoconazole, ritonavir)${crcl >= 15 && crcl < 80 ? ', and at this CrCl with moderate ones (e.g. erythromycin)' : ''}` : '';
+    if (input.dialysis) return out('15 mg once daily with the evening meal', `Dialysis: label 8.6 reports ROCKET AF–like concentrations; outcomes unknown${interaction}`);
+    return crcl > 50 ? out('20 mg once daily with the evening meal', `CrCl >50 mL/min (label Table 1)${interaction}`) : out('15 mg once daily with the evening meal', `CrCl ≤50 mL/min (label Table 1)${crcl < 30 ? '; CrCl <30 was not studied in ROCKET AF (label 8.6)' : ''}${crcl < 15 ? '; CrCl <15: review label 8.6 before use' : ''}${interaction}`);
   }
   if (input.doac === 'dabigatran') {
     if (input.dialysis || crcl < 15) return out('No label dosing recommendation', 'CrCl <15 mL/min or dialysis');
     if (input.labelInteraction && crcl < 30) return out('Avoid coadministration', 'CrCl <30 mL/min with a P-gp inhibitor');
-    if (crcl <= 30) return out('75 mg twice daily', 'CrCl 15–30 mL/min; avoid with any P-gp inhibitor (label 2.2, 7)');
     if (input.labelInteraction && crcl <= 50) return out('75 mg twice daily', 'CrCl 30–50 mL/min with dronedarone or systemic ketoconazole');
+    if (crcl <= 30) return out('75 mg twice daily', 'CrCl 15–30 mL/min; avoid with any P-gp inhibitor (label 2.2, 7)');
     return out('150 mg twice daily', 'CrCl >30 mL/min');
   }
   if (input.doac === 'edoxaban') {
     if (input.dialysis || crcl < 15) return out('Not recommended', 'CrCl <15 mL/min or dialysis (label 8.6)');
     if (crcl > 95) return out('Do not use', 'CrCl >95 mL/min: increased ischemic stroke risk (label 1.1)');
-    return crcl > 50 ? out('60 mg once daily', 'CrCl >50 to ≤95 mL/min') : out('30 mg once daily', 'CrCl 15–50 mL/min');
+    const interaction = input.labelInteraction ? '; no AF dose change for P-gp inhibitors' : '';
+    return crcl > 50 ? out('60 mg once daily', `CrCl >50 to ≤95 mL/min${interaction}`) : out('30 mg once daily', `CrCl 15–50 mL/min${interaction}`);
   }
   return null;
 }
@@ -127,8 +145,9 @@ export function checkReviewedDOACLabel(input = {}) {
 
 // Heidelberg Bleeding Classification (von Kummer et al., Stroke 2015;46:2981–6): anatomic class, and symptomatic
 // when the hemorrhage comes with NIHSS worsening of ≥4 points (or ≥2 in one category) or a major intervention, and
-// nothing else explains the deterioration. SITS-MOST sICH (Wahlgren et al., Lancet 2007): parenchymal hematoma
-// type 2 with NIHSS worsening ≥4 within 24 h of treatment.
+// nothing else explains the deterioration. SITS-MOST sICH (Wahlgren et al., Lancet 2007): local or remote
+// parenchymal hematoma type 2 on the 22–36 h scan, or earlier if clinically indicated, with NIHSS worse by ≥4 from baseline or
+// the lowest score to 24 h, or death.
 export const HEIDELBERG_CLASSES = {
   '1a': ['Class 1a (HI1)', 'Hemorrhagic transformation of infarcted tissue: scattered small petechiae, no mass effect'],
   '1b': ['Class 1b (HI2)', 'Hemorrhagic transformation of infarcted tissue: confluent petechiae, no mass effect'],
@@ -147,7 +166,7 @@ export function classifyReviewedHeidelberg(input = {}) {
   const symptomatic = worsened && !input.hbcOtherCause;
   const sitsMost = input.hbcClass === '2' && input.hbcNihss4;
   const why = !worsened ? 'no qualifying clinical deterioration' : input.hbcOtherCause ? 'another cause explains the deterioration' : [input.hbcNihss4 && 'NIHSS worse by ≥4', input.hbcItem2 && '≥2 points in one NIHSS category', input.hbcIntervention && 'major intervention'].filter(Boolean).join(', ');
-  return { category: `${cls[0]} · ${symptomatic ? 'symptomatic' : 'asymptomatic'} (Heidelberg)`, detail: `${cls[1]}. ${symptomatic ? 'Symptomatic' : 'Not symptomatic'}: ${why}.${sitsMost ? ' Also meets SITS-MOST sICH if within 24 h of treatment (PH2 with NIHSS worse by ≥4).' : ''}` };
+  return { category: `${cls[0]} · ${symptomatic ? 'symptomatic' : 'asymptomatic'} (Heidelberg)`, detail: `${cls[1]}. ${symptomatic ? 'Symptomatic' : 'Not symptomatic'}: ${why}.${sitsMost ? ' Also meets SITS-MOST sICH if on the 22–36 h scan (or earlier if clinically indicated) and NIHSS is worse by ≥4 from baseline or the lowest score to 24 h.' : ''}` };
 }
 
 const extraEngines = { chadsva:calculateReviewedCHA2DS2VA, 'canadian-tia':calculateReviewedCanadianTIA, race:calculateReviewedRACE, lams:calculateReviewedLAMS, 'fast-ed':calculateReviewedFASTED, 'boston-v2':classifyReviewedBostonV2, 'evt-2026':mapReviewedEVT2026, 'doac-label':checkReviewedDOACLabel, 'heidelberg-bleeding':classifyReviewedHeidelberg };

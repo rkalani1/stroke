@@ -33,8 +33,8 @@ const CARD_RECOMMENDATIONS = {
 
 describe('EVT and systems-of-care Evidence cards (2026-10-21 review)', () => {
   it('validates against the reference contract on the review date', () => {
-    // Review cutoff moved to 2026-11-14: the evidence-currency passes re-read and re-dated sources on 2026-10-31 and 2026-11-14.
-    expect(validateClinicalReference(data, { now: new Date('2026-12-12T23:59:59Z') })).toEqual([]);
+    // Review cutoff 2026-12-25: the date of the latest re-read sources.
+    expect(validateClinicalReference(data, { now: new Date('2026-12-25T23:59:59Z') })).toEqual([]);
   });
 
   it('keeps the exact AHA/ASA 2026 grades on each EVT card', () => {
@@ -53,8 +53,8 @@ describe('EVT and systems-of-care Evidence cards (2026-10-21 review)', () => {
     expect(recs['svin-mevo-dvo-evt-2026-r1']).toMatchObject({ cor: '2a', loe: 'B-NR', text: 'EVT is reasonable for patients with disabling stroke due to proximal and/or dominant M2 occlusions, particularly when associated with moderate-to-severe deficits and imaging evidence of salvageable brain tissue.' });
     expect(recs['svin-mevo-dvo-evt-2026-r2']).toMatchObject({ cor: '2b', loe: 'B-R', text: 'EVT may be considered in distal, codominant, or nondominant M2 occlusions who present with disabling deficits and an NIHSS score ≥6.' });
     // Round 3 (2026-10-22): each SVIN ACA/PCA 2b now sits beside its COR 3 default; exact text pinned in r3-ev-evt-2026-10-22.test.js.
-    expect(topic('medium-distal-evt').consider[1]).toContain('may be considered case by case for ACA occlusion with disabling deficits');
-    expect(topic('medium-distal-evt').consider[1]).toContain('is not standard for M3/M4 (COR 3: No Benefit, B-R)');
+    expect(topic('medium-distal-evt').consider[1]).toContain('Case by case (2b): ACA occlusion with disabling deficits');
+    expect(topic('medium-distal-evt').consider[1]).toContain('Not routine (COR 3: No Benefit): distal or nondominant M2 with low severity and nondisabling symptoms (A), M3/M4 (B-R)');
   });
 
   it('keeps each graded statement inside its guideline population', () => {
@@ -71,22 +71,24 @@ describe('EVT and systems-of-care Evidence cards (2026-10-21 review)', () => {
     expect(selection.consider[1]).toContain('flat-panel CT');
     expect(text(selection)).not.toContain('go straight to angiography');
     // ais-2026-20 (COR 1, LOE A): thrombolytic-eligible patients, where available.
-    // Currency 2026-10-31: MSU-TELEMED (PMID 41429047, single Melbourne MSU) appended after the unchanged graded
-    // sentence, labelled as postdating the AHA 2026 literature cutoff so it cannot read as support for the grade.
-    const msu = topic('code-stroke-activation').consider.find(item => item.startsWith('Where available, mobile stroke units'));
-    expect(msu.startsWith('Where available, mobile stroke units are recommended over conventional EMS for thrombolytic-eligible patients: faster treatment and better outcome (COR 1, LOE A). ')).toBe(true);
-    expect(msu).toContain('(MSU-TELEMED, n=275, randomized by day; published after the AHA 2026 literature cutoff, not graded)');
+    // A table row since 2026-12-25. MSU-TELEMED (PMID 41429047, single Melbourne MSU) stands apart from it, labelled as
+    // postdating the AHA 2026 literature cutoff so it cannot read as support for the grade.
+    expect(topic('code-stroke-activation').atAGlance).toContainEqual({ situation: 'Mobile stroke unit available, thrombolytic-eligible patient', action: 'Use it over conventional EMS: faster treatment and better outcome', grade: 'AHA 2026 · COR 1, LOE A · ais-2026-20' });
+    const msu = topic('code-stroke-activation').consider.find(item => item.includes('MSU-TELEMED'));
+    expect(msu).toContain('(MSU-TELEMED, one Melbourne unit, n=275, randomized by day; after the AHA 2026 literature cutoff, not graded)');
+    expect(msu).not.toMatch(/\bCOR\b/);
     // ais-2026-16 (2a) needs local thrombectomy access; ais-2026-18 is COR 3: No Benefit only in a well-coordinated
     // system (round 3, 2026-10-22: setting restored and the 2b ais-2026-17 added; see r3-ev-evt-2026-10-22.test.js).
-    const rural = topic('rural-telestroke').summary;
-    expect(rural).toContain('direct transport to a locally accessible thrombectomy center is reasonable (2a)');
-    expect(rural).toContain('bypassing it for a distant thrombectomy-capable center (e.g., 45–60 min away) does not improve 3-month outcome (COR 3: No Benefit)');
+    // Since 2026-12-25 the destinations are rows of the at-a-glance tables of the rural and code-stroke cards (acute-care-evidence-2026-12-25.test.js).
+    const rural = topic('rural-telestroke').atAGlance;
+    expect(rural).toContainEqual({ situation: 'Suspected LVO, thrombectomy center locally accessible', action: 'Direct transport to the local thrombectomy center can be beneficial', grade: 'AHA 2026 · COR 2a' });
+    expect(rural.find(row => row.grade === 'AHA 2026 · COR 3: No Benefit').action).toBe('Do not bypass the local center for a distant thrombectomy center (e.g., 45–60 min away): 3-month outcome is no better');
     // AHA 2022 in-hospital statement (ungraded) and ais-2026-24 (COR 1).
     const inHospital = topic('in-hospital-stroke').summary;
     expect(inHospital).toContain('in-hospital stroke alert and give responders immediate neurological expertise (AHA 2022 statement)');
     expect(inHospital).toContain('organized protocol for emergent evaluation of acute deficits at any age (AHA 2026, COR 1)');
     // ais-2026-132: COR 3: No Benefit, not Harm.
-    expect(topic('neurointerventional-care').summary).toContain('preprocedural tirofiban is not useful (COR 3: No Benefit)');
+    expect(topic('neurointerventional-care').atAGlance).toContainEqual({ situation: 'Tirofiban before EVT', action: 'Do not use: it does not improve 90-day function', grade: 'AHA 2026 · COR 3: No Benefit · ais-2026-132' });
     // Registries NCT04551664, NCT03876457, NCT03805308, NCT03702413, NCT03094715, NCT03811769.
     // Round 3 (2026-10-22): LASTE required ASPECTS 4–5 at age ≥80 (SVIN 2025; registry 3–5), so it is no longer "none".
     expect(topic('large-core-evt').caution).toContain('Trial age limits: ANGEL-ASPECT ≤80; SELECT2 and TESLA ≤85; none in RESCUE-Japan LIMIT or TENSION;');
@@ -110,7 +112,7 @@ describe('EVT and systems-of-care Evidence cards (2026-10-21 review)', () => {
     // ANGEL-TNK (2025) and PEARL (October 2025) predate the January 2026 guideline but postdate its literature window
     // (through March 2025, PMID 41582814 abstract); CHOICE-2 and IAT-TOP postdate the guideline (round 3, 2026-10-22).
     const neuro = text(topic('neurointerventional-care'));
-    expect(neuro).toContain('ANGEL-TNK and PEARL (2025) appeared after the AHA 2026 literature window (through March 2025), CHOICE-2 and IAT-TOP after the guideline itself.');
+    expect(neuro).toContain('ANGEL-TNK, PEARL, CHOICE-2 and IAT-TOP came after the AHA 2026 literature window (through March 2025).');
     expect(neuro).toContain('CHOICE-2 (12.1 vs 6.4%, P=.03)');
     expect(neuro).not.toContain('trials that postdate it');
     expect(neuro).not.toContain('ESO 2026');
@@ -134,9 +136,10 @@ describe('EVT and systems-of-care Evidence cards (2026-10-21 review)', () => {
     expect(topic('evt-selection').caution).toBe('Only DIRECT-MT and DEVT (both China) found EVT alone noninferior; SWIFT DIRECT, MR CLEAN-NO IV, SKIP, DIRECT-SAFE and the IRIS meta-analysis did not. Give IVT whenever eligible.');
     // ANGEL-REBOOT (PMID 38914085): sICH 8/175 (5%) vs 1/169 (1%).
     // Round 3 (2026-10-22): the 90-day result is named as such and the 1-year report (PMID 41122847) is added.
-    expect(topic('neurointerventional-care').summary).toContain('it did not improve 90-day mRS (cOR 0.86) and raised sICH (5 vs 1%)');
+    expect(topic('neurointerventional-care').summary).toContain('Rescue angioplasty or stenting did not improve 90-day mRS in ANGEL-REBOOT');
+    expect(topic('neurointerventional-care').atAGlance.find(item => item.situation === 'Failed EVT').action).toContain('more sICH in ANGEL-REBOOT (5 vs 1%)');
     // DISTAL 12-month report (PMID 42105785), now cited on the card itself (round 3).
-    expect(study('distal').limits).toContain('At 12 months there was still no benefit (adjusted common OR for better mRS 0.81; 95% CI 0.59–1.12; Lancet Neurol 2026).');
+    expect(study('distal').later).toContain('At 12 months there was still no benefit (adjusted common OR for better mRS 0.81; 95% CI 0.59–1.12; Lancet Neurol 2026).');
   });
 
   it('cites each newly summarized study on the card that summarizes it', () => {
@@ -149,7 +152,8 @@ describe('EVT and systems-of-care Evidence cards (2026-10-21 review)', () => {
     };
     for (const [id, pmids] of Object.entries(citations)) for (const pmid of pmids) expect(source(topic(id), pmid), `${id} cites ${pmid}`).toBeTruthy();
     expect(source(topic('evt-selection'), '42535264')).toMatchObject({ type: 'Report', checkedAt: '2026-10-21' });
-    expect(source(topic('code-stroke-activation'), '42333681')).toMatchObject({ type: 'Meta-analysis', checkedAt: '2026-10-21' });
+    // Re-read 2026-12-25, when the pooled FAST-ED figures joined the RACE ones on the card.
+    expect(source(topic('code-stroke-activation'), '42333681')).toMatchObject({ type: 'Meta-analysis', checkedAt: '2026-12-25' });
   });
 
   it('records corrected study designs, keeps correction notices and re-dates only sources read on the review date', () => {

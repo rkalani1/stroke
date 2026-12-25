@@ -1,7 +1,7 @@
 {
   "name": "stroke-cds-mcp",
   "version": "1.0.0",
-  "description": "MCP server exposing the Stroke CDS calculators + evidence atlas as agent-callable tools. Institution-neutral.",
+  "description": "MCP server exposing the Stroke workspace calculators, source records and Evidence search as agent-callable tools. Institution-neutral.",
   "type": "module",
   "private": true,
   "bin": {

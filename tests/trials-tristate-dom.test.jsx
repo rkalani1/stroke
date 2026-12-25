@@ -103,9 +103,9 @@ describe('Trials review 2026-10-17', () => {
   it('lists the ICH studies under the Database ICH filter (CAPPRICORN-1 removed 2026-12-10; DISCOVERY not enrolling locally 2026-12-11)', async () => {
     await open();
     await page.getByRole('tab', { name: 'Database', exact: true }).click();
-    await page.getByRole('group', { name: 'Filter studies by classification', exact: true }).getByRole('button', { name: 'Hemorrhage (ICH)', exact: true }).click();
-    expect(await page.locator('#trials-database-panel article').evaluateAll(cards => cards.map(c => c.dataset.trial))).toEqual(['MINUTE', 'ASPIRE', 'SATURN', 'SCOUTS-3', 'TELE-REHAB-2', 'DISCOVERY']);
-    await page.getByRole('group', { name: 'Filter studies by status', exact: true }).getByRole('button', { name: /^Not enrolling/ }).click();
+    await page.getByRole('combobox', { name: 'Classification', exact: true }).selectOption({ label: 'Hemorrhage (ICH)' });
+    expect(await page.locator('#trials-database-panel article').evaluateAll(cards => cards.map(c => c.dataset.trial))).toEqual(['MINUTE', 'SATURN', 'SCOUTS-3', 'DISCOVERY', 'ASPIRE', 'TELE-REHAB-2']);
+    await page.getByRole('combobox', { name: 'Status', exact: true }).selectOption('closed');
     expect(await page.locator('#trials-database-panel article').evaluateAll(cards => cards.map(c => c.dataset.trial))).toEqual(['DISCOVERY']);
   }, 30000);
 });

@@ -299,7 +299,8 @@ describe('shell behaviour in Chromium', { timeout: 60000 }, () => {
     expect(await input.inputValue()).toBe('ich score');
     const options = page.locator('.quick-search__results a[role="option"]');
     await poll(() => options.count()).toBeGreaterThan(1);
-    expect(await input.getAttribute('aria-activedescendant')).toBe(await options.nth(0).getAttribute('id'));
+    // The starting points are options too, so wait for the results: the best match becomes the active one.
+    await poll(async () => (await input.getAttribute('aria-activedescendant')) === (await options.nth(0).getAttribute('id'))).toBe(true);
     await page.keyboard.press('ArrowDown');
     const second = options.nth(1);
     expect(await input.getAttribute('aria-activedescendant')).toBe(await second.getAttribute('id'));
@@ -495,13 +496,14 @@ describe('reveals land below the sticky header and bars (WCAG 2.4.11), where 7.8
     window.scrollBy(0, document.querySelector(selector).getBoundingClientRect().top - (bottom - by));
   }, [selector, by]);
   for (const width of [1440, 820, 390]) {
-    // 7.8.3 lands an Encounter target 8 + 72 px below the case bar, or 8 + 8 px on a phone.
-    const encounterLanding = width > 480 ? 80 : 16;
+    // 7.8.3 lands an Encounter target 8 + 72 px below the case bar, or 8 + 8 px on a phone. A field lands 3.25rem below
+    // the scroll padding instead (82 px, 22 px on a phone), so that its label shows too.
+    const encounterLanding = width > 480 ? 80 : 16, fieldLanding = (width > 480 ? 82 : 22) + 52;
     it(`the overview Next cue focuses the first missing entry below the section nav at ${width} px`, async () => {
       await openCase(width);
       await page.locator('.encounter-next-entry button', { hasText: 'Next: Working diagnosis' }).click();
       await poll(() => page.evaluate(() => document.activeElement?.id)).toBe('input-diagnosis');
-      await clear(encounterLanding);
+      await clear(fieldLanding);
     });
     it(`the Next cue for a contradicted safety answer focuses the safety heading below the section nav at ${width} px`, async () => {
       await openCase(width);

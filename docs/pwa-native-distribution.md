@@ -2,7 +2,7 @@
 
 This document covers the optional native-wrapper distribution path for the
 Stroke clinical decision-support app. The PWA at
-` /stroke/` remains the primary distribution
+<https://rkalani1.github.io/stroke/> remains the primary distribution
 channel; native wrappers are an additive option when reach into the App
 Store / Play Store is desired.
 
@@ -17,11 +17,12 @@ Store / Play Store is desired.
 
 ```
 capacitor.config.json     App ID, app name, web dir, platform-specific opts
-ios/                      Xcode project (open with Xcode 15+)
-android/                  Android Studio project (open with AS Hedgehog+)
+ios/                      Xcode project (open with Xcode 26+)
+android/                  Android Studio project (open with Otter 2025.2.1+)
 dist/                     Web assets staged for cap copy (gitignored)
 scripts/sync-dist.sh      Rebuild dist/ from current root assets
-node_modules/@capacitor/* Capacitor 8.3.1 runtime, CLI, iOS, Android
+node_modules/@capacitor/* Capacitor 8 runtime, CLI, iOS, Android
+                          (exact versions: package-lock.json)
 ```
 
 App ID: `app.stroke.demo`
@@ -57,11 +58,13 @@ bash scripts/sync-dist.sh && npx cap copy
 ## iOS: App Store submission checklist
 
 ### Build prerequisites
-- Xcode 15+ on macOS Sonoma or later
+- Xcode 26+, the minimum in Capacitor's
+  [version 8 guide](https://capacitorjs.com/docs/v8/updating/8-0)
 - Apple Developer Program membership ($99 / year)
 - App Store Connect access for `app.stroke.demo`
-- CocoaPods installed (`brew install cocoapods`); `npx cap update ios`
-  installs pods on first run
+- No CocoaPods: the project uses Swift Package Manager
+  (`ios/App/CapApp-SPM`). After any Capacitor update run `npx cap sync ios`,
+  which rewrites the version pinned in its `Package.swift`
 
 ### App Store Review concerns
 - **Category**: Medical (1502) is the canonical fit; Education (6017) is
@@ -73,15 +76,15 @@ bash scripts/sync-dist.sh && npx cap copy
   or treating patients may be reviewed with greater scrutiny."
 - **Disclaimer placement**: Apple wants the educational-only / not
   medical-advice / no institutional endorsement language to be visible
-  immediately on launch, NOT buried. The current PWA already shows it;
-  verify it survives the WKWebView wrapping.
+  immediately on launch, NOT buried. The web app does not show one: the
+  on-page notice and footer were removed in 6.29.2 by owner decision, so a
+  native build would need its own.
 - **In-App Purchase**: none planned. The app is free and client-side.
 - **Account creation**: none — the app is single-device, no accounts.
   Reviewers like this; it eliminates HIPAA concerns at the binary.
 - **Network usage**: explain in App Privacy nutrition label that the app
-  loads its own assets and a few external clinician resources (ChatGPT,
-  OpenEvidence, UpToDate, Asta, Regional Facilities); no PHI is
-  transmitted.
+  loads only its own assets. It links out to the Telestroke Map, UpToDate
+  Expert AI, OpenEvidence and cited sources; it sends no entries to them.
 
 ### Asset prep (do once)
 - App icon: 1024×1024 PNG (Apple requires this size for App Store).
@@ -96,9 +99,10 @@ bash scripts/sync-dist.sh && npx cap copy
 ## Android: Play Store submission checklist
 
 ### Build prerequisites
-- Android Studio Hedgehog (2023.1.1)+ with Android SDK 34+
-- Java 17 (Capacitor 8 requires it; `brew install --cask
-  zulu@17`)
+- Android Studio Otter (2025.2.1)+, the minimum in Capacitor's version 8
+  guide, with Android SDK 36 (`android/variables.gradle`)
+- Java 21 (`android/app/capacitor.build.gradle`; `brew install --cask
+  zulu@21`)
 - Google Play Console account ($25 one-time)
 - App signing key — let Play Console manage it (recommended) or
   generate locally with `keytool`
@@ -128,22 +132,19 @@ bash scripts/sync-dist.sh && npx cap copy
 
 | Path | Effort | Best for |
 |---|---|---|
-| **PWABuilder.com** | hours | Generates store packages straight from ` /stroke/` with no Capacitor in your repo. Worth trying first — if it produces an acceptable iOS/Android binary, skip Capacitor entirely. |
+| **PWABuilder.com** | hours | Generates store packages straight from <https://rkalani1.github.io/stroke/> with no Capacitor in your repo. Worth trying first — if it produces an acceptable iOS/Android binary, skip Capacitor entirely. |
 | **TWA (Trusted Web Activity)** | day | Android-only. A Chrome custom tab pointed at the live URL, packaged as an APK. Web is the source of truth; no separate build pipeline. iOS has no equivalent — Apple only allows WebKit-based wrappers. |
 | **Capacitor wrapper** (this scaffold) | days | Both platforms, full WebView shell, room for native plugins (push, biometric auth) later. |
 
-## Don't-touch list (also applies to native builds)
+## What also applies to native builds
 
-The native wrapper hosts the same web app. Everything in the
-[don't-touch list in `pwa-and-app.md`](./pwa-and-app.md) applies:
-
-- 22+ calculators, public-demo persistence/census guardrails, hash routing,
-  post-tPA timer, LKW countdown, quick-link bar, disclaimer language, note
-  templates, EVT eligibility components, etc.
+The native wrapper hosts the same web app, so the
+[PWA behavior](./pwa-and-app.md), the Protocols locks and the synthetic-only
+boundary apply unchanged.
 
 Native distribution for any real clinical workflow requires organizational review
 for hosting, storage, access control, support, medical-app classification, and
-patient-data handling before enabling census or encounter persistence.
+patient-data handling first.
 
 The Capacitor scaffold does NOT modify any of `src/`. It only adds
 `capacitor.config.json` + `ios/` + `android/` + dist sync glue.
@@ -159,5 +160,5 @@ rm OPTIN_NATIVE_WRAPPER
 git add -A && git commit -m "chore: remove Capacitor scaffold"
 ```
 
-The PWA at ` /stroke/` continues to serve all
+The PWA at <https://rkalani1.github.io/stroke/> continues to serve all
 three install paths (web, iOS Add-to-Home-Screen, Chrome Install).

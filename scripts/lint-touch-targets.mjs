@@ -5,7 +5,9 @@
  *
  * Walks the live DOM via Playwright at three mobile viewports (320/375/768)
  * across the retained Encounter, ischemic/ICH protocols, Trials, Evidence and Tools surfaces and asserts that every interactive element has
- * getBoundingClientRect() ≥ 44 × 44.
+ * getBoundingClientRect() ≥ 44 × 44. A smaller box is measured again by hit testing, because an
+ * invisible ::before can extend its target (case bar, search dialog); 1 px is allowed for rounding.
+ * A filled Encounter (its case bar shows on every page) and the open search dialog are checked too.
  *
  * Interactive = button, [role=button], a[href], input:not(hidden), select,
  *               textarea, [tabindex]:not([tabindex="-1"]), summary, label[for].
@@ -40,6 +42,23 @@ const URL = process.env.LINT_URL || (urlFlag === -1 ? args[0] : args[urlFlag + 1
 const ROUTES = [
   '/#/encounter', '/#/protocols/ischemic', '/#/protocols/ich', '/#/tools', '/#/trials', '/#/trials/tables', '/#/trials/database', '/#/evidence'
 ];
+const PAGES = [
+  ...ROUTES.map(route => ({ route })),
+  // A hemorrhage on an anticoagulant with a high BP: every kind of control the case bar has.
+  { route: '/#/encounter', state: 'filled', prepare: async () => {
+    await page.selectOption('#input-diagnosis', 'ich');
+    for (const [id, value] of [['age', '71'], ['weight', '82'], ['sbp', '210'], ['dbp', '118'], ['glucose', '142']]) await page.fill(`#input-${id}`, value);
+    await page.selectOption('#input-anticoagulant', 'apixaban');
+  } },
+  { route: '/#/encounter', state: 'code stroke', prepare: async () => {
+    await page.selectOption('#input-diagnosis', 'ischemic');
+    await page.locator('input[name="encounter-view"][value="code"]').check({ force: true });
+  } },
+  { route: '/#/encounter', state: 'search', prepare: async () => {
+    await page.locator('.workspace-search').click();
+    await page.locator('.quick-search[open] a').first().waitFor();
+  } }
+];
 const VIEWPORTS = [
   { name: '320', width: 320, height: 568 },
   { name: '375', width: 375, height: 812 },
@@ -54,10 +73,12 @@ const browser = await chromium.launch(process.env.STROKE_CHROMIUM_PATH
 const ctx = await browser.newContext();
 const page = await ctx.newPage();
 
-for (const route of ROUTES) {
+for (const { route, state = '', prepare } of PAGES) {
   for (const vp of VIEWPORTS) {
     await page.setViewportSize({ width: vp.width, height: vp.height });
     try {
+      // A hash change alone would keep the entries and the open dialog of the page before.
+      await page.goto('about:blank');
       await page.goto(URL + route, { waitUntil: 'networkidle' });
     } catch (err) {
       if (String(err).includes('ERR_CONNECTION_REFUSED')) {
@@ -66,6 +87,7 @@ for (const route of ROUTES) {
       }
       throw err;
     }
+    await prepare?.();
     await page.waitForTimeout(400);
 
     const found = await page.evaluate((min) => {
@@ -124,11 +146,15 @@ for (const route of ROUTES) {
           }
         }
         if (r.width < min || r.height < min) {
-          bad.push({
+          el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          const at = el.getBoundingClientRect(), x = at.left + at.width / 2, y = at.top + at.height / 2;
+          const reach = (dx, dy) => { let n = 0; while (n < min && el.contains(document.elementFromPoint(x + dx * n, y + dy * n))) n += .5; return n; };
+          const w = Math.max(r.width, reach(1, 0) + reach(-1, 0)), h = Math.max(r.height, reach(0, 1) + reach(0, -1));
+          if (w < min - 1 || h < min - 1) bad.push({
             tag: el.tagName.toLowerCase(),
             id: el.id || null,
             label: el.getAttribute('aria-label') || (el.textContent || '').trim().slice(0, 40),
-            w: Math.round(r.width), h: Math.round(r.height)
+            w: Math.round(w), h: Math.round(h)
           });
         }
       });
@@ -136,7 +162,7 @@ for (const route of ROUTES) {
     }, MIN);
 
     for (const b of found) {
-      offenders.push({ ...b, route, viewport: vp.name });
+      offenders.push({ ...b, route: `${route} ${state}`.trim(), viewport: vp.name });
     }
   }
 }
@@ -144,7 +170,7 @@ for (const route of ROUTES) {
 await browser.close();
 
 if (offenders.length === 0) {
-  console.log(`✓ lint:touch-targets — clean (${ROUTES.length * VIEWPORTS.length} viewport·route combos checked)`);
+  console.log(`✓ lint:touch-targets — clean (${PAGES.length * VIEWPORTS.length} viewport·page combos checked)`);
   exit(0);
 }
 

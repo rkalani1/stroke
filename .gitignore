@@ -17,7 +17,8 @@ scripts/leak-guard-denylist.local.json
 npm-debug.log
 output/
 
-# Pre-compressed build artifacts from scripts/compress-assets.mjs
+# Compressed copies from a retired build step; older checkouts still have them, and the build
+# removes them with the modules they belong to.
 *.gz
 *.br
 

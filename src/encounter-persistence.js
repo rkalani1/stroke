@@ -5,7 +5,8 @@
 // shared with other tabs, it expires 12 hours after the last change, and "New encounter" or
 // turning the option off removes it at once. The on/off choice itself (no clinical data) is
 // kept in localStorage so it survives the tab. A saved Encounter from another app version is
-// discarded rather than migrated.
+// discarded rather than migrated. An Encounter with nothing entered is not saved.
+import { newEncounter } from './workspace-state.js';
 
 export const KEEP_KEY = 'stroke.v7.keepEncounter';
 export const SAVED_KEY = 'stroke.v7.encounter';
@@ -26,9 +27,16 @@ export function setKeepEncounterPref(on) {
 export function clearSavedEncounter() {
   try { storage('sessionStorage')?.removeItem(SAVED_KEY); } catch { /* storage unavailable */ }
 }
+// True only when a reload will find the Encounter again: the copy and the choice are both stored.
 export function saveEncounter(state, version, nowMs = Date.now()) {
-  try { storage('sessionStorage')?.setItem(SAVED_KEY, JSON.stringify({ version, savedAt: nowMs, state })); return true; } catch { return false; }
+  try { storage('sessionStorage').setItem(SAVED_KEY, JSON.stringify({ version, savedAt: nowMs, state })); return keepEncounterPref(); } catch { return false; }
 }
+// Whether anything is entered: the Encounter differs from a new one beyond its set-up (context, visit type, formats, units),
+// the generated preview and the edit count.
+const SET_UP = /^(?:context|consultationType|documentFormat|weightUnit|nihssSource|doseAuthority|draft|revision)$/;
+const entries = state => JSON.stringify(state, (key, value) => value === '' || SET_UP.test(key) ? undefined : value);
+const BLANK = entries(newEncounter());
+export const hasEntries = state => entries(state) !== BLANK;
 // The saved Encounter when keeping is on, the version matches and it is under 12 hours old; otherwise null
 // (and anything stale or unreadable is removed).
 export function restoreEncounter(version, nowMs = Date.now()) {

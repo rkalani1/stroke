@@ -37,30 +37,31 @@ function loadServiceWorker(existingCacheKeys = ['stroke-cache-v6-21-0', 'stroke-
 
   // The body the server returns for a staged request: the release's own file unless a test
   // injects another (a stale entry, a corrupt reference). null means the response is absent.
-  const served = url => {
+  // `httpCache` holds bytes that the browser's HTTP cache returns once the server confirms them.
+  const served = ({ url, cache }) => {
     const relative = url.slice(scope.length).split('?')[0];
+    if (cache === 'no-cache' && options.httpCache && relative in options.httpCache) return options.httpCache[relative];
     if (options.bodies && relative in options.bodies) return options.bodies[relative];
     if (relative === 'data/clinical-reference.json' && options.referenceBody !== undefined) return options.referenceBody;
     return releaseFile(relative);
   };
 
   const openCache = name => ({
-    addAll: async requests => {
+    add: async request => {
+      precacheRequests.push(request);
       if (options.precacheFailure) throw Error('Precache failed');
-      if (options.chunkFailure && requests.some(request => request.url.includes('/chunks/'))) throw Error('Chunk unavailable');
+      if (options.chunkFailure && request.url.includes('/chunks/')) throw Error('Chunk unavailable');
+      if (options.dropped?.(request)) throw Error('Failed to fetch');
       if (options.delayPrecache) await options.delayPrecache;
-      precacheRequests.push(...requests);
-      for (const request of requests) {
-        const body = served(request.url);
-        if (body !== null) store(name).set(request.url, body);
-      }
+      const body = served(request);
+      if (body !== null) store(name).set(request.url, body);
     },
-    add: async () => {},
     put: async (request, response) => {
       store(name).set(typeof request === 'string' ? request : request.url, Buffer.from(await response.arrayBuffer()));
     },
     match: async key => {
-      const body = store(name).get(typeof key === 'string' ? key : key.url);
+      const body = stores.get(name)?.get(typeof key === 'string' ? key : key.url);
+      if (body instanceof Error) throw body;
       return body === undefined ? undefined : new Response(body);
     },
     keys: async () => [...new Set([...(options.entries?.[name] || []), ...store(name).keys()])].map(url => ({ url })),
@@ -74,7 +75,12 @@ function loadServiceWorker(existingCacheKeys = ['stroke-cache-v6-21-0', 'stroke-
     Response,
     crypto: globalThis.crypto,
     console: { info: () => {}, error: () => {} },
-    fetch: async () => ({ ok: true, clone: () => ({ ok: true }) }),
+    fetch: async (url, { cache } = {}) => {
+      const request = new Request(url, { cache });
+      precacheRequests.push(request);
+      if (options.dropped?.(request)) throw Error('Failed to fetch');
+      return new Response(served(request));
+    },
     caches: {
       open: async name => {
         openedCaches.push(name);
@@ -106,25 +112,27 @@ function loadServiceWorker(existingCacheKeys = ['stroke-cache-v6-21-0', 'stroke-
             throw error;
           }
           claimCount += 1;
+          for (const client of windows) client.controlled = true;
         },
         matchAll: async (options = {}) => {
           matchAllOptions.push(options);
-          return windows;
+          return windows.filter(client => options.includeUncontrolled || client.controlled);
         },
       },
     },
   };
 
-  vm.runInNewContext(workerSource, context, { filename: 'service-worker.js' });
+  const source = options.release ? workerSource.replace(`const APP_VERSION = '${version}'`, `const APP_VERSION = '${options.release}'`) : workerSource;
+  vm.runInNewContext(source, context, { filename: 'service-worker.js' });
 
-  async function dispatch(type, data) {
+  async function dispatch(type, data, source = windows[0]) {
     const handler = handlers.get(type);
     expect(handler, `${type} handler registered`).toBeTypeOf('function');
     let waitUntilPromise = Promise.resolve();
     if (type === 'activate') active = true;
     handler({
       data,
-      source: windows[0],
+      source,
       request: { method: 'GET', mode: 'navigate', headers: new Map([['accept', 'text/html']]), url: 'https://example.test/' },
       waitUntil: (promise) => {
         waitUntilPromise = Promise.resolve(promise);
@@ -184,7 +192,7 @@ describe('service worker update lifecycle', () => {
     const worker = loadServiceWorker([], { scope });
     await worker.dispatch('install');
     const reference = worker.precacheRequests.find(request => request.url === new URL('data/clinical-reference.json', scope).href);
-    expect(reference?.cache).toBe('reload');
+    expect(reference?.cache).toBe('no-cache');
     expect(worker.skipWaitingCount).toBe(0);
   });
 
@@ -219,7 +227,8 @@ describe('service worker update lifecycle', () => {
     expect(worker.deletedEntries).toEqual([]);
     options.referenceBody = undefined; // the release's own reference file
     await worker.dispatch('install');
-    expect(worker.precacheRequests.filter(request => request.url.endsWith('/data/clinical-reference.json'))).toHaveLength(2);
+    // Refused: asked for once, then once more past the HTTP cache. The next install starts again.
+    expect(worker.precacheRequests.filter(request => request.url.endsWith('/data/clinical-reference.json')).map(request => request.cache)).toEqual(['no-cache', 'reload', 'no-cache']);
     expect(worker.deletedEntries).toEqual([{ cache: old, url: 'https://example.test/assets/afib_timing_protocol.png' }]);
     expect(worker.deletedCaches).toEqual([]);
     expect(worker.skipWaitingCount).toBe(0);
@@ -309,6 +318,78 @@ describe('service worker update lifecycle', () => {
     expect(worker.skipWaitingCount).toBe(0);
   });
 
+  describe('unchanged files', () => {
+    const at = asset => new URL(asset, 'https://example.test/').href;
+    const old = 'stroke-cache-v6-29-2';
+    // What the release before this one left in its cache: same bytes except for the named files.
+    const installed = (worker, name, changed = {}) => worker.stores.set(name, new Map(precacheList
+      .filter(asset => changed[asset] !== null)
+      .map(asset => [at(asset), changed[asset] ?? releaseFile(asset === './' ? '' : asset.slice(2))])));
+    const requested = worker => worker.precacheRequests.map(request => `${request.cache} ${request.url}`).sort();
+    const expectRelease = worker => {
+      const cache = worker.stores.get(currentCache);
+      expect([...cache.keys()].sort()).toEqual(precacheList.map(at).sort());
+      for (const asset of precacheList) expect(Buffer.compare(cache.get(at(asset)), releaseFile(asset === './' ? '' : asset.slice(2))), asset).toBe(0);
+    };
+
+    it('are copied from the installed release; only changed, missing and unreadable ones are downloaded', async () => {
+      const worker = loadServiceWorker([old, 'foreign-cache']);
+      installed(worker, 'foreign-cache');
+      installed(worker, old, { './app.js': 'previous entry', './offline.html': null, './icon-192.png': Error('Unexpected internal error') });
+      await worker.dispatch('install');
+      expect(requested(worker)).toEqual(['./app.js', './icon-192.png', './offline.html'].map(asset => `no-cache ${at(asset)}`));
+      expectRelease(worker);
+      // The installed release still runs until the user accepts the update.
+      expect(worker.stores.get(old).get(at('./app.js'))).toBe('previous entry');
+      expect(worker.openedCaches).not.toContain('foreign-cache');
+      expect(worker.deletedCaches).toEqual([]);
+    });
+
+    it('are not looked for on a first visit, and nothing is taken from another app', async () => {
+      const worker = loadServiceWorker(['foreign-cache']);
+      installed(worker, 'foreign-cache');
+      await worker.dispatch('install');
+      expect(requested(worker)).toEqual(precacheList.map(asset => `no-cache ${at(asset)}`).sort());
+      expectRelease(worker);
+    });
+
+    it('with damaged bytes in the HTTP cache are fetched once more past it, so they cannot block updates', async () => {
+      const worker = loadServiceWorker([], { httpCache: { 'app.js': 'damaged', 'icon-512.png': '' } });
+      await worker.dispatch('install');
+      expect(requested(worker).filter(request => request.startsWith('reload'))).toEqual(['./app.js', './icon-512.png'].map(asset => `reload ${at(asset)}`));
+      expect(worker.precacheRequests).toHaveLength(precacheList.length + 2);
+      expectRelease(worker);
+    });
+
+    it('are fetched once more when a request fails, without asking for the others again', async () => {
+      const worker = loadServiceWorker([], { dropped: request => request.cache === 'no-cache' && /app\.js$|Trials-/.test(request.url) });
+      await worker.dispatch('install');
+      expect(requested(worker).filter(request => request.startsWith('reload'))).toEqual(precacheList.filter(asset => /app\.js$|Trials-/.test(asset)).map(asset => `reload ${at(asset)}`).sort());
+      expect(worker.precacheRequests).toHaveLength(precacheList.length + 2);
+      expectRelease(worker);
+    });
+
+    it('are asked for only once more when a file cannot be fetched at all, and then nothing is installed', async () => {
+      const worker = loadServiceWorker([old], { dropped: request => request.url.endsWith('/tailwind.css') });
+      installed(worker, old, { './tailwind.css': 'previous style' });
+      await expect(worker.dispatch('install')).rejects.toThrow('Failed to fetch');
+      expect(requested(worker)).toEqual(['no-cache', 'reload'].map(cache => `${cache} ${at('./tailwind.css')}`));
+      expect(worker.stores.has(currentCache)).toBe(false);
+      expect(worker.stores.has(stagingCache)).toBe(false);
+      expect(worker.stores.get(old).get(at('./tailwind.css'))).toBe('previous style');
+    });
+
+    it('are asked for only once more when the server itself sends other bytes, and then nothing is installed', async () => {
+      const worker = loadServiceWorker([old], { bodies: { 'tailwind.css': 'another release' } });
+      installed(worker, old, { './tailwind.css': 'previous style' });
+      await expect(worker.dispatch('install')).rejects.toThrow(/tailwind\.css does not match release/);
+      expect(requested(worker)).toEqual(['no-cache', 'reload'].map(cache => `${cache} ${at('./tailwind.css')}`));
+      expect(worker.stores.has(currentCache)).toBe(false);
+      expect(worker.stores.has(stagingCache)).toBe(false);
+      expect(worker.stores.get(old).get(at('./tailwind.css'))).toBe('previous style');
+    });
+  });
+
   it('leaves a running cache of the same name untouched when a reinstall is refused, then installs once the deploy converges', async () => {
     // A worker rebuilt without a version bump reuses CACHE_NAME; a refused install must not
     // overwrite or delete the entries the running worker still serves.
@@ -339,13 +420,116 @@ describe('service worker update lifecycle', () => {
     expect(installed).toBe(true);
   });
 
-  it('stays silent on first install and does not claim or reload a page', async () => {
-    const worker = loadServiceWorker([]);
+  it.each([['a first install', []], ['a first install with a leftover cache', ['stroke-cache-v6-29-2-staging']], ['an update', ['stroke-cache-v6-29-2']]])('stays silent when it activates after %s and does not claim or reload a page', async (_label, keys) => {
+    const worker = loadServiceWorker(keys);
     await worker.dispatch('install');
     await worker.dispatch('activate');
     expect(worker.skipWaitingCount).toBe(0);
     expect(worker.claimCount).toBe(0);
     expect(worker.postedMessages).toEqual([]);
+  });
+
+  // A tab without a worker (first visit, hard reload) loses the pages it has not opened yet offline and
+  // when the next deploy removes their files, so its page asks to be controlled and names its release.
+  describe('a tab without a worker that asks to be adopted', () => {
+    const tab = (id, extra) => ({ id, url: 'https://example.test/#/encounter', messages: [], postMessage(message) { this.messages.push(message); }, ...extra });
+    const ask = (worker, client, release = version) => worker.dispatch('message', { type: 'ADOPT_TAB', version: release }, client);
+    async function active(windows, keys = []) {
+      const worker = loadServiceWorker(keys);
+      worker.setWindows(windows);
+      await worker.dispatch('install');
+      await worker.dispatch('activate');
+      return worker;
+    }
+
+    it.each([['a first install', []], ['an update', ['stroke-cache-v6-29-2']]])('is controlled at once after %s, without a message or a reload', async (_label, keys) => {
+      const first = tab('first');
+      const worker = await active([first], keys);
+      await ask(worker, first);
+      expect(worker.claimCount).toBe(1);
+      expect(worker.skipWaitingCount).toBe(0);
+      expect(first.messages).toEqual([]);
+    });
+
+    // A deploy between the page and the worker, or an update that no controlled tab held back.
+    it.each([
+      ['7.9.0', '7.15.3', true], ['7.15.9', '7.15.10', true], ['7.99.99', '8.0.0', true],
+      ['7.15.3', '7.9.0', false], ['7.15.10', '7.15.9', false], ['8.0.0', '7.99.99', false],
+    ])('is never taken over when its page is release %s and the worker is %s; update offered: %s', async (page, release, offered) => {
+      const first = tab('first');
+      const worker = loadServiceWorker([], { release });
+      worker.setWindows([first]);
+      await worker.dispatch('activate');
+      await ask(worker, first, page);
+      expect(worker.claimCount).toBe(0);
+      expect(first.messages).toEqual(offered ? [{ type: 'sw-update-ready', version: release }] : []);
+    });
+
+    it('waits while another open tab has not named this release, because claiming takes every tab', async () => {
+      const first = tab('first'), second = tab('second');
+      const worker = await active([first, second, tab('other-app', { url: 'https://example.test.elsewhere/' })]);
+      await ask(worker, first);
+      expect(worker.claimCount).toBe(0);
+      await ask(worker, second, '0.0.1');
+      expect(worker.claimCount).toBe(0);
+      expect([first.messages.length, second.messages.length]).toEqual([0, 1]);
+      // Both tabs of a first visit ask when the worker becomes active.
+      await ask(worker, second);
+      expect(worker.claimCount).toBe(1);
+      expect([first.controlled, second.controlled]).toEqual([true, true]);
+    });
+
+    it('is adopted next to tabs the worker already controls, and after a tab of another release has closed', async () => {
+      const reloaded = tab('reloaded'), controlled = tab('controlled', { controlled: true }), stray = tab('stray');
+      const worker = await active([controlled, reloaded, stray]);
+      await ask(worker, reloaded);
+      expect(worker.claimCount).toBe(0);
+      worker.setWindows([controlled, reloaded]);
+      await ask(worker, reloaded);
+      expect(worker.claimCount).toBe(1);
+      expect(controlled.messages).toEqual([]);
+    });
+
+    // A hard reload is the way out of a damaged saved file, so it must not lead back to it.
+    it('is taken over only after a damaged, missing or unreadable saved file was fetched again', async () => {
+      const first = tab('first');
+      const worker = await active([first]);
+      const cache = worker.stores.get(currentCache), at = asset => new URL(asset, 'https://example.test/').href;
+      const trials = precacheList.find(asset => asset.includes('/Trials-'));
+      cache.set(at(trials), 'cut sho'); cache.set(at('./icon-192.png'), Error('Unexpected internal error')); cache.delete(at('./offline.html'));
+      worker.precacheRequests.length = 0;
+      await ask(worker, first);
+      expect(worker.precacheRequests.map(request => `${request.cache} ${request.url}`)).toEqual(precacheList.filter(asset => [trials, './icon-192.png', './offline.html'].includes(asset)).map(asset => `reload ${at(asset)}`));
+      for (const asset of precacheList) expect(Buffer.compare(Buffer.from(cache.get(at(asset))), releaseFile(asset === './' ? '' : asset.slice(2))), asset).toBe(0);
+      expect(worker.claimCount).toBe(1);
+    });
+
+    it.each([
+      ['sends another release', { bodies: { 'offline.html': 'another release' } }],
+      ['cannot be reached', { dropped: request => request.url.endsWith('/offline.html') }],
+    ])('stays with the network when a saved file is damaged and the server %s', async (_label, later) => {
+      const first = tab('first'), options = {};
+      const worker = loadServiceWorker([], options);
+      worker.setWindows([first]);
+      await worker.dispatch('install');
+      await worker.dispatch('activate');
+      worker.stores.get(currentCache).set('https://example.test/offline.html', 'damaged');
+      Object.assign(options, later);
+      await ask(worker, first);
+      expect(worker.claimCount).toBe(0);
+      expect(first.messages).toEqual([]);
+      expect(worker.stores.get(currentCache).get('https://example.test/offline.html')).toBe('damaged');
+    });
+
+    it('is ignored when the request names no client or no release', async () => {
+      const first = tab('first');
+      const worker = await active([first]);
+      await worker.dispatch('message', { type: 'ADOPT_TAB', version }, null);
+      await worker.dispatch('message', { type: 'ADOPT_TAB', version }, {});
+      await worker.dispatch('message', { type: 'ADOPT_TAB' }, first);
+      expect(worker.claimCount).toBe(0);
+      expect(first.messages).toEqual([]);
+    });
   });
 
   it('retires only old app caches on natural activation after prior tabs close', async () => {

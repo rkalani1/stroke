@@ -24,8 +24,7 @@ function harness(scope, files = {}) {
   const cache = {
     match: async key => entries.get(href(key))?.clone(),
     put: async (key, value) => { entries.set(href(key), value.clone()); },
-    addAll: async requests => { for (const request of requests) entries.set(request.url, new Response(body(request.url))); },
-    add: async () => {},
+    add: async request => { entries.set(request.url, new Response(body(request.url))); },
     keys: async () => [...entries.keys()].map(url => new Request(url)),
     delete: async key => entries.delete(href(key)),
   };

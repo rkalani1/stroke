@@ -152,7 +152,8 @@ function checkTexts(state, encounter, trace) {
   if (state.imported?.conflicts && 'afOrFlutterHistory' in state.imported.conflicts) expect(buildScreenerParams(state, evalNow).afOrFlutterHistory, trace()).toBe('unselected');
   for (const item of potentialMatches(r)) {
     const { criteria = [], exclusions = [] } = item.trial.eligibility;
-    expect([...criteria, ...exclusions].every(c => knownCriterion(c, r.params)), trace(`${item.trial.acronym} is a potential match with an unknown fact`)).toBe(true);
+    // A recordedOnly exclusion may stay unanswered: the study lists it for confirmation instead.
+    expect([...criteria, ...exclusions.filter(c => !c.recordedOnly)].every(c => knownCriterion(c, r.params)), trace(`${item.trial.acronym} is a potential match with an unknown fact`)).toBe(true);
   }
   return { prefill, stale, note, r };
 }
@@ -277,12 +278,22 @@ function run(seed, steps, rendered) {
     const once = applyEncounterPrefill(state, prefill, init());
     expect(applyEncounterPrefill(once, prefill, init()), trace('second reapply differs')).toEqual(once);
     const texts = checkTexts(state, encounter(), trace);
-    // Sampled: the rendered banner status says exactly what the copied summary says.
+    // Sampled: the rendered banner status carries the copied summary's caution and conflict sentences exactly.
     if (rendered && step === steps - 1) {
       const html = renderToStaticMarkup(React.createElement(TrialScreener, { initialState: state, encounter: encounter(), now }));
       const banner = html.match(/<section aria-label="Encounter facts".*?<\/section>/s)?.[0] || '';
-      const status = (banner.match(/<p role="status"[^>]*>(.*?)<\/p>/s)?.[1] || '').replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, '&');
-      expect(status, trace('banner')).toBe([texts.stale, texts.note].filter(Boolean).join(' '));
+      const status = (banner.match(/<p role="status"[^>]*>(.*?)<\/p>/s)?.[1] || '').replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, '&');
+      const shared = [texts.stale, texts.note].filter(Boolean).join(' ');
+      expect(status.endsWith(shared), trace('banner')).toBe(true);
+      // Before it, only an import that stands unchanged is called applied; its timing is live only while the
+      // onset counts from the Encounter LKW, and that LKW is never called missing while there is one.
+      const applied = status.slice(0, status.length - shared.length).trim();
+      expect(Boolean(applied), trace('banner')).toBe(Boolean(state.imported?.source) && !texts.stale);
+      if (applied) {
+        expect(applied, trace('banner')).toMatch(/^Encounter facts applied( \([^)]*\))?\. Every field can still be changed; anything not recorded stays unknown\.$/);
+        expect(applied.includes('timing live'), trace('banner')).toBe(typeof state.onsetAnchorMs === 'number');
+        if (texts.prefill.lkwAnchorMs !== null) expect(applied, trace('banner')).not.toContain('no LKW');
+      }
       expect(banner.replace(/<[^>]+>/g, ' '), trace('banner text')).not.toMatch(/undefined|NaN|\bnull\b/);
     }
   }

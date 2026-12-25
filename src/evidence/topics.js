@@ -57,5 +57,4 @@ export const topics = [
 
 const byId = new Map(topics.map(record => [record.id, record]));
 export function getTopic(id) { return byId.get(id) || null; }
-export function getAllTopicIds() { return new Set(byId.keys()); }
 export function topicLabel(id) { return getTopic(id)?.label || id; }

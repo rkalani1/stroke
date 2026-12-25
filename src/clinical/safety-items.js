@@ -13,7 +13,7 @@ const absoluteContraindications = [
                                   { id: 'lowPlatelets', label: 'Platelet count <100,000/µL', note: null },
                                   { id: 'warfarinElevatedINR', label: 'Warfarin use with PT >15 s, INR >1.7, or aPTT >40 s', note: null },
                                   { id: 'knownBleedingDiathesis', label: 'Severe coagulopathy or bleeding diathesis', note: null },
-                                  { id: 'recentDOAC', label: 'DOAC exposure: factor Xa inhibitor or dabigatran within 48 h, or timing unknown', note: 'IVT is not recommended unless drug-specific assays are normal or the approved local pathway permits it (AHA/ASA 2019); estimated clearance does not certify eligibility. Evaluate EVT independently.' }
+                                  { id: 'recentDOAC', label: 'DOAC exposure: factor Xa inhibitor or dabigatran within 48 h, or timing unknown', note: 'Local rule: no IVT unless drug-specific assays are normal or the approved local pathway permits it. AHA/ASA 2026 classes DOAC use within 48 h as a relative contraindication. Estimated clearance does not certify eligibility. Evaluate EVT independently.' }
                                 ];
 const relativeContraindications = [
                                   // ORANGE: Relative — careful risk-benefit assessment (AHA/ASA 2026)

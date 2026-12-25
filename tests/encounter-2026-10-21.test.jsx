@@ -208,16 +208,19 @@ describe('entries that cannot be used are named where they are entered', { timeo
     await open();
     await ischemic();
     await page.fill('#input-weight', '400');
-    // Since 7.8.1 the cue first names the field behind an IVT hold; record the anticoagulant answer so the
-    // invalid weight is the next entry.
+    // 2026-12-25: the cue names the more urgent entries first; record those, so the invalid weight is the next one.
+    await page.locator('input[name="nihss-source"][value="reported"]').check({ force: true });
+    for (const [id, value] of [['reported-nihss', '4'], ['sbp', '160'], ['dbp', '90'], ['glucose', '110']]) await page.fill(`#input-${id}`, value);
+    await field('Disabling residual deficit').selectOption('true');
+    await page.selectOption('#input-ct-review', 'absent');
     await page.selectOption('#input-anticoagulant', 'none');
     const next = page.locator('.encounter-next-entry button');
     await field('Baseline mRS').selectOption('0');
-    expect((await next.innerText()).replace(/\s+/g, ' ').trim()).toBe('Next: Weight (check entry) →');
+    expect((await next.innerText()).replace(/\s+/g, ' ').trim()).toMatch(/^\d+ core entries missing Next: Weight \(check entry\) →$/);
     await next.click();
     expect(await page.evaluate(() => document.activeElement?.id)).toBe('input-weight');
     await page.fill('#calc-aspects', '11');
-    expect(await page.locator('#exam .workspace-result', { hasText: 'whole number' }).innerText()).toBe('Reviewed ASPECTS: enter a whole number from 0 to 10; the current entry is not used.');
+    expect(await page.locator('#calc-aspects').evaluate(node => [node.getAttribute('aria-invalid'), document.getElementById(node.getAttribute('aria-describedby'))?.textContent])).toEqual(['true', 'Out of range: enter a whole number from 0 to 10.']);
     await page.evaluate(() => { for (const d of document.querySelectorAll('#tabpanel-encounter details:not([open])')) d.open = true; });
     await field('EVT puncture timestamp (local)').fill('2026-10-21T11:30');
     expect(await page.locator('#handoff .workspace-result', { hasText: 'EVT puncture' }).innerText()).toBe('Check EVT puncture: future, invalid or an unresolved repeated hour; flagged in the note until corrected.');

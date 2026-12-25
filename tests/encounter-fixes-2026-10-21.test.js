@@ -40,7 +40,8 @@ describe('recorded treatment survives a change of working diagnosis or context (
   const changes = [...['mimic', 'tia', 'other', 'ich', 'sah', 'cvt', ''].map(dx => ['acute', dx]), ['follow-up', 'ischemic'], ['follow-up', 'mimic']];
   it.each(changes)('prints the recorded IVT, EVT, mTICI and post-treatment review in every format (%s, "%s"), flagged', (context, dx) => {
     const state = treated({ context, note: { diagnosisCategory: dx } });
-    const flag = `Recorded reperfusion treatment: [${context === 'acute' ? `working diagnosis ${DIAGNOSES[dx] || 'not documented'}` : 'follow-up / review context'}, not acute ischemic stroke; reconcile]`;
+    // At follow-up of an ischemic stroke the treatment is its history, with nothing to reconcile (2026-12-25).
+    const flag = `Recorded reperfusion treatment: ${context === 'follow-up' && dx === 'ischemic' ? 'from the index stroke (follow-up encounter); confirm against the acute record' : `[${context === 'acute' ? `working diagnosis ${DIAGNOSES[dx] || 'not documented'}` : 'follow-up / review context'}, not acute ischemic stroke; reconcile]`}`;
     for (const sample of formats) {
       const text = buildSummary({ ...state, ...sample }, NOW);
       for (const part of [flag, 'IVT administration: TNK at 2026-10-21 13:50', 'EVT puncture: 2026-10-21 14:10', 'EVT reperfusion: 2026-10-21 14:40', 'Recorded mTICI grade: 2b', 'Post-treatment review: After IV thrombolysis and EVT', 'Post-treatment hemorrhagic transformation review: Under evaluation']) {
@@ -85,7 +86,7 @@ describe('recorded treatment survives a change of working diagnosis or context (
   it('keeps post-IVT BP cues in acute care after the diagnosis changes; an ICH keeps its own BP targets first', () => {
     const mimic = caseSummary(treated({ note: { diagnosisCategory: 'mimic', presentingBP: '185/100' } }), NOW);
     expect(mimic.bpTitle).toBe('Not below the post-IVT limit of 180/105');
-    expect(caseSummary(treated({ note: { diagnosisCategory: 'ich', presentingBP: '160/90' } }), NOW).bpTitle).toMatch(/^ICH: SBP 150–220/);
+    expect(caseSummary(treated({ note: { diagnosisCategory: 'ich', presentingBP: '160/90' } }), NOW).bpTitle).toMatch(/^ICH: SBP 140–220 → target 130–140.* These classes are for spontaneous, not post-lytic, ICH\./);
     expect(caseSummary(treated({ note: { diagnosisCategory: 'ich', presentingBP: '140/106' } }), NOW).bpTitle).toBe('Not below the post-IVT limit of 180/105');
   });
 
@@ -106,7 +107,7 @@ describe('a contradicted checklist "No" holds the Encounter screen and the case-
   const at = Date.parse('2026-10-21T14:00:00-07:00');
   const candidate = (patch = {}) => merge({ drug: 'TNK', nihssSource: 'reported', reportedNihss: '4', ...patch,
     note: { diagnosisCategory: 'ischemic', age: '58', sex: 'M', weight: '84', premorbidMRS: '0', lkwDate: '2026-10-21', lkwTime: '12:30', presentingBP: '162/88', glucose: '104', ctHemorrhageStatus: 'absent', disablingDeficit: true, plateletCount: '240', inr: '1.0', lastDOACType: 'none', tnkContraindicationChecklist: allNo, ivtContraindicationsReviewed: true, ...patch.note } });
-  const ivtScreen = html => html.match(/IVT: ([^<]*)/)?.[1];
+  const ivtScreen = html => html.match(/<p role="status"><b>IVT<\/b> <span>([^<]*)/)?.[1];
   const endocarditis = { details: { specialContext: 'Infective endocarditis' } };
   const answeredYes = { ...endocarditis, note: { tnkContraindicationChecklist: { ...allNo, infectiveEndocarditis: true } } };
 
@@ -145,8 +146,9 @@ describe('a contradicted checklist "No" holds the Encounter screen and the case-
       expect(cue(unassessed)).toEqual({ label: 'Anticoagulant exposure', target: 'input-anticoagulant' });
       expect(held(unassessed)).toMatchObject({ value: 'Held', detail: 'anticoagulant not assessed', title: expect.stringMatching(/^IVT card held\./) });
       const highBp = candidate({ ...patch, note: { ...patch.note, presentingBP: '200/100' } });
-      expect(cue(highBp)).toEqual({ label: 'Safety review', target: 'safety-title' });
-      expect(held(highBp)).toMatchObject({ value: 'Held', detail: 'safety review' });
+      // 2026-12-25: the safety review is done here, so the cue names the BP that holds the dose (encounter audit 42).
+      expect(cue(highBp)).toEqual({ label: 'BP not below 185/110', target: 'input-sbp' });
+      expect(held(highBp)).toMatchObject({ value: 'Held', detail: 'BP not below 185/110' });
     }
     // A real contradiction beside an unassessed anticoagulant: the anticoagulant field first (7.8.1), then the contradiction.
     // The case-bar title still says the entered values contradict a "No".
@@ -286,16 +288,17 @@ describe('an antiplatelet named in the medication record (finding 8)', () => {
 });
 
 describe('an administered dose above the agent maximum (finding 9)', () => {
-  const given = (drug, administeredDose) => treated({ drug, actions: { agentConfirmed: drug, administeredDose } });
+  const given = (drug, administeredDose, weight = '70') => treated({ drug, note: { weight }, actions: { agentConfirmed: drug, administeredDose } });
   it.each([['TNK', '30', 25], ['Alteplase', '95', 90]])('%s %s mg is flagged in the case bar and beside the dose field', (drug, dose, max) => {
     const bar = caseSummary(given(drug, dose), NOW);
     expect(bar.dose).toMatchObject({ flag: 'caution', detail: `${dose} mg` });
     expect(bar.dose.title).toContain(`administered dose above the ${max} mg maximum`);
     expect(render(given(drug, dose), NOW)).toContain(`Administered dose above the ${max} mg maximum; review.`);
   });
-  it.each([['TNK', '25'], ['Alteplase', '90'], ['TNK', '']])('%s "%s" mg is not flagged', (drug, dose) => {
-    expect(caseSummary(given(drug, dose), NOW).dose.flag).toBeUndefined();
-    expect(render(given(drug, dose), NOW)).not.toContain('Administered dose above');
+  // At 120 kg the calculated dose is the maximum itself.
+  it.each([['TNK', '25'], ['Alteplase', '90'], ['TNK', '']])('%s "%s" mg is not flagged at 120 kg', (drug, dose) => {
+    expect(caseSummary(given(drug, dose, '120'), NOW).dose.flag).toBeUndefined();
+    expect(render(given(drug, dose, '120'), NOW)).not.toContain('Administered dose above');
   });
 });
 

@@ -22,7 +22,7 @@ describe('catalog after the 2026-12-10 review', () => {
   });
   it('drops the ahead-of-registry caveats from CLARITY', () => {
     const c = trial('CLARITY');
-    expect(c.externalMetadata).toMatchObject({ registryStatus: 'RECRUITING', registryLastUpdatePosted: '2026-11-18', verificationDate: '2026-12-10' });
+    expect(c.externalMetadata).toMatchObject({ registryStatus: 'RECRUITING', registryLastUpdatePosted: '2026-11-18', verificationDate: '2026-12-25' });
     expect(JSON.stringify(c)).not.toMatch(/NOT_YET_RECRUITING|maintainer/);
   });
 });

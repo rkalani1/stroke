@@ -19,20 +19,34 @@
  *     src/design/tokens.css — that file is the single token source;
  *   • the same custom property declared twice in one tokens.css block.
  *
- * Run with `npm run lint:tokens` (CI runs it; it is not part of `npm test`).
+ * And, everywhere: a var() or a ramp class (text-warn-600) that names a token
+ * which tokens.css or tailwind.config.js does not have. It would paint nothing
+ * and nothing else would report it.
  *
- * Class rules scan .jsx files under src/ except src/design/* (those are the
- * new v7 primitives and source of truth).
+ * Run with `npm run lint:tokens`; `npm test` runs it.
+ *
+ * Class rules scan what Tailwind scans: .jsx files under src/ and
+ * src/components/*.js, except src/design/* (those are the new v7 primitives
+ * and source of truth).
  */
 
 import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { exit } from 'node:process';
 
 const ROOT = 'src';
+const TOKENS_CSS = 'src/design/tokens.css';
 const SKIP_DIRS = new Set(['design', 'evidence', 'guidelines']);
 
 const errors = [];
+
+const stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '));
+const declaredIn = (css) => new Set([...css.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]));
+const tokens = declaredIn(stripComments(readFileSync(TOKENS_CSS, 'utf8')));
+const { colors } = createRequire(import.meta.url)('../tailwind.config.js').theme.extend;
+const ramps = Object.keys(colors).filter((name) => typeof colors[name] === 'object');
+const undeclared = (name) => `\`${name}\` is not declared in ${TOKENS_CSS}.`;
 
 const rules = [
   {
@@ -58,8 +72,23 @@ const rules = [
     rx: /(?:^|[\s"'`{])([a-z-]+:)*?(placeholder:text-slate-400|text-slate-400)\b/g,
     msg: (m) => `\`${m[0].trim()}\` fails AA on white. Use slate-500 (4.5:1).`,
     skip: (m) => /(?:^|[^a-z])(dark:|disabled:|focus(?:-visible)?:|active:)/.test(m[0])
+  },
+  {
+    name: 'unknown-ramp-step',
+    rx: new RegExp(`\\b(?:text|bg|border(?:-[trblxyse])?|ring|from|to|via|fill|stroke|divide|outline|decoration|accent|caret|placeholder|shadow)-(${ramps.join('|')})-(\\d+)\\b`, 'g'),
+    msg: (m) => `\`${m[0]}\` — tailwind.config.js has no ${m[1]} step ${m[2]}.`,
+    skip: (m) => m[2] in colors[m[1]]
+  },
+  {
+    name: 'undeclared-token',
+    rx: /var\(\s*(--[\w-]+)/g,
+    msg: (m) => undeclared(m[1]),
+    skip: (m) => tokens.has(m[1])
   }
 ];
+for (const [, name] of JSON.stringify(colors).matchAll(/var\((--[\w-]+)\)/g)) {
+  if (!tokens.has(name)) errors.push({ path: 'tailwind.config.js', line: 1, rule: 'undeclared-token', msg: undeclared(name) });
+}
 
 /* AST-light lint for icon-only Button missing aria-label.
    Matches <Button variant="icon" ... > with no aria-label= inside the tag. */
@@ -116,7 +145,7 @@ function walk(dir) {
     if (s.isDirectory()) {
       if (SKIP_DIRS.has(name)) continue;
       walk(full);
-    } else if (full.endsWith('.jsx')) {
+    } else if (full.endsWith('.jsx') || (full.endsWith('.js') && dir === join(ROOT, 'components'))) {
       lintFile(full);
     }
   }
@@ -125,8 +154,6 @@ function walk(dir) {
 walk(ROOT);
 
 /* ─── Stylesheet guards: one dark hook, one token source ─── */
-const TOKENS_CSS = 'src/design/tokens.css';
-const stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '));
 const inlineStyles = (html) => {
   // Keep offsets (for line numbers): blank everything outside <style> blocks.
   let out = html.replace(/[^\n]/g, ' ');
@@ -160,6 +187,11 @@ for (const { path, css } of sheets) {
       errors.push({ path, line: lineOf(css, at), rule: 'dark-class-selector',
         msg: `\`${selector.trim().replace(/\s+/g, ' ').slice(0, 80)}\` — dark mode keys on [data-theme="dark"] only; no html.dark / .dark selectors.` });
     }
+  }
+  // A component may declare a custom property of its own beside the rules that read it.
+  const local = declaredIn(css);
+  for (const m of css.matchAll(/var\(\s*(--[\w-]+)/g)) {
+    if (!tokens.has(m[1]) && !local.has(m[1])) errors.push({ path, line: lineOf(css, m.index), rule: 'undeclared-token', msg: undeclared(m[1]) });
   }
   if (path === TOKENS_CSS) continue;
   for (const m of css.matchAll(/(^|[;{}])\s*((?::root|html)(?:\[[^\]]*\])?|\[data-theme[^\]]*\])\s*\{([^{}]*)\}/g)) {

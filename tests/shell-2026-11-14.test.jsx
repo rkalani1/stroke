@@ -25,14 +25,14 @@ const reference = read('data/clinical-reference.json');
 const { data } = JSON.parse(reference);
 
 describe('static markup and rules', () => {
-  // 7.14.0: before a search the fixed-height count row holds a one-line inventory hint instead of empty space.
+  // The count region sits in the title row and holds the inventory before a search, so it never needs a band of its own.
   it('renders the Calculators count region with the inventory hint before any search, with no Clear button yet (a11y-06, ux-08)', () => {
     const html = renderToStaticMarkup(<CalculatorDirectory state={newEncounter()} update={() => {}} definitions={data.calculators} />);
-    expect(html).toContain(`<div class="workspace-status-row"><p role="status" class="workspace-help">${data.calculators.length} worksheets · 8 Encounter calculators</p></div>`);
+    expect(html).toContain(`<header class="workspace-heading"><h1 tabindex="-1">Calculators</h1><p role="status" class="workspace-help">${data.calculators.length} worksheets · 8 Encounter calculators</p></header>`);
     expect(html).not.toContain('Clear search');
   });
-  it('starts the phone section select at rest on "Choose a section"', () => {
-    expect(renderToStaticMarkup(<EncounterNavigation />)).toContain('<option value="" disabled="" selected="">Choose a section</option>');
+  it('starts the phone section select at rest on "Sections"', () => {
+    expect(renderToStaticMarkup(<EncounterNavigation />)).toContain('<option value="" disabled="" selected="">Sections</option>');
   });
   it('wraps the search key hints and scopes the short-page height away from Protocols', () => {
     expect(shell).toMatch(/\.quick-search__footer \{ display: flex; flex-wrap: wrap;/);
@@ -200,7 +200,7 @@ describe('shell fixes in Chromium', { timeout: 60000 }, () => {
     await page.getByRole('button', { name: 'Copy screening summary', exact: true }).waitFor();
     await markRegions();
     for (let copy = 0; copy < 2; copy += 1) {
-      await page.getByRole('button', { name: 'Copy screening summary', exact: true }).click();
+      await page.getByRole('button', { name: copy ? 'Copied ✓' : 'Copy screening summary', exact: true }).click();
       await poll(() => regionWith('Screening summary copied.')).toBe('yes');
     }
     expect(await page.evaluate(() => window.copies.length)).toBe(2);
@@ -214,6 +214,7 @@ describe('shell fixes in Chromium', { timeout: 60000 }, () => {
     const card = page.locator('#calc-hunt-hess');
     await card.locator('select').first().waitFor();
     for (const select of await card.locator('select').all()) await select.selectOption({ index: 1 });
+    await card.getByRole('radio', { name: 'Yes', exact: true }).check();
     await markRegions();
     await card.getByRole('button', { name: 'Copy result', exact: true }).click();
     await poll(() => regionWith('Hunt–Hess grade copied.')).toBe('yes');
@@ -232,7 +233,7 @@ describe('shell fixes in Chromium', { timeout: 60000 }, () => {
     await open('#/encounter', { width: 390, height: 844 });
     const select = page.getByLabel('Jump to encounter section');
     await select.focus();
-    const state = () => page.evaluate(() => ({ focus: document.activeElement.id || document.activeElement.getAttribute('aria-label'), y: Math.round(scrollY), value: document.querySelector('.encounter-section-select select').value }));
+    const state = () => page.evaluate(() => ({ focus: document.activeElement.id || document.activeElement.getAttribute('aria-label'), y: Math.round(scrollY), value: document.querySelector('.encounter-section-select').value }));
     const start = await state();
     expect(start).toMatchObject({ focus: 'Jump to encounter section', value: '' });
     await page.keyboard.press('ArrowDown');
@@ -245,6 +246,9 @@ describe('shell fixes in Chromium', { timeout: 60000 }, () => {
     await page.keyboard.press('Enter');
     await poll(() => page.evaluate(() => document.activeElement.id)).toBe('exam-title');
     expect(await select.inputValue()).toBe('');
+    // Chromium may hold the last key's zero-delay timer until the next frame. Timers fire in order, so wait for
+    // one more: a person's pick always comes later than that.
+    await page.evaluate(() => new Promise(resolve => setTimeout(resolve)));
     // A pick from the opened list: Playwright sets the option and fires change with no key, as a click or tap does.
     await select.selectOption('handoff');
     await poll(() => page.evaluate(() => document.activeElement.id)).toBe('handoff-title');

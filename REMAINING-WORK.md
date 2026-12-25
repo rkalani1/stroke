@@ -1,118 +1,47 @@
-# Remaining refactor work
+# Remaining work
 
-## Done (shipped)
+Open items only, checked against the code on December 25, 2026. Finished work is in the [changelog](CHANGELOG.md). Remove a line when it is done.
 
-- Phases 1, 1.5, 2, 5, 6 — audit, snapshot lock, `/content` data layer +
-  validation, update pipeline, tests/docs.
-- **Clinical corrections** (6 audit-flagged factual errors) — THALES duration,
-  ICH-score mortality, HINTS peripheral/central, TREAT-CAD non-inferiority,
-  osmolar-gap threshold, AF-timing pearl. Locked by
-  `tests/clinical-corrections.test.js`. (CVT seizure reviewed — guideline-
-  consistent, no change.)
-- **Context switch (Phase 4)** — Telestroke/Inpatient/Clinic header control,
-  education gallery context filter, and the global command palette now indexes
-  all five `/content` data sources. Verified live in the browser.
-- **Calculator registry (Phase 3)** — single registry expanded to 34 catalogued
-  calculators (all with verified compute exports); the agent-asset generator,
-  palette, and data index all derive from it. Dead `calculate4FPCC` removed.
-- **AI-provider abstraction bugfix** — repaired a latent ReferenceError
-  (undefined `saveToStorage`) that blocked the settings save.
+## Owner decisions
 
-## Still remaining (intentionally deferred — high-risk render surgery)
+- **Protocols and the 2026 ICH guideline:** the tab, the evidence records locked with it (`src/evidence/`) and `src/guidelines/ich-2022.json` still follow the 2022 AHA/ASA edition, replaced on December 17, 2026. The [December notes](docs/protocols-review-notes-2026-12.md) list the differences found and a few ischemic stroke points.
+- **Protocols, earlier observations:** the [October notes](docs/protocols-review-notes-2026-10.md) list content and behavior points that still need a decision.
+- **Protocols and the new Encounter checks:** some checks added in 7.16.0 show only in the case bar, the Encounter and its notes: the dose hold by time since LKW, the BP cues for low values and beyond 24 h, glucose below 60 mg/dL, more anticoagulant names and the check of the recorded dose.
+- **Calculated dose in the copied note (task-flow-13):** before treatment the note says "Recommended" without agent or dose, so that a calculated dose cannot read as given. The owner can decide otherwise.
+- **Two Encounter rules (encounter-07, -08):** a head CT timed before the LKW shows a caution but does not hold the IVT screen. The words "DOAC", "NOAC", "LMWH" and "blood thinner" in the medication list hold nothing, because "no DOAC" would then hold the dose.
+- **Dose beside a value that needs correction:** the case bar holds the IVT dose for a BP of 185/110 or more, a glucose outside 50–400 mg/dL or a non-disabling deficit only once the other IVT entries are complete, as in earlier releases. Until then the dose stands beside the value; BP and glucose are flagged there, a non-disabling deficit is not. The safety reviewer recommends holding it at once.
+- **BP after the reperfusion window:** when no reperfusion treatment is open any more, only 220/120 or above is flagged, as in AHA/ASA 2026; earlier releases also flagged 185/110.
+- **Protocols copy buttons (ENG-10):** a blocked clipboard fails without a message for the extended-window script and the safety pause (`src/pocket-cards.jsx`, locked).
+- **Content-Security-Policy (PWA-04):** none is set, because a page-wide policy would also govern Protocols.
+- **Shared origin (PWA-03):** other pages on `rkalani1.github.io` can write to this site's caches; only a separate domain would prevent that.
+- **mRS wording (copy-05, copy-07):** Encounter, notes, Trials and Calculators use five names and three sets of descriptors. One agreed wording is needed first, because it changes note output.
+- **Old GitHub items:** issues #28, #30, #32, #109, #114, #215, #263, #271, #282 and #285 and pull requests #26, #113, #137, #141, #191, #194, #196, #214, #270 and #284 are already covered or were written for the app before the 7.0.0 redesign. The owner can close them.
 
-The items below require surgery inside the 36k-line `src/app.jsx` render closure
-and were **deliberately not done blind** on a live clinical tool: each changes
-rendered clinical output and must be done incrementally, verified in the browser,
-and gated by the Example Protocols snapshot lock
-(`npm run test:protocol-snapshot`) plus `npm run test:unit`.
+## Evidence
 
-**Why the frozen-zone calculators are still inline:** FUNC / SPAN-100 / SEDAN /
-DRAGON / mTICI compute *interactively* inside the frozen `#/protocols/calculators`
-subtab. The static snapshot captures default render + modals but does not
-exercise every input combination, so extracting their compute could change
-interactive output in a way the snapshot wouldn't catch. They are correct today;
-extraction needs interactive test coverage first, then per-calculator migration.
+- **2026 ICH guideline (PMID 43202381):** only the abstract and two AHA slide sets were readable. With the full text, check the paraphrased recommendations, the levels of evidence that the slides omit (14 items on reversal, seizures, surgery and prognosis), any harm class for SBP below 130, the footnote on aPCC in the reversal figure, and the points still marked 2022 on six cards.
+- **2026 adult rehabilitation guideline (PMID 42657476):** only the abstract and AHA's summary for physical therapists were read, not the full text or its correction (PMID 42932410). Three cards (motor recovery, poststroke primary care, rehabilitation access) use the summary, without classes or levels.
+- **IVT contraindications in AHA/ASA 2026 (Table 8):** the table was not readable. The class for DOAC use within 48 h comes from two peer-reviewed papers; compare the whole Encounter checklist with the table.
+- **New documents not reviewed:** the recommendations of the 2026 ACC/AHA primary-prevention guideline (PMID 43165698) and the stroke advice in the September 2026 AHA endocarditis statement (PMID 42708190). SNIS 2026 on unruptured aneurysms (PMID 43212077) and the French 2026 CNS vasculitis guideline (PMID 42562678) were read as abstracts only.
+- **Follow-up reports not readable:** ANGEL-TNK at 1 year, BASIS at 3 years and REDUCE at 5 years. The cards name them without figures.
+- **Advice taken from other papers:** ELAN's infarct-size classes (AF timing), the ASH 2020 transfusion advice (sickle cell disease), KDIGO 2025 aneurysm screening and the AHA/ACC 2024 surgery interval (perioperative stroke; a 2026 edition exists, PMID 42804570) need a check in the original documents.
+- **Awaiting full publication:** ENRICH-AF (presented in August 2026), LIBREXIA-STROKE (missed its primary end point, by a sponsor announcement without figures in December 2026) and Sleep SMART (completed in July 2026) had no peer-reviewed report when last searched in December 2026.
+- **Unread corrections:** several study cards (for example PRESTIGE-AF, SWITCH, TEMPO-2, CHARM and BASIS) and guideline records cite a correction whose text could not be opened, so its effect is unknown. Two matter most: the AHA/ASA 2026 ischemic stroke guideline (PMID 42507797, applied only in part) and MEMBRANE (PMID 42574002), whose original figures the subdural hematoma card quotes. For earlier releases the SELECT2 notice was read and the EXTEND notice was seen through a web search; neither could be opened again on December 25, 2026. Search for "correction" in `src/reference/`.
+- **Drug labels:** US label pages could not be opened on December 25, 2026. Check the label dates in the DOAC dose check and the asundexian label (last read on December 10, 2026).
+- **Scale definitions:** the original HAS-BLED and modified Fisher papers could not be opened on December 25, 2026. The HAS-BLED alcohol unit follows the 2023 AF guideline, and papers differ on whether blood in one lateral ventricle counts as IVH in modified Fisher.
+- **No recorded clinical review date:** NIHSS, GCS, creatinine clearance, ICH score, ICH volume and the mRS descriptors.
+- **Trials messages:** seven exclusion messages use hyphen ranges, such as "not 14-180 days" (`error` in `src/evidence/screenerTrials.json`).
 
-Everything here builds on infrastructure that already landed:
-- `/content` data layer + `content/bundle.json` (schema-validated, CI-checked).
-- `src/content-context.js` — pure, tested access + `filterByContext()` primitive
-  (Telestroke/Inpatient/Clinic). Not yet imported by `app.jsx`.
-- `content/calculators/registry.json` — the single calculator registry.
-- The snapshot lock over `#/protocols/*` (the byte-frozen zone).
+## Engineering
 
-## Ground rules for every step
-
-1. Never change Example Protocols wording. After each commit,
-   `npm run test:protocol-snapshot` must stay green. Any intentional protocols
-   change is a separate, reviewed `test:protocol-snapshot:update` commit.
-2. Preserve guardrails (REFACTOR_MAP.md §8): `PUBLIC_DEMO_MODE`, copy PHI guard,
-   demo note disclaimer, export gating, de-ID scan, storage sanitizers/TTL,
-   "verify against local protocol" framing, TNK safety hard-blocks, and the
-   AI-provider abstraction (form/validation/localStorage/mock default).
-3. Do not reuse the legacy `clinic`/`wards` route alias tokens for the new
-   context switch (they still redirect to `ischemic` — REFACTOR_MAP §1).
-4. Verify in the browser (preview + read_page/console) before committing.
-
-## Context switch — follow-on polish (feature shipped)
-
-The switch, education filter, and unified palette are shipped. Remaining polish:
-1. **Guidelines & References reorder** by `getGuidelines(workflowContext)` (the
-   accessor exists; the tab render isn't yet context-ordered).
-2. **Calculator surfacing** reorder by context relevance (never remove — the
-   registry stays fully accessible).
-3. **Clinic rebalance:** narrow `contexts`/`setting` on prevention-oriented
-   content (secondary prevention, risk-factor optimization, follow-up) so Clinic
-   surfaces it first — a `/content` edit, not code. Until narrowed, education
-   defaults to all three contexts (hides nothing).
-
-## Phase 3 — de-duplicate to canonical sources (incremental, higher risk)
-
-Per REFACTOR_MAP.md §4. Do one concept per commit; re-point only NON-frozen
-consumers; leave frozen protocols literal (snapshot-guarded). Priority order:
-
-1. **Calculators still computed inline** (FUNC, SPAN-100, SEDAN, DRAGON, mTICI,
-   embedded ABC/2) → move into `src/calculators*.js`, register, re-point callers.
-   These render *interactively* inside the frozen protocols calculators subtab,
-   so add interactive test coverage before extracting (the static snapshot won't
-   catch an input-dependent output change). The education `calculateIchScore`
-   dup has an incompatible `gcsCategory` signature; reconcile to the canonical
-   `calculators.js:calculateICHScore` and re-point the education render (its
-   mortality value is already corrected to 97%).
-2. **Stray citations** → route every inline PMID/DOI through
-   `src/evidence/citations.js` by id, education.jsx first (87 hits, INSPIRES
-   drifted 3 ways). Extend `validate-inline-citations`.
-3. **Canonical records** for osmotherapy/ICP, HINTS, CVT, prognosis bands, BP
-   targets + one monitoring cadence, anticoagulant reversal, DAPT + AF-timing,
-   CeAD → `/content` (or the designated module); re-point non-frozen consumers.
-4. **Trials** — collapse the 4 representations (activeTrials / screenerTrials /
-   eligibilityTables / screener) to one canonical source + derived views.
-5. **Note generators** — collapse `generateTelestrokeNoteBody` (~2950 lines, 7
-   branches) to a section registry (verbose/concise/patient renderers).
-
-## Clinical review REQUIRED before any of these (do not auto-apply)
-
-The audit surfaced content bugs and contradictions. These are clinical-value
-changes a clinician must approve — they were **not** applied by the refactor.
-See "Clinical review queue" in REFACTOR_MAP.md §4 and the summary below:
-
-- EvdIcpSimulator osmolar-gap hold `>55` vs `>20` everywhere else.
-- teaching.js:182 HINTS peripheral/central wording (contradicts its own card).
-- education ICH score-4 mortality `94%` vs `97%` (Hemphill).
-- app.jsx:19446 THALES labeled "90 days" (trial is 30 days).
-- TREAT-CAD "non-inferior" overstatement (landmark-trials.json:398,
-  components.jsx:543) — education card correctly says non-inferiority NOT met.
-- CVT seizure prophylaxis: protocol "not recommended" vs order-set prescribes
-  levetiracetam.
-- ≥4 incompatible AF-anticoagulation-timing schemes to reconcile.
-
-When de-duplicating, seed the canonical record from the source that matches the
-authoritative guideline/primary trial, record the divergence in
-`content/CHANGELOG.md`, and get clinician sign-off before changing any shipped
-clinical value. Frozen protocols values never change here.
-
-## Phase 6 remainder covered elsewhere
-
-Tests (schema, PMID format, snapshot lock, calculator units), a11y pass, and the
-README architecture + 5-minute update guide are addressed in the README and
-CONTRIBUTING-content.md; the snapshot lock, content schema tests, and
-content-context tests are already in CI.
+- **Size budgets:** 7.16.0 raised the ceilings (initial JavaScript 137 to 148 KB gzip, all JavaScript 282 to 306 KB) and keeps 1–2% headroom. Before the next raise, two parts could load later, neither for free: the note builder (6.7 KB less at first load, 2 KB more offline, and Copy waits for a second file) and the Encounter worksheets (up to 6.8 KB, but the identifier check before Copy reads them).
+- **Latency limits (engineering-19):** the browser smoke test allows 40–46 s per run and 15–22 s per section; measured times were under 8 s and 4 s. The `live/*` limits are never read, and the advisory step in `live-smoke.yml` repeats the step before it. Proposed: 20 s and 8 s, and delete the February 2026 latency files.
+- **Outside links:** the new citation and source-link checks have run only against simulated servers, never against the real sites. After the release, start Live Smoke Audit and Currency watch (check: citations) once by hand.
+- **"Now" right after typing:** the line under the field grows when a typed time settles, which moves the Now button. A click that starts before the settle can be lost (measured in Chromium with a stopped clock; with a running clock the click landed every time). Reserving the line's height would remove it.
+- **Real devices:** the recorded checks of install, launch and offline use ran in headless Chromium, not on a phone.
+- **iOS launch images (PWA-05):** 12 sizes exist; several current devices have none.
+- **iOS package:** `Package.swift` pins Capacitor 8.3.1, but `package-lock.json` has 8.6.2. Run `npx cap sync ios` before an iOS build.
+- **Data checksum:** `_meta.checksum` is labeled `sha256:` but holds half of the digest. A fix changes a published format.
+- **npm advisories:** all are in development tooling and the local MCP server. After the December 2026 lock-file update the rest need major upgrades: vitest 5 (with vite), esbuild 0.28, zod 4 (`mcp/`) and `tar`, which waits for a newer `@capacitor/cli`.
+- **Line endings:** there is no `.gitattributes`, so a Windows checkout with `core.autocrlf` fails `check-committed-bundle`.
+- **Unused code (ENG-7, ENG-8):** four scripts (`codemod-v7.mjs`, `crop-assets.mjs`, `lighthouse-pwa.sh`, `review-responsive.mjs`) and the export `TELESTROKE_MAP_LINK` in the locked `src/ProtectedProtocols.jsx` are used nowhere.

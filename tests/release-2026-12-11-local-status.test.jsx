@@ -9,7 +9,8 @@ import { enrollmentLabel, evaluateAll, createInitialScreenerState, LOCAL_STATUS_
 import { eligibilityTables } from '../src/evidence/eligibilityTables.js';
 import { buildTableMarkdown } from '../src/components/EligibilityTables.jsx';
 import { TrialSourceContext } from '../src/components/TrialScreener.jsx';
-import Trials, { UNPROFILED_NOTE } from '../src/Trials.jsx';
+import Trials from '../src/Trials.jsx';
+import { UNPROFILED_NOTE } from '../src/components/LocalStudies.jsx';
 
 const trial = acronym => screenerTrials.find(t => t.acronym === acronym);
 
@@ -46,7 +47,7 @@ describe('local study-team status (2026-12-11)', () => {
 
   it('states the dated local check in the source context and the criteria tables', () => {
     const html = renderToStaticMarkup(<TrialSourceContext trial={trial('INTERCEPT')} />);
-    expect(html).toContain('Local activation: not yet open at the local study-team check of <time dateTime="2026-12-11">2026-12-11</time>.');
+    expect(html).toContain('Local activation: not yet open at the local study-team check of <time dateTime="2026-12-11">December 11, 2026</time>.');
     expect(renderToStaticMarkup(<TrialSourceContext trial={trial('DISCOVERY')} />)).toContain('Local enrollment: closed at the local study-team check of');
     expect(renderToStaticMarkup(<TrialSourceContext trial={trial('STEP')} />)).toContain('Local activation: not confirmed here.');
     const markdown = buildTableMarkdown(eligibilityTables.find(table => table.trials.some(item => item.acronym === 'INTERCEPT')));

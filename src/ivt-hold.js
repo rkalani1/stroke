@@ -9,6 +9,8 @@ import { BENEFIT_ITEM_IDS } from './clinical/safety-items.js';
 // Benefit-tier items (an antiplatelet, an ACE inhibitor, seizure at onset) are recorded, never counted as concerns,
 // so a contradicted one holds nothing and is not named. After a CT hemorrhage finding, an unassessed anticoagulant
 // is named first (7.8.1); `contradicted` still reports a contradiction that holds beside it.
+// An anticoagulant name that only the Encounter knows holds the dose here but not the Protocols card (`cardHeld`). When
+// only the BP or the glucose holds IVT, `correct` names it, and the reason stays the card's own sentence when it holds too.
 export function ivtHold(state, nowMs) {
   const n = state.note;
   if (state.context !== 'acute' || n.diagnosisCategory !== 'ischemic' || state.decisions?.ivt === 'Not recommended') return null;
@@ -17,8 +19,9 @@ export function ivtHold(state, nowMs) {
   if (n.ctHemorrhageStatus === 'uncertain') return { cause: 'ct-uncertain' };
   const read = contradictedAsYes(n, nowMs, state.details), given = n.tnkContraindicationChecklist || {};
   const contradicted = Object.entries(read.tnkContraindicationChecklist || {}).some(([id, value]) => value !== given[id] && !BENEFIT_ITEM_IDS.has(id));
-  const protocol = protocolEncounter(contradicted ? { ...state, note: read } : state, nowMs);
+  const protocol = protocolEncounter(contradicted ? { ...state, note: read } : state, nowMs, true);
   if (!protocol.safetyReviewRequired) return null;
   const cause = !n.lastDOACType && /not yet assessed/i.test(protocol.safetyReviewReason) ? 'anticoagulant' : contradicted ? 'contradicted' : 'review';
-  return { cause, contradicted, reason: protocol.safetyReviewReason };
+  const card = protocolEncounter(state, nowMs), [, value] = cause === 'review' && /^Correct (BP|glucose) /.exec(protocol.safetyReviewReason) || [];
+  return { cause, contradicted, cardHeld: card.safetyReviewRequired, correct: value?.toLowerCase(), reason: value && card.safetyReviewReason || protocol.safetyReviewReason };
 }

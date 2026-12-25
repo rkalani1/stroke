@@ -4,6 +4,7 @@
 // any change and re-verifies the eligibility text before updating the catalog.
 import fs from 'node:fs';
 const trials = JSON.parse(fs.readFileSync(new URL('../../src/evidence/screenerTrials.json', import.meta.url), 'utf8'));
+const localStudies = JSON.parse(fs.readFileSync(new URL('../../src/evidence/localStudies.json', import.meta.url), 'utf8'));
 const out = process.argv[2] || 'registry-diff.md';
 const rows = [], errors = [];
 for (const trial of trials) {
@@ -21,7 +22,8 @@ for (const trial of trials) {
   await new Promise(resolve => setTimeout(resolve, 400));
 }
 const LOCAL_TEXT = { pending: 'not yet open locally', not_enrolling: 'not enrolling locally' };
-const local = trials.filter(trial => LOCAL_TEXT[trial.externalMetadata?.localActivationStatus]).map(trial => `- ${trial.acronym}: ${LOCAL_TEXT[trial.externalMetadata.localActivationStatus]} (checked ${trial.externalMetadata.localCheckDate || 'date not recorded'})`);
+const local = [...trials.filter(trial => LOCAL_TEXT[trial.externalMetadata?.localActivationStatus]).map(trial => `- ${trial.acronym}: ${LOCAL_TEXT[trial.externalMetadata.localActivationStatus]} (checked ${trial.externalMetadata.localCheckDate || 'date not recorded'})`),
+  ...localStudies.map(study => `- ${study.name}: ${study.statusLabel}`)];
 const body = [
   `Registry check of ${trials.length} Trials profiles on ${new Date().toISOString().slice(0, 10)}.`, '',
   rows.length ? ['| Study | Registry | Status | Last update posted |', '|---|---|---|---|', ...rows].join('\n') : 'No status or last-update changes.',

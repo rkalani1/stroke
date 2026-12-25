@@ -201,17 +201,13 @@ describe('the copied summary prints only facts the classification shows (TA-F5)'
 });
 
 describe('registry wording restored in to-confirm prompts', () => {
-  // TA-F6 was checked on SISTER's INR prompt until SISTER left the catalog (2026-11-01); MINUTE's
-  // secondary-cause exclusion keeps the same rule: a shared answer leaves the study-specific part open.
-  it('MINUTE keeps its own secondary-cause prompt after the shared question is answered (TA-F6)', () => {
-    // NCT07260916 exclusions 1, 10 and 11: vascular malformation incl. cavernous, hemorrhagic transformation, venous infarct.
-    const residual = 'Confirm no cavernous or other vascular malformation, hemorrhagic transformation of an underlying ischemic infarct, or venous infarct; the shared secondary-cause answer does not cover these MINUTE exclusions';
-    const base = { classification: 'ich', onsetVal: 3, age: 60, nihss: 8, gcs: 13, preMrs: 0, ichVolume: 25, ichLocation: 'bg' };
-    const answered = toConfirm(evaluate('MINUTE', { ...base, exclusions: { exSecondaryIch: false } }));
-    expect(answered).toContain(residual);
-    const unknown = toConfirm(evaluate('MINUTE', base));
-    expect(unknown).not.toContain(residual);
-    expect(unknown).toContain('Confirm no suspected secondary cause (vascular malformation incl. cavernous malformation/AVM, aneurysm, neoplasm, hemorrhagic transformation of an infarct, venous infarct)');
+  it('the secondary-cause question names every cause MINUTE lists, and only MINUTE asks it (TA-F6)', () => {
+    // NCT07260916 exclusion 1: "vascular malformation (cavernous malformation, arteriovenous malformation, etc.), aneurysm,
+    // neoplasm, hemorrhagic transformation of an underlying ischemic infarct; or venous infarct".
+    const item = EXCLUSION_ITEMS.find(i => i.id === 'exSecondaryIch');
+    expect(item.trials).toEqual(['MINUTE']);
+    const unknown = toConfirm(evaluate('MINUTE', { classification: 'ich' })).find(line => line.startsWith('Confirm no suspected secondary cause'));
+    for (const text of [item.label, unknown]) for (const cause of [/cavernous malformation/, /AVM/, /aneurysm/, /neoplasm/, /hemorrhagic transformation of an infarct/, /venous infarct/]) expect(text).toMatch(cause);
   });
 
   it('the ICA chip alone is not an intracranial ICA/M1 match (TA-F7)', () => {
@@ -237,16 +233,12 @@ describe('registry wording restored in to-confirm prompts', () => {
     expect(c).toMatch(/365 days/);
   });
 
-  it('MINUTE keeps its uncovered secondary causes open after the shared answer is Absent (TA-F10)', () => {
-    // NCT07260916 exclusion 1: "... vascular malformation (cavernous malformation, arteriovenous malformation, etc.),
-    // aneurysm, neoplasm, hemorrhagic transformation of an underlying ischemic infarct; or venous infarct".
-    // The shared item covers AVM, aneurysm, tumor, SAH, trauma, coagulopathy only.
+  it('MINUTE does not ask about its secondary causes again once they are recorded as Absent (TA-F10)', () => {
     const facts = { classification: 'ich', age: 60, onsetVal: 3, onsetUnit: 'hours', nihss: 10, gcs: 13, preMrs: 0, ichVolume: 30, ichLocation: 'bg' };
     const absent = evaluate('MINUTE', { ...facts, exclusions: { exSecondaryIch: false, exMidbrain: false, exDoacLmwhAtOnset: false, exPregnancy: false } });
     expect(absent.status).toBe('pending');
     const lines = toConfirm(absent);
-    expect(lines.filter(l => /venous infarct/.test(l))).toHaveLength(1);
-    expect(lines.some(l => /cavernous/.test(l) && /hemorrhagic transformation of an underlying ischemic infarct/.test(l))).toBe(true);
+    expect(lines.filter(l => /secondary|cavernous|hemorrhagic transformation|venous infarct/.test(l))).toEqual([]);
     const present = evaluate('MINUTE', { ...facts, exclusions: { exSecondaryIch: true } });
     expect(present.status).toBe('excluded');
     expect(toConfirm(present).some(l => /venous infarct/.test(l))).toBe(false);
@@ -259,10 +251,10 @@ describe('registry wording restored in to-confirm prompts', () => {
     expect(evaluate('TESTED', { classification: 'ischemic', vessel: 'ica_m1' }).matchedCriteria).toContain('Vessel is intracranial ICA/M1');
   });
 
-  it('SATURN prompts its registry secondary causes and reads its own answer, not the shared one (TO-9, r3 2026-10-22)', () => {
+  it('SATURN prompts its registry secondary causes and has its own question (TO-9, r3 2026-10-22)', () => {
     // NCT03936361 exclusion 1: "... vascular abnormality or tumor, trauma, venous infarction, or hemorrhagic transformation of an ischemic infarct."
-    // Since r3-trials SATURN has its own refiner item (exSaturnSecondaryCause): the shared item adds SAH and coagulopathy,
-    // which this list does not name, so the shared answer no longer decides SATURN.
+    // SATURN has its own refiner item (exSaturnSecondaryCause). MINUTE's item (exSecondaryIch) has named no SAH or coagulopathy
+    // since 7.15.2, only causes on this list, so a cause recorded there rules SATURN out as well (2026-12-25).
     const un = toConfirm(evaluate('SATURN', { classification: 'ich' })).join(' ');
     for (const re of [/vascular abnormality/, /tumor/, /trauma/, /venous infarction/, /hemorrhagic transformation of an ischemic infarct/]) expect(un).toMatch(re);
     expect(trial('SATURN').eligibility.exclusions.find(e => e.field === 'exSaturnSecondaryCause').pendingLabel).not.toMatch(/\bSAH\b/);
@@ -271,7 +263,7 @@ describe('registry wording restored in to-confirm prompts', () => {
     expect(toConfirm(absent).some(l => /venous infarction/.test(l))).toBe(false);
     const present = evaluate('SATURN', { classification: 'ich', exclusions: { exSaturnSecondaryCause: true } });
     expect(present.status).toBe('excluded');
-    expect(evaluate('SATURN', { classification: 'ich', exclusions: { exSecondaryIch: true } }).status).toBe('pending');
+    expect(evaluate('SATURN', { classification: 'ich', exclusions: { exSecondaryIch: true } }).status).toBe('excluded');
   });
 
   it('SCOUTS-3 asks about the consent-giver language, never the patient language (TO-10)', () => {
@@ -341,9 +333,9 @@ describe('CLARITY follows the 2026-10-15 registry version (TO-1)', () => {
     expect(t.exactExclusionCriteria[0]).toBe('Atrial fibrillation, mechanical heart valve, or left ventricular assist device');
     expect(t.exactExclusionCriteria).toContain('Modified Rankin Scale 5');
     expect(evaluate('CLARITY', base).pendingCriteria).toContain('Confirm single or dual antithrombotic therapy with aspirin, clopidogrel and/or ticagrelor per guidelines');
-    // Re-read 2026-12-10 (last update posted 2026-11-18): inclusion 4 and exclusion 1 still read as stored.
+    // Re-read 2026-12-25 (last update posted 2026-11-18): inclusion 4 and exclusion 1 still read as stored.
     expect(t.externalMetadata.registryLastUpdatePosted).toBe('2026-11-18');
-    expect(t.sourceGaps.find(g => g.startsWith('CT.gov eligibility'))).toMatch(/^CT\.gov eligibility \(re-read 2026-12-10; last update posted 2026-11-18; criteria still match the stored wording\)/);
+    expect(t.sourceGaps.find(g => g.startsWith('CT.gov eligibility'))).toMatch(/^CT\.gov eligibility \(re-read 2026-12-25; last update posted 2026-11-18; criteria still match the stored wording\)/);
   });
   it('labels the heart-failure and ICH exclusions as the registry does', () => {
     expect(EXCLUSION_ITEMS.find(i => i.id === 'exCongestiveHeartFailure').label).not.toMatch(/moderate|severe/i);
@@ -395,8 +387,9 @@ describe('registry check dates are truthful per profile (TO-2, TO-3, TO-4)', () 
     // SISTER and FASTEST-2 were removed from the catalog on 2026-11-01. Repeated on 2026-12-10 (full records read):
     // CLARITY (2026-11-18), TESTED (2026-11-30) and TELE-REHAB-2 (2026-12-09) were updated; CAPTIVA and CAPPRICORN-1 were removed.
     // 7.14.0 (full records read 2026-12-10): eleven reference profiles added with their recorded last-update dates.
-    const expected = { STEP: '2025-12-04', PICASSO: '2026-10-02', TESTED: '2026-11-30', MINUTE: '2026-09-15', CLARITY: '2026-11-18', INTERCEPT: '2026-08-19', ASPIRE: '2026-05-08', SATURN: '2026-04-21', 'SCOUTS-3': '2026-08-13', VERIFY: '2026-08-20', 'MR-PICS': '2026-04-13', 'TELE-REHAB-2': '2026-12-09', DISCOVERY: '2026-09-14',
-      'ESTER-DOAC': '2026-06-02', EVEREST: '2026-05-22', 'Autologous mitochondria': '2026-12-02', ORION: '2026-09-21', ReMEDy2: '2026-11-24', 'BLOCK-SAH': '2026-11-30', HARNESS: '2026-11-04', 'REACT-AF': '2026-11-03', 'ROXI-INCLINE': '2026-11-17', STAR: '2025-12-24', 'CADASIL cohort': '2026-01-15' };
+    // Repeated on 2026-12-25 (full records read): STEP, MINUTE, INTERCEPT, ReMEDy2 and ROXI-INCLINE were updated; the other 19 dates matched.
+    const expected = { STEP: '2026-12-15', PICASSO: '2026-10-02', TESTED: '2026-11-30', MINUTE: '2026-12-15', CLARITY: '2026-11-18', INTERCEPT: '2026-12-22', ASPIRE: '2026-05-08', SATURN: '2026-04-21', 'SCOUTS-3': '2026-08-13', VERIFY: '2026-08-20', 'MR-PICS': '2026-04-13', 'TELE-REHAB-2': '2026-12-09', DISCOVERY: '2026-09-14',
+      'ESTER-DOAC': '2026-06-02', EVEREST: '2026-05-22', 'Autologous mitochondria': '2026-12-02', ORION: '2026-09-21', ReMEDy2: '2026-12-16', 'BLOCK-SAH': '2026-11-30', HARNESS: '2026-11-04', 'REACT-AF': '2026-11-03', 'ROXI-INCLINE': '2026-12-14', STAR: '2025-12-24', 'CADASIL cohort': '2026-01-15' };
     expect(screenerTrials.map(t => t.acronym).sort()).toEqual(Object.keys(expected).sort());
     for (const t of screenerTrials) {
       const m = t.externalMetadata;

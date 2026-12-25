@@ -122,10 +122,10 @@ describe('search and screen messages', () => {
     const base = { timeFromLKWh: 10, nihss: 10, age: 70 };
     expect(evaluateDEFUSE3({ ...base, coreMl: 20, penumbraMl: 35.9 }).reason).toContain('Mismatch ratio 1.7 < 1.8');
     expect(evaluateDEFUSE3({ ...base, coreMl: 10, penumbraMl: 24.96 }).reason).toContain('Mismatch volume 14.9 mL < 15');
-    expect(evaluateDEFUSE3({ ...base, coreMl: 10, penumbraMl: 50, timeFromLKWh: 16.005 }).reason).toContain('LKW 16:01');
-    expect(evaluateDEFUSE3({ ...base, coreMl: 10, penumbraMl: 50, timeFromLKWh: 5.999 }).reason).toContain('LKW 5:59');
-    expect(evaluateDAWN({ age: 70, nihss: 10, coreMl: 10, timeFromLKWh: 24.005 }).reason).toContain('LKW 24:01');
-    expect(evaluateDEFUSE3({ ...base, coreMl: 10, penumbraMl: 50, timeFromLKWh: 16.1 }).reason).toContain('LKW 16:06');
+    expect(evaluateDEFUSE3({ ...base, coreMl: 10, penumbraMl: 50, timeFromLKWh: 16.005 }).reason).toContain('LKW 16 h 01 min ago');
+    expect(evaluateDEFUSE3({ ...base, coreMl: 10, penumbraMl: 50, timeFromLKWh: 5.999 }).reason).toContain('LKW 5 h 59 min ago');
+    expect(evaluateDAWN({ age: 70, nihss: 10, coreMl: 10, timeFromLKWh: 24.005 }).reason).toContain('LKW 24 h 01 min ago');
+    expect(evaluateDEFUSE3({ ...base, coreMl: 10, penumbraMl: 50, timeFromLKWh: 16.1 }).reason).toContain('LKW 16 h 06 min ago');
   });
   it('meets the inclusive DEFUSE-3 thresholds despite binary float noise', () => {
     const base = { timeFromLKWh: 10, nihss: 10, age: 70 };

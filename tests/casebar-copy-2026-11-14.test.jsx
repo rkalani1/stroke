@@ -6,8 +6,9 @@
 //  ais-2026-76 (COR 2a) "who undergo EVT": "at or below 180/105 mmHg during and for 24 hours after the procedure".
 //  ais-2026-70 (COR 2b) / -71 (COR 3: No Benefit) no IVT or EVT: below 220/120 starting treatment "is not effective";
 //  at or above 220/120 "the benefit ... is uncertain".
-// ICH 2022: ich-2022-22 "within 2 hours of ICH onset and reaching the target within 1 hour"; ich-2022-23 "target of 140
-// mm Hg (maintaining 130-150 mm Hg range)"; ich-2022-25 "<130 mm Hg is potentially harmful". Synthetic data only.
+// ICH: AHA/ASA 2026 ICH guideline section 4.1 (doi 10.1161/STR.0000000000000541, from the AHA slide sets): SBP 140–220 to
+// 130–140 within 30–60 min of starting treatment (COR 1), slower above 220 (COR 2a). Every ICH boundary is in
+// tests/ich-2026-live-prompts-2026-12-25.test.jsx. Synthetic data only.
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
@@ -91,9 +92,9 @@ describe('case bar BP flag by phase (logic-casebar-bp-phase)', () => {
     expect(flag(state, '220/100')).toBe(NO_REPERFUSION);
     expect(flag(state, '200/120')).toBe(NO_REPERFUSION);
   });
-  it('leaves the ICH and SAH rules unchanged apart from the ICH wording, and ignores EVT fields outside acute ischemic stroke', () => {
-    expect(flag(make({ note: { diagnosisCategory: 'ich' } }), '170/90')).toBe('ICH: SBP 150–220 → target 140 (keep 130–150); start within 2 h of onset and reach target within 1 h; avoid <130');
-    expect(flag(make({ note: { diagnosisCategory: 'ich' } }), '240/120')).toMatch(/^ICH: SBP ≥220 is outside the 2022 150–220 range/);
+  it('gives acute ICH its own rule and SAH none, and ignores EVT fields outside acute ischemic stroke', () => {
+    expect(flag(make({ note: { diagnosisCategory: 'ich' } }), '170/90')).toBe('ICH: SBP 140–220 → target 130–140 within 30–60 min of starting treatment (AHA/ASA 2026, COR 1), or over more than 1 h with CKD; stop lowering at 130. The example protocol still shows the 2022 range (SBP 150–220: keep 130–150)');
+    expect(flag(make({ note: { diagnosisCategory: 'ich' } }), '240/120')).toMatch(/^ICH: SBP >220 → lower more slowly: titrate to 130–140, or keep the first drop <30%, to about 160–180 \(AHA\/ASA 2026, COR 2a/);
     expect(flag(make({ note: { diagnosisCategory: 'ich' } }), '140/95')).toBeNull();
     expect(flag(make({ note: { diagnosisCategory: 'sah' }, actions: { punctureTime: '2026-11-14T11:00' } }), '200/110')).toBeNull();
     expect(flag(make({ context: 'follow-up', note: { diagnosisCategory: 'ischemic' }, actions: { punctureTime: '2026-11-14T11:00' } }), '200/110')).toBeNull();

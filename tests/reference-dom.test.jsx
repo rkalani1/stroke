@@ -35,7 +35,7 @@ async function pageWith(options={}) {
 describe('curated reference integrity and interaction',()=>{
   it('rejects incompatible and malformed records before rendering',()=>{
     expect(validReferenceData(envelope,'test')).toBe(true);
-    for(const mutate of [e=>e._meta.appVersion='old',e=>e.data.topics[0].consider=null,e=>e.data.studies[0].relatedTopic='missing',e=>e.data.topics[0].related=[{label:'bad',href:'javascript:alert(1)'}],e=>e.data.topics[0].keywords=null,e=>e.data.topics.push(e.data.topics[0]),e=>e.data.studies[0].id=e.data.topics[0].id,e=>e.data.calculators[0].fields=null,e=>e.data.calculators[0].shared=['missing'],e=>e.data.topics[0].category='',e=>e.data.calculators.find(d=>d.fields.some(f=>f.type==='number')).fields.find(f=>f.type==='number').options={bad:'object'} ]){const next=structuredClone(envelope);mutate(next);expect(validReferenceData(next,'test')).toBe(false);}
+    for(const mutate of [e=>e._meta.appVersion='old',e=>e.data.topics[0].consider=null,e=>e.data.studies[0].relatedTopic='missing',e=>e.data.topics[0].related=[{label:'bad',href:'javascript:alert(1)'}],e=>e.data.topics[0].keywords=null,e=>e.data.topics.push(e.data.topics[0]),e=>e.data.studies[0].id=e.data.topics[0].id,e=>e.data.calculators[0].fields=null,e=>e.data.calculators[0].shared=['missing'],e=>e.data.topics[0].category='',e=>e.data.studies[0].later='',e=>e.data.studies[0].later=['At 1 year'],e=>e.data.calculators.find(d=>d.fields.some(f=>f.type==='number')).fields.find(f=>f.type==='number').options={bad:'object'} ]){const next=structuredClone(envelope);mutate(next);expect(validReferenceData(next,'test')).toBe(false);}
     const unrelated=structuredClone(envelope);unrelated.data.studies[0].relatedTopic='';expect(validReferenceData(unrelated,'test')).toBe(true);
     expect(searchReference(data.topics,'PFO','clinic').some(r=>r.id==='pfo')).toBe(true);
     expect(searchReference(data.studies,'ICH','on-call').length).toBeGreaterThan(0);
@@ -78,7 +78,17 @@ describe('curated reference integrity and interaction',()=>{
       const rendered=await page.locator('[data-reference-id] [data-reference-id]').evaluateAll(cards=>cards.map(card=>({id:card.dataset.referenceId,parent:card.parentElement.closest('[data-reference-id]').dataset.referenceId,text:card.innerText,provenance:card.querySelector(':scope > .reference-body > .reference-sources .reference-provenance').textContent,sourcesOpen:card.querySelector(':scope > .reference-body > .reference-sources').open,links:[...card.querySelectorAll('a')].map(a=>a.href)})));
       expect(rendered).toHaveLength(data.studies.length);
       // Sources stay collapsed; provenance remains in the DOM behind its own disclosure.
-      for(const study of data.studies){const card=rendered.find(record=>record.id===study.id);expect(card.parent).toBe(study.relatedTopic);expect(card.sourcesOpen).toBe(false);expect(card.text).toContain(study.headline);for(const field of ['question','population','comparison','result','limits'])expect(card.text).toContain(study[field]);for(const source of study.sources){expect(card.links).toContain(source.url);expect(card.provenance).toContain(source.access);}}
+      for(const study of data.studies){const card=rendered.find(record=>record.id===study.id);expect(card.parent).toBe(study.relatedTopic);expect(card.sourcesOpen).toBe(false);expect(card.text).toContain(study.headline);for(const field of ['question','population','comparison','result','later','limits'])if(field!=='later'||study.later)expect(card.text).toContain(study[field]);for(const source of study.sources){expect(card.links).toContain(source.url);expect(card.provenance).toContain(source.access);}}
+    }finally{await page.close();}
+  });
+  it('puts later data directly after the result, on the card and in the copied text, only when a study has it',async()=>{
+    const followed=data.studies.find(study=>study.id==='sammpris'),primary=data.studies.find(study=>study.id==='elan');
+    expect(referenceText(followed)).toContain(`Result: ${followed.result}\n\nLater data: ${followed.later}\n\nLimits: ${followed.limits}`);
+    expect(primary.later).toBeUndefined();expect(referenceText(primary)).not.toContain('Later data');
+    const page=await pageWith();try{
+      const rows=async id=>{await page.evaluate(focusId=>window.renderReference({focusId}),id);const list=page.locator(`[data-reference-id="${id}"] dl`);await list.waitFor();return list.locator('> div').evaluateAll(items=>items.map(item=>[item.querySelector('dt').textContent,item.querySelector('dd').textContent]));};
+      expect(await rows('sammpris')).toEqual([['Question',followed.question],['Population',followed.population],['Comparison',followed.comparison],['Result',followed.result],['Later data',followed.later]]);
+      expect((await rows('elan')).map(([label])=>label)).toEqual(['Question','Population','Comparison','Result']);
     }finally{await page.close();}
   });
   it('surfaces matching study links before topics, respects filters and prioritizes named studies',async()=>{
@@ -98,8 +108,8 @@ describe('curated reference integrity and interaction',()=>{
       expect(await matches.count()).toBe(0);
       expect(await page.getByLabel('Find a clinical question').evaluate(input=>document.activeElement===input)).toBe(true);
       await page.getByLabel('Find a clinical question').fill('ELAN');
-      // 2: af-timing plus thunderclap-sah-evaluation, whose 2026-10-31 audit line says "Ireland" (4+ letter terms match inside words).
-      expect(await page.getByRole('status').innerText()).toBe('2 topics found.');
+      // af-timing only: a four-letter term matches at word starts, so "Ireland" in thunderclap-sah-evaluation is not ELAN.
+      expect(await page.getByRole('status').innerText()).toBe('1 topic found.');
       expect(await matches.getByRole('link').first().getAttribute('href')).toBe('#/evidence/elan');
       expect(await matches.getByRole('link').count()).toBe(2);
       await page.evaluate(()=>window.renderReference({focusId:'elan'}));
@@ -177,11 +187,12 @@ describe('curated reference integrity and interaction',()=>{
       const card=page.locator('[data-reference-id="acute-bp"]');await card.locator(':scope > summary').click();
       const body=card.locator(':scope > .reference-body');
       const order=await body.evaluate(node=>[...node.children].map(child=>child.className||child.tagName));
-      // 7.13.0: a summary of three or more sentences is a list (reference-summary reference-summary-list), and the
-      // bedside questions sit in their own headed section (reference-consider) before the study summaries.
+      // The key points hold the summary; the bedside questions sit in their own headed section (reference-consider)
+      // before the study summaries.
       const at=name=>order.findIndex(entry=>String(entry).split(' ').includes(name));
-      expect(at('reference-summary')).toBeGreaterThan(-1);
-      expect(at('reference-summary')).toBeLessThan(at('reference-recs'));
+      expect(at('reference-glance')).toBeGreaterThan(at('reference-jumps'));
+      expect(at('reference-points')).toBeGreaterThan(at('reference-glance'));
+      expect(at('reference-points')).toBeLessThan(at('reference-recs'));
       expect(at('reference-recs')).toBeLessThan(at('reference-consider'));
       // 7.14.0: the study summaries section is classed reference-studies (an in-card jump target).
       expect(at('reference-consider')).toBeLessThan(at('reference-studies'));
@@ -193,7 +204,7 @@ describe('curated reference integrity and interaction',()=>{
       expect(chips).toContainEqual(['COR 3: Harm','reference-chip cor-3']);
       expect(chips).toContainEqual(['COR 1','reference-chip cor-1']);
       expect(chips).toContainEqual(['COR 2a','reference-chip cor-2a']);
-      expect(await body.locator('.reference-recs').innerText()).toContain('ais-2026-77 · p. 35');
+      expect(await body.locator('.reference-recs').innerText()).toContain('AHA/ASA AIS 2026\u00a0· p. 35');
       const sources=body.locator(':scope > .reference-sources');
       expect(await sources.evaluate(node=>node.open)).toBe(false);
       expect(await sources.locator(':scope > summary').innerText()).toBe(`Sources (${topic.sources.length})`);
@@ -227,19 +238,19 @@ describe('summary rendering threshold and 7.14.0 reading aids', () => {
       await page.evaluate(() => window.renderReference({ focusId: 'pfo' }));
       const body = page.locator('[data-reference-id="pfo"] > .reference-body');
       await body.waitFor();
-      expect(await body.locator(':scope > p.reference-summary').count()).toBe(1);
-      expect(await body.locator(':scope > p.reference-summary').textContent()).toBe(two);
-      expect(await body.locator(':scope > ul.reference-summary-list').count()).toBe(0);
+      expect(await body.locator('.reference-points > p.reference-summary').count()).toBe(1);
+      expect(await body.locator('.reference-points > p.reference-summary').textContent()).toBe(two);
+      expect(await body.locator('.reference-points > ul.reference-summary-list').count()).toBe(0);
     } finally { await page.close(); }
   });
   it('turns a three-sentence summary into a list of the three sentences, verbatim', async () => {
     const page = await withSummaries();
     try {
       await page.evaluate(() => window.renderReference({ focusId: 'carotid' }));
-      const list = page.locator('[data-reference-id="carotid"] > .reference-body > ul.reference-summary-list');
+      const list = page.locator('[data-reference-id="carotid"] .reference-points > ul.reference-summary-list');
       await list.waitFor();
       expect(await list.locator(':scope > li').allTextContents()).toEqual(['Alpha holds a number, 4.6%.', 'Beta cites a trial (TRIAL-1).', 'Gamma closes with a caveat.']);
-      expect(await page.locator('[data-reference-id="carotid"] > .reference-body > p.reference-summary').count()).toBe(0);
+      expect(await page.locator('[data-reference-id="carotid"] .reference-points > p.reference-summary').count()).toBe(0);
     } finally { await page.close(); }
   });
   it('jumps within a long topic, dates its sources and lists recent changes', async () => {
@@ -249,9 +260,13 @@ describe('summary rendering threshold and 7.14.0 reading aids', () => {
       const body = page.locator('[data-reference-id="ich-management"] > .reference-body');
       await body.waitFor();
       const jumps = body.locator(':scope > nav.reference-jumps button');
-      expect(await jumps.allTextContents()).toEqual(['Recommendations', 'At the bedside', 'Study summaries']);
-      await jumps.filter({ hasText: 'At the bedside' }).click();
+      expect(await jumps.allTextContents()).toEqual(['Summary', 'Guidelines', 'Bedside', 'Studies', 'Sources']);
+      await jumps.filter({ hasText: 'Bedside' }).click();
       expect(await page.evaluate(() => document.activeElement?.textContent)).toBe('At the bedside');
+      await jumps.filter({ hasText: 'Sources' }).click();
+      expect(await body.locator(':scope > .reference-sources').evaluate(node => [node.open, node.querySelector('summary') === document.activeElement])).toEqual([true, true]);
+      await jumps.filter({ hasText: 'Summary' }).click();
+      expect(await page.evaluate(() => document.activeElement?.matches('[data-reference-id="ich-management"] > summary'))).toBe(true);
       const topic = data.topics.find(record => record.id === 'ich-management');
       expect(await body.locator('.reference-checked').textContent()).toBe(`Sources checked through ${topic.sources.map(source => source.checkedAt).sort().at(-1)}`);
       const changes = page.locator('details.reference-changes');

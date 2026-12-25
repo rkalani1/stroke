@@ -63,12 +63,6 @@ jobs:
           set -o pipefail
           npm run validate:qa-latency-profiles 2>&1 | tee output/diagnostics/qa-latency-profile-validation.log
 
-      - name: Validate citation URL health
-        run: npm run validate:citations:links
-
-      - name: Validate citation identifier endpoints
-        run: npm run validate:citations:ids
-
       - name: Run hard structural QA validators
         run: |
           mkdir -p output/diagnostics
@@ -115,6 +109,20 @@ jobs:
             --enforce-latency-thresholds \
             2>&1 | tee output/diagnostics/qa-latency-threshold-advisory.log
 
+      # Other people's hosts come last, so they cannot skip the checks of this site
+      # above. The script retries and reports an outage as a warning. A broken link,
+      # a wrong identifier or a run that checked too little still fails the job and
+      # opens the alert below. The script stops itself after 3 minutes.
+      - name: Validate citation URL health
+        if: ${{ !cancelled() }}
+        timeout-minutes: 5
+        run: npm run validate:citations:links
+
+      - name: Validate citation identifier endpoints
+        if: ${{ !cancelled() }}
+        timeout-minutes: 5
+        run: npm run validate:citations:ids
+
       - name: Open or update failure alert issue
         if: failure()
         uses: actions/github-script@v8
@@ -134,7 +142,7 @@ jobs:
               `- Event: ${context.eventName}`,
               '',
               'Please review workflow logs and uploaded smoke artifacts.'
-            ].join('\\n');
+            ].join('\n');
 
             try {
               await github.rest.issues.getLabel({ owner, repo, name: label });
@@ -161,7 +169,7 @@ jobs:
                 owner,
                 repo,
                 issue_number: openAlerts[0].number,
-                body: `Another live smoke failure detected.\\n\\n${failureBody}`
+                body: `Another live smoke failure detected.\n\n${failureBody}`
               });
             } else {
               await github.rest.issues.create({

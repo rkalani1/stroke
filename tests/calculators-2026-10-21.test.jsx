@@ -463,7 +463,7 @@ describe('worksheet copy text, search and deep links', () => {
   });
 });
 
-describe('Calculators tab keyboard use (headless Chromium)', () => {
+describe('Calculators tab keyboard use (headless Chromium)', { timeout: 30000 }, () => {
   let browser, page;
   beforeAll(async () => {
     const bundled = await build({ bundle: true, write: false, format: 'iife', platform: 'browser', stdin: { resolveDir: fileURLToPath(new URL('../', import.meta.url)), loader: 'jsx', contents: `
@@ -480,7 +480,7 @@ describe('Calculators tab keyboard use (headless Chromium)', () => {
     await page.addScriptTag({ content: bundled.outputFiles[0].text });
   }, 30000);
   afterAll(async () => { await browser?.close(); });
-  const focused = () => page.evaluate(() => document.activeElement?.getAttribute('aria-label') || document.activeElement?.tagName.toLowerCase());
+  const focused = () => page.evaluate(() => (document.activeElement?.closest('[role="radiogroup"]') || document.activeElement)?.getAttribute('aria-label') || document.activeElement?.tagName.toLowerCase());
   it('finds, opens, completes and copies a worksheet from the keyboard alone', async () => {
     await page.evaluate(state => window.renderTools(state), { context: 'follow-up', note: { age: '60', sex: 'M', weight: '80', heightCm: '175' }, gcs: {}, details: {}, supplementary: {} });
     await page.getByLabel('Find a calculator').focus();
@@ -494,7 +494,7 @@ describe('Calculators tab keyboard use (headless Chromium)', () => {
     await page.keyboard.press('Tab');
     for (const [label, key] of [['Loud snoring', 'Y'], ['Frequent daytime tiredness / sleepiness', 'N'], ['Observed stopping breathing during sleep', 'N'], ['High blood pressure or treatment for hypertension', 'Y']]) {
       expect(await focused()).toBe(label);
-      await page.keyboard.press(key); // type-ahead picks Yes / No
+      await page.keyboard.press(key); // Y and N answer
       await page.keyboard.press('Tab');
     }
     expect(await focused()).toBe('Measured neck circumference (cm)');

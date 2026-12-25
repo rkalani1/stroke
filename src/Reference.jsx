@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { CARE_SETTINGS, searchReference, referenceText, recommendationLabels, recommendationGroups, bottomLine, summarySentences, sectionId } from './reference-search.js';
+import { CARE_SETTINGS, searchReference, namesStudy, namesTopic, alternativeQueries, referenceText, unbroken, displaySource, recommendationLabels, recommendationGroups, bottomLine, summarySentences, sectionId } from './reference-search.js';
 import { useReferenceData } from './reference-resource.js';
 
 function useWideReadingPane() {
@@ -25,8 +25,9 @@ export default function Reference({ version, focusId, active = true }) {
   const wide = useWideReadingPane();
   const [focusRequest, requestFocus] = useState(0);
   const [copy, setCopy] = useState(null), epoch = useRef(0), fallback = useRef(null), container = useRef(null), searchInput = useRef(null), resultTargets = useRef(new Set());
+  const currentEntry = () => container.current?.querySelector('.reading-index [aria-current="true"]');
   const clearCopy = () => { epoch.current++; setCopy(null); };
-  const changeFilters = () => { clearCopy(); resultTargets.current.clear(); };
+  const changeFilters = () => { clearCopy(); resultTargets.current.clear(); setPickedId(null); };
   useEffect(() => () => { epoch.current++; }, []);
   useEffect(() => { clearCopy(); }, [active, focusId, focusRequest]);
   useLayoutEffect(() => {
@@ -41,10 +42,15 @@ export default function Reference({ version, focusId, active = true }) {
       target?.scrollIntoView({ block: 'start' }); target?.querySelector('summary')?.focus({ preventScroll: true });
       // The wide index also shows where the link landed, however far down its list that is (by now the index
       // is stuck, so only the index scrolls).
-      container.current?.querySelector('.reading-index [aria-current="true"]')?.scrollIntoView({ block: 'nearest' });
+      currentEntry()?.scrollIntoView({ block: 'nearest' });
     });
     return () => cancelAnimationFrame(frame);
   }, [focusId, active, data, focusRequest]);
+  // After a filter change the wide index shows the open topic again; only the index scrolls, never the page.
+  useLayoutEffect(() => {
+    const entry = currentEntry(), index = entry?.closest('.reading-index');
+    if (entry) index.scrollTop = entry.offsetTop - index.clientHeight / 3;
+  }, [query, setting, category, wide]);
   useEffect(() => { if (copy?.failed) { fallback.current?.focus(); fallback.current?.select(); } }, [copy]);
   const copyRecord = async record => {
     const request = ++epoch.current, text = referenceText(record); setCopy(null);
@@ -54,29 +60,38 @@ export default function Reference({ version, focusId, active = true }) {
   if (failed) return <section className="reference-surface retirement-message" role="alert"><h1>Evidence unavailable</h1><p>The reference download failed or is out of date, and this browser has no offline copy of this version. If offline, reconnect, then retry; Encounter entries stay in this session.</p><button className="workspace-secondary-action" onClick={retry}>Retry reference download</button></section>;
   if (!data) return <p role="status">Loading evidence…</p>;
   const categories = [...new Set(data.topics.map(record => record.category))];
+  const searching = Boolean(query.trim()), filtered = searching || setting !== 'all' || category !== 'all';
   const matchingStudies = searchReference(data.studies, query, setting);
-  const matchingTopics = new Set([...searchReference(data.topics, query, setting).map(record => record.id), ...matchingStudies.map(record => record.relatedTopic)]);
-  const results = data.topics.filter(record => matchingTopics.has(record.id) && (category === 'all' || record.category === category));
-  const groups = categories.map(name => [name, results.filter(record => record.category === name)]).filter(([, entries]) => entries.length);
+  // A study's own name as the query is answered by that study, so it and its topic lead.
+  const named = searching ? matchingStudies.find(record => namesStudy(record, query)) : undefined;
+  const matching = [...new Set([named?.relatedTopic, ...searchReference(data.topics, query, setting).map(record => record.id), ...matchingStudies.map(record => record.relatedTopic)])];
+  const results = data.topics.filter(record => matching.includes(record.id) && (category === 'all' || record.category === category));
+  // Browsing keeps the library's order by section; a search lists its best match first.
+  if (searching) results.sort((a, b) => matching.indexOf(a.id) - matching.indexOf(b.id));
+  const groups = (!searching ? categories.map(name => [name, results.filter(record => record.category === name)]) : named || !results.length || !namesTopic(results[0], query) ? [['Topics', results]] : [['Best match', results.slice(0, 1)], ['Other topics', results.slice(1)]]).filter(([, entries]) => entries.length);
   const ungrouped = category === 'all' ? matchingStudies.filter(record => !record.relatedTopic) : [];
-  const studyResults = query.trim() ? matchingStudies.filter(record => category === 'all' || results.some(topic => topic.id === record.relatedTopic)) : [];
+  const studyResults = searching ? matchingStudies.filter(record => category === 'all' || results.some(topic => topic.id === record.relatedTopic)) : [];
   if (ungrouped.length) groups.push(['Other study summaries', ungrouped]);
   const flatTopics = groups.flatMap(([, entries]) => entries);
   const focusTopicId = !focusId ? null : data.topics.some(record => record.id === focusId) ? focusId : data.studies.find(record => record.id === focusId)?.relatedTopic || null;
-  const chosen = flatTopics.find(record => record.id === (pickedId || focusTopicId)) || flatTopics[0] || null;
-  const widePane = wide && !query.trim() && setting === 'all' && category === 'all' && flatTopics.length > 0;
-  // Three or more sentences read as a list of verbatim sentences; shorter summaries stay a paragraph.
+  // The wide pane shows the picked topic, else the linked one (during a search only a followed result), else the first.
+  const wantedId = pickedId || (!searching || resultTargets.current.has(focusId) ? focusTopicId : null);
+  const chosen = flatTopics.find(record => record.id === wantedId) || flatTopics[0] || null;
+  const widePane = wide && flatTopics.length > 0;
+  // In the pane a topic title follows the h1; in the list it follows its section's h2. Its own sections nest under it.
+  const sectionLevel = widePane ? 3 : 4;
   // Acute topics lead with an at-a-glance table: each row is a number or action taken from the topic's own
   // recommendations or summary, with its grade, so the bedside answer is readable without the prose.
-  const renderGlance = record => record.atAGlance?.length > 0 && <section className="reference-glance" aria-label={`At a glance: ${record.title}`}><h3>At a glance</h3><table><thead><tr><th scope="col">Situation</th><th scope="col">Target or action</th><th scope="col">Source and grade</th></tr></thead><tbody>{record.atAGlance.map(row => <tr key={row.situation}><th scope="row">{row.situation}</th><td>{row.action}</td><td>{row.grade}</td></tr>)}</tbody></table></section>;
-  const renderSummary = text => { const sentences = summarySentences(text); return sentences.length >= 3
+  const renderGlance = record => record.atAGlance?.length > 0 && <section className="reference-glance" aria-label={`At a glance: ${record.title}`}><h3 aria-level={sectionLevel}>At a glance</h3><table><thead><tr><th scope="col">Situation</th><th scope="col">Target or action</th><th scope="col">Source and grade</th></tr></thead><tbody>{record.atAGlance.map(row => <tr key={row.situation}><th scope="row">{unbroken(row.situation)}</th><td>{unbroken(row.action)}</td><td>{displaySource(row.grade)}</td></tr>)}</tbody></table></section>;
+  // Three or more sentences read as a list of verbatim sentences; shorter summaries stay a paragraph.
+  const renderSummary = text => { const sentences = summarySentences(text); return <section className="reference-points"><h3 aria-level={sectionLevel}>Key points</h3>{sentences.length >= 3
     ? <ul className="reference-summary reference-summary-list">{sentences.map((sentence, index) => <li key={index}>{sentence}</li>)}</ul>
-    : <p className="reference-summary">{text}</p>; };
-  const renderRecommendations = (record, { heading } = recommendationGroups(record.recommendations)) => <section className="reference-recs" aria-label={`${heading} for ${record.title}`}><h3 tabIndex={-1}>{heading}</h3><ul>{record.recommendations.map(rec => {
+    : <p className="reference-summary">{text}</p>}</section>; };
+  const renderRecommendations = (record, { heading } = recommendationGroups(record.recommendations)) => <section className="reference-recs" aria-label={`${heading} for ${record.title}`}><h3 aria-level={sectionLevel} tabIndex={-1}>{heading}</h3><ul>{record.recommendations.map(rec => {
     const label = recommendationLabels(rec);
-    return <li key={rec.id}><span className="reference-chips"><span className={`reference-chip ${label.tone}`}>{label.cor}</span>{label.loe && <span className="reference-chip reference-chip-loe">{label.loe}</span>}</span><span className="reference-rec-text">{rec.text}</span><span className="reference-rec-source">{rec.source}</span></li>;
+    return <li key={rec.id}><span className="reference-chips"><span className={`reference-chip ${label.tone}`}>{label.cor}</span>{label.loe && <span className="reference-chip reference-chip-loe">{label.loe}</span>}</span><p className="reference-rec-text">{rec.text}</p><p className="reference-rec-source">{displaySource(rec.source)}</p></li>;
   })}</ul></section>;
-  const renderSources = record => <details className="reference-sources"><summary>Sources ({record.sources.length})</summary><ul>{record.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a> <span>· {source.year} · {source.type}</span></li>)}</ul>
+  const renderSources = record => <details className="reference-sources"><summary>Sources ({record.sources.length})</summary><ul>{record.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a><span>{source.year} · {source.type}</span></li>)}</ul>
     <details className="reference-provenance"><summary>Source provenance</summary><ul>{record.sources.map(source => <li key={source.url}><span>{source.title}</span> — checked {source.checkedAt}. {source.access}</li>)}</ul></details></details>;
   // Keyboard focus centres a collapsed row taller than the space between the case bar and the bottom
   // chrome, which can leave its title under the case bar; such a row starts below the case bar instead.
@@ -84,13 +99,23 @@ export default function Reference({ version, focusId, active = true }) {
     const summary = event.currentTarget, root = getComputedStyle(document.documentElement);
     if (summary.matches(':focus-visible') && summary.offsetHeight > innerHeight - (parseFloat(root.scrollPaddingTop) || 0) - (parseFloat(root.scrollPaddingBottom) || 0)) summary.scrollIntoView({ block: 'start' });
   };
+  // The section and jump rows scroll sideways, and Chrome leaves a focused button that is barely in view where it
+  // is: keyboard focus brings the whole button into view (a click does not, so it never moves under the pointer).
+  const showWhole = event => { if (event.currentTarget.matches(':focus-visible')) event.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' }); };
   const lastChecked = record => record.sources.map(source => source.checkedAt).sort().at(-1);
-  // Long topics get in-card jumps (buttons, not #fragments: the hash is the app's route); each focuses its heading.
+  // Long topics get in-card jumps (buttons, not #fragments: the hash is the app's route) that stay in view while
+  // the topic scrolls; each focuses its target, and Sources opens.
   const renderJumps = (record, relatedStudies) => {
-    const targets = [[record.recommendations?.length > 0, '.reference-recs', 'Recommendations'], [record.consider?.length > 0, '.reference-consider', 'At the bedside'], [relatedStudies.length > 0, '.reference-studies', 'Study summaries']].filter(([present]) => present);
-    if (targets.length < 2 || summarySentences(record.summary).length + (record.recommendations?.length || 0) + relatedStudies.length < 6) return null;
-    return <nav className="reference-jumps" aria-label={`Jump within ${record.title}`}><span>Jump to</span>{targets.map(([, selector, label]) => <button key={label} type="button" onClick={event => { const heading = event.currentTarget.closest('.reference-body')?.querySelector(`${selector} > h3`); heading?.scrollIntoView({ block: 'start' }); heading?.focus({ preventScroll: true }); }}>{label}</button>)}</nav>;
+    const parts = [[record.recommendations?.length > 0, recommendationGroups(record.recommendations).graded ? 'Guidelines' : 'Statements', '.reference-recs > h3'], [record.consider?.length > 0, 'Bedside', '.reference-consider > h3'], [relatedStudies.length > 0, 'Studies', '.reference-studies > h3']].filter(([present]) => present);
+    if (parts.length < 2 || summarySentences(record.summary).length + (record.recommendations?.length || 0) + relatedStudies.length < 6) return null;
+    return <nav className="reference-jumps" aria-label={`Jump within ${record.title}`}>{[[true, 'Summary'], ...parts, [true, 'Sources', '.reference-sources > summary']].map(([, label, selector]) => <button key={label} type="button" onFocus={showWhole} onClick={event => {
+      const body = event.currentTarget.closest('.reference-body'), target = selector ? body.querySelector(`:scope > ${selector}`) : body.previousElementSibling;
+      if (label === 'Sources') target.parentElement.open = true;
+      target.scrollIntoView({ block: 'start' }); target.focus({ preventScroll: true });
+    }}>{label}</button>)}</nav>;
   };
+  // A study reads result first: its name, question and year share one quiet line above the headline.
+  const renderStudyLine = record => { const [name, ...rest] = record.title.split(' — '); return <><span className="reference-study"><b>{name}</b>{rest.map(part => ` — ${part}`)}</span><span className="reference-year">{record.year}</span>{record.headline && <span className="reference-headline">{record.headline}</span>}</>; };
   const renderCard = record => {
     const study = !record.summary;
     const relatedStudies = study ? [] : data.studies.filter(item => item.relatedTopic === record.id);
@@ -108,34 +133,44 @@ export default function Reference({ version, focusId, active = true }) {
       const open = event.currentTarget.open; if (!open) clearCopy();
       setOpened(previous => previous[record.id] === open ? previous : { ...previous, [record.id]: open });
     }}>
-      <summary onFocus={revealSummary} tabIndex={pinned ? -1 : undefined} onClick={pinned ? event => event.preventDefault() : undefined}><span>{record.title}</span>{study && <span className="reference-year">{record.year}</span>}{study && record.headline && <span className="reference-headline">{record.headline}</span>}{!study && <span className="reference-bottom-line">{bottomLine(record.summary)}</span>}{contents && <span className="reference-contents">{contents}</span>}</summary>
-      {shown && <div className="reference-body">{study ? <><p>{record.question}</p><dl>{[['Population', record.population], ['Comparison', record.comparison], ['Result', record.result]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></> : <>{renderGlance(record)}{renderSummary(record.summary)}{renderJumps(record, relatedStudies)}{record.recommendations?.length > 0 && renderRecommendations(record)}{record.consider?.length > 0 && <section className="reference-consider" aria-label={`Bedside questions for ${record.title}`}><h3 tabIndex={-1}>At the bedside</h3><ul>{record.consider.map(item => <li key={item}>{item}</li>)}</ul></section>}</>}
-        <p className="reference-limits"><strong>Limits:</strong> {record.caution || record.limits}</p>
-        {(record.related || []).length > 0 && <div className="reference-links">{record.related.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</div>}
-        {relatedStudies.length > 0 && <section className="reference-studies" aria-label={`Study summaries for ${record.title}`}><h3 tabIndex={-1}>Study summaries</h3>{relatedStudies.map(renderCard)}</section>}
-        <p className="workspace-help reference-checked">Sources checked through {lastChecked(record)}</p>
+      <summary onFocus={revealSummary} tabIndex={pinned ? -1 : undefined} onClick={pinned ? event => event.preventDefault() : undefined} onKeyDown={pinned ? backToEntry : undefined}>{study ? renderStudyLine(record) : <><span role="heading" aria-level={sectionLevel - 1}>{record.title}</span><span className="reference-bottom-line">{bottomLine(record.summary)}</span></>}{contents && <span className="reference-contents">{contents}</span>}</summary>
+      {shown && <div className="reference-body">{study ? <dl>{[['Question', record.question], ['Population', record.population], ['Comparison', record.comparison], ['Result', record.result], ...(record.later ? [['Later data', record.later]] : [])].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl> : <>{renderJumps(record, relatedStudies)}{renderGlance(record)}{renderSummary(record.summary)}{record.recommendations?.length > 0 && renderRecommendations(record)}{record.consider?.length > 0 && <section className="reference-consider" aria-label={`Bedside questions for ${record.title}`}><h3 aria-level={sectionLevel} tabIndex={-1}>At the bedside</h3><ul>{record.consider.map(item => <li key={item}>{item}</li>)}</ul></section>}</>}
+        <p className="reference-limits"><strong>Limits</strong> {record.caution || record.limits}</p>
+        {(record.related || []).length > 0 && <div className="reference-links"><strong>Related</strong><span>{record.related.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</span></div>}
+        {relatedStudies.length > 0 && <section className="reference-studies" aria-label={`Study summaries for ${record.title}`}><h3 aria-level={sectionLevel} tabIndex={-1}>Study summaries</h3>{relatedStudies.map(renderCard)}</section>}
         {renderSources(record)}
-        <button className="workspace-secondary-action" onClick={() => copyRecord(record)}>{`Copy ${record.title} evidence`}</button>
+        <button className="workspace-secondary-action" onClick={() => copyRecord(record)}>Copy<span className="sr-only"> {record.title} evidence</span></button>
+        <p className="workspace-help reference-checked">Sources checked through {lastChecked(record)}</p>
         {/* Always rendered while the card is open, so the copy outcome is announced (a live region inserted with its text often is not). */}
         <div role="status">{copy?.id === record.id && (copy.failed ? <><p>Clipboard unavailable. Select and copy the text below.</p><textarea ref={fallback} aria-label="Evidence copy fallback" readOnly rows={8} value={copy.text} /></> : 'Copied with sources and limits.')}</div>
       </div>}
     </details>;
   };
+  // A topic picked in the index shows from its title, which takes focus: the scroll keys, the next Tab and a screen
+  // reader then follow the pick. The index stays where it is.
+  const pickTopic = id => { setPickedId(id); requestAnimationFrame(() => { const title = container.current?.querySelector('.reading-pane summary'); title?.scrollIntoView({ block: 'nearest' }); title?.focus({ preventScroll: true }); }); };
+  // Shift+Tab from the title goes back to the topic's own entry, not to the last of the long index.
+  const backToEntry = event => { if (event.key === 'Tab' && event.shiftKey) { event.preventDefault(); currentEntry().focus(); } };
+  const searchFor = value => { changeFilters(); setQuery(value); searchInput.current?.focus(); };
+  const showAll = () => { setSetting('all'); setCategory('all'); };
+  const studyNav = studyResults.length > 0 && <nav className={`${widePane ? '' : 'reference-group '}reference-study-results`} aria-label="Matching study summaries"><h2>Matching study summaries<span>{studyResults.length}</span></h2><ul>{studyResults.map(record => <li key={record.id}><a href={`#/evidence/${record.id}`} onClick={event => { if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { resultTargets.current.add(record.id); setPickedId(null); if (focusId === record.id) requestFocus(value => value + 1); } }}>{renderStudyLine(record)}</a></li>)}</ul></nav>;
+  const elsewhere = !flatTopics.length && searching && [data.topics, data.studies].some(records => searchReference(records, query).length > 0);
+  const alternatives = flatTopics.length || !searching || elsewhere ? [] : alternativeQueries(data, query);
   return <section ref={container} className="reference-surface" aria-label="Evidence">
-    <h1>Evidence</h1>
-    {data.changes?.length > 0 && <details className="reference-changes"><summary>What changed</summary><ol>{data.changes.map(release => <li key={release.version}><h2><span>{release.date}</span> v{release.version} — {release.title}</h2>{release.items.length > 0 && <ul>{release.items.map(item => <li key={item}>{item}</li>)}</ul>}</li>)}</ol><a href="https://github.com/rkalani1/stroke/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Full changelog</a></details>}
+    <header className="workspace-heading"><h1>Evidence</h1><p role="status" className="workspace-help">{results.length} {results.length === 1 ? 'topic' : 'topics'}{!named && studyResults.length > 0 && `, ${studyResults.length} ${studyResults.length === 1 ? 'study' : 'studies'}`} found.{ungrouped.length > 0 && ` ${ungrouped.length} additional study summaries.`}{alternatives.length > 0 && <span className="sr-only"> Try instead {alternatives.join(' or ')}.</span>}</p>{filtered && <button className="workspace-secondary-action" onClick={() => { searchFor(''); showAll(); setPickedId(chosen?.id || null); }}>Clear filters</button>}</header>
     <div className="reference-filters"><label className="workspace-field"><span>Find a clinical question</span><input ref={searchInput} type="search" value={query} onChange={event => { changeFilters(); setQuery(event.target.value); }} placeholder="e.g. anticoagulation timing, ELAN, PFO" /></label><label className="workspace-field"><span>Care setting</span><select aria-label="Care setting" value={setting} onChange={event => { changeFilters(); setSetting(event.target.value); }}>{CARE_SETTINGS.map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></label><label className="workspace-field"><span>Clinical section</span><select aria-label="Clinical section" value={category} onChange={event => { changeFilters(); setCategory(event.target.value); }}>{[['all', 'All sections'], ...categories.map(name => [name, name])].map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></label></div>
-    {/* The count and Clear filters share a row of fixed height, so the first keystroke never moves the results. */}
-    <div className="workspace-status-row"><p role="status" className="workspace-help">{results.length === 0 && ungrouped.length === 0 ? 'No topics found. Try a drug, trial or condition, or clear the filters.' : <>{results.length} {results.length === 1 ? 'topic' : 'topics'} found.{ungrouped.length > 0 && ` ${ungrouped.length} additional study summaries.`}</>}</p>{(query || setting !== 'all' || category !== 'all') && <button className="workspace-secondary-action" onClick={() => { changeFilters(); setQuery(''); setSetting('all'); setCategory('all'); searchInput.current?.focus(); }}>Clear filters</button>}</div>
-    {studyResults.length > 0 && <nav className="reference-study-results" aria-label="Matching study summaries"><h2>Matching study summaries <span>({studyResults.length})</span></h2><ul>{studyResults.map(record => <li key={record.id}><a href={`#/evidence/${record.id}`} onClick={event => { if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { resultTargets.current.add(record.id); if (focusId === record.id) requestFocus(value => value + 1); } }}>{record.title}<span className="reference-year">{record.year}</span>{record.headline && <span className="reference-headline">{record.headline}</span>}</a></li>)}</ul></nav>}
+    {!filtered && data.changes?.length > 0 && <details className="reference-changes"><summary>What changed <span>{data.changes[0].date}</span></summary><ol>{data.changes.map(release => <li key={release.version}><h2><span>{release.date}</span> v{release.version} — {release.title}</h2>{release.items.length > 0 && <ul>{release.items.map(item => <li key={item}>{item}</li>)}</ul>}</li>)}</ol><a href="https://github.com/rkalani1/stroke/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Full changelog</a></details>}
     {focusId && ![...data.topics, ...data.studies].some(record => record.id === focusId) && <p role="status">Reference not found. Browse below.</p>}
-    {/* Buttons, not #fragment links: the hash is the app's route. Each moves focus to its section heading.
-        Below 1024 px the index scrolls sideways, and Chrome leaves a focused button that is barely in view
-        where it is, so keyboard focus brings the whole button into view (a click does not, so it never
-        moves under the pointer). */}
-    {widePane ? <div className="reading-split"><nav className="reading-index" aria-label="Evidence topics">{groups.map(([name, entries]) => <div key={name}><h2>{name}<span><span className="sr-only">, </span>{entries.length}<span className="sr-only"> topics</span></span></h2><ul>{entries.map(record => <li key={record.id}><button type="button" data-index-id={record.id} aria-current={chosen?.id === record.id ? 'true' : undefined} onClick={() => setPickedId(record.id)}>{record.title}</button></li>)}</ul></div>)}</nav><div className="reading-pane">{chosen && renderCard(chosen)}</div></div> : <>
-    {groups.length > 1 && <nav className="reference-index" aria-label="Evidence sections"><ul>{groups.map(([name, entries]) => <li key={name}><button type="button" onFocus={event => { if (event.currentTarget.matches(':focus-visible')) event.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }} onClick={() => { const heading = container.current?.querySelector(`#${sectionId(name)}`); heading?.scrollIntoView({ block: 'start' }); heading?.focus({ preventScroll: true }); }}>{name}<span>{entries.length}</span></button></li>)}</ul></nav>}
-    {groups.map(([name, entries]) => <section key={name} className="reference-group" aria-label={name}><h2 id={sectionId(name)} tabIndex={-1}>{name}<span>{entries.length}</span></h2>{entries.map(renderCard)}</section>)}</>}
+    {!flatTopics.length && <div className="reference-empty workspace-help"><p>No topics found. Try a drug, trial or condition, or clear the filters.</p>
+      {elsewhere && <button className="workspace-secondary-action" onClick={() => { searchFor(query); showAll(); }}>Search all settings and sections</button>}
+      {alternatives.length > 0 && <p>Try instead {alternatives.map(value => <button key={value} className="workspace-secondary-action" onClick={() => searchFor(value)}><span className="sr-only">Search for </span>{value}</button>)}</p>}
+      {searching && <button type="button" className="workspace-secondary-action" onClick={() => window.dispatchEvent(new CustomEvent('search-everything', { detail: query }))}>Search everything</button>}</div>}
+    {/* Buttons, not #fragment links: the hash is the app's route. Each moves focus to its section heading. */}
+    {widePane ? <div className="reading-split"><div className="reading-index">{named && studyNav}<nav aria-label="Evidence topics">{groups.map(([name, entries]) => <div key={name}><h2>{name}{!searching && <span><span className="sr-only">, </span>{entries.length}<span className="sr-only"> topics</span></span>}</h2><ul>{entries.map(record => <li key={record.id}><button type="button" data-index-id={record.id} aria-current={chosen?.id === record.id ? 'true' : undefined} onClick={() => pickTopic(record.id)}>{record.title}</button></li>)}</ul></div>)}</nav>{!named && studyNav}</div><div className="reading-pane">{chosen && renderCard(chosen)}</div></div> : <>
+    {!searching && groups.length > 1 && <nav className="reference-index" aria-label="Evidence sections"><ul>{groups.map(([name, entries]) => <li key={name}><button type="button" onFocus={showWhole} onClick={() => { const heading = container.current?.querySelector(`#${sectionId(name)}`); heading?.scrollIntoView({ block: 'start' }); heading?.focus({ preventScroll: true }); }}>{name}<span>{entries.length}</span></button></li>)}</ul></nav>}
+    {named && studyNav}
+    {groups.map(([name, entries]) => <section key={name} className="reference-group" aria-label={name}><h2 id={sectionId(name)} tabIndex={-1}>{name}{!searching && <span>{entries.length}</span>}</h2>{entries.map(renderCard)}</section>)}
+    {!named && studyNav}</>}
     <p className="workspace-help">Summaries work offline; source links need internet.</p>
     <div className="reference-links"><a href="https://professional.heart.org/en/guidelines-statements" target="_blank" rel="noopener noreferrer">AHA guidelines and statements</a><a href="https://eso-stroke.org/guidelines/eso-guideline-directory/" target="_blank" rel="noopener noreferrer">ESO guideline directory</a></div>
   </section>;

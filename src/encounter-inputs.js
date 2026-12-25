@@ -24,7 +24,7 @@ export const weightLimit = unit => unit === 'lb' ? Math.floor(350 / LB_KG * 100)
 // height and the ABC/2 inputs as the renal and volume calculations read them): [min, max, min excluded, whole
 // numbers only]. The note flags any other entry "[… invalid; correct before interpretation]". An entry the note
 // accepts is used even where a narrower screen rejects it (a pediatric age).
-export const ENTRY_RANGES = { age: [0, 120], sbp: [1, 400], dbp: [1, 300], glucose: [0, 2000, 1], heartRate: [0, 300, 1], spO2: [0, 100, 1], temperature: [80, 115], plateletCount: [0], pt: [0, 300, 1], inr: [0, 20, 1], ptt: [0, 300, 1], creatinine: [0, 30, 1], heightCm: [0, 300, 1], coreVolume: [0], penumbraVolume: [0], a: [0, , 1], b: [0, , 1], thicknessMm: [0, , 1], numSlices: [1, , 0, 1], administeredDose: [0, 100, 1], abcd2: [0, 7, 0, 1] };
+export const ENTRY_RANGES = { age: [0, 120], sbp: [1, 400], dbp: [1, 300], glucose: [0, 2000, 1], heartRate: [0, 300, 1], spO2: [0, 100, 1], temperature: [80, 115], plateletCount: [0], pt: [0, 300, 1], inr: [0, 20, 1], ptt: [0, 300, 1], creatinine: [0, 30, 1], heightCm: [0, 300, 1], coreVolume: [0], penumbraVolume: [0], a: [0, , 1], b: [0, , 1], thicknessMm: [0, , 1], numSlices: [1, , 0, 1], administeredDose: [0, 100, 1], abcd2: [0, 7, 0, 1], aspects: [0, 10, 0, 1], reportedNihss: [0, 42, 0, 1] };
 // undefined: nothing entered (or no range to check); false: the entry is in range; otherwise the message, which
 // states `shown` (the weight's range in the selected unit).
 export function entryIssue(value, range, shown = range) {

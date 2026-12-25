@@ -5,13 +5,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'output/site');
 const rootFiles = ['index.html','app.js','app-assets.json','tailwind.css','service-worker.js','offline.html','manifest.json','icon-192.png','icon-512.png','llms.txt','llms-full.txt','robots.txt','sitemap.xml','404.html'];
 const directories = ['chunks', 'assets/fonts', 'assets/splash', 'data'];
-const suffixes = ['', '.gz', '.br'];
 export const PUBLIC_ROOTS = [...rootFiles, 'chunks', 'assets', 'data'];
 await fs.rm(out, { recursive: true, force: true }); await fs.mkdir(out, { recursive: true });
-for (const file of rootFiles) for (const suffix of suffixes) {
-  try { await fs.copyFile(path.join(root,file+suffix), path.join(out,file+suffix)); }
-  catch (error) { if (error.code !== 'ENOENT' || !suffix) throw error; }
-}
+for (const file of rootFiles) await fs.copyFile(path.join(root,file), path.join(out,file));
 for (const dir of directories) {
   await fs.mkdir(path.dirname(path.join(out,dir)), { recursive: true });
   await fs.cp(path.join(root,dir),path.join(out,dir),{recursive:true});

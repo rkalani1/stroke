@@ -6,4 +6,4 @@ Current obligations are the retained records in `src/evidence`, selected `src/gu
 
 Before changing a retained claim, verify its primary publication/label, population, endpoints, recommendation context, units and exclusions, then reconcile every mapped consumer. Identifier/schema validation alone cannot establish clinical correctness. Do not clear source limitations or advance lastReviewed because a build, metadata lookup, retirement or test ran.
 
-Run maintained citation/PMID/content/evidence/clinical-trace guards and all affected arithmetic/state/browser tests. Protected clinical conflicts require the protected review process before publication; preserve the independent protocol/map baselines during engineering refactors.
+Run maintained citation/PMID/content/evidence/clinical-trace guards and all affected arithmetic/state/browser tests. Protected clinical conflicts require the protected review process before publication; preserve the Protocols lock baselines during engineering refactors.

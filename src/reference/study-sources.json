@@ -50,19 +50,21 @@
   {
     "id": "study-source-act",
     "topicIds": [
-      "thrombolytic-choice"
+      "thrombolytic-choice",
+      "acute-reperfusion"
     ],
     "title": "AcT — Intravenous tenecteplase compared with alteplase for acute ischaemic stroke in Canada (AcT): a pragmatic, multicentre, open-label, registry-linked, randomised, controlled, non-inferiority trial.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/35779553/",
     "year": 2022,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "access": "PubMed bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-trace-2",
     "topicIds": [
-      "thrombolytic-choice"
+      "thrombolytic-choice",
+      "acute-reperfusion"
     ],
     "title": "TRACE-2 — Tenecteplase versus alteplase in acute ischaemic cerebrovascular events (TRACE-2): a phase 3, multicentre, open-label, randomised controlled, non-inferiority trial.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/36774935/",
@@ -74,7 +76,8 @@
   {
     "id": "study-source-original",
     "topicIds": [
-      "thrombolytic-choice"
+      "thrombolytic-choice",
+      "acute-reperfusion"
     ],
     "title": "ORIGINAL — Tenecteplase vs Alteplase for Patients With Acute Ischemic Stroke: The ORIGINAL Randomized Clinical Trial.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/39264623/",
@@ -105,7 +108,7 @@
     "year": 2019,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here. PubMed lists 1 correction or notice; check it before applying results."
+    "access": "PubMed bibliographic record checked; summarized in its study card. PubMed lists 1 correction or notice; check it before applying results."
   },
   {
     "id": "study-source-epithet",
@@ -128,8 +131,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/30947642/",
     "year": 2019,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: alteplase vs placebo at 4.5–9 h after MRI selection, 90-day mRS OR 1.20 (95% CI 0.63–2.27, not significant; stopped after 119 of 264 planned patients); bibliographic record checked; full text not read. The card quotes a pooled analysis of 18 RCTs (PMID 42475651), whose abstract does not name them."
   },
   {
     "id": "study-source-timeless",
@@ -152,13 +155,14 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/36549308/",
     "year": 2023,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: 90-day mRS adjusted OR 1.18 (95% CI 0.88–1.58), sICH 2 vs 1%; neither significant. Full text not read."
   },
   {
     "id": "study-source-trace-iii",
     "topicIds": [
-      "extended-window-ivt"
+      "extended-window-ivt",
+      "ct-perfusion"
     ],
     "title": "TRACE-III — Tenecteplase for Ischemic Stroke at 4.5 to 24 Hours without Thrombectomy.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/38884324/",
@@ -171,7 +175,8 @@
     "id": "study-source-select2",
     "topicIds": [
       "large-core-evt",
-      "acute-reperfusion"
+      "acute-reperfusion",
+      "ct-perfusion"
     ],
     "title": "SELECT2 — Trial of Endovascular Thrombectomy for Large Ischemic Strokes.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/36762865/",
@@ -270,7 +275,8 @@
   {
     "id": "study-source-dawn",
     "topicIds": [
-      "evt-selection"
+      "evt-selection",
+      "ct-perfusion"
     ],
     "title": "DAWN — Thrombectomy 6 to 24 Hours after Stroke with a Mismatch between Deficit and Infarct.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/29129157/",
@@ -313,8 +319,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/41109232/",
     "year": 2025,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: visual acuity improved by ≥0.3 LogMAR at 1 month in 66 vs 48% (alteplase vs aspirin, 70 patients; not significant, likely underpowered); no symptomatic hemorrhage; bibliographic record checked; full text not read."
   },
   {
     "id": "study-source-tencraos",
@@ -325,8 +331,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/41604638/",
     "year": 2026,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: vision recovery at 30 days 20 vs 24% (tenecteplase vs aspirin, 78 patients; not significant); one fatal intracranial hemorrhage, with tenecteplase. Full text not read."
   },
   {
     "id": "study-source-crao-ivt-ipd-meta-2025",
@@ -337,8 +343,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/40832714/",
     "year": 2025,
     "type": "Meta-analysis",
-    "checkedAt": "2026-10-31",
-    "access": "PubMed abstract read 2026-10-31; bibliographic record checked; full text not read. Nonrandomized studies searched to June 2023."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25; bibliographic record checked; full text not read. Studies searched to June 2023; the abstract does not state their designs."
   },
   {
     "id": "study-source-interact3",
@@ -351,7 +357,7 @@
     "year": 2023,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here. PubMed lists 1 correction or notice; check it before applying results."
+    "access": "PubMed bibliographic record checked; summarized in its study card. PubMed lists 1 correction or notice; check it before applying results."
   },
   {
     "id": "study-source-annexa-i",
@@ -364,7 +370,7 @@
     "year": 2024,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "access": "PubMed bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-enrich",
@@ -376,7 +382,7 @@
     "year": 2024,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "access": "PubMed bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-chance",
@@ -388,8 +394,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/23803136/",
     "year": 2013,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "Primary abstract read via PubMed 2026-12-25, dosing included; bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-point",
@@ -401,8 +407,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/29766750/",
     "year": 2018,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "Primary abstract read via PubMed 2026-12-25, dosing included; bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-thales",
@@ -414,8 +420,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/32668111/",
     "year": 2020,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "Primary abstract read via PubMed 2026-12-25, dosing included; bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-inspires",
@@ -427,8 +433,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/38157499/",
     "year": 2023,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "Primary abstract read via PubMed 2026-12-25, dosing included; bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-chance-2",
@@ -440,8 +446,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/34708996/",
     "year": 2021,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "Primary abstract read via PubMed 2026-12-25, dosing included; bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-elan",
@@ -453,7 +459,7 @@
     "year": 2023,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "access": "PubMed bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-elan-prior-reperfusion",
@@ -476,8 +482,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/36065821/",
     "year": 2022,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here. PubMed lists 1 correction or notice; check it before applying results."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: starting the DOAC within 4 days was noninferior to 5–10 days (ischemic stroke, sICH or death at 90 days 6.9 vs 8.7%; 888 patients); no sICH in either group; bibliographic record checked; full text not read. Quoted only through the pooled CATALYST analysis (PMID 40570866). PubMed lists 1 correction or notice; check it before applying results. The correction (Circulation 2022;146:e279) has no text on PubMed and was not read."
   },
   {
     "id": "study-source-averroes",
@@ -501,7 +507,7 @@
     "year": 2024,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "access": "PubMed bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-artesia-prior-stroke",
@@ -537,7 +543,7 @@
     "year": 2022,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here. PubMed lists 1 correction or notice; check it before applying results."
+    "access": "PubMed bibliographic record checked; summarized in its study card. PubMed lists 1 correction or notice; check it before applying results."
   },
   {
     "id": "study-source-optimas",
@@ -547,9 +553,9 @@
     "title": "OPTIMAS — Optimal timing of anticoagulation after acute ischaemic stroke with atrial fibrillation (OPTIMAS): a multicentre, blinded-endpoint, phase 4, randomised controlled trial.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/39491870/",
     "year": 2024,
-    "type": "Report",
+    "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here. PubMed lists 1 correction or notice; check it before applying results."
+    "access": "PubMed bibliographic record checked; summarized in its study card. PubMed lists 1 correction or notice; check it before applying results."
   },
   {
     "id": "study-source-optimas-infarct-volume",
@@ -560,8 +566,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/41906919/",
     "year": 2026,
     "type": "Report",
-    "checkedAt": "2026-10-31",
-    "access": "PubMed abstract read 2026-10-31; bibliographic record checked; PMC full text (PMC13392158) not read. Prespecified analysis of 3,572 participants (98.6% of the trial)."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract and PMC full text (PMC13392158) read 2026-12-25; bibliographic record checked. Prespecified analysis of 3,572 participants (98.6% of the trial)."
   },
   {
     "id": "study-source-catalyst",
@@ -573,7 +579,7 @@
     "year": 2025,
     "type": "Meta-analysis",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "access": "PubMed bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-navigate-esus",
@@ -585,7 +591,7 @@
     "year": 2018,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "access": "PubMed bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-respect-esus",
@@ -597,7 +603,7 @@
     "year": 2019,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "access": "PubMed bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-arcadia",
@@ -607,9 +613,9 @@
     "title": "ARCADIA — Apixaban to Prevent Recurrence After Cryptogenic Stroke in Patients With Atrial Cardiopathy: The ARCADIA Randomized Clinical Trial.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/38324415/",
     "year": 2024,
-    "type": "Report",
+    "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "access": "PubMed bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-arcadia-hemorrhage",
@@ -620,8 +626,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/41741942/",
     "year": 2026,
     "type": "Report",
-    "checkedAt": "2026-10-31",
-    "access": "PubMed abstract read 2026-10-31; bibliographic record checked; full text not read. Secondary analysis; primary safety sample censored at permanent study-drug discontinuation, with an intention-to-treat sensitivity analysis."
+    "checkedAt": "2026-12-25",
+    "access": "PMC full text (PMC13757971) read 2026-12-25; bibliographic record checked; secondary analysis (safety sample: events until 30 days after permanent study-drug discontinuation; intention-to-treat sensitivity analysis)."
   },
   {
     "id": "study-source-laste",
@@ -658,7 +664,7 @@
     "year": 2017,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "access": "PubMed bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-reduce",
@@ -669,8 +675,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/28902580/",
     "year": 2017,
     "type": "Randomized trial",
-    "checkedAt": "2026-12-10",
-    "access": "Primary abstract verified via PubMed; bibliographic record checked; summarized in its study card."
+    "checkedAt": "2026-12-25",
+    "access": "Primary abstract verified via PubMed; bibliographic record checked; summarized in its study card. PubMed lists 1 correction or notice; check it before applying results."
   },
   {
     "id": "study-source-interact2",
@@ -683,7 +689,7 @@
     "year": 2013,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "access": "PubMed bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-atach-2",
@@ -696,7 +702,7 @@
     "year": 2016,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "access": "PubMed bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-mistie-iii",
@@ -707,8 +713,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/30739747/",
     "year": 2019,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here. PubMed lists 1 correction or notice; check it before applying results."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: mRS 0–3 at 1 year 45 vs 41% (minimally invasive surgery with alteplase vs medical care, ICH ≥30 mL, 506 patients; not significant); bibliographic record checked; full text not read. Quoted only through the pooled minimally invasive surgery results of the Cochrane 2025 review (PMID 40673401). PubMed lists 1 correction or notice; check it before applying results. The correction (Lancet 2019;393:1596) has no text on PubMed and was not read."
   },
   {
     "id": "study-source-crest",
@@ -725,7 +731,8 @@
   {
     "id": "study-source-oceanic-stroke",
     "topicIds": [
-      "research-adjuncts"
+      "research-adjuncts",
+      "secondary-prevention"
     ],
     "title": "OCEANIC-STROKE — Asundexian for Secondary Stroke Prevention.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/41985132/",
@@ -904,9 +911,9 @@
     "title": "Suicide after stroke — Increased risk of suicide after stroke: A population-based matched cohort study.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/40913243/",
     "year": 2026,
-    "type": "Report",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "type": "Observational study",
+    "checkedAt": "2026-12-25",
+    "access": "PMC full text (PMC13009222) read 2026-12-25; bibliographic record checked. Administrative data; self-harm seen in hospital or an emergency department (404 people) and deaths by suicide (33) were counted together, both groups combined."
   },
   {
     "id": "study-source-hyponatremia-ich",
@@ -979,7 +986,7 @@
     "year": 2025,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "access": "PubMed bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-chablis-t2",
@@ -990,8 +997,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/39744861/",
     "year": 2025,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: tenecteplase vs best medical treatment at 4.5–24 h, reperfusion without sICH 33.3 vs 10.8%, no significant difference in 90-day outcomes (224 patients); bibliographic record checked; full text not read. The card quotes a pooled analysis of 18 RCTs (PMID 42475651), whose abstract does not name them."
   },
   {
     "id": "study-source-tempo-2",
@@ -1016,7 +1023,7 @@
     "year": 2025,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here. PubMed lists 2 corrections or notices; check them before applying results."
+    "access": "PubMed bibliographic record checked; summarized in its study card. PubMed lists 2 corrections or notices; check them before applying results."
   },
   {
     "id": "study-source-enrich-af",
@@ -1046,38 +1053,41 @@
   {
     "id": "study-source-sostart",
     "topicIds": [
-      "af-prevention"
+      "af-prevention",
+      "caa-ich-recurrence"
     ],
     "title": "SoSTART — Effects of oral anticoagulation for atrial fibrillation after spontaneous intracranial haemorrhage in the UK: a randomised, open-label, assessor-masked, pilot-phase, non-inferiority trial.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/34487722/",
     "year": 2021,
-    "type": "Report",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "type": "Randomized trial",
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: recurrent intracranial hemorrhage 8 vs 4% (adjusted HR 2.42, 95% CI 0.72–8.09), inconclusive. Quoted only through pooled analyses, on the CAA card (PMIDs 41446322 and 37839434)."
   },
   {
     "id": "study-source-apache-af",
     "topicIds": [
-      "af-prevention"
+      "af-prevention",
+      "caa-ich-recurrence"
     ],
     "title": "APACHE-AF — Apixaban versus no anticoagulation after anticoagulation-associated intracerebral haemorrhage in patients with atrial fibrillation in the Netherlands (APACHE-AF): a randomised, open-label, phase 2 trial.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/34687635/",
     "year": 2021,
-    "type": "Report",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "type": "Randomized trial",
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: apixaban vs no anticoagulation after anticoagulant-associated ICH, nonfatal stroke or vascular death 26 vs 24% (adjusted HR 1.05, 95% CI 0.48–2.31, not significant; 101 patients); bibliographic record checked; full text not read. Quoted only through pooled analyses, on the CAA card (PMIDs 41446322 and 37839434)."
   },
   {
     "id": "study-source-cocroach",
     "topicIds": [
-      "af-prevention"
+      "af-prevention",
+      "caa-ich-recurrence"
     ],
     "title": "COCROACH — Effects of oral anticoagulation in people with atrial fibrillation after spontaneous intracranial haemorrhage (COCROACH): prospective, individual participant data meta-analysis of randomised trials.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/37839434/",
     "year": 2023,
     "type": "Meta-analysis",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: 4 trials, 412 participants; any stroke or cardiovascular death 14 vs 22% (HR 0.68, 95% CI 0.42–1.10). What the CAA card says about lobar ICH and convexity SAH comes from the WSO 2025 statement (PMC11951358, passage read 2026-12-25), not from this abstract."
   },
   {
     "id": "study-source-switch",
@@ -1089,7 +1099,7 @@
     "year": 2024,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here. PubMed lists 2 corrections or notices; check them before applying results."
+    "access": "PubMed bibliographic record checked; summarized in its study card. PubMed lists 2 corrections or notices; check them before applying results."
   },
   {
     "id": "study-source-optimal-bp",
@@ -1101,7 +1111,7 @@
     "year": 2023,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "access": "PubMed bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-interact4",
@@ -1125,8 +1135,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/29778325/",
     "year": 2018,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: 90-day mRS aOR 0.88 (95% CI 0.76–1.03, not significant), 7-day deaths 9 vs 11% (2,325 patients within 8 h); bibliographic record checked."
   },
   {
     "id": "study-source-txa-ich-ipd-meta-2026",
@@ -1149,8 +1159,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/28081952/",
     "year": 2017,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PMC full text (PMC6108339) read 2026-12-25: 180-day mortality 18 vs 29%, mRS ≤3 48 vs 45% (not significant), mRS 5 17 vs 9% (post hoc); supratentorial ICH <30 mL (abstract) or primary IVH."
   },
   {
     "id": "study-source-stich",
@@ -1179,14 +1189,15 @@
   {
     "id": "study-source-sahara",
     "topicIds": [
-      "sah-critical-care"
+      "sah-critical-care",
+      "sah"
     ],
     "title": "SAHaRA — Liberal or Restrictive Transfusion Strategy in Aneurysmal Subarachnoid Hemorrhage.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/39655786/",
     "year": 2025,
-    "type": "Report",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "type": "Randomized trial",
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25; bibliographic record checked; full text not read."
   },
   {
     "id": "study-source-ultra-sah",
@@ -1210,7 +1221,7 @@
     "year": 2023,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here. PubMed lists 1 correction or notice; check it before applying results."
+    "access": "PubMed bibliographic record checked; summarized in its study card. PubMed lists 1 correction or notice; check it before applying results."
   },
   {
     "id": "study-source-isat-18yr",
@@ -1257,8 +1268,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/40676358/",
     "year": 2025,
     "type": "Observational study",
-    "checkedAt": "2026-10-31",
-    "access": "PMC full text (PMC12270960) read 2026-10-31; bibliographic record checked. Retrospective multicentre audit of neurosurgical referrals; CT reports came mostly from referring hospitals, often not by an expert neuroradiologist, so it did not test the AHA 2023 early CT-only criteria."
+    "checkedAt": "2026-12-25",
+    "access": "PMC full text (PMC12270960) read 2026-10-31; bibliographic record checked. Retrospective multicentre audit of neurosurgical referrals; CT reports came mostly from referring hospitals, often not by an expert neuroradiologist, so it did not test the AHA 2023 early CT-only criteria. Correction (Acta Neurochir 2025;167:210) read 2026-12-25: collaborator names only."
   },
   {
     "id": "study-source-phases",
@@ -1366,13 +1377,14 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/37003289/",
     "year": 2023,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: mRS shift adjusted common OR 1.67 (95% CI 1.20–2.32), sICH 7 vs 2%, as quoted on the CT perfusion card. Full text not read."
   },
   {
     "id": "study-source-angel-reboot",
     "topicIds": [
-      "neurointerventional-care"
+      "neurointerventional-care",
+      "basilar-occlusion"
     ],
     "title": "ANGEL-REBOOT — Bailout intracranial angioplasty or stenting following thrombectomy for acute large vessel occlusion in China (ANGEL-REBOOT): a multicentre, open-label, blinded-endpoint, randomised controlled trial.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/38914085/",
@@ -1420,19 +1432,20 @@
   {
     "id": "study-source-restart",
     "topicIds": [
-      "secondary-prevention"
+      "secondary-prevention",
+      "caa-ich-recurrence"
     ],
     "title": "RESTART — Effects of antiplatelet therapy after stroke due to intracerebral haemorrhage (RESTART): a randomised, open-label trial.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/31128924/",
     "year": 2019,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "access": "PubMed bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-laaos-3",
     "topicIds": [
-      "af-prevention"
+      "left-atrial-appendage-closure"
     ],
     "title": "LAAOS III — Left Atrial Appendage Occlusion during Cardiac Surgery to Prevent Stroke.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/33999547/",
@@ -1451,7 +1464,7 @@
     "year": 2023,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "access": "PubMed bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-noah-afnet6-prior-stroke",
@@ -1476,7 +1489,7 @@
     "year": 2022,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "access": "PubMed bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-convince",
@@ -1510,26 +1523,26 @@
     "title": "RESCUE BT2 — Tirofiban for Stroke without Large or Medium-Sized Vessel Occlusion.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/37256974/",
     "year": 2023,
-    "type": "Report",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "type": "Randomized trial",
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25; bibliographic record checked; full text not read."
   },
   {
     "id": "study-source-option-laao",
     "topicIds": [
-      "af-prevention"
+      "left-atrial-appendage-closure"
     ],
     "title": "OPTION — Left Atrial Appendage Closure after Ablation for Atrial Fibrillation.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/39555822/",
     "year": 2025,
-    "type": "Report",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "type": "Randomized trial",
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: closure vs anticoagulation after AF ablation, at 36 months: death, stroke or embolism 5.3 vs 5.8% (noninferior), nonprocedural major or clinically relevant bleeding 8.5 vs 18.1% (1,600 patients); bibliographic record checked; full text not read. Quoted only through the pooled analyses of 6 RCTs (PMIDs 42626769 and 42954691)."
   },
   {
     "id": "study-source-laac-vs-oac-meta-2026",
     "topicIds": [
-      "af-prevention"
+      "left-atrial-appendage-closure"
     ],
     "title": "LAAC vs anticoagulation meta-analysis (Circ Arrhythm Electrophysiol 2026) — Left Atrial Appendage Closure Versus Oral Anticoagulation in Atrial Fibrillation: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/42626769/",
@@ -1541,7 +1554,7 @@
   {
     "id": "study-source-laao-vs-oac-tsa-meta-2026",
     "topicIds": [
-      "af-prevention"
+      "left-atrial-appendage-closure"
     ],
     "title": "LAAO vs anticoagulation meta-analysis with trial sequential analysis (JACC Adv 2026) — Left Atrial Appendage Occlusion versus Oral Anticoagulation in Atrial Fibrillation: A Meta-Analysis of Randomized Trials.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/42954691/",
@@ -1570,21 +1583,22 @@
     "title": "LOOP — Implantable loop recorder detection of atrial fibrillation to prevent stroke (The LOOP Study): a randomised controlled trial.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/34469766/",
     "year": 2021,
-    "type": "Report",
+    "type": "Randomized trial",
     "checkedAt": "2026-10-01",
     "access": "PubMed bibliographic record checked; outcomes not reviewed here. PubMed lists 1 correction or notice; check it before applying results."
   },
   {
     "id": "study-source-oceanic-af",
     "topicIds": [
-      "research-adjuncts"
+      "research-adjuncts",
+      "secondary-prevention"
     ],
     "title": "OCEANIC-AF — Asundexian versus Apixaban in Patients with Atrial Fibrillation.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/39225267/",
     "year": 2025,
-    "type": "Report",
+    "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "access": "PubMed bibliographic record checked; summarized in the OCEANIC-STROKE study card."
   },
   {
     "id": "study-source-crest-2",
@@ -1632,7 +1646,7 @@
     "year": 2025,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here. PubMed lists 1 correction or notice; check it before applying results."
+    "access": "PubMed bibliographic record checked; summarized in its study card. PubMed lists 1 correction or notice; check it before applying results."
   },
   {
     "id": "study-source-cassiss",
@@ -1643,8 +1657,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/35943472/",
     "year": 2022,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "Primary abstract read via PubMed 2026-12-25; bibliographic record checked; full text not read."
   },
   {
     "id": "study-source-cmoss",
@@ -1739,8 +1753,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/39577921/",
     "year": 2024,
     "type": "Randomized trial",
-    "checkedAt": "2026-12-10",
-    "access": "Primary abstract verified via PubMed; bibliographic record checked; summarized in its study card."
+    "checkedAt": "2026-12-25",
+    "access": "Primary abstract verified via PubMed; bibliographic record checked; summarized in its study card. PubMed lists 1 correction or notice; check it before applying results."
   },
   {
     "id": "study-source-intrepid",
@@ -1763,8 +1777,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/35506515/",
     "year": 2022,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: tracheostomy within 5 days of intubation vs from day 10 if needed, 6-month mRS 0–4 43.5 vs 47.1% (382 ventilated patients with severe ischemic or hemorrhagic stroke; not significant, benefit or harm not excluded); bibliographic record checked; full text not read."
   },
   {
     "id": "study-source-vns-rehab",
@@ -1776,7 +1790,7 @@
     "year": 2021,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "access": "PubMed bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-estrel",
@@ -1799,8 +1813,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/40683274/",
     "year": 2025,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-31",
-    "access": "PubMed abstract read 2026-10-31; bibliographic record checked; full text not read."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25; bibliographic record checked; full text not read."
   },
   {
     "id": "study-source-fast-falls",
@@ -1811,8 +1825,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/41876122/",
     "year": 2026,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-31",
-    "access": "PubMed abstract read 2026-10-31; bibliographic record checked; PMC full text (PMC13010266) not read."
+    "checkedAt": "2026-12-25",
+    "access": "PMC full text (PMC13010266) read 2026-12-25; bibliographic record checked."
   },
   {
     "id": "study-source-to-act",
@@ -1824,7 +1838,7 @@
     "year": 2020,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "access": "PubMed bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-mr-clean",
@@ -1836,8 +1850,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/25517348/",
     "year": 2015,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here. PubMed lists 1 correction or notice; check it before applying results."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: mRS 0–2 32.6 vs 19.1%. Quoted only through the pooled HERMES analysis (PMID 26898852). PubMed lists 1 correction or notice; check it before applying results. The correction (N Engl J Med 2015;372:394) has no text on PubMed and was not read."
   },
   {
     "id": "study-source-escape",
@@ -1849,8 +1863,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/25671798/",
     "year": 2015,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: mRS 0–2 53.0 vs 29.3%, mortality 10.4 vs 19.0% (316 patients, stopped early for efficacy); bibliographic record checked; full text not read. Quoted only through the pooled HERMES analysis (PMID 26898852)."
   },
   {
     "id": "study-source-extend-ia",
@@ -1862,8 +1876,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/25671797/",
     "year": 2015,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: mRS 0–2 71 vs 40% (70 patients, stopped early for efficacy). Quoted only through the pooled HERMES analysis (PMID 26898852)."
   },
   {
     "id": "study-source-swift-prime",
@@ -1875,8 +1889,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/25882376/",
     "year": 2015,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: mRS 0–2 60 vs 35%; mortality 9 vs 12%, not significant (196 patients, stopped early for efficacy); bibliographic record checked; full text not read. Quoted only through the pooled HERMES analysis (PMID 26898852)."
   },
   {
     "id": "study-source-revascat",
@@ -1888,8 +1902,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/25882510/",
     "year": 2015,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: mRS 0–2 43.7 vs 28.2% (206 patients, stopped early). Quoted only through the pooled HERMES analysis (PMID 26898852)."
   },
   {
     "id": "study-source-hermes",
@@ -1914,7 +1928,7 @@
     "year": 2011,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here. PubMed lists 1 correction or notice; check it before applying results."
+    "access": "PubMed bibliographic record checked; summarized in its study card. PubMed lists 1 correction or notice; check it before applying results."
   },
   {
     "id": "study-source-tesla",
@@ -1962,8 +1976,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/17690311/",
     "year": 2007,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: mRS 0–3 at 1 year 50 vs 22% (not significant), absolute reduction in death 52.8% (38 patients aged 18–55, stopped early); bibliographic record checked; full text not read. Quoted only through the pooled DECIMAL/DESTINY/HAMLET analysis (PMID 17303527)."
   },
   {
     "id": "study-source-destiny",
@@ -1974,8 +1988,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/17690310/",
     "year": 2007,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: 30-day survival 88 vs 47%; mRS 0–3 at 6 months 47 vs 27% (32 patients, not significant). Quoted only through the pooled DECIMAL/DESTINY/HAMLET analysis (PMID 17303527)."
   },
   {
     "id": "study-source-hamlet",
@@ -1985,9 +1999,9 @@
     "title": "HAMLET — Surgical decompression for space-occupying cerebral infarction (the Hemicraniectomy After Middle Cerebral Artery infarction with Life-threatening Edema Trial [HAMLET]): a multicentre, open, randomised trial.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/19269254/",
     "year": 2009,
-    "type": "Meta-analysis",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "type": "Randomized trial",
+    "checkedAt": "2026-12-25",
+    "access": "Primary abstract verified via PubMed; bibliographic record checked."
   },
   {
     "id": "study-source-destiny-2",
@@ -1999,7 +2013,7 @@
     "year": 2014,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "access": "PubMed bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-annexa-4",
@@ -2023,8 +2037,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/35143325/",
     "year": 2022,
     "type": "Observational study",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic identity and primary-abstract study design checked: retrospective observational cohort, not random treatment allocation. Outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25, outcomes included; bibliographic record checked; full text not read. Retrospective observational cohort, not random treatment allocation."
   },
   {
     "id": "study-source-cvt-doac-vka-meta-2026",
@@ -2137,8 +2151,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/42341797/",
     "year": 2026,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: mRS 0–2 49 vs 43% (adjusted RR 1.15, 95% CI 1.03–1.27), sICH 12 vs 9% (not significant), 90-day mortality 18 vs 19% (1,380 patients, China); bibliographic record checked; full text not read."
   },
   {
     "id": "study-source-rescue-bt",
@@ -2149,8 +2163,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/35943471/",
     "year": 2022,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: mRS shift adjusted common OR 1.08 (95% CI 0.86–1.36), sICH 9.7 vs 6.4%; neither significant. Full text (PMC9364124) not read."
   },
   {
     "id": "study-source-most",
@@ -2174,7 +2188,7 @@
     "year": 2011,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "access": "PubMed bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-clots-3",
@@ -2186,7 +2200,7 @@
     "year": 2013,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here. PubMed lists 2 corrections or notices; check them before applying results."
+    "access": "PubMed bibliographic record checked; summarized in its study card. PubMed lists 2 corrections or notices; check them before applying results."
   },
   {
     "id": "study-source-clots-1",
@@ -2197,8 +2211,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/19477503/",
     "year": 2009,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: thigh-length stockings vs none, popliteal or femoral DVT 10.0 vs 10.5% (not significant), skin breaks, ulcers, blisters or necrosis 5 vs 1% (2,518 immobile patients); bibliographic record checked; full text not read."
   },
   {
     "id": "study-source-prevail",
@@ -2222,7 +2236,7 @@
     "year": 2005,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "access": "PubMed bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-so2s",
@@ -2233,8 +2247,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/28973619/",
     "year": 2017,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here. PubMed lists 1 correction or notice; check it before applying results."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: routine low-dose oxygen did not reduce death or disability at 90 days in nonhypoxic patients (8,003 randomized); bibliographic record checked; full text not read. PubMed lists 1 correction or notice; check it before applying results. The correction (JAMA 2017;318:1831–1832) has no text on PubMed and was not read."
   },
   {
     "id": "study-source-headpost",
@@ -2257,7 +2271,7 @@
     "title": "PASS — The Preventive Antibiotics in Stroke Study (PASS): a pragmatic randomised open-label masked endpoint clinical trial.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/25612858/",
     "year": 2015,
-    "type": "Report",
+    "type": "Randomized trial",
     "checkedAt": "2026-10-01",
     "access": "PubMed bibliographic record checked; outcomes not reviewed here."
   },
@@ -2272,7 +2286,7 @@
     "year": 2019,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here. PubMed lists 1 correction or notice; check it before applying results."
+    "access": "PubMed bibliographic record checked; summarized in its study card. PubMed lists 1 correction or notice; check it before applying results."
   },
   {
     "id": "study-source-avert-dose-response",
@@ -2284,8 +2298,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/26888985/",
     "year": 2016,
     "type": "Report",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic identity and primary-abstract design checked: observational secondary dose-response analysis of AVERT, irrespective of randomized treatment assignment. This is not a randomized comparison of mobilization doses; Outcomes not reviewed here. PubMed lists 1 correction or notice; check it before applying results."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed bibliographic record and abstract read 2026-12-25: prespecified, observational secondary dose-response analysis of AVERT, irrespective of randomized treatment assignment. This is not a randomized comparison of mobilization doses. PubMed lists 1 correction or notice; check it before applying results."
   },
   {
     "id": "study-source-dido-gwtg-transfer-2023",
@@ -2310,8 +2324,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/41111412/",
     "year": 2025,
     "type": "Observational study",
-    "checkedAt": "2026-10-22",
-    "access": "Primary abstract re-read via PubMed on 2026-10-22: retrospective observational cohort from the GWTG-Stroke registry; bibliographic record checked."
+    "checkedAt": "2026-12-25",
+    "access": "PMC full text (PMC12616356) read on 2026-12-25 for the strategy results and the Phase III door-to-device goals: retrospective observational cohort from the GWTG-Stroke registry; bibliographic record checked."
   },
   {
     "id": "study-source-ai-lvo-detection-accuracy-meta",
@@ -2371,8 +2385,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/37813418/",
     "year": 2023,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: antihypertensive treatment from 24–48 h vs day 8, 90-day death or dependency 12.0 vs 10.5% (OR 1.18, 95% CI 0.98–1.41, not significant; 4,810 patients, SBP 140 to <220 mmHg, no IVT); bibliographic record checked; full text not read."
   },
   {
     "id": "study-source-enos",
@@ -2466,7 +2480,7 @@
     "title": "IDENTIFY — Early intensive blood pressure management after endovascular treatment in ischaemic stroke (IDENTIFY): a multicentre, open-label, blinded-endpoint, randomised controlled trial.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/40538518/",
     "year": 2025,
-    "type": "Report",
+    "type": "Randomized trial",
     "checkedAt": "2026-10-01",
     "access": "PubMed bibliographic record checked; outcomes not reviewed here."
   },
@@ -2491,8 +2505,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/42445947/",
     "year": 2026,
     "type": "Meta-analysis",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: 9 RCTs, 4,381 participants, search to March 20, 2025; mortality RR 1.19 (95% CI 1.08–1.32), moderate certainty. Full text not read."
   },
   {
     "id": "study-source-iris-ipd-meta-analysis",
@@ -2613,7 +2627,7 @@
     "year": 2013,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "access": "PubMed bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-proact-xa",
@@ -2625,7 +2639,7 @@
     "year": 2023,
     "type": "Report",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "access": "PubMed bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-bhf-protect-tavi",
@@ -2636,8 +2650,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/40162661/",
     "year": 2025,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25; bibliographic record checked; full text not read."
   },
   {
     "id": "study-source-protected-tavr",
@@ -2648,8 +2662,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/36121045/",
     "year": 2022,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25; bibliographic record checked; full text not read."
   },
   {
     "id": "study-source-warfarin-resumption-ich-mechanical-valve",
@@ -2660,8 +2674,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/41823243/",
     "year": 2026,
     "type": "Meta-analysis",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25; bibliographic record checked; full text not read."
   },
   {
     "id": "study-source-lv-thrombus-doac-rct-meta",
@@ -2672,8 +2686,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/41359218/",
     "year": 2026,
     "type": "Meta-analysis",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: 7 randomized trials, 554 patients; no significant difference in thrombus resolution or bleeding. Full text not read."
   },
   {
     "id": "study-source-rivawar",
@@ -2684,8 +2698,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/40706143/",
     "year": 2025,
     "type": "Report",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: rivaroxaban vs warfarin after MI, thrombus resolved at 12 weeks in 95.8 vs 96.6%, major bleeding 2.3 vs 1.1% (261 patients; neither significant); bibliographic record checked; full text not read. The card quotes a pooled analysis of 7 RCTs (PMID 41359218), whose abstract does not name them."
   },
   {
     "id": "study-source-aries-hm3",
@@ -2817,8 +2831,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/27785516/",
     "year": 2016,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here. PubMed lists 1 correction or notice; check it before applying results."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: 24-h NIHSS change not significantly different with conscious sedation vs general anesthesia (150 patients, one center); bibliographic record checked; full text not read. The card quotes a pooled analysis of 10 RCTs (PMID 42462185), whose abstract does not name them. PubMed lists 1 correction or notice; check it before applying results. The correction (JAMA 2017;317:538, Table 3) has no text on PubMed and was not read."
   },
   {
     "id": "study-source-goliath",
@@ -2841,8 +2855,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/28522637/",
     "year": 2017,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: general anesthesia vs conscious sedation, mRS 0–2 at 3 months 42.2 vs 40.0% (90 patients, one center; not significant); bibliographic record checked; full text not read. The card quotes a pooled analysis of 10 RCTs (PMID 42462185), whose abstract does not name them."
   },
   {
     "id": "study-source-canvas-ii",
@@ -3001,8 +3015,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/38648814/",
     "year": 2024,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: tranexamic acid vs placebo within 2 h, hematoma growth 43 vs 38% (201 patients; not significant), no effect seen on function; bibliographic record checked; full text not read. Quoted only through the pooled individual-patient meta-analysis (PMID 42276775)."
   },
   {
     "id": "study-source-edinburgh-ct-caa-criteria",
@@ -3025,8 +3039,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/40975099/",
     "year": 2025,
     "type": "Meta-analysis",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: recurrent ICH within 5 years 26% in the high-risk vs 12% in the low-risk Edinburgh CT group (adjusted HR 2.97, 95% CI 1.50–5.89; 1,620 patients with lobar ICH, 8 cohorts); the CT-APOE criteria were also associated with recurrence; bibliographic record checked; full text not read. The card takes its list of risk factors from AHA/ASA ICH 2026."
   },
   {
     "id": "study-source-escape-na1",
@@ -3049,8 +3063,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/39955119/",
     "year": 2025,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "Primary abstract read via PubMed 2026-12-25; bibliographic record checked; summarized in the ESCAPE-NA1 study card."
   },
   {
     "id": "study-source-actisave",
@@ -3121,8 +3135,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/42333641/",
     "year": 2026,
     "type": "Report",
-    "checkedAt": "2026-10-31",
-    "access": "PubMed abstract read 2026-10-31 (PMC13477396 not read); bibliographic record checked. Year-1 outcomes in 513 of 850; the early-window interaction was post hoc."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-10-31 (PMC13477396 not read); bibliographic record checked. Year-1 outcomes in 513 of 850; the early-window interaction was post hoc. Correction (J Am Heart Assoc 2026;15(17):e045445) read 2026-12-25: the name of another trial in the Background; no result changed."
   },
   {
     "id": "study-source-resist-ric",
@@ -3133,8 +3147,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/37787796/",
     "year": 2023,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: conditioning started in the ambulance, 90-day mRS OR 0.95 (95% CI 0.75–1.20, not significant; 902 patients with ischemic stroke or ICH); bibliographic record checked; full text not read."
   },
   {
     "id": "study-source-ricamis",
@@ -3145,8 +3159,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/35972485/",
     "year": 2022,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25; bibliographic record checked; full text not read."
   },
   {
     "id": "study-source-seric-evt",
@@ -3157,8 +3171,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/40796242/",
     "year": 2026,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: mRS 0–2 61.1 vs 48.9% (RR 1.25, 95% CI 1.06–1.47). Full text not read."
   },
   {
     "id": "study-source-entrips",
@@ -3169,8 +3183,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/42267436/",
     "year": 2026,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: mRS 0–2 60.9 vs 57.8% (adjusted RR 1.07, 95% CI 0.89–1.30, not significant; 270 patients, China); bibliographic record checked; full text not read."
   },
   {
     "id": "study-source-vesalius-cv",
@@ -3242,8 +3256,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/27571048/",
     "year": 2016,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "Primary abstract read 2026-12-25; bibliographic record checked. One of the three trials in the pooled analysis cited on the card (PMID 37787793)."
   },
   {
     "id": "study-source-poststroke-pap-meta-2026",
@@ -3254,8 +3268,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/41297370/",
     "year": 2026,
     "type": "Meta-analysis",
-    "checkedAt": "2026-10-31",
-    "access": "Primary abstract read 2026-10-31 (21 RCTs, 1,457 patients; recurrent vascular events OR 0.45; functional independence not improved); bibliographic record checked."
+    "checkedAt": "2026-12-25",
+    "access": "Primary abstract read 2026-12-25 (21 RCTs, 1,457 patients; recurrent vascular events OR 0.45, 95% CI 0.28–0.78; functional independence not significantly improved); bibliographic record checked."
   },
   {
     "id": "study-source-anti-inflammatory-cv-meta-2026",
@@ -3265,7 +3279,7 @@
     "title": "Anti-inflammatory CV meta-analysis — Effects of anti-inflammatory agents on cardiovascular outcomes: A systematic review and meta-analysis of randomised controlled trials.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/42291081/",
     "year": 2026,
-    "type": "Report",
+    "type": "Meta-analysis",
     "checkedAt": "2026-10-01",
     "access": "PubMed bibliographic record checked; outcomes not reviewed here."
   },
@@ -3303,7 +3317,7 @@
     "year": 2015,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here. PubMed lists 1 correction or notice; check it before applying results."
+    "access": "PubMed bibliographic record checked; summarized in its study card. PubMed lists 1 correction or notice; check it before applying results."
   },
   {
     "id": "study-source-treat-cad",
@@ -3315,7 +3329,7 @@
     "year": 2021,
     "type": "Randomized trial",
     "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "access": "PubMed bibliographic record checked; summarized in its study card."
   },
   {
     "id": "study-source-cad-antithrombotic-ipd-meta",
@@ -3338,8 +3352,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/38335240/",
     "year": 2024,
     "type": "Report",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "Primary abstract read via PubMed 2026-12-25; bibliographic record checked; full text not read."
   },
   {
     "id": "study-source-danish-hormonal-contraception-cohort",
@@ -3350,9 +3364,9 @@
     "title": "Danish Hormonal Contraception Cohort — Stroke and myocardial infarction with contemporary hormonal contraception: real-world, nationwide, prospective cohort study.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/39938934/",
     "year": 2025,
-    "type": "Report",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "type": "Observational study",
+    "checkedAt": "2026-12-25",
+    "access": "Primary abstract read 2026-12-25; bibliographic record checked. Ischemic stroke vs no use: progestin-only pill adjusted rate ratio 1.6 (95% CI 1.3–2.0), implant 2.1 (1.2–3.8), levonorgestrel intrauterine device 1.1 (1.0–1.3)."
   },
   {
     "id": "study-source-danish-progestogen-only-contraception-stroke",
@@ -3363,9 +3377,9 @@
     "title": "Danish Progestogen-Only Contraceptive Cohort — Risk of ischemic and hemorrhagic stroke in users of progestogen-only contraceptives: A Danish registry study.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/42624314/",
     "year": 2026,
-    "type": "Report",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "type": "Observational study",
+    "checkedAt": "2026-12-25",
+    "access": "Primary abstract read 2026-12-25; bibliographic record checked. No progestogen-only method was associated with a higher adjusted rate of ischemic or hemorrhagic stroke vs no use."
   },
   {
     "id": "study-source-finnish-subsequent-pregnancy-after-maternal-stroke",
@@ -3430,14 +3444,15 @@
   {
     "id": "study-source-illicit-drug-use-stroke-mr",
     "topicIds": [
-      "stroke-workup"
+      "stroke-workup",
+      "lifelong-brain-health"
     ],
     "title": "Illicit Drug Use and Stroke (meta-analysis + Mendelian randomization) — Does illicit drug use increase stroke risk? A systematic review, meta-analyses, and Mendelian randomization analysis.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/41566428/",
     "year": 2026,
     "type": "Meta-analysis",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "Primary abstract read 2026-12-25; bibliographic record checked. Observational studies pooled; cannabis findings showed some heterogeneity and small-study effects."
   },
   {
     "id": "study-source-save-childs",
@@ -3459,9 +3474,9 @@
     "title": "STRATEGY — Tirofiban for Branch Atheromatous Disease-Related Stroke: The STRATEGY Randomized Clinical Trial.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/42671865/",
     "year": 2026,
-    "type": "Report",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "type": "Randomized trial",
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: early deterioration or new stroke 17.1 vs 19.6% (HR 0.88, 95% CI 0.65–1.19), moderate or severe bleeding in 1 vs 0 patients; neither significant (970 patients, China); bibliographic record checked; full text not read."
   },
   {
     "id": "study-source-rocatis-1",
@@ -3471,7 +3486,7 @@
     "title": "ROCATIS-1 — The impact of concomitant use of rosuvastatin or atorvastatin plus clopidogrel on the platelet inhibition and clinical outcomes in acute large-vessel minor stroke or TIA: A randomized controlled multi-center trial, the ROCATIS-1 trial.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/42662137/",
     "year": 2026,
-    "type": "Report",
+    "type": "Randomized trial",
     "checkedAt": "2026-10-01",
     "access": "PubMed bibliographic record checked; outcomes not reviewed here."
   },
@@ -3483,7 +3498,7 @@
     "title": "Y-6 phase 2 — Efficacy and safety of sublingual cilostazol and dexborneol for the treatment of acute ischaemic stroke: a randomised phase 2 trial in China.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/42621146/",
     "year": 2026,
-    "type": "Report",
+    "type": "Randomized trial",
     "checkedAt": "2026-10-01",
     "access": "PubMed bibliographic record checked; outcomes not reviewed here."
   },
@@ -3598,8 +3613,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/41642827/",
     "year": 2026,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: mRS 0–1 43.6 vs 34.2%, sICH 2.8 vs 0%. Full text (PMC12878635) not read."
   },
   {
     "id": "study-source-t-flavor",
@@ -3636,8 +3651,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/40616232/",
     "year": 2025,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: mRS 0–1 65.9 vs 54.9%, sICH 1.7 vs 0%. Full text not read."
   },
   {
     "id": "study-source-instant",
@@ -3648,8 +3663,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/42100960/",
     "year": 2026,
     "type": "Randomized trial",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record checked; outcomes not reviewed here."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25: mRS 0–1 63.8 vs 52.2% (RR 1.22, 95% CI 1.02–1.46), sICH in 1 vs 0 patients, 90-day mortality 0.6 vs 1.6% (359 patients, China); bibliographic record checked; full text not read."
   },
   {
     "id": "study-source-opens-2",
@@ -3804,14 +3819,15 @@
   {
     "id": "study-source-restart-extended-2021",
     "topicIds": [
-      "secondary-prevention"
+      "secondary-prevention",
+      "caa-ich-recurrence"
     ],
     "title": "RESTART extended follow-up — Effects of Antiplatelet Therapy After Stroke Caused by Intracerebral Hemorrhage: Extended Follow-up of the RESTART Randomized Clinical Trial.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/34477823/",
     "year": 2021,
     "type": "Report",
-    "checkedAt": "2026-10-01",
-    "access": "PubMed bibliographic record and notices checked; outcomes not reviewed here. Extended follow-up of the original randomized population."
+    "checkedAt": "2026-12-25",
+    "access": "Primary abstract read via PubMed 2026-12-25; bibliographic record and notices checked; summarized in the RESTART study card. Extended follow-up of the original randomized population."
   },
   {
     "id": "study-source-bhf-protect-tavi-cognition-2025",
@@ -3918,13 +3934,14 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/42560675/",
     "year": 2026,
     "type": "Meta-analysis",
-    "checkedAt": "2026-10-31",
-    "access": "PubMed abstract read 2026-10-31 (PMC13448797 not read); bibliographic record checked."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-10-31 (PMC13448797 not read); bibliographic record checked. Correction (JAMA Netw Open 2026;9(9):e2640849) read 2026-12-25: row headers of Figure 4, panels A and B."
   },
   {
     "id": "study-source-attest-2",
     "topicIds": [
-      "thrombolytic-choice"
+      "thrombolytic-choice",
+      "acute-reperfusion"
     ],
     "title": "ATTEST-2 — Tenecteplase versus alteplase for acute stroke within 4·5 h of onset: a randomised, parallel group, open-label trial.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/39424558/",
@@ -3967,8 +3984,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/40674672/",
     "year": 2025,
     "type": "Meta-analysis",
-    "checkedAt": "2026-10-31",
-    "access": "PubMed abstract read 2026-10-31; bibliographic record checked; full text not read."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25, disabling subgroup included; bibliographic record checked; full text not read."
   },
   {
     "id": "study-source-enchanted-bp",
@@ -4039,8 +4056,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/37166022/",
     "year": 2023,
     "type": "Guideline",
-    "checkedAt": "2026-10-03",
-    "access": "PubMed bibliographic record checked; recommendations summarized from the official SAEM page."
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25 (lists the recommendations without strength or certainty); bibliographic record checked; other details from the official SAEM page."
   },
   {
     "id": "study-source-acute-imbalance-syndrome",
@@ -4131,7 +4148,7 @@
   {
     "id": "study-source-asap-too",
     "topicIds": [
-      "af-prevention",
+      "left-atrial-appendage-closure",
       "caa-ich-recurrence"
     ],
     "title": "ASAP-TOO — Left Atrial Appendage Closure in Patients Considered Unsuitable for Oral Anticoagulation: Randomized Outcomes Through 5 Years in ASAP-TOO.",
@@ -4180,7 +4197,7 @@
   {
     "id": "study-source-simplaafy",
     "topicIds": [
-      "af-prevention"
+      "left-atrial-appendage-closure"
     ],
     "title": "SIMPLAAFY — Antithrombotic Therapy After Left Atrial Appendage Occlusion: The SIMPLAAFY Randomized Clinical Trial.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/42970643/",

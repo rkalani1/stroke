@@ -15,22 +15,23 @@ const LABEL = 'https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/221291O
 
 describe('evidence currency 2026-12-10', () => {
   it('validates on the review date', () => {
-    expect(validateClinicalReference(data, { now: new Date('2026-12-12T23:59:59Z') })).toEqual([]);
+    expect(validateClinicalReference(data, { now: new Date('2026-12-25T23:59:59Z') })).toEqual([]);
   });
 
-  it('states the asundexian US approval as labeled, and the LIBREXIA-STROKE registry status', () => {
+  it('states the asundexian US approval as labeled, and the LIBREXIA-STROKE result as a sponsor announcement', () => {
     // Label §1: "in combination with antiplatelet therapy ... recent noncardioembolic ischemic stroke (NIH Stroke Scale ≤15)
     // or high-risk transient ischemic attack"; §2.1 50 mg once daily; §2.5 not studied within 48 h before thrombolysis,
     // withheld ≥24 h after; §2.4 ≥24 h before elective procedures; §8.6 not recommended Child-Pugh B/C; §7.2 avoid
-    // combined P-gp and strong CYP3A4 inducers. NCT05702034: COMPLETED, last update posted 2026-12-01, no results.
+    // combined P-gp and strong CYP3A4 inducers. LIBREXIA-STROKE: topline miss announced December 2026, no event rates.
     const oceanic = study('oceanic-stroke');
     for (const phrase of ['US approval (November 2026, Sunharbo)', '50 mg once daily with antiplatelet therapy', 'NIHSS ≤15', 'withheld for at least 24 h after it',
-      'not recommended in Child-Pugh B or C', 'combined P-gp and strong CYP3A4 inducers', 'Not approved for AF', 'listed as completed on the registry (December 2026) with no results posted or published']) {
+      'not recommended in Child-Pugh B or C', 'combined P-gp and strong CYP3A4 inducers', 'Not approved for AF', 'LIBREXIA-STROKE; 12,523 participants) missed its primary end point', 'superiority not established (sponsor announcement, December 2026; no figures published)']) {
       expect(oceanic.limits).toContain(phrase);
     }
     expect(urls(oceanic)).toContain(LABEL);
+    expect(oceanic.sources.find(source => source.title.startsWith('LIBREXIA-STROKE topline'))).toMatchObject({ type: 'Report', access: expect.stringMatching(/press release.*Not peer reviewed; no event rates given\./) });
     expect(oceanic.sources.find(source => source.url === LABEL)).toMatchObject({ type: 'Drug label', checkedAt: '2026-12-10' });
-    expect(topic('research-adjuncts').summary).toContain('US-approved November 2026 with antiplatelet therapy');
+    expect(topic('research-adjuncts').summary).toContain('US-approved (November 2026) with antiplatelet therapy');
     expect(urls(topic('research-adjuncts'))).toContain(LABEL);
   });
 
@@ -45,8 +46,9 @@ describe('evidence currency 2026-12-10', () => {
   it('adds PIPERS and the CAPTIVA rivaroxaban-arm stop to the sICAS card', () => {
     // PMID 43147541 (JAMA Neurol 2026): 1,460 patients; 1-month recurrence 3.2% vs 10.3%, HR 0.37 (0.23–0.59).
     const card = topic('sicas');
-    expect(card.summary).toContain('(3.2 vs 10.3%; HR 0.37, 95% CI 0.23–0.59); follow-up was 1 month');
-    expect(card.summary).toContain('NINDS stopped the low-dose rivaroxaban-plus-aspirin arm');
+    expect(card.consider[1]).toContain('(3.2 vs 10.3%; HR 0.37, 95% CI 0.23–0.59); follow-up was 1 month');
+    expect(card.consider[1]).toContain('(not graded)');
+    expect(card.consider[2]).toContain('NINDS stopped the low-dose rivaroxaban-plus-aspirin arm in early 2026 (more safety events, futility)');
     expect(urls(card)).toEqual(expect.arrayContaining(['https://pubmed.ncbi.nlm.nih.gov/43147541/', 'https://www.ninds.nih.gov/news-events/news/press-releases/nih-halts-arm-clinical-trial-evaluating-potential-stroke-treatment']));
   });
 });

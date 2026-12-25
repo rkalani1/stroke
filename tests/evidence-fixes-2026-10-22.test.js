@@ -33,8 +33,8 @@ function innerSentenceEnds(text) {
 
 describe('evidence-fixes 2026-10-22: structure', () => {
   it('validates against the reference contract on the review date', () => {
-    // Review cutoff moved to 2026-11-14: the evidence-currency passes re-read and re-dated sources on 2026-10-31 and 2026-11-14.
-    expect(validateClinicalReference(data, { now: new Date('2026-12-12T23:59:59Z') })).toEqual([]);
+    // Review cutoff 2026-12-25: the date of the latest re-read sources.
+    expect(validateClinicalReference(data, { now: new Date('2026-12-25T23:59:59Z') })).toEqual([]);
   });
 
   it('keeps every Evidence bottom line a single sentence that ends cleanly', () => {
@@ -57,50 +57,55 @@ describe('evidence-fixes 2026-10-22: structure', () => {
 });
 
 describe('evidence-fixes 2026-10-22: high-severity items', () => {
-  it('ich-management (BL-05): the bundle bottom line carries the INTERACT3 130 floor', () => {
-    // INTERACT3 (PMC10401723): "<140 mm Hg within 1 h ... 130 mm Hg being the threshold for the cessation of treatment".
-    expect(line('ich-management')).toBe('Run the care bundle in the first hours (INTERACT3: better 6-month mRS, cOR 0.86): SBP <140 started early and reached within 1 h (stop lowering at 130); glucose 6.1–7.8 mmol/L (≈110–140 mg/dL; 7.8–10.0 mmol/L ≈140–180 mg/dL with diabetes); temperature ≤37.5 °C; INR <1.5 after warfarin.');
-    // ich-2022-25 (3: Harm) stays in the next sentence with its population.
-    expect(topic('ich-management').summary).toContain('Do not acutely lower SBP below 130 in mild-to-moderate ICH presenting with SBP >150 (AHA 2022, harm;');
-    // ESO/EANS 2025 PICO 2 consensus (archive): caution with SBP >220, hematoma >30 mL or planned evacuation (R1-60/61).
-    expect(topic('ich-management').caution).toBe('Intensive targets are less certain with SBP >220 mmHg, hematomas >30 mL or planned evacuation; avoid SBP drops >70 mmHg or below 110 (ESO 2025 consensus). The AHA 2022 floor is 130 (target 140, range 130–150); the ESO limit of 110 is a wider safety boundary, not a lower target.');
+  it('ich-management (BL-05): the bottom line carries the 2026 BP target, the next sentence the point to stop', () => {
+    // AHA/ASA ICH 2026 section 4.1 (AHA nursing slide set, read 2026-12-25): COR 1, LOE A for SBP 140–220; its notes call 130
+    // the stop-treatment threshold. The slides do not repeat ich-2022-25 (3: Harm below 130), so the card states no harm grade.
+    expect(line('ich-management')).toBe('Spontaneous ICH with SBP 140–220: start treatment as soon as possible, ideally within 6 h of onset, and reach 130–140 within 30–60 min of starting (AHA/ASA ICH 2026, COR 1).');
+    expect(topic('ich-management').summary).toContain('Stop lowering at 130: ATACH-2, which aimed for 110–139, found no functional benefit and more renal adverse events (9.0 vs 4.0%).');
+    expect(topic('ich-management').caution).toContain('do not repeat the 2022 recommendation that called lowering below 130 harmful');
+    // ESO/EANS 2025 PICO 2 consensus (archive); its cautions for SBP >220, hematoma >30 mL or planned evacuation are quoted in pico2-c2.
+    expect(topic('ich-management').caution).toContain('avoid SBP drops >70 mmHg or below 110 (ESO 2025 consensus); 110 is a safety limit, not a target');
     // Re-dated 2026-10-31: abstract and plain-language summary re-read for the ICH surgery card; BP consensus still from the archive.
     expect(coverage('eso-ich-2025')).toMatchObject({ checkedAt: '2026-10-31' });
     expect(coverage('eso-ich-2025').access).toContain('from the archived transcription');
   });
 
   it('antithrombotic-reversal (BL-36): anticoagulant reversal and antiplatelet transfusion are separate categories', () => {
-    // ich-2022-26 (1, C-LD); NCS/SCCM 2026 abstract (conditional); ich-2022-40 (3: Harm, B-R; aspirin, no emergency surgery).
-    expect(line('antithrombotic-reversal')).toBe('Anticoagulant-associated ICH: stop the anticoagulant and reverse it as soon as ICH is diagnosed (AHA 2022, COR 1); antiplatelet-associated ICH: no platelet transfusion unless neurosurgery is planned (NCS/SCCM 2026, conditional; AHA 2022 COR 3: Harm for aspirin).');
+    // AHA/ASA ICH 2026 section 4.2.1 (1, C-LD; within 60 min of ED arrival 2a, C-LD; AHA nursing slide set, read 2026-12-25);
+    // NCS/SCCM 2026 abstract (conditional); ich-2022-40 (3: Harm, B-R; aspirin, no emergency surgery), which the slides do not cover.
+    expect(line('antithrombotic-reversal')).toBe('Anticoagulant-associated ICH: stop the anticoagulant and reverse it as soon as ICH is diagnosed (AHA/ASA ICH 2026, COR 1), starting within 60 min of ED arrival (2a); antiplatelet-associated ICH: no platelet transfusion unless neurosurgery is planned (NCS/SCCM 2026, conditional; AHA/ASA 2022, COR 3: Harm for aspirin).');
     const card = topic('antithrombotic-reversal');
-    expect(card.summary).toContain('On aspirin and going to neurosurgery: platelet transfusion (conditional).');
+    expect(card.atAGlance).toContainEqual({ situation: 'Antiplatelet, no neurosurgery', action: 'No platelet transfusion', grade: 'NCS/SCCM 2026 · Conditional' });
+    expect(card.atAGlance).toContainEqual({ situation: 'Aspirin, neurosurgery planned', action: 'Platelet transfusion', grade: 'NCS/SCCM 2026 · Conditional' });
     expect(card.summary).not.toContain('Antiplatelets: no platelet transfusion unless neurosurgery is planned');
     expect(card.recommendations.find(rec => rec.id === 'ncs-reversal-2026-2-1')).toMatchObject({ cor: 'Conditional', loe: 'Low' });
-    expect(card.recommendations.find(rec => rec.id === 'ich-2022-26')).toMatchObject({ cor: '1', loe: 'C-LD' });
+    expect(card.recommendations.find(rec => rec.id === 'ich-2026-4.2.1-stop-and-reverse')).toMatchObject({ cor: '1', loe: 'C-LD' });
   });
 
   it('ich-expansion-ivh (BL-48): the no-hemostatic-benefit statement is limited to ICH without anticoagulants', () => {
     // FASTEST abstract: "no recent use of anticoagulation medication"; TICH-2 (PMC5976950) excluded anticoagulant-related ICH.
-    expect(line('ich-expansion-ivh')).toBe('In ICH without anticoagulant use, no hemostatic drug has been shown to improve function (anticoagulant-associated ICH still needs rapid reversal: AHA 2022, COR 1).');
+    // The row opens with what does limit expansion: AHA/ASA ICH 2026 sections 4.1 and 4.2.1, both COR 1 (AHA nursing slide set, read 2026-12-25).
+    expect(line('ich-expansion-ivh')).toBe('Limit expansion first: bring SBP from 140–220 to 130–140 within 30–60 min of starting treatment, and stop and reverse any anticoagulant at once (AHA/ASA ICH 2026, COR 1 for both).');
     const card = topic('ich-expansion-ivh');
-    expect(card.summary).toContain('Recombinant factor VIIa within 2 h (FASTEST) slowed growth by 3.7 mL but did not change 180-day mRS (cOR 1.09)');
+    expect(card.summary).toContain('In ICH without anticoagulant use, no hemostatic drug has been shown to improve function.');
+    expect(card.atAGlance).toContainEqual({ situation: 'No anticoagulant: recombinant factor VIIa within 2 h', action: 'No routine use: less growth (3.7 mL) but no better 180-day mRS (cOR 1.09), and more life-threatening thromboembolism (RR 3.41)', grade: 'ESO/EANS 2025 · Weak, very low certainty; FASTEST' });
+    expect(card.atAGlance.find(item => item.situation === 'No anticoagulant: tranexamic acid').action).toMatch(/^No functional benefit; may be considered to limit expansion if joining a trial is not possible$/);
     expect(source(card, '29778325')).toMatchObject({ checkedAt: '2026-10-22' });
     expect(source(card, '29778325').access).toContain('excluded ICH secondary to anticoagulation, thrombolysis, trauma or a structural abnormality');
   });
 
   it('stroke-pneumonia (R1-32 and related): diagnosis, prevention and treatment carry ESO 2026 limits', () => {
     const card = topic('stroke-pneumonia');
-    // PMC13151663: standardized criteria; CT and CRP "useful adjuncts in selected cases".
-    expect(line('stroke-pneumonia')).toBe('Diagnose stroke-associated pneumonia with standardized criteria (e.g., PISCES probable or definite), not from a risk score; chest CT or CRP may add value in selected cases (ESO 2026).');
-    // ESO: early mobilisation within 48 h; ais-2026-181 (3: Harm) for high-dose very early mobilization within 24 h.
-    expect(card.summary).toContain('early mobilization within 48 h (ESO 2026), avoiding high-dose, very early mobilization within 24 h of onset (AHA/ASA AIS 2026, COR 3: Harm)');
-    expect(card.summary).toContain('do not give prophylactic antibiotics (AHA/ASA AIS 2026, COR 3: No Benefit; ESO 2026)');
-    // ESO expert consensus: cultures where feasible, HAP protocols beyond day 7, ≥5 days, stop if SAP is refuted.
-    expect(card.summary).toContain('take cultures where feasible and start empirical antibiotics promptly under local protocols for aspiration-associated pathogens (onset >7 days after stroke: hospital-acquired pneumonia protocols)');
-    expect(card.summary).toContain('give at least 5 days guided by response and stop early if SAP is refuted (ESO 2026 expert consensus)');
-    expect(card.consider).toHaveLength(3);
-    expect(card.consider[2]).toContain('cultures and local microbiology for de-escalation or stopping');
-    expect(source(card, '42095755')).toMatchObject({ checkedAt: '2026-10-22' });
+    // PMC13151663 consensus: standardized criteria such as PISCES; antibiotics "ideally within a few hours" of diagnosis; cultures first where feasible.
+    expect(line('stroke-pneumonia')).toBe('Suspected pneumonia after stroke: confirm it with standardized criteria (e.g., PISCES probable or definite), take cultures where feasible and start empirical antibiotics promptly, ideally within a few hours of the diagnosis (ESO 2026 consensus).');
+    // ESO: early mobilisation within 48 h; ais-2026-160 (1), -163 (2b) and -181 (3: Harm, high-dose very early mobilization within 24 h).
+    expect(card.summary).toContain('Prevention: swallow screening (AHA/ASA AIS 2026, COR 1), oral care (2b), positioning, and mobilization within 48 h (ESO 2026) but not at high dose in the first 24 h (AHA/ASA AIS 2026, COR 3: Harm)');
+    expect(card.summary).toContain('Do not give prophylactic antibiotics (AHA/ASA AIS 2026, COR 3: No Benefit; ESO 2026)');
+    // ESO expert consensus: HAP protocols beyond day 7, ≥5 days, stop if SAP is refuted.
+    expect(card.summary).toContain('Treat under local protocols for aspiration-associated pathogens (onset >7 days after stroke: hospital-acquired pneumonia protocols) for at least 5 days, guided by response, and stop early if pneumonia is refuted (ESO 2026 consensus)');
+    expect(card.consider).toHaveLength(2);
+    expect(card.consider[1]).toContain('cultures and local microbiology for de-escalation or stopping');
+    expect(source(card, '42095755')).toMatchObject({ checkedAt: '2026-12-25' });
     expect(source(card, '42095755').access).toContain('PMC13151663');
   });
 });
@@ -112,22 +117,24 @@ describe('evidence-fixes 2026-10-22: medium-severity bottom lines', () => {
     // NCS/SCCM 2016 (archive): discontinue thrombolytic when ICH is present or suspected.
     expect(line('post-ivt-complications')).toBe('Neurological worsening during or after IVT: stop any running thrombolytic and get an emergent CT.');
     expect(topic('post-ivt-complications').summary).not.toContain('protocol: stop a running thrombolytic');
-    // ich-2022-26: reversal as soon as possible after diagnosis.
-    expect(line('anticoagulant-labels')).toContain('in anticoagulant-associated ICH, identify the drug and last dose but do not delay reversal (AHA 2022, COR 1)');
+    // AHA/ASA ICH 2026 section 4.2.1 (1, C-LD; AHA nursing slide set): reversal as soon as possible after diagnosis.
+    expect(line('anticoagulant-labels')).toContain('in anticoagulant-associated ICH, identify the drug and last dose but do not delay reversal (AHA/ASA ICH 2026, COR 1)');
     // ais-2026-154 "early oral anticoagulation" vs ais-2026-159 (3: No Benefit).
-    expect(line('af-timing')).toMatch(/^Early oral anticoagulation is reasonable/);
+    expect(line('af-timing')).toMatch(/^In carefully selected patients with AF and ischemic stroke, start the DOAC within 48 h/);
     // secondary-prevention-2021-116; ais-2026-142; AHA 2024 dissection statement #16 (archive).
     expect(line('dissection')).toContain('Extracranial carotid or vertebral dissection with stroke or TIA');
-    expect(line('dissection')).toContain('a large infarct, hemorrhagic transformation or intradural extension may favor antiplatelet therapy (AHA 2024)');
+    expect(line('dissection')).toContain('start an antiplatelet or an anticoagulant (either is reasonable; AHA 2026, 2a)');
+    expect(topic('dissection').atAGlance).toContainEqual({ situation: 'Drug choice', action: 'Antiplatelet or anticoagulant, by ischemic and bleeding risk', grade: 'AHA 2026 · COR 2a' });
+    expect(topic('dissection').atAGlance).toContainEqual({ situation: 'Large infarct, hemorrhagic transformation or intradural extension', action: 'Antiplatelet therapy may be favored', grade: 'AHA 2024 statement (ungraded)' });
     // AHA 2026 maternal abstract; ESO 2022 (PMC9134774) individual benefit/risk consensus.
     expect(line('maternal-stroke')).toContain('but IVT needs an individual risk–benefit review (ESO 2022 consensus)');
-    // PMID 35343235 abstract: "suggest ... when treated, despite their generally worse prognosis overall".
-    expect(line('preexisting-disability')).toContain('observational data suggest many treated patients can return to their own baseline despite a worse overall prognosis');
-    // ais-2026-110 (2a, B-NR); the unverifiable ASH acute-transfusion wording was not added.
-    expect(line('sickle-cell-stroke')).toContain('urgent joint stroke and hematology care, including transfusion decisions');
-    expect(topic('sickle-cell-stroke').summary).not.toMatch(/exchange transfusion|ASH 2020/);
-    // Lecanemab AUR (PMC10313141) and donanemab AUR (PMC12180672) 5.3.
-    expect(line('antiamyloid-vascular-risk')).toContain('appropriate-use recommendations advise against thrombolysis in treated patients');
+    // PMID 35343235 statement: no "blanket disability cutoff"; abstract: "substantial potential to retain their prestroke level of disability".
+    expect(line('preexisting-disability')).toBe('A prestroke mRS cutoff alone probably should not exclude a patient from IVT or EVT; decide case by case from the patient’s real baseline and values (AHA 2022 statement, ungraded).');
+    expect(topic('preexisting-disability').summary).toContain('substantial potential to keep their prestroke function, but much higher mortality than treated patients without it');
+    // Transfusion comes first since 2026-12-25: two PMC reviews now give the ASH 2020 advice (tests/hospital-evidence-2026-12-25.test.js).
+    expect(line('sickle-cell-stroke')).toContain('call stroke and hematology together');
+    // Lecanemab AUR (PMC10313141) and donanemab AUR (PMC12180672) 5.3; ARIA Summit 2026 (PMC13695822).
+    expect(line('antiamyloid-vascular-risk')).toContain('in treated patients, generally avoid IVT and take an LVO directly to thrombectomy');
     // ais-2026-116 (1, A): 6–24 h, ASPECTS 3–5, age <80, no significant mass effect.
     expect(line('evt-selection')).toContain('or ASPECTS 3–5 with age <80 and no significant mass effect (AHA 2026, COR 1)');
     // ais-2026-120 (2a) and -121 (3: No Benefit).
@@ -137,21 +144,23 @@ describe('evidence-fixes 2026-10-22: medium-severity bottom lines', () => {
     // ais-2026-72/-74 (1), -73/-76 (2a), -77 (3: Harm, anterior LVO, mTICI 2b–3, 72 h).
     expect(line('acute-bp')).toContain('Before IVT <185/110 (AHA 2026, COR 1)');
     expect(line('acute-bp')).toContain('but do not target SBP <140 for 72 h after successful (mTICI 2b–3) anterior-LVO EVT (COR 3: Harm)');
-    // ICAA/WSO 2025 rec 1 (archive): suspect CAA at age ≥50.
-    expect(line('caa-ich-recurrence')).toMatch(/^In patients aged 50 or older, suspect CAA/);
+    // ICAA/WSO 2025 rec 1 (archive): suspect CAA at age ≥50. Since 2026-12-25 it follows the restart answer in the collapsed row.
+    expect(topic('caa-ich-recurrence').summary).toContain('Suspect CAA at age ≥50 with lobar ICH, convexity SAH or transient focal episodes;');
     // NCS 2023 GPS 1 (PMC10959839); NCS 2026 LHI goals-of-care recommendation (PMC13249629, strong).
-    expect(line('neuroprognostication')).toContain('defer ICH neuroprognostication for at least the first 48–72 h of ICU admission (NCS 2023 good-practice statement)');
+    expect(line('neuroprognostication')).toContain('Do not settle prognosis early: defer ICH neuroprognostication for at least the first 48–72 h of ICU admission (NCS 2023 good-practice statement)');
     expect(line('neuroprognostication')).toContain('discuss goals before deterioration in large hemispheric infarction (NCS 2026, strong)');
     // ESC 2023 t13-5/t22-4 (III, C) and t13-4 (IIb, C), archive scope.
     expect(line('endocarditis')).toContain('do not give IV thrombolysis (ESC 2023, class III; thrombectomy may be considered, IIb)');
     // ACC/AHA 2026 4.2.6-4 (archive): very high risk = ischemic stroke plus another major event or ≥2 high-risk conditions.
     expect(line('lipid-management')).toContain('but LDL-C <55 when very high risk (ischemic stroke plus another major ASCVD event or ≥2 high-risk conditions; ACC/AHA 2026, COR 1)');
     // secondary-prevention-2021-28/-30; long-term targets do not apply acutely.
-    expect(line('bp-prevention')).toMatch(/^For long-term prevention after stroke or TIA \(not the acute phase\)/);
+    expect(line('bp-prevention')).toMatch(/^For long-term prevention after ischemic stroke, TIA or ICH \(not the acute phase\)/);
     // OCEANIC-STROKE abstract: randomized within 72 h; nonlacunar infarct or atherosclerosis required.
     // 2026-12-10: the regulatory qualifier now names the US approval and its population (Sunharbo label, NDA 221291).
-    expect(line('research-adjuncts')).toContain('US-approved November 2026 with antiplatelet therapy after noncardioembolic stroke with NIHSS ≤15 or high-risk TIA; 50 mg once daily; withhold for at least 24 h after thrombolysis; not for AF');
-    expect(line('research-adjuncts')).toContain('within 72 h of noncardioembolic ischemic stroke or high-risk TIA with a nonlacunar infarct or atherosclerosis');
+    expect(line('research-adjuncts')).toContain('US-approved (November 2026) with antiplatelet therapy after noncardioembolic stroke with NIHSS ≤15 or high-risk TIA, not for AF');
+    // Label dose and thrombolysis interval: first table row. Trial population: next key point.
+    expect(topic('research-adjuncts').atAGlance[0]).toEqual({ situation: 'Asundexian (factor XIa inhibitor)', action: 'Approved with antiplatelets after noncardioembolic stroke (NIHSS ≤15) or high-risk TIA, not AF: 50 mg once daily, ≥24 h after thrombolysis', grade: 'US-approved November 2026 (label)' });
+    expect(topic('research-adjuncts').summary).toContain('OCEANIC-STROKE started asundexian within 72 h, with a nonlacunar infarct or atherosclerosis');
   });
 });
 
@@ -159,8 +168,11 @@ describe('evidence-fixes 2026-10-22: medium-severity card content', () => {
   it('recovery (R1-02): the SSRI No Benefit grade is scoped to recovery, not diagnosed depression', () => {
     // FOCUS/AFFINITY/EFFECTS started fluoxetine 2–15 days after stroke; FOCUS excluded current SSRI-treated depression.
     const card = topic('recovery');
-    expect(card.summary).toContain('increased fractures (FOCUS, AFFINITY, EFFECTS), when started 2–15 days after stroke; this does not apply to treating diagnosed depression');
-    expect(card.summary).toContain('treat diagnosed depression (COR 1)');
+    // Since the density pass of 2026-12-25 the scope and the depression grade are table rows.
+    const row = situation => card.atAGlance.find(item => item.situation === situation);
+    expect(card.summary).toContain('increased fractures (FOCUS, AFFINITY, EFFECTS), when started 2–15 days after stroke');
+    expect(row('SSRI after ischemic stroke').action).toContain('this does not apply to treating diagnosed depression');
+    expect(row('Mood')).toMatchObject({ action: expect.stringContaining('treat diagnosed depression'), grade: 'AHA/ASA AIS 2026 · COR 1' });
     expect(card.caution).toContain('Grades are from AHA/ASA AIS 2026 (acute ischemic stroke)');
   });
 
@@ -179,21 +191,27 @@ describe('evidence-fixes 2026-10-22: medium-severity card content', () => {
 
   it('inpatient-medical-complications (R1-34/35): AIS grades are labeled as AIS and kept separate', () => {
     // ais-2026-82 (2a), -83 (3: No Benefit), -78 (1), -178 (3: Harm, indwelling catheters); SHINE 80–130 vs 80–179.
-    const card = topic('inpatient-medical-complications');
-    expect(card.summary).toContain('In ischemic stroke (AHA 2026): treat persistent hyperglycemia to 140–180 mg/dL with close monitoring (2a) but not with IV insulin to 80–130 (COR 3: No Benefit; SHINE vs a sliding-scale 80–179 target');
-    expect(card.summary).toContain('avoid routine indwelling bladder catheters (COR 3: Harm)');
-    expect(card.summary).toContain('ICH glucose and temperature targets differ (see the ICH card).');
+    const card = topic('inpatient-medical-complications'), row = situation => card.atAGlance.find(item => item.situation === situation);
+    // ais-2026-81 (1): hypoglycemia below 60 mg/dL.
+    expect(row('Glucose, ischemic stroke')).toEqual({ situation: 'Glucose, ischemic stroke', action: 'Treat hypoglycemia below 60 mg/dL; bring persistent hyperglycemia to 140–180 mg/dL with close monitoring, not to 80–130 with IV insulin', grade: 'AHA 2026 · COR 1; COR 2a; COR 3: No Benefit' });
+    expect(row('Bladder')).toMatchObject({ action: expect.stringContaining('No routine indwelling catheter'), grade: expect.stringContaining('AHA 2026 · COR 3: Harm') });
+    // AHA/ASA ICH 2026 sections 4.3.5 (1, C-LD; 2a, C-LD) and 4.3.6 (2b, C-LD; surface cooling 3: No Benefit), from the two AHA slide sets.
+    expect(row('Glucose, ICH')).toEqual({ situation: 'Glucose, ICH', action: 'Prevent and treat hypoglycemia (<40–60 mg/dL); treat above 180–200 mg/dL. Within 6 h of onset the care bundle is stricter: see the ICH card', grade: 'AHA/ASA ICH 2026 · COR 1; COR 2a' });
+    expect(row('Fever')).toEqual({ situation: 'Fever', action: 'Ischemic stroke: target normothermia and treat the source. ICH: treat fever with drugs; no surface cooling to prevent it', grade: 'AHA 2026 · COR 1; AHA/ASA ICH 2026 · COR 2b, COR 3: No Benefit' });
     expect(card.caution).toContain('aphasia, delirium and neurological worsening can coexist');
-    expect(card.related.map(link => link.href)).toEqual(['#/evidence/imaging-follow-up', '#/evidence/ich-management']);
+    expect(card.related.map(link => link.href)).toEqual(expect.arrayContaining(['#/evidence/imaging-follow-up', '#/evidence/ich-management']));
   });
 
   it('maternal-stroke (R1-11/12): ESO consensus limits and the source access scope are explicit', () => {
     const card = topic('maternal-stroke');
-    expect(card.summary).toContain('thrombectomy for LVO (preferred over IVT whenever possible) and IVT (in pregnancy by majority), not withheld if thrombectomy is unavailable');
-    expect(card.summary).toContain('(systolic ≥160 or diastolic ≥110 mmHg, confirmed within 15 minutes)');
+    // Table rows since the density pass of 2026-12-25.
+    const row = situation => card.atAGlance.find(item => item.situation === situation);
+    expect(row('LVO').action).toBe('Thrombectomy, preferred over IVT whenever possible');
+    expect(row('IVT, pregnant or postpartum')).toMatchObject({ action: expect.stringMatching(/^IVT can be given after an individual risk–benefit review; do not withhold it if thrombectomy is unavailable\./), grade: 'ESO 2022 · expert consensus (in pregnancy by majority)' });
+    expect(row('SBP ≥160 or DBP ≥110, confirmed within 15 min (also postpartum)').action).toMatch(/^Emergency: /);
     expect(card.caution).toContain('Acute stroke alone is not an indication for immediate delivery; stabilize the mother first');
     const statement = source(card, '41603019');
-    expect(statement).toMatchObject({ checkedAt: '2026-10-22', title: 'Prevention and Treatment of Maternal Stroke in Pregnancy and Postpartum: A Scientific Statement From the American Heart Association' });
+    expect(statement).toMatchObject({ checkedAt: '2026-12-25', title: 'Prevention and Treatment of Maternal Stroke in Pregnancy and Postpartum: A Scientific Statement From the American Heart Association' });
     expect(statement.access).toContain('not verified against the full statement');
     expect(coverage('eso-stroke-in-women-2022').access).toContain('Search to 2020; interpret with newer evidence');
     expect(coverage('eso-stroke-in-women-2022').access).toContain('Erratum 37021188 not reconciled');
@@ -220,14 +238,14 @@ describe('evidence-fixes 2026-10-22: medium-severity card content', () => {
     expect(topic('visual-recovery').summary).toContain('partial or total occlusion can relieve diplopia; total occlusion leaves the patient monocular');
     // FOOD (PMID 15733717): death +1.0% (P=0.9).
     const dysphagia = topic('poststroke-dysphagia');
-    expect(dysphagia.caution).toContain('without a difference in death alone');
+    expect(dysphagia.caution).toContain('without a significant difference in death alone');
     expect(source(dysphagia, '15733717')).toMatchObject({ checkedAt: '2026-10-22', type: 'Randomized trial' });
-    // CLOTS 3 (PMID 23727163) and ais-2026-169/-170/-171; ich-2022-58 (hemorrhage-expansion balance).
+    // CLOTS 3 (PMID 23727163) and ais-2026-169/-170/-171; AHA/ASA ICH 2026 section 4.3.3 (hemorrhage-expansion balance).
     const vte = topic('vte-prevention');
-    expect(vte.summary).toContain('intermittent pneumatic compression unless contraindicated (AHA/ASA AIS 2026, COR 1;');
+    expect(vte.summary).toContain('intermittent pneumatic compression (IPC) unless contraindicated (AHA/ASA AIS 2026, COR 1;');
     expect(vte.summary).toContain('is reasonable to reduce VTE (2a), although a survival benefit is not well established (2b)');
     expect(vte.summary).toContain('weighing VTE prevention against hematoma expansion');
-    expect(source(vte, '23727163')).toMatchObject({ checkedAt: '2026-10-22' });
+    expect(source(vte, '23727163')).toMatchObject({ checkedAt: '2026-12-25' });
   });
 
   it('links the new sources and routes without changing coverage counts', () => {
@@ -243,7 +261,7 @@ describe('evidence-fixes 2026-10-22: medium-severity card content', () => {
     // (cardioembolic) added the AHA 2026 endocarditis statement, the 2025 SCAI/HRS LAAO guideline and the WSO 2025 AF statement;
     // (recovery-populations) added CSBPR 2025 rehabilitation Parts One and Three, the WSO 2025 sex/gender statement, IPSO pediatric
     // ICH Parts 1 and 2, the VasCog-2-WSO criteria and the AHA 2026 health literacy statement. Currency 2026-11-14 (EV-CUR-08)
-    // added the SVIN 2026 ICAS-LVO brief practice update.
-    expect(read('src/reference/coverage.json')).toHaveLength(125);
+    // added the SVIN 2026 ICAS-LVO brief practice update. Review 2026-12-25 added the 2026 AHA/ASA ICH and SNIS 2026 aneurysm guidelines.
+    expect(read('src/reference/coverage.json')).toHaveLength(127);
   });
 });

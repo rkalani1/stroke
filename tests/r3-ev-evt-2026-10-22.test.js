@@ -19,21 +19,25 @@ const studySources = () => Object.fromEntries(read('src/reference/study-sources.
 
 describe('r3 ev-evt: systems of care and reperfusion overview', () => {
   it('validates against the reference contract on the review date', () => {
-    // Review cutoff moved to 2026-11-14: the evidence-currency passes re-read and re-dated sources on 2026-10-31 and 2026-11-14.
-    expect(validateClinicalReference(data, { now: new Date('2026-12-12T23:59:59Z') })).toEqual([]);
+    // Review cutoff 2026-12-25: the date of the latest re-read sources.
+    expect(validateClinicalReference(data, { now: new Date('2026-12-25T23:59:59Z') })).toEqual([]);
   });
 
   it('rural-telestroke keeps each EMS destination grade inside its own setting (evt-a-systems#0)', () => {
-    const summary = topic('rural-telestroke').summary;
+    // Table rows since 2026-12-25: each row carries one setting and its own class.
+    const { summary, atAGlance } = topic('rural-telestroke'), row = grade => atAGlance.find(item => item.grade === grade);
+    // ais-2026-15 (1, B-NR).
+    expect(summary).toContain('EMS should go to the closest appropriate stroke-capable hospital (COR 1); with a suspected LVO, whether to go straight to a thrombectomy center depends on the local stroke system.');
     // ais-2026-16 (2a, B-NR): "In areas with local access to thrombectomy-capable centers".
-    expect(bottomLine(summary)).toContain('for suspected LVO direct transport to a locally accessible thrombectomy center is reasonable (2a)');
+    expect(row('AHA 2026 · COR 2a')).toEqual({ situation: 'Suspected LVO, thrombectomy center locally accessible', action: 'Direct transport to the local thrombectomy center can be beneficial', grade: 'AHA 2026 · COR 2a' });
     // ais-2026-17 (2b, B-NR): "without well-coordinated stroke systems of care and without local facilities
     // proficient in thrombolysis and secondary transfer ... (provided it does not disqualify the patient from IVT)".
-    expect(summary).toContain('Where there is neither a well-coordinated stroke system nor a local hospital proficient in thrombolysis and secondary transfer, direct transport to the closest thrombectomy-capable center may be reasonable if it does not disqualify the patient from IVT (2b).');
+    expect(row('AHA 2026 · COR 2b')).toEqual({ situation: 'Suspected LVO, no well-coordinated system and no local hospital proficient in IVT and secondary transfer', action: 'Direct transport to the closest thrombectomy center may be reasonable if it does not disqualify the patient from IVT', grade: 'AHA 2026 · COR 2b' });
     // ais-2026-18 (3: No Benefit, B-R): "In areas with well-coordinated stroke systems and local facilities proficient
     // in thrombolysis and secondary transfer ... a distant TSC (e.g., 45-60 minutes away) does not improve 3-month clinical outcomes."
-    expect(summary).toContain('In a well-coordinated stroke system with a local stroke center proficient in thrombolysis and secondary transfer, bypassing it for a distant thrombectomy-capable center (e.g., 45–60 min away) does not improve 3-month outcome (COR 3: No Benefit).');
-    expect(summary).not.toContain('for a distant one');
+    expect(row('AHA 2026 · COR 3: No Benefit')).toEqual({ situation: 'Suspected LVO, well-coordinated system, local stroke center proficient in IVT and secondary transfer', action: 'Do not bypass the local center for a distant thrombectomy center (e.g., 45–60 min away): 3-month outcome is no better', grade: 'AHA 2026 · COR 3: No Benefit' });
+    // "such a hospital" in the 2b row refers to the row above it.
+    expect(atAGlance.indexOf(row('AHA 2026 · COR 2b'))).toBe(atAGlance.indexOf(row('AHA 2026 · COR 3: No Benefit')) + 1);
   });
 
   it('acute-reperfusion states each EVT tier with its own grade (evt-a-systems#1)', () => {
@@ -47,11 +51,11 @@ describe('r3 ev-evt: systems of care and reperfusion overview', () => {
   });
 
   it('antithrombotic-reversal bottom line scopes COR 1 reversal to anticoagulants (design-shell#0, already fixed in 8541ec1)', () => {
-    // ich-2022-26 (1, C-LD): "anticoagulant-associated spontaneous ICH"; ich-2022-40 (3: Harm, B-R): platelet
-    // transfusion for aspirin-associated ICH without emergency surgery (archived transcription, git 4f8e99d).
+    // AHA/ASA ICH 2026 section 4.2.1 (1, C-LD; within 60 min of ED arrival 2a), AHA nursing slide set read 2026-12-25; ich-2022-40
+    // (3: Harm, B-R): platelet transfusion for aspirin-associated ICH without emergency surgery (archived transcription, git 4f8e99d).
     const line = bottomLine(topic('antithrombotic-reversal').summary);
     expect(line).toMatch(/^Anticoagulant-associated ICH: stop the anticoagulant and reverse it/);
-    expect(line).toContain('(AHA 2022, COR 1); antiplatelet-associated ICH: no platelet transfusion unless neurosurgery is planned');
+    expect(line).toContain('(AHA/ASA ICH 2026, COR 1), starting within 60 min of ED arrival (2a); antiplatelet-associated ICH: no platelet transfusion unless neurosurgery is planned');
   });
 });
 
@@ -86,14 +90,17 @@ describe('r3 ev-evt: large core and thrombectomy selection', () => {
 describe('r3 ev-evt: MeVO, basilar and EVT technique', () => {
   it('medium-distal-evt shows each SVIN ACA/PCA 2b beside its COR 3 default (evt-c-basilar-mevo-neuroint#0)', () => {
     // SVIN MeVO 2026 (PMC13331429): ACA COR 3 B-NR and 2b B-NR; PCA COR 3 B-NR and 2b B-R; M3/M4 COR 3 B-R.
-    expect(topic('medium-distal-evt').consider[1]).toBe('SVIN 2026: routine EVT is not recommended for distal ACA (A2/A3) or isolated PCA occlusion (COR 3: No Benefit, B-NR) and is not standard for M3/M4 (COR 3: No Benefit, B-R); it may be considered case by case for ACA occlusion with disabling deficits, large territory at risk, favorable imaging and good baseline function (2b, B-NR), and in selected patients with P1–P3 occlusion who present early, have severe deficits or cannot receive IVT (2b, B-R).');
+    // 2026-12-25: grouped by grade, and the M2 rating added (same full text): "Routine EVT is not recommended for patients with distal or
+    // nondominant M2 occlusions presenting with low stroke severity and nondisabling symptoms (class III: no benefit; LOE A)".
+    expect(topic('medium-distal-evt').consider[1]).toBe('SVIN 2026 by site. Not routine (COR 3: No Benefit): distal or nondominant M2 with low severity and nondisabling symptoms (A), M3/M4 (B-R), distal ACA (A2/A3) and isolated PCA (B-NR). Case by case (2b): ACA occlusion with disabling deficits, large territory at risk, favorable imaging and good baseline function (B-NR); P1–P3 occlusion in patients who present early, have severe deficits or cannot receive IVT (B-R).');
   });
 
   it('neurointerventional-care gives ANGEL-REBOOT its population and its 1-year report (evt-c-basilar-mevo-neuroint#1)', () => {
     // PMID 38914085: eTICI 0–2a or residual stenosis >70%; tirofiban in 334/348 (96%); cOR 0.86; sICH 8/175 vs 1/169.
     // PMID 41122847 (Circulation 2025): 1-year generalized OR 1.34; treated-artery recurrence 7/166 vs 21/160.
     const card = topic('neurointerventional-care');
-    expect(card.summary).toContain('Rescue angioplasty or stenting after failed EVT remains uncertain (2b); in ANGEL-REBOOT (China; eTICI 0–2a or >70% residual stenosis after EVT, tirofiban in 96%) it did not improve 90-day mRS (cOR 0.86) and raised sICH (5 vs 1%); a later 1-year report (2025, after the AHA 2026 literature window) found a better mRS distribution (generalized OR 1.34), less same-artery recurrence (4 vs 13%) and similar mortality (15 vs 17%).');
+    expect(card.summary).toContain('Rescue angioplasty or stenting did not improve 90-day mRS in ANGEL-REBOOT (China; eTICI 0–2a or >70% residual stenosis after EVT, tirofiban in 96%; cOR 0.86). The 1-year ANGEL-REBOOT report (2025, after the AHA 2026 literature window) found a better mRS distribution (generalized OR 1.34), less same-artery recurrence (4 vs 13%) and similar mortality (15 vs 17%).');
+    expect(card.atAGlance).toContainEqual({ situation: 'Failed EVT', action: 'Rescue angioplasty or stenting: benefit uncertain, with more sICH in ANGEL-REBOOT (5 vs 1%)', grade: 'AHA 2026 · COR 2b · ais-2026-130' });
     // Cited directly on the card (not through study-sources.json, whose entry count another test pins).
     expect(source(card, '41122847')).toMatchObject({ year: 2025, type: 'Report', checkedAt: '2026-10-22' });
     expect(read('src/reference/expanded-vascular.json').find(record => record.id === 'neurointerventional-care').sources.map(item => item.url)).toContain(pubmed('41122847'));
@@ -103,9 +110,9 @@ describe('r3 ev-evt: MeVO, basilar and EVT technique', () => {
     // CHOICE-2 (PMID 42096239): mortality 12.1% vs 6.4%, P = .03. PEARL (PMID 42262770): 17.1% vs 11.3%, P = .12.
     // AHA 2026 abstract (PMID 41582814): literature "published through March 2025"; PEARL 2025-10-13;
     // ANGEL-TNK entered PubMed April–July 2025; CHOICE-2 2026-06; IAT-TOP 2026.
-    const line = topic('neurointerventional-care').consider[3];
+    const line = topic('neurointerventional-care').consider[1];
     expect(line).toContain('ANGEL-TNK, PEARL and CHOICE-2 improved mRS 0–1 (CHOICE-2 57.5 vs 42.5%), but 90-day mortality was higher with IA alteplase in CHOICE-2 (12.1 vs 6.4%, P=.03) and PEARL (17.1 vs 11.3%, not significant);');
-    expect(line).toContain('ANGEL-TNK and PEARL (2025) appeared after the AHA 2026 literature window (through March 2025), CHOICE-2 and IAT-TOP after the guideline itself.');
+    expect(line).toContain('ANGEL-TNK, PEARL, CHOICE-2 and IAT-TOP came after the AHA 2026 literature window (through March 2025).');
     expect(line).not.toContain('CHOICE-2 and IAT-TOP postdate AHA 2026.');
   });
 
@@ -121,10 +128,12 @@ describe('r3 ev-evt: MeVO, basilar and EVT technique', () => {
   it('research-adjuncts shows the AHA pre-EVT tirofiban grade and dates the other trials correctly (evt-c-basilar-mevo-neuroint#5)', () => {
     // ais-2026-132 (3: No Benefit, B-R) for preprocedural tirofiban before EVT; ais-2026-138 (2b, B-R) for IV tirofiban.
     // RESCUE BT 2022 (PMID 35943471) predates the guideline; ASSET-IT 2025-07-04 (PMID 40616232) postdates its window.
-    const line = topic('research-adjuncts').consider[3];
-    expect(line).toContain('IV tirofiban before EVT was neutral (RESCUE BT), and in branch atheromatous disease stroke within 48 h two Chinese RCTs were neutral (STRATEGY, tirofiban plus aspirin vs aspirin: early deterioration or stroke 17.1 vs 19.6%, HR 0.88; a 513-patient open-label trial of tirofiban alone vs oral antiplatelets: mRS 0–1 70.2 vs 69.8%), and AHA 2026 rates preprocedural tirofiban before EVT as not useful (COR 3: No Benefit, B-R).');
-    expect(line).toContain('With literature through March 2025, before ASSET-IT, INSTANT and ATTRACTION, AHA 2026 rates IV tirofiban efficacy as not well established (COR 2b, B-R).');
-    expect(line).not.toContain('predating these trials');
+    const { atAGlance, consider, caution } = topic('research-adjuncts');
+    expect(atAGlance).toContainEqual({ situation: 'Tirofiban', action: 'Do not use before EVT. Other uses are not well established: Chinese RCTs are mixed', grade: 'AHA 2026 · COR 3: No Benefit before EVT; otherwise COR 2b (both LOE B-R) · ais-2026-132, -138' });
+    // Both comparators stay: STRATEGY (PMID 42671865) added tirofiban to aspirin; PMID 42894564 gave it instead of oral antiplatelets.
+    expect(consider[1]).toContain('IV before EVT (RESCUE BT), and branch atheromatous disease within 48 h, added to aspirin (STRATEGY, early deterioration or stroke 17.1 vs 19.6%, HR 0.88) or instead of oral antiplatelets (513 patients, open-label, mRS 0–1 70.2 vs 69.8%).');
+    expect(caution).toContain('AHA 2026 reviewed literature through March 2025, before ASSET-IT, INSTANT, ATTRACTION and the cytoprotection and cooling RCTs.');
+    expect([...consider, caution].join(' ')).not.toContain('predating these trials');
   });
 });
 
@@ -132,16 +141,17 @@ describe('r3 ev-evt: study cards and source design labels', () => {
   it('distal cites the 12-month report for its 12-month result (evt-d-studies#0)', () => {
     // PMID 42105785: "adjusted common odds ratio for better functional outcome 0·81, 95% CI 0·59-1·12".
     const card = study('distal');
-    expect(card.limits).toContain('At 12 months there was still no benefit (adjusted common OR for better mRS 0.81; 95% CI 0.59–1.12; Lancet Neurol 2026).');
-    expect(card.limits).not.toContain('acOR');
+    expect(card.later).toBe('At 12 months there was still no benefit (adjusted common OR for better mRS 0.81; 95% CI 0.59–1.12; Lancet Neurol 2026).');
+    expect(card.limits).not.toContain('12 months');
     expect(source(card, '42105785')).toMatchObject({ year: 2026, type: 'Report', checkedAt: '2026-10-22' });
     expect(source(card, '39908430')).toBeTruthy();
   });
 
   it('attention limits state the registry age-specific imaging and baseline limits (evt-d-studies#1)', () => {
     // NCT04751708: NIHSS ≥10; exclude mRS ≥3 if <80 and mRS ≥1 if ≥80; exclude PC-ASPECTS <6 if <80 (<8 if ≥80).
-    // Currency 2026-10-31 (evt-acute-bp): 3-year outcomes (JAMA Neurol 2026, PMID 41460644 abstract) appended; registry limits unchanged.
-    expect(study('attention').limits).toBe('Single-country trial; it required NIHSS ≥10, pc-ASPECTS ≥6 and prestroke mRS 0–2, and for age ≥80 pc-ASPECTS ≥8 and prestroke mRS 0 (registry NCT04751708). At 3 years (JAMA Neurol 2026; 307 of 340 followed), mRS 0–3 was 38.4% vs 18.3% (adjusted RR 2.05; 95% CI 1.35–3.11) and cumulative mortality 55.7% vs 73.1%; in a prespecified subgroup, no treatment effect was demonstrated at age ≥70.');
+    expect(study('attention').limits).toBe('Open-label with blinded outcome assessment; single-country trial. It required NIHSS ≥10, pc-ASPECTS ≥6 and prestroke mRS 0–2, and for age ≥80 pc-ASPECTS ≥8 and prestroke mRS 0 (registry NCT04751708).');
+    // 3-year outcomes (JAMA Neurol 2026, PMID 41460644 abstract), which also states "open-label, assessor-blinded trial".
+    expect(study('attention').later).toBe('At 3 years (JAMA Neurol 2026; 307 of 340 followed), mRS 0–3 was 38.4% vs 18.3% (adjusted RR 2.05; 95% CI 1.35–3.11) and cumulative mortality 55.7% vs 73.1%. In a prespecified subgroup, no treatment effect was demonstrated at age ≥70.');
   });
 
   it('labels the two meta-analyses and three observational studies by their stated design (evt-d-studies#2, #3)', () => {
@@ -152,8 +162,9 @@ describe('r3 ev-evt: study cards and source design labels', () => {
     }
     // PMID 42017224 "retrospective multicenter study"; 41111412 "retrospective, observational cohort study";
     // 37581671 "US registry-based, retrospective study".
-    for (const id of ['study-source-oriental-mevo-acao-registry', 'study-source-target-stroke-phase-3-strategies', 'study-source-dido-gwtg-transfer-2023']) {
-      expect(entries[id]).toMatchObject({ type: 'Observational study', checkedAt: '2026-10-22' });
+    // 2026-12-25: the Target: Stroke Phase III paper was read again, in PMC full text, for the stroke program card.
+    for (const [id, checkedAt] of [['study-source-oriental-mevo-acao-registry', '2026-10-22'], ['study-source-target-stroke-phase-3-strategies', '2026-12-25'], ['study-source-dido-gwtg-transfer-2023', '2026-10-22']]) {
+      expect(entries[id], id).toMatchObject({ type: 'Observational study', checkedAt });
     }
     expect(entries['study-source-oriental-mevo-acao-registry'].access).toContain('Retrospective propensity-weighted registry analysis, not the randomized ORIENTAL-MeVO trial.');
   });

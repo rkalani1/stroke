@@ -155,6 +155,9 @@ describe('Evidence content added 2026-12-10', () => {
   it('keeps abstract numbers in the new study cards', () => {
     expect(study('choice-2').result).toContain('57.5% (123/214) versus 42.5% (93/219)');
     expect(study('choice-2').result).toContain('12.1% versus 6.4%');
+    // PMID 42096239: "Of 6 secondary outcomes, 4 showed no significant between-group differences"; PMID 7477192, part 1: "no significant difference" at 24 hours.
+    expect(study('choice-2').limits).toContain('4 of 6 secondary outcomes showed no significant difference');
+    expect(study('ninds-tpa').result).toContain('Part 1 showed no significant difference in 24-hour neurological improvement.');
     expect(study('embolise').result).toContain('4.1% versus 11.3% (RR 0.36, 95% CI 0.11–0.80)');
     expect(study('magic-mt').result).toContain('P=0.10');
     expect(study('stem').result).toContain('16% (19/120) versus 36% (47/129)');

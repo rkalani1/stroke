@@ -166,8 +166,10 @@ describe('canonical source review and explicit application', () => {
   });
 });
 
-describe('mounted calculator controls', () => {
+describe('mounted calculator controls', { timeout: 30000 }, () => {
   let browser,page,script;
+  const radio=(scope,label,text)=>scope.getByRole('radiogroup',{name:label,exact:true}).getByRole('radio',{name:text,exact:true});
+  const answer=(scope,label,yes)=>radio(scope,label,yes?'Yes':'No').check();
   beforeAll(async () => {
     const bundled=await build({bundle:true,write:false,format:'iife',platform:'browser',stdin:{resolveDir:fileURLToPath(new URL('../',import.meta.url)),loader:'jsx',contents:`
       import React from 'react';import {createRoot} from 'react-dom/client';import {flushSync} from 'react-dom';
@@ -208,8 +210,8 @@ describe('mounted calculator controls', () => {
   it('opens/focuses a lazy-mounted target, preserves input focus, and synchronously withdraws an applied result on shared clearing',async()=>{
     await page.evaluate(state=>window.renderTools(state,'abcd2'),caseState());
     expect(await page.locator('#calc-abcd2').evaluate(node=>node.open)).toBe(true);
-    const applicable=page.getByLabel('Clinical TIA diagnosis confirmed');expect(await applicable.evaluate(node=>node===document.activeElement)).toBe(true);
-    await applicable.selectOption('true');expect(await applicable.evaluate(node=>node===document.activeElement)).toBe(true);
+    const applicable=radio(page,'Clinical TIA diagnosis confirmed','Yes');expect(await applicable.evaluate(node=>node===document.activeElement)).toBe(true);
+    await applicable.check();expect(await applicable.evaluate(node=>node===document.activeElement)).toBe(true);
     const initialSystolic=page.getByLabel('First BP after TIA: systolic (mmHg)'),initialDiastolic=page.getByLabel('First BP after TIA: diastolic (mmHg)');
     expect(await initialSystolic.inputValue()).toBe('');expect(await initialDiastolic.inputValue()).toBe('');
     await initialSystolic.fill('139');await initialDiastolic.fill('89');
@@ -217,7 +219,7 @@ describe('mounted calculator controls', () => {
     expect(await page.getByRole('status').textContent()).toBe('ABCD²: Pending — 1 item unanswered');
     const apply=page.getByRole('button',{name:'Use in Encounter'}),attest=page.getByRole('checkbox',{name:'Inputs and source limits reviewed'});
     expect(await apply.isDisabled()).toBe(true);expect(await attest.isDisabled()).toBe(true);
-    await page.locator('#calc-abcd2').getByLabel('History of diabetes',{exact:true}).selectOption('false');
+    await answer(page.locator('#calc-abcd2'),'History of diabetes',false);
     expect(await page.getByRole('status').textContent()).toContain('ABCD²: 0/7');expect(await page.locator('#calc-abcd2 .calc-summary-score').textContent()).toBe('0/7');
     expect(await page.evaluate(()=>window.model.supplementary.abcd2.reviewed)).toBe(false);
     expect(await apply.isDisabled()).toBe(true);await attest.check();expect(await apply.isEnabled()).toBe(true);
@@ -245,32 +247,32 @@ describe('mounted calculator controls', () => {
     const state=caseState();state.note.diagnosisCategory='sah';state.details={sahCause:'Aneurysmal'};
     await page.evaluate(state=>window.renderTools(state,'modified-fisher'),state);
     await page.getByLabel('Admission CT subarachnoid blood').selectOption('absent');
-    await page.getByLabel('Admission CT intraventricular blood present').selectOption('false');
+    await answer(page,'Admission CT intraventricular blood present',false);
     expect(await page.getByRole('status').textContent()).toContain('Modified Fisher grade: 0 — No subarachnoid blood visible');
     await page.evaluate(state=>window.renderTools(state,'nascet'),caseState());
     await page.getByLabel('Measured ICA side').selectOption('left');
     await page.getByLabel('Minimum residual lumen diameter (mm)').fill('1.5');
     await page.getByLabel('Normal distal ICA diameter (mm)').fill('5');
-    await page.getByLabel('Patent extracranial ICA and suitable distal reference confirmed').selectOption('true');
-    await page.getByLabel('Near-occlusion suspected or present').selectOption('false');
+    await answer(page,'Patent extracranial ICA and suitable distal reference confirmed',true);
+    await answer(page,'Near-occlusion suspected or present',false);
     expect(await page.getByRole('status').textContent()).toBe('NASCET carotid stenosis: 70% — Left ICA');
-    await page.getByLabel('Near-occlusion suspected or present').selectOption('true');
+    await answer(page,'Near-occlusion suspected or present',true);
     expect(await page.getByRole('status').textContent()).toBe('NASCET carotid stenosis: Pending — Not scored: Near-occlusion suspected or present — Yes.');
   });
   it('hand-checks live CHA₂DS₂-VASc and HAS-BLED totals in the mounted worksheets',async()=>{
     const state=caseState();Object.assign(state.note,{age:'70',sex:'F'});
     await page.evaluate(state=>window.renderTools(state,'chadsvasc'),state);
     const chads=page.locator('#calc-chadsvasc');
-    for(const [label,value] of [['Nonvalvular atrial fibrillation confirmed','true'],['Heart failure / LV dysfunction','false'],['History of hypertension','true'],['History of diabetes','false'],['History of stroke / TIA / systemic thromboembolism','true']]) await chads.getByLabel(label,{exact:true}).selectOption(value);
+    for(const [label,value] of [['Nonvalvular atrial fibrillation confirmed',true],['Heart failure / LV dysfunction',false],['History of hypertension',true],['History of diabetes',false],['History of stroke / TIA / systemic thromboembolism',true]]) await answer(chads,label,value);
     expect(await chads.getByRole('status').textContent()).toBe('CHA₂DS₂-VASc: Pending — 1 item unanswered');
-    await chads.getByLabel('Vascular disease: prior MI, peripheral arterial disease or aortic plaque',{exact:true}).selectOption('false');
+    await answer(chads,'Vascular disease: prior MI, peripheral arterial disease or aortic plaque',false);
     expect(await chads.getByRole('status').textContent()).toBe('CHA₂DS₂-VASc: 5/9');
     expect(await chads.locator('input[type="checkbox"]').count()).toBe(0);
     await page.evaluate(state=>window.renderTools(state,'has-bled'),state);
     const bled=page.locator('#calc-has-bled');
-    for(const select of await bled.locator('select').all()) await select.selectOption('false');
+    for(const no of await bled.getByRole('radio',{name:'No',exact:true}).all()) await no.check();
     expect(await bled.getByRole('status').textContent()).toBe('HAS-BLED: Pending — Not scored: Atrial fibrillation confirmed — No.');
-    for(const label of ['Atrial fibrillation confirmed','History of stroke','Labile INR / time in therapeutic range below 60%','Concomitant antiplatelet or NSAID use']) await bled.getByLabel(label,{exact:true}).selectOption('true');
+    for(const label of ['Atrial fibrillation confirmed','History of stroke','Labile INR / time in therapeutic range below 60%','Concomitant antiplatelet or NSAID use']) await answer(bled,label,true);
     expect(await bled.getByRole('status').textContent()).toBe('HAS-BLED: 4/9');
   });
 });

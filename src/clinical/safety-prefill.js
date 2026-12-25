@@ -6,7 +6,7 @@
 // "unknown is not a negative finding". Thresholds match safetyChecklistSignals
 // (encounter-clinical-review.js) and the checklist labels.
 
-import { numericInput, hoursSince } from '../encounter-clinical-review.js';
+import { numericInput, hoursSince, uncoveredAnticoagulant, ANTICOAGULANT_ITEMS } from '../encounter-clinical-review.js';
 
 const DOACS = ['apixaban', 'rivaroxaban', 'dabigatran', 'edoxaban'];
 const ASSESSED_DRUGS = ['none', ...DOACS, 'warfarin', 'heparin', 'lmwh'];
@@ -58,6 +58,8 @@ export function safetyAnswersFromEntries(note = {}, now = new Date()) {
       if (since !== null && since >= 0) set('recentHeparin', since < 24, `therapeutic LMWH ${Math.floor(since)} h ago`);
     }
   }
+  // The exposure entry holds one agent. An anticoagulant that the medication record names beside it leaves these to the clinician.
+  if (uncoveredAnticoagulant(note)) for (const id of ANTICOAGULANT_ITEMS) if (answers[id]?.value === false) delete answers[id];
   return answers;
 }
 

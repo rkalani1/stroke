@@ -49,7 +49,7 @@ describe('typed event times', () => {
   }, 30000);
   it('records a complete time typed into an empty field, and says when AM or PM is missing', async () => {
     await evening(async (page, time) => {
-      const hint = page.getByText('Time incomplete; not recorded. Enter hours, minutes and AM or PM.', { exact: true });
+      const hint = page.getByText('Not recorded: enter hours, minutes and AM or PM.', { exact: true });
       await time.focus(); await page.keyboard.type('0615', { delay: 20 });
       expect(await hint.count()).toBe(0);
       await time.blur();

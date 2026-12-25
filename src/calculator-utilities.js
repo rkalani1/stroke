@@ -9,22 +9,23 @@ import { entryIssue } from './encounter-inputs.js';
 
 export const ENCOUNTER_TOOLS = [
   { id:'nihss', name:'NIHSS', aliases:'National Institutes of Health stroke scale neurologic exam' },
-  { id:'crcl', name:'Renal calculation', aliases:'creatinine clearance Cockcroft Gault CrCl' },
-  { id:'tnk', name:'Lytic dose', aliases:'tenecteplase TNK alteplase tPA thrombolysis' },
+  { id:'crcl', name:'Creatinine clearance (Cockcroft–Gault)', aliases:'CrCl renal function calculation' },
+  { id:'tnk', name:'TNK / alteplase dose', aliases:'lytic dose thrombolytic tPA thrombolysis' },
   { id:'ich-volume', name:'ICH volume', aliases:'intracerebral hemorrhage ABC 2 ABC/2 hematoma volume' },
-  { id:'ich-score', name:'ICH severity', aliases:'intracerebral hemorrhage score' },
+  { id:'ich-score', name:'ICH score', aliases:'intracerebral hemorrhage severity score' },
   { id:'gcs', name:'GCS', aliases:'Glasgow coma scale' },
   { id:'dawn', name:'Historical source screens', aliases:'DAWN DEFUSE 3 thrombectomy EVT large core SELECT2 ANGEL ASPECT RESCUE Japan LIMIT TENSION TESLA LASTE' },
-  { id:'dapt', name:'Acute DAPT source screen', aliases:'dual antiplatelet therapy CHANCE POINT' }
+  { id:'dapt', name:'Acute DAPT source screen', aliases:'dual antiplatelet therapy aspirin clopidogrel CHANCE POINT' }
 ];
 // Worksheet aliases live on their definitions, so the global quick search reads the same synonyms.
 // Both searches share one normalizer and alias table (afib, OSA, ABC/2…), applied to the whole
 // query and to the text; the raw text is kept too, so a partial abbreviation ("tn") still matches.
 const searchable = text => String(text || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
 export function matchesCalculatorSearch(item, query) {
-  const text = [item.name, item.id, item.aliases, item.category].filter(Boolean).join(' ');
+  // "Score" or "calculator" and the patient's number never hide a tool ("ABCD2 score", "GCS 7"); "ICH score" still leaves out ICH volume.
+  const text = [item.name, item.id, item.aliases, item.category, item.id !== 'ich-volume' && 'score scale', 'calculator'].filter(Boolean).join(' ');
   const haystack = `${searchable(text)} ${normalizeSearch(text).replace(/ /g, '')}`;
-  return normalizeSearch(query).split(' ').every(word => haystack.includes(word));
+  return normalizeSearch(query).split(' ').every((word, i) => haystack.includes(word) || i > 0 && /^(?:[\d.]+|k?g|m[gl])$/.test(word));
 }
 // Non-blocking unit-plausibility cautions a result carries; shown beside it and copied with it.
 export const resultCautions = value => [value?.heightWarning, value?.neckWarning].filter(Boolean);
@@ -36,7 +37,7 @@ export function calculatorResultParts(state, definition, value = supplementaryRe
   const data = state.supplementary?.[definition.id] || {};
   if (definition.id === 'mrs-descriptors') return { figure:`mRS ${value.score}`, detail:value.description, text:`Baseline mRS descriptor ${value.score}: ${value.description}` };
   if (value.category && value.ropeScore !== undefined) return { figure:value.category, detail:`Source classification · RoPE ${value.ropeScore}/10`, text:`${definition.name} category: ${value.category} (source classification; RoPE ${value.ropeScore}/10).` };
-  if (value.category) return { figure:value.category, detail:value.detail || '', text:`${definition.name}: ${value.category}${value.detail ? ` — ${value.detail}` : ''}.` };
+  if (value.category) return { figure:value.category, detail:value.detail || '', text:`${definition.name}: ${value.category}${value.detail ? ` — ${value.detail.replace(/\.$/, '')}` : ''}.` };
   if (value.grade !== undefined) return { figure:String(value.grade), detail:value.description || `GCS ${value.gcs}`,
     text:`${definition.name}: ${value.grade}${value.description ? ` — ${value.description}` : ` (GCS ${value.gcs}).`}` };
   const figure = value.unit ? `${value.score}${value.unit}` : `${value.score}/${value.max}`;
@@ -74,6 +75,8 @@ const STRICTER = { sizeMm: [0, 200, 1], minimumDiameterMm: [0, , 1], distalDiame
 export const calculatorEntryIssue = (field, value) => field.type === 'number' ? entryIssue(value, STRICTER[field.key] || [field.min, field.max]) : undefined;
 // Applicability items whose answer, when contrary, leaves the source population.
 const APPLICABILITY = { tiaConfirmed:true, afConfirmed:true, cryptogenicStrokeWithPfo:true, unrupturedSaccular:true, sahConfirmed:true, patentExtracranialICA:true, nearOcclusion:false };
+// Items a result needs only when the other answers leave it open (mapReviewedEVT2026).
+const CONDITIONAL = ['evtUnder80', 'evtMassEffect'];
 const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
 
 function blockedReason(state, definition, data) {
@@ -94,14 +97,19 @@ function blockedReason(state, definition, data) {
 }
 
 // Progress for the live result. Pending states name what is outstanding; they
-// never show a partial sum as if it were the final score.
-export function calculatorProgress(state, definition) {
+// never show a partial sum as if it were the final score. An Encounter value the
+// worksheet asks for itself (inWorksheet) counts as one of its items.
+export function calculatorProgress(state, definition, inWorksheet = []) {
   const data = state.supplementary?.[definition.id] || {};
   const value = supplementaryResult(state, definition.id);
-  const items = [...(definition.fields || []).map(field => itemAnswered(field, data[field.key])),
+  // Conditional items count only once every other entry is usable: if there is still no result then, it waits for them.
+  const asked = (definition.fields || []).filter(({ key }, _, fields) => !CONDITIONAL.includes(key) || fields.every(field => CONDITIONAL.includes(field.key) || itemAnswered(field, data[field.key]) && !calculatorEntryIssue(field, data[field.key])));
+  const items = [...asked.map(field => itemAnswered(field, data[field.key])),
     ...(definition.regions || []).map(region => typeof data.regions?.[region.key] === 'boolean')];
+  const absent = (definition.shared || []).filter(key => !sharedDocumented(state, key));
+  items.push(...inWorksheet.map(key => !absent.includes(key)));
   const unanswered = items.filter(answered => !answered).length;
-  const missing = (definition.shared || []).filter(key => !sharedDocumented(state, key)).map(key => SHARED_LABELS[key] || key);
+  const missing = absent.filter(key => !inWorksheet.includes(key)).map(key => SHARED_LABELS[key] || key);
   const prerequisite = definition.id === 'pascal' && !supplementaryResult(state, 'rope') ? 'RoPE worksheet incomplete' : '';
   // An out-of-range entry counts as answered, so it is named rather than left behind the unanswered count.
   const outOfRange = (definition.fields || []).filter(field => calculatorEntryIssue(field, data[field.key])).map(field => field.label);

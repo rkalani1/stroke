@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report incorrect behavior, calculator output, matcher classification, or any
+about: Report incorrect behavior, calculator output, trial screening, or any
   other observed issue
 title: "[BUG] "
 labels: bug
@@ -12,7 +12,7 @@ labels: bug
 
 ## Where
 
-<!-- Route (e.g., #/trials → Atlas sub-tab), trial / calculator name, browser, OS. -->
+<!-- Route (e.g., #/trials/database), trial / calculator name, browser, OS. -->
 
 ## Reproduction
 
@@ -32,7 +32,7 @@ labels: bug
 
 ## Version
 
-<!-- Run `node -p "require('./package.json').version"` or check the live PWA's About / footer -->
+<!-- Run `node -p "require('./package.json').version"` or open More in the app and read the version line -->
 
 ## Screenshots
 

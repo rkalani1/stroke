@@ -9,12 +9,12 @@
  * Why: Tailwind treats every class selector in its input as an @apply
  * candidate. shell.css (the former inline <style> of index.html) is full of
  * compound selectors such as `#main .border.border-line.rounded-md` and
- * `.flex.gap-2 > button`; fed through Tailwind, every `@apply border …` in
- * src/styles.css (.app-shell, .v6-btn-*, .ref-section-icon, …) would splice
- * copies of those rules onto its own selector. Appending afterwards also
- * reproduces the cascade position the block had as an inline <style> that
- * loaded after the tailwind.css <link>: after every Tailwind layer and after
- * the unlayered tail of styles.css.
+ * `.flex.gap-2 > button`; fed through Tailwind, an `@apply border …` in
+ * src/styles.css (none at present) would splice copies of those rules onto
+ * its own selector. Appending afterwards also reproduces the cascade
+ * position the block had as an inline <style> that loaded after the
+ * tailwind.css <link>: after every Tailwind layer and after the unlayered
+ * tail of styles.css.
  */
 const fs = require('node:fs');
 const path = require('node:path');

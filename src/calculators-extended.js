@@ -2,11 +2,12 @@
 // Reviewed helpers accept complete finite numbers, never partial strings or booleans.
 import { reviewedNumber } from './reviewed-number.js';
 import { parseTimestamp } from './clinical/timestamp.js';
+import { formatElapsed } from './clinical/encounter-time.js';
 
-// Elapsed hours as h:mm for screen messages, floored like the LKW clock so a time just under a
+// Elapsed hours as a duration ("5 h 30 min") for screen messages, floored like the LKW clock so a time just under a
 // window edge never reads as the edge itself; past the upper edge it rounds up for the same reason.
 // Snapped to whole milliseconds first so float noise (16.1 h * 60 = 966.0000000000001) never moves a minute.
-const elapsedHm = (hours, round = Math.floor) => { const minutes = round(Math.round(hours * 3600000) / 60000); return `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}`; };
+const elapsedText = (hours, round = Math.floor) => formatElapsed(round(Math.round(hours * 3600000) / 60000));
 // Below-threshold values shown floored so a display never reads as the threshold itself.
 const floorTo = (value, places) => (Math.floor(value * 10 ** places + 1e-9) / 10 ** places).toFixed(places);
 
@@ -34,7 +35,7 @@ export const evaluateDAWN = ({ age, nihss, coreMl, timeFromLKWh } = {}) => {
   const t = reviewedNumber(timeFromLKWh);
   if (![a, n, c, t].every(Number.isFinite) || a <= 0 || a > 120 || !Number.isInteger(n) || n < 0 || n > 42 || c < 0 || t < 0) return null;
   if (Number.isFinite(t) && (t < 6 || t > 24)) {
-    return { eligible: false, tier: null, reason: `Outside DAWN window (6-24h); LKW ${elapsedHm(t, t > 24 ? Math.ceil : Math.floor)}`, meetsImaging: false, meetsClinical: false };
+    return { eligible: false, tier: null, reason: `Outside DAWN window (6–24 h); LKW ${elapsedText(t, t > 24 ? Math.ceil : Math.floor)} ago`, meetsImaging: false, meetsClinical: false };
   }
   let tier = null; let reason = '';
   if (a >= 80 && n >= 10 && c < 21) tier = 'A';
@@ -63,7 +64,7 @@ export const evaluateDEFUSE3 = ({ coreMl, penumbraMl, hypoperfusedMl, timeFromLK
   const a = reviewedNumber(age);
   if (![c, p, t, n, a].every(Number.isFinite) || c < 0 || p < c || t < 0 || !Number.isInteger(n) || n < 0 || n > 42 || a <= 0 || a > 120) return null;
   if (Number.isFinite(t) && (t < 6 || t > 16)) {
-    return { eligible: false, reason: `Outside DEFUSE-3 window (6-16h); LKW ${elapsedHm(t, t > 16 ? Math.ceil : Math.floor)}`, meetsCore: c < 70, meetsMismatch: false };
+    return { eligible: false, reason: `Outside DEFUSE-3 window (6–16 h); LKW ${elapsedText(t, t > 16 ? Math.ceil : Math.floor)} ago`, meetsCore: c < 70, meetsMismatch: false };
   }
   // Snap binary float noise (e.g. 37.8/21 = 1.7999999999999998) so the inclusive trial thresholds hold.
   const snap = (value, factor) => Number.isFinite(value * factor) ? Math.round(value * factor) / factor : value;
@@ -110,7 +111,7 @@ export const recommendAcuteDAPT = ({ age, anticoagulationExcluded, nihss, abcd2,
   const n = reviewedNumber(nihss);
   const ab = reviewedNumber(abcd2);
   const tH = reviewedNumber(timeFromOnsetH);
-  // Floored inside a window and rounded up beyond one, as elapsedHm does, so the text never contradicts the branch at the 24/72 h edges.
+  // Floored inside a window and rounded up beyond one, as elapsedText does, so the text never contradicts the branch at the 24/72 h edges.
   const hm = round => { const minutes = round(Math.round(tH * 3600000) / 60000); return `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, '0')} min`; };
   const elapsed = Number.isFinite(tH) ? hm(Math.floor) : '';
   const elapsedBeyond = Number.isFinite(tH) ? hm(Math.ceil) : '';
@@ -167,7 +168,7 @@ export const recommendAcuteDAPT = ({ age, anticoagulationExcluded, nihss, abcd2,
   const guidelineTier = (result, trial, population, grade) => ({
     ...result,
     rationale: `${result.rationale} Guideline tier: ${trial} enrolled ${population}; age ${a} is outside that trial population, but the AHA/ASA 2026 recommendation is not age-restricted. Weigh bleeding risk individually.`,
-    class: `${grade} (guideline tier; age outside the ${trial} trial population)`
+    class: result.class.replace(grade, `${grade} (guideline tier; age outside the ${trial} trial population)`)
   });
 
   // THALES: ticagrelor+ASA x 30d (Class 2b, 2021) for NIHSS 4-5 noncardioembolic stroke without a presumed atherosclerotic cause, within 24h.
@@ -211,7 +212,7 @@ export const recommendAcuteDAPT = ({ age, anticoagulationExcluded, nihss, abcd2,
         ? 'Known CYP2C19 LOF carrier — CHANCE-2 showed ticagrelor+ASA superior to clopidogrel+ASA.'
         : `${isTIA ? `High-risk TIA (ABCD² ${ab} ≥4)` : `Minor stroke (NIHSS ${n} ≤3)`} within ${elapsed}: ${a < 40 ? 'POINT enrolled adults ≥18 within 12h; CHANCE enrolled age ≥40 within 24h.' : 'CHANCE/POINT showed reduced 90-d stroke risk.'} Short-course guidance favors 21 d of DAPT to limit bleeding; confirm the full applicable source.`,
       source: useTicagrelor ? 'Wang NEJM 2021;385:2520-30 (CHANCE-2); AHA/ASA 2026 AIS §4.8' : 'Wang NEJM 2013;369:11-19 (CHANCE); Johnston NEJM 2018;379:215-25 (POINT); AHA/ASA 2026 AIS §4.8',
-      class: useTicagrelor ? 'Class 2b/B-R, 2026 AHA/ASA AIS §4.8; CHANCE-2 postdates the 2021 secondary-prevention guideline' : 'COR 1, LOE A (AHA/ASA 2026 AIS): DAPT with loading dose within 24 h for 21 days, then single antiplatelet therapy'
+      class: useTicagrelor ? 'COR 2b, LOE B-R (AHA/ASA 2026 AIS): aspirin for 21 days, then ticagrelor alone' : 'COR 1, LOE A (AHA/ASA 2026 AIS): DAPT with loading dose within 24 h for 21 days, then single antiplatelet therapy'
     };
     if (useTicagrelor && a < 40) return guidelineTier(classic, 'CHANCE-2', 'patients age ≥40', 'COR 2b, LOE B-R (AHA/ASA 2026 AIS)');
     if (!useTicagrelor && a < 40 && tH > 12) return guidelineTier(classic, 'CHANCE / POINT', 'patients age ≥40 within 24h (CHANCE), or age ≥18 within 12h (POINT)', 'COR 1, LOE A (AHA/ASA 2026 AIS)');
@@ -226,7 +227,7 @@ export const recommendAcuteDAPT = ({ age, anticoagulationExcluded, nihss, abcd2,
       duration: '30 days',
       dosing: 'Ticagrelor 180 mg load, then 90 mg BID + ASA 300-325 mg load then 75-100 mg daily',
       rationale: `TIA with symptomatic stenosis >=50% within ${elapsed} (ABCD² ${ab}): AHA/ASA 2026 treats this as high-risk TIA for ticagrelor plus aspirin for 30 days (THALES enrolled TIA with symptomatic >=50% stenosis regardless of ABCD²; more severe bleeding). Discuss carotid revascularization timing separately.`,
-      source: 'Johnston NEJM 2020;383:207-17 (THALES); AHA/ASA 2026 AIS §4.8 (ais-2026-148)',
+      source: 'Johnston NEJM 2020;383:207-17 (THALES); AHA/ASA 2026 AIS §4.8, Table 29, recommendation 13',
       class: 'COR 2b, LOE B-R (AHA/ASA 2026 AIS)'
     };
     if (a < 40) return guidelineTier(stenosisTia, 'THALES', 'patients age ≥40', 'COR 2b, LOE B-R (AHA/ASA 2026 AIS)');
@@ -248,7 +249,7 @@ export const recommendAcuteDAPT = ({ age, anticoagulationExcluded, nihss, abcd2,
     regimen: 'individualized-review',
     duration: null,
     dosing: null,
-    rationale: `No DAPT trial branch modeled here is met (${isTIA ? `TIA ABCD² ${ab}` : `NIHSS ${n}`}, ${tH > 24 ? elapsedBeyond : elapsed}). Review the complete mechanism-specific guidance, timing and bleeding risk; failure to match these branches does not select single antiplatelet therapy or establish a DAPT contraindication.${((isTIA && highRisk) || isMinor) && tH <= 168 ? ' The 2021 secondary-prevention guideline recommends starting aspirin plus clopidogrel early for minor stroke or high-risk TIA, ideally within 12-24 h and at least within 7 days (COR 1, LOE A).' : ''}`,
+    rationale: `No DAPT trial branch modeled here is met (${isTIA ? `TIA ABCD² ${ab}` : `NIHSS ${n}`}, ${tH > 24 ? elapsedBeyond : elapsed}). Review the complete mechanism-specific guidance, timing and bleeding risk; failure to match these branches does not select single antiplatelet therapy or establish a DAPT contraindication.${((isTIA && highRisk) || isMinor) && tH <= 168 ? ' The 2021 secondary-prevention guideline recommends starting aspirin plus clopidogrel early for minor stroke or high-risk TIA, ideally within 12-24 h and at least within 7 days (COR 1, LOE A).' : ''}${!isTIA && tH <= 48 ? ' Aspirin within 48 h of onset is recommended for ischemic stroke unless contraindicated (AHA/ASA 2026, COR 1).' : ''}`,
     source: 'Kleindorfer AHA/ASA Stroke 2021',
     class: 'Modeled screen not met; individualized clinical review'
   };

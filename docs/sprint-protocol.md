@@ -1,5 +1,7 @@
 # Stacked-sprint protocol
 
+> **Historical.** Describes how work was organized before the 7.0.0 redesign (October 1, 2026) and is not maintained. For the current process see [CONTRIBUTING.md](../CONTRIBUTING.md).
+
 The StrokeOps v6 Evidence Atlas series (PRs #10 → #14, integrating PR #16) demonstrated a stacked-sprint pattern that worked well for a large refactor of `src/app.jsx`. This doc captures the protocol so future agents (or developers) can repeat it.
 
 ## When to use

@@ -17,8 +17,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/41187308/",
     "year": 2025,
     "type": "Clinical policy",
-    "checkedAt": "2026-10-01",
-    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Interpret with newer evidence. Member guidance on communication/ethics; not a replacement for the 2023 clinical determination guideline.",
+    "checkedAt": "2026-12-25",
+    "access": "NLM title, PMID and DOI checked; recommendations quoted on the card checked against the archived transcription 2026-12-25; the rest not reviewed. Interpret with newer evidence. Member guidance on communication/ethics; not a replacement for the 2023 clinical determination guideline.",
     "topicIds": [
       "brain-death"
     ]
@@ -29,8 +29,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/35312627/",
     "year": 2022,
     "type": "Position statement",
-    "checkedAt": "2026-10-01",
-    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Interpret with newer evidence.",
+    "checkedAt": "2026-12-25",
+    "access": "NLM title, PMID and DOI checked; recommendations quoted on the card checked against the archived transcription 2026-12-25; the rest not reviewed. Interpret with newer evidence.",
     "topicIds": [
       "goals-of-care"
     ]
@@ -53,8 +53,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/41370742/",
     "year": 2025,
     "type": "Guideline",
-    "checkedAt": "2026-10-01",
-    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Interpret with newer evidence.",
+    "checkedAt": "2026-12-25",
+    "access": "NLM title, PMID and DOI checked; recommendations quoted on the card checked against the archived transcription 2026-12-25; the rest not reviewed. Interpret with newer evidence.",
     "topicIds": [
       "functional-seizures"
     ]
@@ -101,8 +101,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/37609846/",
     "year": 2023,
     "type": "Scientific statement",
-    "checkedAt": "2026-10-21",
-    "access": "Primary abstract read 2026-10-21; full recommendations not reviewed. Interpret with newer evidence.",
+    "checkedAt": "2026-12-25",
+    "access": "Primary abstract read 2026-10-21; considerations quoted on the card checked against the archived transcription 2026-12-25; the rest not reviewed. Interpret with newer evidence.",
     "topicIds": [
       "moyamoya"
     ]
@@ -113,10 +113,11 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/38033089/",
     "year": 2023,
     "type": "Guideline",
-    "checkedAt": "2026-10-31",
-    "access": "Primary NLM identity and abstract checked. PMC full text (PMC11095842) read 2026-10-31 for section 6.4.1 (device-detected atrial high-rate episodes without a previous AF diagnosis: recommendation table, grades as published) and the literature-search dates (May 12 to November 3, 2022, before NOAH-AFNET 6 and ARTESiA); other recommendations not reviewed. Publisher-indexed text of corrections 38153996, 38408149 and 38857333 checked on 2026-10-02: trial names/disclosures, ATRIA hypertension entry and a rate-control figure footnote. None changes this overview. Direct correction PDFs unavailable.",
+    "checkedAt": "2026-12-25",
+    "access": "Primary NLM identity and abstract checked. Recommendations -29, -48, -49, -50 and -89 checked against the archived transcription 2026-12-25. PMC full text (PMC11095842) read 2026-10-31 for section 6.4.1 (device-detected atrial high-rate episodes without a previous AF diagnosis: recommendation table, grades as published) and the literature-search dates (May 12 to November 3, 2022, before NOAH-AFNET 6 and ARTESiA); other recommendations not reviewed. Publisher-indexed text of corrections 38153996, 38408149 and 38857333 checked on 2026-10-02: trial names/disclosures, ATRIA hypertension entry and a rate-control figure footnote. None changes this overview. Direct correction PDFs unavailable.",
     "topicIds": [
-      "af-prevention"
+      "af-prevention",
+      "left-atrial-appendage-closure"
     ]
   },
   {
@@ -173,8 +174,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/37602377/",
     "year": 2023,
     "type": "Scientific statement",
-    "checkedAt": "2026-10-21",
-    "access": "Primary abstract read 2026-10-21; full recommendations not reviewed. Interpret with newer evidence.",
+    "checkedAt": "2026-12-25",
+    "access": "Primary abstract read 2026-10-21; recommendations quoted on the card checked against the archived transcription 2026-12-25; the rest not reviewed. Interpret with newer evidence.",
     "topicIds": [
       "inherited-arteriopathy"
     ]
@@ -221,8 +222,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/38299330/",
     "year": 2024,
     "type": "Scientific statement",
-    "checkedAt": "2026-10-22",
-    "access": "Primary abstract re-read 2026-10-22 (literature 1990–2022); full statement not reviewed. Interpret with newer evidence (2024 CADISS/TREAT-CAD participant-data meta-analysis; AHA 2026 AIS guideline).",
+    "checkedAt": "2026-12-25",
+    "access": "Primary abstract re-read 2026-12-25 (literature 1990–2022); the statements on early start, choice and length of antithrombotic treatment, short DAPT, fat-suppressed MRA and IVT with intracranial extension are from the archived full-text transcription, read 2026-12-25. Interpret with newer evidence (2024 CADISS/TREAT-CAD participant-data meta-analysis; AHA 2026 AIS guideline).",
     "topicIds": [
       "dissection"
     ]
@@ -234,7 +235,7 @@
     "year": 2021,
     "type": "Performance measures",
     "checkedAt": "2026-10-01",
-    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Interpret with newer evidence.",
+    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Interpret with newer evidence. Built on the 2016 AHA/ASA rehabilitation guideline, which the 2026 guideline (PMID 42657476) has replaced.",
     "topicIds": [
       "stroke-program-quality"
     ]
@@ -245,8 +246,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/33677974/",
     "year": 2021,
     "type": "Scientific statement",
-    "checkedAt": "2026-10-01",
-    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Interpret with newer evidence. Indexed correction(s) 34029154 not reconciled.",
+    "checkedAt": "2026-12-25",
+    "access": "Primary abstract and archived transcription read 2026-12-25; journal full text not opened. Interpret with newer evidence. Per the archived review, correction 34029154 only adds an American Academy of Neurology affirmation.",
     "topicIds": [
       "retinal-ischemia"
     ]
@@ -269,10 +270,12 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/41824552/",
     "year": 2026,
     "type": "Guideline",
-    "checkedAt": "2026-10-01",
-    "access": "NLM title, PMID and DOI checked; section 4.2.6 (secondary prevention LDL-C goals) checked against the archived full-text transcription on 2026-10-03. Indexed correction(s) 42330109, 42709919 not reconciled.",
+    "checkedAt": "2026-12-25",
+    "access": "NLM title, PMID and DOI checked; section 4.2.6 (secondary prevention LDL-C goals) checked against the archived full-text transcription on 2026-10-03; recommendations 3-3-1, 3-4-1, 3-5-1 (recheck interval), 4-2-9-2, 4-2-9-4 and 4-2-10-2 on 2026-12-25. Indexed correction(s) 42330109, 42709919 not reconciled.",
     "topicIds": [
-      "lipid-management"
+      "lipid-management",
+      "secondary-prevention",
+      "sicas"
     ]
   },
   {
@@ -305,10 +308,12 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/40811516/",
     "year": 2025,
     "type": "Guideline",
-    "checkedAt": "2026-10-02",
-    "access": "Primary NLM identity and abstract checked; complete recommendations not reviewed. Publisher-indexed corrections 41259465 and 42160500 checked on 2026-10-02: resistant-hypertension/table text and labetalol repeat interval, not reproduced by this overview. Correction 41984986 and complete tables remain unreviewed; direct correction PDFs unavailable.",
+    "checkedAt": "2026-12-25",
+    "access": "Primary NLM identity and abstract checked; recommendations 3-2-3-1-1, 5-2-7-1, 5-3-9-2-5 and 5-3-9-3-1 to -3 checked against the archived transcription 2026-12-25; the rest not reviewed. Publisher-indexed corrections 41259465 and 42160500 checked on 2026-10-02: resistant-hypertension/table text and labetalol repeat interval, not reproduced by this overview. Correction 41984986 and complete tables remain unreviewed; direct correction PDFs unavailable. Acute ICH recommendations (section 5.3.9.1, p. 52) are from the archived transcription.",
     "topicIds": [
-      "bp-prevention"
+      "bp-prevention",
+      "ich-management",
+      "primary-prevention"
     ]
   },
   {
@@ -318,7 +323,7 @@
     "year": 2024,
     "type": "Performance measures",
     "checkedAt": "2026-10-01",
-    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Interpret with newer evidence.",
+    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Interpret with newer evidence. Built on the 2022 ICH guideline, which the 2026 AHA/ASA guideline (PMID 43202381) has replaced.",
     "topicIds": [
       "stroke-program-quality"
     ]
@@ -377,8 +382,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/42389837/",
     "year": 2026,
     "type": "Scientific statement",
-    "checkedAt": "2026-10-21",
-    "access": "Primary abstract read 2026-10-21; full statement not reviewed.",
+    "checkedAt": "2026-12-25",
+    "access": "Primary abstract read 2026-10-21; statements quoted on the card checked against the archived transcription 2026-12-25; the rest not reviewed.",
     "topicIds": [
       "cardiac-sources"
     ]
@@ -389,8 +394,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/36106537/",
     "year": 2022,
     "type": "Scientific statement",
-    "checkedAt": "2026-10-01",
-    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Interpret with newer evidence.",
+    "checkedAt": "2026-12-25",
+    "access": "NLM title, PMID and DOI checked; suggestions quoted on the card checked against the archived transcription 2026-12-25; the rest not reviewed. Interpret with newer evidence.",
     "topicIds": [
       "cardiac-sources"
     ]
@@ -402,7 +407,7 @@
     "year": 2026,
     "type": "Science advisory",
     "checkedAt": "2026-10-01",
-    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Interpret with newer evidence.",
+    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Published before the 2026 AHA/ASA ICH guideline (PMID 43202381).",
     "topicIds": [
       "ich-surgery"
     ]
@@ -449,8 +454,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/33691507/",
     "year": 2021,
     "type": "Consensus statement",
-    "checkedAt": "2026-10-01",
-    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Interpret with newer evidence. Indexed correction(s) 34181455 not reconciled.",
+    "checkedAt": "2026-12-25",
+    "access": "NLM title, PMID and DOI checked; the door-in-door-out goal (≤60 min) was checked against the archived transcription 2026-12-25; other recommendations not reviewed. Interpret with newer evidence. Indexed correction(s) 34181455 not reconciled.",
     "topicIds": [
       "rural-telestroke"
     ]
@@ -498,7 +503,7 @@
     "year": 2025,
     "type": "Report",
     "checkedAt": "2026-10-01",
-    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Interpret with newer evidence. Standards-development report, not a treatment guideline.",
+    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Interpret with newer evidence. Standards-development report, not a treatment guideline. Built on the 2016 AHA/ASA rehabilitation guideline, which the 2026 guideline (PMID 42657476) has replaced.",
     "topicIds": [
       "stroke-program-quality"
     ]
@@ -509,14 +514,17 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/42657476/",
     "year": 2026,
     "type": "Guideline",
-    "checkedAt": "2026-10-31",
-    "access": "PubMed record and abstract read: published online 2026-08-27 (Stroke 2026;57(10):e514–e658); replaces the 2016 guideline; literature since 2016 searched June–October 2025, so later evidence is not reflected. No PMC copy; recommendations not reviewed or quoted. A correction was published 2026-10-26 (PMID 42932410; Stroke 2026;57(11):e700–e701); its content was not reviewed. Archive held only an access placeholder.",
+    "checkedAt": "2026-12-25",
+    "access": "PubMed record and abstract read: published online 2026-08-27 (Stroke 2026;57(10):e514–e658); replaces the 2016 guideline; literature since 2016 searched June–October 2025, so later evidence is not reflected. No PMC copy; recommendations not reviewed or quoted. A correction was published 2026-10-26 (PMID 42932410; Stroke 2026;57(11):e700–e701); its content was not reviewed. AHA's three-page summary for physical therapists (no classes or levels) was read 2026-12-25; no other part of the guideline was.",
     "topicIds": [
       "recovery",
       "motor-recovery",
       "driving-work",
       "psychosocial-recovery",
-      "poststroke-primary-care"
+      "poststroke-primary-care",
+      "aphasia",
+      "visual-recovery",
+      "rehab-access"
     ]
   },
   {
@@ -549,8 +557,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/35142225/",
     "year": 2022,
     "type": "Scientific statement",
-    "checkedAt": "2026-10-01",
-    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Interpret with newer evidence.",
+    "checkedAt": "2026-12-25",
+    "access": "Primary abstract read 2026-12-25; the section on stroke risk checked against the archived transcription; the rest not reviewed. Ungraded statement. Interpret with newer evidence.",
     "topicIds": [
       "lifelong-brain-health"
     ]
@@ -574,7 +582,7 @@
     "year": 2026,
     "type": "Guideline",
     "checkedAt": "2026-10-01",
-    "access": "Recommendation text from the archived full-text transcription (reviewed 2026-09-30); quoted in the topic cards with class and level of evidence. July 2026 correction (42507797; partially recovered) applied to the tenecteplase-dose, perfusion-window IVT, dysphagia and pharyngeal-stimulation recommendations.",
+    "access": "Recommendation text from the archived full-text transcription (reviewed 2026-09-30); closely rendered, not verbatim, in the topic cards with class and level of evidence. July 2026 correction (42507797; partially recovered) applied to the tenecteplase-dose, perfusion-window IVT, dysphagia and pharyngeal-stimulation recommendations.",
     "topicIds": [
       "acute-reperfusion",
       "code-stroke-activation",
@@ -611,7 +619,11 @@
       "vte-prevention",
       "psychosocial-recovery",
       "in-hospital-stroke",
-      "rural-telestroke"
+      "rural-telestroke",
+      "carotid",
+      "bp-prevention",
+      "secondary-prevention",
+      "maternal-stroke"
     ]
   },
   {
@@ -620,8 +632,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/40721902/",
     "year": 2025,
     "type": "Scientific statement",
-    "checkedAt": "2026-10-01",
-    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Interpret with newer evidence.",
+    "checkedAt": "2026-12-25",
+    "access": "NLM title, PMID and DOI checked; recommendations quoted on the card checked against the archived transcription 2026-12-25; the rest not reviewed. Interpret with newer evidence.",
     "topicIds": [
       "caa-ich-recurrence"
     ]
@@ -683,10 +695,14 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/41258868/",
     "year": 2025,
     "type": "Guideline",
-    "checkedAt": "2026-10-31",
-    "access": "PMC full text (PMC12928792) read 2026-10-31, including section 2 (sleep health and post-stroke fatigue: screening and management); only the prophylactic-antidepressant, supervised-exercise and fatigue recommendations are used, with strength and evidence quality as published.",
+    "checkedAt": "2026-12-25",
+    "access": "PMC full text (PMC12928792; literature to March 2025) read 2026-12-25: mood (section 1), sleep and fatigue (2), cognitive screening (3.0), follow-up and functional decline (4.1–4.2), driving (4.5) and work (4.6) recommendations are used, with strength and evidence quality as published. Driving advice follows Canadian licensing standards.",
     "topicIds": [
-      "psychosocial-recovery"
+      "psychosocial-recovery",
+      "driving-work",
+      "aphasia",
+      "poststroke-primary-care",
+      "poststroke-cognition"
     ]
   },
   {
@@ -696,7 +712,7 @@
     "year": 2024,
     "type": "Scientific statement",
     "checkedAt": "2026-10-01",
-    "access": "Key-point statements (ungraded) from the archived full-text transcription (reviewed 2026-09-30); quoted in the topic cards.",
+    "access": "Key-point statements (ungraded) from the archived full-text transcription (reviewed 2026-09-30); closely rendered, not verbatim, in the topic cards.",
     "topicIds": [
       "cvt",
       "imaging-follow-up"
@@ -708,8 +724,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/42065712/",
     "year": 2026,
     "type": "Report",
-    "checkedAt": "2026-10-31",
-    "access": "PubMed abstract and PMC full text (PMC13719708) read 2026-10-31; its recommendation boxes are images absent from the text, and the KDIGO 2025 guideline itself (PMID 39848759) was not read, so the card avoids the graded wording of recommendation 6.1.2 and labels the imaging and rescreening items as practice points.",
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract and PMC full text (PMC13719708) read 2026-12-25: recommendation 6.1.2 (1D) and practice points 6.1.10 and 6.1.11 as the commentary quotes them; the KDIGO 2025 guideline itself (PMID 39848759) was not read.",
     "topicIds": [
       "unruptured-aneurysms"
     ]
@@ -720,8 +736,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/37622656/",
     "year": 2023,
     "type": "Guideline",
-    "checkedAt": "2026-10-01",
-    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Interpret with newer evidence. Indexed correction(s) 37738322, 38086544, 39824219 not reconciled.",
+    "checkedAt": "2026-12-25",
+    "access": "NLM title, PMID and DOI checked; recommendations quoted on the card checked against the archived transcription 2026-12-25; the rest not reviewed. Interpret with newer evidence. Indexed correction(s) 37738322, 38086544, 39824219 not reconciled.",
     "topicIds": [
       "endocarditis"
     ]
@@ -760,7 +776,7 @@
     "year": 2019,
     "type": "Guideline",
     "checkedAt": "2026-10-01",
-    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Interpret with newer evidence.",
+    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. For ICH, see also the 2025 ESO/EANS guideline (PMID 40401775), PICO 3.2–3.3, quoted on this card.",
     "topicIds": [
       "antithrombotic-reversal"
     ]
@@ -783,8 +799,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/34746432/",
     "year": 2021,
     "type": "Guideline",
-    "checkedAt": "2026-10-01",
-    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Interpret with newer evidence. Indexed correction(s) 37021160 not reconciled.",
+    "checkedAt": "2026-12-25",
+    "access": "NLM title, PMID and DOI checked; the expert-consensus statement on DOACs is from the archived full-text transcription, read 2026-12-25; other recommendations are not used here. Interpret with newer evidence. Indexed correction(s) 37021160 not reconciled.",
     "topicIds": [
       "dissection"
     ]
@@ -846,8 +862,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/31008314/",
     "year": 2017,
     "type": "Guideline",
-    "checkedAt": "2026-10-01",
-    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Interpret with newer evidence.",
+    "checkedAt": "2026-12-25",
+    "access": "D-dimer recommendation from the archived transcription (read 2026-12-25); other recommendations not reviewed. Interpret with newer evidence.",
     "topicIds": [
       "cvt"
     ]
@@ -883,7 +899,7 @@
     "year": 2019,
     "type": "Guideline",
     "checkedAt": "2026-10-01",
-    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Interpret with newer evidence.",
+    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Newer ESO/ESMINT documents cover thrombolysis before thrombectomy (2022, PMID 35300256) and basilar occlusion (2024, PMID 38752743).",
     "topicIds": [
       "evt-selection"
     ]
@@ -943,10 +959,11 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/33817340/",
     "year": 2021,
     "type": "Guideline",
-    "checkedAt": "2026-10-01",
-    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Interpret with newer evidence.",
+    "checkedAt": "2026-12-25",
+    "access": "NLM title, PMID and DOI checked; the recommendation against antithrombotic drugs within 24 h of IVT (PICO 7.1) is from the archived full-text transcription, read 2026-12-25; other recommendations not reviewed. For the choice of tenecteplase, see the 2023 ESO recommendation (PMID 37021186).",
     "topicIds": [
-      "extended-window-ivt"
+      "extended-window-ivt",
+      "af-timing"
     ]
   },
   {
@@ -955,8 +972,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/38380638/",
     "year": 2024,
     "type": "Guideline",
-    "checkedAt": "2026-10-21",
-    "access": "Primary abstract read 2026-10-21; full recommendations not reviewed. Interpret with newer evidence.",
+    "checkedAt": "2026-12-25",
+    "access": "Primary abstract read 2026-10-21; recommendations quoted on the card checked against the archived transcription 2026-12-25; the rest not reviewed. Interpret with newer evidence.",
     "topicIds": [
       "lacunar-small-vessel"
     ]
@@ -991,8 +1008,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/37021176/",
     "year": 2023,
     "type": "Guideline",
-    "checkedAt": "2026-10-21",
-    "access": "Primary abstract read 2026-10-21; full recommendations not reviewed. Interpret with newer evidence.",
+    "checkedAt": "2026-12-25",
+    "access": "Primary abstract read 2026-10-21; recommendations quoted on the card checked against the archived transcription 2026-12-25; the rest not reviewed. Interpret with newer evidence.",
     "topicIds": [
       "moyamoya"
     ]
@@ -1003,8 +1020,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/37903069/",
     "year": 2023,
     "type": "Guideline",
-    "checkedAt": "2026-10-21",
-    "access": "Primary abstract read 2026-10-21; full recommendations not reviewed. Interpret with newer evidence.",
+    "checkedAt": "2026-12-25",
+    "access": "Primary abstract read 2026-10-21; recommendations quoted on the card checked against the archived transcription 2026-12-25; the rest not reviewed. Interpret with newer evidence.",
     "topicIds": [
       "cns-vasculitis"
     ]
@@ -1027,8 +1044,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/31008306/",
     "year": 2017,
     "type": "Guideline",
-    "checkedAt": "2026-10-01",
-    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Interpret with newer evidence.",
+    "checkedAt": "2026-12-25",
+    "access": "NLM title, PMID and DOI checked; recommendations quoted on the card checked against the archived transcription 2026-12-25; the rest not reviewed. Interpret with newer evidence.",
     "topicIds": [
       "poststroke-seizures"
     ]
@@ -1149,8 +1166,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/34414299/",
     "year": 2021,
     "type": "Guideline",
-    "checkedAt": "2026-10-17",
-    "access": "PubMed abstract verified; full recommendations not reviewed. Interpret with newer evidence.",
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract read 2026-12-25; full recommendations not reviewed. Interpret with newer evidence.",
     "topicIds": [
       "tia-evaluation"
     ]
@@ -1198,19 +1215,49 @@
     "year": 2022,
     "type": "Guideline",
     "checkedAt": "2026-10-01",
-    "access": "Recommendation text from the archived full-text transcription (reviewed 2026-09-30); quoted in the topic cards with class and level of evidence.",
+    "access": "Replaced on December 17, 2026 by the 2026 edition (PMID 43202381). Cited only for points that the AHA slide sets for the new edition do not cover. Recommendation text from the archived full-text transcription (reviewed 2026-09-30).",
     "topicIds": [
       "ich-management",
       "ich-surgery",
       "antithrombotic-reversal",
-      "caa-ich-recurrence",
       "ich-expansion-ivh",
+      "imaging-follow-up",
+      "brain-avm"
+    ],
+    "supersededBy": "43202381"
+  },
+  {
+    "id": "ich-2026",
+    "title": "2026 Guideline for the Management of Spontaneous Intracerebral Hemorrhage: A Guideline From the American Heart Association/American Stroke Association",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43202381/",
+    "year": 2026,
+    "type": "Guideline",
+    "checkedAt": "2026-12-25",
+    "access": "PubMed abstract and two AHA slide sets (clinical and nursing) read 2026-12-25; the full text was not read. Recommendations are paraphrased from the slides, with a level of evidence only where the slides show one. Replaces the 2022 edition (PMID 35579034).",
+    "topicIds": [
+      "ich-management",
+      "ich-surgery",
+      "ich-expansion-ivh",
+      "antithrombotic-reversal",
+      "caa-ich-recurrence",
       "neuroprognostication",
       "goals-of-care",
       "poststroke-seizures",
       "bp-prevention",
       "vte-prevention",
-      "imaging-follow-up"
+      "inpatient-medical-complications",
+      "lipid-management",
+      "imaging-follow-up",
+      "anticoagulant-labels",
+      "post-ivt-complications",
+      "acute-bp",
+      "stroke-program-quality",
+      "cardiac-sources",
+      "stroke-unit-nursing",
+      "rural-telestroke",
+      "recovery",
+      "sleep-brain-health",
+      "left-atrial-appendage-closure"
     ]
   },
   {
@@ -1255,8 +1302,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/39707127/",
     "year": 2024,
     "type": "Guideline",
-    "checkedAt": "2026-10-01",
-    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Interpret with newer evidence.",
+    "checkedAt": "2026-12-25",
+    "access": "NLM title, PMID and DOI checked; recommendations quoted on the card checked against the archived transcription 2026-12-25; the rest not reviewed. Interpret with newer evidence.",
     "topicIds": [
       "poststroke-seizures"
     ]
@@ -1267,8 +1314,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/41942818/",
     "year": 2026,
     "type": "Guideline",
-    "checkedAt": "2026-10-01",
-    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Interpret with newer evidence.",
+    "checkedAt": "2026-12-25",
+    "access": "NLM title, PMID and DOI checked; recommendations quoted on the card checked against the archived transcription 2026-12-25; the rest not reviewed. Interpret with newer evidence.",
     "topicIds": [
       "neuroprognostication"
     ]
@@ -1291,8 +1338,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/42786382/",
     "year": 2026,
     "type": "Guideline",
-    "checkedAt": "2026-10-17",
-    "access": "Recommendations with GRADE strength and certainty from the archived full publisher text (reviewed 2026-09-30); quoted in the topic cards. Abstract rechecked 2026-10-17.",
+    "checkedAt": "2026-12-25",
+    "access": "Recommendations with GRADE strength and certainty from the archived full publisher text (reviewed 2026-09-30); quoted in the topic cards. Compared with the PMC full text (PMC13820244) on 2026-12-25: strengths and certainty confirmed; for Rec 2-1 the text says low certainty and Table 1 says very low.",
     "topicIds": [
       "antithrombotic-reversal",
       "ich-management"
@@ -1341,10 +1388,11 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/37125534/",
     "year": 2023,
     "type": "Scientific statement",
-    "checkedAt": "2026-10-01",
-    "access": "NLM title, PMID and DOI checked; full recommendations not reviewed. Interpret with newer evidence.",
+    "checkedAt": "2026-12-25",
+    "access": "PMC full text (PMC12723706) read 2026-12-25 for natural history, differential diagnosis, screening, drug treatment and anticipatory guidance; ungraded statement. Interpret with newer evidence.",
     "topicIds": [
-      "poststroke-cognition"
+      "poststroke-cognition",
+      "lifelong-brain-health"
     ]
   },
   {
@@ -1365,8 +1413,8 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/41608795/",
     "year": 2026,
     "type": "Scientific statement",
-    "checkedAt": "2026-10-22",
-    "access": "PMC body text read (PMC13063836; Table and figures not in the retrieved text); correction 42044236 (Stroke 2026;57(5):e193) not reconciled; the 2026 AHA/ASA rehabilitation guideline was not reviewed for spasticity.",
+    "checkedAt": "2026-12-25",
+    "access": "PMC full text with the treatment table read 2026-12-25 (PMC13063836; figures not seen); correction 42044236 (Stroke 2026;57(5):e193) not reconciled; the 2026 AHA/ASA rehabilitation guideline was not reviewed for spasticity.",
     "topicIds": [
       "spasticity"
     ]
@@ -1389,11 +1437,12 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/39429201/",
     "year": 2024,
     "type": "Guideline",
-    "checkedAt": "2026-10-22",
-    "access": "Primary abstract re-read 2026-10-22 (literature searched May–November 2023); no PMC copy. The asymptomatic carotid grades (shared decision-making >70%, COR 1; revascularization at low perioperative risk, 2b) are from the archived full-text transcription. Interpret with newer evidence (CREST-2). Indexed correction(s) 39585937, 39869715 not reconciled.",
+    "checkedAt": "2026-12-25",
+    "access": "Primary abstract re-read 2026-10-22 (literature searched May–November 2023); no PMC copy. The asymptomatic carotid grades (shared decision-making >70%, COR 1; revascularization at low perioperative risk, 2b; duplex follow-up, 2b) are from the archived full-text transcription, as are recommendations -15, -18, -41, -52, -64, -66, -71, -73, -77, -79 and -80 (checked 2026-12-25). Interpret with newer evidence (CREST-2). Indexed correction(s) 39585937, 39869715 not reconciled.",
     "topicIds": [
       "primary-prevention",
-      "carotid"
+      "carotid",
+      "antiphospholipid-syndrome"
     ]
   },
   {
@@ -1403,7 +1452,7 @@
     "year": 2023,
     "type": "Guideline",
     "checkedAt": "2026-10-01",
-    "access": "Recommendation text from the archived full-text transcription (reviewed 2026-09-30); quoted in the topic cards with class and level of evidence. Correction 38011240 (Stroke 2023;54:e516) is indexed; its body was not re-read.",
+    "access": "Recommendation text from the archived full-text transcription (reviewed 2026-09-30); closely rendered, not verbatim, in the topic cards with class and level of evidence. Correction 38011240 (Stroke 2023;54:e516) is indexed; its body was not re-read.",
     "topicIds": [
       "sah",
       "sah-critical-care",
@@ -1418,9 +1467,9 @@
     "year": 2025,
     "type": "Guideline",
     "checkedAt": "2026-10-31",
-    "access": "PMC full text (PMC12485513) read 2026-10-31: recommendations 1.1 and 2.1 with their remarks and evidence certainty, and the statement that LAAO without a contraindication to anticoagulation is outside its scope; other recommendations not reviewed. Co-published in Heart Rhythm (PMID 40758072). Evidence search through January 5, 2024, per the companion SCAI/HRS technical review abstract (PMID 40758073). Indexed correction 41726062 not reconciled.",
+    "access": "PMC full text (PMC12485513) read 2026-10-31: recommendations 1.1 and 2.1 with their remarks and evidence certainty, and the statement that LAAO without a contraindication to anticoagulation is outside its scope; other recommendations not reviewed. Co-published in Heart Rhythm (PMID 40758072). Evidence search through January 5, 2024, per the companion SCAI/HRS technical review abstract (PMID 40758073). Indexed corrections 41726062 and 42790981 (Heart Rhythm co-publication) not reconciled.",
     "topicIds": [
-      "af-prevention"
+      "left-atrial-appendage-closure"
     ]
   },
   {
@@ -1430,7 +1479,7 @@
     "year": 2021,
     "type": "Guideline",
     "checkedAt": "2026-10-01",
-    "access": "Recommendation text from the archived full-text transcription (reviewed 2026-09-30); quoted in the topic cards with class and level of evidence. Correction 34181456 concerns the PFO summary, a diagnostic figure and an acronym, not the recommendation tables.",
+    "access": "Recommendation text from the archived full-text transcription (reviewed 2026-09-30); closely rendered, not verbatim, in the topic cards with class and level of evidence. Correction 34181456 concerns the PFO summary, a diagnostic figure and an acronym, not the recommendation tables.",
     "topicIds": [
       "secondary-prevention",
       "af-timing",
@@ -1448,7 +1497,25 @@
       "antiphospholipid-syndrome",
       "fibromuscular-dysplasia",
       "imaging-follow-up",
-      "sleep-brain-health"
+      "sleep-brain-health",
+      "lacunar-small-vessel",
+      "cns-vasculitis",
+      "retinal-ischemia",
+      "minor-stroke-antiplatelets",
+      "inherited-arteriopathy",
+      "left-atrial-appendage-closure"
+    ]
+  },
+  {
+    "id": "snis-unruptured-aneurysms-2026",
+    "title": "Management of unruptured cerebral aneurysms: a report of the SNIS standards and guidelines committee, endorsed by ANZSNR and ESMINT",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43212077/",
+    "year": 2026,
+    "type": "Guideline",
+    "checkedAt": "2026-12-25",
+    "access": "Primary abstract read via PubMed 2026-12-25; full text not read.",
+    "topicIds": [
+      "unruptured-aneurysms"
     ]
   },
   {
@@ -1482,7 +1549,7 @@
     "year": 2025,
     "type": "Guideline",
     "checkedAt": "2026-10-01",
-    "access": "Recommendation text from the archived full-text transcription (reviewed 2026-09-30); quoted in the topic cards with class and level of evidence.",
+    "access": "Recommendation text from the archived full-text transcription (reviewed 2026-09-30); summarized on the large-core card with its class.",
     "topicIds": [
       "large-core-evt"
     ]
@@ -1518,7 +1585,7 @@
     "year": 2023,
     "type": "Scientific statement",
     "checkedAt": "2026-10-01",
-    "access": "Key-point statements (ungraded) from the archived full-text transcription (reviewed 2026-09-30); quoted in the topic cards.",
+    "access": "Key-point statements (ungraded) from the archived full-text transcription (reviewed 2026-09-30); closely rendered, not verbatim, in the topic cards.",
     "topicIds": [
       "tia-evaluation",
       "stroke-classification",
@@ -1544,10 +1611,11 @@
     "year": 2025,
     "type": "Scientific statement",
     "checkedAt": "2026-10-31",
-    "access": "PMC full text (PMC11951358) read 2026-10-31. It grades the strength of evidence for each statement (for example B2, C1) instead of making clinical recommendations; the AF prevention card uses its device-detected AF (statement 11) and breakthrough-stroke (statements 16–19) evidence statements. The CAA and ICH recurrence card uses its ENRICH-AF DSMB paragraph, the 412-patient meta-analysis paragraph and statements 23–25.",
+    "access": "PMC full text (PMC11951358) read 2026-10-31. It grades the strength of evidence for each statement (for example B2, C1) instead of making clinical recommendations; the AF prevention card uses its device-detected AF (statement 11) and breakthrough-stroke (statements 16–18) evidence statements, and the left atrial appendage closure card uses statement 19 on closure after a breakthrough stroke. The CAA and ICH recurrence card uses its ENRICH-AF DSMB paragraph, the 412-patient meta-analysis paragraph and statements 23–25.",
     "topicIds": [
       "af-prevention",
-      "caa-ich-recurrence"
+      "caa-ich-recurrence",
+      "left-atrial-appendage-closure"
     ]
   },
   {

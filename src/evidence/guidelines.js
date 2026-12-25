@@ -22,7 +22,7 @@ export const guidelines = [
     "citationId": "cit-aha-ich-2022",
     "verificationStatus": "verified-guideline",
     "lastReviewed": "2026-04-25",
-    "verificationNotes": ""
+    "verificationNotes": "Replaced on December 17, 2026 by the 2026 AHA/ASA ICH guideline (PMID 43202381)."
   },
   {
     "id": "gl-eso-tnk-2023",
@@ -52,4 +52,3 @@ export const guidelines = [
 
 const byId = new Map(guidelines.map(record => [record.id, record]));
 export function getGuideline(id) { return byId.get(id) || null; }
-export function getAllGuidelineIds() { return new Set(byId.keys()); }

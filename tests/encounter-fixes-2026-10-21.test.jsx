@@ -73,7 +73,7 @@ describe('New encounter', { timeout: 60000 }, () => {
     await page.locator('nav[aria-label="Primary navigation"] a', { hasText: 'Protocols' }).click();
     await page.locator('#tabpanel-protocols').waitFor();
     await page.locator('details.workspace-utilities > summary').click();
-    await page.getByRole('button', { name: 'Start new encounter', exact: true }).click();
+    await page.locator('.utility-panel').getByRole('button', { name: 'New encounter', exact: true }).click();
     await expect.poll(() => page.evaluate(() => location.hash)).toBe('#/encounter');
     await page.clock.runFor(100);
     await expect.poll(focusAndScroll).toEqual({ focus: 'encounter-title', scrollY: 0 });

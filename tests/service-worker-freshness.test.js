@@ -24,15 +24,12 @@ function harness(scope, { offline = true, body = 'fresh network', contentType = 
       if (writeFailure) throw Error('QuotaExceededError');
       entries.set(href(key), value.clone());
     },
-    addAll: async requests => {
-      installs.push(...requests);
+    add: async request => {
+      installs.push(request);
       // The release's own bytes: install checks each against the worker's SHA-256 table.
-      for (const request of requests) {
-        const relative = request.url.slice(scope.length);
-        entries.set(request.url, new Response(readFileSync(new URL(`../${relative === '' ? 'index.html' : relative}`, import.meta.url))));
-      }
+      const relative = request.url.slice(scope.length);
+      entries.set(request.url, new Response(readFileSync(new URL(`../${relative === '' ? 'index.html' : relative}`, import.meta.url))));
     },
-    add: async () => {},
     keys: async () => [...entries.keys()].map(url => new Request(url)),
     delete: async key => entries.delete(href(key)),
   };
@@ -71,11 +68,11 @@ function harness(scope, { offline = true, body = 'fresh network', contentType = 
 
 for (const scope of ['https://example.test/', 'https://example.test/stroke/']) {
   describe(`deployment freshness in ${new URL(scope).pathname}`, () => {
-    it('installs every shell Request with HTTP-cache reload and the registration scope', async () => {
+    it('has the server confirm every shell Request in the registration scope before it is installed', async () => {
       const h = harness(scope);
       await h.install();
       expect(h.installs.length).toBeGreaterThan(20);
-      expect(h.installs.every(r => r instanceof Request && r.cache === 'reload' && r.url.startsWith(scope))).toBe(true);
+      expect(h.installs.every(r => r instanceof Request && r.cache === 'no-cache' && r.url.startsWith(scope))).toBe(true);
       expect(h.installs.map(r => r.url)).toContain(new URL('index.html', scope).href);
     });
 

@@ -16,8 +16,6 @@ import React, { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useDialogChrome } from './use-dialog-chrome.js';
 
-const cx = (...p) => p.filter(Boolean).join(' ');
-
 const Glyph = ({ children, size = 16, strokeWidth = 2.2, className }) => (
   <svg
     aria-hidden="true"
@@ -36,13 +34,6 @@ const Glyph = ({ children, size = 16, strokeWidth = 2.2, className }) => (
   </svg>
 );
 
-const IconDownload = (p) => (
-  <Glyph {...p}>
-    <path d="M12 3v12" />
-    <path d="m7 11 5 5 5-5" />
-    <path d="M5 21h14" />
-  </Glyph>
-);
 const IconShare = (p) => (
   <Glyph {...p}>
     <path d="M12 16V4" />
@@ -165,44 +156,22 @@ function AddToHomeScreenSheet({ onClose }) {
   );
 }
 
-export function InstallAppButton({ installPrompt, isInstalled, onInstall, className }) {
+export function InstallAppButton({ installPrompt, isInstalled, onInstall }) {
   const [sheetOpen, setSheetOpen] = useState(false);
 
-  if (isInstalled) {
-    return (
-      <span
-        className={cx(
-          'inline-flex min-h-[44px] items-center gap-2 rounded-pill border border-ok-200 bg-ok-50 px-4 text-sm font-bold text-ok-800 dark:border-ok-800 dark:bg-ok-950 dark:text-ok-200',
-          className
-        )}
-      >
-        <IconCheck size={15} />
-        Installed
-      </span>
-    );
-  }
-
-  const hasNativePrompt = Boolean(installPrompt);
+  if (isInstalled) return <p className="flex items-center gap-2 font-semibold"><IconCheck size={15} />Installed</p>;
 
   return (
     <>
       <button
         type="button"
         onClick={() => {
-          if (hasNativePrompt && typeof onInstall === 'function') onInstall();
+          if (installPrompt && typeof onInstall === 'function') onInstall();
           else setSheetOpen(true);
         }}
-        className={cx(
-          'inline-flex min-h-[44px] items-center gap-2 rounded-pill border px-4 text-sm font-bold transition-colors',
-          'focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper',
-          hasNativePrompt
-            ? 'border-cobalt-600 bg-cobalt-600 text-white hover:bg-cobalt-700 dark:bg-cobalt-600 dark:hover:bg-cobalt-700'
-            : 'border-cobalt-600 bg-card text-cobalt-700 hover:bg-cobalt-50 dark:border-cobalt-400 dark:text-cobalt-300 dark:hover:bg-cobalt-900',
-          className
-        )}
+        className="utility-action"
       >
-        {hasNativePrompt ? <IconDownload size={15} /> : <IconShare size={15} />}
-        Install App
+        Install app
       </button>
       {sheetOpen && <AddToHomeScreenSheet onClose={() => setSheetOpen(false)} />}
     </>

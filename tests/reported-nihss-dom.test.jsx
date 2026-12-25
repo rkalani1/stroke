@@ -39,8 +39,8 @@ describe('reported NIHSS browser binding', () => {
       expect(await lkwDate.inputValue()).toBe('');
       await page.getByRole('button', { name: 'Set LKW to now', exact: true }).click();
       expect(await lkwDate.inputValue()).toBe('2026-10-01');
+      // Shown to the minute, stored to the second.
       expect(await lkwTime.inputValue()).toBe('11:45');
-      // The field shows minutes; the clock keeps the seconds that "Set to now" recorded.
       expect(await page.evaluate(() => window.state.note.lkwTime)).toBe('11:45:30');
       await lkwTime.fill('10:00');
       await page.getByRole('button', { name: 'Generate Pulsara summary', exact: true }).click();

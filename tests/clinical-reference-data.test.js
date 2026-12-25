@@ -2,20 +2,22 @@ import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { publicSourceUrl, validateClinicalReference } from '../scripts/validate-reference.mjs';
-import { searchReference } from '../src/reference-search.js';
+import { searchReference, summarySentences } from '../src/reference-search.js';
 
 import { readClinicalReference } from '../scripts/reference-data.mjs';
+import { isDeepStrictEqual } from 'node:util';
 const read = path => JSON.parse(fs.readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
 const canonical = readClinicalReference();
-// Review cutoff: source checkedAt dates may not postdate the latest evidence review (2026-11-14).
-const now = new Date('2026-12-12T23:59:59Z');
+// Review cutoff: source checkedAt dates may not postdate the latest evidence review (2026-12-25).
+const now = new Date('2026-12-25T23:59:59Z');
 const validate = data => validateClinicalReference(data, { now });
 const changed = change => { const data = structuredClone(canonical); change(data); return data; };
 
 describe('bounded clinical-reference data', () => {
   it('validates all topics, calculator presentations and completed studies against the source/route contract', () => {
     // 7.14.0: + chronic subdural hematoma, hyperperfusion syndrome, carotid web and young-stroke testing topics.
-    expect(canonical.topics).toHaveLength(96);
+    // 2026-12-25: + left atrial appendage closure, split from the AF prevention card.
+    expect(canonical.topics).toHaveLength(97);
     expect(new Set(canonical.topics.map(topic => topic.category)).size).toBe(9);
     // 7.14.0: + CHA₂DS₂-VA, Canadian TIA, RACE, LAMS, FAST-ED, Boston v2.0, the AHA 2026 EVT map and the DOAC label check.
     expect(canonical.calculators).toHaveLength(25);
@@ -34,7 +36,9 @@ describe('bounded clinical-reference data', () => {
     // (recovery-populations): + CSBPR 2025 rehabilitation Parts One and Three, WSO 2025 sex/gender statement, IPSO pediatric ICH
     // Parts 1 and 2, VasCog-2-WSO criteria and the AHA 2026 health literacy statement.
     // Currency 2026-11-14 (EV-CUR-08): + SVIN 2026 ICAS-LVO brief practice update (PMC text read; no SVIN grade quoted).
-    expect(coverage).toHaveLength(125);expect(new Set(coverage.map(source=>source.id)).size).toBe(125);
+    // Review 2026-12-25: + the 2026 AHA/ASA ICH guideline (abstract and two AHA slide sets) and the SNIS 2026 unruptured-aneurysm
+    // guideline (abstract only).
+    expect(coverage).toHaveLength(127);expect(new Set(coverage.map(source=>source.id)).size).toBe(127);
     for(const source of coverage){
       expect(source.topicIds.length).toBeGreaterThan(0);
       for(const id of source.topicIds){const topic=canonical.topics.find(topic=>topic.id===id);expect(topic).toBeTruthy();expect(topic.sources.some(record=>record.url===source.url)).toBe(true);}
@@ -62,7 +66,8 @@ describe('bounded clinical-reference data', () => {
     expect(new Set(sources.map(source => source.id)).size).toBe(346);
     for (const source of sources) {
       expect(source.topicIds.length).toBeGreaterThan(0);
-      expect(source.access).toContain('bibliographic');
+      // Either only the record was checked, or the note says what was read and when.
+      expect(source.access, source.id).toMatch(/bibliographic|\bread (?:on )?20\d\d-\d\d-\d\d\b/);
       for (const id of source.topicIds) {
         expect(canonical.topics.find(topic => topic.id === id)?.sources.some(item => item.url === source.url)).toBe(true);
       }
@@ -84,7 +89,10 @@ describe('bounded clinical-reference data', () => {
 
   it('serves the exact canonical records and source dates with matching version and checksum', () => {
     const endpoint = read('data/clinical-reference.json');
-    expect(endpoint.data).toEqual(canonical);
+    // Name the stale records first: a deep diff of the whole file takes minutes and gigabytes once content has moved on.
+    const stale = Object.entries(canonical).flatMap(([key, records]) => [records].flat().filter((record, index) => !isDeepStrictEqual(record, [endpoint.data[key]].flat()[index])).map(record => `${key}: ${record?.id}`));
+    expect(stale, 'run npm run agent:assets').toEqual([]);
+    expect(isDeepStrictEqual(endpoint.data, canonical)).toBe(true);
     expect(endpoint._meta).toMatchObject({ status: 'maintained', schemaVersion: '2.0.0', appVersion: read('package.json').version, count: canonical.topics.length + canonical.studies.length, topicCount: canonical.topics.length, studyCount: canonical.studies.length });
     expect(endpoint._meta.checksum).toBe(`sha256:${crypto.createHash('sha256').update(JSON.stringify(canonical)).digest('hex').slice(0, 32)}`);
     expect(endpoint._meta.scope).toContain('not full clinical certification');
@@ -120,12 +128,26 @@ describe('bounded clinical-reference data', () => {
     ['duplicate recommendation id', data => { data.topics[0].recommendations.push({ ...data.topics[0].recommendations[0] }); }],
     ['empty recommendation list', data => { data.topics[0].recommendations = []; }],
     ['empty study headline', data => { data.studies[0].headline = ''; }],
+    ['blank later data', data => { data.studies[0].later = ' '; }],
+    ['later data that is not text', data => { data.studies[0].later = ['At 1 year']; }],
     ['missing study result', data => { delete data.studies[0].result; }],
     ['missing study limits', data => { delete data.studies[0].limits; }],
     ['invalid study year', data => { data.studies[0].year = '2023'; }],
     ['unknown related topic', data => { data.studies[0].relatedTopic = 'not-present'; }],
   ])('rejects %s', (_name, mutate) => {
     expect(validate(changed(mutate)).length).toBeGreaterThan(0);
+  });
+
+  it('takes later data as optional, short and searchable study text', () => {
+    const [record] = canonical.studies, later = 'At 1 year the quokka result persisted.';
+    expect(validate(changed(data => { for (const study of data.studies) delete study.later; }))).toEqual([]);
+    expect(validate(changed(data => { data.studies[0].later = later; }))).toEqual([]);
+    expect(searchReference([record], 'quokka')).toEqual([]);
+    expect(searchReference([{ ...record, later }], 'quokka').map(study => study.id)).toEqual([record.id]);
+    // One or two sentences of follow-up or pooled results; design limits stay in limits.
+    const followed = canonical.studies.filter(study => study.later);
+    expect(followed.length).toBeGreaterThan(0);
+    for (const study of followed) expect(summarySentences(study.later).length, study.id).toBeLessThanOrEqual(2);
   });
 
   it('permits an explicitly empty related topic', () => {
@@ -194,7 +216,10 @@ describe('bounded clinical-reference data', () => {
     const recs = canonical.topics.flatMap(topic => (topic.recommendations || []).map(rec => ({ ...rec, topic: topic.id })));
     // 84 since 2026-10-22: pediatric-stroke quotes ais-2026-134 and -135 (archived transcription, table-28 p. 60).
     // 147 since 2026-12-10: + ESO/EANS ICH 2025, ICAA/WSO CAA 2025, ESO PFO 2024, AHA 2021 secondary prevention and AHA 2023 aSAH items.
-    expect(recs).toHaveLength(147);
+    // 185 since 2026-12-25: the 2026 AHA/ASA ICH statements (paraphrased from two AHA slide sets) replaced the quoted 2022 ones;
+    // + ais-2026-136 (aspirin within 48 h, COR 1, LOE A) on inpatient-care.
+    // 187: + ich-2026-8.1.3-laa-closure, also quoted on the left atrial appendage closure card.
+    expect(recs).toHaveLength(187);
     for (const rec of recs) expect(rec.source).toMatch(/AHA|NCS|SVIN|ESO|ICAA/);
     const tnk = recs.find(rec => rec.id === 'ais-2026-98' && rec.topic === 'acute-reperfusion');
     expect(tnk).toMatchObject({ cor: '1', loe: 'A' });
@@ -204,7 +229,7 @@ describe('bounded clinical-reference data', () => {
     expect(recs.find(rec => rec.id === 'ncs-reversal-2026-1-1')).toMatchObject({ cor: 'Conditional', loe: 'Moderate', topic: 'antithrombotic-reversal' });
     // Archive annotations ("Current-evidence note") are never presented as guideline text.
     expect(recs.some(rec => /Current-evidence|ORIENTAL/.test(rec.text))).toBe(false);
-    expect(canonical.topics.find(topic => topic.id === 'antithrombotic-reversal').summary).toMatch(/4F-PCC rather than andexanet.*withdrawn from the US market effective December 22, 2025/);
+    expect(canonical.topics.find(topic => topic.id === 'antithrombotic-reversal').summary).toMatch(/4F-PCC rather than andexanet.*Andexanet is not available in the US/);
   });
 
   it('files each study under its clinical topic with a key-result headline', () => {

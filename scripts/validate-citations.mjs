@@ -1,17 +1,18 @@
-import fs from 'node:fs/promises';
-import path from 'node:path';
+import { realpathSync } from 'node:fs';
 import process from 'node:process';
+import { fileURLToPath } from 'node:url';
 
 // Validate the maintained citation records directly; the historical review table is archived.
 const citationsJsUrl = new URL('../src/evidence/citations.js', import.meta.url);
 const yearMin = 2001; // Retained original ICH Score report, not only recent trials.
 const yearMax = new Date().getUTCFullYear() + 1; // allows next-year issue dates of online-first articles
-const args = new Set(process.argv.slice(2));
-const checkLinks = args.has('--check-links');
-const checkIdentifiers = args.has('--check-identifiers');
-const linkTimeoutMs = 10000;
-const linkRetries = 1;
-const linkConcurrency = 4;
+
+export const NETWORK_LIMITS = {
+  timeoutMs: 10000, // one try, response body included
+  retryDelaysMs: [3000, 10000, 30000, 60000], // shortest waits between the five tries of a lookup
+  totalMs: 180000, // all lookups of one run, so no wait goes beyond it
+  concurrency: 4
+};
 
 function parseTableRows(markdown) {
   const lines = markdown.split('\n');
@@ -75,7 +76,7 @@ function validateRows(parsedRows) {
       errors.push(`row ${rowNum}: year '${item.year}' outside ${yearMin}-${yearMax}`);
     }
 
-    if (!/^https?:\/\//i.test(item.url)) {
+    if (!/^https?:\/\//i.test(item.url) || !URL.canParse(item.url)) {
       errors.push(`row ${rowNum}: invalid URL '${item.url}'`);
     }
 
@@ -133,99 +134,113 @@ function validateRows(parsedRows) {
   return errors;
 }
 
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+// ── Network checks ──────────────────────────────────────────────────────────
+//
+// The daily audit asks hosts we do not control, so every lookup ends as one of:
+//   ok           The host confirms it.
+//   failed       The citation is wrong: 404, 410 or another client error, a link to
+//                a domain that does not exist, an unregistered DOI, or a PMID
+//                without a record or with another paper's title.
+//   refused      HTTP 401 or 403: the host turns automated readers away.
+//   unreachable  No usable answer after the retries: 408, 425, 429, 5xx, a
+//                timeout or a network error.
+// The last two say nothing about the citation, so they are warnings unless too much
+// went unchecked (see tooLittleChecked). A "not found" page sent with HTTP 200 counts
+// as ok here; the identifier check still looks up the PMID and DOI of that citation.
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const failed = (reason) => ({ state: 'failed', reason });
+const unreachable = (reason, extra) => ({ state: 'unreachable', reason, ...extra });
+
+function retryAfterMs(response) {
+  const value = response.headers.get('retry-after') || '';
+  const ms = /^\s*\d+\s*$/.test(value) ? Number(value) * 1000 : Date.parse(value) - Date.now();
+  return ms > 0 ? ms : 0;
 }
 
-function isHealthyUrlStatus(status) {
-  return (status >= 200 && status < 400) || status === 401 || status === 403;
-}
-
-async function fetchWithTimeout(url, options = {}, timeoutMs = linkTimeoutMs) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    return await fetch(url, { redirect: 'follow', ...options, signal: controller.signal });
-  } finally {
-    clearTimeout(timer);
+function judgePage(response) {
+  const { status } = response;
+  if (status >= 500 || [408, 425, 429].includes(status)) {
+    return unreachable(`HTTP ${status}`, { retryAfterMs: retryAfterMs(response) });
   }
+  if (status === 401 || status === 403) return { state: 'refused', reason: `HTTP ${status}` };
+  return status >= 400 ? failed(`HTTP ${status}`) : { state: 'ok' };
 }
 
-async function checkUrlHealth(url) {
-  const methods = ['HEAD', 'GET'];
-  let lastFailure = null;
+// fetch() reports "fetch failed" and puts the reason at the end of the cause chain.
+function judgeError(error) {
+  let cause = error;
+  while (cause?.cause) cause = cause.cause;
+  const proxyStatus = /^Proxy response \((\d+)\)/.exec(cause?.message)?.[1];
+  if (proxyStatus === '403' || proxyStatus === '407') {
+    // A proxy that blocks a host by policy blocks it every time, so do not retry.
+    return unreachable(`blocked by this network's proxy, HTTP ${proxyStatus}`, { retry: false });
+  }
+  return unreachable(cause?.message || cause?.code || 'network error', { code: cause?.code });
+}
 
-  for (const method of methods) {
-    for (let attempt = 0; attempt <= linkRetries; attempt += 1) {
-      try {
-        const response = await fetchWithTimeout(url, { method, headers: { 'user-agent': 'stroke-citation-validator/1.0' } });
-        const status = response.status;
-        if (isHealthyUrlStatus(status)) {
-          return { ok: true, status, method, warning: status === 401 || status === 403 ? `HTTP ${status}` : null };
-        }
+export function createNetwork({ fetchImpl = fetch, pause = sleep, now = Date.now, limits = {} } = {}) {
+  const { timeoutMs, retryDelaysMs, totalMs, concurrency } = { ...NETWORK_LIMITS, ...limits };
+  const deadline = now() + totalMs;
+  const answered = new Set(); // hosts that have answered a lookup
+  const down = new Set(); // hosts that never have, although a lookup used up its tries
 
-        if (method === 'HEAD' && (status === 405 || status === 501)) {
-          break;
-        }
-        if (method === 'HEAD' && status >= 400) {
-          break;
-        }
-        lastFailure = { status, method, message: `HTTP ${status}` };
-      } catch (error) {
-        lastFailure = { status: null, method, message: error?.message || String(error) };
-        if (attempt < linkRetries) {
-          await sleep(250 * (attempt + 1));
-          continue;
-        }
-      }
+  async function tryOnce(url, lookup, attempt) {
+    const ms = Math.min(timeoutMs, deadline - now());
+    if (ms <= 0) return unreachable('time limit for this run reached');
+    const controller = new AbortController();
+    const request = (options) => fetchImpl(url, {
+      redirect: 'follow',
+      headers: { 'user-agent': 'stroke-citation-validator/1.0' },
+      ...options,
+      signal: controller.signal
+    });
+    let timer;
+    const timedOut = new Promise((resolve) => {
+      timer = setTimeout(() => resolve(unreachable(`no answer in ${Math.ceil(ms / 1000)} s`)), ms);
+    });
+    try {
+      return await Promise.race([lookup(request, attempt), timedOut]);
+    } catch (error) {
+      return judgeError(error);
+    } finally {
+      clearTimeout(timer);
+      controller.abort(); // also drops a body that nobody read
     }
   }
 
-  return {
-    ok: false,
-    status: lastFailure?.status ?? null,
-    method: lastFailure?.method || 'GET',
-    message: lastFailure?.message || 'unreachable URL'
-  };
+  async function ask(url, lookup) {
+    const { host } = new URL(url);
+    if (down.has(host)) return { host, ...unreachable('not tried after earlier lookups failed') };
+    let result;
+    let attempt = 0;
+    for (; ; attempt += 1) {
+      result = await tryOnce(url, lookup, attempt);
+      if (result.state !== 'unreachable' || result.retry === false) break;
+      const wait = Math.max(retryDelaysMs[attempt] ?? Infinity, result.retryAfterMs || 0);
+      if (now() + wait >= deadline) break;
+      await pause(wait);
+    }
+    const noTriesLeft = result.retry === false || attempt === retryDelaysMs.length;
+    if (result.state !== 'unreachable') answered.add(host);
+    else if (noTriesLeft && !answered.has(host)) down.add(host);
+    return { host, ...result };
+  }
+
+  return { ask, concurrency };
 }
 
-async function validateUrlHealth(parsedRows) {
-  const errors = [];
-  const warnings = [];
-  const uniqueUrls = new Map();
-
-  parsedRows.forEach((row, idx) => {
-    if (!row.url) return;
-    const rowNum = idx + 1;
-    const existing = uniqueUrls.get(row.url) || [];
-    existing.push({ rowNum, title: row.title });
-    uniqueUrls.set(row.url, existing);
-  });
-
-  const entries = [...uniqueUrls.entries()];
-  let cursor = 0;
-
-  const workers = Array.from({ length: Math.min(linkConcurrency, entries.length || 1) }, async () => {
-    while (cursor < entries.length) {
-      const current = cursor;
-      cursor += 1;
-      const [url, refs] = entries[current];
-      const health = await checkUrlHealth(url);
-      const rowSummary = refs.map((ref) => ref.rowNum).join(', ');
-
-      if (!health.ok) {
-        errors.push(`URL health check failed for row(s) ${rowSummary}: ${url} (${health.message})`);
-        continue;
-      }
-
-      if (health.warning) {
-        warnings.push(`URL row(s) ${rowSummary} returned ${health.warning} (${url})`);
-      }
+async function mapConcurrently(items, limit, work) {
+  const results = [];
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (next < items.length) {
+      const index = next;
+      next += 1;
+      results[index] = await work(items[index]);
     }
-  });
-
-  await Promise.all(workers);
-  return { errors, warnings, checkedCount: entries.length };
+  }));
+  return results;
 }
 
 function pushRef(map, key, ref) {
@@ -234,48 +249,43 @@ function pushRef(map, key, ref) {
   map.set(key, existing);
 }
 
-function toRowSummary(refs) {
-  return refs.map((ref) => ref.rowNum).join(', ');
-}
-
-function toDoiHandleApiUrl(doi) {
-  return `https://doi.org/api/handles/${encodeURIComponent(doi).replace(/%2F/g, '/')}`;
-}
-
-async function checkDoiIdentifier(doi) {
-  const url = toDoiHandleApiUrl(doi);
-  let lastFailure = null;
-
-  for (let attempt = 0; attempt <= linkRetries; attempt += 1) {
-    try {
-      const response = await fetchWithTimeout(url, { method: 'GET', headers: { 'user-agent': 'stroke-citation-validator/1.0' } });
-      const status = response.status;
-      const bodyText = await response.text();
-      if (/HANDLE NOT FOUND/i.test(bodyText)) {
-        return { ok: false, status, method: 'GET', message: 'DOI handle not found' };
-      }
-      if (/"responseCode"\s*:\s*100/i.test(bodyText)) {
-        return { ok: true, status, method: 'GET', warning: status === 401 || status === 403 ? `HTTP ${status}` : null };
-      }
-      if (isHealthyUrlStatus(status)) {
-        return { ok: true, status, method: 'GET', warning: status === 401 || status === 403 ? `HTTP ${status}` : null };
-      }
-      lastFailure = { status, method: 'GET', message: `HTTP ${status}` };
-    } catch (error) {
-      lastFailure = { status: null, method: 'GET', message: error?.message || String(error) };
-      if (attempt < linkRetries) {
-        await sleep(250 * (attempt + 1));
-        continue;
-      }
+async function checkPage(net, url) {
+  const answer = await net.ask(url, async (request, attempt) => {
+    if (attempt === 0) {
+      // Some servers mishandle or refuse HEAD, so it can clear a link but not condemn it.
+      const head = judgePage(await request({ method: 'HEAD' }));
+      if (head.state === 'ok' || head.state === 'unreachable') return head;
     }
-  }
+    return judgePage(await request());
+  });
+  // An outage does not delete a domain name, so this address is dead or mistyped.
+  return answer.code === 'ENOTFOUND' ? { ...answer, ...failed(`no such domain: ${answer.reason}`) } : answer;
+}
 
-  return {
-    ok: false,
-    status: lastFailure?.status ?? null,
-    method: 'GET',
-    message: lastFailure?.message || 'DOI endpoint unreachable'
-  };
+function checkLinks(rows, net) {
+  const citationsByUrl = new Map();
+  rows.forEach((row) => {
+    if (URL.canParse(row.url)) pushRef(citationsByUrl, row.url, row.citation);
+  });
+  return mapConcurrently([...citationsByUrl], net.concurrency, async ([url, citations]) => (
+    { what: url, citations, ...await checkPage(net, url) }
+  ));
+}
+
+function checkDoi(net, doi) {
+  const url = `https://doi.org/api/handles/${encodeURIComponent(doi).replace(/%2F/g, '/')}`;
+  return net.ask(url, async (request) => {
+    const response = await request();
+    // Response code 1 is a registered DOI; 100 (sent with HTTP 404) is an unknown one.
+    const code = Number(/"responseCode"\s*:\s*(\d+)/.exec(await response.text())?.[1]);
+    const answer = judgePage(response);
+    if (code === 1) return { state: 'ok' };
+    if (code && answer.state !== 'unreachable') {
+      return failed(code === 100 ? 'not registered at doi.org' : `doi.org response code ${code}`);
+    }
+    // Without a code, a web page neither confirms nor denies the DOI.
+    return answer.state === 'ok' ? unreachable('unexpected answer') : answer;
+  });
 }
 
 function normalizeTitleTokens(title) {
@@ -309,145 +319,136 @@ function truncate(text, max = 96) {
   return `${value.slice(0, max - 1)}…`;
 }
 
-async function validatePmidIdentifiers(pmidRefs) {
-  const errors = [];
-  const warnings = [];
-  const pmids = [...pmidRefs.keys()];
-  if (pmids.length === 0) {
-    return { errors, warnings, checkedCount: 0 };
-  }
-
+async function checkPmids(net, rowsByPmid) {
+  const pmids = [...rowsByPmid.keys()];
+  if (pmids.length === 0) return [];
   const url = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=${pmids.join(',')}&retmode=json`;
-  let payload = null;
-  let lastFailure = null;
-  const maxAttempts = linkRetries + 2;
+  let records = {};
+  const batch = await net.ask(url, async (request) => {
+    const response = await request();
+    const answer = judgePage(response);
+    if (answer.state === 'failed') return failed(`PubMed lookup answered ${answer.reason}`);
+    if (answer.state !== 'ok') return answer;
+    const result = (await response.json().catch(() => null))?.result;
+    // A wrong PMID comes back without a title. If none has one, the service failed.
+    if (!pmids.some((pmid) => result?.[pmid]?.title)) return unreachable('no records in the answer');
+    records = result;
+    return answer;
+  });
 
-  for (let attempt = 0; attempt <= maxAttempts; attempt += 1) {
-    try {
-      const response = await fetchWithTimeout(url, { method: 'GET', headers: { 'user-agent': 'stroke-citation-validator/1.0' } }, 15000);
-      if (response.status === 429) {
-        lastFailure = { status: response.status, message: 'HTTP 429' };
-        await sleep(500 * (attempt + 1));
-        continue;
-      }
-      if (!isHealthyUrlStatus(response.status)) {
-        lastFailure = { status: response.status, message: `HTTP ${response.status}` };
-        break;
-      }
-      payload = await response.json();
-      break;
-    } catch (error) {
-      lastFailure = { status: null, message: error?.message || String(error) };
-      if (attempt < maxAttempts) {
-        await sleep(500 * (attempt + 1));
-        continue;
-      }
+  return pmids.map((pmid) => {
+    const rows = rowsByPmid.get(pmid);
+    const lookup = { what: `PMID ${pmid}`, citations: rows.map((row) => row.citation), ...batch };
+    if (batch.state !== 'ok') return lookup;
+    const title = records[pmid]?.title;
+    if (!title) return { ...lookup, ...failed('no PubMed record') };
+    if (computeTitleOverlap(rows[0].title, title) < 0.2) {
+      return { ...lookup, ...failed(`PubMed lists another paper: "${truncate(title)}"`) };
     }
-  }
-
-  if (!payload) {
-    errors.push(`PMID endpoint batch fetch failed (${lastFailure?.message || 'unknown error'})`);
-    return { errors, warnings, checkedCount: pmids.length };
-  }
-
-  for (const pmid of pmids) {
-    const refs = pmidRefs.get(pmid) || [];
-    const rowSummary = toRowSummary(refs);
-    const expectedTitle = refs[0]?.title || '';
-    const item = payload?.result?.[pmid];
-    if (!item || !item.title) {
-      errors.push(`PMID endpoint failed for row(s) ${rowSummary}: ${pmid} (missing eSummary record)`);
-      continue;
-    }
-    const overlap = computeTitleOverlap(expectedTitle, item.title);
-    if (overlap < 0.2) {
-      warnings.push(
-        `PMID row(s) ${rowSummary} returned title mismatch warning (overlap ${overlap.toFixed(2)}): citation='${truncate(expectedTitle)}' pubmed='${truncate(item.title)}' (${pmid})`
-      );
-    }
-  }
-
-  return { errors, warnings, checkedCount: pmids.length };
+    return lookup;
+  });
 }
 
-async function validateIdentifierHealth(parsedRows) {
-  const errors = [];
-  const warnings = [];
-  const pmidRefs = new Map();
-  const doiRefs = new Map();
-  const nctRefs = new Map();
-
-  parsedRows.forEach((row, idx) => {
-    const rowNum = idx + 1;
+async function checkIdentifiers(rows, net) {
+  const pmids = new Map();
+  const dois = new Map();
+  const ncts = new Map();
+  rows.forEach((row) => {
     const ids = extractIdentifiers(row.id);
-    ids.pmids.forEach((pmid) => pushRef(pmidRefs, pmid, { rowNum, title: row.title }));
-    ids.dois.forEach((doi) => pushRef(doiRefs, doi.toLowerCase(), { rowNum, title: row.title, raw: doi }));
-    ids.ncts.forEach((nct) => pushRef(nctRefs, nct.toUpperCase(), { rowNum, title: row.title }));
+    ids.pmids.forEach((pmid) => pushRef(pmids, pmid, row));
+    ids.dois.forEach((doi) => pushRef(dois, doi.toLowerCase(), row));
+    ids.ncts.forEach((nct) => pushRef(ncts, nct, row));
   });
 
-  const checks = [];
-  for (const [doiKey, refs] of doiRefs.entries()) {
-    checks.push({ kind: 'DOI', key: doiKey, url: toDoiHandleApiUrl(refs[0].raw || doiKey), refs });
-  }
-  for (const [nct, refs] of nctRefs.entries()) {
-    checks.push({ kind: 'NCT', key: nct, url: `https://clinicaltrials.gov/study/${nct}`, refs });
-  }
+  const lookups = [
+    ...[...dois].map(([doi, refs]) => ({ what: `DOI ${doi}`, refs, check: () => checkDoi(net, doi) })),
+    ...[...ncts].map(([nct, refs]) => ({ what: nct, refs, check: () => checkPage(net, `https://clinicaltrials.gov/study/${nct}`) }))
+  ];
+  const results = await Promise.all([
+    checkPmids(net, pmids),
+    mapConcurrently(lookups, net.concurrency, async ({ what, refs, check }) => (
+      { what, citations: refs.map((row) => row.citation), ...await check() }
+    ))
+  ]);
+  return results.flat();
+}
 
-  const pmidResults = await validatePmidIdentifiers(pmidRefs);
-  errors.push(...pmidResults.errors);
-  warnings.push(...pmidResults.warnings);
+// ── Verdict on a set of lookups ─────────────────────────────────────────────
 
-  let cursor = 0;
-  const workers = Array.from({ length: Math.min(linkConcurrency, checks.length || 1) }, async () => {
-    while (cursor < checks.length) {
-      const current = cursor;
-      cursor += 1;
-      const check = checks[current];
-      const health = check.kind === 'DOI'
-        ? await checkDoiIdentifier(check.key)
-        : await checkUrlHealth(check.url);
-      const rowSummary = toRowSummary(check.refs);
+// An outage is a warning, but a run that checked almost nothing must not pass. The
+// limit is one half, counted by host and by citation, because hosts alone cannot
+// decide it: 42 of the 43 links are on PubMed and 1 is on Springer. Losing Springer
+// (2026-12-24) is half of the hosts but 2% of the citations, and must pass. Losing
+// PubMed is also half of the hosts but 98% of the citations, and must fail. In the
+// identifier check each citation has a PMID (PubMed) and a DOI (doi.org), so losing
+// either service still leaves every citation checked once, and passes. A host that
+// refuses has answered, so it counts only by its citations, which nobody checked.
+function tooLittleChecked(results) {
+  const missing = (namesOf, states) => {
+    const asked = new Set(results.flatMap(namesOf));
+    const settled = new Set(results.filter((result) => !states.includes(result.state)).flatMap(namesOf));
+    return { count: asked.size - settled.size, of: asked.size };
+  };
+  const hosts = missing((result) => [result.host], ['unreachable']);
+  const citations = missing((result) => result.citations, ['unreachable', 'refused']);
+  if (hosts.count * 2 <= hosts.of && citations.count * 2 <= citations.of) return null;
+  return `${citations.count} of ${citations.of} citations not checked, ${hosts.count} of ${hosts.of} hosts without an answer; with more than half missing, this run cannot pass`;
+}
 
-      if (!health.ok) {
-        errors.push(`${check.kind} endpoint failed for row(s) ${rowSummary}: ${check.key} (${health.message})`);
-        continue;
-      }
+function listCitations(ids, shown = 5) {
+  const unique = [...new Set(ids)];
+  const rest = unique.length - shown;
+  return unique.slice(0, shown).join(', ') + (rest > 0 ? ` and ${rest} more` : '');
+}
 
-      if (health.warning) {
-        warnings.push(`${check.kind} row(s) ${rowSummary} returned ${health.warning} (${check.key})`);
-      }
+function reviewLookups(label, results) {
+  const errors = [];
+  const lookupsByHost = { refused: new Map(), unreachable: new Map() };
+  const notes = new Map(); // one warning per host and reason, not one per citation
+
+  results.forEach(({ state, host, what, citations, reason }) => {
+    if (state === 'ok') return;
+    if (state === 'failed') {
+      errors.push(`${listCitations(citations)}: ${what} (${reason})`);
+      return;
     }
+    pushRef(lookupsByHost[state], host, what);
+    const why = state === 'refused' ? `${host} refuses automated readers` : `no usable answer from ${host}`;
+    citations.forEach((citation) => pushRef(notes, `not checked, ${why} (${reason})`, citation));
   });
 
-  await Promise.all(workers);
+  const count = (state) => results.filter((result) => result.state === state).length;
+  const tally = (state) => {
+    const hosts = [...lookupsByHost[state]].map(([host, lookups]) => `${host} ${lookups.length}`).join(', ');
+    return `${count(state)} ${state}${hosts ? ` (${hosts})` : ''}`;
+  };
+  const unchecked = count('refused') + count('unreachable');
+  const summary = [
+    `${label}: ${results.length - unchecked} of ${results.length} checked`,
+    `${count('failed')} failed`,
+    ...(count('refused') ? [tally('refused')] : []),
+    `${tally('unreachable')}.`
+  ].join(', ');
+  const gap = tooLittleChecked(results);
+  if (gap) errors.push(`${label}: ${gap}`);
   return {
+    summary,
     errors,
-    warnings,
-    checkedCount: pmidResults.checkedCount + checks.length,
-    counts: {
-      pmids: pmidRefs.size,
-      dois: doiRefs.size,
-      ncts: nctRefs.size
-    }
+    warnings: [...notes].map(([text, citations]) => `${text}: ${listCitations(citations)}`),
+    incomplete: unchecked > 0
   };
 }
 
 // ── citations.js cross-check ────────────────────────────────────────────────
 //
-// The docs evidence table is only ONE source of PMIDs. The runtime citation
-// registry (src/evidence/citations.js) carries ~66 more PMIDs that render as
-// clickable "PMID" links in the cockpit UI. Those were never cross-checked here,
-// which is how the Cycle-2 B1 defect slipped through: two entries kept the right
-// title/DOI but pointed pmid+url at an unrelated article. We add two guards:
+// The registry PMIDs render as clickable "PMID" links, so a pmid or url that
+// points at an unrelated article is a wrong citation on screen. Two guards:
 //   1. STATIC (default, no network): every entry's `url` PMID must equal its
-//      `pmid` field — catches a url/pmid divergence at zero cost.
-//   2. NETWORK (behind --check-identifiers): title-cross-check each citations.js
-//      PMID against PubMed eSummary, exactly as the docs-table PMIDs are checked.
-//      A wrong-article PMID drops the title overlap below threshold → warning.
-async function loadCitationEntries() {
-  const mod = await import(citationsJsUrl.href);
-  const list = Array.isArray(mod.citations) ? mod.citations : [];
-  return list
+//      `pmid` field.
+//   2. NETWORK (--check-identifiers): PubMed's title for each PMID must match the
+//      registry title (see checkPmids).
+function citationEntries(citations) {
+  return citations
     .filter((c) => c && c.pmid)
     .map((c) => ({
       id: String(c.id || ''),
@@ -486,86 +487,58 @@ function validateCitationsJsStatic(entries) {
   return errors;
 }
 
-// Network title cross-check for citations.js PMIDs. Reuses validatePmidIdentifiers
-// (PubMed eSummary batch + title-overlap) by adapting entries to its refs shape.
-async function validateCitationsJsIdentifiers(entries) {
-  const pmidRefs = new Map();
-  entries.forEach((c, idx) => {
-    pushRef(pmidRefs, c.pmid, { rowNum: `citations.js:${c.id || idx + 1}`, title: c.title });
-  });
-  return validatePmidIdentifiers(pmidRefs);
+export async function validateCitations(citations, { links = false, identifiers = false, network } = {}) {
+  const rows = citations.map(c => `| maintained | ${c.verificationStatus} | ${c.title.replaceAll('|', '/')} | ${c.year} | ${c.journal || c.type} | ${c.url || (c.doi ? 'https://doi.org/' + c.doi : '')} | ${[c.pmid ? 'PMID: ' + c.pmid : '', c.doi ? 'DOI: ' + c.doi : ''].filter(Boolean).join('; ')} |`)
+    .map((row, index) => ({ ...splitRow(row), citation: citations[index].id || `row ${index + 1}` }));
+  const errors = [...validateRows(rows), ...validateCitationsJsStatic(citationEntries(citations))];
+  const net = network || createNetwork();
+  const reviews = [];
+  if (links) reviews.push(reviewLookups('Citation links', await checkLinks(rows, net)));
+  if (identifiers) reviews.push(reviewLookups('Citation identifiers', await checkIdentifiers(rows, net)));
+  return {
+    errors: [...errors, ...reviews.flatMap((review) => review.errors)],
+    warnings: reviews.flatMap((review) => review.warnings),
+    summaries: reviews.map((review) => review.summary),
+    incomplete: reviews.filter((review) => review.incomplete).map((review) => review.summary)
+  };
 }
 
-async function main() {
+async function main(args) {
   const { citations } = await import(citationsJsUrl.href);
-  const rows = citations.map(c => `| maintained | ${c.verificationStatus} | ${c.title.replaceAll('|', '/')} | ${c.year} | ${c.journal || c.type} | ${c.url || (c.doi ? 'https://doi.org/' + c.doi : '')} | ${[c.pmid ? 'PMID: ' + c.pmid : '', c.doi ? 'DOI: ' + c.doi : ''].filter(Boolean).join('; ')} |`);
-  if (rows.length === 0) {
+  if (citations.length === 0) {
     console.error('No citation metadata table found.');
-    process.exit(1);
+    return 1;
   }
 
-  const parsedRows = rows.map(splitRow);
-  const errors = validateRows(parsedRows);
-  const warnings = [];
-  let checkedUrls = 0;
-  let checkedIds = 0;
-  let idCounts = { pmids: 0, dois: 0, ncts: 0 };
+  const { errors, warnings, summaries, incomplete } = await validateCitations(citations, {
+    links: args.includes('--check-links'),
+    identifiers: args.includes('--check-identifiers')
+  });
 
-  // Static citations.js cross-check (no network — always on). Guards the runtime
-  // citation registry's pmid/url consistency, which the docs-table checks miss.
-  let citationEntries = [];
-  try {
-    citationEntries = await loadCitationEntries();
-    errors.push(...validateCitationsJsStatic(citationEntries));
-  } catch (error) {
-    errors.push(`citations.js static check failed to load: ${error?.message || String(error)}`);
-  }
-
-  if (checkLinks) {
-    const linkResults = await validateUrlHealth(parsedRows);
-    errors.push(...linkResults.errors);
-    warnings.push(...linkResults.warnings);
-    checkedUrls = linkResults.checkedCount;
-  }
-
-  if (checkIdentifiers) {
-    const idResults = await validateIdentifierHealth(parsedRows);
-    errors.push(...idResults.errors);
-    warnings.push(...idResults.warnings);
-    checkedIds = idResults.checkedCount;
-    idCounts = idResults.counts;
-
-    // Network title cross-check of the citations.js PMIDs (this is the guard
-    // that would have caught the B1 wrong-article transposition).
-    if (citationEntries.length > 0) {
-      const citIdResults = await validateCitationsJsIdentifiers(citationEntries);
-      errors.push(...citIdResults.errors);
-      warnings.push(...citIdResults.warnings);
-      checkedIds += citIdResults.checkedCount;
-    }
-  }
-
+  summaries.forEach((summary) => console.log(summary));
   if (warnings.length > 0) {
-    console.warn(`Citation URL health warnings (${warnings.length}):`);
+    console.warn(`Citation check warnings, advisory (${warnings.length}):`);
     warnings.forEach((warning) => console.warn(`- ${warning}`));
+  }
+  // A passing run is rarely opened, so show the gap on the workflow run page too.
+  if (process.env.GITHUB_ACTIONS === 'true') {
+    incomplete.forEach((summary) => console.log(`::warning title=Citation check incomplete::${summary}`));
   }
 
   if (errors.length > 0) {
     console.error(`Citation validation failed with ${errors.length} issue(s):`);
     errors.forEach((error) => console.error(`- ${error}`));
-    process.exit(1);
+    return 1;
   }
 
-  const suffixes = [`citations.js static-checked (${citationEntries.length} PMIDs: pmid/url consistency)`];
-  if (checkLinks) suffixes.push(`URL health checked (${checkedUrls} unique)`);
-  if (checkIdentifiers) {
-    suffixes.push(`identifier endpoints checked (${checkedIds} total: docs PMID ${idCounts.pmids}, DOI ${idCounts.dois}, NCT ${idCounts.ncts} + citations.js PMID ${citationEntries.length})`);
-  }
-  const suffixText = suffixes.length > 0 ? `; ${suffixes.join('; ')}` : '';
-  console.log(`Citation validation passed: ${rows.length} rows, years ${yearMin}-${yearMax}${suffixText}.`);
+  console.log(`Citation validation passed: ${citations.length} rows, years ${yearMin}-${yearMax}; citations.js static-checked (${citationEntries(citations).length} PMIDs: pmid/url consistency).`);
+  return 0;
 }
 
-main().catch((error) => {
-  console.error(error?.stack || String(error));
-  process.exit(1);
-});
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  // Exit explicitly so a half-open connection cannot hold the process.
+  main(process.argv.slice(2)).then((code) => process.exit(code), (error) => {
+    console.error(error?.stack || String(error));
+    process.exit(1);
+  });
+}

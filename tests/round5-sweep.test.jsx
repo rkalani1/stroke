@@ -39,12 +39,12 @@ describe('ICH volume, score and neurosurgery prompts', () => {
   });
   it('prompts neurosurgery from recorded hydrocephalus, decline, mass effect and cerebellar location', () => {
     const html = render(ich({ details: { ichHydrocephalus: 'yes', ichDeterioration: 'yes', ichMassEffect: 'yes', ichLocation: 'Cerebellar' } }));
-    expect(html).toContain('<li><strong>Hydrocephalus:</strong> neurosurgery at any size and urgent EVD evaluation (local); EVD when hydrocephalus lowers consciousness (COR 1, B-NR)</li>');
-    expect(html).toContain('<li><strong>Neurologic decline:</strong> neurosurgery at any size (local); repeat CT (COR 2a, C-LD)</li>');
+    expect(html).toContain('<li><strong>Hydrocephalus:</strong> neurosurgery at any size and urgent EVD evaluation (local); if no neurosurgery on site, transfer for EVD (AHA/ASA 2026, COR 1, B-NR)</li>');
+    expect(html).toContain('<li><strong>Neurologic decline:</strong> neurosurgery at any size (local); repeat CT (AHA/ASA 2026, COR 2a, C-LD)</li>');
     expect(html).toContain('<li><strong>Mass effect:</strong> neurosurgery at any size (local)</li>');
-    // The most urgent action (immediate evacuation for cerebellar ICH) leads the list.
+    // The most urgent action (urgent evacuation for cerebellar ICH) leads the list.
     expect(html).toMatch(/<ul class="workspace-trigger-list"><li><strong>Infratentorial:<\/strong> cerebellar ICH/);
-    expect(html).toContain('Neurosurgery trigger recorded: see the Neurosurgery list under ICH severity.');
+    expect(html).toContain('Neurosurgery trigger recorded: see the Neurosurgery list under ICH score.');
     const conflict = ich({ volume: { a: '3', b: '2', thicknessMm: '5', numSlices: '6' }, ich: { ivh: false, infratentorial: false }, details: { ichLocation: 'Brainstem' } });
     expect(render(conflict)).toContain('ICH location is brainstem but Infratentorial origin is No; reconcile before scoring.');
     const conflictNote = buildSummary(conflict, now);
@@ -73,10 +73,10 @@ describe('safety, DAPT and BP guidance', () => {
   });
   it('shows the BP target where BP is entered and marks flagged case-bar values with a glyph', () => {
     const state = ich({ note: { presentingBP: '196/104' } });
-    expect(render(state)).toMatch(/data-tone="caution"><span>ICH: SBP 150–220 → target 140/);
+    expect(render(state)).toMatch(/data-tone="caution"><span>ICH: SBP 140–220 → target 130–140 within 30–60 min/);
     const bar = renderToStaticMarkup(<CaseBar state={state} documentLabel="Pulsara summary" blocked={0} onCopy={() => {}} copyStatus="" />);
     expect(bar).toContain('class="case-bar__flag" aria-hidden="true">!</span>');
-    expect(bar).toContain('<span class="sr-only">, ICH: SBP 150–220');
+    expect(bar).toContain('<span class="sr-only">, ICH: SBP 140–220');
     expect(bar).toContain('Copy note<span class="sr-only"> (Pulsara summary)</span>');
     expect(bar).not.toContain('aria-label="Copy');
   });
@@ -108,8 +108,8 @@ describe('notes, calculators and content', () => {
   it('documents UFH dose intent', () => {
     expect(buildSummary(make({ note: { diagnosisCategory: 'ischemic', lastDOACType: 'heparin', anticoagulantDoseIntent: 'prophylactic' } }), now)).toContain('UFH dose intent: prophylactic SC');
   });
-  it('formats DAWN window messages as h:mm and uses the official limb-ataxia wording', () => {
-    expect(evaluateDAWN({ age: 70, nihss: 12, coreMl: 10, timeFromLKWh: 2.2249222 }).reason).toBe('Outside DAWN window (6-24h); LKW 2:13');
+  it('formats DAWN window messages as a duration and uses the official limb-ataxia wording', () => {
+    expect(evaluateDAWN({ age: 70, nihss: 12, coreMl: 10, timeFromLKWh: 2.2249222 }).reason).toBe('Outside DAWN window (6–24 h); LKW 2 h 13 min ago');
     expect(NIHSS_ITEMS.find(item => item.id === 'limb_ataxia').options).toEqual(['Absent (0)', 'Present in one limb (1)', 'Present in two limbs (2)', 'Amputation/joint fusion (UN)']);
   });
   it('finds the post-lytic bleed card from symptom phrasing', () => {
@@ -124,8 +124,10 @@ describe('notes, calculators and content', () => {
     const vascular = fs.readFileSync(new URL('../src/reference/expanded-vascular.json', import.meta.url), 'utf8');
     expect(vascular).toContain('EVT is reasonable, with uncertain benefit, for a dominant proximal M2 occlusion within 6 h with NIHSS ≥6, ASPECTS ≥6 and prestroke mRS 0–1 (AHA 2026, 2a).');
     expect(vascular).not.toContain('disabling dominant or proximal M2 occlusion (AHA 2026, 2a');
-    expect(vascular).toContain('LDL-C <55 and non-HDL-C <85 mg/dL, adding ezetimibe and/or a PCSK9 antibody as needed (COR 1)');
-    expect(vascular).toContain('percutaneous left atrial appendage closure is reasonable (ACC/AHA 2023, 2a; AHA 2021 stroke guideline 2b if at least 45 days of anticoagulation can be tolerated); with high bleeding risk on anticoagulation it may be an alternative (ACC/AHA 2023, 2b).');
+    const glance = id => JSON.parse(vascular).find(card => card.id === id).atAGlance.map(row => `${row.action} [${row.grade}]`);
+    expect(glance('lipid-management')).toContain('High-intensity statin to LDL-C <55 and non-HDL-C <85 mg/dL, adding ezetimibe and/or a PCSK9 antibody as needed [ACC/AHA 2026 · COR 1]');
+    expect(glance('left-atrial-appendage-closure')).toEqual(expect.arrayContaining(['Percutaneous closure is reasonable if the contraindication is nonreversible [ACC/AHA 2023 · COR 2a]',
+      'Closure may be reasonable if the patient can tolerate at least 45 days of anticoagulation [AHA 2021 · COR 2b]']));
   });
   it('labels outpatient trial tables Day 14 onward', () => {
     expect(PHASE_LABELS.outpatient).toBe('Outpatient (Day 14 Onward)');
@@ -134,8 +136,8 @@ describe('notes, calculators and content', () => {
 });
 
 describe('round-6 review follow-ups', () => {
-  it('floors DAWN elapsed time so a time just under 6 h never reads 6:00', () => {
-    expect(evaluateDAWN({ age: 70, nihss: 12, coreMl: 10, timeFromLKWh: 5.996 }).reason).toBe('Outside DAWN window (6-24h); LKW 5:59');
+  it('floors DAWN elapsed time so a time just under 6 h never reads 6 h 00 min', () => {
+    expect(evaluateDAWN({ age: 70, nihss: 12, coreMl: 10, timeFromLKWh: 5.996 }).reason).toBe('Outside DAWN window (6–24 h); LKW 5 h 59 min ago');
   });
   it('shows the hypoperfused-volume hint only on the DEFUSE-3 row', () => {
     const html = render(make({ note: { diagnosisCategory: 'ischemic', lkwDate: '2026-10-01', lkwTime: '04:00', coreVolume: '50', penumbraVolume: '30' } }));

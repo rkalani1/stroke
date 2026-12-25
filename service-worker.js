@@ -5,12 +5,14 @@
    must choose Reload to update before it may activate. If another in-scope
    window is open, activation is deferred until that window closes; legacy
    clients otherwise reload on controllerchange and can lose an active form.
+   A tab without a worker (first visit, hard reload) is taken over only when
+   its page asks for it and belongs to this release.
    Old app caches are retired only on activation. Fetch policy is independent.
 */
 
-const APP_VERSION = '7.15.4';
+const APP_VERSION = '7.16.0';
 const CACHE_PREFIX = 'stroke-cache-v';
-const CACHE_NAME  = 'stroke-cache-v7-15-4-utility-review-20261001';
+const CACHE_NAME  = 'stroke-cache-v7-16-0-utility-review-20261001';
 
 // Retired teaching figures and documents must not be served from a stale browser cache or
 // a bookmarked URL after this worker takes control. Every retired file sits under one of
@@ -55,34 +57,34 @@ const CORE_ASSETS = [
 // not execute deferred protocols, trials, calculators or reference modules.
 // BEGIN GENERATED APP CHUNKS
 const APP_CHUNKS = [
+  "./chunks/chunk-32ZEAVOF.js",
   "./chunks/chunk-3C5ZDFRN.js",
   "./chunks/chunk-3EH37YPU.js",
-  "./chunks/chunk-4LYBV3TQ.js",
   "./chunks/chunk-63GY6ROS.js",
-  "./chunks/chunk-7YG2DPVC.js",
+  "./chunks/chunk-BVY5KUKR.js",
   "./chunks/chunk-CCC5QWPU.js",
+  "./chunks/chunk-DD6VITXC.js",
   "./chunks/chunk-DXV6LRZM.js",
+  "./chunks/chunk-EAOZQAQ5.js",
   "./chunks/chunk-HOFJI2PN.js",
   "./chunks/chunk-IT4TLS54.js",
+  "./chunks/chunk-J33OIHEY.js",
   "./chunks/chunk-JCWM7WLY.js",
-  "./chunks/chunk-NJSIKG6T.js",
+  "./chunks/chunk-KRTKQQL4.js",
   "./chunks/chunk-QPJ3MHXX.js",
   "./chunks/chunk-RKNMGIFI.js",
   "./chunks/chunk-SXBELJP7.js",
-  "./chunks/chunk-V6RXRSMB.js",
-  "./chunks/chunk-WMCNK2VW.js",
-  "./chunks/chunk-XQYJ6T4M.js",
-  "./chunks/chunk-YIBDB72F.js",
-  "./chunks/chunk-ZFJHRQRH.js",
-  "./chunks/InstallAppButton-NWUBLKJU.js",
-  "./chunks/ProtectedProtocols-RGWCOBNT.js",
+  "./chunks/chunk-XIAFAKOC.js",
+  "./chunks/chunk-ZJFDNNBF.js",
+  "./chunks/InstallAppButton-LPFNMJAO.js",
+  "./chunks/ProtectedProtocols-RT4W342A.js",
   "./chunks/QuickReference-TLWEC62O.js",
-  "./chunks/QuickSearch-7BFSH52V.js",
-  "./chunks/Reference-2GODP647.js",
-  "./chunks/screener-eval-SOUFLSEG.js",
-  "./chunks/screener-prefill-TOUKA6NM.js",
-  "./chunks/Tools-WTEOXSPF.js",
-  "./chunks/Trials-S2MDRS7L.js"
+  "./chunks/QuickSearch-WGCOLZYP.js",
+  "./chunks/Reference-L3FM5C3R.js",
+  "./chunks/screener-eval-CGGK7K5T.js",
+  "./chunks/screener-prefill-VB5I7EVX.js",
+  "./chunks/Tools-NJ5FOGD2.js",
+  "./chunks/Trials-27JO62P2.js"
 ];
 // END GENERATED APP CHUNKS
 
@@ -92,56 +94,56 @@ const APP_CHUNKS = [
 // pair this worker with a previous release's bytes; install refuses anything else.
 // BEGIN GENERATED PRECACHE SHA256
 const PRECACHE_SHA256 = {
-  "./": "2b73ea2722961eb9bdc53b2393037c9e11398fc085d071fd58f5467c3716aafa",
-  "./index.html": "2b73ea2722961eb9bdc53b2393037c9e11398fc085d071fd58f5467c3716aafa",
+  "./": "4c67d2ff167841a0c293e397e29a15db97246fe899b26d351362ae55854cd3c2",
+  "./index.html": "4c67d2ff167841a0c293e397e29a15db97246fe899b26d351362ae55854cd3c2",
   "./manifest.json": "de988e2e32ae65173d8ec0bf647c17ec3d74a01decdb69c50330bdbc56aa2268",
   "./icon-192.png": "9cd667cf2a5e3c84b0e656417a59b4aac9f0453fea57c8a893e72de2b536553a",
   "./icon-512.png": "4fb24ddf6e0f1fc890c58da553079281d381d725100cfe997f5b5526f5b3c9b6",
-  "./app.js": "c515489270ff45f875bf080c9dd723864d6b5b3b905f2d6068e4b1fdafd41e44",
-  "./tailwind.css": "b755fa4d94a3c2ca4eb83a21b482943f724027cb9010643b164de8154364ebfd",
-  "./offline.html": "0f3f147994c4a8dba8e325285648be9a80e6d0e48ea9d29b13de14c4e69bb3c9",
-  "./data/clinical-reference.json": "bff6664c743c3cafe56b67653ebe5f61786278e9645503a64f92697c83687e70",
-  "./assets/fonts/bricolage-700.woff2": "5f91a977f90763e3899434454af4f6f3755cb364ae1fde4b708937da2979a621",
+  "./app.js": "d38d0ad710172b2a76a28c6d34e61813a4bd4c369416f34f4a8de449a3e43f27",
+  "./tailwind.css": "7796deb024d2cb5ca718f08e733ea9db76e201cb064f3c11b8da71042d97baa1",
+  "./offline.html": "c6a3ece39d8c64a90a201888f255628a974b917c727eced3eefb6c3aa16a8921",
+  "./data/clinical-reference.json": "a0e16b9b676f6e7eef9f25220eaa4ebef19a774b795ec843beb61e1a24bd17d9",
+  "./assets/fonts/bricolage-700.woff2": "251998bb1e7eb46e1292f9120b948e8d805eb8a135044af005ec9762f4f25402",
   "./assets/fonts/ibmplexmono-400.woff2": "f2a033ab563914090b225cfeb959c8e1efa3b8e7d8816af693dcd6cd6fcc33b0",
   "./assets/fonts/ibmplexmono-600.woff2": "f874cf3f1f67e1f9b6235e1d3636a7d39d4528a0fc0350b7b3f12ca0ff1e66b9",
-  "./assets/fonts/publicsans-italic-400.woff2": "daa5111af50b037db06fac4878fbc16d15d23d8a83930b328b20ec5bcd73198d",
-  "./assets/fonts/publicsans-normal-400.woff2": "e17336fb289eb18622419ecedae5637411d0513e1479b0f70cacad077942d421",
-  "./assets/fonts/publicsans-normal-500.woff2": "b2dbada28b9985e4986a9eae9bff2336599aec55ff5ad493b3a788181ad60d9f",
-  "./assets/fonts/publicsans-normal-600.woff2": "ad867030b3b0a4f307e3ae0d52b94d4d2063536b76aac879760e55a6f9e63505",
-  "./assets/fonts/publicsans-normal-700.woff2": "af0324417d2f7b5016905515d73dd4a5511465ac18a4edd6875905c611d2b780",
+  "./assets/fonts/publicsans-italic-400.woff2": "5f32202544faee8b659ccdcaaab66fc8ff09c2287f80e2525186349816eeaeee",
+  "./assets/fonts/publicsans-normal-400.woff2": "7f675ad95c8e0eb703acd681d2f8756be55f5200f10935225e9f4f98256db81b",
+  "./assets/fonts/publicsans-normal-500.woff2": "b500e65f2675df55fb16abcfaefd7adec9a0177450f84169e0ccbc1274dbdf57",
+  "./assets/fonts/publicsans-normal-600.woff2": "57ac2f7a43d0e1cac264dd3d9e30d362ace25e50334ac2e5d6a1d201c7fd2ce9",
+  "./assets/fonts/publicsans-normal-700.woff2": "eb8f5195713cdfcba9fa1542feed414067f3986eb28c0ab4a3f752c29d9e2094",
+  "./chunks/chunk-32ZEAVOF.js": "022bfabcbf5844174037a34b7ca6afff43efe37d5e90d5da86102cbdc63b9001",
   "./chunks/chunk-3C5ZDFRN.js": "6dfd04038db54f5381f723ce8b829c4237fd9379a29ee4794550b8ac0a0e81d1",
   "./chunks/chunk-3EH37YPU.js": "66957d47a47b4de12113930062c1549314c59557bb78106035e401aaf80568ee",
-  "./chunks/chunk-4LYBV3TQ.js": "0a3f562bab2cde9b5a7dbc14f6185dd52383c900284041b787912f32063e1332",
   "./chunks/chunk-63GY6ROS.js": "4eba26d01539865bedb8c89c24a12a489170b076b5a62ae525ff64eda271ade9",
-  "./chunks/chunk-7YG2DPVC.js": "5643b514bd29345a360dcd592f0f6d6842fdf728bd2eece83fc6e96033c0e322",
+  "./chunks/chunk-BVY5KUKR.js": "98de21da02ac79ca9fa1ae3651fa572dbe562418475fa2a8e6ffb9312d2c7513",
   "./chunks/chunk-CCC5QWPU.js": "6f78f53c8acbaf4dc62713d445c3b48ba61407d115596e6507a4252151ebde42",
+  "./chunks/chunk-DD6VITXC.js": "d7637a5c376665f83e5007bb451f1780149decf3ddaa0dca79641db92d07ed76",
   "./chunks/chunk-DXV6LRZM.js": "e53b76097ab7b6ad561bdc6a921075c340a55a623f41f405af1698cc971118aa",
+  "./chunks/chunk-EAOZQAQ5.js": "3f175dc1ba7c3ff23bc6eaf85eab5c0354fb85b958840ef50309081f07854b73",
   "./chunks/chunk-HOFJI2PN.js": "9530002bc008361147c1335f1710d2ae9c74305ebb2508b243fd0e685f55b206",
   "./chunks/chunk-IT4TLS54.js": "88630fc941c2d504169f28756882f83f42d47be20bcccc68c82d42499df82ca4",
+  "./chunks/chunk-J33OIHEY.js": "82c6319309969f833b5a896de0e443c14afc03f21c17aaaf8861776a62703cff",
   "./chunks/chunk-JCWM7WLY.js": "7c44f79bafb29bc3c0ee326943e3190c1fd626a9d2322f0adc11c0a22da8b816",
-  "./chunks/chunk-NJSIKG6T.js": "f180c6e0a5b435fcad0970b10955e65a48c132055f42a1c82f5447cd532e6ce1",
+  "./chunks/chunk-KRTKQQL4.js": "2f623f8ace98465a1826b2e12b8d2d4700b8604558c78ab54b5c618d138e1b81",
   "./chunks/chunk-QPJ3MHXX.js": "2be9a4161de905d1f345d92b6f290e30c55f980326a49b293bf8906590d2fc52",
   "./chunks/chunk-RKNMGIFI.js": "f3a521614dd2de2232e60e22b48dfa0dc2027464fa2ac80d8a7717c352bf71b3",
   "./chunks/chunk-SXBELJP7.js": "e869bf8a197d76272a97117d85e8b1fd7b6332023db01450387588c05ba33618",
-  "./chunks/chunk-V6RXRSMB.js": "af4258ed77329363f3c2e9a69e3a2b3c55b7f033d0b6ce365083e960bd5a9da2",
-  "./chunks/chunk-WMCNK2VW.js": "ea19d998cdcf6c58155d6692198a233f407c830e74157f2f7fb1d9b7575e3252",
-  "./chunks/chunk-XQYJ6T4M.js": "9c0c8d41f63b2ee510faae1909e2e39afb5e352fe6ead01e1301a122a7de2e20",
-  "./chunks/chunk-YIBDB72F.js": "9d68296f08caf90b2802bfbcfa6ce429cfdb1750006dbde378ac1f490bf136ad",
-  "./chunks/chunk-ZFJHRQRH.js": "29df04183af4a359e056b7d7df5abc489701d1a0d4777b702e8576f491dfed19",
-  "./chunks/InstallAppButton-NWUBLKJU.js": "7c754029f8723c1e9c509d7137dc975db2c0a9f178696e1657c45ce5ce703090",
-  "./chunks/ProtectedProtocols-RGWCOBNT.js": "9e2efbe7b381c1ca95d28fd16d43fe7856c76329ec9d88a65b4ad8ca76439b3e",
+  "./chunks/chunk-XIAFAKOC.js": "ab011d2215f1d8ea6a264d6a255aa43e682b89f73fa31e017eedbbde3cb2b4ec",
+  "./chunks/chunk-ZJFDNNBF.js": "731832825e6ea0cda77221439cd3beb3ca3ce978fa9e62ad54e3aca50f88795e",
+  "./chunks/InstallAppButton-LPFNMJAO.js": "4a5a81cf293937e61450a5b5b00f6feadb26ae88a6f3d6a6b159878585c05f80",
+  "./chunks/ProtectedProtocols-RT4W342A.js": "d151e1c382d43b414878b4985b403142c32b42c6d102560999490203a373dbc3",
   "./chunks/QuickReference-TLWEC62O.js": "34516ec162e1a7dff8bf71420233c7f0a0e5c74de3e2ad6f8221d9c730d22d86",
-  "./chunks/QuickSearch-7BFSH52V.js": "d7cf0158e31b38868666aa0abdc17a45a4901c6768514a288a812294099b1ccb",
-  "./chunks/Reference-2GODP647.js": "3b1aa06aae213ff72b901629f1124337220597228002a3d3f531bc4a7d57e796",
-  "./chunks/screener-eval-SOUFLSEG.js": "caf8a87cda76ae764e3bc55502ae0e0d2b7d2614b0d1dad55b90478024c9bd0f",
-  "./chunks/screener-prefill-TOUKA6NM.js": "65ef57ba889e429bb3aa02f6a5da339a823a40167cfa1174471413930ca15a50",
-  "./chunks/Tools-WTEOXSPF.js": "c17e87954d443d2e4fc1e6260c15f2b7fb0048bdb2ad2fe6727d90f1eba917d4",
-  "./chunks/Trials-S2MDRS7L.js": "bf8c34d34a25379aa961b1e2178921a3c7c8e37918fae53d432bcdd804789347"
+  "./chunks/QuickSearch-WGCOLZYP.js": "8346295a567747b6303d00ba66c828f0b221f4baef31ef95d7995625ee0d7679",
+  "./chunks/Reference-L3FM5C3R.js": "4511a4b0ff14bf973e1c8ec41ee14bd0db8d1bbaffb240cfe1725397d14adef7",
+  "./chunks/screener-eval-CGGK7K5T.js": "7fb77cf713843536d3b0014269e8caca80caaa8f6f91e9d5e5a6301fed84e49d",
+  "./chunks/screener-prefill-VB5I7EVX.js": "6062cb23b0c6e8c833869f81ae0bf7fcedd64f8e74942b02f095f7fb85551c77",
+  "./chunks/Tools-NJ5FOGD2.js": "ba4c41fdc83c3fa51b125f3309a170f0e9d6dd7576498b9b3db34eeb7a74e558",
+  "./chunks/Trials-27JO62P2.js": "96ca7d1cc17bfb358ae509492425a68fc71a688749fd2d07c3cc1ff7375a96cd"
 };
 // END GENERATED PRECACHE SHA256
 
 // BEGIN GENERATED REFERENCE VALIDATION
-var ReferenceValidation=(()=>{var l=Object.defineProperty;var g=Object.getOwnPropertyDescriptor;var h=Object.getOwnPropertyNames;var b=Object.prototype.hasOwnProperty;var y=(t,n)=>{for(var e in n)l(t,e,{get:n[e],enumerable:!0})},$=(t,n,e,a)=>{if(n&&typeof n=="object"||typeof n=="function")for(let s of h(n))!b.call(t,s)&&s!==e&&l(t,s,{get:()=>n[s],enumerable:!(a=g(n,s))||a.enumerable});return t};var f=t=>$(l({},"__esModule",{value:!0}),t);var x={};y(x,{validReferenceData:()=>m});var i=t=>typeof t=="string"&&t.trim().length>0,r=t=>Array.isArray(t)&&t.every(i),c=t=>i(t)&&/^[a-z0-9-]+$/.test(t),p=t=>typeof t=="string"&&/^https:\/\/[^\s]+$/.test(t),d=t=>t===void 0||Array.isArray(t)&&t.length>0&&t.every(n=>n&&["text","cor","loe","source","id"].every(e=>i(n[e])))&&new Set(t.map(n=>n.id)).size===t.length;function v(t){return Array.isArray(t)&&t.length>0&&new Set(t.map(n=>n?.id)).size===t.length&&t.every(n=>n&&c(n.id)&&["name","category","limits","sourceLabel","reviewScope"].every(e=>i(n[e]))&&p(n.sourceUrl)&&(!n.verificationUrl||p(n.verificationUrl))&&Array.isArray(n.fields)&&n.fields.every(e=>e&&i(e.key)&&i(e.label)&&["truth","select","number"].includes(e.type)&&(e.type!=="select"?e.options===void 0:Array.isArray(e.options)&&e.options.length>0&&e.options.every(a=>Array.isArray(a)&&a.length===2&&a.every(i))))&&(!n.shared||Array.isArray(n.shared)&&n.shared.every(e=>["age","sex","bp","mrs","gcs","weight","height","mtici","sahCause"].includes(e)))&&(!n.regions||Array.isArray(n.regions)&&n.regions.every(e=>e&&i(e.key)&&i(e.label)&&[1,2].includes(e.weight))))}function m(t,n){let e=t?.data;return t?._meta?.appVersion===n&&t?._meta?.schemaVersion==="2.0.0"&&v(e?.calculators)&&["topics","studies"].every(a=>Array.isArray(e?.[a])&&e[a].length>0&&new Set(e[a].map(s=>s?.id)).size===e[a].length&&e[a].every(s=>s&&c(s.id)&&i(s.title)&&r(s.keywords)&&r(s.settings)&&s.settings.length&&s.settings.every(o=>["on-call","hospital","clinic"].includes(o))&&Array.isArray(s.sources)&&s.sources.length&&s.sources.every(o=>o&&["title","type","checkedAt","access"].every(u=>i(o[u]))&&Number.isInteger(o.year)&&typeof o.url=="string"&&/^https:\/\/[^\s]+$/.test(o.url))&&(a==="topics"?i(s.category)&&["summary","caution"].every(o=>i(s[o]))&&r(s.consider)&&s.consider.length&&d(s.recommendations)&&Array.isArray(s.related)&&s.related.every(o=>i(o.label)&&/^#\/(?:encounter|tools|protocols|evidence|trials)(?:\/[a-z0-9-]+){0,2}$/.test(o.href)):["question","population","comparison","result","limits"].every(o=>i(s[o]))&&(s.headline===void 0||i(s.headline))&&Number.isInteger(s.year)&&(s.relatedTopic===""||c(s.relatedTopic)))))&&e.studies.every(a=>!e.topics.some(s=>s.id===a.id))&&e.studies.every(a=>a.relatedTopic===""||e.topics.some(s=>s.id===a.relatedTopic))}return f(x);})();
+var ReferenceValidation=(()=>{var l=Object.defineProperty;var b=Object.getOwnPropertyDescriptor;var u=Object.getOwnPropertyNames;var g=Object.prototype.hasOwnProperty;var d=(t,n)=>{for(var a in n)l(t,a,{get:n[a],enumerable:!0})},y=(t,n,a,s)=>{if(n&&typeof n=="object"||typeof n=="function")for(let e of u(n))!g.call(t,e)&&e!==a&&l(t,e,{get:()=>n[e],enumerable:!(s=b(n,e))||s.enumerable});return t};var x=t=>y(l({},"__esModule",{value:!0}),t);var $={};d($,{validReferenceData:()=>m});var i=t=>typeof t=="string"&&t.trim().length>0,r=t=>Array.isArray(t)&&t.every(i),c=t=>i(t)&&/^[a-z0-9-]+$/.test(t),p=t=>typeof t=="string"&&/^https:\/\/[^\s]+$/.test(t),v=t=>t===void 0||Array.isArray(t)&&t.length>0&&t.every(n=>n&&["text","cor","loe","source","id"].every(a=>i(n[a])))&&new Set(t.map(n=>n.id)).size===t.length;function f(t){return Array.isArray(t)&&t.length>0&&new Set(t.map(n=>n?.id)).size===t.length&&t.every(n=>n&&c(n.id)&&["name","category","limits","sourceLabel","reviewScope"].every(a=>i(n[a]))&&p(n.sourceUrl)&&(!n.verificationUrl||p(n.verificationUrl))&&Array.isArray(n.fields)&&n.fields.every(a=>a&&i(a.key)&&i(a.label)&&["truth","select","number"].includes(a.type)&&(a.type!=="select"?a.options===void 0:Array.isArray(a.options)&&a.options.length>0&&a.options.every(s=>Array.isArray(s)&&s.length===2&&s.every(i))))&&(!n.shared||Array.isArray(n.shared)&&n.shared.every(a=>["age","sex","bp","mrs","gcs","weight","height","mtici","sahCause"].includes(a)))&&(!n.regions||Array.isArray(n.regions)&&n.regions.every(a=>a&&i(a.key)&&i(a.label)&&[1,2].includes(a.weight))))}function m(t,n){let a=t?.data;return t?._meta?.appVersion===n&&t?._meta?.schemaVersion==="2.0.0"&&f(a?.calculators)&&["topics","studies"].every(s=>Array.isArray(a?.[s])&&a[s].length>0&&new Set(a[s].map(e=>e?.id)).size===a[s].length&&a[s].every(e=>e&&c(e.id)&&i(e.title)&&r(e.keywords)&&r(e.settings)&&e.settings.length&&e.settings.every(o=>["on-call","hospital","clinic"].includes(o))&&Array.isArray(e.sources)&&e.sources.length&&e.sources.every(o=>o&&["title","type","checkedAt","access"].every(h=>i(o[h]))&&Number.isInteger(o.year)&&typeof o.url=="string"&&/^https:\/\/[^\s]+$/.test(o.url))&&(s==="topics"?i(e.category)&&["summary","caution"].every(o=>i(e[o]))&&r(e.consider)&&e.consider.length&&v(e.recommendations)&&Array.isArray(e.related)&&e.related.every(o=>i(o.label)&&/^#\/(?:encounter|tools|protocols|evidence|trials)(?:\/[a-z0-9-]+){0,2}$/.test(o.href)):["question","population","comparison","result","limits"].every(o=>i(e[o]))&&(e.headline===void 0||i(e.headline))&&(e.later===void 0||i(e.later))&&Number.isInteger(e.year)&&(e.relatedTopic===""||c(e.relatedTopic)))))&&a.studies.every(s=>!a.topics.some(e=>e.id===s.id))&&a.studies.every(s=>s.relatedTopic===""||a.topics.some(e=>e.id===s.relatedTopic))}return x($);})();
 // END GENERATED REFERENCE VALIDATION
 const validReferenceEnvelope = reference => ReferenceValidation.validReferenceData(reference, APP_VERSION);
 
@@ -166,18 +168,50 @@ async function purgeWithdrawnCacheEntries() {
 // Leftovers share CACHE_PREFIX, so the next activation removes them.
 const STAGING_CACHE = `${CACHE_NAME}-staging`;
 const PRECACHE = [...CORE_ASSETS, ...APP_CHUNKS];
+const assetUrl = asset => new URL(asset, self.registration.scope).href;
 const sha256Hex = async response =>
   [...new Uint8Array(await crypto.subtle.digest('SHA-256', await response.arrayBuffer()))]
     .map(byte => byte.toString(16).padStart(2, '0')).join('');
 
+// The cache's copy of a file, if it can be read and holds exactly this release's bytes.
+async function releaseCopy(cache, asset) {
+  try {
+    const response = await cache.match(assetUrl(asset));
+    if (response && await sha256Hex(response.clone()) === PRECACHE_SHA256[asset]) return response;
+  } catch (_) { /* Unreadable: the file is downloaded instead. */ }
+  return undefined;
+}
+
+// Many files are the same in two releases. Copies those from the installed release and
+// returns the files that must be downloaded.
+async function copyUnchanged(staging) {
+  const needed = new Set(PRECACHE);
+  for (const name of await caches.keys()) {
+    if (!name.startsWith(CACHE_PREFIX) || name === STAGING_CACHE) continue;
+    const installed = await caches.open(name);
+    for (const asset of needed) {
+      const copy = await releaseCopy(installed, asset);
+      if (!copy) continue;
+      await staging.put(assetUrl(asset), copy);
+      needed.delete(asset);
+    }
+  }
+  return [...needed];
+}
+
 async function stageAndVerify(staging) {
-  // A recently visited deployment can still be fresh in the HTTP cache.
-  // Stage this deployment from the network, not those previous shell bytes.
-  await staging.addAll(PRECACHE.map(asset =>
-    new Request(new URL(asset, self.registration.scope), { cache: 'reload' })
-  ));
+  const download = (assets, cache) => assets.map(asset => staging.add(new Request(assetUrl(asset), { cache })));
+  // A recently visited deployment can still be fresh in the HTTP cache, so the server must
+  // confirm every file ("no-cache"). Files the page has just loaded are not sent again.
+  await Promise.allSettled(download(await copyUnchanged(staging), 'no-cache'));
+  // The server confirms an HTTP cache entry by its tag, not its bytes: a damaged one would fail
+  // this and every later install. Fetch each file that failed or holds other bytes once more,
+  // past that cache; if it fails again, so does the install.
+  const wrong = [];
+  for (const asset of PRECACHE) if (!await releaseCopy(staging, asset)) wrong.push(asset);
+  await Promise.all(download(wrong, 'reload'));
   const staged = async asset => {
-    const response = await staging.match(new URL(asset, self.registration.scope).href);
+    const response = await staging.match(assetUrl(asset));
     if (!response) throw new Error(`Staged ${asset} is missing`);
     return response;
   };
@@ -249,8 +283,47 @@ self.addEventListener('activate', (event) => {
   })());
 });
 
+// Tabs of this release that asked to be controlled. In memory only, like reloadRequests: if the
+// worker stops first, a tab that is still waiting stays as it was.
+const adoptable = new Set();
+
+// A hard reload is also how a person gets past a damaged saved file. So every file is checked before
+// a tab is taken over, and one that is missing or holds other bytes is fetched again. False if the
+// server no longer has this release's file: the tab then stays with the network.
+async function savedCopyIsWhole() {
+  const cache = await caches.open(CACHE_NAME);
+  for (const asset of PRECACHE) {
+    if (await releaseCopy(cache, asset)) continue;
+    const response = await fetch(assetUrl(asset), { cache: 'reload' });
+    if (await sha256Hex(response.clone()) !== PRECACHE_SHA256[asset]) return false;
+    await cache.put(assetUrl(asset), response);
+  }
+  return true;
+}
+
+// The browser leaves a tab without a worker on a first visit and after a hard reload. Such a tab
+// loads the screens it has not opened yet from the network, so it loses them offline and when the
+// next deploy removes their files, although this release is saved here. Its page asks to be
+// controlled and names its release. A page of an older release (a deploy between the page and this
+// worker, or an update that no controlled tab held back) is only told that an update is ready.
+async function adoptTab(client, version) {
+  if (!client?.id || typeof version !== 'string') return;
+  if (version !== APP_VERSION) {
+    if (version.localeCompare(APP_VERSION, 'en', { numeric: true }) < 0) client.postMessage({ type: 'sw-update-ready', version: APP_VERSION });
+    return;
+  }
+  adoptable.add(client.id);
+  if (!await savedCopyIsWhole().catch(() => false)) return;
+  const openTabs = async includeUncontrolled => (await self.clients.matchAll({ type: 'window', includeUncontrolled }))
+    .filter(tab => tab.url.startsWith(self.registration.scope)).map(tab => tab.id);
+  const controlled = await openTabs(false);
+  // claim() takes every open tab, so it waits while another one may belong to another release.
+  if ((await openTabs(true)).every(id => controlled.includes(id) || adoptable.has(id))) await self.clients.claim();
+}
+
 self.addEventListener('message', (event) => {
   if (!event.data) return;
+  if (event.data.type === 'ADOPT_TAB') { event.waitUntil(adoptTab(event.source, event.data.version)); return; }
   if (event.data.type === 'CLAIM_AND_RELOAD' || event.data.type === 'SKIP_WAITING') {
     event.waitUntil((async () => {
       const requester = event.source;
