@@ -22,9 +22,9 @@
   "files": [
     {
       "path": "app.js",
-      "bytes": 142382,
-      "gzipBytes": 46253,
-      "sha256": "b63c8cfd7a8f877211d06c8182c9308023e79fdacc086be3cb20ee8b202c75d8"
+      "bytes": 142422,
+      "gzipBytes": 46273,
+      "sha256": "7bc834be2cbac5f039d94202eee413758fb705e8ea734ff6505360682cf208d5"
     },
     {
       "path": "chunks/chunk-32ZEAVOF.js",

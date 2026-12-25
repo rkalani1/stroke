@@ -107,10 +107,13 @@ function App() {
   useEffect(() => {
     // Ctrl/⌘ K from anywhere (macOS leaves Control+K to text fields); no single-key shortcut (WCAG 2.1.4).
     const onKey = event => { if (opensSearch(event, { macLike: MAC_LIKE })) { event.preventDefault(); openSearch(); } };
-    // Chrome reveals only the caret line of a text area reached with Tab, which can leave the rest of
-    // the field and its focus indicator under the docked nav or update notice; the root scroll padding
-    // reserves that chrome, so bring the whole field into view. The frozen Protocols tab is left as is.
-    const reveal = ({ key, target }) => key === 'Tab' && target.tagName === 'TEXTAREA' && !target.closest('#tabpanel-protocols') && target.scrollIntoView({ block: 'nearest' });
+    // Chrome reveals only the caret line of a text area reached with Tab, and leaves a field that is
+    // already half visible where it is, under the docked nav or update notice. The root scroll padding
+    // and each field's scroll margin reserve that chrome, and scrollIntoView honours both, so the whole
+    // field and its focus ring come into view. The frozen Protocols tab is left as is.
+    const reveal = ({ key, target }) => key === 'Tab' && !target.closest?.('#tabpanel-protocols')
+      && (target.tagName === 'TEXTAREA' || target.closest?.('.encounter-workflow'))
+      && target.scrollIntoView({ block: 'nearest' });
     window.addEventListener('keydown', onKey); window.addEventListener('keyup', reveal);
     return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('keyup', reveal); };
   }, []);
