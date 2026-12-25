@@ -127,7 +127,8 @@ const ORIGIN = 'http://stroke.test/';
 const field = label => page.locator('#tabpanel-encounter').getByLabel(label, { exact: true }).first();
 const box = selector => page.locator(selector).first().boundingBox();
 async function open({ width, height = width > 480 ? 900 : 844 }, diagnosis, view = 'full') {
-  context = await browser.newContext({ serviceWorkers: 'block', timezoneId: 'America/Los_Angeles', locale: 'en-US', viewport: { width, height } });
+  // No smooth scrolling: a measurement right after Tab would otherwise catch the page mid-animation.
+  context = await browser.newContext({ serviceWorkers: 'block', timezoneId: 'America/Los_Angeles', locale: 'en-US', reducedMotion: 'reduce', viewport: { width, height } });
   page = await context.newPage();
   page.setDefaultTimeout(15000);
   await page.route(`${ORIGIN}**`, route => {
