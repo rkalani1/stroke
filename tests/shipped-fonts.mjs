@@ -18,11 +18,18 @@ function embedded(css) {
   return faces.join('').replace(/font-display:\s*swap/g, 'font-display:block');
 }
 
-// The stylesheet with its fonts embedded: the browser needs no request, on any machine.
+// Only the shipped families, so no machine lends its own: a glyph none of them has shows as a box here and everywhere.
+const ONLY_SHIPPED = `:root{--font-sans:'Public Sans';--font-display:'Bricolage Grotesque','Public Sans';--font-mono:'IBM Plex Mono'}
+  body,input,select,textarea,button{font-family:var(--font-sans)}`;
+
+// The stylesheet with its fonts embedded: the browser needs no request and no font of its own, on any machine.
 export function withShippedFonts(css = fs.readFileSync(path.join(root, 'tailwind.css'), 'utf8')) {
   const sheet = fs.readFileSync(path.join(root, 'tailwind.css'), 'utf8');
-  return embedded(sheet) + css.replace(FACES, '');
+  return embedded(sheet) + css.replace(FACES, '') + ONLY_SHIPPED;
 }
+
+// What one line of text measures, so a machine that still renders its own font says so instead of failing a layout rule.
+const REFERENCE = { text: 'Calculators OpenEvidence 0123', font: '400 16px "Public Sans"', width: 235.16 };
 
 // The families the release ships.
 export const SHIPPED_FAMILIES = [...new Set((fs.readFileSync(path.join(root, 'tailwind.css'), 'utf8').match(FACES) || [])
@@ -38,4 +45,11 @@ export async function fontsApplied(page) {
     return bad.length ? [...bad, `(faces: ${[...document.fonts].map(face => `${face.family} ${face.weight} ${face.status}`).join(', ') || 'none'})`] : [];
   }, SHIPPED_FAMILIES);
   if (missing.length) throw new Error(`shipped fonts not applied: ${missing.join(', ')}`);
+  const measured = await page.evaluate(({ text, font }) => {
+    const probe = document.createElement('span');
+    probe.textContent = text; probe.style.cssText = `position:absolute;visibility:hidden;white-space:pre;font:${font}`;
+    document.body.append(probe); const width = probe.getBoundingClientRect().width; probe.remove();
+    return Math.round(width * 100) / 100;
+  }, REFERENCE);
+  if (Math.abs(measured - REFERENCE.width) > 0.5) throw new Error(`the shipped font measures ${measured} px here, ${REFERENCE.width} px where these tests were written: this machine renders another font`);
 }

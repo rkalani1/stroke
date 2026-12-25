@@ -18,6 +18,7 @@ import { encounterHoldCue, encounterOverview } from '../src/encounter-overview.j
 import { hasEntries, KEEP_KEY, SAVED_KEY, KEEP_TTL_MS } from '../src/encounter-persistence.js';
 import { DOCUMENT_FORMATS } from '../src/documentation-output.js';
 import { buildSummary, newEncounter, setEncounterContext, updateEncounter } from '../src/workspace-state.js';
+import { withShippedFonts, fontsApplied } from './shipped-fonts.mjs';
 
 const NOW = new Date('2026-12-25T12:00:00').getTime();
 const make = (patch = {}) => {
@@ -272,7 +273,7 @@ beforeAll(async () => {
     jsxFactory: 'createElement', inject: [path.join(root, 'src/jsx-factory.js')], charset: 'utf8', define: { __STROKE_BUILD_PUBLIC_DEMO__: 'true' }, logLevel: 'silent'
   });
   files = new Map(result.outputFiles.map(file => [path.relative(outdir, file.path).split(path.sep).join('/'), file.text]));
-  css = [read('tailwind.css'), read('src/design/tokens.css'), read('src/design/shell.css')].join('\n');
+  css = withShippedFonts([read('tailwind.css'), read('src/design/tokens.css'), read('src/design/shell.css')].join('\n'));
   browser = await chromium.launch();
 }, 120000);
 afterEach(async () => { await context?.close(); context = null; });
@@ -281,6 +282,7 @@ afterAll(async () => { await browser?.close(); });
 async function newPage(hash = '#/encounter') {
   const tab = await context.newPage(); tab.setDefaultTimeout(15000);
   await tab.goto(`${ORIGIN}${hash}`); await tab.locator('#tabpanel-encounter').waitFor({ state: 'attached' });
+  await fontsApplied(tab);
   return tab;
 }
 // init: a script run before the app; now: a fixed clock.
