@@ -14,8 +14,8 @@ const urls = record => record.sources.map(source => source.url);
 
 describe('thrombolysis Evidence cards', () => {
   it('stays inside the structural contract on the review date', () => {
-    // Review cutoff moved to 2026-11-14: the evidence-currency passes re-read and re-dated sources on 2026-10-31 and 2026-11-14.
-    expect(validateClinicalReference(data, { now: new Date('2026-12-12T23:59:59Z') })).toEqual([]);
+    // Review cutoff 2026-12-25: the date of the latest re-read sources.
+    expect(validateClinicalReference(data, { now: new Date('2026-12-25T23:59:59Z') })).toEqual([]);
   });
 
   it('separates the AHA 2026 imaging grade from the perfusion-selected IVT treatment grades', () => {
@@ -39,21 +39,26 @@ describe('thrombolysis Evidence cards', () => {
     expect(card.consider[0]).not.toMatch(/DAPT only/);
     // ais-2026-122: basilar EVT needs NIHSS ≥10, baseline mRS 0–1 and PC-ASPECTS ≥6.
     expect(card.summary).toContain('basilar occlusion with NIHSS ≥10, prestroke mRS 0–1 and pc-ASPECTS ≥6 (COR 1)');
-    expect(card.caution).toMatch(/recent DOAC intake \(IVT after DOAC intake within 48 h: observational cohorts only\)/);
+    // Class as reported by a 2026 review (PMID 43168464, abstract: "now classifies DOAC intake within 48 h as a relative
+    // contraindication"); the guideline's own table was not readable.
+    expect(card.caution).toContain('DOAC intake within 48 h is a relative contraindication to IVT in AHA 2026, and safety data are observational; the local rule in the Encounter checklist is stricter.');
+    expect(urls(card)).toContain('https://pubmed.ncbi.nlm.nih.gov/43168464/');
     expect(urls(card)).toContain('https://pubmed.ncbi.nlm.nih.gov/36807495/');
     expect(card.related.map(link => link.href)).toContain('#/evidence/minor-stroke-antiplatelets');
   });
 
   it('shows the corrected ais-2026-101 wording, NCCT-only wake-up evidence and post-guideline labels', () => {
     const card = topic('extended-window-ivt');
-    expect(card.summary).toContain('in patients ineligible for EVT: IVT can be beneficial (2a; EXTEND');
+    expect(card.summary).toContain('perfusion mismatch to 9 h if ineligible for EVT (AHA 2026, 2a)');
+    expect(card.atAGlance.find(item => item.situation.startsWith('4.5–9 h from LKW'))).toMatchObject({ situation: expect.stringContaining('not EVT-eligible'), grade: 'AHA 2026 · COR 2a · ais-2026-101' });
+    // ais-2026-100: the closed row keeps the time limit of the DWI-FLAIR option.
+    expect(card.summary).toContain('DWI–FLAIR mismatch within 4.5 h of symptom recognition');
     expect(card.summary).not.toMatch(/without EVT: IVT is reasonable/);
     // TWIST: aOR 1.18 (0.88–1.58); ESO 2023: against TNK after NCCT-only selection (low evidence, strong).
-    expect(text(card)).toContain('TWIST, aOR 1.18; 95% CI 0.88–1.58');
-    expect(text(card)).toContain('ESO 2023 recommends against it (strong recommendation, low-quality evidence)');
+    expect(card.atAGlance).toContainEqual({ situation: 'Wake-up stroke, non-contrast CT only', action: 'Do not give tenecteplase: it did not improve mRS (TWIST, aOR 1.18; 95% CI 0.88–1.58)', grade: 'ESO 2023 · strong against, low-quality evidence' });
     // OPTION (JAMA 2026) and HOPE (JAMA 2025) post-date the March 2025 evidence cutoff.
     expect(card.consider[0]).toMatch(/both postdate the AHA 2026 evidence review \(to March 2025\) and are not graded there/);
-    expect(card.summary).toContain('(TIMELESS; TNK-PLUS; basilar: ATTENTION LATE)');
+    expect(card.atAGlance.find(item => item.situation === 'EVT planned, 4.5–24 h').grade).toBe('TIMELESS, TNK-PLUS; ATTENTION LATE (basilar)');
     expect(card.caution).toMatch(/^Benefit beyond 9 h comes from trials in China: perfusion-selected TRACE-III, OPTION and HOPE, and EXPECTS/);
     expect(card.consider).toHaveLength(4);
     for (const pmid of ['36549308', '37021186', '42776543']) expect(urls(card)).toContain(`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`);
@@ -71,9 +76,9 @@ describe('thrombolysis Evidence cards', () => {
   it('states the AHA 2026 CRAO population and level and the ESO 2025 suggestion', () => {
     const card = topic('retinal-ischemia');
     // ais-2026-111: non-arteritic CRAO, disabling visual loss, otherwise IVT-eligible, 4.5 h from LKW; 2b / C-LD.
-    expect(card.summary).toContain('non-arteritic CRAO with disabling visual loss in an otherwise IVT-eligible adult');
-    expect(card.summary).toContain('(AHA 2026, COR 2b, LOE C-LD)');
-    expect(card.summary).toContain('TenCRAOS (tenecteplase vs aspirin)');
+    expect(card.atAGlance).toContainEqual({ situation: 'Nonarteritic CRAO, disabling visual loss, IVT-eligible adult within 4.5 h of last known well', action: 'IVT is of uncertain usefulness; two later RCTs showed no significant visual benefit', grade: 'AHA 2026 · COR 2b, LOE C-LD · ais-2026-111' });
+    // Both trials were published after the AHA 2026 evidence review (to March 2025), so the grade does not count them.
+    expect(card.summary).toContain('Two later RCTs, THEIA (alteplase vs aspirin) and TenCRAOS (tenecteplase vs aspirin), showed no significant visual benefit, and TenCRAOS had one fatal intracranial hemorrhage.');
     // ESO 2025 PICO 9 (PMC12098360): 'we suggest', very low quality, nonrandomized, search through 2023.
     expect(text(card)).toContain('ESO 2025 suggests IVT within 4.5 h for CRAO (weak wording; very low-quality nonrandomized evidence through 2023, before THEIA and TenCRAOS)');
     expect(urls(card)).toContain('https://pubmed.ncbi.nlm.nih.gov/40401755/');
@@ -145,8 +150,8 @@ describe('antiplatelet, TIA and research-adjunct Evidence cards', () => {
     expect(card.summary).not.toContain('Alternatives:');
     // ais-2026-148 2b; -149 2a; -150 2b; CHANCE-2 compared ticagrelor-aspirin with clopidogrel-aspirin.
     expect(card.summary).toContain('TIA with ABCD² ≥6 or symptomatic stenosis ≥50%; COR 2b; THALES');
-    expect(card.summary).toContain('(COR 2a; INSPIRES 7.3 vs 9.2%)');
-    expect(card.summary).toContain('rather than clopidogrel-aspirin (COR 2b; CHANCE-2 6.0 vs 7.6%)');
+    expect(card.summary).toContain('(COR 2a; INSPIRES stroke 7.3 vs 9.2%)');
+    expect(card.summary).toContain('rather than clopidogrel-aspirin (COR 2b; CHANCE-2 stroke 6.0 vs 7.6%)');
     expect(card.consider[0]).toContain('PRISMS (stopped early)');
     // TAPIS 68.7 vs 62.0%; EAST 89.7 vs 89.6%; ais-2026-137 is 2b / B-NR.
     expect(card.consider[2]).toMatch(/TAPIS .*68\.7 vs 62\.0%.*EAST .*89\.7 vs 89\.6%.*\(COR 2b, B-NR\)/);
@@ -159,19 +164,19 @@ describe('antiplatelet, TIA and research-adjunct Evidence cards', () => {
     const card = topic('research-adjuncts');
     // ais-2026-added-32-1 and -158 are 3: No Benefit/A; -153 eptifibatide 3: No Benefit/B-R
     // (population: treated with IVT within 3 h of onset); -138 tirofiban 2b/B-R.
-    expect(card.caution).not.toContain('outside trials');
-    expect(card.caution).toContain('adjunctive argatroban with IVT (COR 3: No Benefit, LOE A)');
-    expect(card.caution).toContain('adjunctive IV eptifibatide in patients given IVT within 3 h of onset (COR 3: No Benefit, LOE B-R)');
-    const item = card.consider[3];
+    const row = situation => card.atAGlance.find(entry => entry.situation.startsWith(situation));
+    expect(card.atAGlance.map(entry => entry.action).join(' ')).not.toMatch(/outside (?:a )?trials?/);
+    expect(row('Argatroban or eptifibatide')).toEqual({ situation: 'Argatroban or eptifibatide added to IVT', action: 'Do not use: no benefit and higher mortality (24% and 12% vs 8% in MOST)', grade: 'AHA 2026 · COR 3: No Benefit, LOE A; eptifibatide (IVT within 3 h) LOE B-R · ais-2026-158, -153' });
+    expect(row('Neuroprotectants')).toMatchObject({ action: expect.stringMatching(/^Not recommended to improve function/), grade: 'AHA 2026 · COR 3: No Benefit, LOE A · ais-2026-added-32-1' });
+    const [alone] = card.consider;
     // ASSET-IT (PMID 40616232): 24-h IV infusion after IVT, noncardioembolic, not EVT-eligible.
-    expect(item).toContain('as an IV infusion after IVT in noncardioembolic stroke without EVT (ASSET-IT, mRS 0–1 65.9 vs 54.9%');
+    expect(alone).toMatch(/^Tirofiban without EVT improved mRS 0–1 in three Chinese RCTs: as an IV infusion after IVT in noncardioembolic stroke \(ASSET-IT 65\.9 vs 54\.9%; sICH 1\.7 vs 0%\)/);
     // INSTANT (PMID 42100960): no LVO/MeVO, not cardioembolic, inadequate response to tenecteplase.
-    expect(item).toContain('after inadequate response to tenecteplase without LVO, MeVO or cardioembolism (INSTANT, 63.8 vs 52.2%)');
+    expect(alone).toContain('after an inadequate response to tenecteplase without LVO, MeVO or cardioembolism (INSTANT 63.8 vs 52.2%)');
     // ATTRACTION (PMID 42341797): intra-arterial bolus then IV infusion after successful EVT.
-    expect(item).toContain('as an intra-arterial bolus plus IV infusion after successful EVT (ATTRACTION, mRS 0–2 49 vs 43%');
-    expect(item).not.toMatch(/^IV tirofiban/);
-    expect(item).toContain('(COR 2b, B-R)');
-    expect(card.summary).toContain('EnTRIPS (postconditioning after EVT) was neutral');
+    expect(card.summary).toContain('Tirofiban after successful EVT: an intra-arterial bolus plus IV infusion improved mRS 0–2 (ATTRACTION 49 vs 43%; sICH 12 vs 9%, not significant), but in 5 pooled RCTs around EVT');
+    expect(row('Tirofiban').grade).toContain('COR 2b (both LOE B-R)');
+    expect(card.summary).toContain('neutral in RESIST (prehospital), SERIC-IVT (after IVT) and EnTRIPS (after EVT)');
     expect(card.consider).toHaveLength(4);
     for (const pmid of ['40616232', '42100960', '42341797']) expect(urls(card)).toContain(`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`);
   });

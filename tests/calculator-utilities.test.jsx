@@ -15,7 +15,7 @@ const prepared = () => {
 };
 
 describe('calculator search and export boundaries', () => {
-  it.each([['NIHSS','stroke scale'],['Renal calculation','Cockcroft-Gault'],['Lytic dose','TNK'],['GCS','Glasgow'],['ABCD²','abcd2'],['CHA₂DS₂-VASc','cha2ds2vasc'],['Modified Rankin scale descriptors','mrs'],['PHQ-2','depression'],['STOP-BANG','sleep apnea'],['Hunt–Hess grade','hunt hess']])('finds %s by %s', (name, query) => {
+  it.each([['NIHSS','stroke scale'],['Creatinine clearance (Cockcroft–Gault)','CrCl'],['TNK / alteplase dose','TNK'],['ICH score','hemorrhage severity'],['GCS','Glasgow'],['ABCD²','abcd2'],['CHA₂DS₂-VASc','cha2ds2vasc'],['Modified Rankin scale descriptors','mrs'],['PHQ-2','depression'],['STOP-BANG','sleep apnea'],['Hunt–Hess grade','hunt hess']])('finds %s by %s', (name, query) => {
     const item = [...ENCOUNTER_TOOLS,...calculatorDefinitions].find(candidate => candidate.name === name);
     expect(matchesCalculatorSearch(item,query)).toBe(true);
     expect(matchesCalculatorSearch(item,'unmatched tool')).toBe(false);
@@ -43,6 +43,9 @@ describe('calculator search and export boundaries', () => {
     for (const [key,entry] of Object.entries({tiaConfirmed:true,initialSystolic:'139',initialDiastolic:'89',clinicalFeatures:'other',duration:'under10'})) value = edit(value,'abcd2',key,entry);
     expect(calculatorProgress(value,definition('abcd2'))).toMatchObject({complete:false,unanswered:1,status:'1 item unanswered'});
     expect(calculatorProgress({...value,note:{...value.note,age:''}},definition('abcd2')).status).toBe('1 item unanswered · Encounter age missing');
+    // Asked for in the worksheet itself, the same missing age is one more of its items.
+    expect(calculatorProgress({...value,note:{...value.note,age:''}},definition('abcd2'),['age'])).toMatchObject({unanswered:2,total:7,missing:[],status:'2 items unanswered'});
+    expect(calculatorProgress(value,definition('abcd2'),['age'])).toMatchObject({unanswered:1,total:7,status:'1 item unanswered'});
     value = edit(value,'abcd2','diabetes',false);
     expect(calculatorProgress(value,definition('abcd2'))).toMatchObject({complete:true,value:{score:0,max:7},status:''});
     expect(calculatorProgress(edit(value,'abcd2','tiaConfirmed',false),definition('abcd2')).status).toBe('Not scored: Clinical TIA diagnosis confirmed — No.');
@@ -83,7 +86,7 @@ describe('mounted search and copy', () => {
     await page.locator('#calc-abcd2 > summary').click();
     await page.getByLabel('TIA symptom duration').selectOption('60plus');
     await page.getByLabel('Find a calculator').fill('creatinine');
-    expect(await page.getByRole('link',{name:'Renal calculation'}).isVisible()).toBe(true);
+    expect(await page.getByRole('link',{name:'Creatinine clearance (Cockcroft–Gault)'}).isVisible()).toBe(true);
     expect(await page.locator('#calc-abcd2').isVisible()).toBe(false);
     expect(await page.getByText('1 calculator found.',{exact:true}).isVisible()).toBe(true);
     await page.getByLabel('Find a calculator').fill('not a calculator');
@@ -95,7 +98,7 @@ describe('mounted search and copy', () => {
     expect(await copyButton().isEnabled()).toBe(true);
     await page.getByLabel('Find a calculator').fill('cha2ds2vasc');
     expect(await page.locator('#calc-chadsvasc').isVisible()).toBe(true);
-    expect(await page.getByRole('link',{name:'Renal calculation'}).isVisible()).toBe(false);
+    expect(await page.getByRole('link',{name:'Creatinine clearance (Cockcroft–Gault)'}).isVisible()).toBe(false);
   });
   it('requires a complete current score and exposes a selected fallback on clipboard failure',async()=>{
     await mount(state(),'abcd2');expect(await copyButton().isDisabled()).toBe(true);
@@ -149,9 +152,9 @@ describe('mounted search and copy', () => {
     expect(await page.getByLabel('Find a calculator').inputValue()).toBe('');
     expect(await page.locator('#calc-abcd2').isVisible()).toBe(true);
     expect(await page.locator('#calc-abcd2').evaluate(node=>node.open)).toBe(true);
-    expect(await page.getByLabel('Clinical TIA diagnosis confirmed').evaluate(node=>node===document.activeElement)).toBe(true);
+    expect(await page.getByLabel('Clinical TIA diagnosis confirmed').evaluate(node=>node.contains(document.activeElement))).toBe(true);
     await page.getByLabel('Find a calculator').fill('renal');await mount(prepared(),'rope');await mount(prepared(),'abcd2');
     expect(await page.getByLabel('Find a calculator').inputValue()).toBe('');
-    expect(await page.getByLabel('Clinical TIA diagnosis confirmed').evaluate(node=>node===document.activeElement)).toBe(true);
+    expect(await page.getByLabel('Clinical TIA diagnosis confirmed').evaluate(node=>node.contains(document.activeElement))).toBe(true);
   });
 });

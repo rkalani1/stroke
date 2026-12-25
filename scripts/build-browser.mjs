@@ -154,9 +154,10 @@ if (entryFile === path.join(root, 'app.js')) {
     const file = path.join(root, asset === './' ? 'index.html' : asset.slice(2));
     precacheSha256[asset] = createHash('sha256').update(await fs.readFile(file)).digest('hex');
   }
-  const nextWorker = worker.replace(marker, '// BEGIN GENERATED APP CHUNKS\nconst APP_CHUNKS = ' + JSON.stringify(chunks, null, 2) + ';\n// END GENERATED APP CHUNKS')
-    .replace(hashMarker, '// BEGIN GENERATED PRECACHE SHA256\nconst PRECACHE_SHA256 = ' + JSON.stringify(precacheSha256, null, 2) + ';\n// END GENERATED PRECACHE SHA256')
-    .replace(validationMarker, '// BEGIN GENERATED REFERENCE VALIDATION\n' + validation.outputFiles[0].text.trim() + '\n// END GENERATED REFERENCE VALIDATION');
+  const nextWorker = worker.replace(marker, () => '// BEGIN GENERATED APP CHUNKS\nconst APP_CHUNKS = ' + JSON.stringify(chunks, null, 2) + ';\n// END GENERATED APP CHUNKS')
+    .replace(hashMarker, () => '// BEGIN GENERATED PRECACHE SHA256\nconst PRECACHE_SHA256 = ' + JSON.stringify(precacheSha256, null, 2) + ';\n// END GENERATED PRECACHE SHA256')
+    .replace(validationMarker, () => '// BEGIN GENERATED REFERENCE VALIDATION\n' + validation.outputFiles[0].text.trim() + '\n// END GENERATED REFERENCE VALIDATION');
+  new vm.Script(nextWorker, { filename: 'service-worker.js' });
   await atomicWriteFile(workerPath, nextWorker);
 }
 // Only previous generated hashed chunks may be removed. No other asset tree

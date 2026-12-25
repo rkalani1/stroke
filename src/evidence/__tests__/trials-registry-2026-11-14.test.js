@@ -30,16 +30,16 @@ describe('ages are completed years, as the registries state them', () => {
   });
 });
 
-describe('registry recheck on 2026-12-10', () => {
-  // Every remaining profile re-read on ClinicalTrials.gov 2026-12-10. CLARITY (2026-11-18), TESTED (2026-11-30) and
-  // TELE-REHAB-2 (2026-12-09) had newer records; CLARITY moved to RECRUITING; eligibility text was unchanged for all three.
+describe('registry recheck on 2026-12-25', () => {
+  // Every profile re-read on ClinicalTrials.gov 2026-12-25; no overall status changed. STEP, MINUTE, INTERCEPT, ReMEDy2 and
+  // ROXI-INCLINE had newer records whose status, window and criteria still match the stored profiles.
   it('records the recheck date, status and last update for every profile', () => {
-    const updated = { CLARITY: ['RECRUITING', '2026-11-18'], TESTED: ['RECRUITING', '2026-11-30'], 'TELE-REHAB-2': ['RECRUITING', '2026-12-09'] };
+    const updated = { STEP: ['RECRUITING', '2026-12-15'], MINUTE: ['RECRUITING', '2026-12-15'], INTERCEPT: ['RECRUITING', '2026-12-22'], ReMEDy2: ['RECRUITING', '2026-12-16'], 'ROXI-INCLINE': ['RECRUITING', '2026-12-14'] };
     for (const t of screenerTrials) {
       const m = t.externalMetadata;
-      expect(m.verificationDate, t.acronym).toBe('2026-12-10');
+      expect(m.verificationDate, t.acronym).toBe('2026-12-25');
       if (updated[t.acronym]) expect([m.registryStatus, m.registryLastUpdatePosted], t.acronym).toEqual(updated[t.acronym]);
-      expect(t.sourceGaps.filter(g => g.startsWith(`Registry status rechecked 2026-12-10: ${m.registryStatus}; last update posted ${m.registryLastUpdatePosted} (recorded 2026-12-10)`)), t.acronym).toHaveLength(1);
+      expect(t.sourceGaps.filter(g => g.startsWith(`Registry status rechecked 2026-12-25: ${m.registryStatus}; last update posted ${m.registryLastUpdatePosted} (recorded 2026-12-25)`)), t.acronym).toHaveLength(1);
     }
   });
 });
@@ -57,7 +57,7 @@ describe('registry items without a stored rule are named for confirmation', () =
 });
 
 describe('criteria tables disclose a recruiting status confirmed ahead of the registry', () => {
-  // CLARITY's registry record now reads RECRUITING (2026-12-10); the ahead-of-registry wording is kept for any future case.
+  // CLARITY's registry record reads RECRUITING (since the 2026-12-10 check); the ahead-of-registry wording is kept for any future case.
   const table = eligibilityTables.find(t => t.trials.some(entry => entry.acronym === 'CLARITY'));
   it('names the registry status in the HTML and Markdown exports', () => {
     const ahead = { ...table, trials: table.trials.map(entry => entry.acronym === 'CLARITY' ? { ...entry, registryStatus: 'NOT_YET_RECRUITING' } : entry) };

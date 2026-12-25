@@ -6,7 +6,7 @@
     "dose": "0.25 mg/kg, max 25 mg",
     "population": "Adults with acute ischemic stroke who meet the complete IV thrombolysis eligibility criteria; the standard-window recommendation applies within 4.5 hours of onset or last known well.",
     "limits": "Weight and complete eligibility/contraindication review are required. Dose arithmetic does not establish treatment eligibility. Extended-window and trial populations require their own criteria.",
-    "sourceLabel": "AHA/ASA 2026 AIS guideline, recommendation 98",
+    "sourceLabel": "AHA/ASA 2026 AIS guideline, Table 20, recommendation 1",
     "sourceUrl": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513",
     "sourceFile": "src/guidelines/ais-2026.json",
     "sourceRecommendationId": "ais-2026-98",
@@ -44,17 +44,15 @@
   {
     "id": "prognostic-score-limits",
     "severity": "critical",
-    "text": "Historical scores describe severity and cohort outcomes, not individual recovery ceilings. In critically ill adults with ischemic stroke, admission NIHSS or ASTRAL alone is not reliable for poor-outcome counseling. The ICH Score can provide a general framework for communication, but no score should be the sole basis for an individual prognosis or for withholding reperfusion, decompression or life-sustaining treatment.",
+    "text": "Historical scores describe severity and cohort outcomes, not individual recovery ceilings. In critically ill adults with ischemic stroke, admission NIHSS or ASTRAL alone is not reliable for poor-outcome counseling. After ICH, it is reasonable to look beyond baseline severity when judging prognosis (AHA/ASA 2026, COR 2a). No score should be the sole basis for an individual prognosis or for withholding reperfusion, decompression or life-sustaining treatment.",
     "population": "Interpret each score in its original population and outcome horizon. Historical cohort outcomes are not an individual prognosis.",
     "limits": "Do not combine score definitions or outcome models. Preserve missing-input states and model-specific uncertainty.",
-    "sourceLabel": "AHA/ASA 2022 ICH guideline",
-    "sourceUrl": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000407",
-    "sourceFile": "src/guidelines/ich-2022.json",
+    "sourceLabel": "AHA/ASA 2026 ICH guideline",
+    "sourceUrl": "https://doi.org/10.1161/STR.0000000000000541",
     "sources": [
       {
-        "label": "AHA/ASA 2022 ICH guideline",
-        "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000407",
-        "file": "src/guidelines/ich-2022.json"
+        "label": "AHA/ASA 2026 ICH guideline",
+        "url": "https://doi.org/10.1161/STR.0000000000000541"
       },
       {
         "label": "NCS 2026 AIS neuroprognostication, recommendations 12 and 20",
@@ -63,7 +61,7 @@
       }
     ],
     "reviewedAt": "2026-09-30",
-    "reviewScope": "Recorded review covers the cited ICH and AIS guidance, not validation of every prognostic model. The AIS source retains an unresolved body/table evidence-grade discrepancy for ASTRAL.",
-    "maintenanceNote": "Safety paragraph retained verbatim from education without a new clinical review."
+    "reviewScope": "ICH guidance: AHA/ASA 2026 abstract and two AHA slide sets read December 25, 2026; full text not read. The recorded review covers the cited AIS guidance, not validation of every prognostic model; that source retains an unresolved body/table evidence-grade discrepancy for ASTRAL.",
+    "maintenanceNote": "Safety paragraph retained from education without a new clinical review, except the ICH sentence and source: on December 25, 2026 they moved from the 2022 ICH guideline to the 2026 edition that replaced it (sections 6.1 and 6.2). No repository file holds the 2026 text, so the ICH source names none."
   }
 ]

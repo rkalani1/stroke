@@ -1,7 +1,7 @@
 import React from 'react';
 
-// Time-critical studies the facts entered so far do not rule out, shown inside the Encounter during an acute
-// consultation. The Trials screener's own modules run it (loaded on demand, so the Encounter's first load is
+// Studies with an acute enrollment window that the facts entered so far do not rule out, shown inside the Encounter
+// during an acute consultation. The Trials screener's own modules run it (loaded on demand, so the Encounter's first load is
 // unchanged): the Encounter facts are applied as the screener's "Use these facts" would, without changing the
 // screener. A first-pass registry screen, never an eligibility decision; the study team decides.
 const ACUTE_WINDOWS = new Set(['hyperacute', 'acute_subacute']);
@@ -11,10 +11,14 @@ export function acuteTrialMatches({ evaluateAll, createInitialScreenerState, scr
   const prefill = screenerPrefillFromEncounter(state, nowMs);
   if (!prefill?.patch) return [];
   const screened = evaluateAll(applyEncounterPrefill(initial, prefill, initial), undefined, nowMs);
-  return [...screened.eligible, ...screened.pending].map(item => item.trial).filter(trial => ACUTE_WINDOWS.has(trial.timeCategory));
+  // The screener asks for basal ganglia or thalamus and has no "deep", so a recorded Deep ICH stays unknown there; it still
+  // rules out a study that requires a lobar ICH.
+  const deep = state.note.diagnosisCategory === 'ich' && state.details?.ichLocation === 'Deep';
+  const needsLobar = trial => trial.eligibility?.criteria?.some(rule => rule.field === 'ichLocation' && rule.value === 'lobar');
+  return [...screened.eligible, ...screened.pending].map(item => item.trial).filter(trial => ACUTE_WINDOWS.has(trial.timeCategory) && !(deep && needsLobar(trial)));
 }
 
-export default function AcuteTrialPrompt({ state, now }) {
+export default function AcuteTrialPrompt({ state, now, compact }) {
   const relevant = state.context === 'acute' && ['ischemic', 'ich'].includes(state.note.diagnosisCategory);
   const [modules, setModules] = React.useState(null);
   React.useEffect(() => {
@@ -33,8 +37,8 @@ export default function AcuteTrialPrompt({ state, now }) {
   }, [relevant, modules, state, minute]); // eslint-disable-line react-hooks/exhaustive-deps
   const icaLesion = state.note.diagnosisCategory === 'ischemic' && (state.note.vesselOcclusion || []).includes('ICA');
   if (!relevant || (!trials.length && !icaLesion)) return null;
-  return <div className="workspace-result acute-trial-prompt" data-tone="neutral" data-acute-trials role="status">
-    {trials.length > 0 && <p><strong>Time-critical studies not ruled out by the entries so far:</strong> {trials.map(trial => `${trial.acronym} (${trial.enrollmentWindowText})`).join('; ')}. First-pass registry screen, not eligibility: <a href="#/trials/screener">open the screener</a> to apply these facts, and call the study team early.</p>}
+  return <li data-tone="neutral" data-acute-trials><div role="status"><b>Trials</b><div>
+    {trials.length > 0 && <p>Not ruled out so far{compact ? '' : ' (enrollment window)'}: {trials.map(trial => compact ? trial.acronym : `${trial.acronym} (${trial.enrollmentWindowText})`).join(compact ? ', ' : '; ')}. First-pass registry screen, not eligibility; call the study team early.{compact && <> <a href="#/trials/screener">Open the screener</a></>}</p>}
     {icaLesion && <p>ICA occlusion recorded: PICASSO (tandem or proximal ICA lesions during EVT) is a criteria reference, not screened. See <a href="#/trials/tables">Trials tables</a>.</p>}
-  </div>;
+  </div></div></li>;
 }

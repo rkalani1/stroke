@@ -2,8 +2,8 @@
   "_meta": {
     "endpoint": "calculators",
     "schemaVersion": "2.0.0",
-    "appVersion": "7.15.4",
-    "checksum": "sha256:4e5b4889db39f1c5180c7568f9aa5ded",
+    "appVersion": "7.16.0",
+    "checksum": "sha256:c1f793bcebb0e2b7b381f0fff0eab11d",
     "count": 35,
     "source": "Canonical retained tool registry",
     "license": "Synthetic educational reference content for qualified review. No warranty.",
@@ -58,8 +58,8 @@
       "id": "gcs",
       "name": "Glasgow Coma Scale",
       "category": "severity",
-      "fn": "calculateGCS",
-      "module": "calculators",
+      "fn": "reviewedGcs",
+      "module": "encounter-clinical-review",
       "route": "#/encounter/gcs",
       "sourceEndpoint": "data/sources.json",
       "sourceIds": [
@@ -346,7 +346,7 @@
         "modified-fisher-instrument"
       ],
       "scope": "Reviewed instrument score or grade only; no treatment selection or individualized prognosis",
-      "limits": "For aneurysmal SAH: select SAH and its aneurysmal cause in Encounter. Grade the admission CT using clinician-reviewed blood thickness and IVH. No numerical thickness cutoff, vasospasm probability or prognosis is assigned."
+      "limits": "For aneurysmal SAH: select SAH and its aneurysmal cause in Encounter. Grade the admission CT using clinician-reviewed blood thickness and IVH. Some reports count IVH only when both lateral ventricles hold blood. No numerical thickness cutoff, vasospasm probability or prognosis is assigned."
     },
     {
       "id": "mtici",
@@ -402,7 +402,7 @@
         "canadian-tia-instrument"
       ],
       "scope": "Reviewed instrument score or grade only; no treatment selection or individualized prognosis",
-      "limits": "For emergency department patients with TIA. Items are scored as in Table 1 (total −3 to 23); bands are the published low (−3 to 3), medium (4–8) and high (≥9). In the validation cohort (7,607 patients, 13 Canadian EDs) the 7-day risk of stroke or carotid revascularization was ≤0.5%, 2.3% and 5.9%. Score only; no disposition is generated."
+      "limits": "For emergency department patients with TIA. Items are scored as in Table 1 (total −3 to 23); bands are the published low (−3 to 3), medium (4–8) and high (≥9). In the validation cohort (7,607 patients with TIA or minor stroke, 13 Canadian EDs) the 7-day risk of stroke or carotid revascularization was ≤0.5%, 2.3% and 5.9%. Score only; no disposition is generated."
     },
     {
       "id": "race",
@@ -486,7 +486,7 @@
         "doac-label-instrument"
       ],
       "scope": "Label dose-table lookup for nonvalvular AF; not a prescription or a treatment selection",
-      "limits": "Nonvalvular AF stroke-prevention dose tables only (not VTE, pediatric or perioperative dosing). Enter Cockcroft–Gault CrCl from the Renal calculation tool and serum creatinine. Interaction field: apixaban — combined P-gp and strong CYP3A4 inhibitor; dabigatran — dronedarone or systemic ketoconazole (CrCl 30–50), or any P-gp inhibitor (CrCl <30); ignored for rivaroxaban and edoxaban, whose interaction sections still apply. Confirm with the full label and a pharmacist."
+      "limits": "Nonvalvular AF stroke-prevention dose tables only (not VTE, pediatric or perioperative dosing). Enter the Encounter's Cockcroft–Gault CrCl (actual weight, not adjusted) and serum creatinine. Interaction field: apixaban — combined P-gp and strong CYP3A4 inhibitor, e.g. itraconazole, ketoconazole or ritonavir (not clarithromycin: no dose change); dabigatran — dronedarone or systemic ketoconazole (CrCl 30–50), or any P-gp inhibitor (CrCl <30); rivaroxaban — not applied to the dose: avoid with combined P-gp and strong CYP3A4 inhibitors; edoxaban — no AF dose change. Not checked: enzyme inducers (avoid rifampin with all four; avoid carbamazepine, phenytoin and St. John's wort with apixaban, dabigatran and rivaroxaban) and liver disease (avoid all four in Child-Pugh C; in Child-Pugh B avoid rivaroxaban and, per its U.S. label, edoxaban). Confirm with the full label and a pharmacist."
     },
     {
       "id": "heidelberg-bleeding",
@@ -500,7 +500,7 @@
         "heidelberg-bleeding-instrument"
       ],
       "scope": "Reviewed instrument score or grade only; no treatment selection or individualized prognosis",
-      "limits": "Classifies a hemorrhage seen after ischemic stroke and reperfusion therapy (ECASS HI1–PH2 equivalents shown) and whether it is symptomatic: NIHSS worse by ≥4 points from the last score before deterioration, or by ≥2 in one category, or leading to intubation, hemicraniectomy, ventricular drain or another major intervention, with no other explanation. Also notes the SITS-MOST sICH definition (PH2 with NIHSS worse by ≥4 within 24 h; Wahlgren et al., Lancet 2007). Trial and registry definitions differ; state which one you use."
+      "limits": "Classifies a hemorrhage seen after ischemic stroke and reperfusion therapy (ECASS HI1–PH2 equivalents shown) and whether it is symptomatic: NIHSS worse by ≥4 points from the last score before deterioration, or by ≥2 in one category, or leading to intubation, hemicraniectomy, ventricular drain or another major intervention, with no other explanation. Also notes the SITS-MOST sICH definition (local or remote PH2 on the 22–36 h scan, or earlier if clinically indicated, with NIHSS worse by ≥4 from baseline or the lowest score to 24 h, or death; Wahlgren et al., Lancet 2007). Trial and registry definitions differ; state which one you use."
     }
   ]
 }

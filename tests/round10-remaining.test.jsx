@@ -31,14 +31,15 @@ describe('round 10 remaining fixes', () => {
     const state = make({ note: { diagnosisCategory: 'ischemic' }, timeline: { arrival: '2026-10-01T10:00', departure: '2026-10-01T11:05' } });
     expect(timelineIntervals(state, now).find(item => item.label === 'Door-in to door-out')).toMatchObject({ minutes: 65 });
   });
-  it('prompts a minimally invasive evacuation discussion for a lobar 30–80 mL ICH with GCS 5–14 within 24 h', () => {
+  it('prompts an evacuation discussion for a lobar 30–80 mL ICH with GCS 5–14 (AHA/ASA 2026; limits in ich-2026-live-prompts)', () => {
+    const lobar = 'Lobar 30–80 mL:</strong> minimally invasive evacuation';
     const ich = make({ note: { diagnosisCategory: 'ich', age: '70', lkwDate: '2026-10-01', lkwTime: '08:00' }, details: { ichLocation: 'Lobar' }, gcs: { eye: '3', verbal: '4', motor: '5' }, volume: { a: '5', b: '4', thicknessMm: '5', numSlices: '7' } });
-    expect(render(ich)).toContain('for early minimally invasive evacuation');
-    expect(render({ ...ich, details: { ichLocation: 'Deep' } })).not.toContain('for early minimally invasive evacuation');
-    expect(render(ich)).toContain('possible trial population (confirm age 18–80 and pre-ICH mRS 0–1)');
-    expect(render({ ...ich, note: { ...ich.note, age: '88', premorbidMRS: '0' } })).not.toContain('trial population');
-    expect(render({ ...ich, note: { ...ich.note, premorbidMRS: '4' } })).not.toContain('trial population');
-    expect(render({ ...ich, note: { ...ich.note, premorbidMRS: '0' } })).toContain('Lobar 30–80 mL');
+    expect(render(ich)).toContain(lobar);
+    expect(render({ ...ich, details: { ichLocation: 'Deep' } })).not.toContain(lobar);
+    expect(render(ich)).toContain('confirm pre-ICH mRS 0–1, moderate–severe deficit');
+    expect(render({ ...ich, note: { ...ich.note, age: '88', premorbidMRS: '0' } })).not.toContain(lobar);
+    expect(render({ ...ich, note: { ...ich.note, premorbidMRS: '4' } })).not.toContain(lobar);
+    expect(render({ ...ich, note: { ...ich.note, premorbidMRS: '0' } })).toContain(lobar);
   });
 });
 

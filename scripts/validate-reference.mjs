@@ -19,6 +19,9 @@ export function publicSourceUrl(value) {
   } catch { return false; }
 }
 
+// supersededBy on a guideline source: the PMID or DOI of the edition that replaced it as a whole (see check-currency.mjs).
+export const supersedingId = value => typeof value === 'string' && /^(?:[1-9]\d{5,8}|10\.\d{4,9}\/\S+)$/.test(value);
+
 function checkedDate(value, now) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(value);
@@ -50,6 +53,7 @@ export function validateClinicalReference(data, { now = new Date() } = {}) {
       if (!source || !['title', 'access'].every(field => text(source[field])) || !SOURCE_TYPES.has(source.type) || !validYear(source.year)) fail('incomplete source identity, type, year or access scope');
       if (!publicSourceUrl(source?.url)) fail('source URL must be public HTTPS without credentials');
       if (!checkedDate(source?.checkedAt, now)) fail('source checkedAt must be a valid, nonfuture date');
+      if (source?.supersededBy !== undefined && !supersedingId(source.supersededBy)) fail('source supersededBy must be a PMID or DOI');
     }
     if (kind === 'topics') {
       if (record.atAGlance !== undefined && (!Array.isArray(record.atAGlance) || record.atAGlance.length < 3 || record.atAGlance.length > 8 || !record.atAGlance.every(row => row && ['situation', 'action', 'grade'].every(field => text(row[field])) && Object.keys(row).length === 3))) fail('atAGlance must be 3–8 rows of situation, action and grade');
@@ -67,6 +71,8 @@ export function validateClinicalReference(data, { now = new Date() } = {}) {
     } else {
       if (!['question', 'population', 'comparison', 'result', 'limits'].every(field => text(record[field])) || !validYear(record.year)) fail('study year, population, comparison, result and limits required');
       if (record.headline !== undefined && !text(record.headline)) fail('study headline must be text when present');
+      // Later evidence from the same trial, or a participant-level pooling that includes it.
+      if (record.later !== undefined && !text(record.later)) fail('study later data must be nonempty text when present');
       if (typeof record.relatedTopic !== 'string' || (record.relatedTopic !== '' && !topicIds.has(record.relatedTopic))) fail('relatedTopic must identify a topic or be empty');
     }
   }

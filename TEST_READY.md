@@ -1,5 +1,7 @@
 # TEST_READY — E2E Test Suite Specification & Verification Report
 
+> **Historical.** Describes the app before the 7.0.0 redesign (October 1, 2026) and is not maintained. For the current app see [README.md](README.md).
+
 **Project**: Stroke CDS Update (2026 AHA/ASA Guidelines & Clinical Decision Support)  
 **Date**: 2026-08-14  
 **Author**: E2E Test Writer Agent (sub_orch_e2e)  

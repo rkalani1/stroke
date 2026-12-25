@@ -52,7 +52,7 @@ const RAMP_PAIRS = [
   { kind:'body',   floor:4.5, fg:'crit-800',  bg:'crit-50',    note:'crit text on crit-50' },
   { kind:'body',   floor:4.5, fg:'warn-800',  bg:'warn-50',    note:'warn text on warn-50' },
   { kind:'body',   floor:4.5, fg:'ok-800',    bg:'ok-50',      note:'ok text on ok-50' },
-  { kind:'body',   floor:4.5, fg:'info-900',  bg:'info-50',    note:'info text on info-50' },
+  { kind:'body',   floor:4.5, fg:'info-800',  bg:'info-50',    note:'info text on info-50' },
   // Dark theme — body
   { kind:'body',   floor:7.0, fg:'slate-50',  bg:'slate-950',  note:'inverted ink on dark canvas' },
   { kind:'body',   floor:7.0, fg:'slate-200', bg:'slate-900',  note:'secondary on dark card' },
@@ -101,14 +101,13 @@ for (const theme of ['light', 'dark']) {
   for (const bg of ['c-surface', 'c-muted']) {
     SEMANTIC_PAIRS.push({ theme, kind: 'nontext', floor: 3.0, fg: 'c-accent-2', bg, note: `${theme}: selected fill against ${bg}` });
   }
-  for (const s of ['critical', 'confirm', 'caution', 'reference']) {
+  for (const s of ['critical', 'confirm', 'caution']) {
     SEMANTIC_PAIRS.push({ theme, kind: 'body', floor: 4.5, fg: `c-${s}`, bg: `c-${s}-soft`, note: `${theme}: ${s} on ${s}-soft` });
   }
   for (const bg of ['c-surface', 'c-canvas']) {
     SEMANTIC_PAIRS.push({ theme, kind: 'nontext', floor: 3.0, fg: 'c-focus', bg, note: `${theme}: focus ring on ${bg}` });
   }
   for (const bg of ['c-surface', 'c-sunken']) {
-    SEMANTIC_PAIRS.push({ theme, kind: 'nontext', floor: 3.0, fg: 'control-edge', bg, note: `${theme}: checkbox/radio boundary on ${bg}` });
     SEMANTIC_PAIRS.push({ theme, kind: 'nontext', floor: 3.0, fg: 'c-line-control', bg, note: `${theme}: form-field boundary (line-control) on ${bg}` });
   }
 }

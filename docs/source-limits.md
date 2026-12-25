@@ -26,7 +26,7 @@ Primary label evidence was rechecked for this scoped correction:
 - [Savaysa prescribing information on DailyMed](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e77d3400-56ad-11e3-949a-0800200c9a66), §§5.3/8.6/10/12.3: hemodialysis does not significantly contribute to edoxaban clearance.
 
 Only the two approved passages and their four affected snapshot lines change.
-The remaining protected protocol wording, rules, modals and Telestroke lock
+The remaining protected protocol wording, rules, modals and Telestroke link
 are preserved. Dabigatran is a separate branch and is unchanged. This resolves
 the named release gate; it does not certify the entire reversal pathway or
 refresh unrelated clinical review dates. No automatic PCC or dialysis action
@@ -206,3 +206,18 @@ A potential match means only that all modeled facts were supplied and met. Manua
 ## Trials Encounter anticoagulant import — 2026-11-14
 
 The Encounter import now sets the anticoagulant answer, "on oral anticoagulant" and DOAC or LMWH at ICH onset only from an acute Encounter. A follow-up Encounter records current therapy, not whether the "Patient was on OAC at time of index stroke" (INTERCEPT, NCT05723926, inclusion 2), so the banner reads, for example, "on DOAC now (follow-up; use at onset not imported)" and the three facts stay unknown. In an acute Encounter a recorded last-dose time establishes use at onset only when it is at or before the LKW and no more than 48 h before it. A dose after the LKW, or a dose with no LKW to place it, leaves use at onset unknown. The dose is no longer compared with the current time, so an unchanged Encounter never reads as a changed import as time passes. With no last-dose time, the acute-Encounter anticoagulant is still imported as use at onset.
+
+## December 2026 guideline change — 2026-12-25
+
+- **ICH:** the 2026 AHA/ASA ICH guideline ([PMID 43202381](https://pubmed.ncbi.nlm.nih.gov/43202381/)) replaced the 2022 edition on December 17, 2026. Its PubMed abstract and the two AHA slide sets were read; the full text was not readable. Classes come from the slides, and a level of evidence appears only where a slide shows one. Points that the slides do not cover keep the label AHA/ASA 2022, with a caution that the edition was replaced. Protocols still follow the 2022 edition and were not changed: see [protocols-review-notes-2026-12.md](protocols-review-notes-2026-12.md).
+- **DOAC before thrombolysis:** the Encounter checklist names the AHA/ASA 2026 class (relative contraindication within 48 h) from peer-reviewed reports ([PMID 43168464](https://pubmed.ncbi.nlm.nih.gov/43168464/), [PMID 43058480](https://pubmed.ncbi.nlm.nih.gov/43058480/)); the guideline's own table was not readable. The item stays under "Generally contraindicated" because the local rule, shared with Protocols, excludes these patients.
+- **Andexanet:** the FDA safety page was read in full. Of the Federal Register notice of December 4, 2026 (91 FR 79711) only the title, abstract and dates were read: the license was revoked as of December 23, 2025, for reasons of safety, purity or potency.
+- **LIBREXIA-STROKE:** the result is known only from the sponsor's announcement of December 2026, seen through search extracts, not on the page itself. No event rates are published.
+
+## Trials registry re-read — 2026-12-25
+
+- **Records:** all 24 ClinicalTrials.gov records were re-read on December 25, 2026. No overall status changed. Local activation is not assessed; the dated local statuses come from the study team and were not changed.
+- **Scores at presentation:** TESTED now uses the NIHSS at presentation, as its record says. The current Encounter NIHSS does not supply it.
+- **Presentation within 24 h:** STEP and TESTED ask about presentation to the study hospital. A recorded No excludes the study, except when the LKW is within 24 h: the two entries then contradict each other, and the item stays to confirm.
+- **Recorded exclusions:** pregnancy (CLARITY, ASPIRE, SATURN), incarceration and current mRS 5 (CLARITY) and terminal illness (STEP) now exclude once recorded. Unanswered, they stay to confirm. A recorded exclusion also rules out a study whose broader exclusion contains it: for example, a symptomatic ICH within 2 years excludes INTERCEPT.
+- **VERIFY:** its registry summary mentions ICH, but its criteria require ischemia. The screen follows the criteria.

@@ -30,7 +30,7 @@ export const EXCLUSION_ITEMS = [
   { id: 'exTandem', label: 'Tandem occlusions (cervical + intracranial)', classifications: ['ischemic'], trials: ['STEP'] },
   { id: 'exSeizureAtOnset', label: 'Seizure at stroke onset or before enrollment', classifications: ['ischemic'], trials: ['STEP'] },
   { id: 'exSuspectedIcad', label: 'Known or highly suspected underlying intracranial atherosclerosis (ICAD) at the occlusion', classifications: ['ischemic'], trials: ['STEP'] },
-  { id: 'exTerminalIllness', label: 'Known terminal cancer or terminal illness at stroke onset', classifications: ['ischemic'], trials: ['TESTED'] },
+  { id: 'exTerminalIllness', label: 'Known terminal cancer or terminal illness at stroke onset', classifications: ['ischemic'], trials: ['TESTED', 'STEP'] },
   { id: 'exTerminalComorbidity2y', label: 'Life expectancy <24 months due to comorbid terminal conditions', classifications: ['ich'], trials: ['SATURN'] },
   { id: 'exSecondaryIch', label: 'Suspected secondary cause for ICH (vascular malformation incl. cavernous malformation or AVM, aneurysm, neoplasm, hemorrhagic transformation of an infarct, venous infarct)', classifications: ['ich'], trials: ['MINUTE'] },
   // SATURN's own list (NCT03936361 exclusion 1) names no coagulopathy, so it has its own item.
@@ -40,15 +40,15 @@ export const EXCLUSION_ITEMS = [
   { id: 'exPriorIch12m', label: 'Earlier ICH within the 12 months before the index ICH', classifications: ['ich'], trials: ['ASPIRE'] },
   { id: 'exClearAnticoagulationIndication', label: 'Separate mandatory anticoagulation indication (e.g., DVT/PE)', classifications: ['ich'], trials: ['ASPIRE'] },
   { id: 'exClearAntiplateletIndication', label: 'Clear baseline indication for antiplatelet therapy', classifications: ['ich'], trials: ['ASPIRE'] },
-  { id: 'exIchScore3', label: 'Clinical ICH Score > 3', classifications: ['ich'], trials: ['SATURN'] },
+  { id: 'exIchScore3', label: 'ICH score > 3 on presentation', classifications: ['ich'], trials: ['SATURN'] },
   { id: 'exRecentCoronarySyndrome', label: 'CAD-related MI or unstable angina within the previous 3 months', classifications: ['ich'], trials: ['SATURN'] },
   { id: 'exSpontaneousHemorrhagicStroke', label: 'History of spontaneous hemorrhagic stroke', classifications: ['ischemic'], trials: ['MR-PICS'] },
   { id: 'exIntracranialHemorrhage', label: 'History of intracranial hemorrhage', classifications: ['ischemic', 'tia'], trials: ['INTERCEPT'] },
   { id: 'exBrainBleed2y', label: 'Symptomatic non-traumatic ICH within past 2 years', classifications: ['ischemic', 'tia'], trials: ['CLARITY'] },
   { id: 'exSaptContraindication', label: 'Contraindication to additional SAPT for 6 months', classifications: ['ischemic', 'tia'], trials: ['INTERCEPT'] },
   { id: 'exUntreatedStenosisPlaque', label: 'Untreated ≥50% stenosis or investigator-defined high-risk plaque: carotid, subclavian, vertebral or intracranial artery', classifications: ['ischemic', 'tia'], trials: ['INTERCEPT'] },
-  { id: 'exPregnancy', label: 'Pregnancy', classifications: ['ischemic', 'ich', 'tia'], trials: ['STEP', 'MINUTE', 'SCOUTS-3', 'MR-PICS', 'TELE-REHAB-2', 'INTERCEPT', 'VERIFY'] },
-  { id: 'exIncarcerated', label: 'Patient is incarcerated (prisoner)', classifications: ['ischemic', 'ich'], trials: ['STEP', 'SCOUTS-3'] },
+  { id: 'exPregnancy', label: 'Pregnancy', classifications: ['ischemic', 'ich', 'tia'], trials: ['STEP', 'MINUTE', 'SCOUTS-3', 'MR-PICS', 'TELE-REHAB-2', 'INTERCEPT', 'VERIFY', 'CLARITY', 'ASPIRE', 'SATURN'] },
+  { id: 'exIncarcerated', label: 'Patient is incarcerated (prisoner)', classifications: ['ischemic', 'ich', 'tia'], trials: ['STEP', 'SCOUTS-3', 'CLARITY'] },
   { id: 'exTrach', label: 'Mechanical ventilation, tracheostomy, or oxygen > 4 L/min', classifications: ['ischemic', 'ich'], trials: ['SCOUTS-3'] },
   { id: 'exCpapUse14d', label: 'Positive airway pressure (e.g., CPAP) use within 14 days before the stroke', classifications: ['ischemic', 'ich'], trials: ['SCOUTS-3'] },
   { id: 'exSecondaryIchOrSah', label: 'Stroke related to tumor, malformation, or SAH', classifications: ['ischemic', 'ich'], trials: ['SCOUTS-3'] },
@@ -87,6 +87,15 @@ const ALL_EXCLUSION_IDS = [
   'exCongestiveHeartFailure', 'exEgfr30',
   'exDoacLmwhAtOnset', 'exSeizureAtOnset', 'exSuspectedIcad', 'exSaturnSecondaryCause'
 ];
+
+// A recorded "present" also establishes the broader exclusion that contains it: a symptomatic ICH within
+// 2 years is a history of intracranial hemorrhage. "Absent" never carries over.
+const BROADER_EXCLUSION = {
+  exBrainBleed2y: 'exIntracranialHemorrhage', exSpontaneousHemorrhagicStroke: 'exIntracranialHemorrhage',
+  exSeizureAtOnset: 'exSeizures', exVerifySeizure: 'exSeizures', exVerifyStroke30d: 'exRecentStroke30d',
+  // MINUTE and SATURN both exclude any suspected secondary cause ("such as ..."); only their examples differ.
+  exSecondaryIch: 'exSaturnSecondaryCause', exSaturnSecondaryCause: 'exSecondaryIch'
+};
 
 /* ── Evaluation Engine ─────────────────────────────────────────────── */
 
@@ -145,9 +154,13 @@ function evaluateCriterion(c, p) {
   if (c.operator === 'or') {
     const branches = (c.branches || []).map(b => {
       const results = b.criteria.map(cc => evaluateCriterion(cc, p));
-      return results.includes(false) ? false : results.includes(null) ? null : true;
+      return { inferred: b.inferred, result: results.includes(false) ? false : results.includes(null) ? null : true };
     });
-    return branches.includes(true) ? true : branches.includes(null) ? null : false;
+    // An inferred branch (hours from LKW) stands in for a missing answer. It never holds a recorded "No"
+    // open; where the two contradict each other, the criterion is unknown.
+    const answers = branches.filter(b => !b.inferred).map(b => b.result);
+    const answer = answers.includes(true) ? true : answers.includes(null) ? null : false;
+    return branches.some(b => b.inferred && b.result) ? (answer === false ? null : true) : answer;
   }
   const val = criterionValue(c, p);
   const op = OPERATORS[c.operator];
@@ -231,8 +244,8 @@ export function createInitialScreenerState() {
     nihssBulkZero: 0,
     aspects: 'unselected',
     gcs: 'unselected',
-    // These are source-specific presentation assessments, never inferred from
-    // current Encounter scores (or from the generic screener NIHSS/GCS).
+    // Scores at presentation (the NIHSS for MINUTE and TESTED, the GCS for MINUTE), never
+    // inferred from current Encounter scores (or from the generic screener NIHSS/GCS).
     minutePresentationNihss: 'unselected',
     minutePresentationGcs: 'unselected',
     preMrs: 'unselected',
@@ -334,6 +347,7 @@ export function buildScreenerParams(state, nowMs = null) {
   ALL_EXCLUSION_IDS.forEach((id) => {
     p[id] = typeof ex[id] === 'boolean' ? ex[id] : null;
   });
+  for (const [id, broader] of Object.entries(BROADER_EXCLUSION)) if (ex[id] === true) p[broader] = true;
   if (state.ichLocation === 'thalamic' || state.ichLocation === 'infratentorial') p.exMidbrain = true;
 
   return p;
@@ -346,6 +360,8 @@ export function evaluateTrialEligibility(trial, p) {
   if (!['enrolling', 'soon'].includes(trial.status)) return unscreened('closed', 'Enrollment status is unknown or inactive; confirm with the study team');
   const criteria = trial.eligibility?.criteria || [];
   const exclusions = trial.eligibility?.exclusions || [];
+  // recordedOnly: a recorded fact can exclude; while unanswered, the item stays in manualPending.
+  const askedExclusions = exclusions.filter(c => !c.recordedOnly);
   const failed = criteria.filter(c => evaluateCriterion(c, p) === false);
   const hits = exclusions.filter(c => evaluateCriterion(c, p) === true);
   const tooEarly = c => c.field?.startsWith('onset') && typeof p[c.field] === 'number' &&
@@ -353,7 +369,7 @@ export function evaluateTrialEligibility(trial, p) {
   const futureWindow = failed.length > 0 && failed.every(tooEarly) && hits.length === 0;
   const pendingCriteria = [
     ...criteria.filter(c => evaluateCriterion(c,p) === null).map(pendingText),
-    ...exclusions.filter(c => evaluateCriterion(c,p) === null).map(c => c.pendingLabel || `Confirm exclusion absent: ${c.error || c.field}`),
+    ...askedExclusions.filter(c => evaluateCriterion(c,p) === null).map(c => c.pendingLabel || `Confirm exclusion absent: ${c.error || c.field}`),
     // A shared refiner answer (e.g. 'Pregnancy: absent') can leave a study-specific part open.
     ...exclusions.filter(c => c.residualPending && evaluateCriterion(c,p) === false).map(c => c.residualPending),
     ...(trial.eligibility?.manualPending || [])
@@ -365,7 +381,7 @@ export function evaluateTrialEligibility(trial, p) {
   // Tri-state for studies that are not excluded: a potential match only when no
   // modeled criterion or exclusion is unknown. Neither state is definitive
   // eligibility; unmodeled registry items always remain to confirm.
-  const unknownModeledCount = criteria.filter(c => evaluateCriterion(c,p) === null).length + exclusions.filter(c => evaluateCriterion(c,p) === null).length;
+  const unknownModeledCount = criteria.filter(c => evaluateCriterion(c,p) === null).length + askedExclusions.filter(c => evaluateCriterion(c,p) === null).length;
   return {
     status: hits.length || (failed.length && !futureWindow) ? 'excluded' : (trial.status === 'soon' || futureWindow) ? 'soon' : 'pending',
     // A patient before the study window is different from a registry that is
@@ -579,7 +595,7 @@ export const YES_NO = [['true', 'Yes'], ['false', 'No']];
 const STUDY_FACT_FIELDS = [
   ['minutePresentationNihss', 'NIHSS at presentation', 42],
   ['minutePresentationGcs', 'GCS at presentation', 15],
-  ['presentedWithin24h', 'Presented ≤ 24 h from LKW'],
+  ['presentedWithin24h', 'Presented to the study hospital ≤ 24 h from LKW'],
   // Documented AF also establishes it when this is left unanswered.
   ['afOrFlutterHistory', 'Non-valvular AF or atrial flutter'],
   ['unilateralSymptomatic', 'Unilateral symptoms'],
@@ -717,7 +733,5 @@ export function buildBriefingNote(state, buckets, nowMs = null, { staleImport = 
   lines.push('', SCREEN_CAVEAT + ' Screening does not determine treatment eligibility.');
   return lines.join('\n') + '\n';
 }
-
-export const buildScreeningSummary = buildBriefingNote;
 
 export default evaluateAll;

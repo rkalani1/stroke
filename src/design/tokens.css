@@ -126,23 +126,17 @@
   --cobalt-950: 4 32 36;
 
   /* Link — for <a href> only, never buttons (re-valued v7 → teal); name frozen */
-  --link-50:    226 240 241;
-  --link-100:   204 230 232;
-  --link-200:   168 213 217;
   --link-400:   64 160 172;
   --link-600:   10 101 113;
   --link-700:   8 80 90;
-  --link-900:   6 47 53;
 
-  /* Semantic ramps — meaning locked. Spec §3.2 locks 50/200/500/700/900;
-     intermediate steps 100/300/400/600 mirror Tailwind defaults so the
-     v7 codemod can do straight 1:1 swaps of amber-N → warn-N etc. */
+  /* Semantic ramps — meaning locked. Only steps in use are declared, and
+     tailwind.config.js lists the same ones: add a new step in both. */
   --crit-50:    251 231 229;
   --crit-100:   248 213 210;
   --crit-200:   244 180 175;
   --crit-300:   237 140 134;
   --crit-400:   228 95 89;
-  --crit-500:   220 63 58;
   --crit-600:   190 48 44;
   --crit-700:   158 38 35;
   --crit-800:   124 31 29;
@@ -155,7 +149,6 @@
   --warn-300:   214 178 102;
   --warn-400:   196 150 60;
   --warn-500:   176 125 36;
-  --warn-600:   150 105 28;
   --warn-700:   124 86 22;
   --warn-800:   99 68 18;
   --warn-900:   76 52 15;
@@ -166,7 +159,6 @@
   --ok-200:     158 208 178;
   --ok-300:     110 182 142;
   --ok-400:     68 150 108;
-  --ok-500:     44 122 82;
   --ok-600:     36 102 68;
   --ok-700:     30 84 56;
   --ok-800:     24 66 44;
@@ -174,15 +166,8 @@
   --ok-950:     12 34 22;
 
   --info-50:    239 246 255;
-  --info-100:   219 234 254;
   --info-200:   191 219 254;
-  --info-300:   147 197 253;
-  --info-400:   96 165 250;
-  --info-500:   59 130 246;
-  --info-600:   37 99 235;
-  --info-700:   29 78 216;
   --info-800:   30 64 175;
-  --info-900:   30 58 138;
   --info-950:   15 27 61;
 
   /* ─── 2. Semantic colour layer — RGB triplets ───────────────────
@@ -192,13 +177,11 @@
      Values are the v7.2 "cool pearl / mineral" palette that shipped from
      index.html (the warm v7.0 values that used to sit here were dead). */
   --c-canvas:         232 240 242;  /* #E8F0F2 desk behind the sheet */
-  --c-canvas-2:       231 239 242;  /* #E7EFF2 (Tailwind surface-3) */
   --c-shell:          242 247 248;  /* #F2F7F8 the sheet */
   --c-surface:        255 255 255;  /* cards, panels, inputs */
   --c-sunken:         245 249 250;  /* #F5F9FA recessed step (surface-2) */
   --c-paper:          245 249 250;  /* #F5F9FA paper (≠ sunken in dark) */
   --c-muted:          234 241 243;  /* #EAF1F3 chips, rails (paper-2) */
-  --c-panel-2:        245 249 250;  /* #F5F9FA subdued panel (= muted in dark) */
   --c-overlay:        var(--slate-0);
   --c-line:           213 225 229;  /* #D5E1E5 hairline */
   --c-line-strong:    var(--slate-300);
@@ -222,29 +205,13 @@
   --c-confirm-soft:   var(--ok-50);
   --c-caution:        var(--warn-700);
   --c-caution-soft:   var(--warn-50);
-  --c-reference:      var(--info-700);
-  --c-reference-soft: var(--info-50);
 
-  /* Prototype washes + chip-label inks (ramp-derived, dark-aware below).
-     Label text is AA on its wash: -700 on -50 in light, -200 on -950/-900
-     in dark. Used by .v7-tag / .v7-stype / .v7-cert and time-window-ring. */
+  /* Teal wash and the label ink on it: step numbers, result panels and the
+     calculator summary score. */
   --teal-wash:  rgb(var(--cobalt-50));
-  --coral-wash: rgb(var(--crit-50));
-  --gold-wash:  rgb(var(--warn-50));
-  --ok-wash:    rgb(var(--ok-50));
   --tag-teal:   rgb(var(--cobalt-700)); /* 7.79:1 on cobalt-50 */
-  --tag-coral:  rgb(var(--crit-700));   /* 6.41:1 on crit-50 */
-  --tag-gold:   rgb(var(--warn-700));   /* 5.59:1 on warn-50 */
-  --tag-ok:     rgb(var(--ok-700));     /* 7.50:1 on ok-50 */
 
   /* ─── 3. Edges and material effects ─── */
-  --edge:          rgba(30, 67, 82, .10);
-  --edge-strong:   rgba(30, 67, 82, .22);
-  /* Boundary of an interactive control with no fill of its own (the
-     unchecked checkbox/radio). WCAG 1.4.11 wants >= 3:1 against the
-     surface: slate-500 on the white card is 4.5:1. --edge-strong is
-     decorative only (1.40:1). */
-  --control-edge:  rgb(var(--slate-500));
   --shell-border:  rgba(30, 67, 82, .12);
   --panel-border:  rgba(30, 67, 82, .12);
   --inner-hi:      inset 0 1px 0 rgba(255, 255, 255, .8);
@@ -302,7 +269,6 @@
   --display-sm:    1.25rem;   /* 20px: section titles (h2) */
   --display-md:    1.375rem;  /* 22px: phone brand */
   --display-lg:    1.625rem;  /* 26px: brand, phone page titles */
-  --display-xl:    1.75rem;   /* 28px: phone result figures */
   --display-2xl:   2rem;      /* 32px: page titles (h1), result figures */
   /* Line heights paired with the scale. */
   --leading-none:    1;       /* single-line pills, kbd, figures in a row */
@@ -342,22 +308,15 @@
   --shell-bg:        rgb(var(--c-shell));
   --surface:         rgb(var(--c-surface));
   --card:            rgb(var(--c-surface));
-  --panel:           rgb(var(--c-surface));
   --surface-2:       rgb(var(--c-sunken));
-  --paper:           rgb(var(--c-paper));
   --paper-2:         rgb(var(--c-muted));
-  --panel-2:         rgb(var(--c-panel-2));
   --line:            rgb(var(--c-line));
   --line-2:          rgb(var(--c-line-strong));
   --ink:             rgb(var(--c-ink));
-  --text-strong:     rgb(var(--c-ink));
   --ink-2:           rgb(var(--c-ink-2));
-  --ink-soft:        rgb(var(--c-ink-2));
   --mute:            rgb(var(--c-mute));
-  --text-muted:      rgb(var(--c-mute));
   --faint:           rgb(var(--c-faint));
   --accent:          rgb(var(--c-accent));
-  --accent-2:        rgb(var(--c-accent-2));
   --accent-soft:     rgb(var(--c-accent-soft));
   --accent-ink:      rgb(var(--c-accent-ink));
   --critical:        rgb(var(--c-critical));
@@ -366,30 +325,9 @@
   --confirm-soft:    rgb(var(--c-confirm-soft));
   --caution:         rgb(var(--c-caution));
   --caution-soft:    rgb(var(--c-caution-soft));
-  --reference:       rgb(var(--c-reference));
-  --reference-soft:  rgb(var(--c-reference-soft));
-  --teal:            rgb(var(--cobalt-500));
-  --coral:           rgb(var(--crit-500)); /* large-text / accent — 4.36:1 on white; use --critical for small text */
-  --gold:            rgb(var(--warn-500)); /* decorative / icon only — 3.62:1 on white; use --caution for text */
-  --okc:             rgb(var(--ok-600));
-
-  /* triplet (for rgb(var(--x) / a)) */
-  --bg-canvas:       var(--c-canvas);
-  --bg-card:         var(--c-surface);
-  --bg-subdued:      var(--c-sunken);
-  --bg-overlay:      var(--c-overlay);
-  --border-line:     var(--c-line);
-  --border-strong:   var(--c-line-strong);
-  --text-ink:        var(--c-ink);
-  --text-faint:      var(--c-faint);
-  --focus-ring:      var(--c-focus);
 
   /* elevation */
-  --lift-1:          var(--elev-1);
-  --lift-2:          var(--elev-2);
-  --lift-3:          var(--elev-3);
   --card-shadow:     var(--elev-1);
-  --shadow:          var(--elev-1);
   --shadow-lg:       var(--elev-3);
   --shadow-pop:      var(--elev-3);
   --glow-accent:     0 4px 10px -5px color-mix(in oklab, var(--accent) 45%, transparent);
@@ -417,13 +355,11 @@
 
   /* Semantic colour layer — deep mineral surfaces */
   --c-canvas:         10 19 26;     /* #0A131A */
-  --c-canvas-2:       10 19 26;     /* #0A131A */
   --c-shell:          14 26 34;     /* #0E1A22 */
   --c-surface:        23 39 49;     /* #172731 */
   --c-sunken:         17 33 42;     /* #11212A */
   --c-paper:          14 26 34;     /* #0E1A22 */
   --c-muted:          32 52 63;     /* #20343F */
-  --c-panel-2:        32 52 63;     /* #20343F */
   --c-overlay:        var(--slate-800);
   --c-line:           48 69 80;     /* #304550 */
   --c-line-strong:    var(--slate-700);
@@ -444,25 +380,11 @@
   --c-confirm-soft:   var(--ok-950);
   --c-caution:        var(--warn-300);
   --c-caution-soft:   var(--warn-950);
-  --c-reference:      var(--info-300);
-  --c-reference-soft: var(--info-950);
 
-  /* Washes flip to the deep 900/950 steps; chip labels to the light
-     -200 steps: cobalt-200/cobalt-900 = 9.00, crit-200/crit-950 = 9.21,
-     warn-200/warn-950 = 10.12, ok-200/ok-950 = 9.65 — all AA. */
   --teal-wash:  rgb(var(--cobalt-900));
-  --coral-wash: rgb(var(--crit-950));
-  --gold-wash:  rgb(var(--warn-950));
-  --ok-wash:    rgb(var(--ok-950));
-  --tag-teal:   rgb(var(--cobalt-200));
-  --tag-coral:  rgb(var(--crit-200));
-  --tag-gold:   rgb(var(--warn-200));
-  --tag-ok:     rgb(var(--ok-200));
+  --tag-teal:   rgb(var(--cobalt-200)); /* 9.00:1 on cobalt-900 */
 
   /* Edges and material effects */
-  --edge:          rgba(177, 209, 222, .12);
-  --edge-strong:   rgba(177, 209, 222, .24);
-  --control-edge:  rgb(var(--slate-400));  /* ~7:1 on the dark card */
   --shell-border:  rgba(177, 209, 222, .11);
   --panel-border:  rgba(177, 209, 222, .14);
   --inner-hi:      inset 0 1px 0 rgba(211, 238, 248, .045);
@@ -479,4 +401,10 @@
 /* Reduced-motion: zero out --motion-scale; all timing reads from it */
 @media (prefers-reduced-motion: reduce) {
   :root { --motion-scale: 0; }
+}
+
+/* "Increase contrast" in the system settings: hairlines and card edges take the 3:1 edge of a control, and muted
+   text the secondary ink. Protocols keeps its colours. */
+@media (prefers-contrast: more) {
+  html:not([data-surface="protocols"]) { --c-line: var(--c-line-control); --c-line-strong: var(--c-line-control); --panel-border: rgb(var(--c-line-control)); --c-mute: var(--c-ink-2); }
 }

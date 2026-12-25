@@ -11,7 +11,7 @@ import { calculatorDefinitions } from '../src/supplementary-calculator-definitio
 const data = readClinicalReference();
 const topic = id => data.topics.find(record => record.id === id);
 const study = id => data.studies.find(record => record.id === id);
-const AUTHORED = ['title', 'summary', 'caution', 'question', 'population', 'comparison', 'result', 'limits', 'headline'];
+const AUTHORED = ['title', 'summary', 'caution', 'question', 'population', 'comparison', 'result', 'later', 'limits', 'headline'];
 const authored = [...data.topics, ...data.studies].flatMap(record => [
   ...AUTHORED.filter(field => typeof record[field] === 'string').map(field => [`${record.id}.${field}`, record[field]]),
   ...(record.consider || []).map((text, index) => [`${record.id}.consider[${index}]`, text]),
@@ -26,20 +26,20 @@ describe('Evidence prose style (copy-11)', () => {
     expect(topic('dizziness').caution).toContain('in a prospective single-center ED cohort of 75 patients');
     expect(topic('inpatient-care').consider[3]).toContain('in HeadSOAR (BMJ 2026; 67 centers in China; 1,368 patients)');
     expect(topic('recovery').caution).toContain('unless labeled CSBPR 2025');
-    expect(topic('retinal-ischemia').consider[3]).toMatch(/encourages trial enrollment\.$/);
+    expect(topic('retinal-ischemia').consider.at(-1)).toMatch(/encourages trial enrollment\.$/);
   });
 
   it('writes "mmHg" in authored prose and keeps "mm Hg" only in verbatim guideline text', () => {
     expect(offending(/mm Hg/)).toEqual([]);
-    expect(topic('ich-management').recommendations.map(rec => rec.text).join(' ')).toContain('SBP to a target of 140 mm Hg');
-    expect(topic('bp-prevention').summary).toContain('lowered BP by 12/5 mmHg and stroke by 43%, whereas perindopril alone (5/3 mmHg)');
+    expect(topic('caa-ich-recurrence').recommendations.map(rec => rec.text).join(' ')).toContain('long-term target of <=130/80 mm Hg');
+    expect(topic('bp-prevention').summary).toContain('43% with both drugs (BP −12/5 mmHg) and no clear reduction with perindopril alone (−5/3 mmHg)');
   });
 
   it('uses US dates and comma thousands', () => {
     const months = 'January|February|March|April|May|June|July|August|September|October|November|December';
     expect(offending(new RegExp(`\\b\\d{1,2} (?:${months}) \\d{4}\\b`))).toEqual([]);
-    expect(topic('antithrombotic-reversal').summary).toContain('withdrawn from the US market effective December 22, 2025');
-    expect(study('annexa-i').limits).toContain('withdrawn from the US market effective December 22, 2025');
+    expect(topic('antithrombotic-reversal').summary).toContain('sales ended by December 22, 2025, and the FDA revoked the license');
+    expect(study('annexa-i').limits).toContain('sales ended by December 22, 2025, and the FDA revoked the license');
     expect(offending(/\bn ?= ?\d{4,}/)).toEqual([]);
     expect(topic('large-core-evt').consider[3]).toContain('IPD of 6 RCTs (n=1,886)');
   });
@@ -64,7 +64,7 @@ describe('instrument and tool names (copy-08, Evidence side)', () => {
     }));
     expect(mismatched).toEqual([]);
     expect(topic('tia-evaluation').related).toContainEqual({ label: 'Acute DAPT source screen', href: '#/encounter/dapt' });
-    expect(topic('af-timing').related).toContainEqual({ label: 'Renal calculation', href: '#/encounter/crcl' });
+    expect(topic('af-timing').related).toContainEqual({ label: 'Creatinine clearance (Cockcroft–Gault)', href: '#/encounter/crcl' });
     expect(topic('sah').related).toContainEqual({ label: 'Hunt–Hess grade', href: '#/tools/hunt-hess' });
     expect(topic('sleep-brain-health').related).toContainEqual({ label: 'STOP-BANG', href: '#/tools/stop-bang' });
     expect(topic('basilar-occlusion').related).toContainEqual({ label: 'pc-ASPECTS', href: '#/encounter/pc-aspects' });
@@ -77,6 +77,6 @@ describe('ICH surgery cross-reference (link-14)', () => {
     expect(card.consider[1]).toContain('(see the ICH surgery card)');
     expect(card.related).toContainEqual({ label: 'ICH surgical options', href: '#/evidence/ich-surgery' });
     expect(parseWorkspaceRoute('#/evidence/ich-surgery')).toEqual({ surface: 'evidence', focusId: 'ich-surgery' });
-    expect(topic('ich-surgery').title).toBe('ICH: when to revisit surgical options');
+    expect(topic('ich-surgery').title).toBe('ICH: who gets surgery and when');
   });
 });

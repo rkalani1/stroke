@@ -1,6 +1,10 @@
-import React, { useState } from 'react';
+import React, { memo, useState } from 'react';
 import { eligibilityTables, CATEGORY_LABELS, PHASE_LABELS, ELIGIBILITY_COMPLIANCE_NOTE } from '../evidence/eligibilityTables.js';
 import { phaseLabel } from '../evidence/screener-eval.js';
+import { screenerTrials } from '../evidence/screenerTrials.js';
+import { LocalStudiesNote } from './LocalStudies.jsx';
+import { Chips, StudyWindow } from './TrialScreener.jsx';
+import { buttonClass, longDates, shown } from './trial-display.js';
 
 const statusText = { enrolling: 'Recruiting at recorded check', soon: 'Not yet recruiting at recorded check', closed: 'Closed to enrollment in stored profile', unverified: 'Unverified' };
 const HEADINGS = ['Study', 'Summary', 'Inclusion criteria', 'Exclusion criteria'];
@@ -20,45 +24,56 @@ export function buildTableHtml(table) {
   return `<section><h2>${escHtml(table.title)}</h2><table><thead><tr>${HEADINGS.map(heading => `<th scope="col">${heading}</th>`).join('')}</tr></thead><tbody>` + table.trials.map(trial => `<tr><td>${escHtml(trial.acronym)} ${escHtml(trial.nct)}<p>${escHtml(sourceRecord(trial))}</p>${trial.href ? `<a href="${escHtml(trial.href)}">Registry record</a>` : ''}</td><td>${escHtml(trial.summary)}${sourceGaps(trial) ? `<p>${escHtml(sourceGaps(trial))}</p>` : ''}</td><td><ul>${trial.eligibility.map(line => `<li>${escHtml(line)}</li>`).join('')}</ul></td><td><ul>${trial.exclusions.map(line => `<li>${escHtml(line)}</li>`).join('')}</ul></td></tr>`).join('') + `</tbody></table><p>${escHtml(ELIGIBILITY_COMPLIANCE_NOTE)}</p></section>`;
 }
 
+// On screen a study has the chips and the window line it has in Screener and Database. The page line gives the registry
+// check and asks for local activation, so a row adds a date only for a local study-team check.
+const PROFILES = new Map(screenerTrials.map(trial => [trial.acronym, trial]));
+
 function StudyIdentity({ trial }) {
-  return <><h3 className="font-bold">{trial.acronym}</h3>{trial.nct && <a href={trial.href} target="_blank" rel="noopener noreferrer" className="break-words text-xs text-link-600 underline">{trial.nct}</a>}<p className="mt-2 text-xs leading-relaxed text-mute">{sourceRecord(trial)}</p></>;
+  return <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 lg:grid"><h3 className="!my-0 text-base font-bold">{trial.acronym}</h3>{trial.nct && <a href={trial.href} target="_blank" rel="noopener noreferrer" className="relative -my-3 py-3 text-sm text-link-600 underline">{trial.nct}</a>}<Chips trial={PROFILES.get(trial.acronym)} className="flex basis-full flex-wrap gap-1" />{trial.localCheckDate && <p className="basis-full text-xs text-mute">Local study-team check: {longDates(trial.localCheckDate)}</p>}</div>;
 }
 
-function StudySummary({ trial }) {
-  return <><p>{trial.summary}</p>{trial.sourceGaps?.length > 0 && <details className="mt-3"><summary className="min-h-[44px] cursor-pointer font-semibold">Source gaps / confirmation required</summary><CriteriaList lines={trial.sourceGaps} /></details>}</>;
-}
+const StudySummary = ({ trial }) => <><StudyWindow trial={PROFILES.get(trial.acronym)} /><p className="mt-1">{shown(trial.summary)}</p></>;
 
 function CriteriaList({ lines }) {
-  return <ul className="list-disc space-y-2 pl-4">{lines.length ? lines.map((line, i) => <li key={i}>{line}</li>) : <li>Not specified in the stored source profile.</li>}</ul>;
+  return <ul className="list-disc space-y-1 pl-4">{lines.length ? lines.map((line, i) => <li key={i}>{shown(line)}</li>) : <li>Not specified in the stored source profile.</li>}</ul>;
 }
 
+function SourceGaps({ trial }) {
+  return trial.sourceGaps?.length > 0 && <details><summary className="py-1.5 font-semibold">Source gaps / confirmation required</summary><CriteriaList lines={trial.sourceGaps} /></details>;
+}
+
+// Below the table's width each study is one row: what it is, then its criteria on request.
+function StudyCard({ trial }) {
+  return <article className="px-3 pt-3 text-sm"><StudyIdentity trial={trial} /><StudySummary trial={trial} /><details className="open:pb-3"><summary className="font-semibold">Criteria: {trial.eligibility.length} inclusion · {trial.exclusions.length} exclusion</summary><div className="grid gap-3 sm:grid-cols-2">{[['Inclusion criteria', trial.eligibility], ['Exclusion criteria', trial.exclusions]].map(([label, lines]) => <div key={label}><h4 className="mb-1 font-semibold">{label}</h4><CriteriaList lines={lines} /></div>)}</div><SourceGaps trial={trial} /></details></article>;
+}
+
+const cellClass = 'break-words p-3';
 // Sentence case, like every other label outside the protected Protocols content.
 const PHASE_DISPLAY = { acute: 'Acute (onset ≤ 24 hours)', inpatient: 'Inpatient (admission to day 30)', outpatient: 'Outpatient (day 14 onward)' };
 
 // Each phase is an h2 (visually hidden: the summary already shows it), so the study h3s
 // sit one level below the page h1. As a sibling between space-y items it takes no space.
-function PhaseTable({ table, copyToClipboard }) {
+function PhaseTable({ table, copyToClipboard, copied }) {
   const phase = PHASE_DISPLAY[table.phase] || PHASE_LABELS[table.phase];
-  return <><h2 className="sr-only">{phase}</h2><details open={table.phase === 'acute'} className="overflow-hidden rounded-lg border border-line bg-card shadow-card">
-    <summary className="min-h-[52px] cursor-pointer px-4 py-3 font-bold">{phase} · {table.trials.length} studies</summary>
+  return <><h2 className="sr-only">{phase}</h2><details open={table.phase === 'acute'} className="overflow-clip rounded-lg border border-line bg-card shadow-card">
+    <summary className="px-3 text-base font-bold">{phase} · {table.trials.length} studies</summary>
     <div className="border-t border-line">
-      <div className="space-y-4 p-4 lg:hidden" role="group" aria-label={`${table.title} study cards`}>
-        {table.trials.map(trial => <article key={trial.acronym} className="rounded-lg border border-line bg-card p-4 text-sm"><StudyIdentity trial={trial} /><div className="mt-3"><h4 className="mb-2 font-semibold">Summary</h4><StudySummary trial={trial} /></div>{[['Inclusion criteria', trial.eligibility], ['Exclusion criteria', trial.exclusions]].map(([label, lines]) => <div key={label} className="mt-4"><h4 className="mb-2 font-semibold">{label}</h4><CriteriaList lines={lines} /></div>)}</article>)}
-      </div>
+      <div className="divide-y divide-line lg:hidden" role="group" aria-label={`${table.title} study cards`}>{table.trials.map(trial => <StudyCard key={trial.acronym} trial={trial} />)}</div>
       <table className="hidden w-full table-fixed border-collapse text-left text-sm lg:table" aria-label={table.title}>
-        <colgroup><col className="w-[18%]" /><col className="w-[24%]" /><col className="w-[29%]" /><col className="w-[29%]" /></colgroup>
-        <thead className="bg-cobalt-600 text-white"><tr>{HEADINGS.map(heading => <th key={heading} scope="col" className="break-words px-4 py-3 font-semibold">{heading}</th>)}</tr></thead>
-        <tbody>{table.trials.map(trial => <tr key={trial.acronym} className="border-b border-line last:border-0"><td className="break-words px-4 py-4 align-top"><StudyIdentity trial={trial} /></td><td className="break-words px-4 py-4 align-top"><StudySummary trial={trial} /></td><td className="break-words px-4 py-4 align-top"><CriteriaList lines={trial.eligibility} /></td><td className="break-words px-4 py-4 align-top"><CriteriaList lines={trial.exclusions} /></td></tr>)}</tbody>
+        <colgroup><col className="w-1/5" /><col className="w-[22%]" /><col className="w-[29%]" /><col className="w-[29%]" /></colgroup>
+        <thead className="text-ink-2"><tr>{HEADINGS.map(heading => <th key={heading} scope="col" className="px-3 py-2 font-semibold">{heading}</th>)}</tr></thead>
+        <tbody>{table.trials.map(trial => <tr key={trial.acronym} className="border-t border-line align-top"><td className={cellClass}><StudyIdentity trial={trial} /></td><td className={cellClass}><StudySummary trial={trial} /><SourceGaps trial={trial} /></td><td className={cellClass}><CriteriaList lines={trial.eligibility} /></td><td className={cellClass}><CriteriaList lines={trial.exclusions} /></td></tr>)}</tbody>
       </table>
-      <div className="flex flex-wrap gap-3 border-t border-line bg-paper-2 p-3">{[['HTML', buildTableHtml], ['Markdown', buildTableMarkdown]].map(([format, build]) => <button key={format} type="button" className="min-h-[44px] rounded-md border border-line bg-card px-3 text-sm font-semibold" onClick={() => copyToClipboard?.(build(table), `${table.title} (${format})`)}>Copy as {format}</button>)}</div>
+      <div className="flex flex-wrap gap-2 border-t border-line p-3">{[['HTML', buildTableHtml], ['Markdown', buildTableMarkdown]].map(([format, build]) => { const label = `${table.title} (${format})`; return <button key={format} type="button" className={buttonClass} onClick={() => copyToClipboard?.(build(table), label)}>{copied === label ? 'Copied ✓' : `Copy as ${format}`}</button>; })}</div>
     </div>
   </details></>;
 }
 
 // Same wording and size as the Screener and Database filters.
 const DISPLAY_LABELS = { ischemic: 'Ischemic stroke', ich: 'Hemorrhage (ICH)' };
-export function EligibilityTables({ copyToClipboard, onStateChange }) {
+// The live clock re-renders Trials every 30 seconds; nothing here depends on it.
+export const EligibilityTables = memo(function EligibilityTables({ copyToClipboard, copied, onStateChange }) {
   const [category, setCategory] = useState('ischemic');
-  return <div className="space-y-4"><div className="flex flex-wrap gap-2" role="group" aria-label="Stroke category filter">{Object.entries(CATEGORY_LABELS).map(([id, label]) => <button key={id} type="button" aria-pressed={category === id} className="min-h-[44px] rounded-md border border-line bg-card px-3 py-2 text-sm font-semibold" onClick={() => { onStateChange?.(); setCategory(id); }}>{DISPLAY_LABELS[id] || label}</button>)}</div><p className="text-sm text-mute">Recruiting and not-yet-recruiting profiles, with the same stored criteria as Database. Studies marked “not modeled in the screener” are criteria references only; profiles not enrolling are listed in Database.</p>{eligibilityTables.filter(table => table.category === category).map(table => <PhaseTable key={table.id} table={table} copyToClipboard={copyToClipboard} />)}</div>;
-}
+  return <div className="space-y-4"><div className="flex flex-wrap gap-2" role="group" aria-label="Stroke category filter">{Object.entries(CATEGORY_LABELS).map(([id, label]) => <button key={id} type="button" aria-pressed={category === id} className={buttonClass} onClick={() => { onStateChange?.(); setCategory(id); }}>{DISPLAY_LABELS[id] || label}</button>)}</div>{eligibilityTables.filter(table => table.category === category).map(table => <PhaseTable key={table.id} table={table} copyToClipboard={copyToClipboard} copied={copied} />)}<p className="text-sm text-mute">Recruiting and not-yet-recruiting profiles for ischemic stroke and ICH, with the same stored criteria as Database. Studies marked “Not screened” are criteria references only; SAH, AF and other profiles, and those not enrolling, are in Database only.</p><LocalStudiesNote /></div>;
+});
 export default EligibilityTables;

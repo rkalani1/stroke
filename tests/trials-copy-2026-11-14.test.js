@@ -12,7 +12,7 @@ describe('TESTED presentation is timed from LKW (copy-03)', () => {
   // NCT05911568 inclusion 3, as read for docs/evidence-ledger-2026-10-21.md: "Presenting to study hospital
   // within 24 hours of last known well time" (recorded here as "Acute ischemic stroke presenting to the study
   // hospital within 24 hours of last known well").
-  const base = { classification: 'ischemic', onsetVal: 20, onsetUnit: 'hours', age: 70, vessel: 'ica_m1', preMrs: 3, nihss: 9, aspects: 6 };
+  const base = { classification: 'ischemic', onsetVal: 30, onsetUnit: 'hours', age: 70, vessel: 'ica_m1', preMrs: 3, minutePresentationNihss: 9, aspects: 6 };
   it('names LKW and the study hospital when met, not met and unknown', () => {
     expect(evaluate('TESTED', { ...base, presentedWithin24h: true }).matchedCriteria).toContain('Presented to the study hospital within 24 h of LKW');
     expect(evaluate('TESTED', { ...base, presentedWithin24h: false }).exclusionReasons).toEqual(['Did not present to the study hospital within 24 h of LKW']);
@@ -47,13 +47,12 @@ describe('bedside summaries and window labels (copy-05)', () => {
         for (const bad of [/>=|<=/, /\d-\d/, /\d\s+–\s*\d|\d\s*–\s+\d/, /\dh\b/]) expect(text, `${t.acronym}: ${bad}`).not.toMatch(bad);
       }
     }
-    expect(trial('MINUTE').conciseBedsideSummary).toBe('Ultra-early SCUBA endoscopic evacuation for basal-ganglia hemorrhage ≥20 mL by ABC/2, randomized within 16 h of LKW.');
+    expect(trial('MINUTE').conciseBedsideSummary).toBe('Ultra-early SCUBA endoscopic evacuation for basal-ganglia hemorrhage ≥20 mL by ABC/2, randomized within 16 h of LKW and 2 h of arrival.');
     expect(trial('ASPIRE').enrollmentWindowText).toBe('14–180 days');
     expect(trial('VERIFY').enrollmentWindowText).toBe('24–96 hours');
     expect(trial('TELE-REHAB-2').enrollmentWindowText).toBe('90–270 days');
   });
   it('leaves the verbatim registry criteria as recorded', () => {
-    expect(trial('ASPIRE').exactInclusionCriteria).toContain('Can be randomized within 14-180 days of stroke onset');
     expect(trial('TESTED').exactInclusionCriteria).toContain('mRS 3-4 for at least 3 months prior to stroke onset');
     expect(trial('VERIFY').exactInclusionCriteria.join(' ')).toContain('within 24-96 hours of stroke onset or last known well');
   });

@@ -288,11 +288,13 @@ describe('EN-13 / EN-14 measurements', () => {
 });
 
 describe('EN-15 overview completion cue', () => {
-  it('lists missing acute BP, glucose, discovery time and both clinician decisions', () => {
+  it('lists missing acute BP, glucose, discovery time, the safety review and both clinician decisions', () => {
     const state = make({ note: { diagnosisCategory: 'ischemic', age: '70', weight: '80', premorbidMRS: '0', lkwUnknown: true, ctHemorrhageStatus: 'absent' }, nihss: zeroExam, actions: { disposition: 'Admission' } });
-    expect(encounterOverview(state, NOW).missing.map(item => item.label)).toEqual(['Blood pressure', 'Glucose', 'Discovery time', 'IVT clinician decision', 'EVT clinician decision']);
-    expect(encounterOverview(state, NOW).missing[0].target).toBe('input-sbp');
-    expect(encounterOverview({ ...newEncounter(), context: 'follow-up' }, NOW).missing.map(item => item.label)).toEqual(['Working diagnosis', 'Age', 'Weight', 'Baseline mRS', 'Disposition']);
+    // 2026-12-25: in the order they are named (tests/encounter-guidance-2026-12-25.test.jsx).
+    const { missing } = encounterOverview(state, NOW);
+    expect(missing.map(item => item.label)).toEqual(['Discovery time', 'Disabling deficit', 'Anticoagulant exposure', 'Blood pressure', 'Glucose', 'Safety review', 'IVT clinician decision', 'Vessel imaging', 'EVT clinician decision']);
+    expect(missing[3].target).toBe('input-sbp');
+    expect(encounterOverview({ ...newEncounter(), context: 'follow-up' }, NOW).missing.map(item => item.label)).toEqual(['Working diagnosis', 'Age', 'Recurrent events', 'Current mRS', 'Blood pressure']);
   });
 });
 

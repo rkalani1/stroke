@@ -19,8 +19,8 @@ const labelDose = kg => LABEL_BANDS.find(([low, high]) => kg >= low && kg < high
 
 describe('ev-acute Evidence cards (2026-10-21)', () => {
   it('still validates against the reference contract on the review date', () => {
-    // Review cutoff moved to 2026-11-14: the evidence-currency passes re-read and re-dated sources on 2026-10-31 and 2026-11-14.
-    expect(validateClinicalReference(data, { now: new Date('2026-12-12T23:59:59Z') })).toEqual([]);
+    // Review cutoff 2026-12-25: the date of the latest re-read sources.
+    expect(validateClinicalReference(data, { now: new Date('2026-12-25T23:59:59Z') })).toEqual([]);
   });
 
   it('separates the US label scope and weight bands from the guideline dose on the thrombolytic-choice card', () => {
@@ -101,15 +101,16 @@ describe('ev-acute Evidence cards (2026-10-21)', () => {
   });
 
   it('keeps the re-verified ICH bundle targets and their mg/dL conversions', () => {
-    const summary = topic('ich-management').summary;
-    // INTERACT3 (PMID 37245517): SBP <140; glucose 6.1-7.8 / 7.8-10.0 mmol/L; temperature <=37.5 C; INR <1.5; cOR 0.86.
+    const { summary, atAGlance } = topic('ich-management'), action = situation => atAGlance.find(row => row.situation === situation).action;
+    // INTERACT3 (PMID 37245517): cOR 0.86; glucose 6.1-7.8 / 7.8-10.0 mmol/L. AHA/ASA ICH 2026 section 2.2, nursing slide notes
+    // (read 2026-12-25): temperature <37.5 C, INR <1.5 within 1 h of arrival, glucose tailored to diabetes; ESO/EANS 2025 PICO 5.2: INR <1.3.
     expect(summary).toContain('INTERACT3: better 6-month mRS, cOR 0.86');
-    expect(summary).toContain('glucose 6.1–7.8 mmol/L (≈110–140 mg/dL; 7.8–10.0 mmol/L ≈140–180 mg/dL with diabetes)');
+    expect(action('Glucose and temperature')).toBe('Glucose about 110–140 mg/dL (140–180 with diabetes), avoiding hypoglycemia; temperature below 37.5 °C');
     const mgdl = mmol => Math.round((mmol * 180.16) / 10 / 10) * 10; // glucose 180.16 g/mol, rounded to 10 mg/dL
     expect([6.1, 7.8, 10].map(mgdl)).toEqual([110, 140, 180]);
-    expect(summary).toContain('temperature ≤37.5 °C; INR <1.5 after warfarin');
-    // ich-2022-25 (maintained projection) and ATACH-2 (PMID 27276234): renal adverse events 9.0 vs 4.0%.
-    expect(summary).toContain('Do not acutely lower SBP below 130 in mild-to-moderate ICH presenting with SBP >150');
+    expect(action('On an anticoagulant')).toContain('on warfarin, INR below 1.5 within 1 h (ESO/EANS: below 1.3)');
+    // ATACH-2 (PMID 27276234): target 110–139 vs 140–179; renal adverse events 9.0 vs 4.0%.
+    expect(summary).toContain('Stop lowering at 130: ATACH-2, which aimed for 110–139');
     expect(summary).toContain('9.0 vs 4.0%');
   });
 

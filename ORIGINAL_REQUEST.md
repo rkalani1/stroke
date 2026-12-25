@@ -1,12 +1,13 @@
 # Original User Request
 
+> **Historical.** Describes the app before the 7.0.0 redesign (October 1, 2026) and is not maintained. For the current app see [README.md](README.md).
+
 ## 2026-08-14T10:59:05Z
 
 This is a single self-contained fix; keep it small and focused.
 
 Reorganize the primary navigation tabs so that the Trials tab is positioned between Protocols and Guidelines, and consolidate Educational Resources into the Guidelines & References section as a sub-tab.
 
-Working directory: C:\Users\rkala\stroke
 Integrity mode: development
 
 ## Requirements

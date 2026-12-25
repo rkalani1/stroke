@@ -6,6 +6,7 @@ import * as calculators from '../src/calculators.js';
 import * as calculatorsExtended from '../src/calculators-extended.js';
 import * as supplementary from '../src/supplementary-calculators.js';
 import * as supplementaryExtra from '../src/supplementary-calculators-extra.js';
+import * as clinicalReview from '../src/encounter-clinical-review.js';
 import { CalculatorDirectory } from '../src/Tools.jsx';
 import { calculatorDefinitions } from '../src/supplementary-calculator-definitions.js';
 import Encounter from '../src/Encounter.jsx';
@@ -13,7 +14,7 @@ import { newEncounter } from '../src/workspace-state.js';
 import { parseWorkspaceRoute } from '../src/workspace-routing.js';
 
 const registry = JSON.parse(readFileSync(new URL('../content/calculators/registry.json', import.meta.url), 'utf8'));
-const modules = { calculators, 'calculators-extended': calculatorsExtended, 'supplementary-calculators': supplementary, 'supplementary-calculators-extra': supplementaryExtra };
+const modules = { calculators, 'calculators-extended': calculatorsExtended, 'supplementary-calculators': supplementary, 'supplementary-calculators-extra': supplementaryExtra, 'encounter-clinical-review': clinicalReview };
 const contexts = ['ischemic', 'ich', 'tia'].map(diagnosisCategory => {
   const state = newEncounter();
   state.note.diagnosisCategory = diagnosisCategory;

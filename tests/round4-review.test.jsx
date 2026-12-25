@@ -117,7 +117,7 @@ describe('screens and case bar', () => {
     expect(caseSummary(ischemic({ ...given, note: { medications: 'lisinopril 10 mg' } }), now).aceInhibitor).toBe(true);
   });
   it('gives the local SBP ≥220 branch for acute ICH', () => {
-    expect(caseSummary(make({ note: { diagnosisCategory: 'ich', presentingBP: '240/120' } }), now).bpTitle).toMatch(/^ICH: SBP ≥220 is outside the 2022 150–220 range; local protocol: reduce about 20%/);
+    expect(caseSummary(make({ note: { diagnosisCategory: 'ich', presentingBP: '240/120' } }), now).bpTitle).toMatch(/^ICH: SBP >220 → lower more slowly: .*\. Local protocol \(SBP ≥220\): reduce about 20% \(never more than 25%\) in the first hour, then gradually to 140–160$/);
   });
   it('labels nimodipine label text and the local split dose separately', () => {
     const html = renderToStaticMarkup(<QuickReference sub="ich" />);

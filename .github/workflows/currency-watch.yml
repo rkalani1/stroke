@@ -5,7 +5,7 @@ name: Currency watch
 on:
   schedule:
     - cron: '17 14 * * 1'   # weekly, Monday: registry status and last-update dates
-    - cron: '43 15 3 * *'   # monthly, day 3: literature, retraction and label watch
+    - cron: '43 15 3 * *'   # monthly, day 3: literature, retraction, label and link watch
   workflow_dispatch:
     inputs:
       check:
@@ -55,7 +55,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-      - name: Literature, retraction and label watch
+      - name: Literature, retraction, label and link watch
         id: watch
         run: node scripts/watch/citation-watch.mjs citation-watch.md
       - name: Open or update the citation issue

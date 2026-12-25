@@ -1,5 +1,7 @@
 # Gate Status — Stroke CDS Application
 
+> **Historical.** Describes the app before the 7.0.0 redesign (October 1, 2026) and is not maintained. For the current app see [README.md](README.md).
+
 ## Gate — Milestone 1 (Clinical Guidelines & Decision Trees)
 | Agent | Role | Verdict | Source |
 |-------|------|---------|--------|

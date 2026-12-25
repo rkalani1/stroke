@@ -2,8 +2,8 @@
   "_meta": {
     "endpoint": "sources",
     "schemaVersion": "2.0.0",
-    "appVersion": "7.15.4",
-    "checksum": "sha256:fd1a7ce5ee9816c81872df899e333906",
+    "appVersion": "7.16.0",
+    "checksum": "sha256:6f02bdeefe0fb7e5df1b212201c828ce",
     "count": 34,
     "source": "Canonical clinical claims, source identities and retained primary-source projections",
     "license": "Synthetic educational reference content for qualified review. No warranty.",
@@ -44,7 +44,7 @@
         "reviewedAt": null,
         "reviewScope": "Existing PubMed identity/title/year/DOI metadata verification retained; no full-text clinical-claim review was recorded in the citation.",
         "population": "Original historical ICH severity cohort.",
-        "limits": "A severity score is not an individual prognosis or a sole basis for limiting life-sustaining treatment; retained AHA/ASA 2022 ICH source qualifiers apply."
+        "limits": "A severity score is not an individual prognosis or a sole basis for limiting life-sustaining treatment (AHA/ASA 2026 ICH guideline)."
       },
       {
         "id": "ich-volume",
@@ -145,7 +145,7 @@
         "population": "Original AF bleeding instrument. Review its definitions, including renal/liver impairment and labile INR. A score does not justify withholding anticoagulation; no bleeding probability is generated.",
         "limits": "Original AF bleeding instrument. Review its definitions, including renal/liver impairment and labile INR. A score does not justify withholding anticoagulation; no bleeding probability is generated.",
         "reviewedAt": "2026-10-01",
-        "reviewScope": "Input definitions and points checked in Methods/Table 2; no absolute bleeding risk or treatment recommendation.",
+        "reviewScope": "Input definitions and points checked in Methods/Table 2; alcohol unit as in the 2023 ACC/AHA/ACCP/HRS AF guideline, Figure 11. No absolute bleeding risk or treatment recommendation.",
         "verificationUrl": "https://www.acforum-excellence.org/sites/default/files/Pisters.HAS-BLED.pdf"
       },
       {
@@ -239,8 +239,8 @@
         "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/16823296/",
         "sourceLabel": "Frontera et al., Neurosurgery 2006, Table 1",
         "url": "https://pubmed.ncbi.nlm.nih.gov/16823296/",
-        "population": "For aneurysmal SAH: select SAH and its aneurysmal cause in Encounter. Grade the admission CT using clinician-reviewed blood thickness and IVH. No numerical thickness cutoff, vasospasm probability or prognosis is assigned.",
-        "limits": "For aneurysmal SAH: select SAH and its aneurysmal cause in Encounter. Grade the admission CT using clinician-reviewed blood thickness and IVH. No numerical thickness cutoff, vasospasm probability or prognosis is assigned.",
+        "population": "For aneurysmal SAH: select SAH and its aneurysmal cause in Encounter. Grade the admission CT using clinician-reviewed blood thickness and IVH. Some reports count IVH only when both lateral ventricles hold blood. No numerical thickness cutoff, vasospasm probability or prognosis is assigned.",
+        "limits": "For aneurysmal SAH: select SAH and its aneurysmal cause in Encounter. Grade the admission CT using clinician-reviewed blood thickness and IVH. Some reports count IVH only when both lateral ventricles hold blood. No numerical thickness cutoff, vasospasm probability or prognosis is assigned.",
         "reviewedAt": "2026-10-01",
         "reviewScope": "Original report Table 1 and grading methods checked in an accessible primary-paper copy; grade mapping only.",
         "verificationUrl": "https://cmp-manual.wbs.cz/skaly/prediction_of_symptomatic_vasospasm_after_subarachnoid_hemorrhage_-_the_modified_fisher_scale.pdf"
@@ -248,10 +248,10 @@
       {
         "id": "mtici-instrument",
         "label": "mTICI reperfusion grade",
-        "title": "Goyal et al., J Neurointerv Surg 2014, Table 3",
-        "sourceIdentity": "Goyal et al., J Neurointerv Surg 2014, Table 3",
+        "title": "Goyal et al., J Neurointerv Surg 2014, Table 3; 2b as more than half per Zaidat et al., Stroke 2013",
+        "sourceIdentity": "Goyal et al., J Neurointerv Surg 2014, Table 3; 2b as more than half per Zaidat et al., Stroke 2013",
         "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/23390038/",
-        "sourceLabel": "Goyal et al., J Neurointerv Surg 2014, Table 3",
+        "sourceLabel": "Goyal et al., J Neurointerv Surg 2014, Table 3; 2b as more than half per Zaidat et al., Stroke 2013",
         "url": "https://pubmed.ncbi.nlm.nih.gov/23390038/",
         "population": "Describes the recorded mTICI grade in an acute ischemic Encounter. Uses the revision including 2c; this is not eTICI. Confirm the angiographic report and grading system. No grade is inferred from imaging text or used to predict recovery.",
         "limits": "Describes the recorded mTICI grade in an acute ischemic Encounter. Uses the revision including 2c; this is not eTICI. Confirm the angiographic report and grading system. No grade is inferred from imaging text or used to predict recovery.",
@@ -349,8 +349,8 @@
         "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/33541890/",
         "sourceLabel": "Perry et al., BMJ 2021, Tables 1 and 4",
         "url": "https://pubmed.ncbi.nlm.nih.gov/33541890/",
-        "population": "For emergency department patients with TIA. Items are scored as in Table 1 (total −3 to 23); bands are the published low (−3 to 3), medium (4–8) and high (≥9). In the validation cohort (7,607 patients, 13 Canadian EDs) the 7-day risk of stroke or carotid revascularization was ≤0.5%, 2.3% and 5.9%. Score only; no disposition is generated.",
-        "limits": "For emergency department patients with TIA. Items are scored as in Table 1 (total −3 to 23); bands are the published low (−3 to 3), medium (4–8) and high (≥9). In the validation cohort (7,607 patients, 13 Canadian EDs) the 7-day risk of stroke or carotid revascularization was ≤0.5%, 2.3% and 5.9%. Score only; no disposition is generated.",
+        "population": "For emergency department patients with TIA. Items are scored as in Table 1 (total −3 to 23); bands are the published low (−3 to 3), medium (4–8) and high (≥9). In the validation cohort (7,607 patients with TIA or minor stroke, 13 Canadian EDs) the 7-day risk of stroke or carotid revascularization was ≤0.5%, 2.3% and 5.9%. Score only; no disposition is generated.",
+        "limits": "For emergency department patients with TIA. Items are scored as in Table 1 (total −3 to 23); bands are the published low (−3 to 3), medium (4–8) and high (≥9). In the validation cohort (7,607 patients with TIA or minor stroke, 13 Canadian EDs) the 7-day risk of stroke or carotid revascularization was ≤0.5%, 2.3% and 5.9%. Score only; no disposition is generated.",
         "reviewedAt": "2026-12-10",
         "reviewScope": "Item weights checked against BMJ 2021 Table 1 and band limits against Table 4; no disposition review.",
         "verificationUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7859838/"
@@ -411,15 +411,15 @@
       {
         "id": "evt-2026-instrument",
         "label": "AHA 2026 EVT recommendation map",
-        "title": "Prabhakaran et al., AHA/ASA 2026 AIS guideline, recommendations 114–123",
-        "sourceIdentity": "Prabhakaran et al., AHA/ASA 2026 AIS guideline, recommendations 114–123",
+        "title": "Prabhakaran et al., AHA/ASA 2026 AIS guideline, Table 25 (recommendations 1–8) and Table 26 (1–2)",
+        "sourceIdentity": "Prabhakaran et al., AHA/ASA 2026 AIS guideline, Table 25 (recommendations 1–8) and Table 26 (1–2)",
         "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/41582814/",
-        "sourceLabel": "Prabhakaran et al., AHA/ASA 2026 AIS guideline, recommendations 114–123",
+        "sourceLabel": "Prabhakaran et al., AHA/ASA 2026 AIS guideline, Table 25 (recommendations 1–8) and Table 26 (1–2)",
         "url": "https://pubmed.ncbi.nlm.nih.gov/41582814/",
         "population": "Matches entered features to the stated criteria of the 2026 EVT recommendations and shows their class and level. Time is from symptom onset as worded; NIHSS ≥6 anterior, ≥10 or 6–9 basilar; ASPECTS for anterior and pc-ASPECTS for basilar sites. No match is not a contraindication, and newer evidence (for example ORIENTAL-MeVO for medium-vessel occlusion) postdates the guideline. Not an eligibility decision.",
         "limits": "Matches entered features to the stated criteria of the 2026 EVT recommendations and shows their class and level. Time is from symptom onset as worded; NIHSS ≥6 anterior, ≥10 or 6–9 basilar; ASPECTS for anterior and pc-ASPECTS for basilar sites. No match is not a contraindication, and newer evidence (for example ORIENTAL-MeVO for medium-vessel occlusion) postdates the guideline. Not an eligibility decision.",
         "reviewedAt": "2026-12-10",
-        "reviewScope": "Criteria and class/level checked against the stored 2026 recommendation text (ais-2026-114 to -123).",
+        "reviewScope": "Criteria and class/level checked against the stored 2026 recommendation text.",
         "verificationUrl": "https://doi.org/10.1161/STR.0000000000000513"
       },
       {
@@ -430,10 +430,10 @@
         "sourceUrl": "https://packageinserts.bms.com/pi/pi_eliquis.pdf",
         "sourceLabel": "U.S. labels: Eliquis 08/2026, Xarelto 03/2026, Pradaxa 06/2025, Savaysa 10/2023",
         "url": "https://packageinserts.bms.com/pi/pi_eliquis.pdf",
-        "population": "Nonvalvular AF stroke-prevention dose tables only (not VTE, pediatric or perioperative dosing). Enter Cockcroft–Gault CrCl from the Renal calculation tool and serum creatinine. Interaction field: apixaban — combined P-gp and strong CYP3A4 inhibitor; dabigatran — dronedarone or systemic ketoconazole (CrCl 30–50), or any P-gp inhibitor (CrCl <30); ignored for rivaroxaban and edoxaban, whose interaction sections still apply. Confirm with the full label and a pharmacist.",
-        "limits": "Nonvalvular AF stroke-prevention dose tables only (not VTE, pediatric or perioperative dosing). Enter Cockcroft–Gault CrCl from the Renal calculation tool and serum creatinine. Interaction field: apixaban — combined P-gp and strong CYP3A4 inhibitor; dabigatran — dronedarone or systemic ketoconazole (CrCl 30–50), or any P-gp inhibitor (CrCl <30); ignored for rivaroxaban and edoxaban, whose interaction sections still apply. Confirm with the full label and a pharmacist.",
+        "population": "Nonvalvular AF stroke-prevention dose tables only (not VTE, pediatric or perioperative dosing). Enter the Encounter's Cockcroft–Gault CrCl (actual weight, not adjusted) and serum creatinine. Interaction field: apixaban — combined P-gp and strong CYP3A4 inhibitor, e.g. itraconazole, ketoconazole or ritonavir (not clarithromycin: no dose change); dabigatran — dronedarone or systemic ketoconazole (CrCl 30–50), or any P-gp inhibitor (CrCl <30); rivaroxaban — not applied to the dose: avoid with combined P-gp and strong CYP3A4 inhibitors; edoxaban — no AF dose change. Not checked: enzyme inducers (avoid rifampin with all four; avoid carbamazepine, phenytoin and St. John's wort with apixaban, dabigatran and rivaroxaban) and liver disease (avoid all four in Child-Pugh C; in Child-Pugh B avoid rivaroxaban and, per its U.S. label, edoxaban). Confirm with the full label and a pharmacist.",
+        "limits": "Nonvalvular AF stroke-prevention dose tables only (not VTE, pediatric or perioperative dosing). Enter the Encounter's Cockcroft–Gault CrCl (actual weight, not adjusted) and serum creatinine. Interaction field: apixaban — combined P-gp and strong CYP3A4 inhibitor, e.g. itraconazole, ketoconazole or ritonavir (not clarithromycin: no dose change); dabigatran — dronedarone or systemic ketoconazole (CrCl 30–50), or any P-gp inhibitor (CrCl <30); rivaroxaban — not applied to the dose: avoid with combined P-gp and strong CYP3A4 inhibitors; edoxaban — no AF dose change. Not checked: enzyme inducers (avoid rifampin with all four; avoid carbamazepine, phenytoin and St. John's wort with apixaban, dabigatran and rivaroxaban) and liver disease (avoid all four in Child-Pugh C; in Child-Pugh B avoid rivaroxaban and, per its U.S. label, edoxaban). Confirm with the full label and a pharmacist.",
         "reviewedAt": "2026-12-10",
-        "reviewScope": "AF dose tables checked against the current U.S. labels (Eliquis 2.1/2.6, Xarelto Table 1/8.6, Pradaxa 2/7, Savaysa 1.1/2.1/8.6); not a complete label review.",
+        "reviewScope": "AF dose tables checked against the current U.S. labels (Eliquis 2.1/2.6, Xarelto Table 1/8.6, Pradaxa 2/7, Savaysa 1.1/2.1/8.6); not a complete label review. Interaction, inducer, liver and weight notes: 2023 ACC/AHA/ACCP/HRS AF guideline, Table 13; clarithromycin with apixaban: Garonzik et al., Am J Cardiovasc Drugs 2019.",
         "verificationUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e77d3400-56ad-11e3-949a-0800200c9a66"
       },
       {
@@ -444,10 +444,10 @@
         "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/26330447/",
         "sourceLabel": "von Kummer et al., Stroke 2015;46:2981–6",
         "url": "https://pubmed.ncbi.nlm.nih.gov/26330447/",
-        "population": "Classifies a hemorrhage seen after ischemic stroke and reperfusion therapy (ECASS HI1–PH2 equivalents shown) and whether it is symptomatic: NIHSS worse by ≥4 points from the last score before deterioration, or by ≥2 in one category, or leading to intubation, hemicraniectomy, ventricular drain or another major intervention, with no other explanation. Also notes the SITS-MOST sICH definition (PH2 with NIHSS worse by ≥4 within 24 h; Wahlgren et al., Lancet 2007). Trial and registry definitions differ; state which one you use.",
-        "limits": "Classifies a hemorrhage seen after ischemic stroke and reperfusion therapy (ECASS HI1–PH2 equivalents shown) and whether it is symptomatic: NIHSS worse by ≥4 points from the last score before deterioration, or by ≥2 in one category, or leading to intubation, hemicraniectomy, ventricular drain or another major intervention, with no other explanation. Also notes the SITS-MOST sICH definition (PH2 with NIHSS worse by ≥4 within 24 h; Wahlgren et al., Lancet 2007). Trial and registry definitions differ; state which one you use.",
+        "population": "Classifies a hemorrhage seen after ischemic stroke and reperfusion therapy (ECASS HI1–PH2 equivalents shown) and whether it is symptomatic: NIHSS worse by ≥4 points from the last score before deterioration, or by ≥2 in one category, or leading to intubation, hemicraniectomy, ventricular drain or another major intervention, with no other explanation. Also notes the SITS-MOST sICH definition (local or remote PH2 on the 22–36 h scan, or earlier if clinically indicated, with NIHSS worse by ≥4 from baseline or the lowest score to 24 h, or death; Wahlgren et al., Lancet 2007). Trial and registry definitions differ; state which one you use.",
+        "limits": "Classifies a hemorrhage seen after ischemic stroke and reperfusion therapy (ECASS HI1–PH2 equivalents shown) and whether it is symptomatic: NIHSS worse by ≥4 points from the last score before deterioration, or by ≥2 in one category, or leading to intubation, hemicraniectomy, ventricular drain or another major intervention, with no other explanation. Also notes the SITS-MOST sICH definition (local or remote PH2 on the 22–36 h scan, or earlier if clinically indicated, with NIHSS worse by ≥4 from baseline or the lowest score to 24 h, or death; Wahlgren et al., Lancet 2007). Trial and registry definitions differ; state which one you use.",
         "reviewedAt": "2026-12-12",
-        "reviewScope": "Classes and symptomatic definition checked against published reproductions of the 2015 table (PMC and trial protocols citing it); SITS-MOST definition from the PubMed abstract.",
+        "reviewScope": "Classes and symptomatic definition checked against published reproductions of the 2015 table (PMC and trial protocols citing it); SITS-MOST definition from two SITS registry papers (PMC2990864, PMC4663413).",
         "verificationUrl": "https://doi.org/10.1161/STROKEAHA.115.010049"
       }
     ],
@@ -459,7 +459,7 @@
         "dose": "0.25 mg/kg, max 25 mg",
         "population": "Adults with acute ischemic stroke who meet the complete IV thrombolysis eligibility criteria; the standard-window recommendation applies within 4.5 hours of onset or last known well.",
         "limits": "Weight and complete eligibility/contraindication review are required. Dose arithmetic does not establish treatment eligibility. Extended-window and trial populations require their own criteria.",
-        "sourceLabel": "AHA/ASA 2026 AIS guideline, recommendation 98",
+        "sourceLabel": "AHA/ASA 2026 AIS guideline, Table 20, recommendation 1",
         "sourceUrl": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513",
         "sourceFile": "src/guidelines/ais-2026.json",
         "sourceRecommendationId": "ais-2026-98",
@@ -497,17 +497,15 @@
       {
         "id": "prognostic-score-limits",
         "severity": "critical",
-        "text": "Historical scores describe severity and cohort outcomes, not individual recovery ceilings. In critically ill adults with ischemic stroke, admission NIHSS or ASTRAL alone is not reliable for poor-outcome counseling. The ICH Score can provide a general framework for communication, but no score should be the sole basis for an individual prognosis or for withholding reperfusion, decompression or life-sustaining treatment.",
+        "text": "Historical scores describe severity and cohort outcomes, not individual recovery ceilings. In critically ill adults with ischemic stroke, admission NIHSS or ASTRAL alone is not reliable for poor-outcome counseling. After ICH, it is reasonable to look beyond baseline severity when judging prognosis (AHA/ASA 2026, COR 2a). No score should be the sole basis for an individual prognosis or for withholding reperfusion, decompression or life-sustaining treatment.",
         "population": "Interpret each score in its original population and outcome horizon. Historical cohort outcomes are not an individual prognosis.",
         "limits": "Do not combine score definitions or outcome models. Preserve missing-input states and model-specific uncertainty.",
-        "sourceLabel": "AHA/ASA 2022 ICH guideline",
-        "sourceUrl": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000407",
-        "sourceFile": "src/guidelines/ich-2022.json",
+        "sourceLabel": "AHA/ASA 2026 ICH guideline",
+        "sourceUrl": "https://doi.org/10.1161/STR.0000000000000541",
         "sources": [
           {
-            "label": "AHA/ASA 2022 ICH guideline",
-            "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000407",
-            "file": "src/guidelines/ich-2022.json"
+            "label": "AHA/ASA 2026 ICH guideline",
+            "url": "https://doi.org/10.1161/STR.0000000000000541"
           },
           {
             "label": "NCS 2026 AIS neuroprognostication, recommendations 12 and 20",
@@ -516,8 +514,8 @@
           }
         ],
         "reviewedAt": "2026-09-30",
-        "reviewScope": "Recorded review covers the cited ICH and AIS guidance, not validation of every prognostic model. The AIS source retains an unresolved body/table evidence-grade discrepancy for ASTRAL.",
-        "maintenanceNote": "Safety paragraph retained verbatim from education without a new clinical review."
+        "reviewScope": "ICH guidance: AHA/ASA 2026 abstract and two AHA slide sets read December 25, 2026; full text not read. The recorded review covers the cited AIS guidance, not validation of every prognostic model; that source retains an unresolved body/table evidence-grade discrepancy for ASTRAL.",
+        "maintenanceNote": "Safety paragraph retained from education without a new clinical review, except the ICH sentence and source: on December 25, 2026 they moved from the 2022 ICH guideline to the 2026 edition that replaced it (sections 6.1 and 6.2). No repository file holds the 2026 text, so the ICH source names none."
       }
     ],
     "guidelines": [

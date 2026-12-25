@@ -21,9 +21,8 @@
 // gate is correct to be hard; it was just being asked the question too early.
 // This waits for the deploy instead of weakening the gate.
 //
-// lighthouse.yml and live-smoke.yml each carry their own inline copy of this
-// polling logic. This is the shared implementation they can migrate to; it is
-// deliberately behaviour-compatible with both so that migration is mechanical.
+// ci.yml and live-smoke.yml run this script; lighthouse.yml still carries its
+// own inline copy of the polling logic.
 
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
@@ -39,8 +38,8 @@ const TIMEOUT_MS = Number(process.env.STROKE_LIVE_WAIT_TIMEOUT_MS || 600000);
 const POLL_MS = Number(process.env.STROKE_LIVE_WAIT_POLL_MS || 10000);
 const REVISION = process.env.GITHUB_SHA || 'local';
 
-// Mirrors the shell/node block in lighthouse.yml and live-smoke.yml: the fixed
-// shell plus every artifact the two data indexes advertise as publicly served.
+// Mirrors the shell/node block in lighthouse.yml: the fixed shell plus every
+// artifact the two data indexes advertise as publicly served.
 const BASE_ARTIFACTS = [
   'index.html',
   'tailwind.css',

@@ -83,10 +83,10 @@
     "consider": [
       "Is the deficit disabling regardless of the NIHSS total? If not (e.g., isolated sensory symptoms), IVT is not recommended (COR 3: No Benefit); use antithrombotics instead: DAPT is COR 1 for noncardioembolic minor stroke (NIHSS ≤3) within 24 h, and NIHSS 4–5 options carry lower grades (see the minor-stroke card).",
       "Do not wait for coagulation results unless an abnormality is suspected, or for MRI to count microbleeds (AHA 2026).",
-      "Minor stroke with a visible occlusion: TEMPO-2 found no benefit from tenecteplase and more deaths (5 vs 1%). A 2025 meta-analysis of 4 RCTs limited to minor stroke (NIHSS ≤5, mostly non-disabling; published after the AHA 2026 literature cutoff) also found no gain in mRS 0–1 with IVT (OR 0.85, 0.70–1.03) and higher odds of sICH and death; its authors call for trials in mildly disabling deficits.",
+      "Minor stroke with a visible occlusion: TEMPO-2 found no benefit from tenecteplase and more deaths (5 vs 1%). Two meta-analyses of minor stroke (NIHSS ≤5), both published after the AHA 2026 literature cutoff, agree. IVT vs no thrombolysis (2025; 4 RCTs, mostly non-disabling): mRS 0–1 OR 0.85 (95% CI 0.70–1.03), with higher odds of sICH and death. IVT vs DAPT (2026; network meta-analysis of 20 trials): mRS 0–1 OR 0.89 (95% CrI 0.75–1.04), sICH OR 5.48 (1.93–13.38), death OR 1.74 (1.08–2.68). For disabling deficits the 2025 estimate is imprecise (OR 0.84, 0.38–1.88), and AHA 2026 recommends IVT at any NIHSS (COR 1).",
       "Wake-up stroke, large core, basilar, MeVO and the late window have dedicated cards."
     ],
-    "caution": "Use the ischemic protocol for contraindications and dosing, including recent DOAC intake (IVT after DOAC intake within 48 h: observational cohorts only); this overview is not an eligibility checklist.",
+    "caution": "Use the ischemic protocol for contraindications and dosing; this overview is not an eligibility checklist. DOAC intake within 48 h is a relative contraindication to IVT in AHA 2026, and safety data are observational; the local rule in the Encounter checklist is stricter.",
     "sources": [
       {
         "title": "AHA/ASA 2026 acute ischemic stroke guideline — official summary",
@@ -111,12 +111,32 @@
         "type": "Observational study",
         "checkedAt": "2026-10-17",
         "access": "Primary abstract verified via PubMed (retrospective, off-label use; no eligibility inferred)."
+      },
+      {
+        "title": "Antiplatelet and thrombolytic therapies for acute minor ischemic stroke: network meta-analysis (JAMA Neurol 2026)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43111812/",
+        "year": 2026,
+        "type": "Meta-analysis",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read via PubMed 2026-12-25; full text not read. It does not report disabling deficits separately."
+      },
+      {
+        "title": "Acute reperfusion therapies in patients pretreated with oral anticoagulants (review reporting the 2026 AHA/ASA class for recent DOAC intake)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43168464/",
+        "year": 2026,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PubMed abstract read 2026-12-25: the 2026 guideline \"now classifies DOAC intake within 48 h as a relative contraindication\". The guideline's own contraindication table was not read."
       }
     ],
     "related": [
       {
         "label": "Ischemic stroke protocol",
         "href": "#/protocols/ischemic"
+      },
+      {
+        "label": "TNK / alteplase dose",
+        "href": "#/encounter/tnk"
       },
       {
         "label": "NIHSS",
@@ -155,9 +175,44 @@
       "RACECAT",
       "triage",
       "transfer",
-      "door to needle"
+      "door to needle",
+      "FAST-ED",
+      "LAMS",
+      "nitroglycerin"
     ],
-    "summary": "Activate the stroke team for any acute focal deficit — EVT can be offered up to 24 h from last known well. Check glucose, and do not wait for creatinine before CTA/CTP. EMS should use a validated scale, pre-notify, and go to the closest appropriate stroke-capable hospital rather than a non-stroke hospital (AHA 2026, COR 1). For suspected LVO, direct transport to a thrombectomy-capable center can be beneficial where one is locally accessible (2a) and may be reasonable where local systems are not well coordinated (2b); bypassing a proficient local stroke center for a distant (45–60 min) one does not improve outcome (COR 3: No Benefit). RACE (face 0–2, arm 0–2, leg 0–2, gaze 0–1, aphasia or agnosia 0–2) ≥5 detected LVO with 85% sensitivity and 68% specificity in its 2013 validation, but 75% and 76% pooled across EMS studies (2026 meta-analysis). In nonurban Catalonia, bypassing the local stroke center for a thrombectomy center did not improve outcome (RACECAT, cOR 1.03): fewer received IVT (47.5 vs 60.4%) and more had EVT (48.8 vs 39.4%).",
+    "summary": "Activate the stroke team for any acute focal deficit (EVT can be offered up to 24 h from last known well), check glucose, and do not wait for creatinine before CTA/CTP. RACE ≥5 detected LVO with 85% sensitivity and 68% specificity in its 2013 validation, but 75% and 76% pooled across EMS studies (2026 meta-analysis); FAST-ED ≥4: 71% and 75%. In nonurban Catalonia, bypassing the local stroke center for a thrombectomy center did not improve outcome (RACECAT, cOR 1.03): fewer received IVT (47.5 vs 60.4%) and more had EVT (48.8 vs 39.4%).",
+    "atAGlance": [
+      {
+        "situation": "EMS, any suspected stroke",
+        "action": "Use a validated scale, pre-notify, and go to the closest appropriate stroke-capable hospital, not a non-stroke hospital",
+        "grade": "AHA 2026 · COR 1 · ais-2026-9, -10, -15"
+      },
+      {
+        "situation": "Suspected LVO, thrombectomy center locally accessible",
+        "action": "Direct transport to the local thrombectomy center can be beneficial",
+        "grade": "AHA 2026 · COR 2a · ais-2026-16"
+      },
+      {
+        "situation": "Suspected LVO, well-coordinated system, local stroke center proficient in IVT and secondary transfer",
+        "action": "Do not bypass the local center for a distant thrombectomy center (e.g., 45–60 min away): 3-month outcome is no better",
+        "grade": "AHA 2026 · COR 3: No Benefit · ais-2026-18"
+      },
+      {
+        "situation": "Suspected LVO, no well-coordinated system and no local hospital proficient in IVT and secondary transfer",
+        "action": "Direct transport to the closest thrombectomy center may be reasonable if it does not disqualify the patient from IVT",
+        "grade": "AHA 2026 · COR 2b · ais-2026-17"
+      },
+      {
+        "situation": "Treatment in the ambulance",
+        "action": "Do not start transdermal nitroglycerin",
+        "grade": "AHA 2026 · COR 3: Harm · ais-2026-12"
+      },
+      {
+        "situation": "Mobile stroke unit available, thrombolytic-eligible patient",
+        "action": "Use it over conventional EMS: faster treatment and better outcome",
+        "grade": "AHA 2026 · COR 1, LOE A · ais-2026-20"
+      }
+    ],
     "recommendations": [
       {
         "text": "For patients with suspected stroke transported by ambulance, use of a brief validated stroke assessment tool by prefacility personnel is recommended to improve early stroke identification, including detection of large vessel occlusion.",
@@ -177,7 +232,7 @@
     "consider": [
       "Aim to image as fast as possible (for example within 25 minutes).",
       "Children: suspect stroke with any sudden focal deficit, including a first seizure.",
-      "Where available, mobile stroke units are recommended over conventional EMS for thrombolytic-eligible patients: faster treatment and better outcome (COR 1, LOE A). On one Melbourne MSU (MSU-TELEMED, n=275, randomized by day; published after the AHA 2026 literature cutoff, not graded), a telemedicine neurologist versus an onboard neurologist had similar safety events (13 vs 12%) and a longer scene-to-decision time (median 19 vs 13 min; adjusted difference 4 min); the prespecified composite of safety, decision time and neurologist time favored telemedicine (win odds 3.5).",
+      "Mobile stroke unit, telemedicine vs onboard neurologist (MSU-TELEMED, one Melbourne unit, n=275, randomized by day; after the AHA 2026 literature cutoff, not graded): similar safety events (13 vs 12%) and a longer scene-to-decision time (median 19 vs 13 min; adjusted difference 4 min); the prespecified composite of both plus neurologist time favored telemedicine (win odds 3.5).",
       "A seizure, hypoglycemia or apparent mimic can coexist with stroke; keep the stroke pathway open until a clinician has reassessed."
     ],
     "caution": "Prehospital scales triage; they neither exclude LVO nor decide treatment.",
@@ -203,14 +258,26 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/42333681/",
         "year": 2026,
         "type": "Meta-analysis",
-        "checkedAt": "2026-10-21",
-        "access": "Primary abstract verified via PubMed (43 studies, October 2016–July 2024; RACE ≥5 pooled)."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract verified via PubMed (43 studies, October 2016–July 2024; RACE ≥5 and FAST-ED ≥4 pooled), re-read 2026-12-25."
       }
     ],
     "related": [
       {
         "label": "NIHSS",
         "href": "#/encounter/nihss"
+      },
+      {
+        "label": "RACE scale",
+        "href": "#/tools/race"
+      },
+      {
+        "label": "Los Angeles Motor Scale (LAMS)",
+        "href": "#/tools/lams"
+      },
+      {
+        "label": "FAST-ED",
+        "href": "#/tools/fast-ed"
       },
       {
         "label": "Stroke mimics",
@@ -348,6 +415,7 @@
     ],
     "keywords": [
       "sICH",
+      "bleeding after thrombolysis",
       "hemorrhagic transformation",
       "post-lytic",
       "cryoprecipitate",
@@ -399,7 +467,7 @@
     "consider": [
       "Take cryoprecipitate, antifibrinolytic and angioedema drug doses from the protected protocol; this card adds no doses.",
       "Angioedema: protect the airway early, hold ACE inhibitors and follow the angioedema protocol.",
-      "Involve neurosurgery and hematology early; manage BP, glucose and temperature as for ICH."
+      "Involve neurosurgery and hematology early. Manage BP, glucose and temperature as for ICH; the targets on the ICH card were set for spontaneous ICH, not for bleeding after thrombolysis."
     ],
     "caution": "No randomized evidence supports a specific sICH reversal regimen.",
     "sources": [
@@ -418,6 +486,14 @@
         "type": "Randomized trial",
         "checkedAt": "2026-10-03",
         "access": "Primary abstract verified via PubMed."
+      },
+      {
+        "title": "The Heidelberg Bleeding Classification: Classification of Bleeding Events After Ischemic Stroke and Reperfusion Therapy",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26330447/",
+        "year": 2015,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PubMed bibliographic record only (no abstract); criteria checked against an open-access paper that applies them."
       }
     ],
     "related": [
@@ -432,6 +508,14 @@
       {
         "label": "Reversal",
         "href": "#/evidence/antithrombotic-reversal"
+      },
+      {
+        "label": "ICH first-hour targets",
+        "href": "#/evidence/ich-management"
+      },
+      {
+        "label": "Heidelberg bleeding classification (sICH)",
+        "href": "#/tools/heidelberg-bleeding"
       }
     ]
   },
@@ -459,6 +543,38 @@
       "PRACTISE"
     ],
     "summary": "Perfusion maps estimate hypoperfused tissue (Tmax >6 s) and core (markedly reduced relative CBF; below about 31% of the contralateral side best matched DWI in the derivation study), but within 4.5 h IVT must not wait for them (AHA 2026, COR 1). DEFUSE 3 target mismatch at 6–16 h: core <70 mL, hypoperfused-to-core ratio ≥1.8 and mismatch volume ≥15 mL. DAWN used clinical–core mismatch instead: core <21 mL at age ≥80 with NIHSS ≥10; <31 mL under 80 with NIHSS ≥10; <51 mL under 80 with NIHSS ≥20. In MR CLEAN-LATE, patients who did not meet DAWN or DEFUSE 3 criteria but had collateral flow on CTA still benefited from EVT at 6–24 h (cOR 1.67; sICH 7 vs 2%).",
+    "atAGlance": [
+      {
+        "situation": "IVT within 4.5 h",
+        "action": "Do not wait for CTA, MRA or perfusion imaging",
+        "grade": "AHA 2026 · COR 1 · ais-2026-85"
+      },
+      {
+        "situation": "EVT at 6–24 h",
+        "action": "Can be selected on NCCT ASPECTS; perfusion is adjunctive if immediately available",
+        "grade": "AHA 2026 · COR 1 · ais-2026-115, -116; perfusion COR 2a · ais-2026-55"
+      },
+      {
+        "situation": "Wake-up or unknown onset, 4.5–24 h",
+        "action": "Automated CTP or MR DWI–PWI can help select for IVT (this grades the imaging, not IVT)",
+        "grade": "AHA 2026 · COR 2a · ais-2026-53"
+      },
+      {
+        "situation": "DEFUSE 3, 6–16 h",
+        "action": "Core <70 mL, ratio ≥1.8 and mismatch volume ≥15 mL",
+        "grade": "Trial criteria"
+      },
+      {
+        "situation": "DAWN, 6–24 h, age ≥80",
+        "action": "NIHSS ≥10 with core <21 mL",
+        "grade": "Trial criteria"
+      },
+      {
+        "situation": "DAWN, 6–24 h, age <80",
+        "action": "NIHSS ≥10 with core <31 mL, or NIHSS ≥20 with core <51 mL",
+        "grade": "Trial criteria"
+      }
+    ],
     "recommendations": [
       {
         "text": "In adult AIS patients eligible for IVT within 4.5 hours of symptom onset, treatment is recommended to be initiated as quickly as possible while ensuring safe administration, avoiding potential delays from additional multimodal neuroimaging (CTA/MRA, CT/MR perfusion).",
@@ -544,7 +660,7 @@
       "vascular imaging",
       "rapid follow-up"
     ],
-    "summary": "Treat TIA as a stroke warning: MRI with DWI ideally within 24 h (about 40% show infarction, which makes it a stroke), head-and-neck vessel imaging in the ED regardless of ABCD², and ECG, telemetry and troponin for all. Admit presumed symptomatic >50% extracranial or intracranial stenosis. Noncardioembolic high-risk TIA (ABCD² ≥4) or minor stroke (NIHSS ≤3) within 24 h, without IVT: aspirin plus clopidogrel with a loading dose for 21 days, then one agent (AHA 2026, COR 1). Discharge only with the workup arranged and TIA-clinic review, preferably within 48 h.",
+    "summary": "Treat TIA as a stroke warning: MRI with DWI ideally within 24 h (about 40% show infarction, which makes it a stroke), head-and-neck vessel imaging in the ED regardless of ABCD², and ECG, telemetry and troponin for all. Admit presumed symptomatic >50% extracranial or intracranial stenosis. Noncardioembolic high-risk TIA (ABCD² ≥4) or minor stroke (NIHSS ≤3) within 24 h, without IVT: aspirin plus clopidogrel with a loading dose for 21 days, then one agent (AHA 2026, COR 1). Noncardioembolic TIA with ABCD² <4 and no symptomatic stenosis: aspirin or clopidogrel alone, started within 12–24 h (AHA 2023). Discharge only with the workup arranged and TIA-clinic review, preferably within 48 h (AHA 2023); ESO 2021 recommends specialist review within 24 h of onset.",
     "recommendations": [
       {
         "text": "Multimodal brain MRI is the preferred method to evaluate for acute ischemic infarct and ideally should be obtained within 24 hours of symptom onset. In cases where MRI with DWI can be obtained without delay, NCCT can be safely avoided in a stable patient with completely resolved symptoms.",
@@ -594,6 +710,10 @@
         "href": "#/tools/abcd2"
       },
       {
+        "label": "Canadian TIA Score",
+        "href": "#/tools/canadian-tia"
+      },
+      {
         "label": "Carotid revascularization timing",
         "href": "#/evidence/carotid"
       },
@@ -621,64 +741,120 @@
       "anticoagulation reversal",
       "blood pressure",
       "neurocritical care",
-      "DNAR"
+      "DNAR",
+      "Code ICH",
+      "care bundle",
+      "ICH BP",
+      "ICH glucose",
+      "ICH BP target",
+      "BP target ICH"
     ],
-    "summary": "Run the care bundle in the first hours (INTERACT3: better 6-month mRS, cOR 0.86): SBP <140 started early and reached within 1 h (stop lowering at 130); glucose 6.1–7.8 mmol/L (≈110–140 mg/dL; 7.8–10.0 mmol/L ≈140–180 mg/dL with diabetes); temperature ≤37.5 °C; INR <1.5 after warfarin. Do not acutely lower SBP below 130 in mild-to-moderate ICH presenting with SBP >150 (AHA 2022, harm; ATACH-2 at 110–139 gave no benefit and more renal adverse events, 9.0 vs 4.0%). Reverse anticoagulation immediately (see the reversal card). Severity scores frame discussion but must not alone limit care; defer new DNAR orders until at least the second full day.",
+    "summary": "Spontaneous ICH with SBP 140–220: start treatment as soon as possible, ideally within 6 h of onset, and reach 130–140 within 30–60 min of starting (AHA/ASA ICH 2026, COR 1). Stop lowering at 130: ATACH-2, which aimed for 110–139, found no functional benefit and more renal adverse events (9.0 vs 4.0%). Take more than 1 h if SBP is >220, onset was >6 h ago, the hematoma is >30 mL or the patient has chronic kidney disease (AHA/ASA ICH 2026 algorithm). On an anticoagulant: stop it and reverse it at once (COR 1; see the reversal card). Treat BP as one part of a bundle with glucose control, fever treatment and warfarin reversal (COR 1 within 6 h of onset; INTERACT3: better 6-month mRS, cOR 0.86). Do not limit care on a severity score alone; unless limits were documented before, defer new DNAR orders and withdrawal of support for at least 48 h (2a).",
     "atAGlance": [
       {
-        "situation": "SBP 150–220 (mild to moderate ICH)",
-        "action": "Target 140, keeping 130–150",
-        "grade": "AHA 2022 · COR 2b · ich-2022-23"
+        "situation": "SBP 140–220",
+        "action": "130–140 within 30–60 min of starting treatment; start as soon as possible, ideally within 6 h of onset",
+        "grade": "AHA/ASA ICH 2026 · COR 1 (≥30 mL, NIHSS ≥20 or surgery: same target, 2a)"
       },
       {
-        "situation": "BP timing",
-        "action": "Start within 2 h of onset; reach the target within 1 h",
-        "grade": "AHA 2022 · COR 2a · ich-2022-22"
+        "situation": "SBP >220 (mild to moderate ICH)",
+        "action": "Titrate to 130–140 more slowly, or keep the first drop under 30% (to about 160–180)",
+        "grade": "AHA/ASA ICH 2026 · COR 2a"
+      },
+      {
+        "situation": "Reasons to lower more slowly: SBP >220, onset >6 h ago, volume >30 mL or chronic kidney disease",
+        "action": "Any one: take more than 1 h to reach 130–140. None: less than 1 h",
+        "grade": "AHA/ASA ICH 2026 · Figure 2"
       },
       {
         "situation": "BP floor",
-        "action": "Avoid acute lowering below SBP 130",
-        "grade": "AHA 2022 · COR 3: Harm · ich-2022-25"
+        "action": "Stop BP drugs if SBP falls below 130",
+        "grade": "AHA/ACC 2025 · COR 2a; COR 3: Harm if the first SBP was >220"
       },
       {
-        "situation": "Care bundle (INTERACT3)",
-        "action": "Glucose about 110–140 mg/dL (140–180 with diabetes); temperature ≤37.5 °C; INR below 1.5 after warfarin",
-        "grade": "ESO/EANS 2025 · Weak"
+        "situation": "On an anticoagulant",
+        "action": "Stop it and start reversal within 60 min of arrival; on warfarin, INR below 1.5 within 1 h (ESO/EANS: below 1.3)",
+        "grade": "AHA/ASA ICH 2026 · COR 1 (60 min goal 2a)"
+      },
+      {
+        "situation": "Neurosurgery call and Code ICH goals, from ED arrival",
+        "action": "Imaging within 25 min; neurosurgical consultation, first BP drug and reversal within 60 min; SBP 130–140 within 30 min of the first drug",
+        "grade": "AHA/ASA ICH 2026 · COR 2a"
+      },
+      {
+        "situation": "Glucose and temperature",
+        "action": "Glucose about 110–140 mg/dL (140–180 with diabetes), avoiding hypoglycemia; temperature below 37.5 °C",
+        "grade": "AHA/ASA ICH 2026 · COR 1 as a bundle; glucose targets from INTERACT3"
       },
       {
         "situation": "Limits on care",
-        "action": "No new DNAR or withdrawal until at least the second full day",
-        "grade": "AHA 2022 · COR 2a · ich-2022-95"
+        "action": "No new DNAR order or withdrawal of support for at least 48 h, unless limits were already documented",
+        "grade": "AHA/ASA ICH 2026 · COR 2a"
       }
     ],
     "recommendations": [
       {
-        "text": "Initiating acute BP treatment within 2 hours of ICH onset and reaching the target within 1 hour can be beneficial to reduce hemorrhage expansion risk and improve functional outcome.",
-        "cor": "2a",
-        "loe": "C-LD",
-        "source": "AHA/ASA ICH 2022 · ich-2022-22 · p. 16",
-        "id": "ich-2022-22"
+        "text": "Spontaneous ICH with SBP 140–220 mmHg: bring SBP to 130–140 mmHg within 30–60 minutes of starting treatment, to lower the risks of hematoma expansion, death and disability. The potential for benefit is greatest with NIHSS <20, volume <30 mL and treatment started as soon as possible, ideally within 6 hours of onset.",
+        "cor": "1",
+        "loe": "A",
+        "source": "AHA/ASA ICH 2026 · §4.1 · AHA slide set",
+        "id": "ich-2026-4.1-sbp-140-220"
       },
       {
-        "text": "For patients with mild to moderate spontaneous ICH presenting with SBP 150-220 mm Hg, acutely lowering SBP to a target of 140 mm Hg (maintaining 130-150 mm Hg range) is safe and may be reasonable for improving functional outcomes.",
-        "cor": "2b",
-        "loe": "B-R",
-        "source": "AHA/ASA ICH 2022 · ich-2022-23 · p. 17",
-        "id": "ich-2022-23"
-      },
-      {
-        "text": "Acute lowering of SBP to <130 mm Hg is potentially harmful in patients with mild to moderate spontaneous ICH presenting with SBP >150 mm Hg.",
-        "cor": "3: Harm",
-        "loe": "B-R",
-        "source": "AHA/ASA ICH 2022 · ich-2022-25 · p. 17",
-        "id": "ich-2022-25"
-      },
-      {
-        "text": "For patients with spontaneous ICH who lack preexisting documented wishes to limit life-sustaining therapy, aggressive care with postponement of new DNAR orders or withdrawal of support until at least the second full day of inpatient stay is reasonable to decrease mortality and improve functional outcome.",
+        "text": "Mild to moderate ICH with SBP >220 mmHg: reaching 130–140 mmHg more slowly, or limiting the first reduction to <30% (about 160–180 mmHg), can help avoid harm to the kidneys from a very rapid fall.",
         "cor": "2a",
         "loe": "B-NR",
-        "source": "AHA/ASA ICH 2022 · ich-2022-95 · p. 45",
-        "id": "ich-2022-95"
+        "source": "AHA/ASA ICH 2026 · §4.1 · AHA slide set",
+        "id": "ich-2026-4.1-sbp-over-220"
+      },
+      {
+        "text": "Large hematoma (≥30 mL), severe deficit (NIHSS ≥20) or need for surgery, with SBP 140–220 mmHg: the same target of 130–140 mmHg can be reasonable.",
+        "cor": "2a",
+        "loe": "C-LD",
+        "source": "AHA/ASA ICH 2026 · §4.1 · AHA slide set",
+        "id": "ich-2026-4.1-large-severe-surgical"
+      },
+      {
+        "text": "ICH with elevated BP: careful titration that keeps SBP steady for several days can improve outcomes.",
+        "cor": "2a",
+        "loe": "B-NR",
+        "source": "AHA/ASA ICH 2026 · §4.1 · AHA slide set",
+        "id": "ich-2026-4.1-smooth-sustained"
+      },
+      {
+        "text": "ICH presenting within 6 hours of onset: bundled care is recommended to improve function. It combines early intensive SBP lowering, strict glucose control, treatment of fever and warfarin reversal within 1 hour of ED arrival.",
+        "cor": "1",
+        "loe": "B-R",
+        "source": "AHA/ASA ICH 2026 · §2.2 · AHA slide set",
+        "id": "ich-2026-2.2-bundle"
+      },
+      {
+        "text": "A standardized Code ICH protocol with time goals can reduce treatment delays: imaging ≤25 minutes, first BP drug ≤60 minutes, anticoagulant reversal ≤60 minutes and neurosurgical consultation ≤60 minutes from ED arrival; SBP 130–140 mmHg ≤30 minutes after treatment starts.",
+        "cor": "2a",
+        "loe": "C-EO",
+        "source": "AHA/ASA ICH 2026 · §2.2 · AHA slide set",
+        "id": "ich-2026-2.2-code-ich"
+      },
+      {
+        "text": "ICH on an anticoagulant: stop it immediately and reverse it as soon as possible after diagnosis, matched to the drug and the remaining anticoagulation, to improve survival.",
+        "cor": "1",
+        "loe": "C-LD",
+        "source": "AHA/ASA ICH 2026 · §4.2.1 · AHA slide set",
+        "id": "ich-2026-4.2.1-stop-and-reverse"
+      },
+      {
+        "text": "When reversal is indicated, starting it within 60 minutes of ED arrival is reasonable.",
+        "cor": "2a",
+        "loe": "C-LD",
+        "source": "AHA/ASA ICH 2026 · §4.2.1 · AHA slide set",
+        "id": "ich-2026-4.2.1-reversal-60-min"
+      },
+      {
+        "text": "After ICH without documented limits on life-sustaining treatment, full initial treatment, with new DNAR orders or withdrawal postponed for at least 48 h, is reasonable to lower mortality and improve function.",
+        "cor": "2a",
+        "loe": "B-NR",
+        "source": "AHA/ASA ICH 2026 · §6.2 · AHA slide set",
+        "id": "ich-2026-6.2-postpone-48h"
       },
       {
         "text": "In adults with spontaneous ICH, not requiring intensive care treatment, we recommend admission to an organised stroke unit to reduce the risk of death or dependence.",
@@ -724,20 +900,28 @@
       }
     ],
     "consider": [
-      "Repeat CT within 24 h, sooner if the GCS falls, for expansion, hydrocephalus or swelling; early CTA can flag expansion risk. Vascular imaging (CTA ± venography) for lobar ICH <70 y, deep/posterior fossa ICH <45 y, or 45–70 y without hypertension (AHA 2022, COR 1).",
-      "Cerebellar ICH, hydrocephalus or a large hematoma: call neurosurgery now (see the ICH surgery card).",
-      "No prophylactic antiseizure drugs; continuous EEG for unexplained or fluctuating mental status.",
-      "Post-guideline pooled analyses (hypothesis-generating; AHA 2022 grades unchanged): in INTERACT1–4 (11,312 patients; INTERACT3 tested a care bundle), intensive SBP lowering (<140 within 1 h) reduced mRS 3–6 (OR 0.85); in its CT substudy (2,921) the effect declined with time from onset and crossed no effect at 3 h. Whether the effect differs by hematoma location is unsettled: an individual-patient pool of INTERACT1–4 and ATACH-2 (11,288; 81.5% deep, 10.1% lobar) found effect modification by location (interaction P=0.033), with clear benefit only in deep ICH (aOR 0.81, 0.74–0.89), whereas a study-level meta-analysis of ATACH-2, INTERACT2 and INTERACT3 (7,917 deep, 1,105 lobar) found no significant benefit in deep (OR 0.82, 0.57–1.18; I² 60%) or lobar ICH (OR 0.97, 0.76–1.24). Neither tested location-specific BP targets, and the AHA 2022 recommendations above do not differ by location."
+      "Repeat CT within 24 h of onset, and again with a low GCS or any neurological decline (AHA/ASA ICH 2026, 2a). CTA ± venography for a vascular cause in lobar ICH <70 y, deep or posterior fossa ICH <45 y, or 45–70 y without hypertension (AHA/ASA 2022, COR 1). Recent or ongoing anti-amyloid antibody treatment: MRI with GRE/SWI for ARIA (AHA/ASA ICH 2026, 2a).",
+      "Call neurosurgery now for cerebellar ICH, hydrocephalus, IVH or a supratentorial hematoma ≥20 mL; transfer if your hospital has no neurosurgery (see the ICH surgery card). Stabilize airway, breathing and circulation before transport (AHA/ASA ICH 2026, COR 1). Admit to a stroke unit (COR 1) or, if intensive care is needed, to neurocritical care (COR 1) within 3 h of arrival (2a).",
+      "Treat seizures (AHA/ASA ICH 2026, COR 1). No prophylaxis without seizures or a high-risk EEG (COR 3: No Benefit); it may be considered with a high-risk EEG or a medium to high risk on a standard seizure score (2b). Continuous EEG for unexplained abnormal or fluctuating mental status, or suspected seizures (2a).",
+      "Why early: in INTERACT1–4 pooled (11,312 patients, most from the INTERACT3 bundle trial), intensive lowering reduced mRS 3–6 (OR 0.85, 95% CI 0.78–0.91). In the CT substudy (2,921 patients), the effect on function and hematoma growth shrank as time from onset increased, to no effect at 3 h. Deep or lobar: the 2026 slides give no separate target by hematoma location. An individual-patient pool of five trials found a clear benefit only in deep ICH (aOR 0.81, 0.74–0.89; interaction P=0.033), but a smaller study-level meta-analysis found no significant benefit in deep or lobar ICH. Neither tested location-specific targets."
     ],
-    "caution": "Intensive targets are less certain with SBP >220 mmHg, hematomas >30 mL or planned evacuation; avoid SBP drops >70 mmHg or below 110 (ESO 2025 consensus). The AHA 2022 floor is 130 (target 140, range 130–150); the ESO limit of 110 is a wider safety boundary, not a lower target.",
+    "caution": "The 2026 statements are paraphrased from AHA slide sets, not the full guideline. The slides give 130 as the point to stop treatment but do not repeat the 2022 recommendation that called lowering below 130 harmful. ESO/EANS sets wider limits: avoid SBP drops >70 mmHg or below 110 (ESO 2025 consensus); 110 is a safety limit, not a target. The example ICH protocol on this site still shows the 2022 range (target 140, keeping 130–150). Points marked 2022 come from the edition replaced on December 17, 2026; we have not yet compared them with the 2026 full text.",
     "sources": [
       {
-        "title": "AHA/ASA 2022 spontaneous ICH guideline — official summary",
-        "url": "https://professional.heart.org/en/science-news/2022-guideline-for-the-management-of-patients-with-spontaneous-intracerebral-hemorrhage/top-things-to-know",
-        "year": 2022,
-        "type": "Guideline",
-        "checkedAt": "2026-10-01",
-        "access": "Official AHA summary page."
+        "title": "2026 AHA/ASA ICH guideline: Key Nursing Updates and Review (AHA nursing slide set)",
+        "url": "https://professional.heart.org/-/media/PHD-Files-2/Science-News/2/2026/2026-ICH-Nursing-Slide-Set-for-2026-ICH-Guideline.pptx",
+        "year": 2026,
+        "type": "Educational resource",
+        "checkedAt": "2026-12-25",
+        "access": "All slides and speaker notes read 2026-12-25, with guideline Figures 2 and 3. The recommendation tables give class and level; followed where the two slide sets differ."
+      },
+      {
+        "title": "2026 AHA/ASA ICH guideline: Guideline Essentials (AHA clinical slide set)",
+        "url": "https://professional.heart.org/-/media/PHD-Files-2/Science-News/2/2026/Guideline-Essentials-2026-Spontaneous-Intracerebral-Hemorrhage-Clinical-Slides.pptx",
+        "year": 2026,
+        "type": "Educational resource",
+        "checkedAt": "2026-12-25",
+        "access": "All slides and speaker notes read 2026-12-25. They give the class of each recommendation, not the level of evidence."
       },
       {
         "title": "European Stroke Organisation (ESO) and European Association of Neurosurgical Societies (EANS) guideline on stroke due to spontaneous intracerebral haemorrhage",
@@ -762,6 +946,10 @@
         "href": "#/evidence/ich-surgery"
       },
       {
+        "label": "ICH expansion and IVH",
+        "href": "#/evidence/ich-expansion-ivh"
+      },
+      {
         "label": "ICH volume",
         "href": "#/encounter/ich-volume"
       },
@@ -773,7 +961,7 @@
   },
   {
     "id": "ich-surgery",
-    "title": "ICH: when to revisit surgical options",
+    "title": "ICH: who gets surgery and when",
     "category": "Hemorrhage and neurocritical care",
     "settings": [
       "on-call",
@@ -787,30 +975,104 @@
       "lobar",
       "deep hemorrhage",
       "cerebellar",
-      "hydrocephalus"
+      "hydrocephalus",
+      "craniotomy",
+      "ICH transfer"
     ],
-    "summary": "Cerebellar ICH with deterioration, brainstem compression, hydrocephalus or volume ≥15 mL: immediate evacuation with or without EVD (AHA 2022, COR 1). Supratentorial ICH >20–30 mL with GCS 5–12: minimally invasive evacuation can reduce mortality (2a). ENRICH (lobar or anterior basal ganglia, 30–80 mL, within 24 h) improved 180-day utility-weighted mRS, mainly in lobar ICH; MIND (mostly deep, within 72 h) and SWITCH (decompression for severe deep ICH) were not conclusive. Large IVH with reduced consciousness: EVD (COR 1).",
+    "summary": "Call neurosurgery within 60 min of arrival, a Code ICH time goal (AHA/ASA ICH 2026, 2a for such a protocol); if your hospital has none, transfer patients with hydrocephalus (COR 1), IVH, infratentorial ICH or a supratentorial hematoma ≥20 mL (2a). Lobar ICH of 30–80 mL with a moderate to severe deficit, GCS 5–14, age <80 and baseline mRS 0–1: evacuate to improve function, by a minimally invasive approach within 24–48 h of onset or a stereotactically guided craniotomy within 24 h (both COR 1). Cerebellar ICH with deterioration, brainstem compression, hydrocephalus or volume ≥15 mL: urgent evacuation with or without EVD (COR 1); EVD alone may not be enough. Deep ICH >20–30 mL with GCS 5–14: whether minimally invasive evacuation improves function is uncertain (2b). ENRICH (lobar or anterior basal ganglia, 30–80 mL, within 24 h) improved 180-day utility-weighted mRS, mainly in lobar ICH; MIND (mostly deep, within 72 h) and SWITCH (decompression for severe deep ICH) were not conclusive.",
+    "atAGlance": [
+      {
+        "situation": "Any acute ICH",
+        "action": "Neurosurgical consultation within 60 min of ED arrival, a Code ICH time goal",
+        "grade": "AHA/ASA ICH 2026 · COR 2a (Code ICH protocol)"
+      },
+      {
+        "situation": "No neurosurgery on site",
+        "action": "Transfer for hydrocephalus, IVH, infratentorial ICH or a supratentorial hematoma ≥20 mL; stabilize first",
+        "grade": "AHA/ASA ICH 2026 · COR 1 for hydrocephalus, otherwise 2a"
+      },
+      {
+        "situation": "Lobar ICH 30–80 mL, moderate to severe deficit, GCS 5–14, age <80, baseline mRS 0–1",
+        "action": "Minimally invasive evacuation within 24–48 h of onset, or stereotactically guided craniotomy within 24 h",
+        "grade": "AHA/ASA ICH 2026 · COR 1"
+      },
+      {
+        "situation": "Cerebellar ICH with deterioration, brainstem compression, hydrocephalus or volume ≥15 mL",
+        "action": "Urgent evacuation with or without EVD",
+        "grade": "AHA/ASA ICH 2026 · COR 1"
+      },
+      {
+        "situation": "Large IVH with impaired consciousness",
+        "action": "EVD to lower mortality; functional benefit not established",
+        "grade": "AHA/ASA ICH 2026 · COR 1 (function 2b)"
+      },
+      {
+        "situation": "Deep ICH >20–30 mL, GCS 5–14",
+        "action": "Functional benefit of minimally invasive evacuation uncertain",
+        "grade": "AHA/ASA ICH 2026 · COR 2b"
+      },
+      {
+        "situation": "Deep ICH, stable 30–100 mL, age <75, GCS 8–13, NIHSS 10–30",
+        "action": "Decompression without evacuation within 72 h of onset might lower mortality",
+        "grade": "AHA/ASA ICH 2026 · COR 2b"
+      }
+    ],
     "recommendations": [
       {
-        "text": "For patients with cerebellar ICH who are deteriorating neurologically, have brainstem compression and/or hydrocephalus from ventricular obstruction, or have cerebellar ICH volume ≥15 mL, immediate surgical removal of the hemorrhage with or without EVD is recommended in preference to medical management alone to reduce mortality.",
+        "text": "Lobar ICH of 30–80 mL with a moderate to severe deficit, GCS 5–14, age <80 and baseline mRS 0–1: minimally invasive evacuation within 24–48 hours of onset is recommended over medical management alone to improve function.",
         "cor": "1",
-        "loe": "B-NR",
-        "source": "AHA/ASA ICH 2022 · ich-2022-89 · p. 42",
-        "id": "ich-2022-89"
+        "loe": "Not stated",
+        "source": "AHA/ASA ICH 2026 · §5.1.1, §5.1.3 · AHA slide set",
+        "id": "ich-2026-5.1.1-lobar-mis"
       },
       {
-        "text": "Minimally invasive hematoma evacuation (endoscopic or stereotactic aspiration, with or without thrombolytic use) can be useful to reduce mortality compared with medical management alone for patients with supratentorial ICH >20-30 mL and GCS 5-12.",
+        "text": "Lobar ICH of 30–80 mL with a moderate to severe deficit, GCS 5–14, age <80 and baseline mRS 0–1: craniotomy with stereotactic guidance within 24 hours of onset is recommended over medical management alone to improve function.",
+        "cor": "1",
+        "loe": "Not stated",
+        "source": "AHA/ASA ICH 2026 · §5.1.1, §5.1.3 · AHA slide set",
+        "id": "ich-2026-5.1.3-lobar-craniotomy"
+      },
+      {
+        "text": "Cerebellar ICH with neurological deterioration, brainstem compression, hydrocephalus from ventricular obstruction or volume ≥15 mL: urgent evacuation, with or without EVD, is recommended over medical management alone to lower mortality.",
+        "cor": "1",
+        "loe": "Not stated",
+        "source": "AHA/ASA ICH 2026 · §5.1.4 · AHA slide set",
+        "id": "ich-2026-5.1.4-cerebellar"
+      },
+      {
+        "text": "Clinical hydrocephalus: transfer to a center with neurosurgery for definitive treatment, such as EVD, to lower mortality.",
+        "cor": "1",
+        "loe": "B-NR",
+        "source": "AHA/ASA ICH 2026 · §4.3 · AHA slide set",
+        "id": "ich-2026-4.3-transfer-hydrocephalus"
+      },
+      {
+        "text": "Supratentorial hematoma ≥20 mL, IVH or infratentorial ICH: transfer to a center with neurosurgery can improve outcomes.",
         "cor": "2a",
-        "loe": "B-R",
-        "source": "AHA/ASA ICH 2022 · ich-2022-79 · p. 37",
-        "id": "ich-2022-79"
+        "loe": "B-NR",
+        "source": "AHA/ASA ICH 2026 · §4.3 · AHA slide set",
+        "id": "ich-2026-4.3-transfer-volume-ivh-infratentorial"
       },
       {
-        "text": "EVD is recommended over medical management alone for patients with spontaneous ICH, large IVH, and impaired level of consciousness to reduce mortality.",
+        "text": "Large IVH with impaired consciousness: EVD is recommended over medical management alone to lower mortality.",
         "cor": "1",
         "loe": "B-NR",
-        "source": "AHA/ASA ICH 2022 · ich-2022-82 · p. 39",
-        "id": "ich-2022-82"
+        "source": "AHA/ASA ICH 2026 · §5.1.2 · AHA slide set",
+        "id": "ich-2026-5.1.2-evd-large-ivh"
+      },
+      {
+        "text": "Deep ICH of >20–30 mL with GCS 5–14: whether minimally invasive evacuation improves function is uncertain.",
+        "cor": "2b",
+        "loe": "Not stated",
+        "source": "AHA/ASA ICH 2026 · §5.1.1, §5.1.3 · AHA slide set",
+        "id": "ich-2026-5.1.1-deep-mis"
+      },
+      {
+        "text": "Deep ICH with a stable volume of 30–100 mL, age <75, GCS 8–13 and NIHSS 10–30: decompression without hematoma removal within 72 hours of onset might be considered to lower mortality.",
+        "cor": "2b",
+        "loe": "Not stated",
+        "source": "AHA/ASA ICH 2026 · §5.2 · AHA slide set",
+        "id": "ich-2026-5.2-deep-decompression"
       },
       {
         "text": "In adults within 24 h after spontaneous supratentorial ICH onset, we suggest minimally invasive evacuation of the haematoma to reduce mortality and to improve functional outcome in adults with lobar ICH, whereas the effect in deep haematomas remains uncertain, so we encourage recruitment to ongoing randomised controlled trials.",
@@ -842,12 +1104,12 @@
       }
     ],
     "consider": [
-      "Location, volume, GCS, premorbid function and hours from onset decide which trial applies. Agree on realistic goals with the family before surgery.",
-      "Craniotomy is a lifesaving option for deteriorating supratentorial ICH (2b); decompressive craniectomy may be considered to reduce mortality in supratentorial ICH with coma, a large hematoma with significant midline shift, or refractory ICP (2b).",
-      "Cochrane 2025 (24 RCTs): minimally invasive evacuation may improve good function (RR 1.36, low certainty) and probably lowers mortality (RR 0.71, moderate certainty); most trials had high risk of bias.",
-      "ESO/EANS 2025 (GRADE-based) places craniotomy or minimally invasive surgery for supratentorial ICH, decompressive surgery for deep supratentorial ICH and evacuation of cerebellar ICH >15 mL among treatments with weaker supporting evidence; it made strong recommendations for only a few interventions. Individual recommendation strengths are in the full guideline."
+      "Location, volume, GCS, age, prior function and hours from onset decide which recommendation applies. Agree on realistic goals with the family before surgery.",
+      "Decompressive craniectomy (AHA/ASA ICH 2026, 2b): uncertain effect on function and 3-month mortality when added to craniotomy (stable 30–80 mL, GCS ≥5), and uncertain effect on function in coma, a large hematoma with significant midline shift, or refractory ICP. Craniotomy might still be considered as a lifesaving measure when supratentorial ICH deteriorates (AHA/ASA 2022, 2b).",
+      "Cochrane 2025 (24 RCTs): minimally invasive evacuation may improve good function (RR 1.36, low certainty; 10 RCTs) and probably lowers mortality (RR 0.71, moderate certainty; 14 RCTs). Most trials had high risk of bias; in those at low risk, both effects were smaller and compatible with no effect (function, 2 RCTs: RR 1.12, 95% CI 0.96–1.32; mortality, 3 RCTs: RR 0.80, 0.63–1.02).",
+      "ESO/EANS 2025 grades the same operations Weak, on low or very low certainty."
     ],
-    "caution": "Lower mortality is not the same as better function; do not extend lobar-ICH results to deep or infratentorial bleeds.",
+    "caution": "Lower mortality is not the same as better function; do not extend lobar-ICH results to deep or infratentorial bleeds. The AHA slides show no level of evidence for the lobar, deep, cerebellar and craniectomy recommendations. Points marked 2022 come from the edition replaced on December 17, 2026; we have not yet compared them with the 2026 full text.",
     "sources": [
       {
         "title": "AHA 2026 minimally invasive ICH evacuation advisory — official summary",
@@ -858,20 +1120,12 @@
         "access": "Official AHA summary page."
       },
       {
-        "title": "AHA/ASA 2022 spontaneous ICH guideline — official summary",
-        "url": "https://professional.heart.org/en/science-news/2022-guideline-for-the-management-of-patients-with-spontaneous-intracerebral-hemorrhage/top-things-to-know",
-        "year": 2022,
-        "type": "Guideline",
-        "checkedAt": "2026-10-01",
-        "access": "Official AHA summary page."
-      },
-      {
         "title": "Surgery for spontaneous supratentorial ICH (Cochrane review)",
         "url": "https://pubmed.ncbi.nlm.nih.gov/40673401/",
         "year": 2025,
         "type": "Meta-analysis",
-        "checkedAt": "2026-10-17",
-        "access": "Primary abstract checked via PubMed."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract checked via PubMed; low-risk-of-bias estimates from the PMC full text (PMC12269361)."
       },
       {
         "title": "European Stroke Organisation (ESO) and European Association of Neurosurgical Societies (EANS) guideline on stroke due to spontaneous intracerebral haemorrhage",
@@ -886,6 +1140,14 @@
       {
         "label": "ICH protocol",
         "href": "#/protocols/ich"
+      },
+      {
+        "label": "ICH first-hour targets",
+        "href": "#/evidence/ich-management"
+      },
+      {
+        "label": "ICH expansion and IVH",
+        "href": "#/evidence/ich-expansion-ivh"
       },
       {
         "label": "ICH volume",
@@ -907,11 +1169,54 @@
       "aneurysm",
       "thunderclap",
       "DCI",
+      "delayed cerebral ischemia",
       "vasospasm",
       "nimodipine",
       "hydrocephalus"
     ],
-    "summary": "Secure the aneurysm as early as feasible, preferably within 24 h (AHA 2023, COR 1; ESO 2026 consensus), at a high-volume center. Start enteral nimodipine early (COR 1). Until it is secured: frequent BP checks with short-acting agents, avoiding hypotension, hypertension and swings; ESO 2026 expert consensus suggests targeting about 160 if SBP stays >160–180 after analgesia and nimodipine. Good grade and equally suitable for both: coil rather than clip. No routine antifibrinolytics, statins, magnesium, endothelin-receptor antagonists or prophylactic hypervolemia. Urgent CSF diversion (EVD and/or lumbar drain) for acute symptomatic hydrocephalus (COR 1).",
+    "summary": "Secure the aneurysm as early as feasible, preferably within 24 h (AHA 2023, COR 1; ESO 2026 consensus), at a high-volume center, and start enteral nimodipine early (COR 1). Keep euvolemia; the transfusion threshold is unsettled: SAHaRA found no significant benefit of a liberal threshold, but pooled trials in anemic brain-injured patients favor it. After a seizure at onset, antiseizure treatment for no more than 7 days is reasonable (AHA 2023, 2a).",
+    "atAGlance": [
+      {
+        "situation": "Ruptured aneurysm",
+        "action": "Secure the aneurysm as early as feasible, preferably within 24 h of onset, at a high-volume center",
+        "grade": "AHA 2023 · COR 1; timing also ESO 2026 consensus"
+      },
+      {
+        "situation": "BP until the aneurysm is secured",
+        "action": "Check often, use short-acting agents, and avoid severe hypotension, hypertension and BP swings",
+        "grade": "AHA 2023 · COR 1"
+      },
+      {
+        "situation": "Unsecured, SBP still >160–180 after analgesia and nimodipine",
+        "action": "Until the aneurysm is secured, consider lowering SBP to about 160 mmHg",
+        "grade": "ESO 2026 · expert consensus"
+      },
+      {
+        "situation": "On an anticoagulant",
+        "action": "Reverse the anticoagulant urgently with an appropriate agent",
+        "grade": "AHA 2023 · COR 1"
+      },
+      {
+        "situation": "Acute symptomatic hydrocephalus",
+        "action": "Urgent CSF diversion: EVD, lumbar drain or both; EVD if obstructive",
+        "grade": "AHA 2023 · COR 1; if obstructive, ESO 2026 consensus"
+      },
+      {
+        "situation": "Every patient",
+        "action": "Start enteral nimodipine early",
+        "grade": "AHA 2023 · COR 1"
+      },
+      {
+        "situation": "Good grade, anterior circulation aneurysm",
+        "action": "Coil rather than clip if equally suitable for both",
+        "grade": "AHA 2023 · COR 1"
+      },
+      {
+        "situation": "Other drugs",
+        "action": "No routine antifibrinolytics, statins, magnesium or endothelin-receptor antagonists",
+        "grade": "AHA 2023 · COR 3: No Benefit; endothelin drugs ESO 2026"
+      }
+    ],
     "recommendations": [
       {
         "text": "Surgical or endovascular treatment of the ruptured aneurysm is recommended as early as feasible after presentation, preferably within 24 hours of onset, to improve outcome.",
@@ -944,9 +1249,8 @@
     ],
     "consider": [
       "New decline: think rebleeding, hydrocephalus, DCI/vasospasm or seizures — urgent CT ± CTA/CTP.",
-      "Seizure prophylaxis: AHA 2023 allows it only with high-risk features (MCA aneurysm, high grade, ICH, hydrocephalus, cortical infarct; 2b) and lists phenytoin as harmful; NCS 2026 is conditional (ASM or no ASM; either agent and duration), its expert guidance favoring levetiracetam for ≤3 days unless seizures or EEG features suggest ongoing risk. Seizure at onset: AHA 2023 supports treatment for no more than 7 days (2a).",
-      "Keep euvolemia; liberal transfusion (Hb ≤10 g/dL) did not improve 12-month outcome (SAHaRA).",
-      "In a Stockholm register cohort of 544 aSAH survivors younger than 40 (index events 1967–2014; observational), de novo aneurysms reached a cumulative incidence of 30% at 40 years without a plateau; female sex, smoking and family history raised the risk, and stopping smoking was associated with lower risk. Of 158 de novo aneurysms, 23 ruptured, none under systematic surveillance."
+      "Seizure prophylaxis: AHA 2023 allows it only with high-risk features (MCA aneurysm, high grade, ICH, hydrocephalus, cortical infarct; 2b) and lists phenytoin as harmful. NCS 2026 is conditional (ASM or no ASM; either agent and duration); its experts favor levetiracetam for ≤3 days unless seizures or EEG features suggest ongoing risk.",
+      "aSAH before age 40: advise stopping smoking, which was linked to a lower risk of de novo aneurysms. In a Stockholm cohort (544 survivors; observational), de novo aneurysms reached a cumulative incidence of 30% at 40 years without a plateau; female sex, smoking and family history raised the risk, and 23 of 158 ruptured, none under systematic surveillance."
     ],
     "caution": "Prophylactic hemodynamic augmentation and induced hypervolemia are harmful.",
     "sources": [
@@ -957,6 +1261,22 @@
         "type": "Guideline",
         "checkedAt": "2026-10-01",
         "access": "Official AHA summary page."
+      },
+      {
+        "title": "Liberal versus restrictive red blood cell transfusion thresholds in acute acquired brain injury: a systematic review and meta-analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41412628/",
+        "year": 2025,
+        "type": "Meta-analysis",
+        "checkedAt": "2026-12-25",
+        "access": "PMC full text (PMC12718594) read 2026-12-25 for the trials included, pooled results and sensitivity analysis."
+      },
+      {
+        "title": "Liberal Versus Restrictive Transfusion Strategy in Patients With Subarachnoid Hemorrhage: A Meta-Analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41573325/",
+        "year": 2025,
+        "type": "Meta-analysis",
+        "checkedAt": "2026-12-25",
+        "access": "PMC full text (PMC12697660) read 2026-12-25."
       }
     ],
     "related": [
@@ -973,8 +1293,24 @@
         "href": "#/tools/wfns"
       },
       {
+        "label": "Modified Fisher grade",
+        "href": "#/tools/modified-fisher"
+      },
+      {
+        "label": "Reversal",
+        "href": "#/evidence/antithrombotic-reversal"
+      },
+      {
         "label": "aSAH critical care",
         "href": "#/evidence/sah-critical-care"
+      },
+      {
+        "label": "Sudden severe headache",
+        "href": "#/evidence/thunderclap-sah-evaluation"
+      },
+      {
+        "label": "Seizures after stroke",
+        "href": "#/evidence/poststroke-seizures"
       }
     ]
   },
@@ -1022,6 +1358,7 @@
     ],
     "consider": [
       "Confirm with MRI/MRV (CT/CTV is a reasonable alternative); add GRE/SWI or contrast MRV for cortical vein thrombosis.",
+      "A negative D-dimer or plain CT does not exclude CVT: get venography when suspicion is intermediate or high (D-dimer sensitivity 91.1%, 95% CI 85.9–94.6; 2026 meta-analysis, mostly case-control). ESO 2017 suggests D-dimer first, except with isolated headache or symptoms >1 week (weak).",
       "Look for pregnancy/puerperium, estrogen, obesity, APS, myeloproliferative disease, malignancy and infection; headache with thrombocytopenia after an adenoviral vaccine suggests VITT — avoid heparin and involve hematology.",
       "Watch vision, seizures and consciousness; escalate for deterioration or propagation despite anticoagulation."
     ],
@@ -1034,6 +1371,14 @@
         "type": "Scientific statement",
         "checkedAt": "2026-10-01",
         "access": "Official AHA summary page."
+      },
+      {
+        "title": "Diagnostic Accuracy of Non-Contrast Computed Tomography and D-Dimer in Cerebral Venous Sinus Thrombosis: A Systematic Review and Meta-Analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43217901/",
+        "year": 2026,
+        "type": "Meta-analysis",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read via PubMed 2026-12-25; full text not read."
       }
     ],
     "related": [
@@ -1072,14 +1417,51 @@
       "BPPV",
       "Dix-Hallpike"
     ],
-    "summary": "Sort dizziness by timing and triggers (GRACE-3). In acute vestibular syndrome (continuous vertigo with nystagmus, nausea, head-motion intolerance, unsteady gait) and vascular risk, a trained examiner's HINTS beats early MRI: any central sign — normal head impulse, direction-changing nystagmus or skew deviation — was 100% sensitive and 96% specific for stroke in the 2009 cohort (101 patients); in a larger 2013 cohort (190 patients), HINTS was 96.5% sensitive and 84.4% specific for stroke, and HINTS plus (adding new hearing loss) was 99.2% sensitive for any central cause. Early DWI missed 12–14% of infarcts within 48 h. Central or equivocal findings: MRI/MRA. ABCD² is not a dizziness screen (sensitivity 61%).",
+    "summary": "Sort dizziness by timing and triggers (GRACE-3); in continuous vertigo with nystagmus and vascular risk, HINTS by a trained examiner beats early MRI for finding stroke. HINTS is for acute vestibular syndrome: continuous vertigo with nystagmus, nausea, head-motion intolerance and unsteady gait. In the 2009 cohort (101 patients), any central sign was 100% sensitive and 96% specific for stroke; in a larger 2013 cohort (190 patients), HINTS was 96.5% sensitive and 84.4% specific. HINTS plus (adding new hearing loss) was 99.2% sensitive for any central cause in the 2013 cohort.",
+    "atAGlance": [
+      {
+        "situation": "Continuous, with nystagmus",
+        "action": "HINTS by a trained examiner",
+        "grade": "SAEM GRACE-3 2023"
+      },
+      {
+        "situation": "HINTS central or equivocal",
+        "action": "MRI/MRA. Any one sign is central: normal head impulse, direction-changing nystagmus or skew deviation",
+        "grade": "SAEM GRACE-3 2023 (MRI); 2009 cohort (signs)"
+      },
+      {
+        "situation": "Continuous, without nystagmus",
+        "action": "Grade gait unsteadiness; HINTS was not designed for this",
+        "grade": "SAEM GRACE-3 2023"
+      },
+      {
+        "situation": "Spontaneous episodes",
+        "action": "CTA or MRA if TIA is a concern",
+        "grade": "SAEM GRACE-3 2023"
+      },
+      {
+        "situation": "Positional episodes",
+        "action": "Dix-Hallpike test",
+        "grade": "SAEM GRACE-3 2023"
+      },
+      {
+        "situation": "CT or early DWI is negative",
+        "action": "Stroke is not excluded: early DWI missed 12–14% of infarcts within 48 h, and GRACE-3 does not use routine CT for this",
+        "grade": "SAEM GRACE-3 2023 (CT); 2009 and 2013 cohorts (DWI)"
+      },
+      {
+        "situation": "ABCD² score",
+        "action": "Do not use it to screen dizziness: sensitivity 61%",
+        "grade": "2013 cohort"
+      }
+    ],
     "consider": [
       "Head impulse: a corrective saccade suggests a peripheral lesion; a normal head impulse in continuous vertigo is a central sign.",
       "Nystagmus: direction-changing nystagmus on eccentric gaze is central.",
-      "Test of skew (cross-cover): any vertical misalignment is central and points to the brainstem.",
-      "Hearing: new hearing loss is the \"plus\" that raises sensitivity for central causes; triggered positional episodes are not a HINTS situation."
+      "Test of skew (cross-cover): vertical misalignment counts as a central sign and points to the brainstem, though it was also seen in 4% of peripheral lesions in the 2009 cohort.",
+      "Hearing: test with a finger rub (GRACE-3); new hearing loss is the \"plus\" that raises sensitivity for central causes."
     ],
-    "caution": "HINTS needs continuous vertigo with nystagmus and a trained examiner; routine CT is not the GRACE-3 way to exclude a central cause. Not every stroke causing dizziness shows nystagmus: in a prospective single-center ED cohort of 75 patients with MRI-proven stroke causing vertigo, dizziness or imbalance, 59% had no spontaneous nystagmus but postural or gait imbalance (acute imbalance syndrome), a presentation HINTS was not designed for.",
+    "caution": "Not every stroke causing dizziness shows nystagmus: in a prospective single-center ED cohort of 75 patients with MRI-proven stroke causing vertigo, dizziness or imbalance, 59% had no spontaneous nystagmus but postural or gait imbalance (acute imbalance syndrome).",
     "sources": [
       {
         "title": "SAEM GRACE-3 acute dizziness and vertigo — official recommendations",
@@ -1141,9 +1523,53 @@
       "post-thrombectomy",
       "HeadSOAR",
       "ZODIAC",
-      "head position"
+      "head position",
+      "aspirin",
+      "early antiplatelet"
     ],
-    "summary": "Stroke-unit care with protocols: bedside swallow screen before any oral intake; treat fever to normothermia and look for its source; treat glucose <60 mg/dL and keep persistent hyperglycemia at 140–180 mg/dL (not 80–130); oxygen only for hypoxia, to keep SpO2 >94%; intermittent pneumatic compression for immobile patients and no elastic stockings; no routine bladder catheters or prophylactic antibiotics; no high-dose very early mobilization within 24 h (AHA 2026).",
+    "summary": "Give organized stroke-unit care: swallow screen before any oral intake and, for ischemic stroke, aspirin within 48 h of onset (AHA/ASA AIS 2026, COR 1 each), not instead of IVT or EVT and usually not in the first 24 h after IVT. Early aspirin meant about 13 fewer dead or dependent per 1,000 treated (OR 0.95, 95% CI 0.91–0.99; Cochrane 2022). IV insulin to 80–130 mg/dL adds hypoglycemia without benefit. Screen for depression with a structured tool (AHA 2026, COR 1).",
+    "atAGlance": [
+      {
+        "situation": "Swallowing and feeding",
+        "action": "Bedside swallow screen before any oral intake; nutrition screen within 48 h; enteral feeding within 7 days if the patient cannot swallow",
+        "grade": "AHA 2026 · COR 1 · ais-2026-160, -166, -167"
+      },
+      {
+        "situation": "Ischemic stroke, first 48 h",
+        "action": "Aspirin within 48 h of onset; not as a substitute for IVT or EVT in eligible patients, and usually not in the first 24 h after IVT",
+        "grade": "AHA 2026 · COR 1; COR 3: Harm as a substitute · ais-2026-136, -151"
+      },
+      {
+        "situation": "Fever",
+        "action": "Treat to normothermia and look for the source",
+        "grade": "AHA 2026 · COR 1 · ais-2026-78, -79"
+      },
+      {
+        "situation": "Glucose",
+        "action": "Treat hypoglycemia below 60 mg/dL; bring persistent hyperglycemia to 140–180 mg/dL with close monitoring, not to 80–130 with IV insulin",
+        "grade": "AHA 2026 · COR 1; COR 2a; COR 3: No Benefit · ais-2026-81, -82, -83"
+      },
+      {
+        "situation": "Oxygen",
+        "action": "Hypoxia: keep SpO2 above 94%. Without hypoxia, oxygen does not help patients ineligible for EVT",
+        "grade": "AHA 2026 · COR 1; COR 3: No Benefit · ais-2026-61, -64"
+      },
+      {
+        "situation": "Awaiting EVT, within 6 h: M1 or carotid terminus, NIHSS 10–20, ASPECTS ≥6",
+        "action": "Normobaric hyperoxia before EVT may be reasonable",
+        "grade": "AHA 2026 · COR 2b · ais-2026-62"
+      },
+      {
+        "situation": "Immobile patient",
+        "action": "Intermittent pneumatic compression unless contraindicated; no elastic stockings",
+        "grade": "AHA 2026 · COR 1; COR 3: Harm · ais-2026-169, -173"
+      },
+      {
+        "situation": "Routine measures to avoid",
+        "action": "No routine bladder catheter or prophylactic antibiotics; no high-dose, very early mobilization within 24 h",
+        "grade": "AHA 2026 · COR 3: Harm; antibiotics COR 3: No Benefit · ais-2026-178, -177, -181"
+      }
+    ],
     "recommendations": [
       {
         "text": "In AIS patients, a bedside swallow screening prior to any oral intake is recommended to identify patients at increased aspiration risk.",
@@ -1151,6 +1577,13 @@
         "loe": "C-EO",
         "source": "AHA/ASA AIS 2026 · ais-2026-160 · p. 74",
         "id": "ais-2026-160"
+      },
+      {
+        "text": "In AIS patients, aspirin administration within 48 hours after stroke onset is recommended to reduce the risk of death and dependency.",
+        "cor": "1",
+        "loe": "A",
+        "source": "AHA/ASA AIS 2026 · ais-2026-136 · p. 62",
+        "id": "ais-2026-136"
       },
       {
         "text": "In AIS patients, it is reasonable to treat persistent hyperglycemia to achieve blood glucose levels of 140-180 mg/dL with close monitoring to prevent worse functional outcomes.",
@@ -1182,12 +1615,12 @@
       }
     ],
     "consider": [
-      "After IVT: BP <180/105 for at least 24 h; antiplatelets in the first 24 h only when a strong indication outweighs the uncertain risk.",
-      "Screen nutrition within 48 h and depression with a structured tool; start enteral feeding within 7 days if the patient cannot swallow.",
-      "After EVT: neurological checks, access site, the BP plan and urgent imaging for any decline.",
-      "Awaiting thrombectomy for LVO: in ZODIAC (12 US hospitals; 92 of 182 planned, enrollment halted by the DSMB at the second interim analysis; published after the AHA 2026 literature cutoff), a 0° vs 30° head position reduced ≥2-point NIHSS worsening before EVT (1 vs 26 patients); 90-day deaths were 2 vs 10, but 90-day mRS did not differ significantly. AHA 2026's COR 3: No Benefit for routine 24-h flat positioning (ais-2026-66) addresses AIS patients overall, not LVO awaiting EVT. Head position after successful EVT (anterior LVO, eTICI ≥2b): in HeadSOAR (BMJ 2026; 67 centers in China; 1,368 patients), 72 h at 30–40° vs flat at 0–10° did not significantly improve 90-day mRS (adjusted generalized OR 1.12, 95% CI 0.97–1.29); 90-day mortality was 18.3 vs 20.3% (aRR 0.86, 0.69–1.07), and the authors could not exclude a modest benefit of elevation. ZODIAC's flat-positioning result before EVT should not be extended to the period after reperfusion, where flat positioning showed no advantage."
+      "Aspirin: 160–300 mg daily in the trials, by tube or rectum if swallowing is unsafe. Noncardioembolic minor stroke or high-risk TIA without IVT: short-course DAPT instead. With AF and no active CAD or recent stent, do not add aspirin routinely to an anticoagulant (AHA 2026, COR 3: Harm).",
+      "After IVT: BP <180/105 for at least 24 h; antiplatelets in the first 24 h only when a strong indication outweighs the uncertain risk. After EVT: neurological checks, access site, the BP plan and urgent imaging for any decline.",
+      "Awaiting EVT for LVO: a 0° rather than 30° head position reduced ≥2-point NIHSS worsening before EVT (1 vs 26 patients; ZODIAC, 92 of 182 planned patients, stopped early by the DSMB); 90-day deaths were 2 vs 10, but mRS did not differ significantly. ZODIAC postdates the AHA 2026 evidence review, whose COR 3: No Benefit for routine 24-h flat positioning is not specific to LVO awaiting EVT.",
+      "After successful EVT (anterior LVO, eTICI ≥2b), flat positioning showed no advantage: in HeadSOAR (BMJ 2026; 67 centers in China; 1,368 patients), 72 h at 30–40° vs 0–10° did not significantly improve 90-day mRS (adjusted generalized OR 1.12, 95% CI 0.97–1.29) or mortality (18.3 vs 20.3%), and the authors could not exclude a modest benefit of elevation."
     ],
-    "caution": "Intensive targets backfire here: targeting SBP <140 for 72 h after successful anterior-LVO EVT is harmful (AHA 2026, COR 3: Harm); after successful LVO EVT, a 24-h <140 target also lowered functional independence (OPTIMAL-BP 39.4 vs 54.4%), and ESO 2025 recommends against intensive lowering below 140 in the first 24 h; IV insulin to 80–130 mg/dL adds hypoglycemia without benefit.",
+    "caution": "Intensive BP targets backfire here: targeting SBP <140 for 72 h after successful anterior-LVO EVT is harmful (AHA 2026, COR 3: Harm); after successful LVO EVT, a 24-h <140 target also lowered functional independence (OPTIMAL-BP 39.4 vs 54.4%), and ESO 2025 recommends against intensive lowering below 140 in the first 24 h.",
     "sources": [
       {
         "title": "AHA 2024 systemic complications of acute stroke statement — official summary",
@@ -1228,6 +1661,14 @@
         "type": "Randomized trial",
         "checkedAt": "2026-10-31",
         "access": "Primary abstract read via PubMed on 2026-10-31; full text and registry NCT06115707 not reviewed."
+      },
+      {
+        "title": "Oral antiplatelet therapy for acute ischaemic stroke (Cochrane review)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35028933/",
+        "year": 2022,
+        "type": "Meta-analysis",
+        "checkedAt": "2026-12-25",
+        "access": "PubMed abstract read 2026-12-25 (11 trials; two trials of aspirin 160–300 mg daily started within 48 h supplied 96% of the data); full text not read."
       }
     ],
     "related": [
@@ -1238,6 +1679,14 @@
       {
         "label": "ICH protocol",
         "href": "#/protocols/ich"
+      },
+      {
+        "label": "Minor stroke DAPT",
+        "href": "#/evidence/minor-stroke-antiplatelets"
+      },
+      {
+        "label": "PHQ-2",
+        "href": "#/tools/phq2"
       },
       {
         "label": "Follow-up imaging",
@@ -1270,13 +1719,54 @@
       "MRV",
       "recanalization"
     ],
-    "summary": "TIA, and by extension minor stroke: brain MRI with DWI, ideally within 24 h of onset, plus head-and-neck vessel imaging in the ED (AHA 2023 TIA statement, ungraded). ICH: repeat CT within 24 h (sooner with decline) for expansion; CTA ± venography for lobar ICH <70 y, deep or posterior fossa ICH <45 y, or 45–70 y without hypertension; DSA if CTA suggests a macrovascular cause or for primary IVH; MRI/MRA if CTA is negative; repeat DSA at 3–6 months may be reasonable after a negative first study. aSAH: CTA/CTP and TCD for vasospasm (AHA 2023, 2a; ESO 2026 makes no TCD recommendation); after adequately occluded coiling, image again at ≥12 months (ESO 2026 consensus). CVT: MRI/MRV (CT/CTV acceptable); whether recanalization should guide anticoagulation duration is uncertain.",
+    "summary": "Any neurological decline: urgent CT first (hemorrhage, swelling, hydrocephalus), then CTA if reocclusion or vasospasm is possible; otherwise the diagnosis sets the schedule. CVT: MRI/MRV (CT/CTV acceptable); whether recanalization should guide anticoagulation duration is uncertain. Aneurysmal SAH: AHA 2023 rates TCD for vasospasm 2a, but ESO 2026 makes no TCD recommendation.",
+    "atAGlance": [
+      {
+        "situation": "TIA and, by extension, minor stroke",
+        "action": "Brain MRI with DWI, ideally within 24 h of onset, plus head-and-neck vessel imaging in the ED",
+        "grade": "AHA 2023 TIA statement · ungraded"
+      },
+      {
+        "situation": "ICH, first 24 h",
+        "action": "Repeat CT within 24 h of onset, and again with a low GCS or any neurological decline",
+        "grade": "AHA/ASA ICH 2026 · COR 2a"
+      },
+      {
+        "situation": "ICH with recent or ongoing anti-amyloid antibody treatment",
+        "action": "MRI with GRE/SWI for ARIA",
+        "grade": "AHA/ASA ICH 2026 · COR 2a"
+      },
+      {
+        "situation": "Lobar ICH <70 y; deep or posterior fossa ICH <45 y, or 45–70 y without hypertension",
+        "action": "CTA ± venography to look for a vascular cause",
+        "grade": "AHA/ASA 2022 · COR 1"
+      },
+      {
+        "situation": "ICH with a macrovascular cause suspected on CTA or MRA, or IVH without a parenchymal clot",
+        "action": "DSA (catheter angiography)",
+        "grade": "AHA/ASA 2022 · COR 1"
+      },
+      {
+        "situation": "ICH with a negative CTA",
+        "action": "MRI/MRA; if also negative, DSA for lobar ICH <70 y; deep or posterior fossa ICH <45 y, or 45–70 y without hypertension",
+        "grade": "AHA/ASA 2022 · COR 2a"
+      },
+      {
+        "situation": "ICH with a negative first DSA and no other cause found",
+        "action": "Repeat DSA at 3–6 months may be reasonable",
+        "grade": "AHA/ASA 2022 · COR 2b"
+      },
+      {
+        "situation": "Aneurysmal SAH",
+        "action": "CTA/CTP and TCD for vasospasm; after adequately occluded coiling, image again at ≥12 months",
+        "grade": "AHA 2023 · COR 2a; after coiling, ESO 2026 consensus"
+      }
+    ],
     "consider": [
-      "Any neurological decline: urgent CT first (hemorrhage, swelling, hydrocephalus), then CTA if reocclusion or vasospasm is possible.",
       "Ischemic stroke: noninvasive intracranial and vertebrobasilar imaging (CTA or MRA) identifies atherosclerosis, dissection and moyamoya (AHA 2021, 2a).",
       "Established FMD: at least one brain-to-pelvis CTA or MRA (consensus)."
     ],
-    "caution": "Schedules are examples; image sooner whenever the examination changes.",
+    "caution": "Schedules are examples; image sooner whenever the examination changes. Points marked 2022 come from the edition replaced on December 17, 2026; we have not yet compared them with the 2026 full text.",
     "sources": [
       {
         "title": "ESH/SVM 2019 first international consensus on fibromuscular dysplasia",
@@ -1326,7 +1816,7 @@
       "P-gp",
       "CYP3A4"
     ],
-    "summary": "Before procedures or switching, confirm the exact drug, dose, indication, last intake and current renal function against the U.S. label; in anticoagulant-associated ICH, identify the drug and last dose but do not delay reversal (AHA 2022, COR 1). AF and VTE dosing differ. Apixaban's AF dose adjustment combines age, weight and serum creatinine; edoxaban carries an upper creatinine-clearance restriction for AF; warfarin needs INR monitoring. Check P-gp/CYP3A4 interactions and feeding-tube or swallowing constraints.",
+    "summary": "Before procedures or switching, confirm the exact drug, dose, indication, last intake and current renal function against the U.S. label; in anticoagulant-associated ICH, identify the drug and last dose but do not delay reversal (AHA/ASA ICH 2026, COR 1). AF and VTE dosing differ. Apixaban's AF dose adjustment combines age, weight and serum creatinine; edoxaban carries an upper creatinine-clearance restriction for AF; warfarin needs INR monitoring. Check P-gp/CYP3A4 interactions and feeding-tube or swallowing constraints.",
     "consider": [
       "Are the indication, current formulation, last dose, adherence and any planned procedure established?",
       "Are current renal function, weight, age and hepatic status appropriate for the specific label?",
@@ -1378,7 +1868,7 @@
     ],
     "related": [
       {
-        "label": "Renal calculation",
+        "label": "Creatinine clearance (Cockcroft–Gault)",
         "href": "#/encounter/crcl"
       },
       {
@@ -1388,6 +1878,10 @@
       {
         "label": "ICH protocol",
         "href": "#/protocols/ich"
+      },
+      {
+        "label": "DOAC label dose check (AF)",
+        "href": "#/tools/doac-label"
       }
     ]
   }

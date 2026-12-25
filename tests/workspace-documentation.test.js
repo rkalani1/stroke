@@ -126,7 +126,7 @@ describe('restored telephone Pulsara and video Epic documentation', () => {
     expect(text).not.toContain('Vessel imaging: M1');
     expect(text).not.toContain('Core: 20 mL');
     const followUp = { ...state, context: 'follow-up', note: { ...state.note, diagnosisCategory: 'ischemic' } };
-    expect(buildSummary(followUp, NOW)).toContain('Recorded reperfusion treatment: [follow-up / review context, not acute ischemic stroke; reconcile]');
+    expect(buildSummary(followUp, NOW)).toContain('Recorded reperfusion treatment: from the index stroke (follow-up encounter); confirm against the acute record');
     expect(buildSummary(followUp, NOW)).toContain('IVT administration: TNK at 2026-10-01 11:00');
     expect(buildSummary(followUp, NOW)).not.toContain('Core: 20 mL');
     if (format === 'video') expect(buildSummary(followUp, NOW)).toMatch(/^Reason for Consultation: Stroke follow-up/);

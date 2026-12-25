@@ -1,5 +1,7 @@
 import React from 'react';
 import { getEncounterDetailGroups, worksheetCautions } from '../encounter-details.js';
+import { entryIssue } from '../encounter-inputs.js';
+import { Field, TextField } from './Field.jsx';
 
 function DetailField({ field, value, onChange }) {
   const id = `encounter-detail-${field.key}`;
@@ -9,15 +11,12 @@ function DetailField({ field, value, onChange }) {
     {worksheetCautions(field.result).map(text => <p key={text} className="workspace-result" data-tone="caution">{text}</p>)}
     <a href={`#/tools/${field.calculator}`}>Open {field.name} worksheet</a>
   </div>;
-  const props = { id, 'aria-label': field.label, value: value ?? '', onChange: event => onChange(event.target.value) };
-  return <label className="workspace-field" htmlFor={id}>
-    <span>{field.label}</span>
-    {field.type === 'select' ? <select {...props}>
-      <option value="">Not documented</option>
-      {field.options.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-    </select> : field.type === 'textarea' ? <textarea {...props} rows={2} /> :
-      <input {...props} type={field.type} min={field.min} max={field.max} step={field.step} />}
-  </label>;
+  const props = { id, label: field.label, value, onChange };
+  if (field.type === 'textarea') return <TextField {...props} />;
+  if (field.type === 'select') return <Field {...props} options={[['', 'Not documented'], ...field.options]} />;
+  // The same range the note checks (formatField in encounter-details.js).
+  const error = field.type === 'number' ? entryIssue(value, [field.min, field.max, , field.step !== 'any']) : undefined;
+  return <Field {...props} type={field.type} min={field.min} max={field.max} step={field.step} error={error} />;
 }
 
 // `notices` renders a group-specific prompt directly after that group's fields.

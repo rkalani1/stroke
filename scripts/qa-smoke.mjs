@@ -67,7 +67,7 @@ async function fillBp(page, value) { const [systolic, diastolic] = value.split('
 const chooseNihssSource = (page, value) => page.check(`input[name="nihss-source"][value="${value}"]`);
 export async function reset(page) {
   await page.getByRole('link', { name: 'Stroke', exact: true }).click();
-  page.once('dialog', dialog => dialog.accept()); await page.getByRole('button', { name: 'New encounter', exact: true, includeHidden: true }).click();
+  page.once('dialog', dialog => dialog.accept()); await page.locator('#tabpanel-encounter').getByRole('button', { name: 'New encounter', exact: true }).click();
   await page.getByLabel('Age (years)', { exact: true }).waitFor();
   assert.equal(await page.locator('.workspace-utilities').evaluate(element => element.open), false);
 }
@@ -208,25 +208,30 @@ async function main() {
       await page.locator('#tabpanel-encounter').getByLabel('Weight (kg)', { exact: true }).fill('80');
       await page.getByLabel('Baseline mRS', { exact: true }).selectOption('0');
       await page.getByLabel('Last known well is unknown', { exact: true }).check();
-      await page.getByRole('button', { name: 'Next: Anticoagulant exposure' }).click();
-      assert.equal(await page.evaluate(() => document.activeElement.id), 'input-anticoagulant');
-      await page.getByLabel('Anticoagulant exposure', { exact: true }).selectOption('none');
+      await page.getByRole('button', { name: 'Next: Discovery time' }).click();
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'input-discovery-date');
+      const discovery = await localStamp(page); await page.getByLabel('Discovery date (local)', { exact: true }).fill(discovery.split('T')[0]); await page.getByLabel('Discovery time (local)', { exact: true }).fill(discovery.split('T')[1]);
       await page.getByRole('button', { name: 'Next: NIHSS examination' }).click();
       assert((await page.evaluate(() => document.activeElement.id)).startsWith('nihss-'));
       assert.equal(await page.locator('#calc-nihss details').first().evaluate(el => el.open), true);
       const examItems = nihssRows(page);
       for (let index = 0; index < await examItems.count(); index++) await examItems.nth(index).locator('input[type="radio"]').first().check();
+      await page.getByRole('button', { name: 'Next: Disabling deficit' }).click();
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'input-disablingDeficit');
+      await page.getByLabel('Disabling residual deficit', { exact: true }).selectOption('true');
       await page.getByLabel('CT hemorrhage review', { exact: true }).selectOption('uncertain');
+      await page.getByRole('button', { name: 'Next: Anticoagulant exposure' }).click();
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'input-anticoagulant');
+      await page.getByLabel('Anticoagulant exposure', { exact: true }).selectOption('none');
       await page.getByLabel('Disposition', { exact: true }).selectOption('Pending');
       const overview = page.getByRole('complementary', { name: 'Encounter at a glance' });
       assert((await page.locator('#calc-nihss').innerText()).includes('0/42'));
       // 7.8.0: acute ischemic core entries also include BP, glucose, the discovery time
-      // for an unknown LKW and both clinician decisions.
+      // for an unknown LKW and both clinician decisions; 2026-12-25: the disabling deficit and the safety review.
       assert((await overview.innerText()).includes('core entries missing'));
       await page.getByLabel('Systolic BP (mmHg)', { exact: true }).fill('150'); await page.getByLabel('Diastolic BP (mmHg)', { exact: true }).fill('80');
       await page.getByLabel('Glucose (mg/dL)', { exact: true }).fill('110');
-      await page.evaluate(() => { for (const d of document.querySelectorAll('#tabpanel-encounter details:not([open])')) d.open = true; });
-      const discovery = await localStamp(page); await page.getByLabel('Discovery date (local)', { exact: true }).fill(discovery.split('T')[0]); await page.getByLabel('Discovery time (local)', { exact: true }).fill(discovery.split('T')[1]);
+      await page.getByLabel('Safety review completed by clinician', { exact: true }).check();
       for (const type of ['IVT', 'EVT']) await page.getByLabel(`${type} clinician decision`, { exact: true }).selectOption('Specialist review');
       assert((await overview.innerText()).includes('IVT held'));
       assert((await overview.innerText()).includes('Next: CT hemorrhage review'));
@@ -332,20 +337,20 @@ async function main() {
       await page.getByLabel('Age (years)',{exact:true}).fill('60');await fillBp(page,'140/90');
       await page.evaluate(()=>{location.hash='#/tools/abcd2';});
       const calculator=page.locator('#calc-abcd2');await calculator.waitFor({state:'visible'});
-      await calculator.getByLabel('Clinical TIA diagnosis confirmed',{exact:true}).selectOption('true');
+      await calculator.getByRole('radiogroup',{name:'Clinical TIA diagnosis confirmed',exact:true}).getByLabel('Yes',{exact:true}).check();
       await calculator.getByLabel('First BP after TIA: systolic (mmHg)',{exact:true}).fill('140');
       await calculator.getByLabel('First BP after TIA: diastolic (mmHg)',{exact:true}).fill('90');
       await calculator.getByLabel('TIA clinical features',{exact:true}).selectOption('weakness');
       await calculator.getByLabel('TIA symptom duration',{exact:true}).selectOption('60plus');
       assert((await calculator.getByRole('status').innerText()).includes('1 item unanswered'));
-      await calculator.getByLabel('History of diabetes',{exact:true}).selectOption('false');
+      await calculator.getByRole('radiogroup',{name:'History of diabetes',exact:true}).getByLabel('No',{exact:true}).check();
       assert((await calculator.getByRole('status').innerText()).includes('6/7'));
       assert.equal(await calculator.getByRole('button',{name:'Use in Encounter',exact:true}).isEnabled(),false);
       await calculator.getByRole('button',{name:'Copy result',exact:true}).click();
       await calculator.getByText('ABCD² copied.',{exact:true}).waitFor();
       const copied=await page.evaluate(()=>window.__qaClipboard.at(-1));assert(copied.includes('6/7'));assert(copied.includes('Source:'));assert(copied.includes('Limits:'));
       const search=page.getByRole('searchbox',{name:'Find a calculator'});await search.fill('Cockcroft');
-      assert(await page.getByRole('link',{name:'Renal calculation',exact:true}).isVisible());assert.equal(await calculator.isVisible(),false);
+      assert(await page.getByRole('link',{name:'Creatinine clearance (Cockcroft–Gault)',exact:true}).isVisible());assert.equal(await calculator.isVisible(),false);
       await page.getByRole('button',{name:'Clear search',exact:true}).click();assert(await calculator.isVisible());assert.equal(await calculator.getByLabel('TIA symptom duration',{exact:true}).inputValue(),'60plus');
       await page.evaluate(()=>window.__qaDenyClipboard=true);await calculator.getByRole('button',{name:'Copy result',exact:true}).click();
       const fallback=calculator.getByLabel('ABCD² copy fallback',{exact:true});await fallback.waitFor();assert((await fallback.inputValue()).includes('6/7'));
@@ -425,13 +430,14 @@ async function main() {
         assert.equal(await nihss.getAttribute('aria-invalid'), 'true');
         assert((await summary.innerText()).includes('Confirm NIHSS ≥ 6 at presentation'));
         await screen.getByRole('button', { name: 'Ischemic stroke', exact: true }).click();
-        assert.equal(await nihss.count(), 0);
+        // TESTED asks for the NIHSS at presentation too, so the entry stays; the GCS belongs to the ICH studies.
+        assert.equal(await nihss.inputValue(), '6.5'); assert.equal(await gcs.count(), 0);
         note = await summary.innerText();
         assert(note.includes('CLARITY (NCT07174414) · Recruiting (registry)') && !note.includes('registry not yet updated'));
         for (const term of ['receive study drug by mail', 'signed and dated informed consent', 'compulsory detention', 'surrogate (family member/friend) or health care practitioner']) assert(note.includes(term), term);
         assert(!note.includes('DISCOVERY'));
         await screen.getByRole('button', { name: 'Hemorrhage (ICH)', exact: true }).click();
-        assert.equal(await nihss.inputValue(), ''); assert.equal(await gcs.inputValue(), '');
+        assert.equal(await nihss.inputValue(), '6.5'); assert.equal(await gcs.inputValue(), '');
       } finally { await reset(page); }
     });
     await check('header references and all clinical sections remain reachable without sharing Encounter values', async () => {
@@ -488,8 +494,8 @@ async function main() {
         await card.getByLabel('Measured ICA side', { exact: true }).selectOption('left');
         await card.getByLabel('Minimum residual lumen diameter (mm)', { exact: true }).fill('3');
         await card.getByLabel('Normal distal ICA diameter (mm)', { exact: true }).fill('4');
-        await card.getByLabel('Patent extracranial ICA and suitable distal reference confirmed', { exact: true }).selectOption('true');
-        await card.getByLabel('Near-occlusion suspected or present', { exact: true }).selectOption('false');
+        await card.getByRole('radiogroup', { name: 'Patent extracranial ICA and suitable distal reference confirmed', exact: true }).getByLabel('Yes', { exact: true }).check();
+        await card.getByRole('radiogroup', { name: 'Near-occlusion suspected or present', exact: true }).getByLabel('No', { exact: true }).check();
         await card.getByRole('status').filter({ hasText: 'NASCET carotid stenosis: 25%' }).waitFor();
         await card.getByLabel('Minimum residual lumen diameter (mm)', { exact: true }).fill('');
         await card.getByRole('status').filter({ hasText: '1 item unanswered' }).waitFor();
@@ -659,7 +665,7 @@ async function main() {
         await page.setViewportSize({width,height:900});const picker=page.getByLabel('Theme',{exact:true});await openDetails(picker);await picker.selectOption(theme);
         // Utilities starts a lazy download. Wait for its rendered control before
         // intentionally reloading; keep the resource-failure assertions strict.
-        await page.getByRole('button',{name:'Install App',exact:true}).waitFor({state:'visible'});
+        await page.getByRole('button',{name:'Install app',exact:true}).waitFor({state:'visible'});
         await picker.evaluate(el=>el.closest('details').open=false);await page.reload();await page.getByRole('heading',{name:'Encounter',exact:true}).waitFor();
         assert.equal(await page.locator('html').getAttribute('data-theme'),theme);const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);assert.equal(overflow,false,`overflow ${width}/${theme}`);
         await timed('encounter-workflow','encounter-workflow',async()=>{
@@ -686,7 +692,7 @@ async function main() {
           await page.setViewportSize({width,height});await page.evaluate(()=>window.scrollTo(0,0));await page.waitForTimeout(150);
           // The bar republishes its height from a ResizeObserver; read after a rendering opportunity (a stale value still fails after 2 s).
           await page.waitForFunction(()=>{const bar=document.querySelector('.case-bar');return Math.abs(Math.ceil(bar.getBoundingClientRect().height)-parseInt(getComputedStyle(document.documentElement).getPropertyValue('--case-bar-h'),10))<=1;},null,{polling:'raf',timeout:2000}).catch(()=>{});
-          const fit=await page.evaluate(()=>{const pill=document.querySelector('.case-bar__window'),r=pill.getBoundingClientRect(),hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2),items=document.querySelector('.case-bar__items');return {overflow:document.documentElement.scrollWidth>innerWidth+1,pill:Boolean(hit&&pill.contains(hit)),clipped:items.scrollWidth>items.clientWidth+1,bar:Math.ceil(document.querySelector('.case-bar').getBoundingClientRect().height),published:parseInt(getComputedStyle(document.documentElement).getPropertyValue('--case-bar-h'),10)};});
+          const fit=await page.evaluate(()=>{const pill=document.querySelector('.case-bar__window'),r=pill.getBoundingClientRect(),hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2),items=document.querySelector('.case-bar__items');return {overflow:document.documentElement.scrollWidth>innerWidth+1,pill:pill.closest('.case-bar__item').contains(hit),clipped:[...items.querySelectorAll('.case-bar__item')].some(cell=>cell.getBoundingClientRect().right>items.getBoundingClientRect().right+1),bar:Math.ceil(document.querySelector('.case-bar').getBoundingClientRect().height),published:parseInt(getComputedStyle(document.documentElement).getPropertyValue('--case-bar-h'),10)};});
           assert.equal(fit.overflow,false,`case bar overflows at ${width}px`);assert(fit.pill,`4.5 h pill covered at ${width}px`);assert.equal(fit.clipped,false,`case bar items clipped at ${width}px`);assert(Math.abs(fit.bar-fit.published)<=1,`--case-bar-h ${fit.published} vs bar ${fit.bar} at ${width}px`);
         }
         await page.setViewportSize({width:1280,height:800});
@@ -793,7 +799,7 @@ async function main() {
       } finally { await timingContext.close(); }
     });
     await check('deliberate reset cancel/accept clears full encounter, derived outputs, draft and timers', async () => {
-      const button=page.getByRole('button',{name:'New encounter',exact:true,includeHidden:true});await openDetails(button);page.once('dialog',dialog=>dialog.dismiss());await button.click();assert.equal(await page.getByLabel('Age (years)',{exact:true}).inputValue(),'66');await reset(page);for(const label of ['Age (years)','Weight (kg)','Manual rationale / recommendations','Entered examination / imaging assessment'])assert.equal(await page.locator('#tabpanel-encounter').getByLabel(label,{exact:true}).inputValue(),'');assert.equal(await page.getByLabel('Working diagnosis',{exact:true}).inputValue(),'');assert((await page.locator('#calc-nihss').innerText()).includes('0/15 items documented'));assert.equal(await page.getByLabel('Generated Pulsara summary',{exact:true}).count(),0);
+      const button=page.locator('#tabpanel-encounter').getByRole('button',{name:'New encounter',exact:true});page.once('dialog',dialog=>dialog.dismiss());await button.click();assert.equal(await page.getByLabel('Age (years)',{exact:true}).inputValue(),'66');await reset(page);for(const label of ['Age (years)','Weight (kg)','Manual rationale / recommendations','Entered examination / imaging assessment'])assert.equal(await page.locator('#tabpanel-encounter').getByLabel(label,{exact:true}).inputValue(),'');assert.equal(await page.getByLabel('Working diagnosis',{exact:true}).inputValue(),'');assert((await page.locator('#calc-nihss').innerText()).includes('0/15 items documented'));assert.equal(await page.getByLabel('Generated Pulsara summary',{exact:true}).count(),0);
     });
     await check('canonical protocol measurements, clears and source-review invalidation after repeated navigation', async () => {
       await setupIschemic(page);await page.getByLabel('Glucose (mg/dL)',{exact:true}).fill('100');await page.getByLabel('Reviewed ASPECTS (0–10)',{exact:true}).fill('3');await page.getByLabel('Baseline mRS',{exact:true}).selectOption('0');
@@ -837,7 +843,7 @@ async function main() {
       const evidence = page.getByRole('region', {name:'Evidence',exact:true});
       await evidence.getByLabel('Find a clinical question', {exact:true}).fill('AVERROES');
       assert.equal(await evidence.locator('.reading-pane > [data-reference-id], .reference-group > [data-reference-id]').count(), 1);
-      const af = evidence.locator('[data-reference-id="af-prevention"]'); await af.locator('summary').click();
+      const af = evidence.locator('[data-reference-id="af-prevention"]'); await af.locator(':scope > summary').click();
       await af.locator(':scope > .reference-body > details.reference-sources > summary').click();
       await af.getByRole('link', {name:/AVERROES/}).waitFor();
       assert((await af.locator(':scope > .reference-body > .reference-sources > .reference-provenance').textContent()).includes('bibliographic record checked'));
@@ -857,6 +863,16 @@ async function main() {
     await check('console and resource errors', async () => {assert.deepEqual(errors,[]);assert.deepEqual(failedResources,[]);assert.deepEqual(consoleMessages.filter(x=>x.type==='error'),[]);});
     report.metrics.totalPageJsTransferBytes=await page.evaluate(()=>window.__qaResourceEntries().filter(x=>x.initiatorType==='script'||new URL(x.name).pathname.endsWith('.js')).reduce((sum,x)=>sum+x.transferSize,0));
     await context.close();
+    await check('first visit: the open tab gets the saved release and opens every page offline without a reload', async () => {
+      const first=await browser.newContext({viewport:{width:390,height:844},timezoneId:'America/Los_Angeles'});const p=await first.newPage();p.setDefaultTimeout(10000);const firstErrors=[];p.on('pageerror',e=>firstErrors.push(e.message));try{
+        await p.goto(server.url);await p.locator('#tabpanel-encounter').getByLabel('Weight (kg)',{exact:true}).fill('83');await waitForInstalled(p);await p.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
+        const status=p.locator('.utility-panel p[role="status"]');await p.waitForFunction(()=>document.querySelector('.utility-panel p[role="status"]').textContent==='Available offline · links need internet');assert.equal(await p.locator('.workspace-update').count(),0);
+        networkDown=true;await first.setOffline(true);
+        for(const [name,ready] of [['Trials','[role="tablist"]'],['Evidence','[data-reference-id]'],['Calculators','.supplementary-calculators .tool-target'],['Protocols','#mgmt-tabpanel-ischemic']]){await p.getByRole('link',{name,exact:true}).click();await p.locator(`main ${ready}`).first().waitFor();}
+        assert.equal(await p.locator('main').getByRole('alert').filter({hasText:/unavailable|download failed/i}).count(),0);assert.match(await p.locator('.workspace-offline').textContent(),/the workspace still works/);
+        await p.getByRole('link',{name:'Encounter',exact:true}).click();assert.equal(await p.locator('#tabpanel-encounter').getByLabel('Weight (kg)',{exact:true}).inputValue(),'83');assert.deepEqual(firstErrors,[]);return{offlineStatus:await status.textContent(),simulation:true};
+      }finally{networkDown=false;await first.close();}
+    });
     await check('fresh complete installation, offline Encounter, Evidence, completed studies and protected drug modal', async () => {
       const offline=await browser.newContext({viewport:{width:390,height:844},timezoneId:'America/Los_Angeles'});await offline.clock.install({ time: clockStart });const p=await offline.newPage();const offlineErrors=[];p.on('pageerror',e=>offlineErrors.push(e.message));try{
         await p.goto(server.url);await p.getByRole('heading',{name:'Encounter',exact:true}).waitFor();await waitForInstalled(p);await p.reload();await p.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
@@ -901,7 +917,7 @@ async function main() {
         const study = evidence.locator('[data-reference-id="elan"]');
         await p.waitForFunction(() => document.querySelector('[data-reference-id="elan"]')?.open);
         await study.locator(':scope > .reference-body > details.reference-sources > summary').click();
-        await study.getByRole('link', { name: 'ELAN primary report', exact: true }).waitFor();
+        await study.getByRole('link', { name: 'ELAN primary report' }).waitFor();
         assert.equal(await p.evaluate(() => navigator.onLine), false);
         await p.screenshot({ path: path.join(outDir, 'evidence-offline-mobile.png'), fullPage: true });
         await p.getByRole('link', { name: 'Encounter', exact: true }).click();
@@ -937,7 +953,7 @@ async function main() {
         await p.evaluate(() => { location.hash = '#/evidence/elan'; });
         const elanStudy = p.getByRole('region', { name: 'Evidence', exact: true }).locator('[data-reference-id="elan"]');
         await elanStudy.locator(':scope > .reference-body > details.reference-sources > summary').click();
-        await elanStudy.getByRole('link', {name:'ELAN primary report',exact:true}).waitFor();
+        await elanStudy.getByRole('link', {name:'ELAN primary report'}).waitFor();
         report.live = { status: 'passed', url: p.url(), version, referenceEndpoint: endpoint, topics: deployed.data.topics.length, studies: deployed.data.studies.length };
       } finally { await p.close(); }
     });

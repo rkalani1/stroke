@@ -1,4 +1,4 @@
-import { documentedExamScore, evaluateWakeUpScreen, numericInput } from '../encounter-clinical-review.js';
+import { documentedExamScore, evaluateWakeUpScreen, numericInput, sleepMidpointIssue } from '../encounter-clinical-review.js';
 import { computeLKWCountdown } from '../calculators-extended.js';
 import { formatRecordedInstant, enteredTime } from './timestamp.js';
 
@@ -32,7 +32,11 @@ export function formatWakeUpScreenForExport(note = {}, now = new Date(), evaluat
   // A known LKW within 4.5 h: the screen does not apply. Only recorded MRI findings are kept; age, NIHSS,
   // perfusion volumes and times are already elsewhere in the note.
   const notApplicable = !met && (isMri || isCtp) && screen.wakeUpApplicable === false;
-  const lines = [`Wake-up / unknown-onset imaging screen — ${pathway}: ${met ? 'partial source screen met' : notApplicable ? 'not applicable (known LKW within 4.5 h)' : 'incomplete or not met'}; ${reviewLimit}${evaluated && `; ${evaluated}`}.`];
+  // The MRI and time criteria can be met by a patient whom WAKE-UP did not enroll (pre-stroke mRS above 1), and the perfusion
+  // window by a sleep midpoint that cannot be right.
+  const mrs = numericInput(note.premorbidMRS, { min: 0, max: 6, integer: true }), midpointIssue = isCtp && sleepMidpointIssue(note, now);
+  const metText = isMri && mrs > 1 ? `MRI and recognition-time criteria documented; pre-stroke mRS ${mrs} is outside the WAKE-UP population (0–1)` : midpointIssue ? `perfusion criteria documented; sleep midpoint ${midpointIssue}, so the time window is unconfirmed` : 'partial source screen met';
+  const lines = [`Wake-up / unknown-onset imaging screen — ${pathway}: ${met ? metText : notApplicable ? 'not applicable (known LKW within 4.5 h)' : 'incomplete or not met'}; ${reviewLimit}${evaluated && `; ${evaluated}`}.`];
   if (!notApplicable) lines.push(`Documented age: ${recordedNumber(numericInput(note.age, { min: 0 }))}; NIHSS: ${recordedNumber(documentedExamScore(note))}.`);
 
   if (isMri) {

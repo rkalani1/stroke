@@ -18,6 +18,9 @@ export const NO_MODELED_STUDIES = 'No modeled studies for this diagnosis';
 // The Encounter 'ICA' chip does not distinguish intracranial from cervical ICA, so on its own
 // it stays unknown (the studies require an intracranial ICA/M1 occlusion); ICA with M1 maps.
 const VESSEL = { M1: 'ica_m1', None: 'none', ACA: 'other', PCA: 'other', Vertebral: 'other', Basilar: 'other', Other: 'other' };
+// 'Deep' stays unknown because the screener separates basal ganglia (MINUTE) from thalamus (excluded by MINUTE);
+// 'Multiple' and 'Uncertain' name no single location.
+const ICH_LOCATION = { Lobar: 'lobar', Brainstem: 'infratentorial', Cerebellar: 'infratentorial' };
 const ANTICOAGULANT_KIND = { apixaban: 'doac', rivaroxaban: 'doac', dabigatran: 'doac', edoxaban: 'doac', warfarin: 'vka', lmwh: 'lmwh', none: 'none' };
 const ANTICOAGULANT_TEXT = { doac: 'on DOAC', vka: 'on warfarin/VKA', lmwh: 'on LMWH', none: 'no anticoagulant' };
 
@@ -98,7 +101,12 @@ export function screenerPrefillFromEncounter(state, nowMs = Date.now()) {
       patch.ichVolume = Math.round(volume.volume * 100) / 100;
       summary.push(`${volume.volume.toFixed(1)} mL`);
     }
-    if (state.ich?.infratentorial === true) { patch.ichLocation = 'infratentorial'; summary.push('infratentorial'); }
+    // The location list and the ICH score's "Infratentorial origin" answer can contradict each other: then neither is imported.
+    const site = state.details?.ichLocation, listed = ICH_LOCATION[site], infratentorial = state.ich?.infratentorial;
+    const location = infratentorial === true ? 'infratentorial' : listed;
+    if (infratentorial === true ? ['Lobar', 'Deep'].includes(site) : infratentorial === false && listed === 'infratentorial') summary.push('ICH location conflict (not imported)');
+    else if (location) { patch.ichLocation = location; summary.push(location); }
+    else if (site === 'Deep') summary.push('deep (basal ganglia/thalamus not recorded)');
   }
 
   if (classification === 'ischemic') {
@@ -130,7 +138,7 @@ export function screenerPrefillFromEncounter(state, nowMs = Date.now()) {
   // words (NCT05723926), whether the "Patient was on OAC at time of index stroke"; none of the
   // three facts is imported.
   const current = Boolean(kind) && state.context !== 'acute';
-  const noneConflict = !current && kind === 'none' && documentedIvtContext(note).medicationReconciliation;
+  const noneConflict = !current && kind === 'none' && documentedIvtContext(note, true).medicationReconciliation;
   if (current) summary.push(`${ANTICOAGULANT_TEXT[kind]} now (follow-up; use at onset not imported)`);
   if (noneConflict) summary.push('anticoagulant "none" conflicts with medication list (not imported)');
   if (kind && !noneConflict && !current) {

@@ -29,8 +29,8 @@ describe('restored optional documentation formats', () => {
     state.context = 'follow-up';
     const followup = buildSummary(state, now);
     expect(followup).toContain('· follow-up');
-    // A recorded administration is not hidden by a context change: it stays, flagged for reconciliation.
-    expect(followup).toContain('Recorded reperfusion treatment: [follow-up / review context, not acute ischemic stroke; reconcile]');
+    // A recorded administration is not hidden by a context change: it stays, as history of the index stroke (2026-12-25).
+    expect(followup).toContain('Recorded reperfusion treatment: from the index stroke (follow-up encounter); confirm against the acute record');
     expect(followup).toContain('IVT administration: not documented as given (entered time 2026-10-01 13:00 is invalid or future');
     expect(followup).not.toContain('Receiving stroke service');
   });

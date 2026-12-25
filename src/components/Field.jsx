@@ -1,24 +1,75 @@
 import React from 'react';
 import { localTimestamp } from '../encounter-timeline.js';
+import { readTyped } from '../typed-date-time.js';
 import TimestampOccurrence from './TimestampOccurrence.jsx';
 import TimestampNowButton from './TimestampNowButton.jsx';
 
-// A date or time typed only in part has no value, so nothing is stored; the field says so when it is left.
-const INCOMPLETE = { date: 'Date incomplete; not recorded.', time: 'Time incomplete; not recorded. Enter hours, minutes and AM or PM.', 'datetime-local': 'Date or time incomplete; not recorded.' };
+// While a number is typed, results and cautions keep their last settled content, on screen and in their live regions: the
+// 7 of 71 is not a child and the 1 of 142 not a low glucose.
+export const Typing = React.createContext(false);
+function useSettled(value) {
+  const typing = React.useContext(Typing), settled = React.useRef(value);
+  if (!typing) settled.current = value;
+  return settled.current;
+}
+export const Settled = ({ children }) => useSettled(children);
+
+// An entry typed only in part ("06:15" without AM or PM, "82kg") has no value and fires no change event, so the field is
+// checked on leaving it.
+const EXPECTED = { number: 'a number', date: 'month, day and year', time: 'hours, minutes and AM or PM', 'datetime-local': 'the full date, and the time with AM or PM' };
 
 // error (number fields the Encounter range-checks, encounter-inputs.js): undefined when nothing is entered, false
 // for an entry the Encounter uses, else the message shown under the input. aria-invalid is set either way because
 // Chromium reports a native min/max as invalid, and some are narrower than the Encounter's own range (glucose min 1).
 export function Field({ label, value, onChange, options, type = 'text', error, ...props }) {
-  const hint = React.useId(), [partial, setPartial] = React.useState(false);
+  const hint = React.useId(), [partial, setPartial] = React.useState(false), typed = React.useRef({ text: '', before: '' });
+  const dated = /date|time/.test(type), read = ({ value: now }) => {
+    if (!dated) return {};
+    const { text, before, unread, next } = typed.current, result = readTyped(type, text, before, next ? '' : now);
+    // An entry that could not be read stays unrecorded until the field changes.
+    return result.value === undefined && now && unread === now ? { value: '' } : result;
+  };
+  // What was typed so far takes effect before a correction, a step back, the browser's picker or the next entry.
+  const restart = ({ target }) => {
+    const { value: meant } = read(target);
+    if (meant && meant !== target.value) onChange(meant);
+    // A part that was cleared leaves no value: the last one still tells which parts change.
+    typed.current = { text: '', before: meant || target.value || typed.current.before, unread: meant === '' ? target.value : undefined };
+  };
+  const leave = ({ target }) => {
+    const { value: meant } = read(target);
+    setPartial(meant === '' || target.validity.badInput);
+    if (meant !== undefined && meant !== target.value) onChange(meant);
+    typed.current = { text: '', before: meant ?? target.value };
+  };
+  const press = e => {
+    const { key, target } = e, { text, done } = typed.current, digit = /\d/.test(key);
+    if (key === 'Enter') leave(e);
+    // Inside an entry a space separates; elsewhere it opens the browser's picker, which would swallow the A of "06:15 AM".
+    else if (/^(?:Backspace|Delete|Home|End|Page|F4|Arrow(?:Left|Up|Down))/.test(key) || key === 'Tab' && e.shiftKey || key === ' ' && !/[^\t]$/.test(text)) restart(e);
+    else if (e.altKey || e.ctrlKey || e.metaKey) return;
+    else if (key === 'Tab' || key === 'ArrowRight') typed.current.text += '\t';
+    else if (key.length === 1) {
+      // Digits after a finished entry are its seconds or the next entry. The browser would write them into a part of the
+      // finished one ("13300" as 13:00), so it no longer gets them; they count once they are a whole entry.
+      if (done && digit && !/:\d?$/.test(text)) { restart(e); typed.current.next = true; } else if (done && /[ap]/i.test(key) && /[ap]/i.test(text)) restart(e);
+      typed.current.text += key;
+      if (key === ' ' || done && digit || typed.current.next) e.preventDefault();
+      const { value: meant, final } = read(target);
+      if (!final) return;
+      e.preventDefault(); typed.current.done = final === true; setPartial(false);
+      if (meant !== undefined) onChange(meant);
+    }
+  };
   const displayed = type === 'datetime-local' && /(?:Z|[+-]\d{2}:\d{2})$/.test(value || '') && Number.isFinite(Date.parse(value)) ? localTimestamp(Date.parse(value)) : value;
-  // Times show to the minute, even where "Set to now" stored seconds: beside a seconds part the browser takes the A of a
-  // typed "0615AM" for seconds, and the time that stood there before keeps its PM.
+  // Times show to the minute even where "Now" stored seconds: beside a seconds part the browser takes the A of a typed
+  // "0615AM" for seconds, so the time stays incomplete or keeps its PM.
   const shown = type.includes('time') ? String(displayed ?? '').replace(/(\d{2}:\d{2}):\d{2}(?:\.\d+)?$/, '$1') : displayed ?? '';
-  const incomplete = partial && !value && INCOMPLETE[type], issue = incomplete || error;
-  const control = <label className="workspace-field"><span>{label}</span>{options ? <select aria-label={label} value={value ?? ''} onChange={e => onChange(e.target.value)} {...props}>{options.map(([v, text]) => <option key={String(v)} value={v}>{text}</option>)}</select> : <input aria-label={label} aria-invalid={issue === undefined ? undefined : Boolean(issue)} value={shown} type={type} onChange={e => onChange(e.target.value)} onBlur={INCOMPLETE[type] && (e => setPartial(e.target.validity.badInput))} {...props} aria-describedby={[props['aria-describedby'], issue && hint].filter(Boolean).join(' ') || undefined} />}{issue && <small id={hint} role={incomplete ? 'alert' : undefined} className="field-error">{issue}</small>}</label>;
+  const issue = useSettled(partial && !value ? `Not recorded: enter ${EXPECTED[type]}.` : error);
+  const control = <label className="workspace-field"><span>{label}</span>{options ? <select aria-label={label} value={value ?? ''} onChange={e => onChange(e.target.value)} {...props}>{options.map(([v, text]) => <option key={String(v)} value={v}>{text}</option>)}</select> : <input aria-label={label} aria-invalid={issue === undefined ? undefined : Boolean(issue)} value={shown} type={type} onChange={({ target }) => { if (target.value && !/\d/.test(typed.current.text)) typed.current.before = target.value; setPartial(false); onChange(target.value); }} onBlur={EXPECTED[type] && leave} {...(dated && { onFocus: ({ target }) => { typed.current = { text: '', before: target.value }; }, onPointerDown: restart, onKeyDown: press })} {...props} aria-describedby={[props['aria-describedby'], issue && hint].filter(Boolean).join(' ') || undefined} />}{issue && <small id={hint} role={partial ? 'alert' : undefined} className="field-error">{issue}</small>}</label>;
   return type === 'datetime-local' ? <div>{control}<TimestampOccurrence label={label} value={displayed} instant={value} onChange={instant => onChange(instant || displayed)} /></div> : control;
 }
+export const TextField = ({ label, value, onChange, id }) => <label className="workspace-field"><span>{label}</span><textarea id={id} aria-label={label} rows={2} value={value || ''} onChange={e => onChange(e.target.value)} /></label>;
 export function TimestampField({ label, value, onChange, shortcut }) {
-  return <div><Field label={label} value={value} type="datetime-local" onChange={onChange} /><TimestampNowButton label={shortcut} hasValue={Boolean(value)} onUseNow={instant => onChange(new Date(instant).toISOString())} /></div>;
+  return <div className="timestamp-field"><Field label={label} value={value} type="datetime-local" onChange={onChange} /><TimestampNowButton label={shortcut} hasValue={Boolean(value)} onUseNow={instant => onChange(new Date(instant).toISOString())} /></div>;
 }

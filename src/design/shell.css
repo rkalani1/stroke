@@ -12,81 +12,107 @@ a { color: rgb(var(--link-600)); text-decoration: underline; text-underline-offs
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 2px solid rgb(var(--c-focus)); outline-offset: 3px; }
 button:disabled { opacity: .55; cursor: not-allowed; }
 .workspace-shell { position: relative; max-width: 1184px; min-height: calc(100vh - 48px); margin: 0 auto; padding: 0 var(--space-12) var(--space-16); background: var(--shell-bg); border: 1px solid var(--shell-border); border-radius: var(--radius-shell); box-shadow: var(--shell-shadow); }
-.workspace-header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: "brand search nav more"; align-items: center; gap: var(--space-8); margin: 0 -24px; padding: var(--space-7) var(--space-12); background: var(--surface); border-bottom: 1px solid var(--line); border-radius: var(--radius-shell) var(--radius-shell) 0 0; }
-.workspace-brand { grid-area: brand; display: inline-flex; align-items: center; gap: var(--space-5); min-height: 44px; min-width: 44px; font: 700 var(--display-lg)/var(--leading-none) var(--font-display); letter-spacing: -.035em; color: var(--ink); text-decoration: none; }
+/* One row; with enlarged text More, then the tabs too, wrap to a second one and stay at its right end, where the More
+   panel has room. */
+.workspace-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-4) var(--space-8); margin: 0 -24px; padding: var(--space-5) var(--space-12); background: var(--surface); border-bottom: 1px solid var(--line); border-radius: var(--radius-shell) var(--radius-shell) 0 0; }
+.workspace-brand { display: inline-flex; align-items: center; gap: var(--space-5); min-height: 44px; border-radius: var(--radius-md); font: 700 var(--display-lg)/var(--leading-none) var(--font-display); letter-spacing: -.035em; color: var(--ink); text-decoration: none; }
 .workspace-mark { display: grid; place-items: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: 9px; background: linear-gradient(145deg, rgb(var(--cobalt-500)), rgb(var(--cobalt-700))); color: #fff; box-shadow: var(--glow-accent); }
 .workspace-mark svg { width: 20px; height: 20px; }
-.workspace-search { grid-area: search; justify-self: start; display: inline-flex; align-items: center; gap: var(--space-5); width: min(340px, 100%); min-height: 44px; padding: var(--space-4) var(--space-5) var(--space-4) var(--space-7); border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface-2); color: var(--mute); font-size: var(--text-md); text-align: left; transition: border-color calc(var(--dur) * var(--motion-scale)) var(--ease), background-color calc(var(--dur) * var(--motion-scale)) var(--ease); }
+.workspace-search { flex: 1 0 44px; max-width: 340px; margin-right: auto; container-type: inline-size; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-5); min-height: 44px; padding: var(--space-4) var(--space-5) var(--space-4) var(--space-7); border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface-2); color: var(--mute); font-size: var(--text-md); text-align: left; transition: border-color calc(var(--dur) * var(--motion-scale)) var(--ease), background-color calc(var(--dur) * var(--motion-scale)) var(--ease); }
 .workspace-search:hover { border-color: rgb(var(--c-line-control)); background: var(--surface); color: var(--ink-2); }
 .workspace-search__text { flex: 1; }
 .workspace-search kbd, .utility-shortcuts kbd, .quick-search kbd { display: inline-flex; align-items: center; min-height: 22px; padding: 0 var(--space-3); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: var(--radius-sm); background: var(--surface); font: 400 var(--text-2xs)/var(--leading-none) var(--mono-font); color: var(--ink-2); }
+/* The field takes the width the header row leaves: the key hint goes first, then the word, which stays in the
+   button's accessible name. */
+@container (max-width: 9.6em) { .workspace-search kbd { display: none; } }
+@container (max-width: 5.3em) { .workspace-search__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 .search-ico { width: 18px; height: 18px; flex-shrink: 0; }
 .nav-ico { display: none; width: 18px; height: 18px; flex-shrink: 0; }
-.workspace-secondary { grid-area: nav; display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-2); padding: var(--space-2); background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius-card); font-size: var(--text-md); }
+.workspace-secondary { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-2); padding: var(--space-2); background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius-card); font-size: var(--text-md); }
 .workspace-secondary > a, .workspace-utilities > summary { display: flex; align-items: center; justify-content: center; gap: var(--space-3); min-width: 44px; min-height: 40px; padding: var(--space-4) var(--space-7); border-radius: var(--radius-md); color: var(--ink-2); text-decoration: none; font-weight: 600; white-space: nowrap; transition: background-color calc(var(--dur) * var(--motion-scale)) var(--ease), color calc(var(--dur) * var(--motion-scale)) var(--ease); }
 .workspace-secondary > a:hover, .workspace-utilities > summary:hover { background: var(--surface); color: var(--ink); }
 .workspace-secondary > a[aria-current="page"] { background: rgb(var(--c-accent-2)); color: rgb(var(--c-on-accent)); box-shadow: var(--elev-1); }
-.workspace-utilities { grid-area: more; position: relative; font-size: var(--text-md); }
-/* More sits outside the nav track, so it keeps the full 44px target the 40px nav pills trade for the track. */
-.workspace-utilities > summary { list-style: none; gap: var(--space-4); min-height: 44px; }
+.workspace-utilities { position: relative; font-size: var(--text-md); }
+/* More sits outside the nav track, so it keeps the full 44px target the 40px nav pills trade for the track.
+   Its padding hangs over the content edge, so the arrow lines up with what is below. */
+.workspace-utilities > summary { list-style: none; gap: var(--space-4); min-height: 44px; margin-right: -11px; }
 .workspace-utilities > summary::-webkit-details-marker { display: none; }
 .workspace-utilities > summary::after { content: ''; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); }
 .workspace-utilities[open] > summary { background: var(--surface); color: var(--ink); }
 .utility-panel { position: absolute; right: 0; z-index: 50; top: calc(100% + 8px); padding: var(--space-10); width: min(320px, calc(100vw - 32px)); max-height: 75vh; overflow-y: auto; border: 1px solid var(--panel-border); border-radius: var(--radius-lg); background: var(--card); box-shadow: var(--elev-3); }
 .utility-panel > * + * { margin-top: var(--space-6); }
-.utility-panel select { display: block; width: 100%; border: 1px solid rgb(var(--c-line-control)); border-radius: var(--radius-md); padding: var(--space-4) var(--space-6); background: var(--surface-2); color: var(--ink); }
-.utility-panel p { font-size: var(--text-sm); color: var(--ink-2); }
-.utility-panel > .utility-action { min-height: 44px; border: 1px solid var(--line); padding: var(--space-4) var(--space-6); border-radius: var(--radius-md); background: var(--paper-2); }
-.utility-panel .utility-action { width: 100%; font-weight: 600; color: var(--ink); }
+.utility-action { width: 100%; border: 1px solid var(--line); padding: var(--space-4) var(--space-6); border-radius: var(--radius-md); background: var(--paper-2); color: var(--ink); font-weight: 600; }
+.utility-action:hover { border-color: rgb(var(--c-line-control)); }
+/* The encounter's own controls first, then the app's, then what only informs. */
+.utility-panel .utility-theme { flex-direction: row; align-items: center; margin: var(--space-6) 0 0; padding-top: var(--space-6); border-top: 1px solid var(--line); }
+.utility-theme > span { flex: 1 0 45%; }
+.utility-about { display: grid; gap: var(--space-2); font-size: var(--text-xs); color: var(--mute); }
 .utility-shortcuts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
-@media (pointer: coarse) { .utility-shortcuts { display: none; } }
+@media (pointer: coarse) { .utility-shortcuts, .workspace-search kbd { display: none; } }
 /* ── Case bar: the current encounter, pinned on every tab ──
    CaseBar publishes its measured height as --case-bar-h in a layout effect, before the
    bar first paints, so no CSS fallback is needed. The old :root:has(.case-bar) fallback
    made Chrome restyle the whole document (≈3,500 elements) on every Encounter keystroke
    once Calculators had been opened (2026-10-21, 4× CPU: median keystroke 232 → 88 ms). */
-:root { --header-h: 72px; }
 html { scroll-padding-top: calc(var(--header-h) + var(--case-bar-h) + 8px); }
 .workspace-header { position: sticky; top: 0; z-index: 50; }
-.case-bar { position: sticky; top: var(--header-h); z-index: 45; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-8); min-height: 58px; margin: 0 -24px; padding: 7px var(--space-12); background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 6px 18px -16px rgba(20, 51, 65, .45); font-variant-numeric: tabular-nums; }
+.case-bar { position: sticky; top: var(--header-h); z-index: 45; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-8); min-height: 54px; margin: 0 -24px; padding: var(--space-3) var(--space-12); background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 6px 18px -16px rgba(20, 51, 65, .45); font-variant-numeric: tabular-nums; }
+.case-bar__head { flex-shrink: 0; display: flex; align-items: center; gap: var(--space-6); }
 .case-bar__dx { flex-shrink: 0; display: inline-flex; align-items: center; min-height: 34px; padding: var(--space-2) var(--space-6); border-radius: var(--radius-pill); background: var(--accent-soft); color: var(--accent-ink); font: 700 var(--text-md)/var(--leading-tight) var(--font-display); text-decoration: none; white-space: nowrap; }
-.case-bar__dx { gap: 5px; }
 /* Public Sans 500 is already loaded; a Bricolage 500 face here was fetched on the first keystroke. */
-.case-bar__demo { font-family: var(--font-sans); font-weight: 500; }
-.case-bar__time { flex-shrink: 0; }
-.case-bar__label-short, .case-bar__copy-short { display: none; }
+.case-bar__demo { margin-left: 5px; font-family: var(--font-sans); font-weight: 500; }
 .case-bar__dx[data-dx="ich"], .case-bar__dx[data-dx="sah"] { background: var(--critical-soft); color: var(--critical); }
 .case-bar__dx[data-dx="tia"] { background: var(--caution-soft); color: var(--caution); }
 /* Measurements never clip: when a row is full the actions move to a second row. */
-.case-bar__items { display: flex; align-items: stretch; gap: var(--space-2) var(--space-9); min-width: max-content; overflow: visible; }
-.case-bar__item { display: flex; flex-direction: column; justify-content: center; min-width: max-content; }
+.case-bar__items { display: flex; align-items: baseline; gap: var(--space-2) var(--space-8); }
+.case-bar__treatment { display: contents; }
+/* Label over value, with a time-window pill beside the label, so every cell is two lines high. */
+.case-bar__item { display: grid; grid-template-columns: auto auto; justify-content: start; white-space: nowrap; }
 /* Labels sit at the 11px floor; uppercase tracking is kept light so the row still fits phones. */
 .case-bar__label { font: 600 var(--text-2xs)/var(--leading-tight) var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
-.case-bar__value { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-3); white-space: nowrap; font: 700 var(--text-2xl)/var(--leading-tight) var(--font-display); color: var(--ink); }
-.case-bar__value small { font: 500 var(--text-2xs)/var(--leading-none) var(--font-sans); color: var(--mute); }
-.case-bar__window { align-self: center; display: inline-flex; align-items: center; padding: 3px var(--space-4); border-radius: var(--radius-pill); background: var(--accent-soft); color: var(--accent-ink); font: 700 var(--text-xs)/var(--leading-none) var(--font-sans); white-space: nowrap; }
+.case-bar__short { display: none; }
+.case-bar__value { grid-column: 1 / -1; justify-self: start; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-3); font: 700 var(--text-2xl)/var(--leading-tight) var(--font-display); color: var(--ink); }
+.case-bar__value small { font: 500 var(--text-2xs)/var(--leading-tight) var(--font-sans); color: var(--mute); }
+.case-bar__window { grid-area: 1 / 2; align-self: center; margin: -3px 0 -3px var(--space-3); padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); background: var(--accent-soft); color: var(--accent-ink); font: 700 var(--text-xs)/var(--leading-none) var(--font-sans); }
 .case-bar__window[data-tone="caution"] { background: var(--caution-soft); color: var(--caution); }
 .case-bar__window[data-tone="critical"] { background: var(--critical-soft); color: var(--critical); }
 .case-bar__window[data-tone="neutral"] { background: var(--paper-2); color: var(--ink-2); }
 /* Solid so the exposure flag stays distinct beside every diagnosis colour (≈6.5:1 both themes). */
-.case-bar__badge { flex-shrink: 0; display: inline-flex; align-items: center; min-height: 26px; padding: var(--space-1) var(--space-5); border-radius: var(--radius-pill); background: var(--caution); color: var(--surface); font: 700 var(--text-xs)/var(--leading-tight) var(--font-sans); white-space: nowrap; }
+.case-bar__badge { flex-shrink: 0; display: inline-flex; align-items: center; min-height: 26px; padding: var(--space-1) var(--space-5); border-radius: var(--radius-pill); background: var(--caution); color: var(--surface); font: 700 var(--text-xs)/var(--leading-tight) var(--font-sans); text-decoration: none; white-space: nowrap; }
+.case-bar__badge:hover { filter: brightness(1.08); }
 /* Multi-trigger prompts (ICH neurosurgery) read as a list, one trigger per line. */
 .workspace-trigger-list { margin: var(--space-2) 0 0; padding-left: var(--space-9); list-style: disc; }
 .workspace-trigger-list li + li { margin-top: 3px; }
 /* Flagged values carry a glyph as well as colour; the value is a flex row, so the glyph pulls in and rides high. */
 .case-bar__flag { margin-left: -4px; align-self: flex-start; font: 700 .75em/var(--leading-none) var(--font-sans); font-size: max(.75em, var(--text-2xs)); color: var(--caution); }
-a.case-bar__badge { text-decoration: none; }
-a.case-bar__badge:hover { filter: brightness(1.08); }
 /* The empty-value dash uses the already-loaded Public Sans 500; Bricolage ships only 700. */
 .case-bar__item[data-empty] .case-bar__value { color: var(--faint); font-family: var(--font-sans); font-weight: 500; }
 .case-bar__item[data-flag="caution"] .case-bar__value, .case-bar__item[data-flag="caution"] .case-bar__value small { color: var(--caution); }
 .case-bar__item[data-flag="critical"] .case-bar__value, .case-bar__item[data-flag="critical"] .case-bar__value small { color: var(--critical); }
 /* A partial itemized NIHSS reads "12 partial" in text; the softer ink is only a second cue. */
 .case-bar__item[data-flag="partial"] .case-bar__value { color: var(--ink-2); }
-.case-bar__actions { display: flex; align-items: center; gap: var(--space-3); margin-left: auto; flex-shrink: 0; }
-.case-bar__link { display: inline-flex; align-items: center; min-height: 36px; padding: var(--space-3) var(--space-6); border-radius: var(--radius-md); background: var(--paper-2); color: var(--ink-2); font-size: var(--text-sm); font-weight: 600; text-decoration: none; white-space: nowrap; }
-.case-bar__link:hover { background: var(--line); color: var(--ink); }
-.case-bar__copy { min-height: 36px; padding: var(--space-3) var(--space-7); border: 0; border-radius: var(--radius-md); background: rgb(var(--cobalt-600)); color: #fff; font-size: var(--text-sm); font-weight: 700; white-space: nowrap; box-shadow: var(--elev-1); }
+/* A held dose reads "IVT dose Held!" on the label line with the reason under it. */
+.case-bar__item[data-held] { display: block; font-size: var(--text-xs); line-height: var(--leading-tight); }
+.case-bar__item[data-held] .case-bar__value { display: inline; font-size: var(--text-sm); }
+.case-bar__item[data-held] .case-bar__flag { margin-left: 1px; }
+.case-bar__item[data-held] .case-bar__value small { display: block; margin-top: var(--space-1); font-size: var(--text-xs); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+/* Values are links to their fields; the line under one marks something to act on. */
+a.case-bar__item { min-width: 38px; color: inherit; text-decoration: none; border-radius: var(--radius-sm); }
+a.case-bar__item + a.case-bar__item { justify-content: center; }
+a.case-bar__item:is([data-flag="caution"], :hover):not([data-held]) .case-bar__value { box-shadow: 0 1px 0 currentColor; }
+.case-bar__actions { flex: 1 0 auto; display: flex; align-items: center; }
+/* The links take whatever width the measurements and Copy leave, and each one shows only where it fits whole:
+   a full row drops them from the end instead of growing a second row. All stay one tap away in Protocols. With wider
+   text spacing a link sets on two lines instead of running over the values. */
+.case-bar__links { flex: 1 1 0; min-width: 0; container-type: inline-size; display: flex; justify-content: flex-end; font-size: var(--text-sm); }
+.case-bar__link { margin-right: var(--space-7); padding-block: var(--space-4); color: rgb(var(--link-600)); font-weight: 600; line-height: var(--leading-tight); text-decoration: none; }
+.case-bar__link:hover { text-decoration: underline; }
+@container (max-width: 32.9em) { .case-bar__link:nth-child(n + 5) { display: none; } }
+@container (max-width: 27.7em) { .case-bar__link:nth-child(n + 4) { display: none; } }
+@container (max-width: 21.6em) { .case-bar__link:nth-child(n + 3) { display: none; } }
+@container (max-width: 14.6em) { .case-bar__link:nth-child(n + 2) { display: none; } }
+@container (max-width: 8.5em) { .case-bar__link { display: none; } }
+.case-bar__copy { min-height: 36px; padding: var(--space-3) var(--space-7); border: 0; border-radius: var(--radius-md); background: rgb(var(--c-accent-2)); color: rgb(var(--c-on-accent)); font-size: var(--text-sm); font-weight: 700; line-height: var(--leading-tight); white-space: nowrap; box-shadow: var(--elev-1); }
 .case-bar__copy:hover { background: rgb(var(--cobalt-700)); }
 .encounter-section-nav { top: calc(var(--header-h) + var(--case-bar-h)); z-index: 40; }
 /* html scroll-padding clears the case bar; margins below clear the in-page sticky bars. */
@@ -129,28 +155,38 @@ html[data-theme="dark"] .case-bar { box-shadow: 0 6px 18px -14px rgba(0, 0, 0, .
 .quick-search { width: min(640px, calc(100vw - 24px)); max-height: min(78vh, 680px); margin: 10vh auto auto; padding: 0; border: 1px solid var(--panel-border); border-radius: var(--radius-xl); background: var(--card); color: var(--ink); box-shadow: var(--elev-3); overflow: hidden; }
 .quick-search::backdrop { background: rgb(10 19 26 / .38); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
 .quick-search__panel { display: flex; flex-direction: column; max-height: inherit; }
-.quick-search__field { display: flex; align-items: center; gap: var(--space-5); padding: var(--space-5) var(--space-7); border-bottom: 1px solid var(--line); }
+/* The rule under the field is its focus indicator: a full box across the top of the dialog would read as an error. */
+.quick-search__field { display: flex; align-items: center; gap: var(--space-5); padding: var(--space-4) var(--space-8); border-bottom: 2px solid var(--line); }
+.quick-search__field:has(input:focus-visible) { border-color: rgb(var(--c-focus)); }
 .quick-search__field svg { width: 20px; height: 20px; color: var(--mute); flex-shrink: 0; }
 .quick-search__field input { flex: 1; min-width: 0; min-height: 44px; border: 0; background: transparent; color: var(--ink); font-size: var(--text-2xl); outline: none; }
 .quick-search__field input:focus-visible { outline: none; }
 .quick-search__field input::-webkit-search-cancel-button { display: none; }
-.quick-search__close { min-height: 32px !important; padding: var(--space-1) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); font: 400 var(--text-xs) var(--mono-font); color: var(--ink-2); }
+/* A key cap with a keyboard, a plain word on touch; the target is 44 px either way. */
+.quick-search__close { position: relative; min-height: 32px; padding: var(--space-1) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); font: 400 var(--text-xs) var(--mono-font); color: var(--ink-2); }
+.quick-search__close::before { content: ''; position: absolute; inset: -7px -4px; }
+.quick-search__close-touch { display: none; }
 .quick-search__results { overflow-y: auto; padding: var(--space-3) var(--space-4) var(--space-5); overscroll-behavior: contain; }
 .quick-search__group { margin: var(--space-5) var(--space-4) var(--space-2); font: 600 var(--text-2xs)/var(--leading-tight) var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
-.quick-search__results a[role="option"] { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-6); min-height: 44px; padding: var(--space-5) var(--space-6); border-radius: var(--radius-md); color: var(--ink); text-decoration: none; }
+.quick-search__results a[role="option"] { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-1) var(--space-6); min-height: 44px; padding: var(--space-6) var(--space-4); border-radius: var(--radius-md); color: var(--ink); line-height: var(--leading-snug); text-decoration: none; }
 .quick-search__results a[data-active="true"] { background: var(--accent-soft); color: var(--accent-ink); box-shadow: inset 3px 0 0 rgb(var(--c-accent)); }
 .quick-search__results a[data-more] .quick-search__title { font-weight: 500; color: rgb(var(--link-600)); }
 html[data-theme="dark"] .quick-search__results a[data-more] .quick-search__title { color: rgb(var(--link-400)); }
 .quick-search__title { font-weight: 600; font-size: var(--text-lg); }
 .quick-search__meta { flex-shrink: 0; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-xs); color: var(--mute); }
-.quick-search__empty { padding: var(--space-4); }
-.quick-search__empty > p { margin: var(--space-2) 0 var(--space-4); font: 600 var(--text-2xs)/var(--leading-tight) var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
-.quick-search__chips { display: flex; flex-wrap: wrap; gap: var(--space-3); list-style: none; padding: 0; margin: 0; }
-.quick-search__chips a { display: inline-flex; align-items: center; min-height: 40px; padding: var(--space-3) var(--space-6); border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface-2); color: var(--ink); font-size: var(--text-md); font-weight: 600; text-decoration: none; }
-.quick-search__chips a:hover { border-color: rgb(var(--c-line-control)); }
+/* A trial row: the registry title in full under the short name, because it says which study this is. */
+.quick-search__results a[href^="#/trials/database?"] { flex-direction: column; }
+.quick-search__results a[href^="#/trials/database?"] > .quick-search__meta { max-width: 100%; white-space: normal; }
+/* On a phone a long source line sets under the title instead of squeezing it. */
+@media (max-width: 480px) { .quick-search__results a[role="option"] { flex-wrap: wrap; } .quick-search__meta { max-width: 100%; } }
+/* Starting points, before a search or when nothing matches. */
+.quick-search__chips { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-inline: var(--space-4); }
+.quick-search__chips .quick-search__group { flex-basis: 100%; margin-inline: 0; }
+.quick-search__chips a[role="option"] { align-items: center; padding: var(--space-3) var(--space-6); border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface-2); }
+.quick-search__chips a[data-active="true"] { border-color: currentColor; background: var(--accent-soft); box-shadow: none; }
+.quick-search__chips .quick-search__title { font-size: var(--text-md); }
 .quick-search__hint { padding: var(--space-5) var(--space-4); color: var(--mute); font-size: var(--text-md); }
-.quick-search__close-touch { display: none; font-family: var(--font-sans); }
-@media (pointer: coarse) { .quick-search__footer { display: none !important; } .quick-search__close { min-height: 44px !important; min-width: 44px; } .quick-search__close-key { display: none; } .quick-search__close-touch { display: inline; } }
+@media (pointer: coarse) { .quick-search__footer { display: none !important; } .quick-search__close { border: 0; background: none; font: 600 var(--text-md) var(--font-sans); } .quick-search__close-key { display: none; } .quick-search__close-touch { display: inline; } }
 /* The key hints wrap rather than clip under wider text spacing (WCAG 1.4.12; the dialog hides overflow). */
 .quick-search__footer { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; padding: var(--space-4) var(--space-7); border-top: 1px solid var(--line); font-size: var(--text-xs); color: var(--mute); }
 
@@ -162,10 +198,13 @@ html[data-theme="dark"] .quick-search__results a[data-more] .quick-search__title
 .workspace-result[data-tone="ok"] { background: var(--confirm-soft); border-color: rgb(var(--c-confirm) / .4); color: var(--confirm); }
 html[data-theme="dark"] .workspace-result[data-tone="value"] { color: var(--ink); }
 .workspace-inline-action { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4) var(--space-8); }
+[data-view] .workspace-inline-action > span:first-child:not(:last-child) { flex: 1 1 22rem; }
 .workspace-inline-action > a, .workspace-inline-links > :is(a, button) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 .workspace-inline-links { display: inline-flex; flex-wrap: wrap; gap: 0 var(--space-8); }
 /* A button among inline links (Search on the retired page) reads as one of them. */
 .workspace-inline-links > button { padding: 0; border: 0; background: none; color: rgb(var(--link-600)); text-decoration: underline; text-underline-offset: 3px; }
+/* The Encounter's "Not saved" line: its 44 px button is space enough. */
+.encounter-toolbar + [role="status"] > .workspace-help { margin: calc(-1 * var(--space-4)) 0 0; }
 .workspace-linked { display: inline-flex; align-items: center; gap: var(--space-4); margin: var(--space-8) 0 0; padding: var(--space-2) var(--space-5); border-radius: var(--radius-pill); background: var(--paper-2); color: var(--ink-2); font-size: var(--text-xs); font-weight: 600; }
 .workspace-linked::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: rgb(var(--c-confirm)); }
 /* ── Selected states: one pattern per control family ─────────────────────────
@@ -182,7 +221,7 @@ html[data-theme="dark"] .workspace-result[data-tone="value"] { color: var(--ink)
    [data-theme] override. Navigation is separate: the current page is a fill in
    the desktop nav and an --accent-soft wash in the phone tab bar.
    ───────────────────────────────────────────────────────────────────────── */
-.segmented input:checked + span, .unit-toggle input:checked + span, .consultation-switch input:checked + span,
+.segmented input:checked + span,
 .trials-surface > [role="tablist"] [aria-selected="true"] { background: rgb(var(--c-accent-2)); color: rgb(var(--c-on-accent)); box-shadow: var(--elev-1); }
 .nihss-option input:checked + span { background: rgb(var(--c-accent-2)); border-color: rgb(var(--c-accent-2)); }
 .nihss-option input:checked + span :is(b, small) { color: rgb(var(--c-on-accent)); }
@@ -191,20 +230,27 @@ html[data-theme="dark"] .workspace-result[data-tone="value"] { color: var(--ink)
 .trials-surface button[aria-pressed="false"] { border-color: rgb(var(--c-line-control)); }
 .vessel-chips button[aria-pressed="false"]:hover, .trials-surface button[aria-pressed="false"]:hover, .nihss-option:hover input:not(:checked) + span { border-color: rgb(var(--c-accent)); }
 /* ── Encounter quick-entry controls ── */
-.segmented, .unit-toggle { display: inline-flex; gap: var(--space-1); padding: 3px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--paper-2); }
-.segmented label, .unit-toggle label { position: relative; display: block; }
-.segmented input, .unit-toggle input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.segmented span, .unit-toggle span { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: var(--space-3) var(--space-7); border-radius: var(--radius-sm); font-size: var(--text-sm); font-weight: 600; color: var(--ink-2); }
-.segmented input:focus-visible + span, .unit-toggle input:focus-visible + span { outline: 2px solid rgb(var(--c-focus)); outline-offset: 2px; }
+.segmented { display: inline-flex; gap: var(--space-1); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--paper-2); }
+.segmented label { position: relative; display: block; }
+.segmented input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.segmented span { display: flex; align-items: center; justify-content: center; min-width: 38px; min-height: 38px; margin: 3px; padding: 0 var(--space-6); border-radius: var(--radius-sm); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; color: var(--ink-2); }
+.segmented input:focus-visible + span { outline: 2px solid rgb(var(--c-focus)); outline-offset: 2px; }
 .weight-field { display: flex; align-items: flex-end; gap: var(--space-4); min-width: 0; }
 .weight-field > .workspace-field { flex: 1; }
-.weight-field .unit-toggle { margin: var(--space-4) 0; flex-shrink: 0; }
-.lkw-block { margin: var(--space-4) 0 var(--space-2); padding: var(--space-6) var(--space-7) var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-2); }
-.lkw-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; }
-.lkw-row .timestamp-shortcut { margin: var(--space-4) 0; }
-.nihss-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4) var(--space-8); }
-.nihss-head h3 { margin: var(--space-6) 0 var(--space-4); }
-.nihss-tools, .safety-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-6); }
+.weight-field .unit-toggle { flex-shrink: 0; }
+.lkw-block { padding: var(--space-6) var(--space-7) var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-2); }
+/* Date, then time with its Now button, then the unknown box: one row on wide screens. On a phone the date and the
+   time each keep a full row, because a clipped hour or AM/PM misstates LKW. */
+.lkw-row { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-6) var(--space-8); }
+.lkw-row > .workspace-field { flex: 1 1 11rem; }
+.lkw-row > .timestamp-field { flex: 1 1 13rem; }
+.lkw-row > .workspace-check { margin: 0; }
+.timestamp-field { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-4); min-width: 0; }
+.timestamp-field > :first-child { flex: 1 1 13.5rem; min-width: 0; }
+.timestamp-field > .workspace-field { flex-basis: 8rem; }
+.encounter-toolbar, .nihss-head, .nihss-tools, .safety-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); }
+.nihss-head, .nihss-tools { justify-content: space-between; }
+#calc-nihss > .workspace-field, #calc-dapt > .workspace-field { max-width: 22rem; }
 .nihss-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: var(--space-5) var(--space-8); margin-top: var(--space-4); }
 .nihss-row { min-width: 0; margin: 0; padding: var(--space-4) var(--space-5) var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
 .nihss-row:focus-visible, .nihss-row:focus-within { border-color: rgb(var(--c-focus) / .6); }
@@ -219,8 +265,12 @@ html[data-theme="dark"] .workspace-result[data-tone="value"] { color: var(--ink)
 .nihss-option small { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; font-size: var(--text-2xs); line-height: var(--leading-tight); color: var(--mute); }
 .nihss-choice { margin: var(--space-2) var(--space-1) 0; font-size: var(--text-xs); color: var(--ink-2); }
 .workspace-help[data-tone="caution"] { color: var(--caution); font-weight: 600; }
-/* An out-of-range number entry, named under its input (Encounter) or label (worksheets); not on the Protocols surface. */
+/* An out-of-range number entry, named under its input; worksheets have their own rule (.calc-item); not on the Protocols surface. */
 .encounter-workflow .field-error { display: block; font-size: var(--text-sm); font-weight: 600; color: var(--caution); }
+:is([data-view], .trials-surface) .workspace-field [aria-invalid="true"] { border-color: var(--caution); box-shadow: inset 0 0 0 1px var(--caution); }
+/* Fields line up at their inputs. A message under one input must not push its neighbours down, nor a text area their labels. */
+[data-view] :is(.field-grid, .lkw-row, .timestamp-field):has(.field-error, textarea) { align-items: start; }
+:is(.lkw-row, .timestamp-field):has(.field-error) > :is(button, .workspace-check) { margin-top: calc(1.5em + var(--space-2)); }
 /* One disclosure marker outside the protected protocol content. */
 :is(.encounter-workflow, .reference-surface, .trials-surface, .quick-reference, .tools-surface) summary { list-style: none; }
 :is(.encounter-workflow, .reference-surface, .trials-surface, .quick-reference, .tools-surface) summary::-webkit-details-marker { display: none; }
@@ -230,38 +280,30 @@ html[data-theme="dark"] .workspace-result[data-tone="value"] { color: var(--ink)
 /* Evidence rows: title (and a study's year) beside the marker on the first line; a study's headline,
    or a topic's bottom line and contents, on full-width lines below. */
 .reference-card > summary { flex-wrap: wrap; }
-.reference-card > summary > span:first-child { flex: 1 1 0; min-width: 0; }
-.reference-surface summary > .reference-year { flex-shrink: 0; margin-left: 0; white-space: nowrap; }
-.reference-surface summary > :is(.reference-headline, .reference-bottom-line, .reference-contents) { order: 3; flex-basis: 100%; }
+:is(.reference-card > summary, .reference-study-results a) > span:first-child { flex: 1 1 0; min-width: 0; }
+.reference-surface :is(.reference-headline, .reference-bottom-line, .reference-contents) { order: 3; flex-basis: 100%; }
 .safety-group { margin: var(--space-6) 0; padding: 0; border: 0; min-width: 0; }
 .safety-group > legend { margin-bottom: var(--space-2); font-size: var(--text-sm); font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: var(--ink-2); }
 .safety-group[data-tier="absolute"] > legend { color: var(--critical); }
 .safety-group[data-tier="relative"] > legend { color: var(--caution); }
 .safety-group[data-tier="correctable"] > legend { color: var(--accent-ink); }
 .workspace-secondary-action[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
-/* Line up checklist selects across a row when some labels wrap. */
-@media (min-width: 481px) { .safety-group .workspace-field > span { display: flex; align-items: flex-end; min-height: 3.2em; } }
 .nihss-option input:focus-visible + span { outline: 2px solid rgb(var(--c-focus)); outline-offset: 2px; }
 .vessel-chips { margin: var(--space-6) 0 var(--space-2); padding: 0; border: 0; min-width: 0; }
 .vessel-chips legend { margin-bottom: var(--space-3); font-size: var(--text-md); font-weight: 600; color: var(--ink-2); }
 .vessel-chips legend span { font-weight: 400; color: var(--mute); }
 .vessel-chips > div { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-.vessel-chips button { min-height: 44px !important; padding: var(--space-3) var(--space-6); border: 1px solid rgb(var(--c-line-control)); border-radius: var(--radius-pill); background: var(--surface); color: var(--ink-2); font-size: var(--text-sm); font-weight: 600; }
+.vessel-chips button { min-width: 44px; min-height: 44px !important; padding: var(--space-3) var(--space-5); border: 1px solid rgb(var(--c-line-control)); border-radius: var(--radius-pill); background: var(--surface); color: var(--ink-2); font-size: var(--text-sm); font-weight: 600; }
 .vessel-chips button[aria-pressed="false"]:hover { color: var(--ink); }
-/* Four columns only once the CT review cell fits its longest value ('Hemorrhage present (reviewed)'). */
-@media (min-width: 1232px) { .field-grid.field-grid--vitals { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (max-width: 768px) { .field-grid--vitals { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 480px) { .field-grid.field-grid--vitals { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2) var(--space-5); } .field-grid--vitals > :nth-child(3), .field-grid--vitals > :last-child { grid-column: 1 / -1; } }
+/* BP and glucose share a row at every width. The CT review joins them only where its longest value ('Hemorrhage
+   present (reviewed)') fits. */
+[data-view] .field-grid.field-grid--vitals { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 481px) and (max-width: 1231px) { .field-grid--vitals > :last-child { grid-column: span 2; } }
+@media (min-width: 1232px) { [data-view] .field-grid.field-grid--vitals { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .handoff-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); margin: var(--space-6) 0; }
 .handoff-actions .workspace-primary { min-width: 200px; }
 .handoff-status { font-size: var(--text-sm); color: var(--confirm); font-weight: 600; }
-.encounter-overview { margin: var(--space-7) 0 var(--space-5); }
-.encounter-overview .encounter-next-entry { border-top: 0; padding: var(--space-3) var(--space-8); min-height: 44px; }
-.encounter-overview[data-complete] .encounter-next-entry { color: var(--confirm); font-weight: 600; }
 @media (max-width: 480px) {
-  /* Full-width date and time on phones: a clipped hour or AM/PM misstates LKW. */
-  .field-grid.field-grid--pair.lkw-row { grid-template-columns: minmax(0, 1fr); }
-  .lkw-row .timestamp-shortcut { grid-column: auto; }
   /* Descriptors leave the tap target but stay in each radio's accessible name. */
   .nihss-option small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .nihss-option span { min-height: 44px; }
@@ -269,38 +311,38 @@ html[data-theme="dark"] .workspace-result[data-tone="value"] { color: var(--ink)
 .workspace-skip { position: absolute; top: -100px; z-index: 100; padding: var(--space-6); border-radius: var(--radius-md); background: var(--card); }
 .workspace-skip:focus { top: 8px; }
 #workspace-main { min-width: 0; }
+/* The landing point of the skip link and of search, not a control: a frame around the whole page would read as an error. */
+#workspace-main:focus-visible { outline: none; }
 .workspace-heading { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); margin: var(--space-12) 0 var(--space-9); }
 .workspace-secondary-action { min-height: 44px; padding: var(--space-4) var(--space-7); border: 1px solid rgb(var(--c-line-control)); border-radius: var(--radius-md); background: var(--surface); color: var(--ink-2); font-size: var(--text-md); font-weight: 600; }
 .workspace-secondary-action:hover { background: var(--paper-2); color: var(--ink); }
-.timestamp-shortcut { margin-block: var(--space-2) var(--space-6); }
 .calculator-search { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-6); }
-.calculator-search .workspace-field { flex: 1 1 240px; max-width: 480px; }
+.calculator-search .workspace-field { flex: 1 1 150px; max-width: 480px; margin: 0; }
 /* A link styled as a secondary action looks like every other one: no link underline or colour. */
 a.workspace-secondary-action { display: inline-flex; align-items: center; color: var(--ink-2); text-decoration: none; }
-.consultation-switch { display: inline-flex; gap: var(--space-2); padding: var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper-2); }
-.consultation-switch label { position: relative; display: block; }
-.consultation-switch input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.consultation-switch span { display: flex; align-items: center; justify-content: center; min-width: 124px; min-height: 44px; padding: var(--space-4) var(--space-9); border-radius: var(--radius-md); font-size: var(--text-md); font-weight: 600; color: var(--ink-2); transition: background-color calc(var(--dur) * var(--motion-scale)) var(--ease); }
-.consultation-switch input:focus-visible + span { outline: 2px solid rgb(var(--c-focus)); outline-offset: 3px; }
-.encounter-overview { margin: var(--space-9) 0 var(--space-6); border: 1px solid var(--panel-border); border-radius: var(--radius-lg); background: var(--card); }
-.encounter-overview dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); padding: var(--space-8) var(--space-10); }
-.encounter-overview dt { color: var(--ink-2); font-size: var(--text-xs); margin-bottom: var(--space-2); }
-.encounter-overview dd { margin: 0; font-size: var(--text-md); font-weight: 600; overflow-wrap: anywhere; }
-.encounter-overview dl > div + div dd { font-family: var(--mono-font); font-size: var(--text-sm); }
-.encounter-next-entry { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-6); padding: var(--space-2) var(--space-8); border-top: 1px solid var(--line); font-size: var(--text-sm); color: var(--ink-2); }
-.encounter-next-entry button { color: rgb(var(--link-600)); font-weight: 600; text-align: left; }
-.encounter-section-nav { container-type: inline-size; position: sticky; z-index: 10; padding: var(--space-4) 0; background: var(--shell-bg); border-bottom: 1px solid var(--line); }
+/* ── Encounter top: title, consultation and view switches and New encounter on one row; two rows on a phone ── */
+.encounter-toolbar { margin: var(--space-8) 0 var(--space-4); }
+.encounter-toolbar > h1 { margin-right: var(--space-6); }
+.encounter-toolbar > button { margin-left: auto; }
+.encounter-toolbar label { flex: 1; }
+/* The sections and the next missing entry share one bar, at most 61 px tall: the root scroll padding counts on it. */
+.encounter-section-nav { container-type: inline-size; position: sticky; z-index: 10; display: flex; flex-wrap: wrap; gap: var(--space-4); padding: var(--space-4) 0; background: var(--shell-bg); border-bottom: 1px solid var(--line); }
 .encounter-section-buttons { display: flex; gap: var(--space-2); }
-.encounter-section-buttons button { display: flex; align-items: center; justify-content: center; gap: var(--space-4); flex: 1; padding: var(--space-4) var(--space-6); background: var(--surface); color: var(--ink-2); border: 1px solid var(--line); border-radius: var(--radius-md); font-size: var(--text-sm); font-weight: 600; }
-.encounter-section-buttons button:hover { border-color: rgb(var(--c-line-control)); color: var(--ink); }
-.encounter-section-buttons span { font-family: var(--mono-font); font-weight: 400; }
-.encounter-section-select { display: none; gap: var(--space-5); align-items: center; font-size: var(--text-sm); font-weight: 600; }
-.encounter-section-select select { flex: 1; padding: var(--space-4); border: 1px solid rgb(var(--c-line-control)); border-radius: var(--radius-md); background: var(--surface); color: var(--ink); }
-@container (max-width: 40em) { .encounter-section-buttons { display: none; } .encounter-section-select { display: flex; } }
+.encounter-section-buttons button { padding: var(--space-4) var(--space-6); color: var(--ink-2); border-radius: var(--radius-md); font-size: var(--text-md); font-weight: 600; }
+.encounter-section-buttons button:hover { background: var(--paper-2); color: var(--ink); }
+.encounter-section-buttons button[aria-current] { background: var(--accent-soft); color: var(--accent-ink); }
+.encounter-section-select { display: none; width: 6.75rem; height: 100%; padding: var(--space-4); }
+.encounter-next-entry { display: flex; align-items: center; justify-content: flex-end; flex: 1 1 11rem; min-width: 0; font-size: var(--text-md); color: var(--ink-2); }
+.encounter-next-entry button { display: flex; flex-direction: column; justify-content: center; padding: var(--space-1) var(--space-6); border-color: rgb(var(--c-accent) / .45); background: var(--accent-soft); color: var(--accent-ink); line-height: var(--leading-snug); text-align: left; }
+.encounter-next-entry small { font-size: var(--text-2xs); font-weight: 500; }
+/* The longest next entry stays on one line beside the buttons: a tablet sets them closer, and below that the select takes their place. */
+@container (max-width: 48em) { .encounter-section-buttons button { padding-inline: var(--space-4); font-size: var(--text-sm); } }
+@container (max-width: 44em) { .encounter-section-buttons { display: none; } .encounter-section-select { display: block; } }
+@container (max-width: 30em) { .encounter-next-entry button { flex: 1; } }
 .documentation-prompt-actions { display: flex; flex-wrap: wrap; gap: var(--space-4); }
 h1 { font-family: var(--font-display); font-size: var(--display-2xl); font-weight: 700; letter-spacing: -.025em; line-height: var(--leading-tight); }
 .workflow-section { margin: var(--space-8) 0; padding: var(--space-10); background: var(--card); border: 1px solid var(--panel-border); border-radius: var(--radius-lg); box-shadow: var(--elev-1); }
-.workflow-section h2, .tools-surface h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--display-sm); letter-spacing: -.01em; }
+.workflow-section h2, .code-stroke-strip h2, .tools-surface h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--display-sm); letter-spacing: -.01em; }
 .workflow-section h2 { display: flex; align-items: center; gap: var(--space-5); margin: -20px -20px var(--space-8); padding: var(--space-8) var(--space-10); border-bottom: 1px solid var(--line); }
 .workflow-section h2 > span { display: inline-grid; place-items: center; flex-shrink: 0; width: 28px; height: 28px; border-radius: var(--radius-sm); background: var(--teal-wash); color: var(--tag-teal); font: 600 var(--text-xs) var(--mono-font); }
 h3 { font-family: var(--font-sans); font-weight: 700; margin: var(--space-6) 0; }
@@ -315,21 +357,78 @@ h3 { font-family: var(--font-sans); font-weight: 700; margin: var(--space-6) 0; 
 .workspace-check input { width: 20px; height: 20px; flex-shrink: 0; accent-color: rgb(var(--cobalt-600)); }
 .workspace-help { font-size: var(--text-sm); color: var(--ink-2); margin: var(--space-5) 0; }
 .workspace-result { background: var(--teal-wash); color: var(--ink); padding: var(--space-6) var(--space-7); border: 1px solid rgb(var(--cobalt-300) / .45); border-radius: var(--radius-md); margin: var(--space-6) 0; font-size: var(--text-md); overflow-wrap: anywhere; }
-#context > .workspace-result, #calc-nihss > .workspace-result { font-family: var(--mono-font); font-size: var(--text-sm); line-height: var(--leading-loose); }
+/* Encounter rhythm: 12 px between blocks and rows, 8 px around status text. Block margins collapse, so the
+   empty status regions that stay mounted take no room. Only the Encounter has data-view. */
+[data-view] .workflow-section { margin: var(--space-12) 0; padding: var(--space-7) var(--space-10); }
+[data-view] .workflow-section > h2 { margin: -14px -20px var(--space-6); padding: var(--space-6) var(--space-10); }
+[data-view] h3 { margin: var(--space-8) 0 var(--space-4); }
+[data-view] :is(.field-grid, .workspace-field) { margin: var(--space-6) 0; }
+[data-view] :is(.field-grid, .weight-field, .lkw-row, .timestamp-field) .workspace-field { margin: 0; }
+[data-view] .field-grid { gap: var(--space-6) var(--space-8); align-items: end; }
+[data-view] .field-grid:has(> .workspace-result) { align-items: start; }
+/* As many columns as show the dosing rule in use, or a date and time, in full; the four ABC/2 fields in one row or in two. */
+@media (min-width: 481px) { :is(#calc-tnk, #handoff) > .field-grid:not(.field-grid--notes) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.75rem), 1fr)); } #calc-ich-volume > .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { #calc-ich-volume > .field-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+[data-view] .workspace-field { gap: var(--space-2); }
+/* A field reached by Next, a link, a case bar value or Shift+Tab shows its label, up to two lines, below the bars. */
+html[data-surface="encounter"] [data-view] .workspace-field > :is(input, select, textarea) { scroll-margin-top: 3.25rem; }
+[data-view] .workspace-field input { line-height: var(--leading-snug); }
+/* The arrow brings its own space, so the chosen value gets the padding on that side. */
+[data-view] .workspace-field select { padding-inline: var(--space-5) 2px; }
+[data-view] :not(.lkw-row) > .workspace-check { margin: var(--space-2) 0; }
+[data-view] :is(.workspace-result, .workspace-help) { margin: var(--space-4) 0; }
+[data-view] .workspace-result { padding: var(--space-4) var(--space-6); }
+[data-view] :is(p.workspace-help:not(.workspace-inline-action), .source-limits p, .status-rows > li > * > :last-child) { max-width: 75ch; }
+/* A box means there is something to act on: a state with nothing entered, or nothing wrong, is plain text. The display
+   face is for values (a dose, a score), not for the LKW sentence. */
+[data-view] .workspace-result:is([data-tone="neutral"], [data-tone="ok"], .lkw-block > [data-tone="value"]) { padding: 0; border: 0; background: none; }
+.lkw-block > .workspace-result[data-tone="value"] { font: 600 var(--text-md)/var(--leading-normal) var(--font-sans) !important; }
+/* Consecutive disclosures read as one list. */
 .encounter-workflow details { margin: var(--space-6) 0; }
 .encounter-workflow details:not(.source-limits) { padding: 0 var(--space-6); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-2); }
 .encounter-workflow details[open]:not(.source-limits) { padding-bottom: var(--space-6); }
 .encounter-workflow summary { display: flex; align-items: center; gap: var(--space-4); font-size: var(--text-md); font-weight: 600; }
+[data-view] summary { padding-block: var(--space-3); }
+[data-view="full"] details:not(.source-limits):has(+ details:not(.source-limits)) { margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+[data-view="full"] details:not(.source-limits) + details:not(.source-limits) { margin-top: -1px; border-top-left-radius: 0; border-top-right-radius: 0; }
+/* A quiet line: its 44 px target already carries the space around the words. */
+[data-view] .source-limits { margin: calc(-1 * var(--space-3)) 0; }
+[data-view] .reference-links { font-size: var(--text-md); }
+[data-view] .source-limits > summary { width: fit-content; }
+[data-view] .source-limits + .source-limits { margin-top: var(--space-3); }
+[data-view] .status-rows + .source-limits { margin-top: 0; }
+/* A link in running text keeps its 44 px target without pushing the lines apart, or the box that holds it. */
+.status-rows a { display: inline-flex; align-items: center; min-height: 44px; }
+[data-view] :is(p.workspace-help, .status-rows) a { margin-block: calc((1.5em - 44px) / 2); }
+[data-view] .workspace-result a { margin-block: calc(-1 * var(--space-4)); }
+[data-view] p.workspace-inline-action.workspace-help { justify-content: flex-start; }
+.tia-readiness { font-size: var(--text-md); }
+.tia-readiness > :is(p, h4) { margin: var(--space-4) 0; }
+.tia-readiness > h4 { font-weight: 700; }
+.tia-readiness > h3 { font-size: var(--text-xl); }
+/* A textarea starts at two lines and grows with its text where the browser supports it. */
+[data-view] .workspace-field textarea { field-sizing: content; min-height: calc(2lh + 22px); max-height: 60vh; }
+.field-grid.field-grid--notes { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+/* Line up checklist selects across a row when some labels wrap: each item shares the row's tracks (field, then notes). */
+@media (min-width: 481px) {
+  .safety-group .field-grid { row-gap: 0; margin-top: 0; }
+  .safety-group .field-grid > div { display: grid; grid-template-rows: subgrid; grid-row: span 2; padding-top: var(--space-6); }
+  .safety-group .workspace-field { align-self: end; }
+}
+.safety-group .workspace-help { margin: var(--space-2) 0; }
+.safety-status { margin: var(--space-4) 0; }
+.safety-status + ul { columns: 26rem; }
+.safety-status > .workspace-result { flex: 1 1 16rem; min-height: 44px; margin: 0; display: flex; align-items: center; }
 .source-limits { font-size: var(--text-sm); color: var(--ink-2); }
-.source-limits p { margin: var(--space-5) 0; }
+.source-limits p { margin: var(--space-5) 0; overflow-wrap: anywhere; }
 .source-limits > summary { font-weight: 500; }
-.source-limits a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.source-limits a, .calc-shared a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 .encounter-workflow .workspace-help a, .encounter-details a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
 .timeline-intervals { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-6); margin: var(--space-6) 0; }
 .timeline-intervals > div { padding: var(--space-6); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--card); }
 .timeline-intervals dt { font-size: var(--text-sm); color: var(--ink-2); }
 .timeline-intervals dd { margin: var(--space-2) 0 0; font-weight: 600; font-variant-numeric: tabular-nums; }
-.workspace-primary { background: rgb(var(--cobalt-600)); color: #fff; font-weight: 600; min-height: 44px; padding: var(--space-5) var(--space-8); font-size: var(--text-md); border: 1px solid transparent; border-radius: var(--radius-md); box-shadow: var(--elev-1); transition: background-color calc(var(--dur) * var(--motion-scale)) var(--ease), box-shadow calc(var(--dur) * var(--motion-scale)) var(--ease); }
+.workspace-primary { background: rgb(var(--c-accent-2)); color: rgb(var(--c-on-accent)); font-weight: 600; min-height: 44px; padding: var(--space-5) var(--space-8); font-size: var(--text-md); border: 1px solid transparent; border-radius: var(--radius-md); box-shadow: var(--elev-1); transition: background-color calc(var(--dur) * var(--motion-scale)) var(--ease), box-shadow calc(var(--dur) * var(--motion-scale)) var(--ease); }
 .workspace-primary:hover:not(:disabled) { background: rgb(var(--cobalt-700)); box-shadow: var(--elev-2); }
 .generated-summary { margin-top: var(--space-8); padding: var(--space-8); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface-2); }
 .generated-summary textarea { font-family: var(--mono-font); font-size: var(--text-sm); line-height: var(--leading-loose); display: block; margin-bottom: var(--space-6); resize: vertical; }
@@ -344,124 +443,130 @@ html[data-update-notice] { scroll-padding-bottom: calc(var(--update-notice-h) + 
 @media (max-width: 768px) { html[data-update-notice] { scroll-padding-bottom: calc(var(--update-notice-h) + 76px + var(--space-4) + env(safe-area-inset-bottom)); } }
 .workspace-update button { padding: var(--space-4) var(--space-6); margin: var(--space-4) var(--space-4) 0 0; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--paper-2); }
 .tools-surface { margin: 0 0 var(--space-12); }
-/* Every surface starts the same distance below the case bar. */
-:is(.reference-surface, .tools-surface) > h1:first-child { margin: var(--space-12) 0 var(--space-9); }
 .quick-reference { padding-top: var(--space-8); }
 .retirement-message { margin: var(--space-12) 0; padding: var(--space-12); border: 1px solid var(--panel-border); border-radius: var(--radius-lg); background: var(--card); box-shadow: var(--elev-1); }
-.tools-surface > p { color: var(--ink-2); margin: var(--space-8) 0; max-width: 75ch; }
-.tools-surface h2 { margin: var(--space-12) 0 var(--space-6); }
-.tools-surface ul { list-style: none; padding: 0; }
-.tools-surface li { margin: var(--space-4) 0; }
-.tool-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); }
-.tool-links a, .tools-surface > ul a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: var(--space-4) var(--space-7); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-2); text-decoration: none; font-size: var(--text-md); font-weight: 600; }
-.tool-links a:hover, .tools-surface > ul a:hover { background: var(--paper-2); text-decoration: underline; }
+/* The page that failed to load: its link stays clear of the reload button beside it. */
+.retirement-message[role="alert"] > .workspace-inline-links { margin: 0 var(--space-6) var(--space-4) 0; }
+.tools-surface h2 { margin: var(--space-12) 0 var(--space-5); }
+.tool-links { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.tool-links a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: var(--space-4) var(--space-7); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-2); text-decoration: none; font-size: var(--text-md); font-weight: 600; }
+.tool-links a:hover { background: var(--paper-2); text-decoration: underline; }
 #tabpanel-protocols { padding-top: var(--space-10); }
 #tabpanel-protocols input, #tabpanel-protocols select { color: var(--ink); background: var(--card); }
 #tabpanel-protocols label:has(input[type="checkbox"]), #tabpanel-protocols label:has(input[type="radio"]) { min-height: 44px; min-width: 44px; }
 .trials-surface { padding-bottom: var(--space-4); }
 .trials-surface > [role="tablist"] { border-radius: var(--radius-lg); box-shadow: var(--inner-hi); }
-.trials-surface [role="tab"] { overflow-wrap: anywhere; transition: background-color calc(var(--dur) * var(--motion-scale)) var(--ease), color calc(var(--dur) * var(--motion-scale)) var(--ease); }
-.trials-surface article { overflow-wrap: anywhere; border-color: var(--panel-border); border-radius: var(--radius-lg); box-shadow: var(--elev-1); }
+.trials-surface [role="tab"] { transition: background-color calc(var(--dur) * var(--motion-scale)) var(--ease), color calc(var(--dur) * var(--motion-scale)) var(--ease); }
 [id^="trials-"][role="tabpanel"] a[href] { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
 /* A short acronym ("STEP") still gets a 44 px wide target. */
 .trials-surface button { min-width: 44px; }
-html[data-theme="dark"] :is(a:not([class]), .workspace-skip, .text-link-600) { color: rgb(var(--link-400)); }
+html[data-theme="dark"] :is(a:not([class]), .workspace-skip, .text-link-600, .case-bar__link) { color: rgb(var(--link-400)); }
 html[data-theme="dark"] .workspace-brand { color: var(--ink); }
-html[data-theme="dark"] .encounter-next-entry button { color: rgb(var(--link-400)); }
 /* The class-less nav links pick up the dark link colour above; these restore the nav inks. */
 html[data-theme="dark"] .workspace-secondary > a { color: var(--ink-2); }
 html[data-theme="dark"] .workspace-secondary > a[aria-current="page"] { color: rgb(var(--c-on-accent)); }
+html[data-theme="dark"] :is(.workspace-primary:not(:disabled), .case-bar__copy):hover { background: rgb(var(--c-accent)); }
 html[data-theme="dark"] .workspace-field :is(input, select, textarea), html[data-theme="dark"] .generated-summary textarea { background: var(--surface-2); }
-@media (max-width: 1120px) {
-  .workspace-search { width: auto; justify-self: end; padding: var(--space-4) var(--space-6); }
-  .workspace-search kbd { display: none; }
-  /* Icon-only here, but "Search" stays in the button's accessible name. */
-  .workspace-search__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Short labels where a row is tight: one row from 1024 px up to the full shell width, and phones. The long
+   ones stay readable to screen readers. */
+@media (max-width: 680px), (min-width: 1024px) and (max-width: 1231px) {
+  .case-bar__long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .case-bar__short { display: inline; }
 }
-/* Below the full shell width the bar wraps instead of clipping: identity, time and
-   actions first (actions drop to their own row when needed), measurements below. */
-@media (max-width: 1231px) {
-  .case-bar { flex-wrap: wrap; gap: var(--space-3) var(--space-7); }
-  .case-bar__actions { order: 2; }
-  .case-bar__items { order: 3; flex: 1 0 100%; min-width: 0; flex-wrap: wrap; gap: var(--space-1) var(--space-10); overflow: visible; }
-}
-/* Keep the bar to two rows: shorter copy label below 900px, contextual links hidden on phones
-   and short landscape screens (they stay one tap away in Protocols). */
-@media (max-width: 899px) { .case-bar__copy-long { display: none; } .case-bar__copy-short { display: inline; } }
-@media (max-width: 680px), (max-width: 768px) and (max-height: 500px) { .case-bar__link { display: none; } }
-/* Phones: row 1 is the diagnosis, exposure badge and time; a zero-height break item (::after)
-   starts row 2, which holds the values with Copy at its end. The break line takes the row gap
-   twice, so the gap is halved. */
+/* Below 1024 px the bar is two rows: diagnosis, time and actions, then the measurements (CaseBar's `stacked`). */
+@media (max-width: 1023px) { .case-bar__head, .case-bar__items { flex: 1 0 100%; } }
 @media (max-width: 680px) {
-  .case-bar { row-gap: var(--space-1); }
-  .case-bar::after { content: ''; order: 2; flex-basis: 100%; }
-  .case-bar__items { order: 3; flex: 1 1 0%; }
-  .case-bar__actions { order: 4; }
-  /* A value with a detail (dose volume or bolus, "partial") starts at its narrowest width and
-     grows back to one line when the row has room; on a short row the detail drops under the
-     value instead of pushing Copy or a value onto a third row. */
-  .case-bar__item[data-detail] { width: min-content; min-width: min-content; max-width: max-content; flex-grow: 1; }
+  .case-bar__links { display: none; }
+  .case-bar__head { flex-wrap: wrap; }
+  /* Age and sex show where the row has room for them: the pill starts as wide as the diagnosis, and what wraps
+     under it is cut off (they stay on Encounter). Next, Copy sets on two lines; last, it takes a row of its own. */
+  .case-bar__dx { flex-grow: 100; justify-content: center; width: min-content; max-width: max-content; }
+  .case-bar__dx > span { display: flex; flex-wrap: wrap; justify-content: center; height: 1lh; overflow: hidden; }
+  .case-bar__actions { width: min-content; justify-content: flex-end; }
+  .case-bar__copy { white-space: normal; }
+  /* A value with a detail (dose volume or bolus, hold reason, "partial") starts at its narrowest width and
+     grows back to one line when the row has room; on a short row the detail wraps under the value instead of
+     pushing a value onto a third row. */
+  .case-bar__items { flex-wrap: wrap; justify-content: space-between; }
+  .case-bar__items > :is([data-detail], :has([data-detail])) { width: min-content; min-width: min-content; max-width: max-content; flex-grow: 1; }
+  /* The door time stays beside such a dose: where the row has no room for both, they take the next one together. */
+  .case-bar__treatment:has([data-detail]) { display: flex; align-items: baseline; gap: inherit; }
+  .case-bar__treatment > [data-detail] { min-width: min-content; }
+  .case-bar__treatment > :not([data-detail]) { flex-shrink: 0; }
+  .case-bar__item small { white-space: normal; text-wrap: balance; }
 }
-@media (max-height: 500px) { .encounter-section-nav { position: static; } }
+@media (max-width: 480px), (max-height: 500px), (max-width: 768px) and (max-height: 520px) { .encounter-section-nav { position: static; border-bottom: 0; } }
 @media (max-width: 900px) and (min-width: 769px) {
   .workspace-header { gap: var(--space-4); }
   .workspace-secondary > a { padding: var(--space-4); }
+  /* No room beside "More" on this row: the marker sits on its corner. */
+  .workspace-utilities__badge { position: absolute; top: -6px; right: 0; }
+}
+@media (max-width: 680px) {
+  .encounter-toolbar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8.5rem, 40%)), 1fr)); reading-flow: grid-rows; }
+  .encounter-toolbar .segmented span { padding: 0 var(--space-3); }
+  .encounter-toolbar > button { order: 1; justify-self: end; }
+  .encounter-toolbar > fieldset { order: 2; }
 }
 @media (max-width: 768px) {
   body { padding: 0 0 calc(68px + env(safe-area-inset-bottom)); }
   html { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   .workspace-shell { min-height: 100vh; padding: 0 max(var(--space-8), env(safe-area-inset-right)) var(--space-12) max(var(--space-8), env(safe-area-inset-left)); border: 0; border-radius: 0; box-shadow: none; }
-  .workspace-header { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "brand search more"; margin: 0 -16px; padding: var(--space-4) var(--space-8); gap: var(--space-4); border-radius: 0; }
+  .workspace-header { margin: 0 -16px; padding: var(--space-2) var(--space-8); gap: var(--space-2); border-radius: 0; }
   .workspace-brand { font-size: var(--display-md); }
   .workspace-mark { width: 30px; height: 30px; }
+  /* A plain control beside More. */
+  .workspace-search { margin: 0 0 0 auto; gap: var(--space-3); max-width: 7em; padding-inline: var(--space-5); border: 0; background: none; color: var(--ink-2); font-weight: 600; }
+  .workspace-search__text { flex: none; }
+  .workspace-search kbd { display: none; }
   .workspace-secondary { position: fixed; inset: auto 0 0 0; z-index: 60; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-1); padding: var(--space-3) var(--space-3) calc(var(--space-3) + env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--line); border-radius: 0; background: var(--surface); box-shadow: 0 -8px 24px -18px rgba(20, 51, 65, .5); }
-  .workspace-secondary > a { flex-direction: column; gap: 3px; min-width: 0; min-height: 54px; padding: var(--space-3) var(--space-1); font-size: var(--text-xs); font-weight: 600; letter-spacing: .01em; }
+  .workspace-secondary > a { container-type: inline-size; flex-direction: column; gap: 3px; min-width: 0; min-height: 54px; padding: var(--space-3) 0; font-size: var(--text-xs); }
+  /* The longest label fills its fifth of the screen at the 11px floor on a 320px phone; enlarged text stops there too. */
+  .workspace-secondary > a > span { font-size: min(var(--text-xs), 18.4cqi); }
   .workspace-secondary > a .nav-ico { display: block; width: 22px; height: 22px; }
-  .workspace-secondary > a[aria-current="page"], html[data-theme="dark"] .workspace-secondary > a[aria-current="page"] { background: var(--accent-soft); color: var(--accent-ink); box-shadow: none; }
-  html[data-theme="dark"] .workspace-secondary > a[aria-current="page"] { color: rgb(var(--c-accent-ink)); box-shadow: inset 0 0 0 1px rgb(var(--cobalt-500)); }
-  .workspace-utilities > summary { padding: var(--space-4) var(--space-5); }
-  .workspace-external { margin: 0 -16px var(--space-4); padding: var(--space-3) var(--space-8); border-bottom: 1px solid var(--line); background: var(--surface); }
-  .case-bar { margin: 0 -16px; padding: var(--space-3) var(--space-8); gap: var(--space-5); }
+  .workspace-secondary > a[aria-current="page"], html[data-theme="dark"] .workspace-secondary > a[aria-current="page"] { background: var(--accent-soft); color: var(--accent-ink); box-shadow: inset 0 0 0 1px rgb(var(--cobalt-500)); }
+  .workspace-utilities > summary { margin-right: -7px; padding: var(--space-4) var(--space-5); }
+  .case-bar { margin: 0 -16px; padding-inline: var(--space-8); }
   .workflow-section, .retirement-message { padding: var(--space-8); }
   .workflow-section h2 { margin: -16px -16px var(--space-6); padding: var(--space-7) var(--space-8); }
   .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
   /* Literal px on purpose: iOS zooms into any field set below 16 CSS px, whatever the root size. */
   input, select, textarea { font-size: 16px !important; }
   #tabpanel-protocols button, #tabpanel-protocols summary, #tabpanel-protocols a[href] { min-height: 44px; }
-  .quick-search { margin-top: 6vh; max-height: 84vh; }
+  /* Near the top, so more of the list shows above the on-screen keyboard. */
+  .quick-search { margin-top: 8px; max-height: calc(100dvh - 16px); }
 }
 @media (max-width: 480px) {
   .workspace-shell { padding: 0 var(--space-6) var(--space-10); }
-  .workspace-header { margin: 0 -12px; padding: var(--space-4) var(--space-6); }
-  .workspace-external { margin: 0 -12px var(--space-4); padding: var(--space-3) var(--space-6); gap: var(--space-2); }
-  .workspace-external a { padding-inline: var(--space-2); font-size: var(--text-xs); }
+  .workspace-header { margin: 0 -12px; padding-inline: var(--space-6); }
   .utility-panel { width: min(320px, calc(100vw - 24px)); max-height: 60dvh; }
-  .workspace-heading, :is(.reference-surface, .tools-surface) > h1:first-child { margin: var(--space-8) 0 var(--space-6); }
+  .workspace-heading { margin: var(--space-8) 0 var(--space-6); }
   .quick-reference { padding-top: var(--space-6); }
   h1 { font-size: var(--display-lg); }
   .workflow-section h2 { font-size: var(--display-xs); }
   .field-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
-  .field-grid.field-grid--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2) var(--space-5); }
+  /* Encounter: short fields that stand together pair up; everything else keeps the full width. */
+  [data-view] .workflow-section { margin: var(--space-8) 0; padding: var(--space-7); }
+  [data-view] .workflow-section > h2 { margin-inline: -14px; padding-inline: var(--space-7); }
+  [data-view] .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-5); }
+  [data-view] #context > .field-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+  [data-view] .field-grid > :not(:has(> input[type="number"], > #input-sex, > [id^="ivt-pre-bp"])), #handoff .field-grid > :has(> input[type="number"]) { grid-column: 1 / -1; }
+  [data-view] .workspace-field > span { text-wrap: balance; }
+  /* Checklist answers sit beside their label where both fit. */
+  .safety-group .workspace-field { flex-flow: row wrap; align-items: center; gap: var(--space-1) var(--space-5); }
+  .safety-group .workspace-field > span { flex: 99 1 7rem; }
+  .safety-group .workspace-field > select { flex: 1 1 8.5rem; width: auto; }
+  nav.code-stroke-jumps a { padding: 0 var(--space-4); font-size: var(--text-sm); }
+  .code-stroke-strip .status-rows > li { line-height: var(--leading-snug); }
+  .handoff-actions > button { flex: 1 0 100%; }
   .generated-summary { padding: var(--space-6); }
-  .consultation-switch { display: flex; }
-  .consultation-switch label { flex: 1; }
-  .consultation-switch span { min-width: 0; }
-  .encounter-overview dl { padding: var(--space-6); gap: var(--space-6); }
-  .encounter-overview dd { font-size: var(--text-sm); }
-  .encounter-next-entry { padding: var(--space-4) var(--space-6); }
-  .encounter-section-buttons { display: none; }
-  .encounter-section-select { display: flex; }
-  .case-bar { gap: var(--space-2) var(--space-4); margin: 0 -12px; padding: var(--space-3) var(--space-6); }
+  .case-bar { margin: 0 -12px; padding: 5px var(--space-6); }
+  .case-bar__head { gap: var(--space-4); }
   .case-bar__dx { min-height: 30px; padding: 3px var(--space-5); font-size: var(--text-sm); }
   .case-bar__badge { min-height: 24px; padding: var(--space-1) var(--space-4); font-size: var(--text-2xs); }
-  .case-bar__window { padding: var(--space-1) var(--space-3); font-size: var(--text-2xs); }
-  .case-bar__copy-long { display: none; }
-  /* Short labels show; the long ones stay readable to screen readers. */
-  .case-bar__label-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .case-bar__copy-short, .case-bar__label-short { display: inline; }
+  .case-bar__window { font-size: var(--text-2xs); }
   .case-bar__copy { min-height: 34px; padding: var(--space-2) var(--space-5); }
-  .case-bar__items { justify-content: space-between; gap: var(--space-1) var(--space-3); }
-  .encounter-section-nav { position: static; }
+  .case-bar__items { gap: var(--space-6) var(--space-4); }
   .encounter-workflow :is(h2, h3, input, select, textarea, fieldset, .tool-target, .encounter-details) { scroll-margin-top: 8px; }
   .generated-summary textarea { font-family: var(--font-sans) !important; }
   .case-bar__value { font-size: var(--text-lg); }
@@ -469,97 +574,182 @@ html[data-theme="dark"] .workspace-field :is(input, select, textarea), html[data
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 
 /* The reference collection uses the same disclosure and form language. */
-.reference-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-8); }
-.reference-links a, .reference-sources a, .reference-surface > p a, .workspace-details > a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 3px; }
-.reference-surface { max-width: 100%; }
+.reference-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-8); }
+.reference-links a, .reference-sources a, .reference-changes > a, .workspace-details > a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 3px; }
+.reference-surface { max-width: 100%; text-wrap: pretty; }
+.reference-card > summary > [role="heading"] { text-wrap: balance; }
 :is(.reference-surface, .tools-surface, .trials-surface) h2 { font: 700 var(--display-sm)/var(--leading-snug) var(--font-display); letter-spacing: -.01em; }
-/* Cap prose width only; nested study cards and sources use the full card. */
-.reference-body > :is(p, ul, ol, dl, blockquote, .reference-recs, .reference-consider) { max-width: 78ch; }
-.reference-filters { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(120px, .6fr) minmax(0, 1fr); align-items: end; gap: var(--space-6); margin: var(--space-10) 0 var(--space-6); }
-.reference-card { margin: var(--space-6) 0; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); overflow-wrap: anywhere; }
-.reference-card > summary { min-height: 56px; padding: var(--space-7) var(--space-8); border-radius: calc(var(--radius-card) - 1px); font-weight: 700; cursor: pointer; }
-.reference-card > summary:focus-visible { outline-offset: -2px; }
-.reference-year { color: var(--ink-2); font-size: var(--text-sm); margin-left: var(--space-6); font-weight: 400; }
-.reference-study-results { margin: var(--space-8) 0; }
-.reference-study-results ul { display: grid; gap: var(--space-2); margin-top: var(--space-4); }
-.reference-study-results a { display: flex; flex-wrap: wrap; align-items: center; min-height: 44px; padding: var(--space-4) var(--space-6); border-left: 3px solid var(--line); overflow-wrap: anywhere; }
-.reference-body { padding: 0 var(--space-8) var(--space-8); }
-.reference-body > p, .reference-body > ul, .reference-body > dl { margin: var(--space-6) 0; }
-.reference-body ul { list-style: disc; padding-left: 22px; }
+/* The count and Clear filters share the title row, tall enough for the button, so the first keystroke never
+   moves the page. */
+.reference-surface > .workspace-heading { display: grid; grid-template-columns: 1fr; grid-auto-flow: column; align-items: center; gap: 0 var(--space-6); min-height: 44px; margin-bottom: var(--space-5); }
+.reference-surface > .workspace-heading > p { margin: 0; }
+.reference-filters { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(120px, .6fr) minmax(0, 1fr); align-items: end; gap: var(--space-5) var(--space-6); }
+.reference-filters > label { margin: 0; }
+.reference-filters select { text-overflow: ellipsis; }
+.reference-filters + .reading-split { margin-top: var(--space-8); }
+.reference-card { margin: var(--space-4) 0; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); overflow-wrap: anywhere; }
+.reference-card > summary { min-height: 44px; padding: var(--space-6) var(--space-7); gap: 0 var(--space-4); border-radius: calc(var(--radius-card) - 1px); font-weight: 700; line-height: var(--leading-snug); cursor: pointer; }
+:is(.reference-card > summary, .reference-jumps button, .reference-index button, .reading-index :is(button, a)):focus-visible { outline-offset: -2px; }
+/* One reading size for the whole open card (15 px), smaller type only for sources and dates. */
+.reference-body { padding: 0 var(--space-7) var(--space-7); font-size: var(--text-lg); line-height: var(--leading-normal); }
+.reference-body > section, .reference-body > .reference-limits { margin: var(--space-10) 0 0; }
+.reference-body > .reference-links { margin-block: var(--space-5) calc(-1 * var(--space-5)); }
+.reference-body > .reference-jumps + section, .reference-body > section:first-child { margin-top: var(--space-6); }
+.reference-body h3 { margin: 0 0 var(--space-4); }
+.reference-body :is(p, li, dd) { max-width: 58ch; }
+:is(.reference-body, .reference-changes) ul { padding-left: var(--space-9); list-style: disc; }
 .reference-body li + li { margin-top: var(--space-4); }
+.reference-body li::marker { color: rgb(var(--c-accent)); }
+.reference-body dl, .reference-body dl > div + div { margin-top: var(--space-4); }
 .reference-body dt { font-weight: 700; }
-.reference-body dd { margin: var(--space-1) 0 var(--space-6); }
-.reference-limits { border-left: 3px solid var(--line); padding-left: var(--space-6); }
-/* 7.13.0: long topic summaries read as one verbatim sentence per item; bedside questions get their own heading. */
-.reference-body .reference-summary-list li::marker { color: rgb(var(--c-accent)); }
-.reference-consider { margin: var(--space-6) 0; }
-.reference-consider > ul { margin-top: var(--space-4); }
-/* 7.14.0: in-card jumps on long topics, a sources-checked line and the "What changed" log. */
-.reference-jumps { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin: var(--space-4) 0; font-size: var(--text-sm); color: var(--ink-2); }
-.reference-jumps button { min-height: 44px; padding: 0 var(--space-5); border: 1px solid var(--line); border-radius: 999px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
-.reference-jumps button:hover { border-color: rgb(var(--c-accent)); }
-.reference-body h3[tabindex="-1"] { scroll-margin-top: 96px; }
-.reference-changes { margin: var(--space-6) 0; border: 1px solid var(--line); border-radius: var(--radius-card); padding: 0 var(--space-8); }
-.reference-changes > summary { min-height: 48px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
-.reference-changes ol { list-style: none; padding: 0; margin: 0 0 var(--space-6); display: grid; gap: var(--space-6); max-width: 78ch; }
-.reference-surface .reference-changes h2 { font: 700 var(--text-md)/var(--leading-snug) var(--font-sans); letter-spacing: 0; }
-.reference-changes h2 span { color: var(--ink-2); font-weight: 400; margin-right: var(--space-4); }
-.reference-changes ul { list-style: disc; padding-left: 22px; font-size: var(--text-sm); }
-.reference-changes li + li { margin-top: var(--space-2); }
-.reference-changes > a { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: var(--space-4); }
-.reference-sources { margin: var(--space-8) 0; padding-top: var(--space-6); border-top: 1px solid var(--line); font-size: var(--text-sm); }
-.reference-sources h3 { font-weight: 700; }
-.reference-sources > div + div { margin-top: var(--space-6); }
-.reference-sources p { color: var(--ink-2); margin: var(--space-1) 0; }
 .reference-body textarea { width: 100%; }
-@media (max-width: 639px) { .reference-filters { grid-template-columns: minmax(0, 1fr); } }
+.reference-links > span { display: contents; }
+:is(.reference-links, .reference-limits) strong { display: block; flex-basis: 100%; }
+.reference-links > span > a { min-width: 44px; }
+.reference-jumps { display: flex; margin: 0 calc(-1 * var(--space-7)); padding: 0 var(--space-3); overflow-x: auto; scrollbar-width: none; border-block: 1px solid var(--line); background: var(--surface); }
+.reference-jumps button { flex-shrink: 0; min-height: 44px; padding: 0 var(--space-4); scroll-margin-top: calc(-1 * var(--space-4)); color: var(--accent-ink); font: 600 var(--text-sm) var(--font-sans); }
+:is(.reference-jumps button, .reference-study-results a):hover { text-decoration: underline; text-underline-offset: 3px; }
+/* In-card jumps stay under the case bar while a long topic scrolls, except on short screens, where the text needs the
+   room. The html scroll padding clears the header and case bar; this margin also clears the jumps, for keyboard focus
+   as well as for the jumps themselves (WCAG 2.4.11). The stuck buttons lie above that padding: without their own
+   negative margin every Tab between them scrolls the page. */
+@media (min-height: 521px), (min-width: 769px) and (min-height: 501px) {
+  .reference-jumps { position: sticky; top: calc(var(--header-h) + var(--case-bar-h)); z-index: 1; }
+  .reference-jumps ~ *, .reference-jumps ~ * * { scroll-margin-top: 46px; }
+}
+@media (max-width: 379px) { .reference-jumps { padding: 0 var(--space-4); } .reference-jumps button { padding: 0 var(--space-3); font-size: var(--text-xs); } }
+@media print { .reference-jumps { display: none; } }
+.reference-changes > summary { display: inline-flex; }
+.reference-changes span { color: var(--ink-2); font-weight: 400; }
+.reference-changes ol { display: grid; gap: var(--space-6); max-width: 66ch; margin: var(--space-3) 0; }
+.reference-surface .reference-changes h2 { font: 700 var(--text-md)/var(--leading-snug) var(--font-sans); letter-spacing: 0; }
+.reference-changes h2 span { margin-right: var(--space-4); }
+.reference-changes ul { font-size: var(--text-sm); }
+.reference-changes li + li { margin-top: var(--space-2); }
+.reference-empty, .reference-empty p { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.reference-empty { margin-block: var(--space-8) var(--space-12); }
+.reference-empty > p:first-child { flex-basis: 100%; }
+@media (max-width: 1023px) { .reference-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } .reference-filters > label:first-child { grid-column: 1 / -1; } }
+@media (max-width: 639px) {
+  .reference-surface > .workspace-heading > p { grid-area: 2 / 1; }
+  .reference-surface > .workspace-heading > button { grid-area: 1 / 2 / span 2; }
+}
 
-/* Three reference tiles under the title bar on every surface. */
-.workspace-external { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin: 0 0 var(--space-4); padding: var(--space-3) 0; }
-.workspace-external a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-2); color: var(--ink); font: 600 var(--text-sm)/var(--leading-snug) var(--font-sans); text-align: center; text-decoration: none; text-wrap: balance; }
-.workspace-external a:hover { background: var(--accent-soft); color: var(--accent-ink); }
-.workspace-external a:focus-visible { outline: 2px solid rgb(var(--c-focus)); outline-offset: 2px; }
-html[data-theme="dark"] .workspace-external a { background: var(--surface); }
+/* Three outside references as one quiet line of links, a step below the navigation. A label starts at its
+   narrowest width and grows back to one line when the row has room, so it wraps only on the narrowest phones
+   or with enlarged text. The focus ring stays inside the row, clear of the case bar under it. */
+.workspace-external { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); margin: 0 -6px; }
+.workspace-external__link { flex: 1 0 auto; display: flex; align-items: center; width: min-content; max-width: max-content; min-height: 44px; padding: 0 var(--space-3); border-radius: var(--radius-sm); color: var(--ink-2); font: 500 var(--text-sm)/var(--leading-tight) var(--font-sans); text-decoration: none; }
+.workspace-external__link:hover { color: var(--ink); text-decoration: underline; }
+.workspace-external__link:focus-visible { outline-offset: -2px; }
+@media (max-width: 480px) {
+  .workspace-external { justify-content: space-between; gap: 0; margin-inline: -4px; }
+  .workspace-external__link { padding-inline: var(--space-2); font-size: var(--text-xs); }
+}
 .reference-group { margin: var(--space-12) 0; }
 /* The topic count stays on the title's first line instead of wrapping under a long title. */
 .reference-group > h2 { display: flex; gap: var(--space-6); align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: var(--space-4); }
-.reference-group > h2 > span { flex-shrink: 0; font: 400 var(--text-sm) var(--mono-font); color: var(--ink-2); }
-@media (min-width: 640px) and (max-width: 1023px) { .reference-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } .reference-filters > label:first-child { grid-column: 1 / -1; } }
 
-/* Calculators */
-.supplementary-calculators .calc-card > summary { padding-right: var(--space-2); }
-.calc-summary-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
-.calc-summary-score { flex-shrink: 0; margin-left: auto; padding: var(--space-1) var(--space-5); border-radius: var(--radius-pill); background: var(--teal-wash); color: var(--tag-teal); font: 600 var(--text-sm)/var(--leading-normal) var(--mono-font); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.supplementary-calculators .calc-grid { grid-template-columns: minmax(0, 1fr); gap: 0 var(--space-8); }
-.calc-item { justify-content: space-between; }
-.calc-item:not([data-answered]) select { color: var(--mute); }
-.calc-item select option { color: var(--ink); }
-.calc-shared { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-6); margin: var(--space-2) 0 var(--space-4); }
+/* Calculators. The worksheets share no wrapper class with the Encounter, so neither one's form rules reach the other. */
+.tools-surface > .workspace-heading > p { margin: 0 0 0 auto; }
+@media (max-width: 639px) { .tools-surface > .workspace-heading > p { order: 1; flex: 0 0 100%; } }
+.tools-surface .tool-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; padding: var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+:where(.tools-surface) .tool-links a { display: flex; padding: 0 var(--space-5); border: 0; background: none; line-height: var(--leading-tight); }
+.tools-surface .tool-links a::after { content: none; }
+@media (min-width: 640px) {
+  .calculator-search .workspace-field { flex-direction: row; align-items: center; gap: var(--space-6); white-space: nowrap; }
+  .tools-surface .tool-links { grid-template-columns: repeat(4, 1fr); }
+}
+@media (min-width: 1200px) { .tools-surface .tool-links { grid-template-columns: repeat(8, auto); justify-content: space-between; } }
+.calc-card { padding: 0 var(--space-6); border: 1px solid var(--line); background: var(--surface); }
+.calc-card[open] { padding-bottom: var(--space-2); background: var(--surface-2); }
+.calc-card > summary { flex-wrap: wrap; margin-inline: calc(-1 * var(--space-6)); padding: var(--space-3) var(--space-8) var(--space-3) var(--space-6); border-radius: var(--radius-lg); font-size: var(--text-md); font-weight: 700; }
+:is(.calc-card > summary, .calc-index button):focus-visible { outline-offset: -2px; }
+.calc-card[open] > summary { font: 700 var(--display-xs)/var(--leading-tight) var(--font-display); }
+.calc-summary-name { flex: 1 1 12ch; overflow-wrap: anywhere; }
+.calc-summary-score { color: var(--accent-ink); }
+.calc-card[open] .calc-summary-score { display: none; }
+.calc-shared { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-6); margin: 0; }
+.calc-shared > span { flex: 1 1 8.5rem; }
+.calc-shared span span { display: inline-block; }
+.calc-shared b[data-missing] { color: var(--caution); }
 .calc-descriptors { list-style: decimal; padding-left: 1.75rem; }
 .calc-descriptors li + li { margin-top: var(--space-1); }
-.calc-result { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-6); margin: var(--space-8) 0 var(--space-4); padding: var(--space-6) var(--space-8); }
-.calc-result-name { flex-basis: 100%; font-size: var(--text-sm); font-weight: 600; color: var(--ink-2); }
-.calc-result-figure { font: 700 var(--display-2xl)/var(--leading-tight) var(--font-display); letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
-.calc-result-detail { flex: 1 1 18ch; min-width: 0; font-size: var(--text-md); color: var(--ink-2); }
-.calc-result.is-pending { background: var(--surface); border-style: dashed; border-color: rgb(var(--c-line-control)); }
-.calc-result.is-pending .calc-result-figure { font-size: var(--display-xs); line-height: var(--leading-normal); color: var(--ink-2); }
-.calc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); margin: var(--space-4) 0; }
+/* One question per row: the label, then a control column as wide as the worksheet's widest short answer.
+   With text too large for that (WCAG 1.4.4), the control goes under its label. */
+.calc-body > :first-child { container-type: inline-size; }
+.calc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(6.5rem, auto); column-gap: var(--space-6); }
+.calc-item { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; margin: 0; padding-block: 3px; }
+.calc-item + .calc-item { border-top: 1px solid var(--line); }
+.calc-item > span { color: var(--ink); font-weight: 500; line-height: var(--leading-snug); text-wrap: pretty; }
+.calc-item small { display: block; color: var(--ink-2); }
+.calc-item .field-error { font-size: var(--text-sm); font-weight: 600; color: var(--caution); }
+.calc-item > select { text-overflow: ellipsis; }
+.calc-item > [aria-invalid] { border-color: var(--caution); box-shadow: inset 0 0 0 1px var(--caution); }
+/* The browser's default number-field width never widens the column. */
+.calc-grid .calc-item > input { width: 0; min-width: 100%; padding-block: var(--space-4); }
+.calc-item .segmented { display: grid; grid-template-columns: 1fr 1fr; padding: 0; }
+.calc-item .segmented span { min-height: 38px; margin: 3px; padding: 0; }
+/* No is an answer too, but only the Yes answers carry the accent: they are what a reader looks for. */
+.calc-item :where(label:last-child) input:checked + span { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1.5px rgb(var(--c-line-control)); }
+/* Focus on an unanswered pair rings the pair and underlines the word: a ring on "Yes" alone would read as an answer. */
+.calc-item .segmented:has(:focus-visible):not(:has(:checked)) { outline: 2px solid rgb(var(--c-focus)); outline-offset: 2px; }
+.calc-item .segmented:not(:has(:checked)) :focus-visible + span { outline: 0; text-decoration: underline 2px; text-underline-offset: 5px; }
+.calc-item[data-stacked] { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); padding-block: var(--space-3); }
+@container (max-width: 15rem) { .calc-grid { grid-template-columns: minmax(0, 1fr); } }
+/* The figure first and large, then what it means. The score's name goes beside a number on a phone, else last. */
+.calc-result { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-5); margin: 0; }
+.calc-result[data-pending] { background: var(--surface-2); color: var(--ink-2); }
+.calc-result-figure { font: 700 var(--display-2xl)/var(--leading-tight) var(--font-display); letter-spacing: -.02em; }
+.calc-result[data-words] .calc-result-figure { font-size: var(--display-sm); }
+.calc-result-name { order: 1; font-size: var(--text-sm); font-weight: 600; color: var(--ink-2); }
+.calc-result[data-words] .calc-result-name { order: 3; }
+.calc-result-detail { order: 2; flex-basis: 100%; text-wrap: pretty; }
+.calc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin: var(--space-4) 0; }
+.calc-clear { padding-inline: var(--space-4); border-color: transparent; background: none; }
 .calc-applied { margin: 0; font-weight: 600; }
-.calc-encounter { margin-top: var(--space-6); padding-top: var(--space-2); border-top: 1px solid var(--line); }
-.calc-encounter .workspace-check { margin: var(--space-2) 0; }
+.calc-encounter { border-top: 1px solid var(--line); }
+.calc-encounter .workspace-check { margin: 0; }
 .calc-encounter > .workspace-help { margin: var(--space-2) 0 var(--space-4); }
 .calc-attest:has(input:disabled) { color: var(--mute); }
-@media (min-width: 640px) { .supplementary-calculators .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 480px) { .calc-result-figure { font-size: var(--display-xl); } }
+.calc-card > .source-limits { margin-top: var(--space-4); border-top: 1px solid var(--line); }
+.calc-card .source-limits p { max-width: 75ch; }
+@media (min-width: 720px) {
+  .calc-body { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: var(--space-12); align-items: start; }
+  .calc-outcome { position: sticky; top: calc(var(--header-h) + var(--case-bar-h) + 12px); }
+  .calc-result[data-pending] { padding: var(--space-5) 0; border: 0; }
+  .calc-result-name { order: 3; }
+}
+/* Narrower, the result is a band across the card under the last question. While the questions run past the
+   screen it sticks above the docked nav, so the score never needs hunting for, and the root scroll padding
+   clears it, so keyboard focus never lands beneath it (WCAG 2.4.11). It stays in the flow when it is long (it
+   would cover the questions, and cutting it could hide a caveat), on a short screen, with a larger browser
+   text size (em), and while the update notice takes its place. */
+@media (max-width: 719px) {
+  .calc-outcome { display: contents; }
+  .calc-result { margin: var(--space-6) calc(-1 * var(--space-6)) 0; padding: var(--space-4) var(--space-6); border-width: 1px 0; border-radius: 0; }
+}
+@media (max-width: 719px) and (min-height: 37.5em) {
+  html:not([data-update-notice]) .calc-result:not([data-long]) { position: sticky; bottom: calc(68px + env(safe-area-inset-bottom)); }
+  html[data-surface="tools"]:not([data-update-notice]) { scroll-padding-bottom: calc(76px + 11rem + env(safe-area-inset-bottom)); }
+}
+@media (max-height: 440px), (max-width: 768px) and (max-height: 520px) { .calc-outcome { top: 12px; } }
+@media (forced-colors: active) { .calc-item input:checked + span { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
 
 /* Evidence */
-.reference-headline { display: block; margin-top: var(--space-1); color: var(--ink-2); font-size: var(--text-md); font-weight: 400; }
-.reference-study-results a .reference-headline { flex-basis: 100%; }
-.reference-recs { margin: var(--space-6) 0; }
-.reference-recs h3, .reference-body > section > h3 { font-size: var(--text-lg); font-weight: 700; }
-.reference-body .reference-recs ul { list-style: none; padding-left: 0; display: grid; gap: var(--space-5); margin-top: var(--space-4); }
-.reference-recs li { border-left: 3px solid var(--line); padding-left: var(--space-5); }
-.reference-chips { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-2); }
+/* A study's quiet first line (name, question, year) leads into its result. */
+.reference-headline { margin-top: var(--space-1); font-size: var(--text-lg); font-weight: 600; }
+:is(.reference-study, .reference-year, .reference-rec-source, .reference-glance td:last-child) { color: var(--ink-2); font-size: var(--text-sm); font-weight: 400; }
+.reference-study b { color: var(--ink); }
+.reference-studies .reference-card { margin: 0; border-width: 1px 0 0; border-radius: 0; background: none; }
+.reference-studies .reference-card > summary { margin-inline: calc(-1 * var(--space-3)); padding: var(--space-5) var(--space-3); }
+.reference-studies .reference-body { padding: 0 0 var(--space-7); }
+.reference-studies .reference-limits { margin-top: var(--space-4); }
+.reference-study-results li + li { border-top: 1px solid var(--line); }
+.reference-study-results a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-4); padding: var(--space-5) 0; text-decoration: none; overflow-wrap: anywhere; }
+.reference-body :is(.reference-recs, .reference-sources) ul { list-style: none; padding-left: 0; }
+.reference-body .reference-recs li { max-width: none; margin: 0; padding: var(--space-5) 0; border-top: 1px solid var(--line); }
+.reference-chips { display: flex; flex-wrap: wrap; align-content: start; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-3); }
 .reference-chip { display: inline-flex; align-items: center; padding: 1px var(--space-4); border: 1px solid currentColor; border-radius: var(--radius-pill); font-size: var(--text-xs); font-weight: 700; line-height: var(--leading-normal); }
 .reference-chip.cor-1 { color: var(--confirm); background: var(--confirm-soft); }
 .reference-chip.cor-2a { color: var(--accent-ink); background: var(--accent-soft); }
@@ -567,13 +757,13 @@ html[data-theme="dark"] .workspace-external a { background: var(--surface); }
 .reference-chip.cor-3 { color: var(--critical); background: var(--critical-soft); }
 .reference-chip.cor-neutral, .reference-chip-loe { color: var(--ink-2); background: var(--surface-2); border-color: var(--line); }
 /* COR 3: No Benefit means "not recommended": distinct from Harm (red) and from neutral grey. */
-.reference-rec-text { display: block; }
-.reference-rec-source { display: block; margin-top: var(--space-1); color: var(--ink-2); font-size: var(--text-sm); }
-.reference-sources > summary, .reference-provenance > summary { display: flex; align-items: center; min-height: 44px; padding: var(--space-5) 0; font-weight: 700; cursor: pointer; }
-.reference-body .reference-sources ul { list-style: none; padding-left: 0; display: grid; gap: var(--space-3); }
-.reference-sources li > span { color: var(--ink-2); }
-.reference-provenance { margin-top: var(--space-2); }
-.reference-provenance li { color: var(--ink-2); }
+.reference-sources { margin: var(--space-10) 0 var(--space-3); border-top: 1px solid var(--line); font-size: var(--text-sm); }
+:is(.reference-sources, .reference-provenance, .reference-changes) > summary { min-height: 44px; font-size: var(--text-sm); font-weight: 600; cursor: pointer; }
+.reference-sources a { display: inline-block; padding-block: var(--space-6); }
+.reference-sources li { color: var(--ink-2); }
+.reference-sources > ul > li { margin: 0; }
+.reference-sources > ul > li > span { display: block; margin-top: calc(-1 * var(--space-5)); }
+.reference-body > .reference-checked { display: inline; margin: 0 0 0 var(--space-6); }
 
 /* ── Round 3 polish ── */
 /* Protected protocol disclosures: one chevron marker on every summary (styling only). */
@@ -585,86 +775,82 @@ html[data-theme="dark"] .workspace-external a { background: var(--surface); }
 /* Consistent teal checkboxes and radios; protocol attestations match Encounter's 20 px. */
 input[type="checkbox"], input[type="radio"] { accent-color: rgb(var(--cobalt-600)); }
 html[data-theme="dark"] :is(input[type="checkbox"], input[type="radio"]) { accent-color: rgb(var(--cobalt-500)); }
+/* The browser's dark unticked box is a filled grey square, which reads as disabled; ticked boxes stay native. */
+html[data-theme="dark"]:not([data-surface="protocols"]) input[type="checkbox"]:not(:checked, :indeterminate, :disabled) { appearance: none; border: 1px solid rgb(var(--c-line-control)); border-radius: 3px; background: var(--surface-2); }
 #tabpanel-protocols input[type="checkbox"] { width: 20px; height: 20px; flex-shrink: 0; }
-/* Larger tap area for the case-bar actions without making the bar taller. */
-.case-bar__copy, .case-bar__link, .case-bar__dx, a.case-bar__badge { position: relative; }
-.case-bar__copy::before, .case-bar__link::before, .case-bar__dx::before { content: ''; position: absolute; inset: -5px -2px; }
-a.case-bar__badge::before { content: ''; position: absolute; inset: -8px -3px; }
+/* 44 px tap areas for the case bar's links and Copy without making the bar taller. In the two-row bar the
+   lower row's areas hang from the top of their cells, and the first row's lie over them where they meet. */
+.case-bar :is(a, button) { position: relative; }
+.case-bar__head :is(a, button) { z-index: 1; }
+.case-bar :is(a, button):focus-visible { z-index: 2; }
+.case-bar :is(a, button)::before { content: ''; position: absolute; inset: calc(50% - 22px) -4px; }
+@media (max-width: 1023px) { .case-bar__items a::before { inset: 3px -4px auto; height: 44px; } }
 /* Touch sizing follows the pointer, not the width (tablets in portrait). */
 @media (pointer: coarse) {
   .workspace-secondary > a, .workspace-utilities > summary { min-height: 44px; }
   #tabpanel-protocols :is(button, summary, a[href]) { min-height: 44px; }
 }
-/* The CT hemorrhage gate keeps its full selected value on tablets. */
-@media (min-width: 769px) and (max-width: 1231px) { .field-grid--vitals .workspace-field:has(#input-ct-review) { grid-column: span 2; } }
+/* Small phones: closer spacing, so an anticoagulant or a discovery time leaves Copy in the first row. */
+@media (max-width: 380px) {
+  .case-bar :is(.case-bar__head, .case-bar__items) { column-gap: var(--space-3); }
+  .case-bar :is(.case-bar__dx, .case-bar__copy) { padding-inline: var(--space-4); }
+  .case-bar .case-bar__badge { padding-inline: var(--space-3); }
+  .case-bar__window { margin-left: var(--space-2); }
+}
 @media (max-width: 480px) {
-  /* Keep the anticoagulated case bar to two rows: age/sex stay on Encounter. */
-  .case-bar:has(.case-bar__badge) .case-bar__demo { display: none; }
   /* Protocol breadcrumb and sub-tabs scroll away on phones, like Encounter's section nav. */
   #tabpanel-protocols :is(.protocol-breadcrumb, .protocol-subtabs) { position: static; }
 }
-/* Small phones (≤380px) with an anticoagulant badge after IVT: tighter spacing keeps the
-   case bar to two rows; 6px gaps still separate the dx and badge hit areas. */
-@media (max-width: 380px) {
-  .case-bar { column-gap: var(--space-3); }
-  .case-bar__dx { padding-inline: var(--space-4); }
-  .case-bar__badge { padding-inline: 5px; }
-  .case-bar__window { padding-inline: var(--space-2); }
-  .case-bar__copy { padding-inline: var(--space-4); }
-}
-/* 360px and below: "Copy note" sets on two short lines so the values keep row 2 to
-   themselves; at 320px the values step down one size (still 3px above the label floor). */
-@media (max-width: 360px) {
-  .case-bar__copy { width: min-content; min-width: 44px; padding-inline: var(--space-3); line-height: var(--leading-none); white-space: normal; }
-}
 .reading-split, .calc-split { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: var(--space-8); align-items: start; }
-.reading-index, .calc-index { position: sticky; top: calc(var(--header-h) + var(--case-bar-h) + 12px); max-height: calc(100dvh - var(--header-h) - var(--case-bar-h) - 24px); overflow: auto; }
-.reading-index h2, .calc-index h3 { margin: var(--space-6) 0 var(--space-2); font: 700 var(--text-xs)/var(--leading-tight) var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--mute); }
+.reading-index, .calc-index { position: sticky; top: calc(var(--header-h) + var(--case-bar-h) + 12px); max-height: calc(100dvh - var(--header-h) - var(--case-bar-h) - 24px); overflow: auto; scroll-padding-top: 40px; scrollbar-width: thin; }
+.reading-index h2, .calc-index h3 { position: sticky; top: 0; z-index: 1; margin: 0; padding: var(--space-6) var(--space-5) var(--space-3); background: var(--shell-bg); font: 700 var(--text-xs)/var(--leading-tight) var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
 .reading-index ul, .calc-index ul { margin: 0; padding: 0; list-style: none; }
-.reading-index button, .calc-index button { display: block; width: 100%; min-height: 44px; padding: var(--space-3) var(--space-4); border: 0; border-radius: var(--radius-md); background: transparent; color: var(--ink); text-align: left; font: 600 var(--text-sm)/var(--leading-snug) var(--font-sans); }
+.reading-index button, .calc-index button { display: block; width: 100%; min-height: 44px; padding: var(--space-2) var(--space-5); border: 0; border-radius: 0 var(--radius-md) var(--radius-md) 0; background: transparent; color: var(--ink); text-align: left; font: 500 var(--text-sm)/var(--leading-snug) var(--font-sans); }
+.reading-index button:hover, .calc-index button:hover { background: var(--paper-2); }
 .reading-index button[aria-current="true"], .calc-index button[aria-current="true"] { background: var(--accent-soft); color: var(--accent-ink); }
-@media (max-width: 340px) {
-  .case-bar__value { font-size: var(--text-md); }
-}
-/* Five tabs across a 320px screen: "Calculators" fits its cell at the 11px floor, untracked. */
-@media (max-width: 374px) {
-  .workspace-secondary > a { font-size: var(--text-2xs); letter-spacing: 0; }
-}
 
 /* ── 2026-10-21 review ── */
 /* Evidence: a collapsed topic shows its bottom line (the summary's opening sentence, in full: a
    clamped clinical sentence can lose its population or "only if" qualifier) and what it holds.
    Open, the summary paragraph repeats the sentence, so the preview steps aside. */
-.reference-bottom-line { display: block; margin-top: var(--space-1); color: var(--ink-2); font-size: var(--text-md); font-weight: 400; line-height: var(--leading-normal); }
+.reference-bottom-line { margin-top: var(--space-1); padding-right: calc(100% - 58ch); color: var(--ink-2); font-size: var(--text-md); font-weight: 400; line-height: var(--leading-normal); }
 .reference-card[open] > summary > .reference-bottom-line { display: none; }
-.reference-contents { margin-top: var(--space-2); color: var(--mute); font-size: var(--text-xs); font-weight: 600; }
-/* Section index: jump buttons with counts; one sideways-scrolling row below 1024 px. */
-.reference-index ul { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-6) 0 0; padding: 0; list-style: none; }
+.reference-contents { margin-top: var(--space-1); color: var(--mute); font-size: var(--text-xs); font-weight: 600; }
+/* Section index: jump buttons with counts in one sideways-scrolling row (the wide layout has its own index). */
+.reference-index ul { display: flex; gap: var(--space-3); overflow-x: auto; margin: var(--space-3) calc(-1 * var(--space-6)) 0; padding: 0 var(--space-6) var(--space-2); overscroll-behavior-x: contain; scroll-padding-inline: var(--space-6); list-style: none; }
 .reference-index button { display: inline-flex; align-items: center; gap: var(--space-4); min-height: 44px; padding: var(--space-3) var(--space-6); border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface); color: var(--ink-2); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; }
 .reference-index button:hover { border-color: rgb(var(--c-line-control)); color: var(--ink); }
-.reference-index button > span, .reference-group > h2 > span { font: 400 var(--text-xs)/var(--leading-none) var(--mono-font); color: var(--mute); }
-.reference-group > h2 > span { padding: var(--space-1) var(--space-4); border-radius: var(--radius-pill); background: var(--paper-2); color: var(--ink-2); }
+:is(.reference-index button, .reference-group > h2) > span { flex-shrink: 0; font: 400 var(--text-xs)/var(--leading-none) var(--mono-font); color: var(--mute); }
 .reference-group > h2:focus-visible { outline-offset: 4px; }
-@media (max-width: 1023px) {
-  .reference-index ul { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--space-6)); padding: 0 var(--space-6) var(--space-2); overscroll-behavior-x: contain; scroll-padding-inline: var(--space-6); }
-  .reference-index li { flex: 0 0 auto; }
+/* Wide index: a two-line title still fits 44 px, and each section's name stays in view above its topics. */
+.reading-index { scroll-padding: 48px 0 var(--space-4); }
+.reading-index h2 { display: flex; justify-content: space-between; gap: var(--space-4); }
+.reading-index button { line-height: var(--leading-tight); }
+div.reading-index a { padding-inline: var(--space-5); }
+div.reading-index .reference-headline { font-size: var(--text-sm); }
+.reading-pane > .reference-card { margin: 0; }
+/* An open topic's name is the title of everything below it. */
+.reference-card[open] > summary > [role="heading"] { font: 700 var(--display-sm)/var(--leading-tight) var(--font-display); }
+.reading-pane [role="heading"] { font-size: var(--display-md); }
+/* Wide enough for two columns: section names, situations, classes and field names in one column, the text beside them. */
+@media (min-width: 760px) {
+  .reference-body :is(.reference-points, .reference-consider, .reference-limits, .reference-links, .reference-recs li, .reference-sources > ul > li, dl > div) { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 0 var(--space-10); }
+  .reference-chips { grid-row: 1 / span 2; margin: var(--space-1) 0 0; }
+  .reference-rec-text, .reference-rec-source { grid-column: 2; }
+  .reference-body :is(.reference-limits, .reference-sources > ul > li) { max-width: calc(58ch + 168px); }
+  .reference-sources > ul > li > span { grid-area: 1 / 1; margin-top: var(--space-6); }
+  .reference-body .reference-links > span { display: flex; flex-wrap: wrap; gap: 0 var(--space-8); }
 }
 
 /* Calculators: each category reads as one grouped list under a section label; a row opens in place.
-   Encounter-tool links say where they go with an arrow. */
-.supplementary-calculators > section > h3 { margin: var(--space-12) 0 var(--space-4); font: 600 var(--text-xs)/var(--leading-tight) var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
-.supplementary-calculators details.calc-card { margin: 0; border-radius: 0; background: var(--surface); box-shadow: none; }
-.supplementary-calculators .calc-card:not([hidden]) ~ .calc-card { border-top-width: 0; }
-.supplementary-calculators .calc-card:first-of-type { border-top-left-radius: var(--radius-lg); border-top-right-radius: var(--radius-lg); }
-.supplementary-calculators .calc-card:last-of-type { border-bottom-left-radius: var(--radius-lg); border-bottom-right-radius: var(--radius-lg); }
-.supplementary-calculators details.calc-card[open] { background: var(--surface-2); }
-.supplementary-calculators .calc-card > summary { font-weight: 700; }
+   In the Encounter, links to its tools say where they go with an arrow. */
+.supplementary-calculators > section:not([hidden]) ~ section { margin-top: var(--space-12); }
+.supplementary-calculators > section > h3 { margin: 0 0 var(--space-4); font: 600 var(--text-xs)/var(--leading-tight) var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.calc-card:not([hidden]) ~ .calc-card { border-top-width: 0; }
+.calc-card:nth-child(1 of details:not([hidden])) { border-top-left-radius: var(--radius-lg); border-top-right-radius: var(--radius-lg); }
+.calc-card:nth-last-child(1 of details:not([hidden])) { border-bottom-left-radius: var(--radius-lg); border-bottom-right-radius: var(--radius-lg); }
 .tool-links a::after { content: ''; flex-shrink: 0; width: 14px; height: 14px; margin-left: var(--space-4); background: currentColor; -webkit-mask: var(--icon-arrow) center / contain no-repeat; mask: var(--icon-arrow) center / contain no-repeat; }
-@media (max-width: 639px) {
-  .tools-surface .tool-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
-  .tools-surface .tool-links li { margin: 0; }
-  .tools-surface .tool-links a { width: 100%; justify-content: space-between; }
-}
+:is(.reading-index, .calc-index) button[aria-current="true"] { box-shadow: inset 3px 0 0 rgb(var(--c-accent)); font-weight: 700; }
 
 /* Contraindication review: a tier rule beside each group, so 42 items read as four groups. Recorded
    answers stand out from unanswered ones; the select's own word (Yes, No, Not assessed) carries the
@@ -673,74 +859,66 @@ a.case-bar__badge::before { content: ''; position: absolute; inset: -8px -3px; }
 .safety-group[data-tier="absolute"] { border-left-color: rgb(var(--c-critical)); }
 .safety-group[data-tier="relative"] { border-left-color: rgb(var(--c-caution)); }
 .safety-group[data-tier="correctable"] { border-left-color: rgb(var(--c-accent)); }
-.encounter-workflow .workspace-field select:has(> option[value=""]:checked) { color: var(--mute); }
-.encounter-workflow .workspace-field select option { color: var(--ink); }
+/* An unanswered list is as quiet as an empty number box, so the entered facts stand out. */
+:is(.encounter-workflow, .calc-grid, .trials-surface) .workspace-field select:has(> option[value=""]:checked) { color: var(--mute); }
+:is(.encounter-workflow, .calc-grid, .trials-surface) .workspace-field select option { color: var(--ink); }
 .safety-group[data-tier="absolute"] select:has(> option[value="true"]:checked) { border-color: rgb(var(--c-critical)); box-shadow: inset 4px 0 0 rgb(var(--c-critical)); }
 .safety-group[data-tier="relative"] select:has(> option[value="true"]:checked) { border-color: rgb(var(--c-caution)); box-shadow: inset 4px 0 0 rgb(var(--c-caution)); }
 .safety-group[data-tier="correctable"] select:has(> option[value="true"]:checked) { border-color: rgb(var(--c-accent)); box-shadow: inset 4px 0 0 rgb(var(--c-accent)); }
 
-/* Links that leave the app need internet: an arrow-out marker (decorative mask, never read aloud).
+/* Links that leave the app need internet: an arrow-out marker, read aloud as the new tab it opens (a browser
+   without content alternatives keeps the silent one). The zero-width character is what makes Chromium expose the
+   wording; overflow keeps the marker on the baseline. A whole-pixel size keeps marks side by side alike.
    Protocols keep their own link styling. */
-:is(.workspace-external, .reference-surface, .tools-surface, .trials-surface, .trial-details, .encounter-workflow) a[target="_blank"]::after { content: ''; display: inline-block; flex-shrink: 0; width: .8em; height: .8em; margin-left: var(--space-2); vertical-align: -.05em; background: currentColor; -webkit-mask: var(--icon-external) center / contain no-repeat; mask: var(--icon-external) center / contain no-repeat; }
+:is(.workspace-external, .reference-surface, .tools-surface, .trials-surface, .trial-details, .encounter-workflow) a[target="_blank"]::after { content: ''; content: '\200b' / ' (opens in a new tab)'; display: inline-block; flex-shrink: 0; width: .8em; width: round(.8em, 1px); height: .8em; height: round(.8em, 1px); overflow: hidden; margin-left: var(--space-2); vertical-align: -.05em; background: currentColor; -webkit-mask: var(--icon-external) center / contain no-repeat; mask: var(--icon-external) center / contain no-repeat; }
 .workspace-offline { margin: 0; }
-.workspace-offline:not(:empty) { width: fit-content; margin: var(--space-4) 0 0; padding: var(--space-2) var(--space-6); border-radius: var(--radius-pill); background: var(--caution-soft); color: var(--caution); font-size: var(--text-sm); font-weight: 600; }
+.workspace-offline:not(:empty) { width: fit-content; margin: 0 0 var(--space-4); padding: var(--space-2) var(--space-6); border-radius: var(--radius-pill); background: var(--caution-soft); color: var(--caution); font-size: var(--text-sm); font-weight: 600; }
 
 /* A deferred app update keeps a marker on More until it is accepted. */
 .workspace-utilities__badge { padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); background: rgb(var(--c-accent-2)); color: rgb(var(--c-on-accent)); font: 700 var(--text-2xs)/var(--leading-normal) var(--font-sans); }
-.utility-panel > .utility-update { border-color: transparent; background: rgb(var(--c-accent-2)); }
-.utility-panel .utility-update { color: rgb(var(--c-on-accent)); }
+.utility-update { border-color: transparent; background: rgb(var(--c-accent-2)); color: rgb(var(--c-on-accent)); }
 
 /* Six motor scores keep 44 px tiles down to 360 px: the score disclosure and rows give up some inset
    on narrow phones, and below 360 px a row of five or more scores wraps to three per line. */
 @media (max-width: 389px) {
-  #calc-nihss > details:not(.source-limits) { padding-inline: var(--space-3); }
+  #calc-nihss > details:not(.source-limits), #calc-nihss > details:not(.source-limits) > summary { padding-inline: var(--space-3); }
   .nihss-row { padding-inline: var(--space-2); }
 }
 @media (max-width: 359px) { .nihss-options:has(> :nth-child(5)) { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* 7.11.0 review fixes (outside the Protocols tab). */
-/* Short viewports (phone landscape, 200-400% zoom): the header and case bar scroll with the page instead of
-   covering most of it, so content and keyboard focus stay visible (WCAG 1.4.10, 2.4.11). The Protocols
-   surface keeps its sticky chrome and offsets unchanged. */
-@media (max-height: 440px) {
+/* Short viewports (phone landscape, 200-400% zoom; with the nav docked, up to 520 px): the header and case bar
+   scroll with the page instead of covering most of it, so content and keyboard focus stay visible (WCAG 1.4.10,
+   2.4.11). The Protocols surface keeps its sticky chrome and offsets unchanged. */
+@media (max-height: 440px), (max-width: 768px) and (max-height: 520px) {
   html:not([data-surface="protocols"]) :is(.workspace-header, .case-bar) { position: static; }
   html:not([data-surface="protocols"]) { scroll-padding-top: 8px; }
   html[data-surface="encounter"] .encounter-workflow :is(h2, h3, input, select, textarea, fieldset, .tool-target, .encounter-details) { scroll-margin-top: 0; }
   html[data-surface="encounter"] :is(#workspace-main, #calc-defuse3, #calc-alteplase) { scroll-margin-top: 0; }
   html:not([data-surface="protocols"]) :is(.reading-index, .calc-index) { top: 12px; max-height: calc(100dvh - 24px); }
-  html:not([data-surface="protocols"]) .trial-screening-filters { top: 1rem; max-height: calc(100dvh - 2rem); }
 }
+/* A phone held sideways is wider than the phone layout: keep the 16px below which iOS zooms into a field. */
+@media (max-height: 440px) and (pointer: coarse) { html:not([data-surface="protocols"]) .workspace-field :is(input, select, textarea) { font-size: var(--text-xl); } }
 /* Trial-criteria dialog: title and Close stay visible while it scrolls, except on short screens. */
 @media (min-height: 441px) { .trial-details__head { position: sticky; top: 0; } }
-/* Global search: a visible focus indicator (2.4.7) and a 4.5:1 placeholder (1.4.3). */
-.quick-search__field:focus-within { outline: 2px solid rgb(var(--c-focus)); outline-offset: -2px; }
 .quick-search__field input::placeholder { color: var(--mute); }
 /* Wide Evidence index: the topic count sits apart from its section heading. */
-.reading-index h2 { display: flex; justify-content: space-between; gap: var(--space-4); }
 .reading-index h2 > span { font: 400 var(--text-xs)/var(--leading-none) var(--mono-font); letter-spacing: 0; text-transform: none; color: var(--mute); }
-/* Reference tiles keep the same ink in both themes (a class-less dark link rule was turning them teal). */
-html[data-theme="dark"] .workspace-external a { color: var(--ink); }
-html[data-theme="dark"] .workspace-external a:hover { color: var(--accent-ink); }
 /* Forced colors (Windows High Contrast): selected, pressed and current states, arrow-out markers and the
    filled Copy button keep a visible boundary. Scoped away from the Protocols tab. */
 @media (forced-colors: active) {
-  #tabpanel-encounter :is(.segmented, .unit-toggle, .consultation-switch, .nihss-option) input:checked + span,
+  #tabpanel-encounter :is(.segmented, .nihss-option) input:checked + span,
   .trials-surface [role="tab"][aria-selected="true"],
   :is(.vessel-chips, .trials-surface) button[aria-pressed="true"],
   .workspace-secondary > a[aria-current="page"],
-  :is(.reading-index, .calc-index) button[aria-current="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+  :is(.reading-index, .calc-index, .encounter-section-buttons) button[aria-current="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
   #tabpanel-encounter .nihss-option input:checked + span :is(b, small) { color: HighlightText; }
   :is(.workspace-external, .reference-surface, .tools-surface, .trials-surface, .trial-details, .encounter-workflow) a[target="_blank"]::after { forced-color-adjust: none; background: LinkText; }
   .case-bar button { border: 1px solid ButtonText; }
+  .quick-search a[data-active="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
 }
 
 /* 7.12.0 review fixes (outside the Protocols tab). */
-/* Evidence and Calculators: the result count and its Clear button share one row, at least as tall as the
-   button, so the button appearing on the first keystroke never moves the results below. */
-.workspace-status-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-6); min-height: 44px; margin: var(--space-4) 0; }
-.workspace-status-row > p { min-width: 0; margin: 0; }
-.workspace-status-row > button { flex-shrink: 0; }
-.tools-surface > .workspace-status-row { max-width: 480px; }
 /* The wide panes' record is their title (Reference.jsx, SupplementaryCalculators.jsx): no disclosure marker. */
 :is(.reading-pane > .reference-card, .calc-split .calc-card) > summary { cursor: default; }
 :is(.reading-pane > .reference-card, .calc-split .calc-card) > summary::after { display: none; }
@@ -748,49 +926,98 @@ html[data-theme="dark"] .workspace-external a:hover { color: var(--accent-ink); 
    safe area for it, so a short page no longer scrolls by that much. Protocols keeps its 100vh. */
 @media (max-width: 768px) { html:not([data-surface="protocols"]) .workspace-shell { min-height: calc(100dvh - 68px - env(safe-area-inset-bottom)); } }
 html[data-theme="dark"] .workspace-inline-links > button { color: rgb(var(--link-400)); }
-/* 7.15.0: one-tap IVT safety answers from entered values */
-.safety-prefill { display: grid; gap: var(--space-3); margin-block: var(--space-4); }
-.safety-prefill__button { justify-self: start; border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
-/* 7.15.0: a flagged BP in the case bar opens the BP targets card (the link buttons are hidden on phones). */
-.case-bar__item-link { display: inline-flex; color: inherit; text-decoration: none; border-radius: var(--radius-md); }
-.case-bar__item-link:focus-visible { outline: 2px solid rgb(var(--c-focus)); outline-offset: 2px; }
+.safety-prefill__button { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
 /* 7.15.0: Code stroke view. The strip summarises the IVT and EVT screens; closed detail panels, the calculator
-   list and the section jump fold away so the decision-driving fields sit together. Opened panels stay. */
-.encounter-view-switch { margin-top: var(--space-3); }
-.code-stroke-strip { display: grid; gap: var(--space-3); margin-block: var(--space-5); padding: var(--space-6); border: 1px solid var(--accent); border-radius: var(--radius-lg); background: var(--accent-soft); }
-.code-stroke-strip h2 { margin: 0; font-size: var(--text-lg); }
-.code-stroke-jumps { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-.code-stroke-jumps a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-5); border: 1px solid rgb(var(--c-line-control)); border-radius: var(--radius-md); background: var(--surface); color: var(--ink); font-weight: 600; text-decoration: none; }
-.encounter-workflow[data-view="code"] .workflow-section details:not(.code-keep):not([open]),
-.encounter-workflow[data-view="code"] > details:not([open]),
-.encounter-workflow[data-view="code"] .encounter-section-select,
-.encounter-workflow[data-view="code"] .documentation-prompts:not([open]) { display: none; }
+   list included, fold away so the decision-driving fields sit together. Opened panels stay. */
+.code-stroke-strip { margin: var(--space-6) 0; padding: var(--space-6) var(--space-7) var(--space-2); border: 1px solid rgb(var(--c-accent) / .45); border-radius: var(--radius-lg); background: var(--card); box-shadow: var(--elev-1); }
+.code-stroke-jumps { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-4) 0 var(--space-3); }
+.code-stroke-jumps a { justify-content: center; min-width: 44px; padding: 0 var(--space-5); }
+[data-view="code"] .workflow-section details:not(.code-keep, [data-used], [open]) { display: none; }
+/* On a phone this view keeps the bar above the tab bar, so the next missing entry is one tap away from any field. */
+@media (max-width: 480px) and (min-height: 31em) {
+  [data-view="code"] { padding-bottom: 60px; }
+  html:not([data-update-notice]) [data-view="code"] > .encounter-section-nav { position: fixed; inset: auto 0 calc(68px + env(safe-area-inset-bottom)); padding: var(--space-4) var(--space-6); border-top: 1px solid var(--line); }
+  [data-view="code"] :is(a, button, input, select, textarea, summary) { scroll-margin-bottom: 84px; }
+}
+/* Status rows: a mark whose shape and colour follow the tone, a bold label and the full reason. The labels share a column
+   as wide as the longest one shown; where that leaves too little for the text (320 px, enlarged text), they stand above it. */
+.status-rows { container-type: inline-size; display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--space-4); }
+.status-rows > li, .status-rows > li > * { display: grid; grid-column: 1 / -1; grid-template-columns: 4.75rem minmax(0, 1fr); grid-template-columns: subgrid; }
+.status-rows > li { font-size: var(--text-md); line-height: var(--leading-normal); color: var(--ink-2); }
+.status-rows > li > * { padding: var(--space-4) 0; }
+.status-rows > li + li { border-top: 1px solid var(--line); }
+@container (max-width: 18em) { .status-rows > li > * { display: block; } }
+.status-rows b { display: flex; align-items: baseline; gap: var(--space-3); color: var(--ink); }
+.status-rows span::first-letter { text-transform: uppercase; }
+.status-rows b::before { content: ''; flex-shrink: 0; width: 8px; height: 8px; border: 2px solid; border-radius: 50%; color: rgb(var(--c-line-control)); }
+.status-rows > :not([data-tone="neutral"]) b::before { background: currentColor; }
+.status-rows [data-tone="value"] { color: var(--ink); }
+.status-rows [data-tone="value"] b::before { color: var(--accent); }
+.status-rows [data-tone="ok"] b::before { color: var(--confirm); }
+.status-rows [data-tone="caution"], .status-rows [data-tone="caution"] b::before { color: var(--caution); }
+.status-rows [data-tone="critical"], .status-rows [data-tone="critical"] b::before { color: var(--critical); }
+.status-rows [data-tone="critical"] { font-weight: 600; }
+.status-rows :is([data-tone="caution"], [data-tone="critical"]) b::before { border-radius: 1px; }
+.status-rows [data-tone="caution"] b::before { transform: rotate(45deg); }
 /* 7.15.0: opt-in keeping of the Encounter (More panel) */
 .utility-check { display: flex; align-items: flex-start; gap: var(--space-4); min-height: 44px; padding-block: var(--space-3); font-weight: 600; }
 .utility-check input { margin-top: 3px; width: 20px; height: 20px; flex-shrink: 0; }
 .utility-check small { display: block; font-weight: 400; color: var(--mute); }
 /* 7.15.0: Evidence "At a glance" tables (acute topics) */
-.reference-glance { margin-block: var(--space-4) var(--space-6); }
-.reference-glance h3 { margin: 0 0 var(--space-3); font-size: var(--text-md); }
-.reference-glance table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
-.reference-glance th, .reference-glance td { padding: var(--space-3) var(--space-4); border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
-.reference-glance thead th { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .04em; color: var(--mute); border-top: 0; }
-.reference-glance tbody th { font-weight: 600; }
-.reference-glance tbody td:last-child { color: var(--mute); white-space: normal; }
-@media (max-width: 680px) {
-  .reference-glance thead { display: none; }
-  .reference-glance tr { display: grid; gap: 2px; padding-block: var(--space-3); border-top: 1px solid var(--line); }
-  .reference-glance th, .reference-glance td { border: 0; padding: 0 var(--space-2); }
-  .reference-glance tbody td:first-of-type { font-weight: 700; color: var(--ink); }
+.reference-glance table { width: 100%; }
+.reference-glance :is(th, td) { padding: 0; text-align: left; vertical-align: top; }
+.reference-glance tr > :first-child { font-weight: 600; }
+@media (min-width: 760px) {
+  .reference-glance tbody > tr > * { padding-block: var(--space-4); border-top: 1px solid var(--line); }
+  .reference-glance tr > :not(:last-child) { padding-right: var(--space-10); }
+  .reference-glance thead th { padding-bottom: var(--space-3); color: var(--mute); font-size: var(--text-xs); font-weight: 600; }
+  .reference-glance tr > :first-child { width: 30%; }
+  .reference-glance tr > :last-child { width: 180px; }
 }
-.acute-trial-prompt p + p { margin-top: var(--space-3); }
-/* 7.15.0: local imaging-study note folds under the Trials caveat. */
-.trials-unprofiled > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: var(--text-sm); color: var(--ink-2, inherit); }
-.trials-unprofiled > summary:focus-visible { outline: 2px solid rgb(var(--c-focus)); outline-offset: 2px; }
+@media (max-width: 759px) {
+  .reference-glance thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .reference-glance tr { display: grid; gap: var(--space-1); padding-block: var(--space-4); border-top: 1px solid var(--line); }
+  .reference-glance tbody th { color: var(--ink-2); font-size: var(--text-sm); }
+  .reference-glance td:nth-child(2) { font-weight: 600; }
+  /* One step at a time: section title 20 px, open topic 18, its sections 16, their semibold answers 15. */
+  .reference-card[open] > summary > [role="heading"] { font-size: var(--display-xs); }
+  .reference-body h3 { font-size: var(--text-xl); }
+}
+.status-rows p + p { margin-top: var(--space-3); }
+/* Trials result groups: a filled disc for a match, a hollow one for the rest, each with its own glyph. */
+.trials-surface .trial-group { margin: 0; font: 700 var(--text-xl)/var(--leading-snug) var(--font-sans); letter-spacing: 0; }
+/* Number boxes as tall as the lists beside them (a list ignores the line height). */
+.trials-surface .workspace-field input { line-height: var(--leading-tight); }
+/* A disclosure without a border of its own keeps its arrow beside the label. */
+.trials-surface details:not(.border) > summary::after { margin-left: var(--space-2); }
+/* The criteria-table cards clip an outside ring. */
+.trials-surface details.overflow-clip > summary:focus-visible { outline-offset: -2px; }
+/* The column names stay in view: inclusion and exclusion criteria look alike without them. */
+.trials-surface th { position: sticky; z-index: 1; top: calc(var(--header-h) + var(--case-bar-h)); background: var(--paper-2); box-shadow: inset 0 -1px var(--line); }
+.trials-surface td :is(a, summary) { scroll-margin-top: 44px; }
+/* Short wide screens: the header does not stick, so the column names and the facts column start at the top. Below 1024 px
+   the column does not scroll by itself: a height limit there would put the results on top of the facts. */
+@media (max-height: 440px) and (min-width: 1024px) { .trials-surface :is(th, .trial-screening-filters) { top: 0; max-height: 100dvh; } }
+/* No one-word last line, and an answer too long for its list ends in an ellipsis. */
+.trials-surface :is(article, li, td) > p { text-wrap: pretty; }
+.trials-surface select:not(:has(> option[value=""]:checked)) { text-overflow: ellipsis; }
+.trial-mark { display: inline-grid; place-items: center; flex: none; width: 1.25rem; height: 1.25rem; border: 1.5px solid var(--mute); border-radius: var(--radius-pill); color: var(--ink-2); font: 700 var(--text-xs)/1 var(--font-sans); }
+.trial-mark::before { content: attr(data-mark); }
+.trial-mark[data-mark="✓"] { border-color: var(--confirm); background: var(--confirm); color: var(--card); }
 /* 7.15.1: short landscape screens (phones turned sideways, small laptop windows): tighter page padding and header
    so the first screen reaches the page content. Tap targets keep 44 px. The Protocols surface is unchanged. */
 @media (max-height: 500px) and (min-width: 681px) {
   html:not([data-surface="protocols"]) body { padding-top: var(--space-4); padding-bottom: var(--space-4); }
   html:not([data-surface="protocols"]) .workspace-header { padding-top: var(--space-3); padding-bottom: var(--space-3); }
-  html:not([data-surface="protocols"]) .workspace-external { padding: var(--space-2) 0; margin-bottom: var(--space-2); }
+}
+/* Paper and PDF show the page without the app around it (a running clock means nothing on paper), in the light theme
+   (app.jsx), with text areas at their full height and the fill that marks a selected value. Protocols prints as before. */
+@media print {
+  html:not([data-surface="protocols"]) { print-color-adjust: exact; background: none; }
+  /* The list beside the open topic or worksheet is not printed, so its column goes too. */
+  html:not([data-surface="protocols"]) :is(.reading-split, .calc-split) { display: block; }
+  html:not([data-surface="protocols"]) :is(.workspace-skip, .workspace-header, .workspace-external, .workspace-offline, .case-bar, .workspace-update, .encounter-section-nav, .reference-index, .reading-index, .calc-index) { display: none; }
+  html:not([data-surface="protocols"]) :is(body, .workspace-shell) { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+  html:not([data-surface="protocols"]) textarea { height: auto !important; max-height: none !important; field-sizing: content; }
+  html:not([data-surface="protocols"]) :is(tr, li, .workspace-result) { break-inside: avoid; }
 }

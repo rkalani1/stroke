@@ -66,7 +66,7 @@ describe('case bar after thrombolysis and for ICH', () => {
     expect(caseSummary(given, now).bpTitle).toBe('Not below the post-IVT limit of 180/105');
     expect(caseSummary(ischemic({ note: { presentingBP: '185/100' } }), now).bpHigh).toBe(true);
     expect(caseSummary(ischemic({ note: { presentingBP: '184/109' } }), now).bpHigh).toBe(false);
-    expect(caseSummary(make({ note: { diagnosisCategory: 'ich', presentingBP: '210/110' } }), now).bpTitle).toMatch(/^ICH: SBP 150–220 → target 140/);
+    expect(caseSummary(make({ note: { diagnosisCategory: 'ich', presentingBP: '210/110' } }), now).bpTitle).toMatch(/^ICH: SBP 140–220 → target 130–140/);
   });
   it('links post-lytic complications after IVT and BP targets for ICH', () => {
     const bar = state => renderToStaticMarkup(<CaseBar state={state} documentLabel="Pulsara summary" blocked={0} onCopy={() => {}} copyStatus="" />);
@@ -96,7 +96,7 @@ describe('Encounter on-call prompts', () => {
   it('raises neurosurgery triggers from volume, IVH and infratentorial origin', () => {
     const html = render(make({ note: { diagnosisCategory: 'ich', age: '74' }, volume: { a: '4', b: '3', thicknessMm: '5', numSlices: '8' }, ich: { ivh: true, infratentorial: true } }));
     expect(html).toContain('<li><strong>≥15 mL:</strong> early neurosurgery and stroke-service evaluation (local)</li>');
-    expect(html).toContain('EVD for large IVH with impaired consciousness (COR 1, B-NR)');
+    expect(html).toContain('EVD for large IVH with impaired consciousness (AHA/ASA 2026, COR 1, B-NR)</li>');
     expect(html).toContain('href="#/protocols/ich/qr-ich-surgery"');
   });
   it('lists open items when an administration is recorded and links complication protocols', () => {

@@ -19,6 +19,7 @@ import {
 } from '../src/evidence/screener-eval.js';
 import { applyEncounterPrefill, screenerPrefillFromEncounter } from '../src/evidence/screener-prefill.js';
 import { TrialScreener, TrialSourceContext } from '../src/components/TrialScreener.jsx';
+import { longDates } from '../src/components/trial-display.js';
 
 const trial = acronym => screenerTrials.find(t => t.acronym === acronym);
 const S = patch => ({ ...createInitialScreenerState(), ...patch });
@@ -59,32 +60,34 @@ describe('registry re-verification on 2026-10-21 (statuses and dates rechecked 2
   // Rerun on 2026-11-14: TELE-REHAB-2 (2026-11-05), CAPTIVA (2026-11-10) and CAPPRICORN-1 (2026-11-13) were updated
   // with status and eligibility unchanged; the other 12 dates matched exactly. Rerun on 2026-12-10 (full records):
   // CLARITY (2026-11-18), TESTED (2026-11-30) and TELE-REHAB-2 (2026-12-09) were updated; eligibility text unchanged.
-  const lastUpdate = { STEP: '2025-12-04', PICASSO: '2026-10-02', TESTED: '2026-11-30', MINUTE: '2026-09-15', CLARITY: '2026-11-18', INTERCEPT: '2026-08-19', ASPIRE: '2026-05-08', SATURN: '2026-04-21', 'SCOUTS-3': '2026-08-13', VERIFY: '2026-08-20', 'MR-PICS': '2026-04-13', 'TELE-REHAB-2': '2026-12-09', DISCOVERY: '2026-09-14',
-    'ESTER-DOAC': '2026-06-02', EVEREST: '2026-05-22', 'Autologous mitochondria': '2026-12-02', ORION: '2026-09-21', ReMEDy2: '2026-11-24', 'BLOCK-SAH': '2026-11-30', HARNESS: '2026-11-04', 'REACT-AF': '2026-11-03', 'ROXI-INCLINE': '2026-11-17', STAR: '2025-12-24', 'CADASIL cohort': '2026-01-15' };
+  // Rerun on 2026-12-25 (full records): STEP, MINUTE, INTERCEPT, ReMEDy2 and ROXI-INCLINE were updated; statuses unchanged.
+  const lastUpdate = { STEP: '2026-12-15', PICASSO: '2026-10-02', TESTED: '2026-11-30', MINUTE: '2026-12-15', CLARITY: '2026-11-18', INTERCEPT: '2026-12-22', ASPIRE: '2026-05-08', SATURN: '2026-04-21', 'SCOUTS-3': '2026-08-13', VERIFY: '2026-08-20', 'MR-PICS': '2026-04-13', 'TELE-REHAB-2': '2026-12-09', DISCOVERY: '2026-09-14',
+    'ESTER-DOAC': '2026-06-02', EVEREST: '2026-05-22', 'Autologous mitochondria': '2026-12-02', ORION: '2026-09-21', ReMEDy2: '2026-12-16', 'BLOCK-SAH': '2026-11-30', HARNESS: '2026-11-04', 'REACT-AF': '2026-11-03', 'ROXI-INCLINE': '2026-12-14', STAR: '2025-12-24', 'CADASIL cohort': '2026-01-15' };
 
   it('records the re-read date, status and last update of all profiles consistently', () => {
     expect(screenerTrials.map(t => t.acronym).sort()).toEqual(Object.keys(status).sort());
     for (const t of screenerTrials) {
       const m = t.externalMetadata;
-      const checked = '2026-12-10';
+      const checked = '2026-12-25';
       expect(m.verificationDate, t.acronym).toBe(checked);
       expect(m.registryStatus, t.acronym).toBe(status[t.acronym]);
       expect(m.registryLastUpdatePosted, t.acronym).toBe(lastUpdate[t.acronym]);
       expect(t.sourceGaps.filter(g => g.startsWith('Registry status rechecked ' + checked + ': ' + status[t.acronym] + '; last update posted ' + lastUpdate[t.acronym] + ' (recorded ' + checked + ').')), t.acronym).toHaveLength(1);
       expect(JSON.stringify(t), t.acronym).not.toMatch(/2026-10-17/);
     }
-    expect(registryCheckLabel(screenerTrials.map(t => t.externalMetadata.verificationDate))).toBe('registry checked 2026-12-10');
+    expect(registryCheckLabel(screenerTrials.map(t => t.externalMetadata.verificationDate))).toBe('registry checked 2026-12-25');
   });
 
   it('keeps the recruiting statuses as registry statuses, never local availability', () => {
-    // CLARITY's registry record reads RECRUITING at the 2026-12-10 check, so every screened label is a registry status.
+    // CLARITY's registry record reads RECRUITING (since the 2026-12-10 check), so every screened label is a registry status.
     // INTERCEPT and TELE-REHAB-2 carry a dated local "not yet open" status (2026-12-11), labelled as local.
     for (const t of screenerTrials.filter(screenable)) expect(enrollmentLabel(t), t.acronym).toMatch(['INTERCEPT', 'TELE-REHAB-2'].includes(t.acronym) ? /^Not yet open locally \(registry: recruiting\)$/ : /^Recruiting \(registry\)$/);
     expect(trial('CLARITY').externalMetadata.registryStatus).toBe('RECRUITING');
     expect(enrollmentLabel({ ...trial('STEP'), status: 'closed', externalMetadata: { ...trial('STEP').externalMetadata, registryStatus: 'ACTIVE_NOT_RECRUITING' } })).toBe('Not enrolling (active, not recruiting)');
-    const html = renderToStaticMarkup(<TrialSourceContext trial={trial('STEP')} now={new Date(2026, 11, 10, 9).getTime()} />);
-    expect(html).toMatch(/Recorded registry check: <time [^>]*>2026-12-10<\/time> \(today\)/);
-    expect(html).toContain('Last update posted, as recorded at that check: 2025-12-04; the live record may be newer.');
+    const { verificationDate, registryLastUpdatePosted } = trial('STEP').externalMetadata;
+    const html = renderToStaticMarkup(<TrialSourceContext trial={trial('STEP')} now={new Date(`${verificationDate}T09:00`).getTime()} />);
+    expect(html).toContain(`Recorded registry check: <time dateTime="${verificationDate}">${longDates(verificationDate)}</time> (today)`);
+    expect(html).toContain(`Last update posted, as recorded at that check: ${longDates(registryLastUpdatePosted)}; the live record may be newer.`);
     expect(html).toContain('Local activation: not confirmed here.');
   });
 });
@@ -148,7 +151,8 @@ describe('criterion boundaries follow the registry wording', () => {
     ['TESTED', 'preMrs', 'in', { preMrs: 3 }, 'met', '"mRS 3-4"'], ['TESTED', 'preMrs', 'in', { preMrs: 4 }, 'met', ''],
     ['TESTED', 'preMrs', 'in', { preMrs: 2 }, 'not met', ''], ['TESTED', 'preMrs', 'in', { preMrs: 5 }, 'not met', ''],
     ['TESTED', 'aspects', '>=', { aspects: 3 }, 'met', '"CT ... ASPECT score ≥3"'], ['TESTED', 'aspects', '>=', { aspects: 2 }, 'not met', ''],
-    ['TESTED', 'nihss', '>=', { nihss: 6 }, 'met', '"NIH Stroke Scale score ≥6"'], ['TESTED', 'nihss', '>=', { nihss: 5 }, 'not met', ''],
+    ['TESTED', 'minutePresentationNihss', '>=', { minutePresentationNihss: 6 }, 'met', '"Presenting NIH Stroke Scale score ≥6"'], ['TESTED', 'minutePresentationNihss', '>=', { minutePresentationNihss: 5 }, 'not met', ''],
+    ['TESTED', 'minutePresentationNihss', '>=', { nihss: 20 }, 'unknown', 'the current NIHSS does not supply it'],
     ['TESTED', 'vessel', 'in', { vessel: 'dominant_m2' }, 'met', '"M1 or dominant M2"'], ['TESTED', 'vessel', 'in', { vessel: 'm2_m3_nd' }, 'not met', ''],
     ['MINUTE', 'age', 'between', { age: 80 }, 'met', '"Age ≥ 18 and ≤ 80 years"'], ['MINUTE', 'age', 'between', { age: 81 }, 'not met', ''],
     ['MINUTE', 'age', 'between', { age: 18 }, 'met', ''], ['MINUTE', 'age', 'between', { age: 17 }, 'not met', ''],
@@ -395,7 +399,7 @@ const optionsOf = (html, label) => {
 };
 const LABELS = {
   minutePresentationNihss: 'NIHSS at presentation', minutePresentationGcs: 'GCS at presentation',
-  presentedWithin24h: 'Presented ≤ 24 h from LKW', afOrFlutterHistory: 'Non-valvular AF or atrial flutter', unilateralSymptomatic: 'Unilateral symptoms', ueWeakness: 'Upper-limb motor deficit',
+  presentedWithin24h: 'Presented to the study hospital ≤ 24 h from LKW', afOrFlutterHistory: 'Non-valvular AF or atrial flutter', unilateralSymptomatic: 'Unilateral symptoms', ueWeakness: 'Upper-limb motor deficit',
   self_consent: 'Able to self-consent', language: 'Fluent language', currentMrs: 'Current mRS', availability_54w: 'Available for the 54-week study',
   rehab: 'Inpatient rehab, stay ≥ 5 nights expected', abcd2: 'ABCD2 score', antithromboticSoc: 'Guideline antithrombotic therapy (aspirin, clopidogrel and/or ticagrelor)'
 };
@@ -403,9 +407,9 @@ const LABELS = {
 describe('study-specific facts have screener controls (TR-11 follow-up)', () => {
   const expected = {
     // r3-trials (2026-10-22): STEP reads presentation ≤ 24 h; ASPIRE's AF-or-flutter fact has its own control.
-    ischemic: [['presentedWithin24h', ['STEP', 'TESTED']], ['unilateralSymptomatic', ['VERIFY']], ['ueWeakness', ['VERIFY', 'MR-PICS', 'TELE-REHAB-2']], ['self_consent', ['VERIFY', 'TELE-REHAB-2']],
-      ['language', ['VERIFY']], ['currentMrs', ['MR-PICS']], ['availability_54w', ['MR-PICS']], ['rehab', ['SCOUTS-3']], ['antithromboticSoc', ['CLARITY']]],
-    tia: [['abcd2', ['CLARITY']], ['antithromboticSoc', ['CLARITY']]],
+    ischemic: [['minutePresentationNihss', ['TESTED']], ['presentedWithin24h', ['STEP', 'TESTED']], ['unilateralSymptomatic', ['VERIFY']], ['ueWeakness', ['VERIFY', 'MR-PICS', 'TELE-REHAB-2']], ['self_consent', ['VERIFY', 'TELE-REHAB-2']],
+      ['language', ['VERIFY']], ['currentMrs', ['CLARITY', 'MR-PICS']], ['availability_54w', ['MR-PICS']], ['rehab', ['SCOUTS-3']], ['antithromboticSoc', ['CLARITY']]],
+    tia: [['currentMrs', ['CLARITY']], ['abcd2', ['CLARITY']], ['antithromboticSoc', ['CLARITY']]],
     ich: [['minutePresentationNihss', ['MINUTE']], ['minutePresentationGcs', ['MINUTE']], ['afOrFlutterHistory', ['ASPIRE']], ['ueWeakness', ['TELE-REHAB-2']], ['self_consent', ['TELE-REHAB-2']], ['rehab', ['SCOUTS-3']]]
   };
 
@@ -433,14 +437,14 @@ describe('study-specific facts have screener controls (TR-11 follow-up)', () => 
   it('shows them in a collapsed "Study-specific facts" section after the key facts, naming the studies that read each', () => {
     for (const [cls, facts] of Object.entries(expected)) {
       const html = renderScreen({ classification: cls });
-      const at = html.indexOf('<details class="rounded-lg border border-line bg-card p-4"><summary class="min-h-[44px] cursor-pointer font-semibold"><span>Study-specific facts');
+      const at = html.search(/<details class="[^"]*"><summary class="[^"]*"><span>Study-specific facts/);
       expect(at, cls).toBeGreaterThan(html.indexOf('3. Key facts'));
       expect(at, cls).toBeLessThan(html.indexOf('Optional exclusion review'));
       expect(html, cls).toContain(`Study-specific facts <span class="font-normal text-mute">(0 of ${facts.length} answered)</span>`);
       for (const [key, studies] of facts) {
         expect(html, `${cls} ${key}`).toContain(`aria-label="${LABELS[key]}"`);
-        // Each study name stays on one line (TELE-REHAB-2 never breaks at its hyphen).
-        expect(html, `${cls} ${key}`).toContain(`<small id="trial-${key}-note" class="block text-xs font-normal text-mute">${studies.map(s => `<span class="whitespace-nowrap">${s}</span>`).join(' · ')}</small>`);
+        // Each study name stays on one line with its dot (TELE-REHAB-2 never breaks at its hyphen).
+        expect(html, `${cls} ${key}`).toContain(`<small id="trial-${key}-note" class="block text-xs font-normal text-mute">${studies.map((s, i) => `<span class="inline-block">${s}${i < studies.length - 1 ? ' ·' : ''}</span>`).join(' ')}</small>`);
         expect(html, `${cls} ${key}`).toMatch(new RegExp(`aria-describedby="trial-${key}-note"`));
       }
       for (const key of Object.keys(LABELS).filter(k => !facts.some(([f]) => f === k))) expect(html, `${cls} hides ${key}`).not.toContain(`aria-label="${LABELS[key]}"`);
@@ -460,7 +464,9 @@ describe('study-specific facts have screener controls (TR-11 follow-up)', () => 
     for (const value of language.value) expect(optionsOf(html, LABELS.language).map(([v]) => v)).toContain(value);
     expect(['english', 'spanish', 'other'].map(v => verdict(language, { classification: 'ischemic', language: v }))).toEqual(['met', 'met', 'not met']);
     expect(['yes', 'none'].map(v => verdict(rehab, { classification: 'ischemic', rehab: v }))).toEqual(['met', 'not met']);
-    for (const [acronym, field, key] of [['TESTED', 'presentedWithin24h'], ['VERIFY', 'unilateralSymptomatic'], ['VERIFY', 'exUeWeakness', 'ueWeakness'], ['TELE-REHAB-2', 'self_consent'], ['MR-PICS', 'availability_54w'], ['CLARITY', 'antithromboticSoc']]) {
+    // Up to 24 h from LKW the time itself answers TESTED's question; after that the recorded answer decides.
+    expect([true, false].map(v => verdict(crit('TESTED', 'presentedWithin24h', 'or'), { classification: 'ischemic', onsetVal: 30, onsetUnit: 'hours', presentedWithin24h: v }))).toEqual(['met', 'not met']);
+    for (const [acronym, field, key] of [['VERIFY', 'unilateralSymptomatic'], ['VERIFY', 'exUeWeakness', 'ueWeakness'], ['TELE-REHAB-2', 'self_consent'], ['MR-PICS', 'availability_54w'], ['CLARITY', 'antithromboticSoc']]) {
       expect([true, false].map(v => verdict(crit(acronym, field), { classification: 'ischemic', [key || field]: v })), `${acronym} ${field}`).toEqual(['met', 'not met']);
     }
   });
@@ -471,7 +477,7 @@ describe('study-specific facts have screener controls (TR-11 follow-up)', () => 
     expect(ischemic).toContain('aria-invalid="true" aria-describedby="trial-currentMrs-note trial-currentMrs-invalid"');
     expect(ischemic).toContain(hint('a whole number 0–6'));
     // An unreadable entry is not counted as answered.
-    expect(ischemic).toContain('(1 of 9 answered)');
+    expect(ischemic).toContain('(1 of 10 answered)');
     const tia = renderScreen({ classification: 'tia', abcd2: '8' });
     expect(tia).toContain('aria-invalid="true" aria-describedby="trial-abcd2-note trial-abcd2-invalid"');
     expect(tia).toContain(hint('a whole number 0–7'));
@@ -488,8 +494,8 @@ describe('study-specific facts have screener controls (TR-11 follow-up)', () => 
   it('prints study facts in the copied summary only when visible and answered, as the option chosen', () => {
     const all = { presentedWithin24h: true, unilateralSymptomatic: false, ueWeakness: true, self_consent: false, language: 'spanish', currentMrs: '4', availability_54w: true, rehab: 'none', abcd2: '6', antithromboticSoc: true };
     expect(inputsOf(S({ classification: 'ich', ...all }))).toBe('Inputs: Hemorrhage (ICH) · LKW unknown · upper-limb motor deficit: Yes · able to self-consent: No · inpatient rehab, stay ≥ 5 nights expected: No');
-    expect(inputsOf(S({ classification: 'tia', ...all }))).toBe('Inputs: TIA · LKW unknown · ABCD2 score: 6 · guideline antithrombotic therapy (aspirin, clopidogrel and/or ticagrelor): Yes');
-    expect(inputsOf(S({ classification: 'ischemic', ...all }))).toBe('Inputs: Ischemic stroke · LKW unknown · presented ≤ 24 h from LKW: Yes · unilateral symptoms: No · upper-limb motor deficit: Yes · able to self-consent: No · fluent language: Spanish · current mRS: 4 · available for the 54-week study: Yes · inpatient rehab, stay ≥ 5 nights expected: No · guideline antithrombotic therapy (aspirin, clopidogrel and/or ticagrelor): Yes');
+    expect(inputsOf(S({ classification: 'tia', ...all }))).toBe('Inputs: TIA · LKW unknown · current mRS: 4 · ABCD2 score: 6 · guideline antithrombotic therapy (aspirin, clopidogrel and/or ticagrelor): Yes');
+    expect(inputsOf(S({ classification: 'ischemic', ...all }))).toBe('Inputs: Ischemic stroke · LKW unknown · presented to the study hospital ≤ 24 h from LKW: Yes · unilateral symptoms: No · upper-limb motor deficit: Yes · able to self-consent: No · fluent language: Spanish · current mRS: 4 · available for the 54-week study: Yes · inpatient rehab, stay ≥ 5 nights expected: No · guideline antithrombotic therapy (aspirin, clopidogrel and/or ticagrelor): Yes');
     expect(inputsOf(S({ classification: 'ischemic', language: 'other', rehab: 'yes', currentMrs: '0' }))).toBe('Inputs: Ischemic stroke · LKW unknown · fluent language: Neither · current mRS: 0 · inpatient rehab, stay ≥ 5 nights expected: Yes');
     expect(inputsOf(S({ classification: 'ischemic' }))).toBe('Inputs: Ischemic stroke · LKW unknown');
     // Legacy boolean entries print as the engine reads them; a value no option offers is marked unknown.
@@ -504,8 +510,8 @@ describe('study-specific facts have screener controls (TR-11 follow-up)', () => 
     expect([ich.minutePresentationNihss, ich.minutePresentationGcs]).toEqual(['unselected', 'unselected']);
     for (const key of ['presentedWithin24h', 'unilateralSymptomatic', 'language', 'currentMrs', 'availability_54w', 'antithromboticSoc']) expect(ich[key], key).toBe('unselected');
     const tia = withClassification(ischemic, 'tia');
-    expect(tia.antithromboticSoc).toBe(true);
-    for (const key of ['presentedWithin24h', 'unilateralSymptomatic', 'ueWeakness', 'self_consent', 'language', 'currentMrs', 'availability_54w', 'rehab', 'nihss']) expect(tia[key], key).toBe('unselected');
+    expect([tia.antithromboticSoc, tia.currentMrs]).toEqual([true, '3']);
+    for (const key of ['presentedWithin24h', 'unilateralSymptomatic', 'ueWeakness', 'self_consent', 'language', 'availability_54w', 'rehab', 'nihss']) expect(tia[key], key).toBe('unselected');
     expect(tia.nihssUntestable).toBe(0);
     const back = withClassification({ ...tia, abcd2: '6' }, 'ischemic');
     expect([back.abcd2, back.antithromboticSoc]).toEqual(['unselected', true]);
@@ -532,7 +538,8 @@ describe('answering every modeled fact with registry-consistent values (TR-11 fo
       exclusions: absent('exIncarcerated', 'exPregnancy', 'exTrach', 'exCpapUse14d', 'exSecondaryIchOrSah') },
     { rehab: ['none', 'Must have inpatient rehabilitation placement and expected length of stay ≥ 5 nights'] }, /consent-giver/],
     // TESTED's error names LKW, as its registry inclusion does (copy-03, 2026-11-14; formerly "…within 24h of onset").
-    ['TESTED', { classification: 'ischemic', onsetVal: 20, onsetUnit: 'hours', age: 18, vessel: 'dominant_m2', preMrs: 4, nihss: 6, aspects: 3, presentedWithin24h: true, exclusions: absent('exTerminalIllness') },
+    // At 30 h, so that the presentation answer decides; the NIHSS is the presenting one.
+    ['TESTED', { classification: 'ischemic', onsetVal: 30, onsetUnit: 'hours', age: 18, vessel: 'dominant_m2', preMrs: 4, minutePresentationNihss: 6, aspects: 3, presentedWithin24h: true, exclusions: absent('exTerminalIllness') },
     { presentedWithin24h: [false, 'Did not present to the study hospital within 24 h of LKW'] }, /stable for at least 3 months/],
     ['CLARITY', { classification: 'tia', onsetVal: 180, onsetUnit: 'days', age: 40, abcd2: '6', antithromboticSoc: true, afibHistory: false, exclusions: absent('exBrainBleed2y', 'exCongestiveHeartFailure') },
     { abcd2: ['5', 'Requires ischemic stroke or high-risk TIA (ABCD2 score ≥ 6)'], antithromboticSoc: [false, 'Requires guideline-based single or dual antithrombotic therapy with aspirin, clopidogrel and/or ticagrelor'] }, /≥ 2 listed risk factors/]
@@ -590,7 +597,7 @@ describe('imported NIHSS totals that leave out untestable items (TR-13)', () => 
     const state = applyEncounterPrefill(fresh(), prefill, fresh());
     expect([state.nihss, state.nihssUntestable]).toEqual([7, 2]);
     expect(inputsOf(state)).toBe('Inputs: Ischemic stroke · LKW unknown · NIHSS 7 (excludes 2 untestable items)');
-    expect(renderToStaticMarkup(<TrialScreener encounter={e} now={Date.now()} />)).toContain('<span class="whitespace-nowrap">NIHSS 7 (excludes 2 untestable items)</span>');
+    expect(renderToStaticMarkup(<TrialScreener encounter={e} now={Date.now()} />)).toContain('<span class="inline-block">NIHSS 7 (excludes 2 untestable items)</span>');
     const one = applyEncounterPrefill(fresh(), screenerPrefillFromEncounter(withExam({ motor_arm_right: 'UN', visual: 2 }, 'ich'), Date.now()), fresh());
     // This is a current Encounter total, not an assessment at MINUTE presentation.
     expect([one.nihss, one.nihssUntestable, one.minutePresentationNihss]).toEqual([2, 1, 'unselected']);
@@ -654,14 +661,14 @@ describe('study-specific facts and the NIHSS note in a browser', { timeout: 1500
     await open();
     try {
       await page.getByRole('button', { name: 'Ischemic stroke', exact: true }).click();
-      expect(await heading()).toBe('Study-specific facts (0 of 9 answered)');
+      expect(await heading()).toBe('Study-specific facts (0 of 10 answered)');
       expect(await page.getByLabel('Unilateral symptoms', { exact: true }).isVisible()).toBe(false);
       await section().locator('summary').click();
       await page.getByLabel('Unilateral symptoms', { exact: true }).selectOption('true');
       await page.getByLabel('Upper-limb motor deficit', { exact: true }).selectOption('true');
       await page.getByLabel('Fluent language', { exact: true }).selectOption('spanish');
       await page.getByLabel('Current mRS', { exact: true }).fill('3');
-      expect(await heading()).toBe('Study-specific facts (4 of 9 answered)');
+      expect(await heading()).toBe('Study-specific facts (4 of 10 answered)');
       expect(await preview()).toContain('Inputs: Ischemic stroke · LKW unknown · unilateral symptoms: Yes · upper-limb motor deficit: Yes · fluent language: Spanish · current mRS: 3');
       for (const theme of ['light', 'dark']) {
         await page.evaluate(t => document.documentElement.setAttribute('data-theme', t), theme);
@@ -674,7 +681,7 @@ describe('study-specific facts and the NIHSS note in a browser', { timeout: 1500
       expect(await page.getByLabel('Unilateral symptoms', { exact: true }).count()).toBe(0);
       expect(await preview()).not.toMatch(/unilateral symptoms|fluent language|current mRS/);
       await page.getByRole('button', { name: 'Ischemic stroke', exact: true }).click();
-      expect(await heading()).toBe('Study-specific facts (1 of 9 answered)');
+      expect(await heading()).toBe('Study-specific facts (1 of 10 answered)');
     } finally { await page.close(); }
   });
 

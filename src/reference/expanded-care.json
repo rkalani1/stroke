@@ -14,14 +14,57 @@
       "postpartum",
       "preeclampsia",
       "eclampsia",
-      "breastfeeding"
+      "breastfeeding",
+      "severe hypertension in pregnancy"
     ],
-    "summary": "Pregnancy should not delay evidence-based treatment of acute stroke, and CT, CTA and noncontrast MRI are safe (AHA 2026 maternal statement), but IVT needs an individual risk–benefit review (ESO 2022 consensus). No reperfusion RCT included pregnant or postpartum patients; ESO 2022 expert consensus supports thrombectomy for LVO (preferred over IVT whenever possible) and IVT (in pregnancy by majority), not withheld if thrombectomy is unavailable; ESO found no IVT data within 10 days of delivery. Severe hypertension (systolic ≥160 or diastolic ≥110 mmHg, confirmed within 15 minutes) is an emergency; magnesium and antihypertensives are the cornerstones for preeclampsia and eclampsia. Consider ICH, SAH, CVT, RCVS and PRES as well as ischemic stroke, especially postpartum.",
+    "summary": "Pregnant or postpartum patient with a new deficit or severe headache: image at once and do not delay stroke treatment (AHA 2026 maternal statement), but IVT needs an individual risk–benefit review (ESO 2022 consensus). Consider ICH, SAH, CVT, RCVS and PRES as well as ischemic stroke, especially postpartum. With stroke, the BP target may be individualized by stroke type (AHA 2026 maternal statement). No reperfusion RCT included pregnant or postpartum patients.",
+    "atAGlance": [
+      {
+        "situation": "New deficit or severe headache",
+        "action": "Image at once; CT, CTA and noncontrast MRI are safe",
+        "grade": "AHA 2026 maternal statement"
+      },
+      {
+        "situation": "SBP ≥160 or DBP ≥110, confirmed within 15 min (also postpartum)",
+        "action": "Emergency: lower BP to <160/110 mmHg within 30–60 min",
+        "grade": "AHA/ACC 2025 · COR 1 in pregnancy"
+      },
+      {
+        "situation": "Drugs for severe hypertension",
+        "action": "IV labetalol, IV hydralazine or immediate-release oral nifedipine",
+        "grade": "ACOG 2019 committee opinion"
+      },
+      {
+        "situation": "BP drugs to avoid in pregnancy",
+        "action": "No ACE inhibitor, ARB, direct renin inhibitor, nitroprusside, atenolol or mineralocorticoid receptor antagonist",
+        "grade": "AHA/ACC 2025 · COR 3: Harm"
+      },
+      {
+        "situation": "Preeclampsia or eclampsia",
+        "action": "Give magnesium, and treat BP early even in ischemic stroke",
+        "grade": "AHA 2026 maternal statement; BP AHA/ASA AIS 2026 · COR 1"
+      },
+      {
+        "situation": "LVO",
+        "action": "Thrombectomy, preferred over IVT whenever possible",
+        "grade": "ESO 2022 · expert consensus"
+      },
+      {
+        "situation": "IVT, pregnant or postpartum",
+        "action": "IVT can be given after an individual risk–benefit review; do not withhold it if thrombectomy is unavailable. No IVT data within 10 days of delivery",
+        "grade": "ESO 2022 · expert consensus (in pregnancy by majority)"
+      },
+      {
+        "situation": "Postpartum with preeclampsia, RCVS, recent SAH or thrombectomy",
+        "action": "Avoid sympathomimetics, serotonergic drugs and ergots such as methylergonovine if possible",
+        "grade": "AHA 2026 maternal statement"
+      }
+    ],
     "consider": [
-      "Establish the pregnancy or postpartum stage, blood pressure and likely mechanism.",
-      "Involve vascular neurology and maternal-fetal medicine early; a transradial approach is preferred for endovascular procedures when possible.",
-      "Plan for infant care, breastfeeding and rehabilitation support.",
-      "Counseling about IVT in pregnancy: a 2026 systematic review of published cases (searched to October 2025; postdates ESO 2022 and the AHA 2026 statement; not graded) included 216 pregnant patients given thrombolytics, 85 for ischemic stroke (cases treated for deep vein thrombosis, pulmonary embolism or mechanical valve thrombosis were added for safety data). Symptomatic ICH was similar to young nonpregnant patients receiving thrombolytics (risk difference −0.4%, 95% CrI −0.8 to 2.7%); miscarriage (grouped with elective termination) was 12.4% higher (95% CrI 2.6–23.2%) and stillbirth 5.9% higher (1.6–12.7%) than published general pregnant-population rates; 6 of 32 fetal deaths were judged likely to be causally related to the thrombolytic (3 after stroke). Thrombolytic effects on fetal outcomes were often hard to separate from those of the disease, so the authors advise caution while broadly supporting thrombolysis in otherwise-eligible pregnant patients after an individual risk–benefit assessment."
+      "Call obstetrics or maternal-fetal medicine with the stroke code. For endovascular procedures, prefer a transradial approach when possible and strongly consider fetal monitoring in the third trimester (AHA 2026 maternal statement).",
+      "Counseling on IVT in pregnancy (2026 systematic review of published cases, not graded; 216 pregnant patients given thrombolytics, 85 for ischemic stroke): symptomatic ICH was similar to young nonpregnant patients given thrombolytics (risk difference −0.4%, 95% CrI −0.8 to 2.7%). The authors advise caution but broadly support IVT after an individual risk–benefit assessment.",
+      "Risk to the pregnancy, same review: miscarriage (grouped with elective termination) was 12.4% higher (95% CrI 2.6–23.2%) and stillbirth 5.9% higher (1.6–12.7%) than published general pregnant-population rates; 6 of 32 fetal deaths were judged likely to be causally related to the thrombolytic (3 after stroke). Drug and disease effects were often hard to separate.",
+      "Breastfeeding can continue after iodinated or gadolinium contrast and with most stroke drugs; check the anticoagulant (AHA 2026 maternal statement)."
     ],
     "caution": "Acute stroke alone is not an indication for immediate delivery; stabilize the mother first, and the statement supplies no universal antithrombotic choice.",
     "sources": [
@@ -30,8 +73,24 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/41603019/",
         "year": 2026,
         "type": "Scientific statement",
-        "checkedAt": "2026-10-22",
-        "access": "Primary abstract read; full statement not accessible. The severe-hypertension threshold, magnesium and transradial details come from the archived transcription (incomplete fragments) and were not verified against the full statement."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read 2026-12-25; full statement not accessible. The points on severe hypertension, magnesium, drugs to avoid, transradial access, fetal monitoring and breastfeeding come from the archived transcription (incomplete fragments) and were not verified against the full statement."
+      },
+      {
+        "title": "2025 AHA/ACC multisociety guideline on high blood pressure in adults",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40811516/",
+        "year": 2025,
+        "type": "Guideline",
+        "checkedAt": "2026-12-25",
+        "access": "Recommendations 5-5-3 (target in pregnancy, COR 1) and 5-5-5 (drugs to avoid, COR 3: Harm) checked against the archived transcription 2026-12-25; the rest not reviewed for this card."
+      },
+      {
+        "title": "ACOG Committee Opinion No. 767: Emergent Therapy for Acute-Onset, Severe Hypertension During Pregnancy and the Postpartum Period",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30575639/",
+        "year": 2019,
+        "type": "Consensus statement",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read 2026-12-25."
       }
     ],
     "related": [
@@ -64,25 +123,40 @@
       "NBTE",
       "cancer-related stroke",
       "oncology",
-      "cancer evaluation"
+      "cancer evaluation",
+      "marantic endocarditis",
+      "brain metastases"
     ],
-    "summary": "Complete the usual arterial and cardiac workup before blaming active cancer: it can coexist with conventional mechanisms or cause thrombosis directly. The 2026 AHA statement grades the certainty of cancer-related causation and highlights how uncertain treatment remains.",
+    "summary": "Acute stroke with active cancer: use the standard IVT criteria, but first check blood count, coagulation and imaging for metastases (generally no IVT with brain metastases); decide thrombectomy case by case with prognosis and goals of care (AHA 2026 statement, ungraded). Complete the usual arterial and cardiac workup before blaming the cancer: about half of these strokes have conventional mechanisms. Add D-dimer (late in the stay after IVT or EVT, which can raise it falsely), and strongly consider blood cultures, TEE, a shunt study, chest CT and longer rhythm monitoring. Confirmed nonbacterial thrombotic endocarditis or overt DIC is typically treated with therapeutic anticoagulation, without trial evidence; with no identified mechanism, anticoagulant versus antiplatelet therapy is unresolved.",
     "consider": [
-      "What clinical evidence supports cancer-related thrombosis or another cancer-associated mechanism?",
-      "Have recurrent thrombosis, bleeding, cancer treatment and patient goals been reviewed together?"
+      "Cancer as the probable cause: nonbacterial thrombotic endocarditis, overt DIC, or tumor invading the left heart or a supplying artery. Possible cause: cryptogenic stroke with metastatic or progressing cancer plus, for example, infarcts in several territories or D-dimer >2,500 ng/mL FEU without acute VTE (AHA 2026 statement).",
+      "Recurrent stroke reaches 14–29% at 1 year, mostly within 3 months, and major bleeding about 24%: choose antithrombotics with oncology, check interactions (especially with DOACs), and do not postpone cancer treatment if performance status is reasonable (AHA 2026 statement)."
     ],
-    "caution": "A cancer diagnosis does not establish the mechanism or an automatic anticoagulant indication.",
+    "caution": "A cancer diagnosis does not establish the mechanism or an automatic anticoagulant indication. The Encounter IVT checklist lists GI malignancy and intra-axial brain tumor as generally contraindicated.",
     "sources": [
       {
         "title": "AHA Scientific Statement 2026: Classification and Management of Ischemic Stroke in Patients With Active Cancer",
         "url": "https://pubmed.ncbi.nlm.nih.gov/41623113/",
         "year": 2026,
         "type": "Scientific statement",
-        "checkedAt": "2026-10-01",
-        "access": "Primary abstract checked; full recommendation tables not reviewed."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read 2026-12-25; the points on acute treatment, workup, causality, recurrence, bleeding and prevention come from the archived transcription (incomplete fragments); full statement not reviewed."
       }
     ],
-    "related": []
+    "related": [
+      {
+        "label": "Encounter IVT checklist",
+        "href": "#/encounter"
+      },
+      {
+        "label": "Stroke mechanism and workup",
+        "href": "#/evidence/stroke-workup"
+      },
+      {
+        "label": "Goals of care",
+        "href": "#/evidence/goals-of-care"
+      }
+    ]
   },
   {
     "id": "preexisting-disability",
@@ -101,21 +175,20 @@
       "reperfusion",
       "baseline function"
     ],
-    "summary": "Prior disability or dementia was usually excluded from reperfusion trials, and observational data suggest many treated patients can return to their own baseline despite a worse overall prognosis; AHA/ASA AIS 2026, ICA or M1 occlusion within 6 h with NIHSS ≥6 and ASPECTS ≥6: EVT is reasonable at prestroke mRS 2 (2a) and might be reasonable at mRS 3–4 (2b). Decide with the actual baseline, supports and the outcomes the patient values.",
+    "summary": "A prestroke mRS cutoff alone probably should not exclude a patient from IVT or EVT; decide case by case from the patient’s real baseline and values (AHA 2022 statement, ungraded). AHA/ASA AIS 2026, ICA or M1 occlusion within 6 h with NIHSS ≥6 and ASPECTS ≥6: EVT is reasonable at prestroke mRS 2 (2a) and might be reasonable at mRS 3–4 (2b). Reperfusion trials usually excluded prior disability or dementia. In observational data, treated patients with it had a similar risk of hemorrhage and substantial potential to keep their prestroke function, but much higher mortality than treated patients without it.",
     "consider": [
-      "What were the patient’s actual baseline function, supports and valued activities?",
-      "What additional disability might this stroke cause, and what outcome would the patient consider worthwhile?",
-      "Are treatment risks and the limits of the evidence being discussed without relying on a baseline score alone?"
+      "Ask someone who knows the patient about function before the stroke, values and earlier decisions, and say openly that the evidence is uncertain.",
+      "Look at earlier brain imaging if it is at hand: heavy white matter disease or many microbleeds raise the risk of hemorrhage after IVT."
     ],
-    "caution": "Prior disability alone does not decide treatment, and observational benefit does not apply to every patient.",
+    "caution": "The comparisons are observational and prone to selection bias; benefit remains to be validated in trials.",
     "sources": [
       {
         "title": "Endovascular Treatment and Thrombolysis for Acute Ischemic Stroke in Patients With Premorbid Disability or Dementia: A Scientific Statement From the American Heart Association/American Stroke Association",
         "url": "https://pubmed.ncbi.nlm.nih.gov/35343235/",
         "year": 2022,
         "type": "Scientific statement",
-        "checkedAt": "2026-10-22",
-        "access": "Primary abstract checked: proposes principles rather than COR/LOE-graded recommendations; the 2a/2b grades on this card are from AHA/ASA AIS 2026 (ais-2026-118/119)."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read 2026-12-25: proposes principles rather than COR/LOE-graded recommendations. The points on cutoffs, mortality and earlier imaging come from the archived transcription (incomplete fragments); the 2a/2b grades on this card are from AHA/ASA AIS 2026 (ais-2026-118/119)."
       }
     ],
     "related": [
@@ -126,6 +199,10 @@
       {
         "label": "EVT selection",
         "href": "#/evidence/evt-selection"
+      },
+      {
+        "label": "Goals of care",
+        "href": "#/evidence/goals-of-care"
       }
     ]
   },
@@ -143,22 +220,24 @@
       "anesthesia",
       "postoperative",
       "noncardiac surgery",
-      "perioperative antithrombotics"
+      "perioperative antithrombotics",
+      "elective surgery after stroke",
+      "stroke after surgery"
     ],
-    "summary": "After noncardiac, nonneurological surgery, any new deficit should trigger the stroke pathway with prompt imaging, preferring thrombectomy for LVO and weighing surgical-site bleeding before IVT (AHA 2021 statement). Before such surgery, include recent stroke, vascular disease and the procedure in the risk discussion and plan antithrombotic changes as a team.",
+    "summary": "New deficit or delayed awakening after noncardiac, nonneurological surgery: activate the stroke code, get CT at once (plus CTA if LVO is suspected), prefer thrombectomy for LVO and weigh surgical-site bleeding before IVT (AHA 2021 statement). Goals from symptom discovery: CT or MRI within 25 min, IVT within 60 min, arterial puncture within 75 min; last known well may be the start of anesthesia. Elective noncardiac surgery after a stroke or TIA: AHA/ACC 2024 considers a delay of at least 3 months reasonable; the AHA 2021 statement suggested at least 6 months, possibly 9. In US Medicare patients aged ≥66, the odds of perioperative stroke leveled off after about 90 days but stayed about 5 times those of patients without prior stroke (adjusted OR 4.76 at 6–12 months).",
     "consider": [
-      "Are recent stroke history, vascular disease and the proposed procedure included in the risk discussion?",
-      "Are perioperative medication changes and the responsible teams clearly documented?"
+      "Agitated delirium or altered mental status can be a stroke: the risk is highest in the first 24 h and stays raised for 72 h, and reversing drugs that cloud the examination can help (AHA 2021 statement).",
+      "Before elective surgery, revascularize a carotid stenosis >70% that caused a stroke or TIA in the last 6 months, and plan antithrombotic changes with the surgical team (AHA 2021 statement)."
     ],
-    "caution": "Surgery timing after a recent stroke and perioperative medication changes need procedure-specific multidisciplinary review.",
+    "caution": "The intervals rest on observational data. The 3-month interval is from the 2024 AHA/ACC edition as reported in a review; the 2026 edition has not been reviewed here.",
     "sources": [
       {
         "title": "Perioperative Neurological Evaluation and Management to Lower the Risk of Acute Stroke in Patients Undergoing Noncardiac, Nonneurological Surgery: A Scientific Statement From the American Heart Association/American Stroke Association",
         "url": "https://pubmed.ncbi.nlm.nih.gov/33827230/",
         "year": 2021,
         "type": "Scientific statement",
-        "checkedAt": "2026-10-22",
-        "access": "Primary abstract read; the thrombectomy-preference and surgical-site-bleeding points come from the archived transcription (incomplete fragments); full statement not reviewed."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read 2026-12-25; the points on recognition, time goals, thrombectomy, surgical-site bleeding, surgery delay and carotid stenosis come from the archived transcription (incomplete fragments); full statement not reviewed."
       },
       {
         "title": "2024 AHA/ACC perioperative cardiovascular management for noncardiac surgery: official overview",
@@ -166,13 +245,45 @@
         "year": 2024,
         "type": "Guideline",
         "checkedAt": "2026-10-01",
-        "access": "Official summary read for team-based assessment and individualized perioperative antithrombotic management; full surgery-timing and medication tables not reviewed here."
+        "access": "Official summary read for team-based assessment and individualized perioperative antithrombotic management; full surgery-timing and medication tables not reviewed here. A 2026 edition was published on September 28, 2026 (PMID 42804570); not yet reviewed here. Correction 39556658 (Circulation 2024;150(21):e466) not reconciled. The 3-month interval is as reported in a 2026 review (PMID 43083048), not read in the guideline."
+      },
+      {
+        "title": "2026 AHA/ACC perioperative cardiovascular management for noncardiac surgery",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42804570/",
+        "year": 2026,
+        "type": "Guideline",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read via PubMed 2026-12-25 (Circulation 2026;154(13):e413–e504); recommendations not reviewed. The abstract gives the same evidence search (August 2022 to March 2023) as the 2024 edition."
+      },
+      {
+        "title": "Association of Time Elapsed Since Ischemic Stroke With Risk of Recurrent Stroke in Older Patients Undergoing Elective Nonneurologic, Noncardiac Surgery",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35767247/",
+        "year": 2022,
+        "type": "Observational study",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read 2026-12-25 (Medicare, 5,841,539 patients aged ≥66; 54,033 with a previous stroke)."
+      },
+      {
+        "title": "Perioperative Stroke in Adult Noncardiac Surgery: Evolving Controversies Across the Perioperative Continuum",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43083048/",
+        "year": 2026,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PMC full text (PMC13803744): passages on surgery timing read 2026-12-25. Used for the AHA/ACC 2024 interval, which was not checked in the guideline itself."
       }
     ],
     "related": [
       {
         "label": "Ischemic protocol",
         "href": "#/protocols/ischemic"
+      },
+      {
+        "label": "In-hospital stroke",
+        "href": "#/evidence/in-hospital-stroke"
+      },
+      {
+        "label": "Carotid stenosis",
+        "href": "#/evidence/carotid"
       }
     ]
   },
@@ -190,12 +301,14 @@
       "sex differences",
       "gender",
       "equity",
-      "thrombectomy"
+      "thrombectomy",
+      "contraception",
+      "estrogen"
     ],
-    "summary": "Base reperfusion decisions on the individual's findings and priorities; population-level sex and gender differences in recognition, access and endovascular outcomes do not create separate eligibility rules. Much of the evidence records sex rather than gender, leaving gaps (AHA statement). Acute and secondary-prevention therapies have comparable efficacy in women and men, yet women are less likely to receive timely acute treatment; include hypertensive disorders of pregnancy, menopause and hormone therapy in risk assessment (WSO 2025 statement).",
+    "summary": "Use the same reperfusion and prevention criteria, with the same urgency, for women and men: efficacy is comparable, yet women are less likely to receive timely acute treatment (WSO 2025 statement; for thrombectomy also the AHA 2022 statement). Include hypertensive disorders of pregnancy, menopause and hormone therapy in risk assessment (WSO 2025).",
     "consider": [
-      "Could differences in recognition, access, baseline circumstances or support be influencing care?",
-      "Does the cited evidence actually address this patient population?"
+      "Contraception with age >35, tobacco use or hypertension: a progestin-only or nonhormonal method is reasonable instead of one containing estrogen (AHA/ASA 2024, 2a; COR 1 with migraine with aura). In two Danish registry cohorts the levonorgestrel intrauterine device was not linked to ischemic stroke; they disagree about progestin-only pills and implants.",
+      "Transgender women and gender-diverse people taking estrogen: evaluating and treating vascular risk factors can be beneficial (AHA/ASA 2024, 2a)."
     ],
     "caution": "Population-level differences do not establish an individual treatment effect or a separate eligibility rule.",
     "sources": [
@@ -204,11 +317,28 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/35695016/",
         "year": 2022,
         "type": "Scientific statement",
-        "checkedAt": "2026-10-01",
-        "access": "Primary abstract checked; full recommendation tables not reviewed."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read 2026-12-25; thrombectomy effect by sex and possible underuse in women checked against the archived transcription; the rest not reviewed."
+      },
+      {
+        "title": "2024 Guideline for the Primary Prevention of Stroke: A Guideline From the American Heart Association/American Stroke Association",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39429201/",
+        "year": 2024,
+        "type": "Guideline",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read; recommendations -41, -70 and -74 checked against the archived full-text transcription 2026-12-25; the rest not reviewed. Indexed correction(s) 39585937, 39869715 not reconciled."
       }
     ],
-    "related": []
+    "related": [
+      {
+        "label": "First-stroke prevention and metabolic health",
+        "href": "#/evidence/primary-prevention"
+      },
+      {
+        "label": "Pregnancy and postpartum stroke",
+        "href": "#/evidence/maternal-stroke"
+      }
+    ]
   },
   {
     "id": "pediatric-stroke",
@@ -227,7 +357,7 @@
       "arteriopathy",
       "child stroke"
     ],
-    "summary": "Suspect stroke in any child with a sudden focal deficit, including a first seizure (AHA 2026, COR 1). Image with MRI/MRA, or CT/CTA if MRI is not available within 25 minutes (2a). Alteplase may be considered from 28 days to 18 years within 4.5 h for a disabling deficit (2b). EVT by experienced neurointerventionalists can be effective for LVO at age 6 or older within 6 h, or 6–24 h with salvageable tissue (2a). EVT by neurointerventionalists with pediatric experience may be reasonable from 28 days to 6 years within 24 h with salvageable tissue (2b).",
+    "summary": "Child with a sudden focal deficit, including a first seizure: suspect stroke (AHA 2026, COR 1), call pediatric stroke expertise at once and get MRI/MRA, or CT/CTA if MRI is not available within 25 minutes (2a). Alteplase may be considered from 28 days to 18 years within 4.5 h for a disabling deficit (2b). EVT by experienced neurointerventionalists can be effective for LVO at age 6 or older within 6 h, or 6–24 h with salvageable tissue (2a). EVT by neurointerventionalists with pediatric experience may be reasonable from 28 days to 6 years within 24 h with salvageable tissue (2b).",
     "recommendations": [
       {
         "text": "In pediatric patients with sudden-onset focal neurological deficits, including first-time seizure, acute stroke is recommended to be suspected to enable timely diagnosis.",
@@ -266,11 +396,11 @@
       }
     ],
     "consider": [
-      "Call pediatric stroke expertise early and use age-appropriate imaging.",
-      "Consider age-specific mechanisms and mimics.",
-      "Follow-up should cover development, learning, family support and recurrence prevention."
+      "Sickle cell disease: transfuse and do not give IVT (see the sickle cell card).",
+      "Look early for arteriopathy and heart disease (found in 53% and 31% in an international series of 676 children).",
+      "Plan follow-up of development and learning, family support and recurrence prevention."
     ],
-    "caution": "Adult pathways cannot simply be transferred to neonates or children. For intracerebral hemorrhage in children (28 days to 18 years), see the 2025 International Pediatric Stroke Organization consensus (21 acute-phase statements agreed by modified Delphi, not graded; literature to March 2022).",
+    "caution": "Adult pathways do not simply transfer to children. The AHA 2026 IVT and EVT recommendations start at 28 days of age and do not cover neonates. For intracerebral hemorrhage in children (28 days to 18 years), see the 2025 International Pediatric Stroke Organization consensus (21 acute-phase statements agreed by modified Delphi, not graded; literature to March 2022).",
     "sources": [
       {
         "title": "AHA/ASA management of stroke in neonates and children: official overview",
@@ -279,9 +409,26 @@
         "type": "Scientific statement",
         "checkedAt": "2026-10-01",
         "access": "Official AHA summary page (2019 statement)."
+      },
+      {
+        "title": "Arterial ischemic stroke risk factors: the International Pediatric Stroke Study",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21280083/",
+        "year": 2011,
+        "type": "Observational study",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read 2026-12-25 (676 children aged 29 days to 18 years)."
       }
     ],
-    "related": []
+    "related": [
+      {
+        "label": "Sickle cell disease and stroke",
+        "href": "#/evidence/sickle-cell-stroke"
+      },
+      {
+        "label": "Moyamoya",
+        "href": "#/evidence/moyamoya"
+      }
+    ]
   },
   {
     "id": "sickle-cell-stroke",
@@ -298,9 +445,11 @@
       "silent cerebral infarct",
       "transfusion",
       "transcranial Doppler",
-      "TCD"
+      "TCD",
+      "exchange transfusion",
+      "Hb S"
     ],
-    "summary": "New neurological symptoms in sickle cell disease need urgent joint stroke and hematology care, including transfusion decisions, and eligible adults can receive IVT without excess sICH or other thrombolytic complications (AHA 2026, 2a). ASH guidance covers overt stroke, silent cerebral injury and prevention; disease-modifying decisions belong with the treating specialists.",
+    "summary": "New neurological deficit in sickle cell disease: call stroke and hematology together, get CT and CTA, and start red cell transfusion at once (ideally within 2 h of onset), preferably by exchange (ASH 2020). If exchange cannot start promptly, first give a simple transfusion (C-, E- and K-matched, to hemoglobin 10–11 g/dL); above 8.5 g/dL, exchange is suggested because simple transfusion risks hyperviscosity. In parallel, eligible adults can receive IVT without excess sICH or other thrombolytic complications (AHA 2026, 2a), but IVT does not replace transfusion; guidelines advise against IVT in children with sickle cell anemia. Before EVT, look for moyamoya on CTA and warn the interventionalist: catheterizing a moyamoya vessel risks perforation or dissection.",
     "recommendations": [
       {
         "text": "Chronic blood transfusions to reduce hemoglobin S to below 30% of total hemoglobin are recommended for sickle cell disease patients with prior ischemic stroke or TIA to prevent recurrent ischemic stroke.",
@@ -318,18 +467,18 @@
       }
     ],
     "consider": [
-      "Are the sickle cell genotype, prior cerebral events and preventive treatment history known?",
-      "Is the age- and disease-specific screening and follow-up plan clear?"
+      "Ask for the genotype, latest hemoglobin and Hb S, earlier strokes or silent infarcts, current transfusions or hydroxyurea, and known red cell antibodies.",
+      "Primary prevention at age 2–16 with Hb SS or Hb S-β0 thalassemia: transcranial Doppler (TCD) screening and, if velocities are elevated, scheduled transfusion to keep Hb S <30% (AHA 2024, COR 1 each). ASH 2020 also advises brain MRI without sedation for silent infarcts at least once in early school age and once in adulthood."
     ],
-    "caution": "An adult atherosclerotic-stroke pathway does not cover sickle cell disease.",
+    "caution": "Evidence in adults is limited and largely extrapolated from children. The ASH 2020 transfusion advice is cited from peer-reviewed reviews, not from the guideline text.",
     "sources": [
       {
         "title": "ASH 2020 sickle cell cerebrovascular disease guideline",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7189278/",
         "year": 2020,
         "type": "Guideline",
-        "checkedAt": "2026-10-01",
-        "access": "Primary abstract read via live NLM PubMed record (PMID32298430); official ASH page confirms a 2023 review retained the guideline with evidence monitoring. PMC full text was challenged; detailed treatment tables not reviewed here."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read via PubMed 2026-12-25 (PMID 32298430); the full text could not be read. The acute-transfusion advice (within 2 h, preferably by exchange) is as reported in the reviews listed here. ASH’s page says that a 2023 review kept the guideline (read 2026-10-01)."
       },
       {
         "title": "2021 Guideline for the Prevention of Stroke in Patients With Stroke and Transient Ischemic Attack: A Guideline From the American Heart Association/American Stroke Association",
@@ -338,9 +487,62 @@
         "type": "Guideline",
         "checkedAt": "2026-12-10",
         "access": "PubMed record checked; recommendation wording, class and level from the repository's archived transcription reconciled against the full guideline PDF (2026-09-30)."
+      },
+      {
+        "title": "Cerebrovascular manifestations in hematological diseases: an update",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33586004/",
+        "year": 2021,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PMC full text (PMC8357668): section on acute stroke in sickle cell disease read 2026-12-25 (CT and CTA, exchange ideally within 2 h of onset, hemoglobin above 8.5 g/dL)."
+      },
+      {
+        "title": "Managing the Cerebrovascular Complications of Sickle Cell Disease: Current Perspectives",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37082003/",
+        "year": 2023,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PMC full text (PMC10112470): section on acute stroke read 2026-12-25 (treatment within 2 h of onset; simple transfusion first if exchange would be delayed)."
+      },
+      {
+        "title": "Stroke Prevention and Treatment for Youth with Sickle Cell Anemia: Current Practice and Challenges and Promises for the Future",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39304580/",
+        "year": 2024,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PMC full text (PMC11455693): passages on transfusion, IVT in children, and thrombectomy with moyamoya read 2026-12-25."
+      },
+      {
+        "title": "Stroke in the older adult with sickle cell disease",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43171219/",
+        "year": 2026,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PubMed abstract read 2026-12-25; the full text could not be retrieved from PMC."
+      },
+      {
+        "title": "2024 Guideline for the Primary Prevention of Stroke: A Guideline From the American Heart Association/American Stroke Association",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39429201/",
+        "year": 2024,
+        "type": "Guideline",
+        "checkedAt": "2026-12-25",
+        "access": "Recommendations -42 and -43 (transcranial Doppler screening and transfusion) checked against the archived full-text transcription 2026-12-25; the rest not reviewed for this card. Indexed correction(s) 39585937, 39869715 not reconciled."
       }
     ],
-    "related": []
+    "related": [
+      {
+        "label": "Moyamoya",
+        "href": "#/evidence/moyamoya"
+      },
+      {
+        "label": "Stroke in children",
+        "href": "#/evidence/pediatric-stroke"
+      },
+      {
+        "label": "Ischemic stroke protocol",
+        "href": "#/protocols/ischemic"
+      }
+    ]
   },
   {
     "id": "poststroke-dysphagia",
@@ -357,23 +559,26 @@
       "nutrition",
       "hydration",
       "feeding",
-      "SLP"
+      "SLP",
+      "swallow screen",
+      "NPO",
+      "PEG",
+      "rectal aspirin"
     ],
-    "summary": "Screen swallowing at the bedside before any oral intake (AHA 2026, COR 1); if the screen fails or cannot be done, an instrumental assessment (FEES or videofluoroscopy) is reasonable (2a). Start enteral feeding within 7 days (COR 1): nasogastric tube first, and gastrostomy if unsafe swallowing is expected beyond 2–3 weeks (2a). An oral hygiene protocol may reduce pneumonia (2b).",
+    "summary": "Give nothing by mouth, including tablets, until the patient passes a bedside swallow screen (AHA 2026, COR 1; ESO/ESSD 2021). If the screen fails or cannot be done, an instrumental assessment (FEES or videofluoroscopy) is reasonable (2a). Screen nutrition early, preferably within 48 h of admission (COR 1), and start enteral feeding within 7 days (COR 1): nasogastric tube first, and gastrostomy if unsafe swallowing is expected beyond 2–3 weeks (2a). An oral hygiene protocol may reduce pneumonia (2b).",
     "consider": [
-      "Is the current intake plan clear to everyone, including medication routes?",
-      "Does a concerning screen or clinical change need specialist assessment?",
-      "Are hydration, oral care and reassessment in the plan?"
+      "Severe facial palsy, dysarthria or aphasia, or NIHSS ≥10: assess swallowing fully even after a passed screen (ESO/ESSD 2021). Screen again after any neurological change.",
+      "After a failed screen, give antiplatelets rectally or IV (AHA 2021 nursing statement)."
     ],
-    "caution": "A screening result is not the full swallowing diagnosis; in FOOD, early PEG increased death or poor outcome versus nasogastric feeding (P=0.05), without a difference in death alone.",
+    "caution": "In FOOD, early PEG increased death or poor outcome versus nasogastric feeding (P=0.05), without a significant difference in death alone.",
     "sources": [
       {
         "title": "European Stroke Organisation and European Society for Swallowing Disorders guideline for the diagnosis and treatment of post-stroke dysphagia",
         "url": "https://pubmed.ncbi.nlm.nih.gov/34746431/",
         "year": 2021,
         "type": "Guideline",
-        "checkedAt": "2026-10-01",
-        "access": "Primary abstract checked; full recommendation tables not reviewed."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read 2026-12-25; recommendations 2 (nothing by mouth before screening) and 3 (full assessment) checked against the archived transcription."
       },
       {
         "title": "Effect of timing and method of enteral tube feeding for dysphagic stroke patients (FOOD): a multicentre randomised controlled trial",
@@ -382,9 +587,26 @@
         "type": "Randomized trial",
         "checkedAt": "2026-10-22",
         "access": "Primary abstract read: PEG vs nasogastric trial (n=321): death or poor outcome +7.8% (95% CI 0.0–15.5; P=0.05); death +1.0% (P=0.9)."
+      },
+      {
+        "title": "Care of the Patient With Acute Ischemic Stroke (Posthyperacute and Prehospital Discharge): Update to 2009 Comprehensive Nursing Care Scientific Statement: A Scientific Statement From the American Heart Association",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33691469/",
+        "year": 2021,
+        "type": "Scientific statement",
+        "checkedAt": "2026-12-25",
+        "access": "Passage on nothing by mouth and rectal or IV antiplatelets checked against the archived full-text transcription 2026-12-25; the rest not reviewed for this card."
       }
     ],
-    "related": []
+    "related": [
+      {
+        "label": "Swallow screen protocol",
+        "href": "#/protocols/ischemic/swallow"
+      },
+      {
+        "label": "Stroke-associated pneumonia",
+        "href": "#/evidence/stroke-pneumonia"
+      }
+    ]
   },
   {
     "id": "stroke-pneumonia",
@@ -400,24 +622,32 @@
       "dysphagia",
       "antibiotics"
     ],
-    "summary": "Diagnose stroke-associated pneumonia with standardized criteria (e.g., PISCES probable or definite), not from a risk score; chest CT or CRP may add value in selected cases (ESO 2026). Prevent it with swallow screening and oral care (neither assessed by ESO 2026), positioning and early mobilization within 48 h (ESO 2026), avoiding high-dose, very early mobilization within 24 h of onset (AHA/ASA AIS 2026, COR 3: Harm); do not give prophylactic antibiotics (AHA/ASA AIS 2026, COR 3: No Benefit; ESO 2026). Once SAP is diagnosed, take cultures where feasible and start empirical antibiotics promptly under local protocols for aspiration-associated pathogens (onset >7 days after stroke: hospital-acquired pneumonia protocols); give at least 5 days guided by response and stop early if SAP is refuted (ESO 2026 expert consensus).",
+    "summary": "Suspected pneumonia after stroke: confirm it with standardized criteria (e.g., PISCES probable or definite), take cultures where feasible and start empirical antibiotics promptly, ideally within a few hours of the diagnosis (ESO 2026 consensus). If the diagnosis is uncertain, consider chest CT, and in afebrile patients CRP (cut-off 30–40 mg/L; ESO 2026 consensus); a risk score does not make the diagnosis. Treat under local protocols for aspiration-associated pathogens (onset >7 days after stroke: hospital-acquired pneumonia protocols) for at least 5 days, guided by response, and stop early if pneumonia is refuted (ESO 2026 consensus). Do not give prophylactic antibiotics (AHA/ASA AIS 2026, COR 3: No Benefit; ESO 2026). Prevention: swallow screening (AHA/ASA AIS 2026, COR 1), oral care (2b), positioning, and mobilization within 48 h (ESO 2026) but not at high dose in the first 24 h (AHA/ASA AIS 2026, COR 3: Harm).",
     "consider": [
-      "Is pneumonia diagnosed by standardized criteria rather than a risk score or CRP alone?",
-      "Have swallowing, positioning, mobility and nutritional needs been reviewed?",
-      "Has the regimen been reviewed against cultures and local microbiology for de-escalation or stopping?"
+      "Patients who cannot turn themselves: reposition every 2 h by day, and keep the head at 30–45° during and after tube feeds (ESO 2026 consensus).",
+      "Review the regimen against cultures and local microbiology for de-escalation or stopping."
     ],
-    "caution": "Most ESO recommendations rest on expert consensus because direct evidence is limited.",
+    "caution": "ESO 2026 covers non-ventilated adults within 7 days of stroke (ventilated patients with ICH: see Systemic complications); most of its recommendations rest on expert consensus because direct evidence is limited.",
     "sources": [
       {
         "title": "ESO Guideline 2026: Stroke-Associated Pneumonia",
         "url": "https://pubmed.ncbi.nlm.nih.gov/42095755/",
         "year": 2026,
         "type": "Guideline",
-        "checkedAt": "2026-10-22",
-        "access": "PMC full text read (PMC13151663); recommendation boxes and synoptic table (images) not in the retrieved text."
+        "checkedAt": "2026-12-25",
+        "access": "PMC full text read (PMC13151663); diagnosis, treatment, positioning and mobilization passages re-read 2026-12-25; recommendation boxes and synoptic table (images) not in the retrieved text."
       }
     ],
-    "related": []
+    "related": [
+      {
+        "label": "Dysphagia, nutrition and oral care",
+        "href": "#/evidence/poststroke-dysphagia"
+      },
+      {
+        "label": "Systemic complications",
+        "href": "#/evidence/inpatient-medical-complications"
+      }
+    ]
   },
   {
     "id": "stroke-unit-nursing",
@@ -433,26 +663,98 @@
       "neurological checks",
       "skin",
       "mobility",
-      "discharge education"
+      "discharge education",
+      "neuro checks",
+      "vital signs",
+      "monitoring after thrombolysis",
+      "FeSS protocol",
+      "temperature and glucose checks",
+      "access site checks",
+      "vital signs after alteplase or tenecteplase"
     ],
-    "summary": "Care for all ages in an organized stroke unit with a trained interdisciplinary team and standardized orders (AHA 2026, COR 1). Nurse-initiated fever, glucose and swallowing protocols reduced death or dependency (QASC: 42 vs 58%). Make phase-specific monitoring and escalation explicit and carry unresolved issues into discharge planning. After IVT, in patients clinically stable with NIHSS <10 within 2 h of starting thrombolysis, a low-intensity schedule (neurological and vital-sign checks every 15 min for 2 h, every 2 h for 8 h, then every 4 h to 24 h) had 90-day mRS 2–6 of 31.7 vs 30.9% with standard monitoring (RR 1.03, 95% CI 0.92–1.15; noninferiority margin 1.15, P for noninferiority 0.057; OPTIMISTmain, 4,922 patients, stepped-wedge cluster RCT); the investigators call this only weak evidence of noninferiority, and it postdates the AHA 2026 evidence review.",
+    "summary": "After IVT, check neurological status and vital signs every 15 min for 2 h, every 30 min for 6 h, then every hour for 16 h, and keep BP below 180/105 mmHg for at least the first 24 h (AHA 2021 nursing statement; BP target AHA 2026, COR 1). New headache, vomiting, an acute BP rise or any neurological worsening: stop the thrombolytic if it is still running, call the stroke team and get a CT at once (see the post-lytic ICH protocol). Nurse-initiated fever, glucose and swallowing protocols reduced death or dependency (QASC: 42 vs 58%). Care for all ages in an organized stroke unit with a trained interdisciplinary team and standardized orders (AHA 2026, COR 1). Fewer checks (every 15 min for 2 h, every 2 h for 8 h, then every 4 h to 24 h) in patients stable with NIHSS <10 within 2 h of starting IVT: 90-day mRS 2–6 was 31.7 vs 30.9% with the standard schedule (RR 1.03, 95% CI 0.92–1.15; noninferiority margin 1.15, P=0.057; OPTIMISTmain, 4,922 patients), which the investigators call weak evidence of noninferiority; the trial postdates the AHA 2026 evidence review.",
+    "atAGlance": [
+      {
+        "situation": "After IVT, first 24 h",
+        "action": "Neurological and vital-sign checks every 15 min for 2 h, every 30 min for 6 h, then every hour for 16 h; BP below 180/105",
+        "grade": "AHA 2021 nursing statement; BP AHA 2026 · COR 1"
+      },
+      {
+        "situation": "After EVT",
+        "action": "Restart the same schedule, even without IVT; BP at or below 180/105. After successful EVT for an anterior LVO, do not lower SBP below 140 in the first 72 h",
+        "grade": "AHA 2021 nursing statement; BP AHA 2026 · COR 2a; COR 3: Harm"
+      },
+      {
+        "situation": "After EVT, access site and limb",
+        "action": "Every 15 min for 1 h, every 30 min for 1 h, then hourly for 4 h",
+        "grade": "AHA 2021 nursing statement"
+      },
+      {
+        "situation": "After ICH",
+        "action": "Frequent checks with GCS in the ED; over the first 72 h, as often as the risk of deterioration requires, weighed against the harm of checking too often",
+        "grade": "AHA/ASA ICH 2026 · COR 1 in the ED; COR 2a over 72 h"
+      },
+      {
+        "situation": "Fever, days 1–3",
+        "action": "Temperature at least 4 times a day; acetaminophen above 37.5 °C",
+        "grade": "AHA 2021 nursing statement; treating fever AHA 2026 · COR 1"
+      },
+      {
+        "situation": "Glucose, days 1–3",
+        "action": "Finger-prick at least 4 times a day; insulin above 180 mg/dL",
+        "grade": "AHA 2021 nursing statement"
+      },
+      {
+        "situation": "Before any food, fluid or tablets",
+        "action": "Swallow screen; nothing by mouth until the patient passes it",
+        "grade": "AHA 2026 · COR 1"
+      }
+    ],
     "consider": [
-      "Are phase-specific monitoring and escalation responsibilities clear?",
-      "Have functional needs, safety concerns and family teaching been incorporated into daily care?",
-      "Are unresolved inpatient issues carried forward into the discharge plan?"
+      "Score pressure-injury risk, turn regularly and use a pressure-relieving mattress; mobilize in short, frequent sessions (AHA 2021 nursing statement), but not at high dose in the first 24 h (AHA 2026, COR 3: Harm).",
+      "Carry functional needs, safety concerns, family teaching and unresolved issues into the discharge plan."
     ],
-    "caution": "These statements do not set a universal monitoring frequency or replace response to deterioration.",
+    "caution": "The nursing schedules are ungraded; any change in the patient calls for an immediate check.",
     "sources": [
       {
         "title": "Care of the Patient With Acute Ischemic Stroke (Posthyperacute and Prehospital Discharge): Update to 2009 Comprehensive Nursing Care Scientific Statement: A Scientific Statement From the American Heart Association",
         "url": "https://pubmed.ncbi.nlm.nih.gov/33691469/",
         "year": 2021,
         "type": "Scientific statement",
-        "checkedAt": "2026-10-01",
-        "access": "Primary abstract checked; full recommendation tables not reviewed."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read 2026-12-25; the fever, glucose, swallowing, skin and mobility points were checked against the archived full-text transcription, which includes correction 33900839."
+      },
+      {
+        "title": "Care of the Patient With Acute Ischemic Stroke (Endovascular/Intensive Care Unit-Postinterventional Therapy): Update to 2009 Comprehensive Nursing Care Scientific Statement: A Scientific Statement From the American Heart Association",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33691467/",
+        "year": 2021,
+        "type": "Scientific statement",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read 2026-12-25; the monitoring and access-site schedules come from the archived transcription (incomplete fragments); full statement not reviewed. Correction 42507798 changes a labetalol dose that is not used here."
       }
     ],
-    "related": []
+    "related": [
+      {
+        "label": "Ischemic BP protocol",
+        "href": "#/protocols/ischemic/bp"
+      },
+      {
+        "label": "Post-lytic ICH protocol",
+        "href": "#/protocols/ischemic/post-lytic"
+      },
+      {
+        "label": "Post-EVT care protocol",
+        "href": "#/protocols/ischemic/post-evt"
+      },
+      {
+        "label": "Dysphagia, nutrition and oral care",
+        "href": "#/evidence/poststroke-dysphagia"
+      },
+      {
+        "label": "VTE prevention",
+        "href": "#/evidence/vte-prevention"
+      }
+    ]
   },
   {
     "id": "inpatient-medical-complications",
@@ -468,13 +770,56 @@
       "temperature",
       "delirium",
       "aphasia",
-      "medical complications"
+      "medical complications",
+      "hyperglycemia",
+      "insulin",
+      "fever",
+      "bladder catheter",
+      "urinary retention",
+      "acute kidney injury",
+      "ceftriaxone",
+      "tracheostomy",
+      "anemia and transfusion",
+      "mechanical ventilation",
+      "hypoglycemia after ICH",
+      "GI bleed"
     ],
-    "summary": "Watch for infection (pneumonia, urinary), fever, hyperglycemia, VTE, acute kidney injury, GI bleeding, urinary retention, cardiac events and delirium, which cluster early after stroke and worsen outcomes. In ischemic stroke (AHA 2026): treat persistent hyperglycemia to 140–180 mg/dL with close monitoring (2a) but not with IV insulin to 80–130 (COR 3: No Benefit; SHINE vs a sliding-scale 80–179 target: no functional benefit, severe hypoglycemia 2.6% vs none); target normothermia in fever (COR 1); avoid routine indwelling bladder catheters (COR 3: Harm). ICH glucose and temperature targets differ (see the ICH card).",
+    "summary": "New fever, confusion, hypoxia, high glucose or low urine output after stroke: look for pneumonia, urinary infection or retention, VTE, acute kidney injury, GI bleeding, cardiac events and delirium, which cluster early and worsen outcomes (AHA 2021 nursing and 2024 statements).",
+    "atAGlance": [
+      {
+        "situation": "Glucose, ischemic stroke",
+        "action": "Treat hypoglycemia below 60 mg/dL; bring persistent hyperglycemia to 140–180 mg/dL with close monitoring, not to 80–130 with IV insulin",
+        "grade": "AHA 2026 · COR 1; COR 2a; COR 3: No Benefit"
+      },
+      {
+        "situation": "Glucose, ICH",
+        "action": "Prevent and treat hypoglycemia (<40–60 mg/dL); treat above 180–200 mg/dL. Within 6 h of onset the care bundle is stricter: see the ICH card",
+        "grade": "AHA/ASA ICH 2026 · COR 1; COR 2a"
+      },
+      {
+        "situation": "Fever",
+        "action": "Ischemic stroke: target normothermia and treat the source. ICH: treat fever with drugs; no surface cooling to prevent it",
+        "grade": "AHA 2026 · COR 1; AHA/ASA ICH 2026 · COR 2b, COR 3: No Benefit"
+      },
+      {
+        "situation": "Bladder",
+        "action": "No routine indwelling catheter; for retention (postvoid residual >150 mL), scheduled voiding and intermittent catheterization",
+        "grade": "AHA 2026 · COR 3: Harm; AHA 2024 statement"
+      },
+      {
+        "situation": "Ventilated after ICH",
+        "action": "Ventilation expected beyond 48 h: one IV dose of ceftriaxone within 12 h of intubation may be reasonable against early pneumonia. Tracheostomy within 5 days does not improve survival or function",
+        "grade": "AHA/ASA ICH 2026 · COR 2b; COR 3: No Benefit"
+      },
+      {
+        "situation": "Anemia after ICH, no active bleeding",
+        "action": "Transfusing to hemoglobin ≥9 g/dL may be reasonable",
+        "grade": "AHA/ASA ICH 2026 · COR 2b"
+      }
+    ],
     "consider": [
-      "Have new systemic symptoms or laboratory changes been assessed alongside the neurological course?",
-      "Could aphasia be limiting the examination, and does fluctuating attention need broader reassessment?",
-      "Do medical, nursing and rehabilitation teams share a complication plan?"
+      "Pulmonary embolism: call critical care early if the risk is intermediate or high; systemic thrombolysis carries a high risk of intracranial hemorrhage. Weigh anticoagulation against bleeding and prefer a short-acting, reversible agent (AHA 2024 statement).",
+      "GI bleeding: resuscitate first; endoscopy appears safe early after stroke. Hold antithrombotics according to bleeding severity and thrombotic risk (AHA 2024 statement)."
     ],
     "caution": "A bedside impression cannot exclude an acute cause of change; aphasia, delirium and neurological worsening can coexist.",
     "sources": [
@@ -483,8 +828,16 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/39633600/",
         "year": 2024,
         "type": "Scientific statement",
-        "checkedAt": "2026-10-01",
-        "access": "Primary abstract checked; full recommendation tables not reviewed."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read 2026-12-25; the points on embolism, bleeding, urinary and kidney complications were checked against the archived full-text transcription; the rest not reviewed."
+      },
+      {
+        "title": "Care of the Patient With Acute Ischemic Stroke (Posthyperacute and Prehospital Discharge): Update to 2009 Comprehensive Nursing Care Scientific Statement: A Scientific Statement From the American Heart Association",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33691469/",
+        "year": 2021,
+        "type": "Scientific statement",
+        "checkedAt": "2026-12-25",
+        "access": "Passages on cardiac complications and delirium checked against the archived full-text transcription 2026-12-25; the rest not reviewed for this card."
       },
       {
         "title": "AHA poststroke cognitive impairment: official overview",
@@ -497,12 +850,20 @@
     ],
     "related": [
       {
-        "label": "Follow-up imaging",
-        "href": "#/evidence/imaging-follow-up"
+        "label": "VTE prevention",
+        "href": "#/evidence/vte-prevention"
+      },
+      {
+        "label": "Stroke-associated pneumonia",
+        "href": "#/evidence/stroke-pneumonia"
       },
       {
         "label": "ICH first-hour targets",
         "href": "#/evidence/ich-management"
+      },
+      {
+        "label": "Follow-up imaging",
+        "href": "#/evidence/imaging-follow-up"
       }
     ]
   },
@@ -511,6 +872,7 @@
     "title": "Cerebral hyperperfusion syndrome after carotid revascularization",
     "category": "Inpatient care and complications",
     "settings": [
+      "on-call",
       "hospital"
     ],
     "keywords": [
@@ -522,11 +884,11 @@
       "headache after CEA",
       "seizure after carotid stent"
     ],
-    "summary": "After carotid endarterectomy (CEA) or stenting (CAS), new headache, seizure, focal deficit or intracerebral hemorrhage should prompt evaluation for cerebral hyperperfusion syndrome. Timing differs by procedure: in a 4,494-patient series onset peaked within 12 hours after CAS but on postoperative day 6 after CEA, so an uneventful first 48 hours after CEA does not exclude it. In a meta-analysis of 33 CAS studies (8,731 patients), pooled incidence was 4.6%; 47% of affected patients had a stroke, 54% of those fatal or disabling, and symptoms began an average 12 hours after the procedure (IQR 8–36 h). Impaired cerebrovascular reserve was associated with higher risk (RR 5.18), and symptomatic carotid status with lower risk (RR 0.20). Across 236,537 procedures, CEA carried higher odds of the syndrome than CAS (OR 1.43, driven by studies before 2012), ICH risk did not differ, and ICH was strongly associated with death.",
+    "summary": "New headache, seizure or deficit after carotid endarterectomy (CEA) or stenting (CAS): suspect cerebral hyperperfusion syndrome or hemorrhage, get brain imaging at once, call the procedural team, and control blood pressure strictly to that team’s target. Timing differs by procedure: in a 4,494-patient series onset peaked within 12 hours after CAS but on postoperative day 6 after CEA, so an uneventful first 48 hours after CEA does not exclude it. In a meta-analysis of 33 CAS studies (8,731 patients), pooled incidence was 4.6%; 47% of affected patients had a stroke, 54% of those fatal or disabling. Impaired cerebrovascular reserve was associated with higher risk, with a wide interval (RR 5.18, 95% CI 1.0–26.8), and symptomatic carotid status with lower risk (RR 0.20, 0.07–0.59). CEA carried higher odds of the syndrome than CAS (OR 1.43), mainly in studies before 2012; the difference in ICH was not significant (OR 0.54, 95% CI 0.11–2.66).",
     "consider": [
-      "Was cerebrovascular reserve impaired before the procedure?",
-      "New post-procedure headache, seizure or deficit: obtain urgent brain imaging to separate hemorrhage, edema and ischemia.",
-      "Are post-procedure blood-pressure targets and monitoring documented with the procedural team? These meta-analyses do not define them."
+      "Blood pressure: among the 61 patients with the syndrome in the 4,494-patient series, poor postoperative control was associated with intracranial hemorrhage after CEA, but not after CAS.",
+      "Use the imaging to separate hemorrhage, edema and ischemia; a procedural ischemic stroke goes down the reperfusion pathway.",
+      "With hemorrhage, weigh stopping antiplatelets with the procedural team, especially if there is a stent (AHA 2022 statement on in-hospital stroke)."
     ],
     "caution": "Evidence is observational and heterogeneous, definitions of the syndrome vary, and no randomized trial defines prevention or blood-pressure targets.",
     "sources": [
@@ -535,24 +897,32 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/30196814/",
         "year": 2018,
         "type": "Meta-analysis",
-        "checkedAt": "2026-12-10",
-        "access": "Primary abstract read."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read 2026-12-25."
       },
       {
         "title": "Cerebral hyperperfusion syndrome and intracranial hemorrhage after carotid endarterectomy or carotid stenting: A meta-analysis",
         "url": "https://pubmed.ncbi.nlm.nih.gov/28991720/",
         "year": 2017,
         "type": "Meta-analysis",
-        "checkedAt": "2026-12-10",
-        "access": "Primary abstract read."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read 2026-12-25."
       },
       {
         "title": "Cerebral hyperperfusion syndrome after carotid endarterectomy and stenting: timing of onset (J Neurosurg 2007)",
         "url": "https://pubmed.ncbi.nlm.nih.gov/18077950/",
         "year": 2007,
         "type": "Observational study",
-        "checkedAt": "2026-12-12",
-        "access": "Abstract read 2026-12-12: onset peaked on postoperative day 6 after CEA and within 12 hours after CAS."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read 2026-12-25: onset peaked on postoperative day 6 after CEA and within 12 hours after CAS; poor postoperative blood pressure control was associated with intracranial hemorrhage after CEA only."
+      },
+      {
+        "title": "Identifying Best Practices to Improve Evaluation and Management of In-Hospital Stroke: A Scientific Statement From the American Heart Association",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35137601/",
+        "year": 2022,
+        "type": "Scientific statement",
+        "checkedAt": "2026-12-25",
+        "access": "Passage on hemorrhage after cerebral revascularization checked against the archived full-text transcription 2026-12-25; the rest not reviewed for this card."
       }
     ],
     "related": [
@@ -561,8 +931,8 @@
         "href": "#/evidence/carotid"
       },
       {
-        "label": "Post-IVT complications",
-        "href": "#/evidence/post-ivt-complications"
+        "label": "In-hospital stroke",
+        "href": "#/evidence/in-hospital-stroke"
       }
     ]
   },
@@ -581,32 +951,56 @@
       "heparin",
       "thromboprophylaxis"
     ],
-    "summary": "Immobile after ischemic stroke: intermittent pneumatic compression unless contraindicated (AHA/ASA AIS 2026, COR 1; CLOTS 3, started within 3 days of admission: proximal DVT 8.5 vs 12.1%), and prophylactic-dose UFH or LMWH is reasonable to reduce VTE (2a), although a survival benefit is not well established (2b). Do not use elastic compression stockings (COR 3: Harm). Nonambulatory after ICH: IPC from the day of diagnosis (AHA 2022, COR 1); low-dose UFH or LMWH can be useful (2a), and starting it 24–48 h after onset may be reasonable (2b), weighing VTE prevention against hematoma expansion.",
+    "summary": "Immobile after ischemic stroke: start intermittent pneumatic compression (IPC) unless contraindicated (AHA/ASA AIS 2026, COR 1; CLOTS 3, started within 3 days of admission: proximal DVT 8.5 vs 12.1%). Prophylactic-dose UFH or LMWH is reasonable to reduce VTE (2a), although a survival benefit is not well established (2b). After ischemic stroke, do not use elastic compression stockings (COR 3: Harm). Nonambulatory after ICH (AHA/ASA ICH 2026): IPC from the day of diagnosis (COR 1); to lower PE risk, low-dose UFH or LMWH is reasonable (2a), and starting it 24–48 h after onset may be reasonable (2b), weighing VTE prevention against hematoma expansion; graduated stockings alone do not help (COR 3: No Benefit). ESO/EANS 2025 consensus reserves LMWH after ICH for when IPC is not available or feasible, in immobile or high-thrombotic-risk patients.",
     "consider": [
-      "What are the current mobility, VTE and bleeding risks?",
-      "Is IPC fitted and worn as intended, with skin checks?",
-      "Before heparin prophylaxis, review renal function, recent treatment and hemorrhage risk."
+      "IPC: not over open leg wounds; caution with existing DVT, heart failure, severe peripheral artery disease or confusion (ESO 2016). Check fit and skin (skin breaks 3 vs 1% in CLOTS 3).",
+      "Before heparin, check recent IVT or EVT, hemorrhage on imaging and renal function; LMWH is riskier in older patients with poor renal function (ESO 2016)."
     ],
-    "caution": "Graduated compression stockings are not equivalent to intermittent pneumatic compression.",
+    "caution": "IPC did not reduce disability in CLOTS 3, although survival to 6 months was better (HR 0.86, 95% CI 0.73–0.99).",
     "sources": [
       {
         "title": "European Stroke Organisation (ESO) guidelines for prophylaxis for venous thromboembolism in immobile patients with acute ischaemic stroke",
         "url": "https://pubmed.ncbi.nlm.nih.gov/31008263/",
         "year": 2016,
         "type": "Guideline",
-        "checkedAt": "2026-10-01",
-        "access": "Primary abstract checked; full recommendation tables not reviewed."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read 2026-12-25; IPC cautions checked against the archived transcription."
       },
       {
         "title": "Effectiveness of intermittent pneumatic compression in reduction of risk of deep vein thrombosis in patients who have had a stroke (CLOTS 3): a multicentre randomised controlled trial",
         "url": "https://pubmed.ncbi.nlm.nih.gov/23727163/",
         "year": 2013,
         "type": "Randomized trial",
-        "checkedAt": "2026-10-22",
-        "access": "Primary abstract read: immobile patients enrolled day 0–3 of admission; proximal DVT 8.5 vs 12.1%; skin breaks 3 vs 1%. Indexed correction notices not reconciled."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read 2026-12-25: immobile patients enrolled day 0–3 of admission; proximal DVT 8.5 vs 12.1%; skin breaks 3 vs 1%; deaths within 30 days 11 vs 13% (P=0.057). Indexed correction notices not reconciled."
+      },
+      {
+        "title": "The Clots in Legs Or sTockings after Stroke (CLOTS) 3 trial: a randomised controlled trial to determine whether or not intermittent pneumatic compression reduces the risk of post-stroke deep vein thrombosis and to estimate its cost-effectiveness",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26418530/",
+        "year": 2015,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read via PubMed 2026-12-25 (full trial report): survival to 6 months HR 0.86, 95% CI 0.73–0.99, P=0.042; no improvement in disability."
+      },
+      {
+        "title": "European Stroke Organisation (ESO) and European Association of Neurosurgical Societies (EANS) guideline on stroke due to spontaneous intracerebral haemorrhage",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40401775/",
+        "year": 2025,
+        "type": "Guideline",
+        "checkedAt": "2026-12-25",
+        "access": "Expert consensus statement on LMWH prophylaxis after ICH (PICO 5.1.2) checked against the archived source-compared transcription 2026-12-25; other statements not used on this card."
       }
     ],
-    "related": []
+    "related": [
+      {
+        "label": "Systemic complications",
+        "href": "#/evidence/inpatient-medical-complications"
+      },
+      {
+        "label": "Stroke-unit nursing",
+        "href": "#/evidence/stroke-unit-nursing"
+      }
+    ]
   },
   {
     "id": "spasticity",
@@ -624,10 +1018,10 @@
       "pain",
       "range of motion"
     ],
-    "summary": "Recognize poststroke spasticity early — pain, hygiene, positioning, mobility or care tasks affected by tone or restricted movement — and refer for rehabilitation assessment before contracture and secondary impairment set in. The AHA 2026 statement defines early treatment as within 3 months of stroke onset (a working definition); for established spasticity, botulinum toxin has the most early-treatment evidence (mainly short-term reduction in muscle overactivity; functional gains less consistent). Higher risk: severe initial sensorimotor impairment, early hyperreflexia or spasticity, hemorrhage, NIHSS ≥10, or lesions >3 cm or in the corticospinal tract, internal capsule, basal ganglia or brainstem.",
+    "summary": "Refer for rehabilitation assessment as soon as raised tone or restricted movement causes pain or affects hygiene, positioning, mobility or care, before contracture and secondary impairment set in (AHA 2026 statement). The statement defines early treatment as within 3 months of stroke onset (a working definition); for established spasticity, botulinum toxin has the most early-treatment evidence (mainly short-term reduction in muscle overactivity; functional gains less consistent). Higher risk: severe initial sensorimotor impairment, early hyperreflexia or spasticity, hemorrhage, NIHSS ≥10, or lesions >3 cm or in the corticospinal tract, internal capsule, basal ganglia or brainstem.",
     "consider": [
-      "What active and passive functional goals matter to the patient and caregiver?",
-      "Is timely specialist or rehabilitation assessment needed?"
+      "Focal spasticity: botulinum toxin; phenol or alcohol nerve block when it is unavailable or ineffective. Generalized spasticity: intrathecal baclofen is effective but needs monitoring for adverse effects (AHA 2026 statement).",
+      "Passive stretching alone is not effective; combine it with other rehabilitation. Oral baclofen or tizanidine lowers tone modestly and is often limited by sedation (AHA 2026 statement)."
     ],
     "caution": "Increased tone is not the only cause of impaired movement; treatment follows a functional assessment.",
     "sources": [
@@ -636,11 +1030,16 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/41608795/",
         "year": 2026,
         "type": "Scientific statement",
-        "checkedAt": "2026-10-22",
-        "access": "PMC body text read (PMC13063836; Table and figures not in the retrieved text); correction 42044236 (Stroke 2026;57(5):e193) not reconciled; the 2026 AHA/ASA rehabilitation guideline was not reviewed for spasticity."
+        "checkedAt": "2026-12-25",
+        "access": "PMC full text with the treatment table read 2026-12-25 (PMC13063836; figures not seen); correction 42044236 (Stroke 2026;57(5):e193) not reconciled; the 2026 AHA/ASA rehabilitation guideline was not reviewed for spasticity."
       }
     ],
-    "related": []
+    "related": [
+      {
+        "label": "Motor recovery, walking and daily activity",
+        "href": "#/evidence/motor-recovery"
+      }
+    ]
   },
   {
     "id": "aphasia",
@@ -659,23 +1058,28 @@
       "comprehension",
       "delirium"
     ],
-    "summary": "Offer speech-language therapy of at least 20 h in total (ESO 2025, recommended), ideally ≥3 h a week on ≥4 days (suggested), tailored to the communication activities that matter to the patient and to language-task difficulty, in person with digital augmentation, one-to-one or in groups (all suggested). Use tDCS alongside therapy only within high-quality trials (ESO expert consensus; benefit uncertain).",
+    "summary": "Offer speech-language therapy of at least 20 h in total (ESO 2025, recommended), ideally ≥3 h a week on ≥4 days (suggested), tailored to the communication activities that matter to the patient and to language-task difficulty, in person (ideally with added digital practice) or digitally, one-to-one or in groups (all suggested). Use tDCS alongside therapy only within high-quality trials (ESO expert consensus; benefit uncertain).",
     "consider": [
-      "Are assessment and shared decisions adapted to language impairment?",
-      "Is the therapy plan feasible, sufficiently supported and reassessed as needs change?"
+      "If one-to-one therapy is scarce, add group sessions (ESO 2025 expert consensus).",
+      "Screen for depression with a method that does not rely on speech (CSBPR 2025, strong; low-quality evidence)."
     ],
-    "caution": "Aphasia does not establish impaired decision-making capacity; the ≥20 h recommendation rests on low-quality evidence, and certainty differs across therapy comparisons.",
+    "caution": "Aphasia does not establish impaired decision-making capacity; the ≥20 h recommendation rests on low-quality evidence, and certainty differs across therapy comparisons. The August 2026 AHA/ASA rehabilitation guideline was not reviewed.",
     "sources": [
       {
         "title": "ESO Guideline 2025: Aphasia Rehabilitation",
         "url": "https://pubmed.ncbi.nlm.nih.gov/40401776/",
         "year": 2025,
         "type": "Guideline",
-        "checkedAt": "2026-10-21",
-        "access": "PMC full text read (PMC12098336)."
+        "checkedAt": "2026-12-25",
+        "access": "PMC full text read (PMC12098336); table of recommendations and expert consensus re-read 2026-12-25."
       }
     ],
-    "related": []
+    "related": [
+      {
+        "label": "Mood, anxiety, fatigue and psychosocial recovery",
+        "href": "#/evidence/psychosocial-recovery"
+      }
+    ]
   },
   {
     "id": "visual-recovery",
@@ -696,25 +1100,28 @@
     ],
     "summary": "Screen every adult with stroke for visual problems — central vision, eye movements, visual fields, neglect and perception — ideally by eye-team assessment or at least with a validated tool, because many patients cannot report visual symptoms (ESO 2025, suggested). Screen early: by ESO expert consensus this is feasible within 3–4 days and most patients can be assessed within the first week (timing is not an evidence-based recommendation). Refer eye-movement disorders to specialist eye services (meanwhile, partial or total occlusion can relieve diplopia; total occlusion leaves the patient monocular), start compensatory visual scanning training for field loss as early as feasible, and individualize neglect and perceptual treatment with occupational therapy, neuropsychology and eye-care teams (ESO 2025, suggested).",
     "consider": [
-      "Has the patient been assessed for the relevant type of visual impairment?",
-      "Do reading, mobility or daily activities require adaptations and specialist input?",
-      "Are visual findings communicated to the rehabilitation and follow-up teams?"
+      "Make sure the patient wears the prescribed glasses, and replace lost, broken or outdated ones promptly (ESO 2025 expert consensus).",
+      "Before discharge, give specific driving advice to anyone with reduced acuity, field loss, neglect or diplopia; patients unaware of a field defect may go on driving (ESO 2025)."
     ],
-    "caution": "Different visual syndromes need different assessments, and this card does not establish driving fitness.",
+    "caution": "Different visual syndromes need different assessments, and this card does not establish driving fitness. The August 2026 AHA/ASA rehabilitation guideline was not reviewed.",
     "sources": [
       {
         "title": "ESO Guideline 2025: Visual Impairment in Stroke",
         "url": "https://pubmed.ncbi.nlm.nih.gov/40401755/",
         "year": 2025,
         "type": "Guideline",
-        "checkedAt": "2026-10-21",
-        "access": "PMC full text read (PMC12098360)."
+        "checkedAt": "2026-12-25",
+        "access": "PMC full text read (PMC12098360); the consensus on glasses and the discussion of driving re-read 2026-12-25."
       }
     ],
     "related": [
       {
         "label": "Acute retinal ischemia and CRAO",
         "href": "#/evidence/retinal-ischemia"
+      },
+      {
+        "label": "Driving, seizures and return to participation",
+        "href": "#/evidence/driving-work"
       }
     ]
   },
@@ -737,13 +1144,39 @@
       "levodopa",
       "dopamine agonist"
     ],
-    "summary": "ESO 2025: add at least 20 h of repetitive upper-limb practice (weak, very low certainty) to improve arm capacity; offer high-intensity gait training to improve walking endurance in chronic stroke with stable cardiovascular status (strong, moderate certainty); add sit-to-stand training for balance (weak, moderate certainty). In subacute inpatient rehabilitation in Canada (12 units; mean 29 days after stroke), a structured, progressive walking protocol (at least 30 min of walking-related activity per session, progressed by heart rate and step count) improved 6-minute walk distance by 43.6 m (95% CI 12.7–76.1) more than usual care at 4 weeks, with no serious adverse events during sessions (Walk 'n Watch, stepped-wedge cluster RCT, 306 patients; postdates ESO 2025, not graded). Levodopa or dopamine agonists did not improve motor function (Cochrane 2026, 12 RCTs, 1,860 participants; in the two low-risk-of-bias trials SMD 0.02, 95% CI −0.10 to 0.14).",
-    "consider": [
-      "Which movement and participation goals are being measured over time?",
-      "Is practice linked to tasks the patient needs in daily life?",
-      "Do cardiovascular stability, endurance and access support the proposed training approach?"
+    "summary": "Prescribe high-dose, task-specific practice: walking training started early in the subacute phase and kept up in the chronic phase improves walking without more serious adverse events (AHA summary of the 2026 AHA/ASA rehabilitation guideline). In Walk 'n Watch (306 rehabilitation inpatients, mean 29 days after stroke), at least 30 min of progressive walking-related activity per session improved 6-minute walk distance by 43.6 m (95% CI 12.7–76.1) more than usual care at 4 weeks. There is no evidence that levodopa or dopamine agonists improve motor function (Cochrane 2026, 12 RCTs, 1,860 participants, low to very low certainty; in the two low-risk-of-bias trials SMD 0.02, 95% CI −0.10 to 0.14).",
+    "atAGlance": [
+      {
+        "situation": "Walking",
+        "action": "High-dose, task-specific walking practice, started early in the subacute phase and kept up in the chronic phase",
+        "grade": "AHA summary of the 2026 guideline · no class given"
+      },
+      {
+        "situation": "Arm weakness",
+        "action": "Add at least 20 h of repetitive upper-limb practice to improve arm capacity",
+        "grade": "ESO 2025 · weak, very low certainty"
+      },
+      {
+        "situation": "Walking endurance in chronic stroke",
+        "action": "High-intensity gait training if cardiovascular status is stable",
+        "grade": "ESO 2025 · strong, moderate certainty"
+      },
+      {
+        "situation": "Balance",
+        "action": "Add sit-to-stand training",
+        "grade": "ESO 2025 · weak, moderate certainty"
+      },
+      {
+        "situation": "After discharge",
+        "action": "At least 150 min a week of moderate aerobic activity plus strength and balance training 2–3 days a week, built up gradually",
+        "grade": "AHA summary of the 2026 guideline · no class given"
+      }
     ],
-    "caution": "Results from chronic, stable stroke do not automatically apply during acute illness; dose needs a rehabilitation assessment. The August 2026 AHA/ASA rehabilitation guideline was not reviewed.",
+    "consider": [
+      "Body-weight-supported treadmill and robot-assisted training have not improved walking more than task-specific practice (same AHA summary).",
+      "Foot drop: functional electrical stimulation and an ankle-foot orthosis give similar gains (same AHA summary)."
+    ],
+    "caution": "Results from chronic, stable stroke do not automatically apply during acute illness; avoid high-dose, very intense therapy in the first 24 h. Of the August 2026 AHA/ASA rehabilitation guideline, only AHA's summary for physical therapists was read; it gives no classes or levels.",
     "sources": [
       {
         "title": "ESO Guideline 2025: Motor Rehabilitation After Stroke",
@@ -758,11 +1191,28 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/42954433/",
         "year": 2026,
         "type": "Meta-analysis",
-        "checkedAt": "2026-12-12",
-        "access": "Abstract read 2026-12-12."
+        "checkedAt": "2026-12-25",
+        "access": "Abstract re-read 2026-12-25; full text not read."
+      },
+      {
+        "title": "Top Take-Home Messages for Physical Therapists, adapted from the 2026 AHA/ASA Guideline for Adult Stroke Rehabilitation and Recovery (AHA summary)",
+        "url": "https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/2/2026/Top-Take-Home-Messages-Stroke-Rehab-Physical-Therapists.pdf",
+        "year": 2026,
+        "type": "Educational resource",
+        "checkedAt": "2026-12-25",
+        "access": "All three pages read 2026-12-25. Nine messages by a member of the guideline writing committee, with guideline section numbers but no classes or levels; paraphrased here."
       }
     ],
-    "related": []
+    "related": [
+      {
+        "label": "Recovery, rehabilitation and follow-up",
+        "href": "#/evidence/recovery"
+      },
+      {
+        "label": "Rehabilitation access and recovery barriers",
+        "href": "#/evidence/rehab-access"
+      }
+    ]
   },
   {
     "id": "psychosocial-recovery",
@@ -779,23 +1229,90 @@
       "stress",
       "quality of life",
       "psychosocial",
-      "caregiver"
+      "caregiver",
+      "suicide",
+      "antidepressant"
     ],
-    "summary": "Screen for depression with a structured inventory (AHA/ASA AIS 2026, COR 1) and treat diagnosed depression (not a positive screen alone) with antidepressants and/or psychotherapy or other nonpharmacological options (COR 1). Ask about anxiety, fatigue and stress, and give patients and families education and access to interdisciplinary support. CSBPR 2025: routine prophylactic antidepressants for all survivors are not recommended (strong recommendation; moderate-quality evidence); supervised exercise, ideally at least 3 times a week, is recommended for mild (strong; high quality) or moderate (strong; moderate quality) depressive symptoms; antidepressants are not recommended for poststroke fatigue without depression or anxiety (strong; moderate quality).",
+    "summary": "Screen for depression with a structured inventory (AHA/ASA AIS 2026, COR 1), ask about suicidal thoughts, and treat diagnosed depression, not a positive screen alone (COR 1). Also ask about anxiety, fatigue and stress, and offer patients and families education and support (AHA 2024). Self-harm or suicide was more frequent after stroke in an Ontario cohort of 64,719 matched pairs (earlier major depression or self-harm excluded): 11.1 vs 3.2 per 10,000 person-years (HR 2.87, 95% CI 2.35–3.51). Two-thirds of these events came after the first year, and most of those patients had no diagnosis of major depression, although risk was highest with it and at younger ages.",
+    "atAGlance": [
+      {
+        "situation": "Every patient",
+        "action": "Screen for depression with a structured inventory, and ask directly about suicidal thoughts (the PHQ-2 does not)",
+        "grade": "AHA/ASA AIS 2026 · COR 1 for screening"
+      },
+      {
+        "situation": "Suicidal thoughts",
+        "action": "Assess the risk at that visit and plan removal of firearms and other lethal means. High or uncertain risk: immediate mental health referral. US crisis line: call or text 988",
+        "grade": "NEJM 2020 review (not stroke-specific)"
+      },
+      {
+        "situation": "Diagnosed depression, not a positive screen alone",
+        "action": "Antidepressant and/or psychotherapy or another nonpharmacological option",
+        "grade": "AHA/ASA AIS 2026 · COR 1"
+      },
+      {
+        "situation": "Mild or moderate depressive symptoms",
+        "action": "Supervised exercise, ideally at least 3 times a week",
+        "grade": "CSBPR 2025 · strong (high quality if mild, else moderate)"
+      },
+      {
+        "situation": "On an antidepressant",
+        "action": "No better at 2–4 weeks: check adherence, then raise the dose, add or switch. Good response: continue for at least 6–12 months",
+        "grade": "CSBPR 2025 · strong"
+      },
+      {
+        "situation": "No depression",
+        "action": "No routine prophylactic antidepressant",
+        "grade": "CSBPR 2025 · strong (moderate quality)"
+      },
+      {
+        "situation": "Fatigue: find the cause",
+        "action": "Look for mood and sleep disorders, other medical causes and sedating drugs",
+        "grade": "CSBPR 2025 · strong (low quality)"
+      },
+      {
+        "situation": "Fatigue: treatment",
+        "action": "Cognitive behavioral therapy or mindfulness-based stress reduction may be added; no antidepressant without depression or anxiety",
+        "grade": "CSBPR 2025 · strong (low quality; antidepressant moderate)"
+      }
+    ],
     "consider": [
-      "Which emotional symptoms or fatigue are limiting recovery or daily life?",
-      "Is a concerning screen followed by clinical assessment and a practical care pathway?",
-      "Post-stroke fatigue (CSBPR 2025): screen for treatable contributors such as mood disorders, sleep disorders, other medical conditions and sedating medications (strong recommendation; low-quality evidence). Modafinil may be considered (conditional recommendation; low-quality evidence); CSBPR notes that no medication is approved specifically for post-stroke fatigue. Cognitive behavioral therapy or mindfulness-based stress reduction may be considered as adjuncts (strong recommendation; low-quality evidence)."
+      "Ask about suicidal thoughts beyond the first year too, and when no depression is known. If the answer is yes, plan with the patient and family how to remove firearms and other lethal means (NEJM 2020 review).",
+      "Modafinil may be considered for fatigue (CSBPR 2025, conditional; low quality), but a 2026 meta-analysis (2 RCTs, 2 observational studies) found no significant effect on overall fatigue."
     ],
-    "caution": "A screening score is not a diagnosis, and fatigue or distress should not be assigned a single cause without assessment.",
+    "caution": "Fatigue or distress should not be assigned a single cause without assessment. The August 2026 AHA/ASA rehabilitation guideline was not reviewed.",
     "sources": [
       {
         "title": "Nursing's Role in Psychosocial Health Management After a Stroke Event: A Scientific Statement From the American Heart Association",
         "url": "https://pubmed.ncbi.nlm.nih.gov/39155870/",
         "year": 2024,
         "type": "Scientific statement",
-        "checkedAt": "2026-10-01",
-        "access": "Primary abstract checked; full recommendation tables not reviewed."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read 2026-12-25; the scope of the PHQ-2 checked against the archived transcription; the rest not reviewed."
+      },
+      {
+        "title": "Suicide (New England Journal of Medicine review)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31940700/",
+        "year": 2020,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "PMC full text (PMC7116087) read 2026-12-25; used for assessing and managing suicide risk in general, not after stroke. Indexed correction 32160682 not read."
+      },
+      {
+        "title": "Workforce and Staffing at 988 Suicide & Crisis Lifeline Centers",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42084871/",
+        "year": 2026,
+        "type": "Observational study",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read 2026-12-25; used only for the US crisis line and its telephone and text access. Indexed correction 42307953 read: it changes a grant number only."
+      },
+      {
+        "title": "Efficacy and safety of modafinil in post-stroke fatigue: a systematic review and meta-analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41724587/",
+        "year": 2026,
+        "type": "Meta-analysis",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read 2026-12-25; indexed correction 42008846 not read."
       }
     ],
     "related": [
@@ -810,6 +1327,7 @@
     "title": "Driving, seizures and return to participation",
     "category": "Recovery and rehabilitation",
     "settings": [
+      "hospital",
       "clinic"
     ],
     "keywords": [
@@ -821,21 +1339,21 @@
       "transportation",
       "return to work"
     ],
-    "summary": "Discuss driving and return to work explicitly at follow-up, before the patient resumes either; seizures, cognitive impairment and medication effects can make driving unsafe. After seizures, the AAN 2025 position is that licensing should ordinarily require at least 3 seizure-free months, extended individually; seizures exclusively provoked by a factor unlikely to recur (e.g., major systemic infection with high fever) may need no interval, but a structural lesion such as stroke is an unfavorable factor that can extend it, and driving should pause during and after an antiseizure-medication taper unless another is started.",
+    "summary": "Advise no driving for at least 1 month after a stroke and, after a TIA, until a full neurological assessment shows no residual functional loss and no obvious risk of sudden recurrence (CSBPR 2025, Canada, strong; US rules vary by state). After seizures, the AAN 2025 position is that licensing should ordinarily require at least 3 seizure-free months, extended individually; seizures exclusively provoked by a factor unlikely to recur (e.g., major systemic infection with high fever) may need no interval, but a structural lesion such as stroke is an unfavorable factor that can extend it. Driving should also pause during and after an antiseizure-medication taper unless another is started (AAN 2025).",
     "consider": [
-      "Are seizures, cognition, vision, motor function or medication effects relevant to the intended activity?",
-      "Have the applicable licensing rules and any specialist assessment requirements been checked?",
-      "What transport, workplace or rehabilitation support is needed?"
+      "With residual deficits, test vision, visual fields, neglect, reaction time and cognition, and consider a comprehensive driving evaluation with an on-road test (CSBPR 2025, strong).",
+      "Document the driving advice and check state licensing and reporting rules; commercial drivers face stricter rules after a seizure (AAN 2025).",
+      "Work: ask early, refer to vocational services when return is a goal, and plan a gradual return with job changes (CSBPR 2025, strong; low-quality evidence). In RETAKE (UK, 583 patients), early specialist vocational rehabilitation did not significantly raise return to work at 12 months (64.2 vs 59.4%)."
     ],
-    "caution": "A position statement is not state law or individual clearance; state seizure-free intervals vary (3 to 18 months) and should be followed. The August 2026 AHA/ASA rehabilitation guideline, which revises return-to-work and driving recommendations, was not reviewed.",
+    "caution": "Canadian guidance and a position statement are not state law or individual clearance; state seizure-free intervals vary (3 to 18 months) and should be followed. The August 2026 AHA/ASA rehabilitation guideline, which revises return-to-work and driving recommendations, was not reviewed.",
     "sources": [
       {
         "title": "Seizures, Driver Licensure, and Medical Reporting Update: An AAN Position Statement",
         "url": "https://pubmed.ncbi.nlm.nih.gov/40073306/",
         "year": 2025,
         "type": "Position statement",
-        "checkedAt": "2026-10-22",
-        "access": "Primary abstract re-read 2026-10-22 (11 consensus positions); no PMC copy. The provoked-seizure example, stroke as an unfavorable factor and the 3–18-month state range are from the archived full-text transcription."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read 2026-12-25 (11 consensus positions); no PMC copy. The provoked-seizure example, stroke as an unfavorable factor, the 3–18-month state range, documentation and the stricter commercial rules are from the archived full-text transcription."
       },
       {
         "title": "AHA poststroke cognitive impairment: official overview",
@@ -844,9 +1362,26 @@
         "type": "Scientific statement",
         "checkedAt": "2026-10-01",
         "access": "Official summary read for differential assessment, comorbid delirium, home safety, driving and work considerations; full statement not re-reviewed."
+      },
+      {
+        "title": "RETAKE: early stroke specialist vocational rehabilitation for return to work after stroke",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42117778/",
+        "year": 2026,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read 2026-12-25 (trial synopsis; return to work known for 454 of 583 patients)."
       }
     ],
-    "related": []
+    "related": [
+      {
+        "label": "Visual impairment and neglect",
+        "href": "#/evidence/visual-recovery"
+      },
+      {
+        "label": "Seizures after stroke: treatment versus prophylaxis",
+        "href": "#/evidence/poststroke-seizures"
+      }
+    ]
   },
   {
     "id": "poststroke-primary-care",
@@ -863,23 +1398,40 @@
       "medication review",
       "primary care"
     ],
-    "summary": "At every follow-up, reconcile risk-factor treatment and medications across clinicians, and rescreen cognition, mood, falls and unmet needs — they remain relevant beyond early recovery (AHA primary-care statement). For community-dwelling survivors over 50, within 5 years of stroke, who had left formal rehabilitation and could walk 10 m, a 6-month home-based physiotherapy/occupational therapy program (functional exercise, home-hazard reduction, community mobility coaching) cut the fall rate by a third over 12 months (FAST RCT, Australia, 370 patients; IRR 0.67, 95% CI 0.48–0.94), although the proportion who fell did not differ; it postdates the 2026 AHA/ASA rehabilitation guideline's literature search.",
+    "summary": "Arrange the first primary-care visit within 1–3 weeks of discharge, and use it to confirm the stroke cause, outstanding tests (carotid imaging, rhythm monitoring), the stop date for dual antiplatelet therapy, and blood pressure and lipid treatment (AHA/ASA 2021 statement). At every later visit, reconcile medications across clinicians and rescreen mood, cognition, falls and unmet needs. Assess fall risk as soon as possible after stroke and then every year (AHA summary of the 2026 AHA/ASA rehabilitation guideline). For survivors over 50 who live at home and can walk 10 m, a 6-month home program by physiotherapists and occupational therapists (functional exercise, home-hazard reduction, mobility coaching) cut the fall rate by a third over 12 months (FAST, Australia, 370 patients within 5 years of stroke; IRR 0.67, 95% CI 0.48–0.94), although the proportion who fell did not differ significantly.",
     "consider": [
-      "Have changes in function, falls, cognition or mood prompted reassessment?",
-      "Are patient and caregiver priorities linked to referrals and a named follow-up plan?"
+      "Refer back to rehabilitation when function declines, even years after the stroke (CSBPR 2025, strong).",
+      "Ask by name about pain, spasticity, continence, sexual function, driving and work, and about the caregiver's needs (AHA/ASA 2021)."
     ],
-    "caution": "Prevention and rehabilitation plans need reassessment as health, function and support change.",
+    "caution": "The visit timing and screening lists come from an ungraded 2021 statement; of the August 2026 AHA/ASA rehabilitation guideline, only AHA's summary for physical therapists was read.",
     "sources": [
       {
         "title": "AHA/ASA Scientific Statement 2021: Primary Care of Adult Patients After Stroke",
         "url": "https://pubmed.ncbi.nlm.nih.gov/34261351/",
         "year": 2021,
         "type": "Scientific statement",
-        "checkedAt": "2026-10-01",
-        "access": "Primary abstract checked; full recommendation tables not reviewed."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read 2026-12-25; first-visit timing and tasks and the list of needs to ask about checked against the archived full-text transcription; the rest not reviewed."
+      },
+      {
+        "title": "Top Take-Home Messages for Physical Therapists, adapted from the 2026 AHA/ASA Guideline for Adult Stroke Rehabilitation and Recovery (AHA summary)",
+        "url": "https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/2/2026/Top-Take-Home-Messages-Stroke-Rehab-Physical-Therapists.pdf",
+        "year": 2026,
+        "type": "Educational resource",
+        "checkedAt": "2026-12-25",
+        "access": "All three pages read 2026-12-25. Nine messages by a member of the guideline writing committee, with guideline section numbers but no classes or levels; paraphrased here."
       }
     ],
-    "related": []
+    "related": [
+      {
+        "label": "Secondary prevention and medication review",
+        "href": "#/evidence/secondary-prevention"
+      },
+      {
+        "label": "Driving, seizures and return to participation",
+        "href": "#/evidence/driving-work"
+      }
+    ]
   },
   {
     "id": "poststroke-cognition",
@@ -897,21 +1449,21 @@
       "executive function",
       "delirium"
     ],
-    "summary": "Screen cognition after stroke against the person's baseline; vascular injury and preexisting neurodegeneration can interact, so look for associated conditions and plan safety, supports and follow-up across disciplines (AHA 2023). Impairment affects independence, employment and relationships. The VasCog-2-WSO criteria (2025 international Delphi consensus, WSO-endorsed) offer an international standard for diagnosing vascular cognitive impairment and dementia.",
+    "summary": "After stroke or TIA, screen for cognitive change from the person's baseline (CSBPR 2025, strong), before discharge and again at follow-up; no brief test is the gold standard, but MoCA is generally recommended over MMSE (AHA 2023). Most recovery comes within 3–6 months (AHA 2023), so do not label dementia too early. For formal diagnosis, use the VasCog-2-WSO criteria (2025 consensus, WSO-endorsed).",
     "consider": [
-      "What has changed from the person’s cognitive and functional baseline?",
-      "Are language, mood, sensory limitations or acute illness affecting assessment?",
-      "Does the care plan address everyday safety, supports and follow-up evaluation?"
+      "In hospital, exclude delirium first (about 25% of admitted patients): electrolytes, renal and liver function, infection, constipation, pain, medications (AHA 2023).",
+      "Reversible contributors: check TSH and vitamin B12, and look for depression, sleep apnea, sedating or anticholinergic drugs, and hearing or vision loss (AHA 2023).",
+      "If impaired: address home safety, driving, work, caregiver fatigue and advance care planning. Cholinesterase inhibitors or memantine give small gains of uncertain clinical relevance, with adverse events (AHA 2023)."
     ],
-    "caution": "A single screen does not identify the cause or establish permanent impairment.",
+    "caution": "A single screen does not identify the cause or establish permanent impairment, and aphasia, neglect or weakness can make it misleading.",
     "sources": [
       {
         "title": "AHA Scientific Statement 2023: Cognitive Impairment After Ischemic and Hemorrhagic Stroke",
         "url": "https://pubmed.ncbi.nlm.nih.gov/37125534/",
         "year": 2023,
         "type": "Scientific statement",
-        "checkedAt": "2026-10-01",
-        "access": "Primary abstract checked; full recommendation tables not reviewed."
+        "checkedAt": "2026-12-25",
+        "access": "PMC full text (PMC12723706) read 2026-12-25: natural history, differential diagnosis, screening, drug treatment and anticipatory guidance."
       },
       {
         "title": "Vascular Contributions to Cognitive Impairment and Brain Health: Clinical Update and Mechanistic Considerations: A Scientific Statement From the American Heart Association",
@@ -922,7 +1474,12 @@
         "access": "Primary abstract checked; full recommendation tables not reviewed."
       }
     ],
-    "related": []
+    "related": [
+      {
+        "label": "Driving, seizures and return to participation",
+        "href": "#/evidence/driving-work"
+      }
+    ]
   },
   {
     "id": "sleep-brain-health",
@@ -938,24 +1495,40 @@
       "insomnia",
       "sleep fragmentation",
       "circadian",
-      "STOP-Bang"
+      "STOP-Bang",
+      "CPAP",
+      "Sleep SMART"
     ],
-    "summary": "Ask about sleep and insomnia, and consider evaluating ischemic stroke or TIA patients for sleep apnea (AHA 2021, 2b) with diagnostic testing rather than a questionnaire alone. Disturbed sleep is linked with worse cerebrovascular and cognitive outcomes, but treatment effects on those outcomes are not established (AHA 2024).",
+    "summary": "After ischemic stroke or TIA, consider evaluating for obstructive sleep apnea (AHA 2021, 2b); after ICH, screening for it may be useful (AHA/ASA ICH 2026, 2b). About 70% of patients have it after stroke (AHA 2024); diagnose it with a sleep study, not a questionnaire alone. If it is confirmed, PAP can be beneficial for the apnea, blood pressure and daytime sleepiness (AHA 2021, 2a); prevention of vascular events is not established. Ask about insomnia too: disturbed sleep is linked with worse cerebrovascular and cognitive outcomes, but it is unclear whether treating it improves them (AHA 2024).",
     "consider": [
-      "Are sleep-disordered breathing, insomnia or other sleep symptoms affecting recovery?",
-      "Does screening warrant diagnostic evaluation rather than an assumed diagnosis?",
-      "Are sleep symptoms and treatment feasibility included in follow-up?",
-      "Post-stroke PAP (postdating AHA 2024): a meta-analysis of 21 RCTs (1,457 patients in total) found fewer recurrent vascular events (OR 0.45) and less neurological deficit, but no gain in functional independence. The Sleep SMART trial of CPAP after ischemic stroke is complete (registry: completed July 2026, updated December 2026) but had not posted or published results as of December 12, 2026."
+      "PAP and vascular events: individual data pooled from three trials in patients with cardiovascular disease, SAVE included (4,186 patients), showed no reduction (HR 1.01, 95% CI 0.87–1.17); patients using it at least 4 h a day had fewer events (HR 0.69, 0.52–0.92), a nonrandomized comparison. After stroke, a meta-analysis of 21 RCTs (1,457 patients) found fewer recurrent events (OR 0.45, 0.28–0.78) but no significant gain in functional independence.",
+      "Check hours of PAP use at follow-up; at least 4 h a night is the usual goal and is hard to reach after stroke (AHA 2024)."
     ],
-    "caution": "A screening questionnaire does not diagnose sleep apnea, and association does not prove that treatment prevents stroke or dementia.",
+    "caution": "Sleep SMART (CPAP after acute ischemic stroke) was completed in July 2026, but no results had been posted or published as of December 25, 2026, so early CPAP is not proven to improve recovery or prevent recurrence.",
     "sources": [
       {
         "title": "Impact of Sleep Disorders and Disturbed Sleep on Brain Health: A Scientific Statement From the American Heart Association",
         "url": "https://pubmed.ncbi.nlm.nih.gov/38235581/",
         "year": 2024,
         "type": "Scientific statement",
-        "checkedAt": "2026-10-01",
-        "access": "Primary abstract checked; full recommendation tables not reviewed."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read 2026-12-25; sleep apnea prevalence, PAP adherence and the limits of treatment evidence checked against the archived transcription; the rest not reviewed."
+      },
+      {
+        "title": "Adherence to CPAP Treatment and the Risk of Recurrent Cardiovascular Events: A Meta-Analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37787793/",
+        "year": 2023,
+        "type": "Meta-analysis",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read 2026-12-25 (individual-participant data from SAVE, ISAACC and RICCADSA)."
+      },
+      {
+        "title": "Sleep SMART registry record (NCT03812653)",
+        "url": "https://clinicaltrials.gov/study/NCT03812653",
+        "year": 2026,
+        "type": "Report",
+        "checkedAt": "2026-12-25",
+        "access": "Registry record read 2026-12-25: completed July 8, 2026, 6,218 patients enrolled, no results posted. A PubMed search the same day found no results paper."
       }
     ],
     "related": [
@@ -979,14 +1552,15 @@
       "cannabis",
       "marijuana",
       "environment",
-      "prevention"
+      "prevention",
+      "dementia"
     ],
-    "summary": "Alongside vascular risk control (covered by other AHA statements), address the sleep, mental-health, chronic-illness, environmental and social factors relevant to the person's goals without overinterpreting observational findings; the 2026 AHA statement covers these nonvascular influences and reviews how strong the evidence is for each.",
+    "summary": "In adults with hypertension, treat to SBP <130 mmHg to prevent mild cognitive impairment and dementia (AHA/ACC 2025, COR 1). In SPRINT MIND (no prior stroke or diabetes), an SBP goal <120 vs <140 mmHg lowered mild cognitive impairment (HR 0.81, 95% CI 0.69–0.95) but not significantly dementia (HR 0.83, 0.67–1.04). Then address sleep, mental health, chronic illness, environment and social factors; the evidence for each varies (AHA 2026 statement).",
     "consider": [
-      "Which vascular, sleep, mental-health or social factors are relevant to this person’s goals?",
-      "Does the proposed intervention have evidence for the outcome being claimed?"
+      "Lifestyle: a structured program improved global cognition slightly more than a self-guided one over 2 years (US POINTER, 2,111 adults aged 60–79 at risk of decline: 0.029 SD per year, 95% CI 0.008–0.050); clinical relevance is unsettled.",
+      "Cannabis: ask about use. Observational data link it to stroke (2026 meta-analysis: OR 1.37, 95% CI 1.14–1.65, with some heterogeneity); the AHA 2022 statement judged earlier studies equivocal."
     ],
-    "caution": "This framework is not a validated brain-health score or proof that any supplement, biomarker or lifestyle change prevents dementia.",
+    "caution": "After stroke, lowering blood pressure prevents recurrent stroke but has not been shown to improve cognition (AHA 2023). The AHA framework is not proof that any supplement, biomarker or lifestyle change prevents dementia.",
     "sources": [
       {
         "title": "Brain Health Across the Life Span: A Framework for Future Studies: A Scientific Statement From the American Heart Association",
@@ -995,9 +1569,38 @@
         "type": "Scientific statement",
         "checkedAt": "2026-10-01",
         "access": "Primary abstract checked; full recommendation tables not reviewed."
+      },
+      {
+        "title": "2025 AHA/ACC multisociety guideline on high blood pressure in adults",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40811516/",
+        "year": 2025,
+        "type": "Guideline",
+        "checkedAt": "2026-12-25",
+        "access": "Recommendation 5.3.9.4 (prevention of mild cognitive impairment and dementia; COR 1, LOE A) checked against the archived transcription 2026-12-25; the rest not reviewed for this card."
+      },
+      {
+        "title": "SPRINT MIND: Effect of Intensive vs Standard Blood Pressure Control on Probable Dementia",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30688979/",
+        "year": 2019,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read 2026-12-25 (9,361 adults aged ≥50 with hypertension, without diabetes or prior stroke)."
+      },
+      {
+        "title": "US POINTER: Structured vs Self-Guided Multidomain Lifestyle Interventions for Global Cognitive Function",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40720610/",
+        "year": 2025,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract read 2026-12-25."
       }
     ],
-    "related": []
+    "related": [
+      {
+        "label": "First-stroke prevention and metabolic health",
+        "href": "#/evidence/primary-prevention"
+      }
+    ]
   },
   {
     "id": "antiamyloid-vascular-risk",
@@ -1015,50 +1618,94 @@
       "donanemab",
       "Alzheimer",
       "microbleeds",
-      "thrombolysis"
+      "thrombolysis",
+      "anti-amyloid",
+      "Leqembi",
+      "Kisunla",
+      "alteplase or tenecteplase with antiamyloid therapy"
     ],
-    "summary": "Ask every suspected stroke patient about antiamyloid antibodies (lecanemab, donanemab): appropriate-use recommendations advise against thrombolysis in treated patients (donanemab: unless MRI unequivocally excludes ARIA), and the donanemab AUR says thrombectomy without thrombolysis should be considered for LVO. ARIA edema can mimic stroke and may be missed on CT/CTA, and fatal hemorrhages after IV thrombolysis have been reported.",
+    "summary": "Ask every suspected stroke patient about antiamyloid antibodies (lecanemab, donanemab); in treated patients, generally avoid IVT and take an LVO directly to thrombectomy. ARIA edema can mimic stroke and may be missed on CT/CTA, and fatal hemorrhages after IVT have been reported. The appropriate-use recommendations (AURs) advise against thrombolysis in treated patients (donanemab: unless MRI unequivocally excludes ARIA).",
+    "atAGlance": [
+      {
+        "situation": "On antiamyloid therapy, LVO fits the deficit",
+        "action": "Directly to thrombectomy, without IVT",
+        "grade": "AHA ARIA Summit 2026 · ungraded"
+      },
+      {
+        "situation": "On antiamyloid therapy, LVO does not fit the deficit",
+        "action": "Consider MRI before thrombectomy, with ARIA in the differential",
+        "grade": "AHA ARIA Summit 2026 · ungraded"
+      },
+      {
+        "situation": "On antiamyloid therapy, no LVO",
+        "action": "MRI with GRE or SWI before any IVT; generally no IVT if MRI is unavailable or shows ARIA",
+        "grade": "AHA ARIA Summit 2026 · ungraded"
+      },
+      {
+        "situation": "Select cases: MRI unavailable, high NIHSS, clear brainstem syndrome, more than 6–12 months of treatment",
+        "action": "Only in such cases may IVT without MRI be considered, with neurology and radiology; its safety is not established",
+        "grade": "AHA ARIA Summit 2026 · ungraded"
+      },
+      {
+        "situation": "Anticoagulation becomes necessary",
+        "action": "Stop the antiamyloid infusions",
+        "grade": "Lecanemab and donanemab appropriate-use recommendations"
+      }
+    ],
     "consider": [
-      "Is current or recent antiamyloid treatment known, and when was the last infusion?",
-      "Could the presentation and imaging reflect ARIA, ischemia or another process?",
-      "Have the current drug label, imaging history and relevant specialists been consulted?"
+      "Record the drug, start date and last infusion: most ARIA occurs within about 13 weeks of starting, and APOE ε4, baseline microbleeds or superficial siderosis raise the risk (AHA 2024).",
+      "During thrombectomy, keep antithrombotics to a minimum (ARIA Summit 2026).",
+      "Later antiplatelets: standard-dose antiplatelet monotherapy is allowed, but the donanemab AUR makes no recommendation on dual antiplatelet therapy (insufficient safety data), and the ARIA Summit advises caution with DAPT or non-aspirin agents such as ticagrelor."
     ],
-    "caution": "These are consensus recommendations, not trial evidence. If anticoagulation becomes necessary, the lecanemab AUR advises stopping infusions; standard-dose antiplatelet monotherapy is allowed, but the donanemab AUR makes no recommendation on dual antiplatelet therapy (insufficient safety data). The Encounter IVT checklist lists antiamyloid therapy as generally contraindicated. The AHA ARIA Summit proceedings (JAHA, August 2026; consensus-based, ungraded) advise three things for patients on antiamyloid therapy. With an LVO, skip bridging thrombolysis and go directly to thrombectomy. Thrombolysis should generally not be given when MRI is unavailable to exclude ARIA or shows ARIA. Thrombolytic order sets should list antiamyloid therapy as a relative contraindication. In select cases (MRI unavailable, high NIHSS, clear brainstem syndrome, more than 6–12 months of treatment), thrombolysis without MRI may be considered in consultation with neurology and radiology, although its safety is not established. For acute and subacute antithrombotics, aspirin monotherapy is reasonable; more data are needed, and caution is advised with DAPT or non-aspirin antiplatelets such as ticagrelor.",
+    "caution": "These are consensus recommendations, not trial evidence. The Encounter IVT checklist lists antiamyloid therapy as generally contraindicated. The ARIA Summit calls it a relative contraindication.",
     "sources": [
       {
         "title": "Vascular Neurology Considerations for Antiamyloid Immunotherapy: A Science Advisory From the American Heart Association",
         "url": "https://pubmed.ncbi.nlm.nih.gov/39660440/",
         "year": 2024,
         "type": "Science advisory",
-        "checkedAt": "2026-10-21",
-        "access": "Primary abstract checked; full recommendation tables not reviewed."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read 2026-12-25; ARIA timing and risk factors come from the archived transcription (incomplete fragments); full advisory not reviewed."
       },
       {
         "title": "Lecanemab: Appropriate Use Recommendations",
         "url": "https://pubmed.ncbi.nlm.nih.gov/37357276/",
         "year": 2023,
         "type": "Consensus statement",
-        "checkedAt": "2026-10-22",
-        "access": "PMC full text read (PMC10313141); concomitant-medication section re-read 2026-10-22 (thrombolytics, anticoagulants, standard-dose antiplatelets)."
+        "checkedAt": "2026-12-25",
+        "access": "PMC full text read (PMC10313141); passages on thrombolytics, anticoagulants and standard-dose antiplatelets re-read 2026-12-25."
       },
       {
         "title": "Donanemab: Appropriate Use Recommendations",
         "url": "https://pubmed.ncbi.nlm.nih.gov/40155270/",
         "year": 2025,
         "type": "Consensus statement",
-        "checkedAt": "2026-10-22",
-        "access": "PMC full text read (PMC12180672); sections 5.2 (antiplatelet monotherapy allowed, no recommendation on dual therapy) and 5.3 (thrombolysis) re-read 2026-10-22."
+        "checkedAt": "2026-12-25",
+        "access": "PMC full text read (PMC12180672); sections 5.2 (antiplatelet monotherapy allowed, no recommendation on dual therapy), 5.3 (thrombolysis) and the stopping criteria re-read 2026-12-25."
       },
       {
         "title": "AHA ARIA Summit proceedings: antiamyloid therapy and stroke",
         "url": "https://pubmed.ncbi.nlm.nih.gov/42622140/",
         "year": 2026,
         "type": "Consensus statement",
-        "checkedAt": "2026-10-31",
-        "access": "PMC full text (PMC13695822) read 2026-10-31: emergency imaging and treatment workflow, and acute and subacute antithrombotics; consensus-based, ungraded."
+        "checkedAt": "2026-12-25",
+        "access": "PMC full text (PMC13695822) read 2026-10-31; emergency imaging, thrombolysis, thrombectomy and antithrombotic passages re-read 2026-12-25; consensus-based, ungraded."
       }
     ],
-    "related": []
+    "related": [
+      {
+        "label": "Encounter IVT checklist",
+        "href": "#/encounter"
+      },
+      {
+        "label": "Thrombectomy selection",
+        "href": "#/evidence/evt-selection"
+      },
+      {
+        "label": "Cerebral amyloid angiopathy",
+        "href": "#/evidence/caa-ich-recurrence"
+      }
+    ]
   },
   {
     "id": "in-hospital-stroke",
@@ -1075,27 +1722,35 @@
       "hospital systems",
       "stroke alert"
     ],
-    "summary": "Train all staff to activate the in-hospital stroke alert and give responders immediate neurological expertise (AHA 2022 statement); use an organized protocol for emergent evaluation of acute deficits at any age (AHA 2026, COR 1). Hand over time last known well, the examination, imaging and recent procedures, and track delays for quality review.",
+    "summary": "Suspected stroke in an inpatient: activate the stroke alert at once, establish last known well, get CT and CTA, and decide IVT and EVT by the current guidelines, as for community-onset stroke; benefit appears similar (AHA 2022 statement). Unclear onset, as after sedation or anesthesia: MRI DWI–FLAIR mismatch or perfusion imaging (out to 9 h) may select patients for IVT. About half of in-hospital alerts are mimics, most often toxic-metabolic encephalopathy, sedatives, seizure, syncope or sepsis. Train all staff to activate the in-hospital stroke alert and give responders immediate neurological expertise (AHA 2022 statement); use an organized protocol for emergent evaluation of acute deficits at any age (AHA 2026, COR 1).",
     "consider": [
-      "Can staff immediately activate the stroke response from this location?",
-      "Are timing, examination, imaging and relevant recent procedures communicated to the response team?",
-      "Are transfer barriers and delays captured for review?"
+      "Run the IVT checklist with the admission in mind: treatment-dose heparin or LMWH in the last 24 h, recent surgery or arterial puncture, endocarditis, low platelets or coagulopathy.",
+      "Almost half of in-hospital strokes occur within 24 h of a cardiac or neurovascular procedure: bring that team in early (AHA 2022 statement).",
+      "No thrombectomy on site: start the transfer pathway early, and hand over last known well, examination, images and recent procedures."
     ],
-    "caution": "Being in a monitored setting does not ensure timely recognition. In US GWTG-Stroke registry data for 2016–2023, in-hospital strokes (3.8% of ischemic stroke admissions) waited longer from recognition to CT (median 51 vs 18 min), were more severe, and had higher in-hospital mortality (adjusted OR 2.27) than community-onset strokes.",
+    "caution": "A monitored bed does not ensure timely recognition: in the US GWTG-Stroke registry (2016–2023), recognition to CT took a median 51 min for in-hospital versus 18 min for community-onset stroke. In-hospital strokes were also more severe, with higher mortality (adjusted OR 2.27; the abstract lists no adjustment for severity).",
     "sources": [
       {
         "title": "Identifying Best Practices to Improve Evaluation and Management of In-Hospital Stroke: A Scientific Statement From the American Heart Association",
         "url": "https://pubmed.ncbi.nlm.nih.gov/35137601/",
         "year": 2022,
         "type": "Scientific statement",
-        "checkedAt": "2026-10-21",
-        "access": "Primary abstract re-read: five core elements of an ungraded statement."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read 2026-12-25 (five core elements, ungraded); the points on treatment, unclear onset, mimics and procedures were checked against the archived full-text transcription."
       }
     ],
     "related": [
       {
         "label": "Encounter",
         "href": "#/encounter"
+      },
+      {
+        "label": "Wake-up and late-window IVT",
+        "href": "#/evidence/extended-window-ivt"
+      },
+      {
+        "label": "Perioperative stroke",
+        "href": "#/evidence/perioperative-stroke"
       }
     ]
   },
@@ -1114,14 +1769,49 @@
       "transfer",
       "mobile stroke unit",
       "destination",
-      "virtual network"
+      "virtual network",
+      "DIDO",
+      "EMS destination",
+      "bypass",
+      "direct transport to a thrombectomy center"
     ],
-    "summary": "Without in-house stroke expertise, use telestroke for IVT decisions (AHA 2026, COR 1) and teleradiology for rapid image review (COR 1); EMS should go to the closest appropriate stroke-capable hospital (COR 1), although for suspected LVO direct transport to a locally accessible thrombectomy center is reasonable (2a). Where there is neither a well-coordinated stroke system nor a local hospital proficient in thrombolysis and secondary transfer, direct transport to the closest thrombectomy-capable center may be reasonable if it does not disqualify the patient from IVT (2b). In a well-coordinated stroke system with a local stroke center proficient in thrombolysis and secondary transfer, bypassing it for a distant thrombectomy-capable center (e.g., 45–60 min away) does not improve 3-month outcome (COR 3: No Benefit). Agree transfer protocols that minimize door-in-door-out time (COR 1).",
+    "summary": "No stroke expertise on site: use telestroke for the IVT decision (AHA 2026, COR 1), or telephone a stroke specialist if there is none (2a), with teleradiology for rapid image review (COR 1). Primary stroke centers that transfer for EVT need rapid CTA or MRA (COR 1; 2a for acute stroke ready hospitals) and agreed transfer protocols (COR 1): published door-in-door-out goals range from ≤60 to ≤120 min, but the median was 174 min in a US registry (2019–2021). EMS should go to the closest appropriate stroke-capable hospital (COR 1); with a suspected LVO, whether to go straight to a thrombectomy center depends on the local stroke system.",
+    "atAGlance": [
+      {
+        "situation": "Suspected LVO, thrombectomy center locally accessible",
+        "action": "Direct transport to the local thrombectomy center can be beneficial",
+        "grade": "AHA 2026 · COR 2a"
+      },
+      {
+        "situation": "Suspected LVO, well-coordinated system, local stroke center proficient in IVT and secondary transfer",
+        "action": "Do not bypass the local center for a distant thrombectomy center (e.g., 45–60 min away): 3-month outcome is no better",
+        "grade": "AHA 2026 · COR 3: No Benefit"
+      },
+      {
+        "situation": "Suspected LVO, no well-coordinated system and no local hospital proficient in IVT and secondary transfer",
+        "action": "Direct transport to the closest thrombectomy center may be reasonable if it does not disqualify the patient from IVT",
+        "grade": "AHA 2026 · COR 2b"
+      },
+      {
+        "situation": "Nonurban area, severe symptoms, stroke type unknown",
+        "action": "Direct transport to a thrombectomy center does not improve 90-day outcome over the closest hospital",
+        "grade": "AHA/ASA ICH 2026 · COR 3: No Benefit"
+      },
+      {
+        "situation": "Nonurban area, diagnosed ICH",
+        "action": "Do not bypass a nearby hospital proficient in secondary transfer: no benefit, possibly worse function and more transfer complications",
+        "grade": "AHA/ASA ICH 2026 · COR 3: No Benefit"
+      },
+      {
+        "situation": "Mobile stroke unit available",
+        "action": "Recommended for IVT-eligible ischemic stroke; reasonable for suspected stroke, including ICH",
+        "grade": "AHA 2026 · COR 1; AHA/ASA ICH 2026 · COR 2a"
+      }
+    ],
     "consider": [
-      "What imaging, specialist and treatment capabilities are available at the referring and receiving sites?",
-      "Are clinical information, images and the transfer plan shared through a reliable process?",
-      "Is responsibility clear if connection, transport or destination capacity changes?",
-      "Bringing the team to the patient: at 13 nonurban stroke centers in Bavaria, a flying neurointerventional team cut median decision-to-puncture time by 89 min versus interhospital transfer and was associated with better 12-month mRS (adjusted common OR 2.03, 1.09–3.84) in a 12-month secondary analysis of a study that alternated the two systems by week (pseudo-randomized; n=146)."
+      "Cut transfer time: arrange transport while the accepting hospital is being confirmed, share images centrally, keep the arriving ambulance on standby until CTA is done when feasible, and consider air transport over long distances (AHA 2024 statement).",
+      "Agree who is responsible if the connection, transport or destination capacity fails.",
+      "Bringing the team to the patient: in nonurban Bavaria, a flying neurointerventional team cut median decision-to-puncture time by 89 min versus transfer and was associated with better 12-month mRS (adjusted common OR 2.03, 95% CI 1.09–3.84; 146 patients, the two systems alternated by week)."
     ],
     "caution": "Technology and center labels do not establish current local capability.",
     "sources": [
@@ -1130,8 +1820,8 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/39665145/",
         "year": 2024,
         "type": "Scientific statement",
-        "checkedAt": "2026-10-21",
-        "access": "Primary abstract checked; full recommendation tables not reviewed."
+        "checkedAt": "2026-12-25",
+        "access": "PMC full text (PMC12997379): sections on thrombectomy access and interhospital transfer read 2026-12-25; ungraded."
       },
       {
         "title": "Creating Virtual Stroke Networks: Current and Future Role of Artificial Intelligence, Mobile Imaging Applications, and Telehealth in Triage and Treatment of Acute Ischemic Stroke: A Scientific Statement From the American Heart Association: The American Academy of Neurology affirms the value of this statement as an educational tool for neurologists",
@@ -1142,7 +1832,20 @@
         "access": "Primary abstract checked; full recommendation tables not reviewed. Correction 41871197 (2026) not read."
       }
     ],
-    "related": []
+    "related": [
+      {
+        "label": "Code stroke activation and prehospital LVO scales",
+        "href": "#/evidence/code-stroke-activation"
+      },
+      {
+        "label": "Thrombectomy selection",
+        "href": "#/evidence/evt-selection"
+      },
+      {
+        "label": "Encounter IVT checklist",
+        "href": "#/encounter"
+      }
+    ]
   },
   {
     "id": "transitions-care",
@@ -1160,11 +1863,10 @@
       "care partner",
       "person-centered"
     ],
-    "summary": "Before discharge, confirm that the patient's priorities, medication plan, open questions and the named follow-up owner reach the next setting, and that patient and care partner have usable information and a way to get help (AHA transitions statement). Match information to the person's health literacy, language and cognition, for example with teach-back; supporting studies are heterogeneous and often underpowered (AHA 2026 health literacy statement).",
+    "summary": "Before discharge, confirm that the patient's priorities, medication plan, open questions and the named follow-up owner reach the next setting, and that patient and care partner have usable information and a way to get help (practice points; the AHA 2024 transitions statement supports coordination, information and family involvement in general). Match information to the person's health literacy, language and cognition, for example with teach-back; supporting studies are heterogeneous and often underpowered (AHA 2026 health literacy statement).",
     "consider": [
-      "Are the patient’s priorities and support needs reflected in the next setting of care?",
-      "Are medication plans, outstanding questions and responsibility for follow-up clearly communicated?",
-      "Have the patient and care partner received usable information and a way to seek help?"
+      "Put in the handoff what the first primary-care visit, at 1–3 weeks, has to check: the stroke cause, pending carotid imaging or rhythm monitoring, and the stop date for dual antiplatelet therapy (AHA/ASA 2021).",
+      "Ask how the care partner is coping at discharge and again at 6–12 months, when caregiver burden is reported most often (AHA 2024 statement)."
     ],
     "caution": "A completed discharge document does not establish a successful transition.",
     "sources": [
@@ -1173,11 +1875,28 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/38557155/",
         "year": 2024,
         "type": "Scientific statement",
-        "checkedAt": "2026-10-21",
-        "access": "Primary abstract checked; full recommendation tables not reviewed."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read 2026-12-25; caregiver needs and the timing of caregiver burden checked against the archived transcription; the rest not reviewed. Ungraded."
+      },
+      {
+        "title": "AHA/ASA Scientific Statement 2021: Primary Care of Adult Patients After Stroke",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34261351/",
+        "year": 2021,
+        "type": "Scientific statement",
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read 2026-12-25; first-visit timing and tasks checked against the archived full-text transcription; the rest not reviewed."
       }
     ],
-    "related": []
+    "related": [
+      {
+        "label": "Long-term follow-up and primary care",
+        "href": "#/evidence/poststroke-primary-care"
+      },
+      {
+        "label": "Rehabilitation access and recovery barriers",
+        "href": "#/evidence/rehab-access"
+      }
+    ]
   },
   {
     "id": "rehab-access",
@@ -1193,22 +1912,25 @@
       "transport",
       "social determinants",
       "health equity",
-      "care access"
+      "care access",
+      "IRF",
+      "SNF",
+      "telerehabilitation"
     ],
-    "summary": "Match the rehabilitation plan to documented functional needs and check coverage, travel and caregiving barriers early; name who will resolve barriers and reassess if access is delayed (AHA statements).",
+    "summary": "Refer patients who can take part in about 3 h of therapy a day, 5 days a week, to an inpatient rehabilitation facility rather than a skilled nursing facility (AHA/ASA 2025 policy statement, restating a 2016 Class 1 recommendation). Document functional needs, check coverage, travel and caregiving barriers early, and name who will resolve them (AHA statements). If an outpatient clinic is out of reach, home health rehabilitation or telerehabilitation is a reasonable alternative (AHA summary of the 2026 AHA/ASA rehabilitation guideline).",
     "consider": [
-      "Do coverage, travel, caregiving or other circumstances limit the proposed rehabilitation plan?",
-      "Are the recommended setting and services linked to documented functional needs?"
+      "Consult therapy and rehabilitation specialists early in the stay; prior authorization and appeals delay placement (AHA/ASA 2025).",
+      "A skilled nursing facility may be considered when the patient cannot tolerate 15 h of therapy a week and has barriers to going home (AHA/ASA 2025)."
     ],
-    "caution": "Placement availability is not the same as clinical suitability.",
+    "caution": "Placement availability is not the same as clinical suitability. The 2016 guideline was replaced in August 2026; what the new one says about the choice of facility was not reviewed.",
     "sources": [
       {
         "title": "Improving Access to Stroke Rehabilitation and Recovery: A Policy Statement From the American Heart Association/American Stroke Association",
         "url": "https://pubmed.ncbi.nlm.nih.gov/40740119/",
         "year": 2025,
         "type": "Policy statement",
-        "checkedAt": "2026-10-01",
-        "access": "Primary abstract checked; full recommendation tables not reviewed."
+        "checkedAt": "2026-12-25",
+        "access": "Primary abstract re-read 2026-12-25; the choice of facility, therapy hours and prior-authorization passages checked against the archived transcription; the rest not reviewed."
       },
       {
         "title": "Social and Environmental Determinants of Stroke Functional Outcome and Strategies to Reduce Inequities: A Scientific Statement From the American Heart Association",
@@ -1217,9 +1939,26 @@
         "type": "Scientific statement",
         "checkedAt": "2026-10-01",
         "access": "Primary abstract checked; full recommendation tables not reviewed."
+      },
+      {
+        "title": "Top Take-Home Messages for Physical Therapists, adapted from the 2026 AHA/ASA Guideline for Adult Stroke Rehabilitation and Recovery (AHA summary)",
+        "url": "https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/2/2026/Top-Take-Home-Messages-Stroke-Rehab-Physical-Therapists.pdf",
+        "year": 2026,
+        "type": "Educational resource",
+        "checkedAt": "2026-12-25",
+        "access": "All three pages read 2026-12-25. Nine messages by a member of the guideline writing committee, with guideline section numbers but no classes or levels; paraphrased here."
       }
     ],
-    "related": []
+    "related": [
+      {
+        "label": "Recovery, rehabilitation and follow-up",
+        "href": "#/evidence/recovery"
+      },
+      {
+        "label": "Transitions, discharge communication and continuity",
+        "href": "#/evidence/transitions-care"
+      }
+    ]
   },
   {
     "id": "stroke-program-quality",
@@ -1239,9 +1978,10 @@
       "door-to-needle",
       "door-to-device",
       "DTN",
-      "Target: Stroke"
+      "Target: Stroke",
+      "Code ICH"
     ],
-    "summary": "Match staffing and expertise to the services the program promises, and measure processes and outcomes with named responsibility; certification alone does not establish capability (AHA program guidance). In a cluster RCT at 77 hospitals in China (21,603 patients with acute ischemic stroke), an AI-assisted clinical decision support system improved adherence to performance measures and lowered 3-month new vascular events (2.9 vs 3.9%; adjusted HR 0.74, 95% CI 0.58–0.93), without a difference in disability or mortality (GOLDEN BRIDGE II). AHA Target: Stroke Phase III goals: door-to-needle ≤60 min in ≥85%, ≤45 min in ≥75% and ≤30 min in ≥50% of patients treated with IV thrombolysis; door-to-device ≤90 min for direct arrivals and ≤60 min for transfers in ≥50% of patients treated with thrombectomy.",
+    "summary": "Match staffing and expertise to the services the program promises, and measure processes and outcomes with named responsibility; certification alone does not establish capability (AHA program guidance). In GOLDEN BRIDGE II (cluster RCT, 77 hospitals in China, 21,603 patients with acute ischemic stroke), an AI-assisted clinical decision support system improved adherence to performance measures and lowered 3-month new vascular events (2.9 vs 3.9%; adjusted HR 0.74, 95% CI 0.58–0.93), without a significant difference in disability or mortality. AHA Target: Stroke Phase III goals: door-to-needle ≤60 min in ≥85%, ≤45 min in ≥75% and ≤30 min in ≥50% of patients treated with IV thrombolysis; door-to-device ≤90 min for direct arrivals and ≤60 min for transfers in ≥50% of patients treated with thrombectomy. Code ICH goals (AHA/ASA ICH 2026, 2a): from ED arrival, brain imaging ≤25 min and first antihypertensive, anticoagulant reversal and neurosurgical consultation each ≤60 min; SBP 130–140 within 30 min of starting treatment. The 2024 AHA performance measure for reversal still allows 90 min.",
     "atAGlance": [
       {
         "situation": "Door-to-needle (IV thrombolysis)",
@@ -1257,14 +1997,23 @@
         "situation": "Door-to-device, transfer",
         "action": "≤60 min in ≥50% of patients treated with thrombectomy",
         "grade": "AHA Target: Stroke Phase III goal"
+      },
+      {
+        "situation": "Code ICH, from ED arrival",
+        "action": "Brain imaging ≤25 min; first antihypertensive, anticoagulant reversal and neurosurgical consultation each ≤60 min",
+        "grade": "AHA/ASA ICH 2026 · COR 2a"
+      },
+      {
+        "situation": "Code ICH, from start of BP treatment",
+        "action": "SBP 130–140 within 30 min",
+        "grade": "AHA/ASA ICH 2026 · COR 2a"
       }
     ],
     "consider": [
-      "Do staffing, expertise and operating arrangements match the services the program promises?",
-      "Are processes and outcomes measured with clear responsibility for improvement?",
-      "Are acute and postacute teams using shared expectations for coordinated care?"
+      "To shorten door-to-puncture time, alert the neurointerventional team on EMS prenotification of a possible LVO (−21.9 min, 95% CI −42.5 to −1.3) and do CT plus CTA in every patient within 24 h of last known well (−6.6 min, −11.8 to −1.5); these are US registry associations in direct arrivals, not proof of effect.",
+      "AI software for LVO: pooled sensitivity 0.87, specificity 0.95 (11 studies), poor in the posterior circulation; a negative result does not rule out an occlusion."
     ],
-    "caution": "Certification does not establish identical capability across sites.",
+    "caution": "GOLDEN BRIDGE II was run only in China; results elsewhere may differ.",
     "sources": [
       {
         "title": "Ideal Foundational Requirements for Stroke Program Development and Growth: A Scientific Statement From the American Heart Association",
@@ -1289,8 +2038,25 @@
         "type": "Clinical policy",
         "checkedAt": "2026-12-12",
         "access": "Program goals checked against the AHA page and a peer-reviewed summary of the phase goals."
+      },
+      {
+        "title": "2024 AHA/ASA Performance and Quality Measures for Spontaneous Intracerebral Hemorrhage: A Report From the American Heart Association/American Stroke Association",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38695183/",
+        "year": 2024,
+        "type": "Performance measures",
+        "checkedAt": "2026-12-25",
+        "access": "Measures PM-1 (imaging within 25 min) and PM-3 (reversal within 90 min) checked against the archived transcription 2026-12-25; the rest not reviewed. Built on the 2022 ICH guideline, which the 2026 AHA/ASA guideline (PMID 43202381) has replaced."
       }
     ],
-    "related": []
+    "related": [
+      {
+        "label": "Code stroke activation and prehospital LVO scales",
+        "href": "#/evidence/code-stroke-activation"
+      },
+      {
+        "label": "Rural care, telestroke and transfer networks",
+        "href": "#/evidence/rural-telestroke"
+      }
+    ]
   }
 ]

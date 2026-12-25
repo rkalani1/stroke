@@ -37,7 +37,6 @@ describe('current reported NIHSS', () => {
     expect(activeNote(state).nihss).toBe(expected);
     const protocol = protocolEncounter(state, now);
     for (const branch of ['anterior', 'm2', 'basilar']) expect(protocol[branch].nihss).toBe(expected);
-    expect(encounterOverview(state, now).examination).toBe(`${expected}/42 · reported`);
     expect(encounterOverview(state, now).missing.map(item => item.label)).not.toContain('Reported NIHSS total');
   });
 

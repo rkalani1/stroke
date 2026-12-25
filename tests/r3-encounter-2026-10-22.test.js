@@ -208,7 +208,7 @@ describe('EVT screen: vessel status before baseline disability (encounter-ui#1)'
     for (const premorbidMRS of ['0', '2', '4', '5']) expect(evt({ premorbidMRS, vesselOcclusion: [] })).toBe('Document vessel imaging, age, complete NIHSS, baseline function and time.');
   });
   it('a documented absence of occlusion is stated at every baseline mRS', () => {
-    for (const premorbidMRS of ['0', '3']) expect(evt({ premorbidMRS, vesselOcclusion: ['None'] })).toContain('No occlusion explicitly documented');
+    for (const premorbidMRS of ['0', '3']) expect(evt({ premorbidMRS, vesselOcclusion: ['None'] })).toContain('Vessel imaging is recorded as showing no occlusion');
   });
   it('mRS 5 is uncovered for any vessel or window, without naming the vessel or window', () => {
     const reason = evt({ premorbidMRS: '5', vesselOcclusion: ['M1'] });

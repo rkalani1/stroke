@@ -28,12 +28,12 @@
       "severity": "critical",
       "pattern": "tnk-stroke-dose|(?:tnk|tenecteplase).{0,100}0\\.25|0\\.25\\s*mg/kg|weight\\s*\\*\\s*0\\.25",
       "claimHashes": {
-        "tnk-stroke-dose": "4fc805de83bc1dae2cc597e60e7645e96072aa4cdfdfaaa294c431dab8574b9c"
+        "tnk-stroke-dose": "2beaef44e24373ac4f03a62035263f2815db78e4547e36c0821930820e3a5489"
       },
       "sourceHashes": {
         "src/guidelines/ais-2026.json": "c722aa51d5355100fac83f5d757e42f9f318925887ba06d981e40251c084499c"
       },
-      "note": "Adopt repeated guideline-dose wording only. Exact trial populations, FDA labeled weight bands and numerical arithmetic remain distinct.",
+      "note": "Adopt repeated guideline-dose wording only. Exact trial populations, FDA labeled weight bands and numerical arithmetic remain distinct. 2026-12-25: the source label names the recommendation as the guideline numbers it (Table 20, recommendation 1; archive id ais-2026-98). Dose, population and limits are unchanged.",
       "sourceProjectionNote": "Current source hashes reflect verified verbatim recommendation pruning; see maintained-source-projections.json for baseline hashes and retained identities. No source review date was changed."
     },
     {
@@ -54,13 +54,12 @@
       "severity": "critical",
       "pattern": "prognostic-score-limits|(?:score|ASTRAL|NIHSS).{0,140}sole basis|(?:score alone|Score can).{0,100}(?:prognos|care|limit treatment|withhold)|ICH_COHORT_LIMIT|PROGNOSIS_TEACHING_NOTE",
       "claimHashes": {
-        "prognostic-score-limits": "6a5c136eab568f4824871f15cc5b6869f2c2503c1078274885d975f05854e6ce"
+        "prognostic-score-limits": "4892333321639803cefdf722d1369b50090a1ec654aee9fdbdcaaf741a6108f6"
       },
       "sourceHashes": {
-        "src/guidelines/ich-2022.json": "af7e9051bed55183b984644af5fe7e9eabbdc29a699884d026a2f29adeb0e5b8",
         "src/guidelines/ncs-neuroprognostication-ais-2026.json": "48fbcbb0fe95a48afdfe7d1d0147d160924f83bc2fdf99db9f6bad285b4df362"
       },
-      "note": "Canonical severity/prognosis safety limits retained in Encounter; historical cohort mortality output retired. Original guideline qualifiers remain source-locked.",
+      "note": "Canonical severity/prognosis safety limits retained in Encounter; historical cohort mortality output retired. Original guideline qualifiers remain source-locked. 2026-12-25: the ICH sentence and source moved from the 2022 AHA/ASA guideline to the 2026 edition that replaced it (sections 6.1 and 6.2, read as the abstract and two AHA slide sets), so the 2022 projection is no longer a source of this claim.",
       "sourceProjectionNote": "Current source hashes reflect verified verbatim recommendation pruning; see maintained-source-projections.json for baseline hashes and retained identities. No source review date was changed."
     },
     {
@@ -80,20 +79,20 @@
       "id": "prognostic-score-limits:src/Encounter.jsx:1",
       "groupId": "prognostic-score-limits",
       "file": "src/Encounter.jsx",
-      "line": 301,
-      "excerpt": "{n.diagnosisCategory === 'ich' && <><div id=\"calc-ich-volume\" className=\"tool-target\" tabIndex={-1}><h3>ICH volume \u00b7 simplified ABC/2</h3><FieldGrid>{[['a', 'A: largest diameter (cm)'], ['b', 'B: perpendicular diameter (cm)'], ['thicknessMm', 'Slice thickness (mm)'], ['numSlices', 'Number of hematoma slices']].map(([key, label]) => <NumberField key={key} label={label} value={s.volume[key]} min=\"0\" error={entryIssue(s.volume[key], ENTRY_RANGES[key])} onChange={v => group('volume', key, v)} />)}</FieldGrid><Result tone={volume ? 'value' : 'neutral'}>{volume ? `${volume.volume} mL${volume.unitWarning ? ` \u00b7 ${ABC2_UNIT_WARNING}` : ''}` : 'Enter A and B in cm, slice thickness in mm, and a positive whole number of involved slices.'}</Result><SourceLimits url=\"https://pubmed.ncbi.nlm.nih.gov/8711791/\" label=\"Kothari et al. \u00b7 ABC/2\">Simplified unweighted ABC/2: measure A and perpendicular B on the same largest cross-section. C uses the whole count of involved slices with uniform thickness. This differs from area-weighted slice counting; ABC/2 accuracy decreases with large, irregular or lobar hematomas. Confirm measurements and units. <a href=\"https://pubmed.ncbi.nlm.nih.gov/26243227/\" target=\"_blank\" rel=\"noopener noreferrer\">ABC/2 accuracy in ICH (Webb et al., Stroke 2015)</a>.</SourceLimits></div><div id=\"calc-ich-score\" tabIndex={-1} className=\"tool-target\"><h3>ICH severity score</h3><FieldGrid>{groupControl('ich', Truth, 'ivh', \"Intraventricular hemorrhage\")}{groupControl('ich', Truth, 'infratentorial', \"Infratentorial origin\")}</FieldGrid><Result tone={ich === null ? (volume?.unitWarning || ichLocationConflict ? 'caution' : 'neutral') : 'value'}>{ich === null ? (volume?.unitWarning ? 'Confirm A and B are in centimeters and slice thickness in millimeters before scoring.' : ichLocationConflict ? `ICH location is ${s.details.ichLocation.toLowerCase()} but Infratentorial origin is No; reconcile before scoring.` : 'Complete age, GCS, volume and both imaging criteria to score.') : `ICH score ${ich}/6 \u00b7 severity grade, not an individual prognosis`}</Result><SourceLimits claim=\"prognostic-score-limits\" /></div>{s.context === 'acute' && <div role=\"status\">{ichNeurosurgeryTriggers.length > 0 && <div className=\"workspace-result workspace-inline-action\" data-tone=\"caution\"><div><strong>Neurosurgery</strong><ul className=\"workspace-trigger-list\">{ichNeurosurgeryTriggers.map(([label, text]) => <li key={label}><strong>{label}:</strong> {text}</li>)}</ul></div><a href=\"#/protocols/ich/qr-ich-surgery\">Surgical triggers</a></div>}</div>}",
-      "sha256": "1e249be8dc08b9472add3085f668c3d1a3e5634df96ed28701faa644b316d7f5",
+      "line": 383,
+      "excerpt": "{n.diagnosisCategory === 'ich' && <><div id=\"calc-ich-volume\" className=\"tool-target\" tabIndex={-1}><h3>ICH volume \u00b7 simplified ABC/2</h3><FieldGrid>{[['a', 'A: largest diameter (cm)'], ['b', 'B: perpendicular diameter (cm)'], ['thicknessMm', 'Slice thickness (mm)'], ['numSlices', 'Number of hematoma slices']].map(([key, label]) => <NumberField key={key} label={label} value={s.volume[key]} min=\"0\" error={entryIssue(s.volume[key], ENTRY_RANGES[key])} onChange={v => group('volume', key, v)} />)}</FieldGrid><Result tone={volume ? 'value' : 'neutral'}>{volume ? `${volume.volume} mL${volume.unitWarning ? ` \u00b7 ${ABC2_UNIT_WARNING}` : ''}` : 'Enter A and B in cm, slice thickness in mm, and a positive whole number of involved slices.'}</Result><SourceLimits url=\"https://pubmed.ncbi.nlm.nih.gov/8711791/\" label=\"Kothari et al. \u00b7 ABC/2\">Simplified unweighted ABC/2: measure A and perpendicular B on the same largest cross-section. C uses the whole count of involved slices with uniform thickness. This differs from area-weighted slice counting; ABC/2 accuracy decreases with large, irregular or lobar hematomas. Confirm measurements and units. <a href=\"https://pubmed.ncbi.nlm.nih.gov/26243227/\" target=\"_blank\" rel=\"noopener noreferrer\">ABC/2 accuracy in ICH (Webb et al., Stroke 2015)</a>.</SourceLimits></div><div id=\"calc-ich-score\" tabIndex={-1} className=\"tool-target\"><h3>ICH severity score</h3><FieldGrid>{groupControl('ich', Truth, 'ivh', \"Intraventricular hemorrhage\")}{groupControl('ich', Truth, 'infratentorial', \"Infratentorial origin\")}</FieldGrid><Result tone={ich === null ? (volume?.unitWarning || ichLocationConflict ? 'caution' : 'neutral') : 'value'}>{ich === null ? (volume?.unitWarning ? 'Confirm A and B are in centimeters and slice thickness in millimeters before scoring.' : ichLocationConflict ? `ICH location is ${s.details.ichLocation.toLowerCase()} but Infratentorial origin is ${s.ich.infratentorial ? 'Yes' : 'No'}; reconcile before scoring.` : 'Complete age, GCS, volume and both imaging criteria to score.') : `ICH score ${ich}/6 \u00b7 severity grade, not an individual prognosis`}</Result>{s.context === 'acute' && <div role=\"status\">{ichNeurosurgeryTriggers.length > 0 && <div className=\"workspace-result workspace-inline-action\" data-tone=\"caution\"><div><strong>Neurosurgery</strong>: consultation within 60 min of ED arrival, a Code ICH time goal (AHA/ASA 2026; protocol COR 2a, C-EO)<ul className=\"workspace-trigger-list\">{ichNeurosurgeryTriggers.map(([label, text]) => <li key={label}><strong>{label}:</strong> {text}</li>)}</ul></div><a href=\"#/protocols/ich/qr-ich-surgery\">Surgical triggers</a></div>}</div>}<SourceLimits claim=\"prognostic-score-limits\" /></div>",
+      "sha256": "9534d7fa63ae1635d548a40c129df284e93306f1cad9ab376647cc17ec99619d",
       "disposition": "canonical",
       "claimIds": [
         "prognostic-score-limits"
       ],
-      "reason": "The canonical ICH prognostic-limit component and score logic are unchanged. Adjacent ABC/2 wording now identifies the implemented unweighted whole-slice method, distinct from area-weighted counting, citing the ICH-specific ABC/2 accuracy study (Webb et al., Stroke 2015, PMID 26243227; PubMed-verified 2026-11-14) in place of an ischemic-lesion study (PMC2697964). Only this reviewed occurrence is updated; no protected protocol or canonical claim changes. Reviewed 2026-11-14: the ABC/2 fields name an entry the volume cannot use, and the neurosurgery-trigger list keeps its status region mounted; the prognostic-limit component, score logic and trigger wording are unchanged. Reviewed 2026-11-14 (impl3): the unit warning shown here names the Encounter units (A and B in cm, slice thickness in mm) instead of the shared three-centimeter string the Protocols card keeps; the score prompt names the same units; the prognostic-limit component and score logic are unchanged."
+      "reason": "The canonical ICH prognostic-limit component and score logic are unchanged. Adjacent ABC/2 wording now identifies the implemented unweighted whole-slice method, distinct from area-weighted counting, citing the ICH-specific ABC/2 accuracy study (Webb et al., Stroke 2015, PMID 26243227; PubMed-verified 2026-11-14) in place of an ischemic-lesion study (PMC2697964). Only this reviewed occurrence is updated; no protected protocol or canonical claim changes. Reviewed 2026-11-14: the ABC/2 fields name an entry the volume cannot use, and the neurosurgery-trigger list keeps its status region mounted; the prognostic-limit component, score logic and trigger wording are unchanged. Reviewed 2026-11-14 (impl3): the unit warning shown here names the Encounter units (A and B in cm, slice thickness in mm) instead of the shared three-centimeter string the Protocols card keeps; the score prompt names the same units; the prognostic-limit component and score logic are unchanged. Reviewed 2026-12-25: the sentence that withholds the score for contradictory entries names the infratentorial answer (Yes or No), because a lobar or deep location with an infratentorial Yes is now withheld too, as a cerebellar or brainstem location with a No already was; the prognostic-limit component, the ABC/2 text and the score arithmetic are unchanged. 2026-12-25: the neurosurgery list now stands directly under the score, above these limits, and names the 60 min consultation goal (AHA/ASA 2026, COR 2a, C-EO); an ICH location that contradicts the infratentorial answer withholds the score. The score, its inputs and the limits component are unchanged."
     },
     {
       "id": "tnk-stroke-dose:src/Encounter.jsx:1",
       "groupId": "tnk-stroke-dose",
       "file": "src/Encounter.jsx",
-      "line": 323,
+      "line": 411,
       "excerpt": "<div id=\"calc-tnk\" className=\"tool-target\" tabIndex={-1}><h3>Dose calculation</h3><FieldGrid><Field label=\"Selected IV thrombolytic\" value={s.drug} options={[[ '', 'Not selected' ], ['TNK', 'Tenecteplase (TNK)'], ['Alteplase', 'Alteplase']]} onChange={v => update({ ...s, drug: v })} />{s.drug === 'TNK' && <Field label=\"TNK dosing\" value={s.doseAuthority} options={[[ 'guideline', '0.25 mg/kg, max 25 mg (guideline)' ], ['fda-label', 'US label weight bands']]} onChange={v => update({ ...s, doseAuthority: v })} />}</FieldGrid><div id=\"calc-alteplase\"><Result tone={dose ? 'value' : weightIssue && s.drug ? 'caution' : 'neutral'}>{!dose ? weightIssue && s.drug ? `No dose calculated: the weight entered (${weightDisplay} ${weightUnit}) is out of range.` : 'Select a drug and enter weight.' : s.drug === 'TNK' ? `TNK ${dose.calculatedDose} mg \u00b7 ${dose.volume} at labeled 5 mg/mL \u00b7 ${dose.authorityLabel}` : `Alteplase ${dose.totalDose} mg total \u00b7 ${dose.bolus} mg bolus over 1 min \u00b7 ${dose.infusion} mg remaining over 60 min`}</Result></div>{dose && <Help>{dose.roundingNote}</Help>}<SourceLimits claim={s.drug === 'Alteplase' ? 'alteplase-stroke-dose' : 'tnk-stroke-dose'} />{s.drug === 'TNK' && <SourceLimits title=\"Source / limits \u00b7 US label\" url=\"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e647640d-c395-4b4b-a0be-1162f9c21d84\" label=\"US TNKase AIS label\">The weight-band dose and labeled time window differ from guideline arithmetic and scope. A dose result does not establish eligibility or administration.</SourceLimits>}</div>",
       "sha256": "2dfb734053e04c2d27c018fb2748bc1638872452f6b59fe2a21a0187025219dd",
       "disposition": "canonical",
@@ -106,20 +105,20 @@
       "id": "tnk-stroke-dose:src/workspace-state.js:1",
       "groupId": "tnk-stroke-dose",
       "file": "src/workspace-state.js",
-      "line": 307,
-      "excerpt": "const calculatedText = administration ? ` (${calculated ? `calculated ${state.drug === 'TNK' ? `${calculated.calculatedDose} mg by ${state.doseAuthority === 'fda-label' ? 'US label weight band' : '0.25 mg/kg'}` : `${calculated.totalDose} mg total: ${calculated.bolus} mg bolus, ${calculated.infusion} mg infusion`} for ${Math.round(calculated.weightKg * 10) / 10} kg` : `calculated dose unavailable: weight ${hasValue(n.weight) ? 'invalid' : 'not documented'}`}; ${administeredText})` : '';",
-      "sha256": "24c6e152e95aedd0332aaf634e066e7e52d5440f472a1b5354e3bfc3877f1a21",
+      "line": 458,
+      "excerpt": "const calculatedText = administration ? ` (${calculated ? `calculated ${state.drug === 'TNK' ? `${calculated.calculatedDose} mg by ${state.doseAuthority === 'fda-label' ? 'US label weight band' : `0.25 mg/kg${calculated.weightKg * 0.25 > 25 ? ' (maximum 25 mg)' : ''}`}` : `${calculated.totalDose} mg total by 0.9 mg/kg${calculated.capped ? ' (maximum 90 mg)' : ''}: ${calculated.bolus} mg bolus, ${calculated.infusion} mg infusion`} for ${Math.round(calculated.weightKg * 10) / 10} kg` : `calculated dose unavailable: weight ${hasValue(n.weight) ? 'invalid' : 'not documented'}`}; ${administeredText})` : '';",
+      "sha256": "bd888742cbd6bfffca00681a0ba67b421572d676be6d4c016e32b7a8272725a0",
       "disposition": "canonical",
       "claimIds": [
         "tnk-stroke-dose"
       ],
-      "reason": "Documentation label naming which canonical TNK dose method (0.25 mg/kg guideline arithmetic or US label weight band) produced the calculated dose shown beside a recorded administration; the value comes from calculateTNKDoseReviewed and the line states that the administered dose is not recorded."
+      "reason": "Documentation label naming which canonical TNK dose method (0.25 mg/kg guideline arithmetic or US label weight band) produced the calculated dose shown beside a recorded administration; the value comes from calculateTNKDoseReviewed and the line states that the administered dose is not recorded. 2026-12-25: the line names the maximum when it applies (above 100 kg) and the alteplase rule, checked against the archived AHA/ASA 2026 AIS transcription (ais-2026-98: \"tenecteplase 0.25 mg/kg (max 25 mg) or alteplase 0.9 mg/kg (max 90 mg)\"); the dose arithmetic is unchanged."
     },
     {
       "id": "alteplase-stroke-dose:src/Encounter.jsx:1",
       "groupId": "alteplase-stroke-dose",
       "file": "src/Encounter.jsx",
-      "line": 323,
+      "line": 411,
       "excerpt": "<div id=\"calc-tnk\" className=\"tool-target\" tabIndex={-1}><h3>Dose calculation</h3><FieldGrid><Field label=\"Selected IV thrombolytic\" value={s.drug} options={[[ '', 'Not selected' ], ['TNK', 'Tenecteplase (TNK)'], ['Alteplase', 'Alteplase']]} onChange={v => update({ ...s, drug: v })} />{s.drug === 'TNK' && <Field label=\"TNK dosing\" value={s.doseAuthority} options={[[ 'guideline', '0.25 mg/kg, max 25 mg (guideline)' ], ['fda-label', 'US label weight bands']]} onChange={v => update({ ...s, doseAuthority: v })} />}</FieldGrid><div id=\"calc-alteplase\"><Result tone={dose ? 'value' : weightIssue && s.drug ? 'caution' : 'neutral'}>{!dose ? weightIssue && s.drug ? `No dose calculated: the weight entered (${weightDisplay} ${weightUnit}) is out of range.` : 'Select a drug and enter weight.' : s.drug === 'TNK' ? `TNK ${dose.calculatedDose} mg \u00b7 ${dose.volume} at labeled 5 mg/mL \u00b7 ${dose.authorityLabel}` : `Alteplase ${dose.totalDose} mg total \u00b7 ${dose.bolus} mg bolus over 1 min \u00b7 ${dose.infusion} mg remaining over 60 min`}</Result></div>{dose && <Help>{dose.roundingNote}</Help>}<SourceLimits claim={s.drug === 'Alteplase' ? 'alteplase-stroke-dose' : 'tnk-stroke-dose'} />{s.drug === 'TNK' && <SourceLimits title=\"Source / limits \u00b7 US label\" url=\"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e647640d-c395-4b4b-a0be-1162f9c21d84\" label=\"US TNKase AIS label\">The weight-band dose and labeled time window differ from guideline arithmetic and scope. A dose result does not establish eligibility or administration.</SourceLimits>}</div>",
       "sha256": "2dfb734053e04c2d27c018fb2748bc1638872452f6b59fe2a21a0187025219dd",
       "disposition": "canonical",
@@ -129,10 +128,23 @@
       "reason": "Retained Encounter Source / limits component resolves the unchanged canonical claim. Dose arithmetic and explicit source authority remain separate from treatment eligibility and administration. Reviewed JSX closing-expression repair; dose formula, labels and source limits unchanged. Reviewed 2026-11-14: with an agent selected, the no-dose message names an out-of-range weight; dose formula, labels and source limits unchanged."
     },
     {
+      "id": "alteplase-stroke-dose:src/workspace-state.js:1",
+      "groupId": "alteplase-stroke-dose",
+      "file": "src/workspace-state.js",
+      "line": 458,
+      "excerpt": "const calculatedText = administration ? ` (${calculated ? `calculated ${state.drug === 'TNK' ? `${calculated.calculatedDose} mg by ${state.doseAuthority === 'fda-label' ? 'US label weight band' : `0.25 mg/kg${calculated.weightKg * 0.25 > 25 ? ' (maximum 25 mg)' : ''}`}` : `${calculated.totalDose} mg total by 0.9 mg/kg${calculated.capped ? ' (maximum 90 mg)' : ''}: ${calculated.bolus} mg bolus, ${calculated.infusion} mg infusion`} for ${Math.round(calculated.weightKg * 10) / 10} kg` : `calculated dose unavailable: weight ${hasValue(n.weight) ? 'invalid' : 'not documented'}`}; ${administeredText})` : '';",
+      "sha256": "bd888742cbd6bfffca00681a0ba67b421572d676be6d4c016e32b7a8272725a0",
+      "disposition": "canonical",
+      "claimIds": [
+        "alteplase-stroke-dose"
+      ],
+      "reason": "2026-12-25: the note line that gives the calculated dose beside a recorded administration now names the alteplase rule, with the maximum when it applies (above 100 kg), checked against the archived AHA/ASA 2026 AIS transcription (ais-2026-98: \"tenecteplase 0.25 mg/kg (max 25 mg) or alteplase 0.9 mg/kg (max 90 mg)\"); the value comes from calculateAlteplaseDoseReviewed, whose arithmetic is unchanged."
+    },
+    {
       "id": "alteplase-stroke-dose:src/calculators.js:1",
       "groupId": "alteplase-stroke-dose",
       "file": "src/calculators.js",
-      "line": 110,
+      "line": 104,
       "excerpt": "const totalDose = Math.min(+(weight * 0.9).toFixed(1), 90);",
       "sha256": "a27a16216ff80fa53f27b3535c56130cb246c2896cb6630fab45451de5426b1d",
       "disposition": "excluded",
@@ -142,7 +154,7 @@
       "id": "alteplase-stroke-dose:src/calculators.js:2",
       "groupId": "alteplase-stroke-dose",
       "file": "src/calculators.js",
-      "line": 113,
+      "line": 107,
       "excerpt": "return { totalDose, bolus, infusion, weightKg: weight, capped: weight * 0.9 > 90 };",
       "sha256": "5531fc36407c3bb0f8d2ee21ea588f0acaf858e41af0fb99a2266ab34117f1a3",
       "disposition": "excluded",
@@ -152,7 +164,7 @@
       "id": "alteplase-stroke-dose:src/calculators.js:3",
       "groupId": "alteplase-stroke-dose",
       "file": "src/calculators.js",
-      "line": 111,
+      "line": 115,
       "excerpt": "const totalTenths = Math.round(Math.min(Number((weight * 0.9).toPrecision(12)), 90) * 10);",
       "sha256": "4298f14b22941173f8f454b415c61c94a3d9051d0a80244deae225580847978e",
       "disposition": "excluded",
@@ -171,7 +183,7 @@
       "id": "alteplase-stroke-dose:src/calculators.js:4",
       "groupId": "alteplase-stroke-dose",
       "file": "src/calculators.js",
-      "line": 122,
+      "line": 120,
       "excerpt": "return { totalDose, bolus, infusion, weightKg: weight, capped: weight * 0.9 > 90,",
       "sha256": "a6235f4c4830b898e15484edaef5ed19ce7d7e782cac5b7cb8b586681bd85e65",
       "disposition": "excluded",
@@ -190,7 +202,7 @@
       "id": "tnk-stroke-dose:src/calculators.js:1",
       "groupId": "tnk-stroke-dose",
       "file": "src/calculators.js",
-      "line": 168,
+      "line": 179,
       "excerpt": ": round2(Math.min(weight * 0.25, 25));",
       "sha256": "e5b5fe52c900bc322596b23ff6e5ddec339c02ce9d51a749b1e81caf010348a3",
       "disposition": "excluded",
@@ -205,7 +217,7 @@
       "id": "tnk-stroke-dose:src/calculators.js:2",
       "groupId": "tnk-stroke-dose",
       "file": "src/calculators.js",
-      "line": 173,
+      "line": 184,
       "excerpt": "? ` Label band delivers ${deliveredMgPerKg.toFixed(3)} mg/kg (guideline arithmetic 0.25 mg/kg).${deliveredMgPerKg > 0.3 ? ' WARNING: above 0.30 mg/kg; confirm the weight and consider guideline weight-based dosing.' : ''} US TNKase AIS labeling covers treatment within 3 hours of symptom onset; guideline use extends to 4.5 hours.`",
       "sha256": "20e9d37c01dd1a8bd9a9562aadd22272336597bb955f74537c0dc6f058f2d38e",
       "disposition": "excluded",
@@ -220,7 +232,7 @@
       "id": "tnk-stroke-dose:src/calculators.js:3",
       "groupId": "tnk-stroke-dose",
       "file": "src/calculators.js",
-      "line": 176,
+      "line": 187,
       "excerpt": "weightKg: weight, calculatedDose: String(dose), volume: `${round2(dose / 5)} mL`, isMaxDose: authority === 'fda-label' ? dose === 25 : weight * 0.25 >= 25, deliveredMgPerKg,",
       "sha256": "135fc096477fe35a1b4804470c6495f2127a33ecd5b0cef52c746e6b3a8acd61",
       "disposition": "excluded",
@@ -241,7 +253,7 @@
       "id": "tnk-stroke-dose:src/calculators.js:4",
       "groupId": "tnk-stroke-dose",
       "file": "src/calculators.js",
-      "line": 177,
+      "line": 188,
       "excerpt": "authority, authorityLabel: authority === 'fda-label' ? 'US TNKase AIS prescribing information: weight bands' : 'AHA/ASA 2026 AIS guideline: 0.25 mg/kg, maximum 25 mg',",
       "sha256": "65bc71958e803ce5b625936417948ed42b4c2a6fd5b9a7d734c3a1fbd51cde66",
       "reason": "2026-10-03 clinical audit: display rounding (TNK dose/volume to 0.01; alteplase total/bolus to 0.1 mg with infusion = rounded total - rounded bolus) and US-label delivered mg/kg disclosure; arithmetic re-verified against independent expected-value tests (tests/workspace-doses.test.js, tests/quick-reference.test.jsx)."
@@ -256,7 +268,7 @@
       "id": "tnk-stroke-dose:src/calculators.js:5",
       "groupId": "tnk-stroke-dose",
       "file": "src/calculators.js",
-      "line": 180,
+      "line": 191,
       "excerpt": "doseTable: authority === 'fda-label' ? labeledBands : [{ minWeight: 0, maxWeight: null, dose: '0.25 mg/kg, maximum 25 mg', vial: 'Dose \u00f7 5 mg/mL' }]",
       "sha256": "9b5533d5c0ae07d9d7ec25e48deec7255fd9d17af967fe5f7b11ce78c5616af8",
       "reason": "2026-10-03 clinical audit: display rounding (TNK dose/volume to 0.01; alteplase total/bolus to 0.1 mg with infusion = rounded total - rounded bolus) and US-label delivered mg/kg disclosure; arithmetic re-verified against independent expected-value tests (tests/workspace-doses.test.js, tests/quick-reference.test.jsx)."
@@ -265,7 +277,7 @@
       "id": "dapt-duration-population:src/calculators-extended.js:1",
       "groupId": "dapt-duration-population",
       "file": "src/calculators-extended.js",
-      "line": 138,
+      "line": 192,
       "excerpt": "regimen: 'clopidogrel+ASA', duration: '21 days',",
       "sha256": "fb7586ba6b7c7b25a657b105610efd24efda92af124fdd919c3603be4746a57c",
       "disposition": "requires-manual-verification",
@@ -285,7 +297,7 @@
       "id": "dapt-duration-population:src/calculators-extended.js:2",
       "groupId": "dapt-duration-population",
       "file": "src/calculators-extended.js",
-      "line": 139,
+      "line": 193,
       "excerpt": "dosing: 'Clopidogrel 300 mg load then 75 mg daily; aspirin 100\u2013300 mg on day 1 then 100 mg daily for 21 days (INSPIRES trial regimen)',",
       "sha256": "fda5fdb52441344ce950c86ff047be651c7c419e0f60f55a11dc0bb181966bb1",
       "disposition": "requires-manual-verification",
@@ -305,7 +317,7 @@
       "id": "dapt-duration-population:src/calculators-extended.js:3",
       "groupId": "dapt-duration-population",
       "file": "src/calculators-extended.js",
-      "line": 153,
+      "line": 209,
       "excerpt": "? 'Ticagrelor 180 mg load, then 90 mg BID through day 90 + ASA 75-100 mg daily for the first 21 days only (CHANCE-2: ASA 75-300 mg on day 1, then 75 mg daily on days 2-21)'",
       "sha256": "22d1c1a665205a21ca6e22df9639e0603580dbb41418da8df390e9c6b437d137",
       "disposition": "requires-manual-verification",
@@ -331,16 +343,16 @@
       "id": "dapt-duration-population:src/calculators-extended.js:4",
       "groupId": "dapt-duration-population",
       "file": "src/calculators-extended.js",
-      "line": 214,
-      "excerpt": "class: useTicagrelor ? 'Class 2b/B-R, 2026 AHA/ASA AIS \u00a74.8; CHANCE-2 postdates the 2021 secondary-prevention guideline' : 'COR 1, LOE A (AHA/ASA 2026 AIS): DAPT with loading dose within 24 h for 21 days, then single antiplatelet therapy'",
-      "sha256": "fbb8331e4d19a1fe7905f3b9565a3b8507c42670f6cfc0268ccd44b38f142a3c",
-      "reason": "2026-10-03 clinical audit: AHA/ASA 2026 guideline-tier fallback (ais-2026-147/148/149/150 grades verified in the archived recommendation records) before trial-population mismatch; trial loading doses added. 2026-12-12: section citation corrected to AHA/ASA 2026 AIS \u00a74.8 (Antiplatelet Treatment), checked against the guideline text; wording otherwise unchanged."
+      "line": 215,
+      "excerpt": "class: useTicagrelor ? 'COR 2b, LOE B-R (AHA/ASA 2026 AIS): aspirin for 21 days, then ticagrelor alone' : 'COR 1, LOE A (AHA/ASA 2026 AIS): DAPT with loading dose within 24 h for 21 days, then single antiplatelet therapy'",
+      "sha256": "317ecc5da60ddabe87ca4106e7d28e646f4b2e66a72e96524725e0a05e46d73a",
+      "reason": "2026-10-03 clinical audit: AHA/ASA 2026 guideline-tier fallback (ais-2026-147/148/149/150 grades verified in the archived recommendation records) before trial-population mismatch; trial loading doses added. 2026-12-12: section citation corrected to AHA/ASA 2026 AIS \u00a74.8 (Antiplatelet Treatment), checked against the guideline text; wording otherwise unchanged. 2026-12-25: the CHANCE-2 wording now gives its grade and what follows the 21 days, checked against the archived AHA/ASA 2026 AIS transcription (Table 29, recommendation 15: ticagrelor plus aspirin for 21 days, then ticagrelor monotherapy; COR 2b, LOE B-R), because the Encounter DAPT screen now shows this text. The clopidogrel wording is unchanged."
     },
     {
       "id": "tnk-stroke-dose:src/evidence/recommendations.js:1",
       "groupId": "tnk-stroke-dose",
       "file": "src/evidence/recommendations.js",
-      "line": 114,
+      "line": 115,
       "excerpt": "text: 'IV thrombolysis can be beneficial (1) in unknown-onset stroke (e.g., wake-up) when treatment can start within 4.5 h of symptom recognition and MRI shows DWI-FLAIR mismatch (DWI lesion smaller than one-third of the MCA territory without marked FLAIR change), and (2) in patients ineligible for EVT who have salvageable penumbra on automated perfusion imaging 4.5-9 h from LKW or within 9 h of the midpoint of sleep for wake-up stroke. The pivotal trials (WAKE-UP, EXTEND) used alteplase; ESO 2023 expert consensus considers tenecteplase 0.25 mg/kg a reasonable alternative for wake-up/unknown-onset stroke selected with advanced imaging.',",
       "sha256": "0c55a6d64111f24c53e34010765075aff55f51015354116cbfac28fb56ef3437",
       "disposition": "requires-manual-verification",
@@ -350,7 +362,7 @@
       "id": "tnk-stroke-dose:src/evidence/recommendations.js:2",
       "groupId": "tnk-stroke-dose",
       "file": "src/evidence/recommendations.js",
-      "line": 135,
+      "line": 136,
       "excerpt": "text: `Tenecteplase (${getClinicalClaim('tnk-stroke-dose').dose}) is recommended as an alternative to alteplase (${getClinicalClaim('alteplase-stroke-dose').dose}) for IV thrombolysis in eligible AIS within 4.5 h \u2014 either agent is first-line, and TNK is particularly practical when EVT is anticipated.`,",
       "sha256": "49c7bf41beea1cbe009921f12b5a6f0dbae6628ea6e848c61b5abe11bc880b0e",
       "disposition": "canonical",
@@ -363,7 +375,7 @@
       "id": "alteplase-stroke-dose:src/evidence/recommendations.js:1",
       "groupId": "alteplase-stroke-dose",
       "file": "src/evidence/recommendations.js",
-      "line": 135,
+      "line": 136,
       "excerpt": "text: `Tenecteplase (${getClinicalClaim('tnk-stroke-dose').dose}) is recommended as an alternative to alteplase (${getClinicalClaim('alteplase-stroke-dose').dose}) for IV thrombolysis in eligible AIS within 4.5 h \u2014 either agent is first-line, and TNK is particularly practical when EVT is anticipated.`,",
       "sha256": "49c7bf41beea1cbe009921f12b5a6f0dbae6628ea6e848c61b5abe11bc880b0e",
       "disposition": "canonical",
@@ -376,7 +388,7 @@
       "id": "tnk-stroke-dose:src/evidence/recommendations.js:3",
       "groupId": "tnk-stroke-dose",
       "file": "src/evidence/recommendations.js",
-      "line": 141,
+      "line": 142,
       "excerpt": "'Use TNK 0.25 mg/kg only: 0.40 mg/kg did not improve reperfusion over 0.25 mg/kg in EXTEND-IA TNK part 2, and NOR-TEST 2 part A (0.40 mg/kg vs alteplase) was stopped early for safety with worse functional outcome and higher mortality.',",
       "sha256": "c9af8ec679dddd7457ccc52b06407e9c80a2a775ee9f5cdf00e31b62e35e4f8c",
       "disposition": "requires-manual-verification",
@@ -386,7 +398,7 @@
       "id": "dapt-duration-population:src/evidence/recommendations.js:1",
       "groupId": "dapt-duration-population",
       "file": "src/evidence/recommendations.js",
-      "line": 169,
+      "line": 170,
       "excerpt": "text: 'In patients with recent minor noncardioembolic ischemic stroke (NIHSS \u22643) or high-risk TIA (ABCD\u00b2 \u22654), DAPT with aspirin plus clopidogrel should be initiated early (ideally within 12-24 h of symptom onset and at least within 7 days) and continued for 21-90 days, followed by single antiplatelet therapy, to reduce recurrent ischemic stroke.',",
       "sha256": "ada01bc7818696c147da0b7421df4f806025292f99b6e8a7d881aecc8da3c4bc",
       "disposition": "requires-manual-verification",
@@ -396,7 +408,7 @@
       "id": "dapt-duration-population:src/evidence/recommendations.js:2",
       "groupId": "dapt-duration-population",
       "file": "src/evidence/recommendations.js",
-      "line": 175,
+      "line": 176,
       "excerpt": "'Duration is indication-specific. The 2021 AHA/ASA Class I recommendation allows aspirin+clopidogrel for 21 to 90 days, followed by single antiplatelet therapy; the 2026 AHA/ASA AIS Class I recommendation (no IVT, started within 24 h) specifies 21 days (ais-2026-147). A 21-day course (as in CHANCE) is favored for most patients: in pooled CHANCE/POINT data the benefit was confined to the first 21 days, while POINT\\'s 90-day course carried more major hemorrhage than aspirin alone (0.9% vs 0.4%). Continuous DAPT beyond 90 days carries excess hemorrhage risk (Class III: Harm; secondary-prevention-2021-149).',",
       "sha256": "5d30c50a4218790023ed95a0a89fa58fef75a9a89ead5e81dd1b1e0ed2a792b4",
       "disposition": "requires-manual-verification",
@@ -406,7 +418,7 @@
       "id": "dapt-duration-population:src/evidence/recommendations.js:3",
       "groupId": "dapt-duration-population",
       "file": "src/evidence/recommendations.js",
-      "line": 177,
+      "line": 178,
       "excerpt": "'A separate indication permits longer DAPT: severe intracranial stenosis 70-99% within 30 days of the event allows aspirin+clopidogrel up to 90 days. Beyond 90 days, or triple antiplatelet therapy, carries excess hemorrhage risk (AHA/ASA 2021).',",
       "sha256": "26b8880d8d50ca353c746a17259655963da501d133115e6f966b07ebadd4f990",
       "disposition": "requires-manual-verification",
@@ -416,7 +428,7 @@
       "id": "dapt-duration-population:src/evidence/recommendations.js:4",
       "groupId": "dapt-duration-population",
       "file": "src/evidence/recommendations.js",
-      "line": 178,
+      "line": 179,
       "excerpt": "'INSPIRES (NEJM 2023) extended the window to 72 h only for mild stroke (NIHSS \u22645) or high-risk TIA of presumed atherosclerotic cause, not treated with thrombolysis or thrombectomy (clopidogrel through day 90, aspirin for the first 21 days); moderate-to-severe bleeding increased (0.9% vs 0.4%). The 2026 AHA/ASA AIS guideline rates 21-day DAPT in this atherosclerotic group as reasonable (Class IIa; ais-2026-149).',",
       "sha256": "6a37c79cf72dc0394ee88a062cd1ad08ddc7fe58925a30a42cec7edc1b1e6c00",
       "disposition": "requires-manual-verification",
@@ -426,7 +438,7 @@
       "id": "dapt-duration-population:src/evidence/recommendations.js:5",
       "groupId": "dapt-duration-population",
       "file": "src/evidence/recommendations.js",
-      "line": 179,
+      "line": 180,
       "excerpt": "'For known CYP2C19 loss-of-function carriers (NIHSS \u22643 or ABCD\u00b2 \u22654, within 24 h, no IVT), ticagrelor plus aspirin for 21 days, then ticagrelor alone to day 90, may be reasonable over clopidogrel-based DAPT (2026 AHA/ASA AIS, Class IIb, per ais-2026-150; not addressed in the 2021 guideline). CHANCE-2 (98% Han Chinese population): 90-day stroke 6.0% vs 7.6% (HR 0.77), with more total bleeding (5.3% vs 2.5%).'",
       "sha256": "cfd31faa3213a3c7165cc11a1c8d74d035362be729a503dd84660c2f4163f0f4",
       "disposition": "requires-manual-verification",

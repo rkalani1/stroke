@@ -1,10 +1,8 @@
 /**
- * v7.0 — Tailwind config extended with v7 tokens.
- *
- * Strict additive: every existing utility (slate/blue/red/amber, plus the
- * v6 semantic tokens ink/mute/line/critical/confirm/caution/reference) keeps
- * working. New v7 tokens (slate-0..950 ramps, cobalt-*, link-*, crit/warn/ok/info
- * 5-step ramps, link-*) are added under theme.extend.
+ * Tailwind's default theme plus the site's tokens: the slate, cobalt, link and
+ * crit/warn/ok/info ramps and the semantic names (ink, mute, line, critical, …).
+ * A ramp lists only the steps in use, the same ones tokens.css declares;
+ * `npm run lint:tokens` rejects a class or var() that names a missing one.
  *
  * Every colour reads an RGB-triplet CSS variable from src/design/tokens.css
  * (ramps: --slate-500; semantic layer: --c-ink, --c-surface, …), so opacity
@@ -19,12 +17,11 @@ module.exports = {
   // the ~3.3k dark: utilities by one class of specificity.
   darkMode: ['variant', '&:is([data-theme="dark"] *)'],
 
-  // Every file that renders class names (D3-03). The explicit list this
-  // replaces missed src/design/{hero-readout,time-window-ring,drug-chip,
-  // device-frame}.jsx. Non-JSX sources are limited to the two folders that
-  // hold components/hooks: a broad ./src/**/*.js would also scan the prose
-  // in src/evidence, src/guidelines and the clinical-content modules and
-  // generate utilities from ordinary words ("grow", "shrink", "block").
+  // Every file that renders class names (D3-03). Non-JSX sources are limited
+  // to the two folders that hold components/hooks: a broad ./src/**/*.js
+  // would also scan the prose in src/evidence, src/guidelines and the
+  // clinical-content modules and generate utilities from ordinary words
+  // ("grow", "shrink", "block").
   content: [
     './index.html',
     './src/**/*.jsx',
@@ -71,19 +68,11 @@ module.exports = {
           900: 'rgb(var(--cobalt-900) / <alpha-value>)',
           950: 'rgb(var(--cobalt-950) / <alpha-value>)',
         },
-        link: {
-          50:  'rgb(var(--link-50)  / <alpha-value>)',
-          100: 'rgb(var(--link-100) / <alpha-value>)',
-          200: 'rgb(var(--link-200) / <alpha-value>)',
-          400: 'rgb(var(--link-400) / <alpha-value>)',
-          600: 'rgb(var(--link-600) / <alpha-value>)',
-          700: 'rgb(var(--link-700) / <alpha-value>)',
-          900: 'rgb(var(--link-900) / <alpha-value>)'
-        },
-        crit: rampVar('crit', [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]),
-        warn: rampVar('warn', [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]),
-        ok:   rampVar('ok',   [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]),
-        info: rampVar('info', [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]),
+        link: rampVar('link', [400, 600, 700]),
+        crit: rampVar('crit', [50, 100, 200, 300, 400, 600, 700, 800, 900, 950]),
+        warn: rampVar('warn', [50, 100, 200, 300, 400, 500, 700, 800, 900, 950]),
+        ok:   rampVar('ok',   [50, 100, 200, 300, 400, 600, 700, 800, 900, 950]),
+        info: rampVar('info', [50, 200, 800, 950]),
 
         /* ─── v6 semantic aliases ───
            Each reads a --c-* RGB triplet (src/design/tokens.css) so opacity
@@ -109,15 +98,12 @@ module.exports = {
         'confirm-soft':   semanticVar('confirm-soft'),
         caution:          semanticVar('caution'),
         'caution-soft':   semanticVar('caution-soft'),
-        reference:        semanticVar('reference'),
-        'reference-soft': semanticVar('reference-soft'),
         accent:           semanticVar('accent'),
         'accent-2':       semanticVar('accent-2'),
         'accent-soft':    semanticVar('accent-soft'),
         'accent-ink':     semanticVar('accent-ink'),
         surface:          semanticVar('surface'),
-        'surface-2':      semanticVar('sunken'),
-        'surface-3':      semanticVar('canvas-2')
+        'surface-2':      semanticVar('sunken')
       },
 
       /* Display face = Bricolage Grotesque, for h1/h2 page titles and the

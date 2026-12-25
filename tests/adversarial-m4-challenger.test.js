@@ -3,7 +3,7 @@
 // Comprehensive Empirical Challenger Test Suite for Milestone 4 (Production Build & Deployment)
 //
 // Verifies:
-// 1. Build Reproducibility & Compression Efficiency (brotli < gzip < uncompressed)
+// 1. Build Output Completeness
 // 2. Offline Service Worker Caching Integrity & PWA Manifest Validity
 // 3. Git Tracking Status, Branch Cleanliness, and Commit Alignment
 // 4. Institutional Leak Guard Robustness against Production Assets and Synthetic Attacks
@@ -15,23 +15,14 @@ import { spawnSync, execSync } from 'node:child_process';
 
 const REPO_ROOT = path.resolve(__dirname, '..');
 const LEAK_GUARD_SCRIPT = path.join(REPO_ROOT, 'scripts', 'check-no-institutional-leak.mjs');
-const COMPRESS_SCRIPT = path.join(REPO_ROOT, 'scripts', 'compress-assets.mjs');
 const MANIFEST_PATH = path.join(REPO_ROOT, 'manifest.json');
 const SW_PATH = path.join(REPO_ROOT, 'service-worker.js');
 const deploymentStateIt = process.env.STROKE_VERIFY_DEPLOYMENT_STATE === '1' ? it : it.skip;
 
 describe('Empirical Adversarial Verification: Milestone 4 (Production Build & Deployment)', () => {
 
-  describe('1. Production Build Reproducibility & Compression Efficiency', () => {
-    
-    it('executes production build pipeline (build:prod) cleanly', () => {
-      const res = spawnSync('npm', ['run', 'build:prod'], {
-        cwd: REPO_ROOT,
-        encoding: 'utf8',
-        shell: true,
-      });
-      expect(res.status, `npm run build:prod failed: ${res.stderr || res.stdout}`).toBe(0);
-    });
+  // These tests only read the committed build. CI rebuilds it and compares (scripts/check-committed-bundle.mjs).
+  describe('1. Production Build Output', () => {
 
     it('verifies that all critical build targets exist in project root', () => {
       const targets = [
@@ -49,40 +40,6 @@ describe('Empirical Adversarial Verification: Milestone 4 (Production Build & De
         expect(stats.size, `Empty asset: ${target}`).toBeGreaterThan(0);
       }
     });
-
-    it('empirically verifies compression hierarchy: brotli < gzip < raw for all compressed targets', () => {
-      const targets = [
-        'app.js',
-        'tailwind.css',
-        'index.html',
-        'manifest.json',
-        'service-worker.js'
-      ];
-
-      for (const target of targets) {
-        const rawPath = path.join(REPO_ROOT, target);
-        const gzPath = path.join(REPO_ROOT, `${target}.gz`);
-        const brPath = path.join(REPO_ROOT, `${target}.br`);
-
-        expect(fs.existsSync(rawPath), `Raw file missing: ${target}`).toBe(true);
-        expect(fs.existsSync(gzPath), `Gzip file missing: ${target}.gz`).toBe(true);
-        expect(fs.existsSync(brPath), `Brotli file missing: ${target}.br`).toBe(true);
-
-        const rawSize = fs.statSync(rawPath).size;
-        const gzSize = fs.statSync(gzPath).size;
-        const brSize = fs.statSync(brPath).size;
-
-        expect(gzSize, `Gzip size (${gzSize}) should be smaller than raw size (${rawSize}) for ${target}`).toBeLessThan(rawSize);
-        expect(brSize, `Brotli size (${brSize}) should be smaller than gzip size (${gzSize}) for ${target}`).toBeLessThan(gzSize);
-        expect(brSize, `Brotli size (${brSize}) should be smaller than raw size (${rawSize}) for ${target}`).toBeLessThan(rawSize);
-
-        // Verify compression ratios
-        const brRatio = brSize / rawSize;
-        const gzRatio = gzSize / rawSize;
-        expect(brRatio).toBeLessThan(gzRatio);
-      }
-    });
-
 
     it('verifies agent assets idempotency and synchronization', () => {
       const res = spawnSync('node', ['./scripts/generate-agent-assets.mjs', '--check'], {

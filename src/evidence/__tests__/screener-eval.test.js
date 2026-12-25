@@ -268,8 +268,8 @@ describe('screening summary generation', () => {
     state.anteriorCirculation = true;
     const res = evaluateAll(state);
     const text = res.briefingNote;
-    // Every profile was rechecked on 2026-12-10 and CLARITY's registry record now reads RECRUITING, so no exception is named.
-    expect(text).toMatch(/^TRIAL SCREEN — first pass \(registry checked 2026-12-10\)\nStatuses are overall registry statuses at that check, except where marked "locally" \(dated local study-team check\); local site activation is otherwise not confirmed\./);
+    // Every profile was rechecked on 2026-12-25 and CLARITY's registry record reads RECRUITING, so no exception is named.
+    expect(text).toMatch(/^TRIAL SCREEN — first pass \(registry checked 2026-12-25\)\nStatuses are overall registry statuses at that check, except where marked "locally" \(dated local study-team check\); local site activation is otherwise not confirmed\./);
     expect(text).toContain('- CLARITY (NCT07174414) · Recruiting (registry)');
     expect(text).not.toContain('registry not yet updated');
     expect(text).toContain('Inputs: Ischemic stroke · LKW 12.0 h · age 65 · NIHSS 8 · pre-mRS 0 · ASPECTS 8');

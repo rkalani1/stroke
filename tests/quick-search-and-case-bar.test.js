@@ -7,7 +7,7 @@ import { parseWorkspaceRoute } from '../src/workspace-routing.js';
 
 const reference = {
   topics: [{ id: 'af-timing', title: 'AF anticoagulation timing after stroke', category: 'Secondary prevention', keywords: ['ELAN', 'DOAC'], summary: 'Early DOAC start.' }],
-  studies: [{ id: 'elan', title: 'ELAN — early vs later DOAC', year: 2023, keywords: ['AF'], question: 'Timing', population: 'AF', result: 'Noninferior' }],
+  studies: [{ id: 'elan', title: 'ELAN — early vs later DOAC', year: 2023, keywords: ['AF'], question: 'Timing', population: 'AF', result: 'Noninferior', later: 'Pooled with CATALYST.' }],
   calculators: [{ id: 'abcd2', name: 'ABCD²', category: 'TIA' }]
 };
 
@@ -20,10 +20,12 @@ describe('global quick search', () => {
     expect(searchIndex(offline, 'tPA')[0].href).toMatch(/qr-dose|encounter\/tnk/);
     expect(searchIndex(offline, 'labetalol').map(r => r.href)).toContain('#/protocols/ischemic/qr-bp');
   });
-  it('ranks exact names first and requires every term', () => {
+  it('ranks exact names first, and marks results that lack a term', () => {
     expect(searchIndex(index, 'ELAN')[0].id).toBe('study:elan');
     expect(searchIndex(index, 'abcd2')[0].id).toBe('calc:abcd2');
-    expect(searchIndex(index, 'elan zzzz')).toEqual([]);
+    expect(searchIndex(index, 'catalyst').map(record => record.id)).toEqual(['study:elan']);
+    expect(searchIndex(index, 'elan zzzz').map(record => [record.id, record.closest])).toEqual([['study:elan', 'elan'], ['topic:af-timing', 'elan']]);
+    expect(searchIndex(index, 'zzzz')).toEqual([]);
     expect(searchIndex(index, '')).toEqual([]);
   });
   it('leads with the best match, then keeps the stable group order', () => {

@@ -67,7 +67,7 @@ else {
 if (problems.length) {
   console.error('COMMITTED BUNDLE CHECK FAILED: the committed artifact (served by GitHub Pages) is not the build of the committed source.');
   for (const problem of problems) console.error(`- ${problem}`);
-  console.error('Run `npm run build:prod` and commit app.js, app-assets.json, chunks/, index.html and service-worker.js.');
+  console.error('Run `npm run build` and commit app.js, app-assets.json, chunks/, index.html and service-worker.js.');
   process.exit(1);
 }
 console.log(`Committed bundle check: PASS (${want.length} JavaScript files, index.html and service-worker.js match a build of ${ref}; precache checksums match the committed files)`);

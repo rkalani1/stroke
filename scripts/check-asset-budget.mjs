@@ -181,7 +181,8 @@ const precache = corePrecacheBytes();
 // phrasing synonyms in global search, the explicit phone Jump-to select and steady filter rows. Measured at the
 // release build: initial 129.99 KB gzip / 381.7 KB raw (13 B under the gzip ceiling, 1.7 KB over raw); all JS
 // 262.0 KB gzip / 867.1 KB raw (2.0 KB and 3.1 KB over). Nothing was trimmed: the additions are safety wording and
-// accessibility state, and the 7.11.0 memoization already removed the dead weight we found. Reviewed ceilings keep
+// accessibility state. 7.11.0 was not a trim either: its Evidence-search memoization saves work per keystroke, not
+// bytes, and that release added 0.2 KB gzip / 1.1 KB raw to the initial graph. Reviewed ceilings keep
 // ~2% headroom: initial 133 KB gzip / 390 KB raw, all JS 268 KB gzip / 884 KB raw. Route-level splitting of the
 // Encounter worksheets remains the lever before another raise.
 // 2026-12-10 v7.14.0 (reviewed raise, deferred code only): eight Calculators-only worksheets (moved to
@@ -196,12 +197,19 @@ const precache = corePrecacheBytes();
 // (1.2 KB and 3.5 KB over); all JS 277.7 KB gzip / 920.0 KB raw (1.7 KB and 4.0 KB over). These run during the
 // consultation, so deferring them would add a load at the moment they are needed. Reviewed ceilings keep ~2%
 // headroom: initial 137 KB gzip / 400 KB raw, all JS 282 KB gzip / 936 KB raw.
+// 2026-12-25 v7.16.0 (reviewed raise): the release adds safety text and checks to the Encounter itself (the IVT dose
+// hold by time since LKW, BP cues for low values and beyond 24 h, the recorded-dose check, more drug names in the
+// safety list, the 2026 ICH limits), search in the words clinicians use, worksheet questions that were asked elsewhere,
+// and the layout and accessibility rules for them. Measured at the release build: initial 145.9 KB gzip /
+// 424.1 KB raw; all JS 300.2 KB gzip / 978.5 KB raw; tailwind.css 125.3 KB. The smaller fonts
+// save 45 KB, so a first visit still downloads less than 7.15.3 did. Nothing safety-related was trimmed. Reviewed ceilings
+// keep 1–2% headroom: initial 148 KB gzip / 432 KB raw, all JS 306 KB gzip / 996 KB raw, CSS 128 KB.
 const checks = [
   {
     id: 'app-js-gzip',
     label: 'Initial module graph (gzip)',
     actual: sumSizes(manifest.initial, gzipSizeOf),
-    budget: 137 * KB, // 7.15.0 (measured 134.2 KB); 7.12.0 was 133 KB: 7.12.0 (measured 129.99 KB); 7.9.0 was 130 KB: 7.9.0: verified safety logic plus 7.8.1-7.8.3 shell code (measured 128.06 KB; 128.33 KB at the final build); 7.8.0 was 128 KB
+    budget: 148 * KB, // 7.16.0 (measured 145.9 KB); before 7.16.0 137 KB: 7.15.0 (measured 134.2 KB); 7.12.0 was 133 KB: 7.12.0 (measured 129.99 KB); 7.9.0 was 130 KB: 7.9.0: verified safety logic plus 7.8.1-7.8.3 shell code (measured 128.06 KB; 128.33 KB at the final build); 7.8.0 was 128 KB
     unit: KB,
     unitLabel: 'KB',
     note: 'route-level code splitting is the lever that moves this',
@@ -210,7 +218,7 @@ const checks = [
     id: 'app-js-raw',
     label: 'Initial module graph (raw)',
     actual: sumSizes(manifest.initial, sizeOf),
-    budget: 400 * KB, // 7.15.0 (measured 393.5 KB); 7.12.0 was 390 KB: 7.12.0 (measured 381.7 KB); 7.9.0 was 380 KB: 7.9.0 (measured 376.9 KB; 377.4 KB at the final build); 7.8.0 was 376 KB (measured 366.5 KB)
+    budget: 432 * KB, // 7.16.0 (measured 424.1 KB); before 7.16.0 400 KB: 7.15.0 (measured 393.5 KB); 7.12.0 was 390 KB: 7.12.0 (measured 381.7 KB); 7.9.0 was 380 KB: 7.9.0 (measured 376.9 KB; 377.4 KB at the final build); 7.8.0 was 376 KB (measured 366.5 KB)
     unit: MB,
     unitLabel: 'MB',
     note: 'parse/execute cost scales with this, not the gzip figure',
@@ -218,18 +226,18 @@ const checks = [
   {
     id: 'all-js-gzip', label: 'All offline JavaScript (gzip)',
     actual: sumSizes(manifest.files.map(file => file.path), gzipSizeOf),
-    budget: 282 * KB, unit: KB, unitLabel: 'KB', note: 'Deferred modules still count toward the whole payload', // 7.15.0 (measured 277.7 KB); 7.14.0 was 276 KB: 7.14.0 (measured 270.2 KB); 7.12.0 was 268 KB
+    budget: 306 * KB, unit: KB, unitLabel: 'KB', note: 'Deferred modules still count toward the whole payload', // 7.16.0 (measured 300.2 KB); before 7.16.0 282 KB: 7.15.0 (measured 277.7 KB); 7.14.0 was 276 KB: 7.14.0 (measured 270.2 KB); 7.12.0 was 268 KB
   },
   {
     id: 'all-js-raw', label: 'All offline JavaScript (raw)',
     actual: sumSizes(manifest.files.map(file => file.path), sizeOf),
-    budget: 936 * KB, unit: MB, unitLabel: 'MB', note: '', // 7.15.0 (measured 920.0 KB); 7.14.0 was 916 KB: 7.14.0 (measured 898.5 KB); 7.12.0 was 884 KB
+    budget: 996 * KB, unit: MB, unitLabel: 'MB', note: '', // 7.16.0 (measured 978.5 KB); before 7.16.0 936 KB: 7.15.0 (measured 920.0 KB); 7.14.0 was 916 KB: 7.14.0 (measured 898.5 KB); 7.12.0 was 884 KB
   },
   {
     id: 'tailwind-css',
     label: 'tailwind.css',
     actual: sizeOf('tailwind.css'),
-    budget: 120 * KB, // 7.8.0: design tokens, accessibility states (measured 116.9 KB)
+    budget: 128 * KB, // 7.16.0 (measured 125.3 KB); before 7.16.0 120 KB: 7.8.0: design tokens, accessibility states (measured 116.9 KB)
     unit: KB,
     unitLabel: 'KB',
     note: '',

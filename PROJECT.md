@@ -1,5 +1,7 @@
 # Project: Stroke CDS Application 2024-2026 Guidelines & Education Update
 
+> **Historical.** Describes the app before the 7.0.0 redesign (October 1, 2026) and is not maintained. For the current app see [README.md](README.md).
+
 ## Architecture
 The Stroke Clinical Decision Support (CDS) application is a high-reliability, client-side progressive web application built with React, TailwindCSS, and an automated static validation pipeline. It integrates declarative JSON/Markdown evidence datasets with interactive decision trees, clinical calculator engines, protocol snapshots, and reference libraries.
 

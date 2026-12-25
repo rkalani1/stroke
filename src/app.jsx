@@ -2,8 +2,8 @@ import React, { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } f
 import { createRoot } from 'react-dom/client';
 import Encounter from './Encounter.jsx';
 import { BUILD_PUBLIC_DEMO, BUILD_TARGET_MARKER } from './build-flags.js';
-import { newEncounter, updateEncounter, setEncounterReviewedScore, encounterVolume, protocolVolumeEstimate, protocolEncounter, encounterNihss, encounterTiming, copySummary, buildSummary, outputWarnings } from './workspace-state.js';
-import { restoreEncounter, saveEncounter, clearSavedEncounter, keepEncounterPref, setKeepEncounterPref } from './encounter-persistence.js';
+import { newEncounter, updateEncounter, setEncounterContext, setEncounterReviewedScore, encounterVolume, protocolVolumeEstimate, protocolEncounter, encounterNihss, encounterTiming, copySummary, buildSummary, outputWarnings } from './workspace-state.js';
+import { restoreEncounter, saveEncounter, clearSavedEncounter, keepEncounterPref, setKeepEncounterPref, hasEntries } from './encounter-persistence.js';
 import { documentationLabel, copyStatusMessage } from './documentation-output.js';
 import { focusEncounterTarget } from './encounter-overview.js';
 import CaseBar from './components/CaseBar.jsx';
@@ -11,8 +11,8 @@ import { NAV_ICONS, SearchIcon } from './components/NavIcons.jsx';
 import { revealProtocolTarget } from './protocol-navigation.js';
 import { parseWorkspaceRoute } from './workspace-routing.js';
 import { ENCOUNTER_DETAIL_GROUPS } from './encounter-details.js';
-import { bootstrapTheme, getThemePref, setThemePref } from './design/theme.js';
-import { bindSWController, onUpdateReady, acceptUpdate, offlineState } from './design/sw-controller.js';
+import { applyTheme, bootstrapTheme, getThemePref, setThemePref } from './design/theme.js';
+import { bindSWController, onUpdateReady, acceptUpdate, offlineState, requestControl } from './design/sw-controller.js';
 import { opensSearch } from './design/shortcuts.js';
 const InstallAppButton = lazy(() => import('./components/InstallAppButton.jsx').then(module => ({ default: module.InstallAppButton })));
 import { elapsedEncounterTime } from './clinical/encounter-time.js';
@@ -24,7 +24,7 @@ const Reference = lazy(() => import('./Reference.jsx').then(module => ({ default
 const Tools = lazy(() => import('./Tools.jsx'));
 const QuickSearch = lazy(() => import('./components/QuickSearch.jsx'));
 const QuickReference = lazy(() => import('./components/QuickReference.jsx'));
-const APP_VERSION = '7.15.4';
+const APP_VERSION = '7.16.0';
 const getPublicDemoMode = () => {
   if (BUILD_PUBLIC_DEMO) return true;
   return /(^|\.)github\.io$/i.test(window.location.hostname || '');
@@ -39,6 +39,8 @@ const MAC_LIKE = /Mac|iPhone|iPad|iPod/.test(navigator.platform || '') || naviga
 // More (top right) comes before it in the DOM: focus runs brand → search → More → nav there,
 // and left to right (brand → search → nav → More) on the desktop header.
 const NAV_DOCKED_QUERY = '(max-width: 768px)';
+// Below this width the case bar is two rows (shell.css).
+const CASE_BAR_STACKED_QUERY = '(max-width: 1023px)';
 function useMediaQuery(query) {
   const [matches, setMatches] = useState(() => typeof window.matchMedia === 'function' && window.matchMedia(query).matches);
   useEffect(() => {
@@ -54,7 +56,8 @@ class SurfaceBoundary extends React.Component {
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
   render() {
-    if (this.state.failed && this.props.styled) return <section role="alert" className="retirement-message"><h1>{this.props.label} unavailable</h1><p>The {this.props.label.toLowerCase()} download failed. Your Encounter entries remain in this session. Return to Encounter, or explicitly reload when connected to retry; reloading clears the session.</p><p className="workspace-inline-links"><a href="#/encounter">Return to Encounter</a></p><button type="button" className="workspace-secondary-action" onClick={() => { if (window.confirm('Reload to retry the download? Current encounter entries will be cleared.')) location.reload(); }}>Reload to retry</button></section>;
+    const kept = this.state.failed && keepEncounterPref();
+    if (this.state.failed && this.props.styled) return <section role="alert" className="retirement-message"><h1>{this.props.label} unavailable</h1><p>The {this.props.label.toLowerCase()} download failed. Your Encounter entries remain in this session. Return to Encounter, or reload when connected to retry; {kept ? 'this tab keeps your entries unless the reload brings a new version' : 'reloading clears them'}.</p><p className="workspace-inline-links"><a href="#/encounter">Return to Encounter</a></p><button type="button" className="workspace-secondary-action" onClick={() => { if (window.confirm(kept ? 'Reload to retry the download? If the reload brings a new version, the encounter entries are cleared; copy your note first.' : 'Reload to retry the download? Current encounter entries will be cleared.')) location.reload(); }}>Reload to retry</button></section>;
     return this.state.failed ? <section role="alert"><h1>{this.props.label || 'Protocols'} unavailable</h1><p>The {(this.props.label || 'Protocols').toLowerCase()} download failed. Your Encounter entries remain in this session. Return to Encounter, or explicitly reload when connected to retry; reloading clears the session.</p><a href="#/encounter">Return to Encounter</a><button type="button" onClick={() => { if (window.confirm('Reload to retry the download? Current encounter entries will be cleared.')) location.reload(); }}>Reload to retry</button></section> : this.props.children;
   }
 }
@@ -64,7 +67,19 @@ function App() {
   const [restored, setRestored] = useState(() => restoreEncounter(APP_VERSION));
   const [state, setState] = useState(() => restored ? { ...newEncounter(), ...restored.state } : newEncounter());
   const [keepEncounter, setKeepEncounter] = useState(keepEncounterPref);
-  useEffect(() => { if (keepEncounter) saveEncounter(state, APP_VERSION); }, [state, keepEncounter]);
+  // Saved on an edit or when the option is turned on. A restored Encounter keeps its saved time until it is edited, so
+  // neither a reload nor a generated note extends the 12 h. An option that cannot be stored turns itself off: the
+  // Encounter must not read as kept when a reload would clear it.
+  useEffect(() => {
+    if (!keepEncounter || !hasEntries(state)) clearSavedEncounter();
+    else if (!saveEncounter(state, APP_VERSION, restored?.state.revision === state.revision ? restored.savedAt : undefined)) setKeepEncounter(false);
+  }, [state.revision, keepEncounter]);
+  // One choice for every tab of this browser: follow a change made in another tab.
+  useEffect(() => {
+    const sync = () => setKeepEncounter(keepEncounterPref());
+    window.addEventListener('storage', sync);
+    return () => window.removeEventListener('storage', sync);
+  }, []);
   const utilitiesRef = useRef(null);
   const [utilitiesVisited, setUtilitiesVisited] = useState(false);
   const stateRef = useRef(state); stateRef.current = state;
@@ -87,7 +102,7 @@ function App() {
   const [installPrompt, setInstallPrompt] = useState(null);
   const [isInstalled, setInstalled] = useState(() => Boolean(navigator.standalone || matchMedia('(display-mode: standalone)').matches));
   const [searchOpen, setSearchOpen] = useState(false), [searchVisited, setSearchVisited] = useState(false);
-  const navDocked = useMediaQuery(NAV_DOCKED_QUERY);
+  const navDocked = useMediaQuery(NAV_DOCKED_QUERY), caseBarStacked = useMediaQuery(CASE_BAR_STACKED_QUERY);
   const openSearch = () => { setSearchVisited(true); setSearchOpen(true); };
   useEffect(() => {
     // Ctrl/⌘ K from anywhere (macOS leaves Control+K to text fields); no single-key shortcut (WCAG 2.1.4).
@@ -105,6 +120,12 @@ function App() {
     const sync = () => setOnline(navigator.onLine !== false);
     window.addEventListener('online', sync); window.addEventListener('offline', sync);
     return () => { window.removeEventListener('online', sync); window.removeEventListener('offline', sync); };
+  }, []);
+  // "Search everything" in Evidence and Calculators: the global search opens with the same words (`open` carries them).
+  useEffect(() => {
+    const searchAll = event => { setSearchVisited(true); setSearchOpen(event.detail); };
+    window.addEventListener('search-everything', searchAll);
+    return () => window.removeEventListener('search-everything', searchAll);
   }, []);
   // The More panel closes on Escape, a press outside it, or focus moving outside it, so it never covers
   // the focused control (WCAG 2.4.11). A dialog it opened (the install sheet is portalled) is not outside.
@@ -147,6 +168,12 @@ function App() {
     const observer = new MutationObserver(sync);
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     return () => observer.disconnect();
+  }, []);
+  // Dark-theme text prints pale grey on white paper: print in the light theme, then return. Protocols prints as before.
+  useEffect(() => {
+    const { dataset } = document.documentElement, light = () => { if (dataset.surface !== 'protocols') dataset.theme = 'light'; };
+    window.addEventListener('beforeprint', light); window.addEventListener('afterprint', applyTheme);
+    return () => { window.removeEventListener('beforeprint', light); window.removeEventListener('afterprint', applyTheme); };
   }, []);
   const update = updater => { refreshNow(); setState(prev => updateEncounter(prev, updater)); setCopyStatus(''); };
   useEffect(() => {
@@ -191,11 +218,20 @@ function App() {
     const frame = requestAnimationFrame(() => { focusEncounterTarget(id); then?.(); });
     return () => cancelAnimationFrame(frame);
   }, [route, epoch]);
-  // The window title names the current surface, so screen readers and tab switchers confirm a route change.
+  // The window title and the main region name the current page, so screen readers and tab switchers confirm a route change.
+  const pageName = { encounter: 'Encounter workspace', protocols: route.sub === 'ich' ? 'ICH protocols' : 'Ischemic protocols', trials: { tables: 'Trial tables', database: 'Trial database' }[route.sub] || 'Trials', evidence: 'Evidence', tools: 'Calculators', retired: 'Page retired' }[route.surface];
+  useEffect(() => { document.title = `Stroke · ${pageName}`; }, [pageName]);
+  // Search gives focus back to what opened it, above the page it opens or on a surface now hidden: unless a target on
+  // that page has taken it (a card, field or study), the page does.
+  // A link that opens another tab is hidden with its own page: that page takes the focus too.
+  const searchOpener = useRef(null), shownSurface = useRef(route.surface);
   useEffect(() => {
-    const label = { encounter: 'Encounter workspace', protocols: route.sub === 'ich' ? 'ICH protocols' : 'Ischemic protocols', trials: 'Trials', evidence: 'Evidence', tools: 'Calculators', retired: 'Page retired' }[route.surface];
-    document.title = label ? `Stroke · ${label}` : 'Stroke';
-  }, [route.surface, route.sub]);
+    const main = document.getElementById('workspace-main'), at = document.activeElement, target = route.target || route.tool || route.section || route.focusId;
+    const left = shownSurface.current !== route.surface && !target && (at === document.body || at.closest('[hidden]'));
+    shownSurface.current = route.surface;
+    if (left || searchOpener.current && (at === searchOpener.current || !main.contains(at))) main.focus({ preventScroll: true });
+    searchOpener.current = null;
+  }, [route]);
   // shell.css sizes the root scroll padding per surface (the Encounter's sticky section nav).
   useLayoutEffect(() => { document.documentElement.dataset.surface = route.surface; }, [route.surface]);
   // While the update notice floats at the bottom, the root scroll padding keeps keyboard focus
@@ -211,8 +247,8 @@ function App() {
     observer?.observe(notice);
     return () => { observer?.disconnect(); delete root.dataset.updateNotice; root.style.removeProperty('--update-notice-h'); };
   }, [noticeShown]);
-  // Tool deep links reveal their target on navigation, and again when a diagnosis change first
-  // renders a gated tool; other diagnosis edits never move scroll or focus.
+  // Tool deep links reveal their target on navigation, and again when a diagnosis or context change first
+  // renders a gated tool; other edits of either never move scroll or focus.
   const toolReveal = useRef({ route: null, missing: false });
   useEffect(() => {
     if ((!route.tool && !route.section) || route.surface !== 'encounter') return;
@@ -221,8 +257,9 @@ function App() {
       const target = document.getElementById(route.section ? `encounter-details-${route.section}` : `calc-${route.tool}`);
       const wasMissing = !routeChanged && toolReveal.current.missing;
       toolReveal.current = { route, missing: !target };
-      // A diagnosis-gated tool is not rendered yet: show the inline 'needs a … encounter' action instead.
-      if (!target) { if (routeChanged) { window.scrollTo(0, 0); (document.querySelector('#workspace-main .workspace-inline-action button') || document.getElementById('input-diagnosis'))?.focus({ preventScroll: true }); } return; }
+      // A diagnosis-gated tool is not rendered yet: show the inline 'needs a … encounter' notice instead. The notice takes the
+      // focus, never its button: a second Enter after a search must not change the diagnosis.
+      if (!target) { if (routeChanged) { window.scrollTo(0, 0); (document.querySelector('[data-tool-gate]') || document.getElementById('input-diagnosis'))?.focus({ preventScroll: true }); } return; }
       if (!routeChanged && !wasMissing) return;
       const container = target.closest('details'); if (container) container.open = true;
       target.querySelectorAll('details:not(.source-limits)').forEach(detail => { detail.open = true; });
@@ -231,7 +268,7 @@ function App() {
       (control || target).focus({ preventScroll: true });
     });
     return () => cancelAnimationFrame(frame);
-  }, [route, state.note.diagnosisCategory]);
+  }, [route, state.note.diagnosisCategory, state.context]);
   useEffect(() => {
     if (route.surface !== 'protocols' || !route.target) return;
     const reveal = () => revealProtocolTarget(route.target);
@@ -250,33 +287,47 @@ function App() {
     // becomes visible again (at most every 30 min) and hourly while open. Activation stays behind Reload;
     // an update deferred with Later is offered again at each re-check.
     let registration = null, lastCheck = Date.now();
+    // More's status line and the offer of an installed update.
+    const sync = () => {
+      if (!registration) return;
+      const next = offlineState(registration);
+      setOfflineStatus(next.status);
+      if (next.waiting) setUpdateReady(prev => prev || {});
+    };
     const recheck = () => {
       if (!registration || document.visibilityState !== 'visible' || Date.now() - lastCheck < 30 * 60000) return;
       lastCheck = Date.now();
-      const next = offlineState(registration);
-      if (next.waiting) { setOfflineStatus(next.status); setUpdateReady(prev => prev || {}); }
+      if (registration.active) { sync(); requestControl(registration, APP_VERSION); }
       registration.update().catch(() => {});
     };
     document.addEventListener('visibilitychange', recheck); window.addEventListener('pageshow', recheck);
     const recheckTimer = setInterval(recheck, 60 * 60000);
     if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('controllerchange', sync);
       navigator.serviceWorker.register('./service-worker.js', { updateViaCache: 'none' }).then(reg => {
         registration = reg;
-        if (reg.waiting) setUpdateReady({});
-        const watch = worker => worker?.addEventListener('statechange', () => {
-          if (worker.state === 'installed') { const next = offlineState(reg); setOfflineStatus(next.status); if (next.waiting) setUpdateReady({}); }
-          if (worker.state === 'redundant') setOfflineStatus(reg.active ? 'Update download failed; current version kept' : 'Offline download failed; this tab needs internet');
-        });
-        watch(reg.installing); reg.addEventListener('updatefound', () => watch(reg.installing));
-        if (reg.active) setOfflineStatus(offlineState(reg).status);
+        const watch = worker => {
+          if (!worker) return;
+          let saved = worker.state !== 'installing';
+          worker.addEventListener('statechange', () => {
+            if (worker.state === 'installed') { saved = true; sync(); }
+            if (worker.state === 'activated') requestControl(reg, APP_VERSION);
+            // A saved worker also ends as redundant, when a newer one replaces it; only an unsaved one failed.
+            if (worker.state === 'redundant' && !saved) setOfflineStatus(reg.active ? 'Update download failed; current version kept' : 'Offline download failed; this tab needs internet');
+          });
+        };
+        watch(reg.installing); watch(reg.waiting); reg.addEventListener('updatefound', () => watch(reg.installing));
+        if (reg.active) { sync(); requestControl(reg, APP_VERSION); }
         reg.update().catch(() => {});
       }).catch(() => setOfflineStatus('Offline mode unavailable in this browser'));
     } else setOfflineStatus('Offline mode unavailable in this browser');
-    return () => { unsubscribe(); window.removeEventListener('beforeinstallprompt', beforeInstall); window.removeEventListener('appinstalled', installed); document.removeEventListener('visibilitychange', recheck); window.removeEventListener('pageshow', recheck); clearInterval(recheckTimer); };
+    return () => { unsubscribe(); window.removeEventListener('beforeinstallprompt', beforeInstall); window.removeEventListener('appinstalled', installed); document.removeEventListener('visibilitychange', recheck); window.removeEventListener('pageshow', recheck); navigator.serviceWorker?.removeEventListener('controllerchange', sync); clearInterval(recheckTimer); };
   }, []);
   const reset = () => {
     if (!window.confirm('Start a new encounter? All current entries, drafts and timers will be cleared.')) return;
     if (utilitiesRef.current) utilitiesRef.current.open = false;
+    // The last search belongs to the last patient.
+    setSearchVisited(false); setEvidenceVisited(false);
     // The epoch remounts the Encounter too, so partly typed native inputs (a date without its year) are cleared.
     setState(newEncounter()); setEpoch(v => v + 1); setCopyStatus(''); clearSavedEncounter(); setRestored(null);
     // Point the memory at a fresh Encounter first so the outgoing surface's offset is not re-saved; focus then
@@ -316,6 +367,13 @@ function App() {
     const result = await copySummary(stateRef, text, value => navigator.clipboard.writeText(value));
     reportCopy(result, documentationLabel(current), () => goToEncounter('handoff-title', () => document.querySelector('[data-generated-note]')?.select()));
   };
+  // A tap on the open tab, the brand or the case bar's diagnosis returns to the top of the surface already shown, at once (no
+  // motion) and with focus on the pressed link. A modified click opens another tab or window; Protocols is left as is.
+  const toTop = event => {
+    const link = event.target.closest('.workspace-header a, .case-bar__dx');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || route.surface === 'protocols' || parseWorkspaceRoute(link.hash).surface !== route.surface) return;
+    window.scrollTo(0, 0); link.focus({ preventScroll: true });
+  };
   const timing = encounterTiming(state.note, now);
   const volume = encounterVolume(state.volume);
   const sharedProtocol = { ...protocolEncounter(state, now), onChange: (key, value) => update(prev => {
@@ -334,31 +392,34 @@ function App() {
   const protocolSub = ['ich', 'sah'].includes(state.note.diagnosisCategory) ? 'ich' : 'ischemic';
   const primaryNav = <nav key="nav" className="workspace-secondary" aria-label="Primary navigation">{[['encounter', '#/encounter', 'Encounter'], ['protocols', `#/protocols/${protocolSub}`, 'Protocols'], ['trials', '#/trials', 'Trials'], ['evidence', '#/evidence', 'Evidence'], ['tools', '#/tools', 'Calculators']].map(([surface, href, label]) => { const Icon = NAV_ICONS[surface]; return <a key={surface} href={href} aria-current={route.surface === surface ? 'page' : undefined}><Icon /><span>{label}</span></a>; })}</nav>;
   const failedUpdate = () => setUpdateReady({ message: 'Update failed. Current encounter remains open; try again when connected.' });
-  const utilities = <details key="more" ref={utilitiesRef} className="workspace-utilities" onToggle={event => { if (event.currentTarget.open) setUtilitiesVisited(true); }}><summary aria-label={updateDeferred ? 'More utilities, update ready' : 'More utilities'}>More{updateDeferred && <span className="workspace-utilities__badge" aria-hidden="true">Update</span>}</summary><div className="utility-panel">{updateDeferred && <button type="button" className="utility-action utility-update" onClick={() => acceptUpdate().catch(failedUpdate)}>Update now · reloads and clears this session</button>}<label>Theme<select aria-label="Theme" value={theme} onChange={e => { setThemePref(e.target.value); setTheme(e.target.value); }}>{[['auto', 'System'], ['light', 'Light'], ['dark', 'Dark']].map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></label><button type="button" className="utility-action" onClick={() => { if (utilitiesRef.current) utilitiesRef.current.open = false; reset(); }}>Start new encounter</button><label className="utility-check"><input type="checkbox" checked={keepEncounter} onChange={event => { const on = event.target.checked; setKeepEncounterPref(on); setKeepEncounter(on); if (!on) setRestored(null); }} /> <span>Keep this encounter after a reload<small>This browser tab only, for 12 h; never sent anywhere. New encounter clears it.</small></span></label>{utilitiesVisited && <SurfaceBoundary label="Install options" styled><Suspense fallback={<p role="status">Loading install options…</p>}><InstallAppButton className="w-full justify-center" installPrompt={installPrompt} isInstalled={isInstalled} onInstall={async () => { if (!installPrompt) return; try { await installPrompt.prompt(); const choice = await installPrompt.userChoice; if (choice.outcome === 'accepted') setInstalled(true); setInstallPrompt(null); } catch { setInstallPrompt(null); } }} /></Suspense></SurfaceBoundary>}<p className="utility-shortcuts"><kbd>Ctrl</kbd>/<kbd>⌘</kbd> <kbd>K</kbd> search</p><p>Version {APP_VERSION}</p><p role="status">{offlineStatus}</p></div></details>;
-  const externalReferences = <nav className="workspace-external" aria-label="External references"><a href={MAP_URL} target="_blank" rel="noopener noreferrer">Telestroke Map</a><a href="https://ai.uptodate.com/" target="_blank" rel="noopener noreferrer">UpToDate Expert AI</a><a href="https://www.openevidence.com/" target="_blank" rel="noopener noreferrer">OpenEvidence</a></nav>;
+  const utilities = <details key="more" ref={utilitiesRef} className="workspace-utilities" onToggle={event => { if (event.currentTarget.open) setUtilitiesVisited(true); }}><summary aria-label={updateDeferred ? 'More utilities, update ready' : 'More utilities'}>More{updateDeferred && <span className="workspace-utilities__badge" aria-hidden="true">Update</span>}</summary><div className="utility-panel">{updateDeferred && <button type="button" className="utility-action utility-update" onClick={() => acceptUpdate().catch(failedUpdate)}>Update now · reloads and clears this session</button>}<button type="button" className="utility-action" onClick={() => { if (utilitiesRef.current) utilitiesRef.current.open = false; reset(); }}>New encounter</button><label className="utility-check"><input type="checkbox" checked={keepEncounter} onChange={event => { const on = event.target.checked; setKeepEncounterPref(on); setKeepEncounter(on); if (!on) setRestored(null); }} /> <span>Keep this encounter after a reload<small>This browser tab only, for 12 h; never sent anywhere. New encounter clears it.</small></span></label><label className="workspace-field utility-theme"><span>Theme</span><select aria-label="Theme" value={theme} onChange={e => { setThemePref(e.target.value); setTheme(e.target.value); }}>{[['auto', 'System'], ['light', 'Light'], ['dark', 'Dark']].map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></label>{utilitiesVisited && <SurfaceBoundary label="Install options" styled><Suspense fallback={<p role="status">Loading install options…</p>}><InstallAppButton installPrompt={installPrompt} isInstalled={isInstalled} onInstall={async () => { if (!installPrompt) return; try { await installPrompt.prompt(); const choice = await installPrompt.userChoice; if (choice.outcome === 'accepted') setInstalled(true); setInstallPrompt(null); } catch { setInstallPrompt(null); } }} /></Suspense></SurfaceBoundary>}<div className="utility-about"><p className="utility-shortcuts"><kbd>Ctrl</kbd>/<kbd>⌘</kbd> <kbd>K</kbd> search</p><p>Version {APP_VERSION}</p><p role="status">{offlineStatus}</p></div></div></details>;
+  const externalReferences = <nav className="workspace-external" aria-label="External references">{[[MAP_URL, 'Telestroke Map'], ['https://ai.uptodate.com/', 'UpToDate Expert AI'], ['https://www.openevidence.com/', 'OpenEvidence']].map(([href, label]) => <a key={label} className="workspace-external__link" href={href} target="_blank" rel="noopener noreferrer">{label}</a>)}</nav>;
   // NIHSS, mRS, renal and GCS tools always render; ICH volume and severity need an ICH encounter, the rest acute ischemic stroke (DAPT also TIA).
   const ichTool = ['ich-volume', 'ich-score'].includes(route.tool);
   const targetUnavailable = route.tool && !['nihss', 'mrs', 'crcl', 'gcs'].includes(route.tool) && (ichTool ? state.note.diagnosisCategory !== 'ich' : !(state.context === 'acute' && (state.note.diagnosisCategory === 'ischemic' || route.tool === 'dapt' && state.note.diagnosisCategory === 'tia')));
+  // The gate's button states each change it makes to an Encounter already begun; ICH tools show in either context.
+  const dx = state.note.diagnosisCategory, gateDx = ichTool ? 'ich' : route.tool === 'dapt' && dx === 'tia' ? 'tia' : 'ischemic';
+  const gateAction = dx === gateDx ? 'Change context to acute consultation' : `${dx ? 'Change diagnosis to' : 'Set'} ${ichTool ? 'ICH' : 'acute ischemic stroke'}`;
   // A section deep link whose group is gated off for this encounter says so instead of silently focusing the diagnosis.
   const sectionGroup = route.section && ENCOUNTER_DETAIL_GROUPS.find(group => group.id === route.section);
   const sectionUnavailable = sectionGroup?.when && !sectionGroup.when(state);
-  return <div className="app-shell workspace-shell" data-build={BUILD_TARGET_MARKER} data-demo={PUBLIC_DEMO_MODE ? 'synthetic' : 'private'} data-version={APP_VERSION}>
+  return <div className="app-shell workspace-shell" data-build={BUILD_TARGET_MARKER} data-demo={PUBLIC_DEMO_MODE ? 'synthetic' : 'private'} data-version={APP_VERSION} onClick={toTop}>
     <a className="workspace-skip" href="#workspace-main" onClick={event => { event.preventDefault(); const main = document.getElementById('workspace-main'); main?.focus(); main?.scrollIntoView({ block: 'start' }); }}>Skip to content</a>
     <header className="workspace-header"><a className="workspace-brand" href="#/encounter"><span className="workspace-mark" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg></span>Stroke</a>
       {/* The visible "Search" starts the accessible name (WCAG 2.5.3); the shortcut hint is decoration. */}
       <button type="button" className="workspace-search" onClick={openSearch} aria-keyshortcuts="Control+K Meta+K"><SearchIcon /><span className="workspace-search__text">Search</span><span className="sr-only"> protocols, calculators, evidence and trials</span><kbd aria-hidden="true">{MAC_LIKE ? '⌘K' : 'Ctrl K'}</kbd></button>
       {navDocked ? [utilities, primaryNav] : [primaryNav, utilities]}</header>
     {externalReferences}
-    {/* Only a tab the worker controls has every screen offline; otherwise (first visit, hard reload, no
-        service worker) the banner repeats the More panel's status, which says this tab needs internet. */}
+    {/* Only a tab the worker controls has every screen offline; otherwise (a first visit until its download is complete,
+        no service worker) the banner repeats the More panel's status, which says this tab needs internet. */}
     <p className="workspace-offline" role="status">{online ? '' : `Offline · ${navigator.serviceWorker?.controller ? 'the workspace still works; external and source links need internet' : offlineStatus}`}</p>
-    <CaseBar state={state} documentLabel={documentationLabel(state)} blocked={outputWarnings(state).length} onCopy={generateAndCopy} copyStatus={copyStatus} announceCopy={route.surface !== 'encounter'} />
-    {searchVisited && <SurfaceBoundary label="Search" styled><Suspense fallback={null}><QuickSearch open={searchOpen} onClose={() => setSearchOpen(false)} onFocusEncounter={goToEncounter} version={APP_VERSION} protocolSub={route.surface === 'protocols' && route.sub ? route.sub : protocolSub} /></Suspense></SurfaceBoundary>}
+    <CaseBar state={state} documentLabel={documentationLabel(state)} blocked={outputWarnings(state).length} onCopy={generateAndCopy} copyStatus={copyStatus} announceCopy={route.surface !== 'encounter'} stacked={caseBarStacked} onFocusEncounter={goToEncounter} />
+    {searchVisited && <SurfaceBoundary label="Search" styled><Suspense fallback={null}><QuickSearch open={searchOpen} onClose={() => setSearchOpen(false)} onFocusEncounter={goToEncounter} onOpenPage={opener => { searchOpener.current = opener; }} version={APP_VERSION} protocolSub={route.surface === 'protocols' && route.sub ? route.sub : protocolSub} /></Suspense></SurfaceBoundary>}
     {/* Always rendered, so screen readers hear the update notice when it appears; a live region inserted together with its text often is not announced. */}
     <p id="app-update-status" className="sr-only" role="status">{updateReady ? updateReady.message || UPDATE_READY_TEXT : ''}</p>
     {updateReady && <aside ref={updateNotice} className="workspace-update" aria-label="App update"><p>{updateReady.message || UPDATE_READY_TEXT}</p><button type="button" onClick={() => acceptUpdate().catch(failedUpdate)}>Reload to update</button><button type="button" onClick={() => { setUpdateReady(null); setUpdateDeferred(true); requestAnimationFrame(() => utilitiesRef.current.firstChild.focus()); }}>Later</button></aside>}
-    <main id="workspace-main" tabIndex={-1}>
-      <div hidden={route.surface !== 'encounter'}>{restored && <div role="status" className="workspace-result workspace-inline-action" data-tone="neutral" data-restored-encounter><span>{`Encounter restored from this tab (last saved ${new Date(restored.savedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}). Use New encounter for a different patient.`}</span></div>}{sectionUnavailable && <div role="status" className="workspace-result workspace-inline-action" data-tone="caution"><span>{sectionGroup.title} is not shown for this encounter's diagnosis or setting.</span></div>}{targetUnavailable && <div role="status" className="workspace-result workspace-inline-action" data-tone="caution"><span>{ichTool ? 'This calculator needs an ICH encounter.' : 'This tool needs an acute ischemic stroke encounter.'}</span><button type="button" className="workspace-secondary-action" onClick={() => update(prev => ({ ...prev, context: 'acute', note: { ...prev.note, diagnosisCategory: ichTool ? 'ich' : route.tool === 'dapt' && prev.note.diagnosisCategory === 'tia' ? 'tia' : 'ischemic' } }))}>{ichTool ? 'Set ICH' : 'Set acute ischemic stroke'}</button></div>}<Encounter key={epoch} onReset={reset} state={state} update={update} now={now} copyStatus={copyStatus} onCopy={copy} onGenerateAndCopy={generateAndCopy} onGenerate={text => { setState(prev => ({ ...prev, draft: { text, revision: prev.revision, stale: false } })); setCopyStatus(''); }} /></div>
+    <main id="workspace-main" tabIndex={-1} aria-label={pageName}>
+      <div hidden={route.surface !== 'encounter'}>{restored && <div role="status" className="workspace-result workspace-inline-action" data-tone="caution" data-restored-encounter><span>{`Encounter restored from this tab as of ${new Date(restored.savedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}. Use New encounter for a different patient.`}</span></div>}{sectionUnavailable && <div role="status" className="workspace-result workspace-inline-action" data-tone="caution"><span>{sectionGroup.title} is not shown for this encounter's diagnosis or setting.</span></div>}{targetUnavailable && <div role="status" tabIndex={-1} data-tool-gate className="workspace-result workspace-inline-action" data-tone="caution"><span>{ichTool ? 'This calculator needs an ICH encounter.' : 'This tool needs an acute ischemic stroke encounter.'}</span><button type="button" className="workspace-secondary-action" onClick={() => update(prev => ({ ...(ichTool ? prev : setEncounterContext(prev, 'acute')), note: { ...prev.note, diagnosisCategory: gateDx } }))}>{gateAction}</button></div>}<Encounter key={epoch} onReset={reset} kept={keepEncounter} onKeep={() => { setKeepEncounterPref(true); setKeepEncounter(true); document.getElementById('encounter-title')?.focus({ preventScroll: true }); }} state={state} update={update} now={now} copyStatus={copyStatus} onCopy={copy} onGenerateAndCopy={generateAndCopy} onGenerate={text => { setState(prev => ({ ...prev, draft: { text, revision: prev.revision, stale: false } })); setCopyStatus(`${documentationLabel(state)} generated below.`); }} /></div>
       {protocolVisited && <div hidden={route.surface !== 'protocols'}>{sharedProtocol.safetyReviewRequired && <p role="status" className="workspace-result workspace-inline-action" data-tone={sharedProtocol.safetyReviewSeverity || 'critical'}><span><strong>IVT card held.</strong> {sharedProtocol.safetyReviewReason || 'Unresolved safety or anticoagulant concern in Encounter.'}</span><a href="#/encounter" onClick={event => { event.preventDefault(); goToEncounter('safety-title'); }}>Review in Encounter</a></p>}<SurfaceBoundary label="Quick reference"><Suspense fallback={null}><QuickReference sub={route.sub || 'ischemic'} weightKg={Number(state.note.weight) > 0 && Number(state.note.weight) <= 350 ? Number(state.note.weight) : undefined} reversal={state.context === 'acute' && ['ich', 'sah'].includes(state.note.diagnosisCategory) ? { agent: state.note.lastDOACType, inr: state.note.inr, lastDoseHours: state.note.lastDOACDose && Number.isFinite(Date.parse(state.note.lastDOACDose)) && Date.parse(state.note.lastDOACDose) <= now ? (now - Date.parse(state.note.lastDOACDose)) / 3600000 : null } : undefined} /></Suspense></SurfaceBoundary><p className="workspace-linked">Linked to Encounter: NIHSS, elapsed time and shared measurements update these cards.</p><SurfaceBoundary key={epoch}><Suspense fallback={<p role="status">Loading protocols…</p>}><ProtectedProtocols encounter={sharedProtocol} key={epoch} active={route.surface === 'protocols'} telestrokeNote={state.note} setTelestrokeNote={change => update(prev => ({ ...prev, note: typeof change === 'function' ? change(prev.note) : change }))} nihssScore={encounterNihss(state).total ?? 0} consultationType={state.consultationType === 'phone' ? 'telephone' : 'video'} pocketCardsCaseEpoch={epoch} managementSubTab={route.sub || 'ischemic'} setManagementSubTab={sub => { location.hash = `#/protocols/${sub}`; }} navigateTo={tab => { if (tab === 'encounter') goToEncounter('input-diagnosis'); else location.hash = '#/tools'; }} timeFromLKW={timing.clock ? elapsedEncounterTime({ time: new Date(timing.timestamp), label: timing.label }, new Date(now)) : null} ichVolumeParams={state.volume} setIchVolumeParams={change => update(prev => ({ ...prev, volume: typeof change === 'function' ? change(prev.volume) : change }))} ichVolumeEstimate={protocolVolumeEstimate(volume)} /></Suspense></SurfaceBoundary></div>}
       {trialsVisited && <div hidden={route.surface !== 'trials'}><SurfaceBoundary label="Trials" styled key={epoch}><Suspense fallback={<p role="status">Loading trials…</p>}><Trials key={epoch} sub={route.sub || 'screener'} onNavigate={sub => { location.hash = sub === 'screener' ? '#/trials' : `#/trials/${sub}`; }} active={route.surface === 'trials'} encounter={state} now={now} /></Suspense></SurfaceBoundary></div>}
       {evidenceVisited && <div hidden={route.surface !== 'evidence'}><SurfaceBoundary label="Evidence" styled><Suspense fallback={<p role="status">Loading evidence…</p>}><Reference version={APP_VERSION} focusId={route.focusId} active={route.surface === 'evidence'} /></Suspense></SurfaceBoundary></div>}

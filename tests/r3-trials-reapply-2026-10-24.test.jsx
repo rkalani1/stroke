@@ -262,7 +262,7 @@ describe('the same reproductions on the real controls in a browser', () => {
   const open$ = summary => page.locator('summary', { hasText: summary }).click();
   const card = acronym => page.locator(`#trial-results article[data-trial="${acronym}"]`);
   const status = () => banner().getByRole('status').innerText();
-  const copied = async () => { const n = await page.evaluate(() => window.copies.length); await page.getByRole('button', { name: 'Copy screening summary', exact: true }).click(); await page.waitForFunction(count => window.copies.length > count, n); return page.evaluate(() => window.copies.at(-1)); };
+  const copied = async () => { const n = await page.evaluate(() => window.copies.length); await page.getByRole('button', { name: /^(Copy screening summary|Copied ✓)$/ }).click(); await page.waitForFunction(count => window.copies.length > count, n); return page.evaluate(() => window.copies.at(-1)); };
   const ichFacts = async () => {
     await page.getByRole('button', { name: 'Hemorrhage (ICH)', exact: true }).click();
     await page.getByLabel('Age (y)', { exact: true }).fill('60');
@@ -349,6 +349,8 @@ describe('the same reproductions on the real controls in a browser', () => {
     await open();
     try {
       const AF_NOTE = `${HEAD}documented clinical atrial fibrillation${TAIL}`;
+      // An import stays described as applied while single facts are edited; the conflict follows that sentence.
+      const conflict = async () => (await status()).replace(/^Encounter facts applied \([^)]*\)\. [^.]*\.\s*/, '');
       await setEncounter({ diagnosisCategory: 'ischemic', age: '70', lkwDate: '2026-10-19', lkwTime: '12:00' }, { details: { afDetected: 'no' } });
       await page.getByRole('button', { name: 'Ischemic stroke', exact: true }).click();
       await select('Atrial fibrillation documented', 'true');
@@ -356,17 +358,17 @@ describe('the same reproductions on the real controls in a browser', () => {
       await open$('Optional exclusion review');
       const refiner = 'details:has(summary:has-text("Optional exclusion review")) select';
       for (const label of await page.locator(refiner).evaluateAll(els => els.map(el => el.getAttribute('aria-label')))) await select(label, 'false');
-      expect([await value('Atrial fibrillation documented'), await status(), await card('INTERCEPT').getAttribute('data-completeness')]).toEqual(['', AF_NOTE, null]);
+      expect([await value('Atrial fibrillation documented'), await conflict(), await card('INTERCEPT').getAttribute('data-completeness')]).toEqual(['', AF_NOTE, null]);
       for (const answer of ['true', 'false']) {
         await select('On oral anticoagulant at index stroke', answer);
-        expect([await value('Atrial fibrillation documented'), await status(), await card('INTERCEPT').getAttribute('data-completeness')], answer).toEqual(['', AF_NOTE, null]);
+        expect([await value('Atrial fibrillation documented'), await conflict(), await card('INTERCEPT').getAttribute('data-completeness')], answer).toEqual(['', AF_NOTE, null]);
       }
       const note = await copied();
       expect(note.split('\n')).toContain(AF_NOTE);
       expect(note).not.toMatch(/POTENTIAL MATCH \(\d+\)[^\n]*\n- INTERCEPT/);
       // Answering AF documented itself settles it. (INTERCEPT is not yet open locally since 2026-12-11, so its card sits under Later with no completeness grade; the AF gate itself is checked in the unit test above with INTERCEPT reopened.)
       await select('Atrial fibrillation documented', 'true');
-      expect([await status(), await card('INTERCEPT').getAttribute('data-completeness')]).toEqual(['', null]);
+      expect([await conflict(), await card('INTERCEPT').getAttribute('data-completeness')]).toEqual(['', null]);
     } finally { await page.close(); }
     expect(errors).toEqual([]);
   }, 30000);

@@ -1,5 +1,7 @@
 # REFACTOR_MAP.md — Phase-1 Audit Synthesis
 
+> **Historical.** Describes the app before the 7.0.0 redesign (October 1, 2026) and is not maintained. For the current app see [README.md](README.md).
+
 Stroke clinical-decision-support SPA. Single bundle `src/app.jsx` = **36,224 lines** (esbuild → `app.js`), React 18, hash routing, no router lib. GitHub Pages, `PUBLIC_DEMO_MODE` on any `*.github.io` host.
 
 **Purpose of the coming refactor (Phases 2–6):** (a) extract clinical content into schema-validated `/content`, (b) de-duplicate shared concepts to one canonical source, (c) centralize calculators + citations, (d) add a Telestroke / Inpatient / Clinic context switch.

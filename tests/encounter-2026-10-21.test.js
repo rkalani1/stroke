@@ -302,10 +302,11 @@ describe('documentation fuzz (fixed seed)', () => {
         if (consultationType === 'phone' && documentFormat === 'consultation' && text.includes('\n')) fail('Pulsara summary is not one paragraph');
         // Never invent: administration, procedure, completed exams or answered checklists need their inputs.
         const acuteIschemic = state.context === 'acute' && state.note.diagnosisCategory === 'ischemic';
-        // A recorded administration is printed whatever the diagnosis or context (2026-10-22), flagged outside acute ischemic stroke.
+        // A recorded administration is printed whatever the diagnosis or context (2026-10-22), flagged outside acute ischemic
+        // stroke; at follow-up of an ischemic stroke it is named as history of the index stroke (2026-12-25).
         if (/(?:TNK|Alteplase) at \d/.test(text) && !(state.actions.administered && state.drug)) fail('administration without an explicit record');
         if (state.actions.administered && state.drug && validTimestamp(state.actions.administrationTime, now) && !text.includes(`${state.drug} at `)) fail('recorded administration omitted');
-        if (state.actions.administered && !acuteIschemic && !/Recorded reperfusion treatment: \[.*; reconcile\]/.test(text)) fail('recorded treatment outside acute ischemic stroke not flagged');
+        if (state.actions.administered && !acuteIschemic && !(state.note.diagnosisCategory === 'ischemic' ? /Recorded reperfusion treatment: from the index stroke/ : /Recorded reperfusion treatment: \[.*; reconcile\]/).test(text)) fail('recorded treatment outside acute ischemic stroke not flagged');
         if (/\/42 \(all items documented/.test(text) && !(state.nihssSource === 'itemized' && NIHSS_ITEMS.every(item => item.options.includes(state.nihss[item.id])))) fail('complete NIHSS without every item');
         if (/Disabling deficit: (?:yes|no)\b/.test(text) && typeof state.note.disablingDeficit !== 'boolean') fail('disabling deficit invented');
         if (text.includes('every checklist item answered No') && !SAFETY_ITEMS.every(item => state.note.tnkContraindicationChecklist[item.id] === false)) fail('checklist reported as answered');

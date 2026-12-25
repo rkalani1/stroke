@@ -19,8 +19,8 @@ const coverage = id => read('src/reference/coverage.json').find(entry => entry.i
 
 describe('r3 ev-prevrec: reference contract', () => {
   it('validates on the review date', () => {
-    // Review cutoff moved to 2026-11-14: the evidence-currency passes re-read and re-dated sources on 2026-10-31 and 2026-11-14.
-    expect(validateClinicalReference(data, { now: new Date('2026-12-12T23:59:59Z') })).toEqual([]);
+    // Review cutoff 2026-12-25: the date of the latest re-read sources.
+    expect(validateClinicalReference(data, { now: new Date('2026-12-25T23:59:59Z') })).toEqual([]);
   });
 });
 
@@ -30,13 +30,13 @@ describe('r3 ev-prevrec: prevention cards', () => {
     // ais-2026-154 (IIa, A): "is low risk and is reasonable compared with delayed anticoagulation, although the efficacy
     // of early anticoagulation for preventing early recurrent stroke is not established".
     const line = bottomLine(card.summary);
-    expect(line).toContain('(AHA 2026, 2a), although its efficacy against early recurrence is not established.');
+    expect(line).toContain('(AHA 2026, 2a; efficacy against early recurrence not established)');
     expect(line).not.toContain('once hemorrhage is excluded');
     // secondary-prevention-2021-12 (IIb, B-NR): brain CT or MRI before anticoagulation "may be considered".
     expect(card.consider[0]).toContain('brain imaging before starting may be considered (AHA 2021, 2b)');
     // secondary-prevention-2021-86 (IIa, C-EO): "In TIA patients with nonvalvular AF, it is reasonable to initiate
     // anticoagulation immediately".
-    expect(card.consider[3]).toBe('TIA with nonvalvular AF: starting anticoagulation immediately is reasonable (AHA 2021, 2a, expert opinion).');
+    expect(card.atAGlance).toContainEqual({ situation: 'TIA with nonvalvular AF', action: 'Start immediately', grade: 'AHA 2021 · COR 2a (expert opinion) · p. 38' });
   });
 
   it('labels lateral medullary mechanisms as presumed and the cohort as pure', () => {
@@ -49,13 +49,14 @@ describe('r3 ev-prevrec: prevention cards', () => {
 
   it('maps AHA 2024 primary prevention to the carotid card with an archive-scope note', () => {
     const entry = coverage('primary-prevention-2024');
-    expect(entry.topicIds).toEqual(['primary-prevention', 'carotid']);
-    expect(entry).toMatchObject({ checkedAt: '2026-10-22', url: pubmed('39429201') });
+    // 2026-12-25: + the antiphospholipid card (recommendation -52); more recommendations checked in the archived transcription.
+    expect(entry.topicIds).toEqual(['primary-prevention', 'carotid', 'antiphospholipid-syndrome']);
+    expect(entry).toMatchObject({ checkedAt: '2026-12-25', url: pubmed('39429201') });
     expect(entry.access).toContain('archived full-text transcription');
     expect(entry.access).toContain('39585937, 39869715 not reconciled');
     expect(source(topic('carotid'), '39429201')).toBeTruthy();
     // "Postdating both" applies to CREST-2 (2025-11-21) only; ACST-2 (PMID 34469763, 2021-08-29) predates AHA 2024.
-    expect(topic('carotid').summary).toContain('; ACST-2 (2021) found stenting and endarterectomy similar (5-year non-procedural stroke 5.3 vs 4.5%)');
+    expect(topic('carotid').summary).toContain('by day 44. ACST-2 (2021) found stenting and endarterectomy similar (5-year non-procedural stroke 5.3 vs 4.5%)');
   });
 
   it('discloses that the ESO PFO anticoagulation wording comes from the archived Table 12, not the abstract', () => {
@@ -66,7 +67,7 @@ describe('r3 ev-prevrec: prevention cards', () => {
     expect(entry.access).toContain('archived full-text transcription (Table 12)');
     // Kent, JAMA 2021 abstract re-read for the AF-by-category figures now on the card.
     expect(source(topic('pfo'), '34905030')).toMatchObject({ checkedAt: '2026-10-22' });
-    expect(topic('pfo').consider[2]).toContain('if closure is declined, individualize antiplatelet versus anticoagulant therapy (expert consensus)');
+    expect(topic('pfo').atAGlance).toContainEqual({ situation: 'Closure declined', action: 'Individualize antiplatelet vs anticoagulant therapy', grade: 'ESO 2024 expert consensus' });
   });
 
   it('restores the newer-evidence caveat on the sICAS and dissection guideline sources', () => {
@@ -74,20 +75,20 @@ describe('r3 ev-prevrec: prevention cards', () => {
     expect(coverage('aan-sicas-2022').access).toContain('Interpret with newer evidence (BASIS 2024).');
     expect(coverage('eso-intracranial-atherosclerosis-2022').access).toContain('Interpret with newer evidence (BASIS 2024).');
     expect(coverage('aha-cervical-artery-dissection-2024').access).toContain('Interpret with newer evidence (2024 CADISS/TREAT-CAD participant-data meta-analysis; AHA 2026 AIS guideline).');
-    for (const id of ['aan-sicas-2022', 'eso-intracranial-atherosclerosis-2022', 'aha-cervical-artery-dissection-2024']) {
-      expect(coverage(id).checkedAt, id).toBe('2026-10-22');
-      expect(coverage(id).access, id).toMatch(/abstract re-read 2026-10-22/);
+    for (const [id, date] of [['aan-sicas-2022', '2026-10-22'], ['eso-intracranial-atherosclerosis-2022', '2026-10-22'], ['aha-cervical-artery-dissection-2024', '2026-12-25']]) {
+      expect(coverage(id).checkedAt, id).toBe(date);
+      expect(coverage(id).access, id).toContain(`abstract re-read ${date}`);
     }
   });
 
   it('keeps CHAMPION-AF and ARIES-HM3 inside their trial populations', () => {
-    const laao = topic('af-prevention').summary;
+    const laao = topic('left-atrial-appendage-closure').summary;
     // NCT04394546 exclusion: "prior stroke (of any cause ...) or transient ischemic attack (TIA) within the 30 days prior to enrollment".
     expect(laao).toContain('without stroke or TIA in the prior 30 days');
     expect(laao).not.toContain('with less non-procedural bleeding, in anticoagulation candidates (CHAMPION-AF)');
-    const cardiac = topic('cardiac-sources').summary;
+    const cardiac = topic('cardiac-sources').consider[1];
     // NCT04069156: first durable VAD; excludes "Investigator mandated antiplatelet therapy for other conditions".
-    expect(cardiac).toContain('it did not test stopping aspirin after a stroke.');
+    expect(cardiac).toContain('ARIES-HM3 did not test stopping aspirin after a stroke, and it excluded patients who needed antiplatelets for other conditions.');
     expect(cardiac).not.toContain('a VKA without aspirin noninferior, with less bleeding');
   });
 });
@@ -109,8 +110,8 @@ describe('r3 ev-prevrec: recovery, inpatient and antiamyloid cards', () => {
   it('limits the antiplatelet allowance to monotherapy and discloses the checklist tier and the AHA summit guidance', () => {
     const card = topic('antiamyloid-vascular-risk');
     // Donanemab AUR (PMC12180672) 5.2: "standard doses of monotherapy ..."; "insufficient safety data ... dual anti-platelet therapy".
-    expect(card.caution).toContain('standard-dose antiplatelet monotherapy is allowed, but the donanemab AUR makes no recommendation on dual antiplatelet therapy (insufficient safety data)');
-    expect(card.caution).not.toContain('standard-dose antiplatelets are allowed');
+    expect(card.consider[2]).toContain('standard-dose antiplatelet monotherapy is allowed, but the donanemab AUR makes no recommendation on dual antiplatelet therapy (insufficient safety data)');
+    expect([...card.consider, card.caution].join(' ')).not.toContain('standard-dose antiplatelets are allowed');
     // The Encounter statement must stay true of src/clinical/safety-items.js: "Lecanemab or other anti-amyloid therapy"
     // is displayed in the absolute ("Generally contraindicated") tier.
     expect(card.caution).toContain('The Encounter IVT checklist lists antiamyloid therapy as generally contraindicated.');
@@ -120,19 +121,26 @@ describe('r3 ev-prevrec: recovery, inpatient and antiamyloid cards', () => {
     // Currency 2026-10-31 (secondary-prevention#0): PMID 42622140 full text now read (PMC13695822); the summit's
     // consensus-based, ungraded guidance replaces the abstract-only disclosure.
     expect(card.caution).not.toContain('read at abstract level only');
-    expect(card.caution).toContain('The AHA ARIA Summit proceedings (JAHA, August 2026; consensus-based, ungraded)');
-    expect(card.caution).toContain('Thrombolytic order sets should list antiamyloid therapy as a relative contraindication.');
-    expect(card.caution).toContain('thrombolysis without MRI may be considered in consultation with neurology and radiology, although its safety is not established');
+    // Table rows since the density pass of 2026-12-25.
+    // PMC13695822: straight to thrombectomy when "clinical symptoms, location of LVO, and CT head findings are concordant"; otherwise consider MRI first.
+    expect(card.atAGlance[0]).toEqual({ situation: 'On antiamyloid therapy, LVO fits the deficit', action: 'Directly to thrombectomy, without IVT', grade: 'AHA ARIA Summit 2026 · ungraded' });
+    expect(card.atAGlance[1]).toEqual({ situation: 'On antiamyloid therapy, LVO does not fit the deficit', action: 'Consider MRI before thrombectomy, with ARIA in the differential', grade: 'AHA ARIA Summit 2026 · ungraded' });
+    expect(card.atAGlance).toContainEqual({ situation: 'On antiamyloid therapy, no LVO', action: 'MRI with GRE or SWI before any IVT; generally no IVT if MRI is unavailable or shows ARIA', grade: 'AHA ARIA Summit 2026 · ungraded' });
+    expect(card.caution).toContain('These are consensus recommendations, not trial evidence.');
+    expect(card.caution).toContain('The ARIA Summit calls it a relative contraindication.');
+    expect(card.atAGlance).toContainEqual({ situation: 'Select cases: MRI unavailable, high NIHSS, clear brainstem syndrome, more than 6–12 months of treatment', action: 'Only in such cases may IVT without MRI be considered, with neurology and radiology; its safety is not established', grade: 'AHA ARIA Summit 2026 · ungraded' });
     expect(source(card, '40155270').access).toContain('no recommendation on dual therapy');
   });
 
   it('discloses the unreviewed 2026 AHA/ASA rehabilitation guideline on the motor and driving cards', () => {
     // PMID 42657476 abstract: "Key updates include new and revised recommendations ... safe return to work and driving."
-    expect(topic('motor-recovery').caution).toContain('The August 2026 AHA/ASA rehabilitation guideline was not reviewed.');
+    // 2026-12-25: AHA's summary for physical therapists was read, so the motor card says what was read instead of "not reviewed".
+    expect(topic('motor-recovery').caution).toContain("Of the August 2026 AHA/ASA rehabilitation guideline, only AHA's summary for physical therapists was read; it gives no classes or levels.");
     expect(topic('driving-work').caution).toContain('The August 2026 AHA/ASA rehabilitation guideline, which revises return-to-work and driving recommendations, was not reviewed.');
     // Currency 2026-10-31 (recovery-populations#9): the abstract lists fall prevention, comorbidities and caregiver support among
     // key updates, so the unreviewed-guideline access note now also shows on the psychosocial and primary-care cards.
-    expect(coverage('aha-stroke-rehabilitation-2026').topicIds).toEqual(['recovery', 'motor-recovery', 'driving-work', 'psychosocial-recovery', 'poststroke-primary-care']);
+    // 2026-12-25: + aphasia and visual recovery (not reviewed) and rehabilitation access (AHA's summary for physical therapists).
+    expect(coverage('aha-stroke-rehabilitation-2026').topicIds).toEqual(['recovery', 'motor-recovery', 'driving-work', 'psychosocial-recovery', 'poststroke-primary-care', 'aphasia', 'visual-recovery', 'rehab-access']);
     for (const id of ['motor-recovery', 'driving-work']) expect(source(topic(id), '42657476'), id).toBeTruthy();
   });
 });
