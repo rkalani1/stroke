@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## v7.15.4 — 2026-12-25 — Typed times keep their AM or PM
+
+Fixes one fault in how typed times were read in the Encounter, found in a keyboard check on 2026-12-25 and present since October 2, 2026. The Protocols tab is unchanged.
+
+- **Typed event times:** on a desktop, typing a time such as 0615AM over an evening time kept the old PM, so last known well, the treatment clock and the thrombolysis window could be 12 hours wrong with no warning. The typed AM or PM now counts. It affected last known well, discovery, and every timeline and treatment time.
+- **Incomplete dates and times:** an entry without all its parts (for example, no AM or PM) was not recorded, and nothing said so. The field now says "not recorded" when you leave it.
+- **"Set to now":** these fields now show hours and minutes; the recorded time still keeps the seconds.
+
 ## v7.15.3 — 2026-12-16 — Local imaging studies from the study team's 2026-12-15 list
 
 Brings the local studies in Database in line with the study team's list of 2026-12-15: four prospective, single-site, investigator-initiated observational imaging studies, all recruiting, none registered on ClinicalTrials.gov (a registry search found none). The Protocols tab is unchanged.

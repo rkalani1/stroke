@@ -39,7 +39,9 @@ describe('reported NIHSS browser binding', () => {
       expect(await lkwDate.inputValue()).toBe('');
       await page.getByRole('button', { name: 'Set LKW to now', exact: true }).click();
       expect(await lkwDate.inputValue()).toBe('2026-10-01');
-      expect(await lkwTime.inputValue()).toBe('11:45:30');
+      expect(await lkwTime.inputValue()).toBe('11:45');
+      // The field shows minutes; the clock keeps the seconds that "Set to now" recorded.
+      expect(await page.evaluate(() => window.state.note.lkwTime)).toBe('11:45:30');
       await lkwTime.fill('10:00');
       await page.getByRole('button', { name: 'Generate Pulsara summary', exact: true }).click();
       page.once('dialog', dialog => dialog.dismiss());
@@ -48,19 +50,19 @@ describe('reported NIHSS browser binding', () => {
       expect(await page.getByRole('button', { name: 'Copy this preview', exact: true }).count()).toBe(1);
       page.once('dialog', dialog => dialog.accept());
       await page.getByRole('button', { name: 'Set LKW to now', exact: true }).click();
-      expect(await lkwTime.inputValue()).toBe('11:45:30');
+      expect(await lkwTime.inputValue()).toBe('11:45');
       expect(await page.getByRole('button', { name: 'Copy this preview', exact: true }).count()).toBe(0);
       await page.getByText('Discovery / wake-up details', { exact: true }).click();
       await page.getByRole('button', { name: 'Set Discovery to now', exact: true }).click();
-      expect(await page.getByLabel('Discovery time (local)', { exact: true }).inputValue()).toBe('11:45:30');
+      expect(await page.getByLabel('Discovery time (local)', { exact: true }).inputValue()).toBe('11:45');
       await page.getByRole('button', { name: 'Set IVT timestamp to now', exact: true }).click();
-      expect(await page.getByLabel('IVT administration timestamp (local)', { exact: true }).inputValue()).toBe('2026-10-01T11:45:30');
+      expect(await page.getByLabel('IVT administration timestamp (local)', { exact: true }).inputValue()).toBe('2026-10-01T11:45');
       expect(await page.getByLabel('IV thrombolytic administration explicitly recorded').isChecked()).toBe(false);
       expect(await page.locator('body').innerText()).toContain('Monitoring timer inactive');
       await page.getByText('Consultation timer & event timeline', { exact: true }).click();
       await page.getByRole('button', { name: 'Set ED arrival to now', exact: true }).click();
       expect(await page.evaluate(() => window.state.timeline.arrival)).toBe('2026-10-01T18:45:30.000Z');
-      expect(await page.getByLabel('ED arrival (local)', { exact: true }).inputValue()).toBe('2026-10-01T11:45:30');
+      expect(await page.getByLabel('ED arrival (local)', { exact: true }).inputValue()).toBe('2026-10-01T11:45');
     } finally { await page.close(); }
   });
   it('preserves actual clock instants during the repeated DST hour', async () => {
@@ -70,7 +72,7 @@ describe('reported NIHSS browser binding', () => {
       await page.evaluate(() => { window.testNow = Date.parse('2026-11-01T09:30:00Z'); Date.now = () => window.testNow; });
       await page.addScriptTag({ content: script });
       await page.getByRole('button', { name: 'Set LKW to now', exact: true }).click();
-      expect(await page.getByLabel('LKW time (local)', { exact: true }).inputValue()).toBe('01:30:00');
+      expect(await page.getByLabel('LKW time (local)', { exact: true }).inputValue()).toBe('01:30');
       expect(await page.locator('#context').innerText()).toContain('LKW: 0 min elapsed');
       expect(await page.evaluate(() => window.state.note.lkwClock.instant)).toBe('2026-11-01T09:30:00.000Z');
       await page.getByText('Discovery / wake-up details', { exact: true }).click();
