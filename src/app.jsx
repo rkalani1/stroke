@@ -195,12 +195,16 @@ function App() {
     if (!location.hash) history.replaceState(null, '', `${location.pathname}${location.search}#/encounter`);
     // The per-surface memory below is the only scroll restoration on hash routes.
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    // A hash the page has no element for makes the browser scroll to the top, and on a slow device it does so
+    // before the route change arrives. So where a surface was left is taken when the person acts, not later.
+    const mark = () => { const memory = scrollMemory.current; memory.left = { surface: memory.surface, sub: memory.sub, y: window.scrollY }; };
     // Each surface keeps its own scroll position (per sub-tab) unless the route names a target.
     const changed = () => {
       const next = parseWorkspaceRoute(location.hash), memory = scrollMemory.current, sub = next.sub || '';
       if (utilitiesRef.current?.open) utilitiesRef.current.open = false;
       if (next.surface !== memory.surface) {
-        memory.positions[memory.surface] = { sub: memory.sub, y: window.scrollY };
+        const left = memory.left?.surface === memory.surface && memory.left.sub === memory.sub ? memory.left.y : window.scrollY;
+        memory.positions[memory.surface] = { sub: memory.sub, y: left };
         const saved = memory.positions[next.surface];
         memory.pending = next.target || next.tool || next.section || next.focusId || memory.focus ? null : { surface: next.surface, y: saved && saved.sub === sub ? saved.y : 0 };
       }
@@ -208,7 +212,11 @@ function App() {
       setRoute(next); if (next.surface === 'protocols') setProtocolVisited(true); if (next.surface === 'trials') setTrialsVisited(true); if (next.surface === 'evidence') setEvidenceVisited(true);
     };
     window.addEventListener('hashchange', changed);
-    return () => window.removeEventListener('hashchange', changed);
+    ['pointerdown', 'keydown'].forEach(type => window.addEventListener(type, mark, { passive: true, capture: true }));
+    return () => {
+      window.removeEventListener('hashchange', changed);
+      ['pointerdown', 'keydown'].forEach(type => window.removeEventListener(type, mark, { capture: true }));
+    };
   }, []);
   useLayoutEffect(() => {
     const memory = scrollMemory.current;
