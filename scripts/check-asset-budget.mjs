@@ -201,7 +201,7 @@ const precache = corePrecacheBytes();
 // hold by time since LKW, BP cues for low values and beyond 24 h, the recorded-dose check, more drug names in the
 // safety list, the 2026 ICH limits), search in the words clinicians use, worksheet questions that were asked elsewhere,
 // and the layout and accessibility rules for them. Measured at the release build: initial 146.1 KB gzip /
-// 424.4 KB raw; all JS 300.4 KB gzip / 978.9 KB raw; tailwind.css 125.6 KB. The smaller fonts
+// 424.5 KB raw; all JS 300.4 KB gzip / 979.0 KB raw; tailwind.css 125.6 KB. The smaller fonts
 // save 45 KB, so a first visit still downloads less than 7.15.3 did. Nothing safety-related was trimmed. Reviewed ceilings
 // keep 1–2% headroom: initial 148 KB gzip / 432 KB raw, all JS 306 KB gzip / 996 KB raw, CSS 128 KB.
 const checks = [
@@ -218,7 +218,7 @@ const checks = [
     id: 'app-js-raw',
     label: 'Initial module graph (raw)',
     actual: sumSizes(manifest.initial, sizeOf),
-    budget: 432 * KB, // 7.16.0 (measured 424.4 KB); before 7.16.0 400 KB: 7.15.0 (measured 393.5 KB); 7.12.0 was 390 KB: 7.12.0 (measured 381.7 KB); 7.9.0 was 380 KB: 7.9.0 (measured 376.9 KB; 377.4 KB at the final build); 7.8.0 was 376 KB (measured 366.5 KB)
+    budget: 432 * KB, // 7.16.0 (measured 424.5 KB); before 7.16.0 400 KB: 7.15.0 (measured 393.5 KB); 7.12.0 was 390 KB: 7.12.0 (measured 381.7 KB); 7.9.0 was 380 KB: 7.9.0 (measured 376.9 KB; 377.4 KB at the final build); 7.8.0 was 376 KB (measured 366.5 KB)
     unit: MB,
     unitLabel: 'MB',
     note: 'parse/execute cost scales with this, not the gzip figure',
@@ -231,7 +231,7 @@ const checks = [
   {
     id: 'all-js-raw', label: 'All offline JavaScript (raw)',
     actual: sumSizes(manifest.files.map(file => file.path), sizeOf),
-    budget: 996 * KB, unit: MB, unitLabel: 'MB', note: '', // 7.16.0 (measured 978.9 KB); before 7.16.0 936 KB: 7.15.0 (measured 920.0 KB); 7.14.0 was 916 KB: 7.14.0 (measured 898.5 KB); 7.12.0 was 884 KB
+    budget: 996 * KB, unit: MB, unitLabel: 'MB', note: '', // 7.16.0 (measured 979.0 KB); before 7.16.0 936 KB: 7.15.0 (measured 920.0 KB); 7.14.0 was 916 KB: 7.14.0 (measured 898.5 KB); 7.12.0 was 884 KB
   },
   {
     id: 'tailwind-css',
