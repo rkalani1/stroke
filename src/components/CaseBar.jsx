@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import { activeNote, encounterTiming, encounterNihss, encounterVolume, validTimestamp, parsePreIvtBp } from '../workspace-state.js';
-import { numericInput, reviewedGcs, evaluateWakeUpScreen, wakeUpPremorbidGap, sleepMidpointIssue, ACE_INHIBITOR } from '../encounter-clinical-review.js';
+import { numericInput, reviewedGcs, evaluateWakeUpScreen, wakeUpPopulationGap, wakeUpPremorbidGap, sleepMidpointIssue, ACE_INHIBITOR } from '../encounter-clinical-review.js';
 import { ivtHold } from '../ivt-hold.js';
 import { encounterHoldCue } from '../encounter-overview.js';
 import { calculateTNKDoseReviewed, calculateAlteplaseDoseReviewed } from '../calculators.js';
@@ -151,8 +151,12 @@ export function caseSummary(state, nowMs) {
     administered: Boolean(administered), administeredAt: administered ? dayClock(state.actions.administrationTime, nowMs) : '',
     administrationIncomplete,
     glucose: glucose === null ? '' : String(glucose),
-    // 50 and 400 are the IVT limits; hypoglycemia is treated below 60 (ais-2026-81, COR 1, acute ischemic stroke).
-    glucoseFlag: glucose === null ? '' : glucose < 50 || glucose > 400 ? 'Glucose outside 50–400 mg/dL' : glucose < 60 ? `Glucose below 60 mg/dL: treat hypoglycemia${acuteIschemic ? ' (AHA/ASA 2026, COR 1)' : ''}` : '',
+    // 50 and 400 are the IVT limits; hypoglycemia is treated below 60 (ais-2026-81, COR 1, acute ischemic stroke). The
+    // treatment instruction comes first and is given for every glucose below 60 in every working diagnosis: the IVT band
+    // is wider, so testing it first dropped the instruction as the hypoglycemia worsened, and named a window that cannot
+    // apply to a bleed or a TIA. Where both hold, both sentences are given, and the Encounter asks for the correction
+    // after the last one.
+    glucoseFlag: glucose === null ? '' : [glucose < 60 ? `Glucose below 60 mg/dL: treat hypoglycemia${acuteIschemic ? ' (AHA/ASA 2026, COR 1)' : ''}` : '', glucose < 50 || glucose > 400 ? 'Glucose outside 50–400 mg/dL' : ''].filter(Boolean).join('. '),
     weight: weight === null ? '' : `${Math.round(weight * 10) / 10}`,
     // Why no dose is shown when nothing is held: name the missing input, not a generic one.
     doseNote: state.decisions?.ivt === 'Not recommended' ? 'IVT clinician decision is Not recommended; no dose shown' : `${!['TNK', 'Alteplase'].includes(state.drug) ? `Select the IV thrombolytic${weight === null ? ' and enter a valid weight (kg)' : ''}` : 'Enter a valid weight (kg)'} in Encounter for dose arithmetic; not an eligibility decision`,
@@ -221,7 +225,12 @@ function doseHold(state, nowMs, timing, weight, age) {
   if ((state.note.lkwUnknown || timing.hours > 4.5) && state.decisions?.ivt !== 'Recommended') {
     const note = activeNote(state), at = new Date(nowMs), wake = evaluateWakeUpScreen(note, at), midpoint = wake.extendEligible && !wake.wakeUpEligible && sleepMidpointIssue(note, at);
     if (midpoint) return { value: 'Held', flag: 'caution', detail: 'check time', title: `Sleep midpoint ${midpoint}; no dose shown unless the IVT decision is Recommended` };
-    if (!wake.extendEligible && (!wake.wakeUpEligible || wakeUpPremorbidGap(note, at))) return { value: 'Held', flag: 'caution', detail: state.note.lkwUnknown ? 'onset unknown' : 'past 4.5 h', title: `${state.note.lkwUnknown ? 'LKW unknown' : 'More than 4.5 h since LKW'} and ${wake.wakeUpEligible ? 'the WAKE-UP MRI screen also needs a pre-stroke mRS of 0–1' : 'no imaging-selected screen met'}; no dose shown unless the IVT decision is Recommended` };
+    // Age above 80 or NIHSS above 25 holds the MRI screen itself: the bar then names the trial limit, as the Encounter's
+    // IVT line does, instead of reading as a screen nobody documented (wakeUpPopulationGap in encounter-clinical-review.js).
+    const population = wake.wakeUpEligible ? null : wakeUpPopulationGap(note, at);
+    if (!wake.extendEligible && (!wake.wakeUpEligible || wakeUpPremorbidGap(note, at))) return { value: 'Held', flag: 'caution', detail: state.note.lkwUnknown ? 'onset unknown' : 'past 4.5 h',
+      title: population ? `${state.note.lkwUnknown ? 'LKW unknown' : 'More than 4.5 h since LKW'}. ${population.text} No dose shown unless the IVT decision is Recommended.`
+        : `${state.note.lkwUnknown ? 'LKW unknown' : 'More than 4.5 h since LKW'} and ${wake.wakeUpEligible ? 'the WAKE-UP MRI screen also needs a pre-stroke mRS of 0–1' : 'no imaging-selected screen met'}; no dose shown unless the IVT decision is Recommended` };
   }
   return null;
 }

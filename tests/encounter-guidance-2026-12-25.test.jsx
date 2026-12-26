@@ -28,6 +28,12 @@ const make = (patch = {}) => {
 const render = state => renderToStaticMarkup(<Encounter state={state} update={() => {}} now={NOW} onGenerate={() => {}} onCopy={() => {}} copyStatus="" />);
 const text = html => html.replace(/<[^>]+>/g, '');
 const cue = state => encounterOverview(state, NOW).next?.label;
+// Every contraindication item answered: the bulk "No" for the items no entered value bears on, and for each item that
+// one does, the answer the entry implies ("Yes" where the value would contradict a "No").
+const answered = state => {
+  const signals = safetyChecklistSignals(state.note, NOW, state.details);
+  return { ...bulkNoPatch({}, signals), ...Object.fromEntries(Object.keys(signals).map(id => [id, Boolean(signals[id].conflict)])) };
+};
 
 // What a clinician enters when a cue names it: [part of the state, fields].
 const ENTRY = {
@@ -47,8 +53,10 @@ const ENTRY = {
   Age: () => ({ note: { age: '71' } }),
   Weight: () => ({ note: { weight: '82' } }),
   'Baseline mRS': () => ({ note: { premorbidMRS: '0' } }),
-  // Reviewed, with "No" for every item that no entered value bears on (the form's own bulk answer).
-  'Safety review': (dx, state) => ({ note: { ivtContraindicationsReviewed: true, tnkContraindicationChecklist: bulkNoPatch({}, safetyChecklistSignals(state.note, NOW, state.details)) } }),
+  // Reviewed, with "No" for every item that no entered value bears on (the form's own bulk answer) and an individual
+  // answer for each item an entered value relates to, which the bulk answer leaves open: "Yes" where the value would
+  // contradict a "No". The screen and this cue both wait for every item (Encounter.jsx, encounter-overview.js).
+  'Safety review': (dx, state) => ({ note: { ivtContraindicationsReviewed: true, tnkContraindicationChecklist: answered(state) } }),
   'IVT clinician decision': () => ({ decisions: { ivt: 'Recommended' } }),
   'Vessel imaging': () => ({ note: { vesselOcclusion: ['M1'] } }),
   ASPECTS: () => ({ aspects: '8' }),
@@ -118,11 +126,10 @@ describe('the Next cue names what the decision waits for, in order (10, 23)', ()
     expect(steps.slice(0, 16)).toEqual(ORDER.ischemic.filter(label => !['Working diagnosis', 'Anticoagulant exposure'].includes(label)).concat('Safety review'));
     expect(encounterOverview(state, NOW)).toMatchObject({ missing: [], next: { label: 'Safety review', target: 'safety-title' } });
   });
-  // An uncertain CT, and after a completed safety review a BP or glucose outside the IVT limits, hold the dose, not the guide.
+  // An uncertain CT, and after a completed safety review a BP outside the IVT limits, hold the dose, not the guide.
   it.each([
     [{ ctHemorrhageStatus: 'uncertain' }, { label: 'CT hemorrhage review', target: 'input-ct-review' }],
-    [{ presentingBP: '185/80' }, { label: 'BP not below 185/110', target: 'input-sbp' }], [{ presentingBP: '170/110' }, { label: 'BP not below 185/110', target: 'input-sbp' }],
-    [{ glucose: '45' }, { label: 'Glucose outside 50–400 mg/dL', target: 'input-glucose' }], [{ glucose: '401' }, { label: 'Glucose outside 50–400 mg/dL', target: 'input-glucose' }]
+    [{ presentingBP: '185/80' }, { label: 'BP not below 185/110', target: 'input-sbp' }], [{ presentingBP: '170/110' }, { label: 'BP not below 185/110', target: 'input-sbp' }]
   ])('names %j just before the IVT decision, and again once nothing is missing', (note, named) => {
     const { steps, state } = follow('ischemic', make({ note: { diagnosisCategory: 'ischemic', ...note } }), named.label);
     expect([steps[0], steps.at(-1)]).toEqual(['LKW date and time', 'Safety review']);
@@ -132,6 +139,23 @@ describe('the Next cue names what the decision waits for, in order (10, 23)', ()
     const decided = enter(state, { decisions: { ivt: 'Specialist review' } });
     expect(cue(decided)).toBe('Vessel imaging');
     expect(encounterOverview(enter(decided, { note: { vesselOcclusion: ['None'] }, decisions: { evt: 'Not recommended' }, actions: { disposition: 'Admission' } }), NOW)).toMatchObject({ missing: [], next: named });
+  });
+  // A glucose outside the IVT limits is a contraindication item too (low/high glucose), which the bulk "No" leaves for an
+  // individual answer. Until it is answered the review is not complete, so the cue names the review, as the IVT screen
+  // does, and the case bar keeps naming the entry to correct; answering it records the concern, which holds in its place.
+  it.each([[{ glucose: '45' }, 'lowGlucose'], [{ glucose: '401' }, 'highGlucose']])('names the open review for %j, and the case bar the entry', (note, id) => {
+    const named = { label: 'Glucose outside 50–400 mg/dL', target: 'input-glucose' }, review = { label: 'Safety review', target: 'safety-title' };
+    // Answered, the item is a recorded concern, which holds in place of the entry.
+    const { state } = follow('ischemic', make({ note: { diagnosisCategory: 'ischemic', ...note } }));
+    expect(state.note.tnkContraindicationChecklist[id]).toBe(true);
+    expect(encounterOverview(state, NOW)).toMatchObject({ missing: [], next: review, hold: { cause: 'review' } });
+    // With the form's bulk "No" alone that item is still open, so the review is not complete.
+    const bulk = enter(state, { note: { tnkContraindicationChecklist: bulkNoPatch({}, safetyChecklistSignals(state.note, NOW, state.details)) } });
+    expect(bulk.note.tnkContraindicationChecklist[id]).toBeUndefined();
+    expect(encounterOverview(bulk, NOW)).toMatchObject({ missing: [review], next: review });
+    expect(text(render(bulk))).toContain('Complete the IVT contraindication review');
+    // The case bar's link to the held dose still opens the entry to correct.
+    expect(encounterHoldCue(bulk, NOW)).toEqual(named);
   });
   it('puts a correction first: hemorrhage on CT, or a "No" that an entered value contradicts', () => {
     const started = make({ note: { diagnosisCategory: 'ischemic' } });
