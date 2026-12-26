@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## v7.18.1 — 2026-12-26 — The fields stay where they are
+
+- **Typing a time no longer moves the fields below it.** The button above the Encounter names the next entry to
+  make, and that name grows a line as entries are filled in; every field below it then moved down 13 px, so a tap
+  aimed at Now could land above the button. The button reserves the taller line, and the measured movement is zero.
+- **Seven trial messages** used a hyphen where the app writes a range with an en dash ("not 14–180 days").
+
 ## v7.18.0 — 2026-12-26 — The rest of the December review
 
 Everything the second review left open, each item reproduced before it was changed and each change covered by a test.

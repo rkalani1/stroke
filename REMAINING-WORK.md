@@ -30,7 +30,6 @@ Open items only, checked against the code on December 26, 2026. Finished work is
 - **Drug labels:** US label pages could not be opened on December 25, 2026. Check the label dates in the DOAC dose check and the asundexian label (last read on December 10, 2026).
 - **Scale definitions:** the HAS-BLED and modified Fisher full texts are still unread, but their abstracts were read on December 26, 2026 and confirm what the app implements: HAS-BLED's elderly item is "> 65 years" (Pisters 2010, Chest, PMID 20299623) and the modified Fisher grades are built from cisternal blood and intraventricular hemorrhage, 0 to 4 (Frontera 2006, Neurosurgery, PMID 16823296). What the abstracts do not settle: the exact per-grade thickness wording and the HAS-BLED alcohol unit, which follows the 2023 AF guideline.
 - **No recorded clinical review date:** NIHSS, GCS, creatinine clearance, ICH score, ICH volume and the mRS descriptors.
-- **Trials messages:** seven exclusion messages use hyphen ranges, such as "not 14-180 days" (`error` in `src/evidence/screenerTrials.json`).
 
 ## From the review of December 26, 2026
 
@@ -54,8 +53,7 @@ says "not enrolling locally".
 ## Engineering
 
 - **Size budgets:** 7.16.0 raised the ceilings (initial JavaScript 137 to 148 KB gzip, all JavaScript 282 to 306 KB) and keeps 1–2% headroom. Before the next raise, two parts could load later, neither for free: the note builder (6.7 KB less at first load, 2 KB more offline, and Copy waits for a second file) and the Encounter worksheets (up to 6.8 KB, but the identifier check before Copy reads them).
-- **Latency limits (engineering-19):** the browser smoke test allows 40–46 s per run and 15–22 s per section; measured times were under 8 s and 4 s. The `live/*` limits are never read, and the advisory step in `live-smoke.yml` repeats the step before it. Proposed: 20 s and 8 s, and delete the February 2026 latency files.
-- **"Now" right after typing:** the line under the field grows when a typed time settles, which moves the Now button. A click that starts before the settle can be lost (measured in Chromium with a stopped clock; with a running clock the click landed every time). Reserving the line's height would remove it.
+- **Latency limits (engineering-19):** the browser smoke test allows 40–46 s per run and 15–22 s per section; measured times are under 8 s and 4 s. Left loose on purpose: on December 26, 2026 a cold browser cache added twelve minutes to a build-runner job, and a tight limit would have turned that into a failed release rather than a slow one.
 - **Real devices:** the recorded checks of install, launch and offline use ran in headless Chromium, not on a phone.
 - **iOS launch images (PWA-05):** 12 sizes exist; several current devices have none.
 - **iOS package:** `Package.swift` pins Capacitor 8.3.1, but `package-lock.json` has 8.6.2. Run `npx cap sync ios` before an iOS build.
