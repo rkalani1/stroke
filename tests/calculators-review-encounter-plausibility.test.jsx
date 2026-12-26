@@ -63,6 +63,16 @@ describe('ABC/2 slice thickness entered in centimeters (Kothari: C = slices × t
     expect(v('1', '1', '0.5', '4')).toMatchObject({ cCm: 0.2 });
     for (const args of [['5', '4', '5', '6'], ['5', '4', '0.625', '48'], ['5', '4', '0.5', '60'], ['5', '4', '0.625', '32'], ['5', '4', '', '6'], ['5', '4', '0.5', '1.5']]) expect(v(...args)).toBeNull();
   });
+  it('passes a correctly entered thin-slice series whose slice count rules centimeters out', () => {
+    // 20 slices of 1 mm give C = 2.0 cm, under half of the 5 cm smaller axial diameter, yet the entry is right:
+    // read as centimeters those slices would span 20 cm, past the 15 cm this app treats as implausible for a
+    // single intracranial dimension, so the thickness can only be the millimeters entered.
+    expect(v('6', '5', '1', '20')).toBeNull();
+    expect(v('5', '4', '0.625', '30')).toBeNull();
+    // At 15 slices of 1 mm the centimeter reading is still possible (15 cm), so the small C is still named.
+    expect(v('6', '5', '1', '15')).toMatchObject({ cCm: 1.5 });
+    expect(v('6', '5', '1', '16')).toBeNull();
+  });
   const ich = volume => renderEncounter({ state: { volume, ich: { ivh: false, infratentorial: false }, gcs: { eye: '3', verbal: '4', motor: '6' } }, note: { diagnosisCategory: 'ich', age: '70' } });
   it('keeps the estimate visible with a non-blocking caution beside volume and score', () => {
     const html = ich({ a: '5', b: '4', thicknessMm: '0.5', numSlices: '6' });

@@ -1,3 +1,4 @@
+import { caseSummary } from './components/CaseBar.jsx';
 import { numericInput } from './encounter-clinical-review.js';
 import { TIA_RISK_FIELDS } from './encounter-details.js';
 import { ivtHold } from './ivt-hold.js';
@@ -62,7 +63,11 @@ export function encounterOverview(state, now) {
   // the case bar and is named once nothing is missing.
   const hold = ivtHold(state, now), held = encounterHoldCue(state, now), [first] = missing;
   const correction = hold?.contradicted ? HOLD_CUES.contradicted : (hold?.cause === 'ct-present' || first?.target === 'input-ivt-decision' && held !== HOLD_CUES.review) && held;
-  return { missing, hold, next: correction || first || held };
+  // The case bar holds the thrombolytic dose for more than a safety review: an implausible weight, an age under 18, an
+  // unusable time or a closed window (doseHold in components/CaseBar.jsx). Report that hold too, so this bar never reads
+  // as recorded-and-nothing-held while the bar beside it shows the dose held.
+  const doseHeld = ['Held', 'Check weight', 'Not shown'].includes(caseSummary(state, now).dose?.value);
+  return { missing, hold, doseHeld, next: correction || first || held };
 }
 
 // The case bar's IVT hold and this cue name the same next field (ivt-hold.js).

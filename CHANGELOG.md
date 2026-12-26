@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## v7.18.0 — 2026-12-26 — The rest of the December review
+
+Everything the second review left open, each item reproduced before it was changed and each change covered by a test.
+
+- **The Encounter says what it is holding back.** An examination change that clears the safety attestation now says so beside the checkbox, instead of leaving the screen reading as if a checklist item were unanswered. A thrombolytic recorded without its agent is named on the case bar rather than reading as nothing given (the dose and the 24 h schedule still wait for the agent). A perfusion mismatch measured over a large ischemic core is no longer accepted as imaging selection after 4.5 h. The at-a-glance line reads as a hold whenever the case bar holds the dose, not only when the safety review does.
+- **Worksheets name their points.** Every Yes/No item shows what it scores, as the select items already did, and the age taken from the Encounter shows its contribution. The STOP-BANG copy carries the BMI it displays and reads "<35.0" below the threshold as it reads ">35.0" above it. The Canadian TIA score is shown on its own −3 to 23 scale instead of as a fraction. mTICI 2b now covers exactly half the territory, which fell between the grades. The ABC/2 slice-thickness caution only fires where the unit is genuinely in doubt.
+- **Controls look like controls.** A disabled checkbox in the dark theme is drawn by the app rather than by the browser, where it read as ticked. The segmented controls answer the pointer like every other selection control. The count line under the heading is built the same way on Trials, Evidence and Calculators.
+- **Lighter search, truer measurements.** The global search no longer loads the trial eligibility engine to print 24 subtitles. The size report gives the precache row in gzip beside its raw bytes, so the first-visit figure is the one a clinician actually downloads. An unused benchmark script is gone.
+- **The copied trial summary** carries what the Later cards show — what is met, what remains to confirm, the pathway — while the registry link stays a candidate's, so the note remains readable. The closed group says "not enrolling locally", which is what it means: the registry record is recruiting.
+- **Checked and left:** the Calculators-unmounts asymmetry (measured at about 13 ms), the pale unanswered Yes/No control (a contested WCAG question), and the citation registry's empty verification notes (inside the Protocols lock).
+
+The Protocols tab is unchanged.
+
 ## v7.17.1 — 2026-12-26 — Follow the surface until it is there
 
 - **Reopening a surface restores the place again.** 7.17.0 stopped the retry once the page height had been

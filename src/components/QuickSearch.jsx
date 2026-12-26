@@ -3,8 +3,7 @@ import { useReferenceData } from '../reference-resource.js';
 import { buildSearchIndex, searchIndex, groupResults } from '../quick-search-index.js';
 import { focusEncounterTarget } from '../encounter-overview.js';
 import { revealProtocolTarget } from '../protocol-navigation.js';
-import { screenerTrials } from '../evidence/screenerTrials.js';
-import { enrollmentLabel } from '../evidence/screener-eval.js';
+import { SEARCH_TRIALS } from '../evidence/search-trials.js';
 
 // Where to start before a search, or when nothing matches. A bare id is a quick-reference card of the current
 // protocol tab.
@@ -13,14 +12,13 @@ const STARTS = [
   ['IVT contraindications', '#/protocols/ischemic/contraindications'], ['EVT eligibility', '#/protocols/ischemic/evt'],
   ['NIHSS', '#/encounter/nihss'], ['ICH score', '#/encounter/ich-score'], ['ICH volume', '#/encounter/ich-volume'], ['Trial screener', '#/trials']
 ];
-// The Trials database profiles, built once so the memoized index keeps its identity across
-// renders. Status leads the subtitle (the database's own label) so truncation never hides it;
-// the full study name and bedside summary (population, condition, intervention) are searchable
-// as body text so they rank below Evidence matches.
-export const SEARCH_TRIALS = screenerTrials.map(trial => ({
-  acronym: trial.acronym, nct: trial.externalMetadata?.nct, keywords: trial.externalMetadata?.registryAcronym,
-  subtitle: [enrollmentLabel(trial), trial.exactFullStudyName].filter(Boolean).join(' · '), body: `${trial.exactFullStudyName} ${trial.conciseBedsideSummary}`
-}));
+// The Trials database profiles, as the small projection in src/evidence/search-trials.js rather than
+// the registry itself: these rows are a constant, so the memoized index keeps its identity across
+// renders, and the first search no longer downloads the study criteria it never reads. Status leads
+// the subtitle (the database's own label) so truncation never hides it; the full study name and
+// bedside summary (population, condition, intervention) are searchable as body text so they rank
+// below Evidence matches.
+export { SEARCH_TRIALS };
 const groupId = group => `qs-group-${group.toLowerCase().replace(/[^a-z]+/g, '-')}`;
 
 // One search across navigation, protocols, calculators, evidence and trials.

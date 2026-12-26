@@ -140,6 +140,11 @@ export function updateEncounter(state, updater) {
   const nihssChanged = JSON.stringify(nihssSourceInput(next)) !== JSON.stringify(nihssSourceInput(state));
   // A post-treatment re-examination does not reopen the pre-treatment safety review.
   let note = nihssChanged && !(next.actions?.administered && next.actions?.administrationTime) ? { ...next.note, ivtContraindicationsReviewed: false } : next.note;
+  // An attestation the examination cleared is not the same as one never given, so Encounter says so beside the checkbox.
+  // Recorded top-level, like nihssBulkZero, so Protocols inputs are unchanged; and only while it holds, so an encounter
+  // with nothing else entered stays empty (encounter-persistence.js). A new attestation ends it.
+  const safetyReviewStale = !note.ivtContraindicationsReviewed
+    && (nihssChanged && state.note.ivtContraindicationsReviewed === true || next.safetyReviewStale === true) || undefined;
   for (const prefix of ['lkw', 'discovery', 'ct', 'cta']) {
     const key = `${prefix}Clock`, clock = note[key];
     const edited = note[`${prefix}Date`] !== state.note[`${prefix}Date`] || note[`${prefix}Time`] !== state.note[`${prefix}Time`];
@@ -150,7 +155,7 @@ export function updateEncounter(state, updater) {
   if (note.lastDOACType !== state.note.lastDOACType && note.anticoagulantDoseIntent) note = { ...note, anticoagulantDoseIntent: '' };
   const anticoagulationChanged = contextChanged || JSON.stringify(anticoagulationSources(next)) !== JSON.stringify(anticoagulationSources(state));
   const dapt = { ...next.dapt, ...(contextChanged || nihssChanged ? { reperfusionExcluded: undefined } : {}), ...(anticoagulationChanged ? { anticoagulationReview: undefined } : {}) };
-  return { ...next, note, dapt, revision: state.revision + 1, draft: state.draft ? { ...state.draft, stale: true } : null };
+  return { ...next, note, dapt, safetyReviewStale, revision: state.revision + 1, draft: state.draft ? { ...state.draft, stale: true } : null };
 }
 // The Pulsara / Epic note goes with an acute consultation and the Follow-up note with a follow-up, so one choice sets
 // both; a format picked for another purpose stays.

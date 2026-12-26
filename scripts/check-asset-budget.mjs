@@ -62,15 +62,17 @@ function corePrecacheBytes() {
   const expectedChunks = manifest.files.filter(file => file.path !== manifest.entry).map(file => './' + file.path).sort();
   if (JSON.stringify([...chunks].sort()) !== JSON.stringify(expectedChunks)) manifestProblems.push('Service-worker chunk list does not match the generated browser manifest');
   const assets = [...eval(match[1]), ...chunks];
-  let total = 0;
+  // The ceiling is on raw install bytes; gzipTotal is what the install actually transfers,
+  // since the fonts and images in here do not compress the way the JavaScript rows do.
+  let total = 0, gzipTotal = 0;
   const missing = [];
   for (const asset of assets) {
     const rel = asset === './' ? 'index.html' : asset.replace(/^\.\//, '');
     const size = sizeOf(rel);
     if (size === null) missing.push(rel);
-    else total += size;
+    else { total += size; gzipTotal += gzipSizeOf(rel); }
   }
-  return { total, count: assets.length, missing };
+  return { total, gzipTotal, count: assets.length, missing };
 }
 
 const precache = corePrecacheBytes();
@@ -249,7 +251,11 @@ const checks = [
     budget: 2.3 * MB,
     unit: MB,
     unitLabel: 'MB',
-    note: 'what a first-time visitor downloads before the app is offline-ready',
+    // The ceiling counts raw bytes, so this row is not comparable with the gzip rows above:
+    // the raw figure is about three times what a first visit transfers. `transfer` carries the
+    // gzip total, printed beside the raw one, so "what a visitor downloads" is a measured number.
+    transfer: precache.gzipTotal,
+    note: 'raw install bytes; the gzip figure beside it is what a first-time visitor downloads before the app is offline-ready',
   },
 ];
 
@@ -264,7 +270,7 @@ if (asJson) {
     ok: results.every((r) => r.ok) && !precache.missing.length && !manifestProblems.length,
     manifestProblems,
     precacheMissing: precache.missing,
-    checks: results.map(({ id, label, actual, budget, ok }) => ({ id, label, actual, budget, ok })),
+    checks: results.map(({ id, label, actual, budget, ok, transfer }) => ({ id, label, actual, budget, ok, ...(transfer === undefined ? {} : { transfer }) })),
   }, null, 2));
 } else {
   console.log('Asset budget');
@@ -278,6 +284,7 @@ if (asJson) {
     const budget = (r.budget / r.unit).toFixed(r.unit === MB ? 2 : 0);
     console.log(
       `  ${r.ok ? '✓' : '✗'} ${r.label.padEnd(42)} ${actual.padStart(8)} / ${budget} ${r.unitLabel} (${pct}% of budget)`
+      + (r.transfer === undefined ? '' : ` — ${(r.transfer / r.unit).toFixed(r.unit === MB ? 2 : 0)} ${r.unitLabel} gzip downloaded`)
       + (r.note && !r.ok ? `\n      ${r.note}` : ''),
     );
   }

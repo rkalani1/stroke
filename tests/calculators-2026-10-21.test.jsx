@@ -420,11 +420,11 @@ describe('worksheet copy text, search and deep links', () => {
     phq2: { supplementary: { phq2: { phq2_q1: '1', phq2_q2: '2' } } },
     'stop-bang': { note: { age: '60', sex: 'M', weight: '80', heightCm: '175' }, supplementary: { 'stop-bang': { sb_snoring: true, sb_tired: false, sb_observed: false, sb_pressure: true, neckCm: '16' } } }
   };
-  const expected = { abcd2: 'ABCD²: 4/7', chadsvasc: 'CHA₂DS₂-VASc: 5/9', 'has-bled': 'HAS-BLED: 3/9', rope: 'RoPE: 9/10', pascal: 'PASCAL category: Probable', phases: 'PHASES: 8/22', 'mrs-descriptors': 'Baseline mRS descriptor 3', 'hunt-hess': 'Hunt–Hess grade: 2', wfns: 'WFNS grade: 2 (GCS 14).', 'modified-fisher': 'Modified Fisher grade: 4', mtici: 'mTICI reperfusion grade: 2b', nascet: 'NASCET carotid stenosis: 60% (left ICA).', 'aspects-regions': 'ASPECTS regional worksheet: 9/10 (right hemisphere).', 'pc-aspects-regions': 'pc-ASPECTS regional worksheet: 8/10.', phq2: 'PHQ-2: 3/6.', 'stop-bang': 'STOP-BANG: 4/8.' };
+  const expected = { abcd2: 'ABCD²: 4/7', chadsvasc: 'CHA₂DS₂-VASc: 5/9', 'has-bled': 'HAS-BLED: 3/9', rope: 'RoPE: 9/10', pascal: 'PASCAL category: Probable', phases: 'PHASES: 8/22', 'mrs-descriptors': 'Baseline mRS descriptor 3', 'hunt-hess': 'Hunt–Hess grade: 2', wfns: 'WFNS grade: 2 (GCS 14).', 'modified-fisher': 'Modified Fisher grade: 4', mtici: 'mTICI reperfusion grade: 2b', nascet: 'NASCET carotid stenosis: 60% (left ICA).', 'aspects-regions': 'ASPECTS regional worksheet: 9/10 (right hemisphere).', 'pc-aspects-regions': 'pc-ASPECTS regional worksheet: 8/10.', phq2: 'PHQ-2: 3/6.', 'stop-bang': 'STOP-BANG: 4/8 — BMI 26.1 kg/m².' };
   // ABCD² 64 y 1 + 150/80 1 + speech 1 + 10–59 min 1 = 4. CHA₂DS₂-VASc female 1 + 65–74 1 + HTN 1 + stroke 2 = 5.
   // HAS-BLED >65 1 + stroke 1 + drugs 1 = 3. RoPE age 30–39 4 + four absent factors 4 + cortical 1 = 9; PASCAL RoPE ≥7 + large shunt.
   // PHASES Japanese 3 + MCA 2 + 7.0–9.9 mm 3 = 8. WFNS GCS 14 without deficit = II. NASCET 100 × (1 − 2/5) = 60%.
-  // STOP-BANG snoring + pressure + age >50 + male = 4 (BMI 26.1, neck 16 "cm").
+  // STOP-BANG snoring + pressure + age >50 + male = 4 (BMI 26.1, neck 16 "cm"); the BMI is copied with the score.
   it.each(Object.keys(expected))('%s copies its result with limits and source, without undefined or NaN', id => {
     const state = { context: 'follow-up', note: {}, gcs: {}, details: {}, supplementary: {}, ...states[id] };
     const text = reviewedCalculatorText(state, definition(id));
@@ -492,7 +492,7 @@ describe('Calculators tab keyboard use (headless Chromium)', { timeout: 30000 },
     expect(await page.locator('#calc-stop-bang').evaluate(node => node.open)).toBe(true);
     await page.keyboard.press('Tab'); // Edit in Encounter
     await page.keyboard.press('Tab');
-    for (const [label, key] of [['Loud snoring', 'Y'], ['Frequent daytime tiredness / sleepiness', 'N'], ['Observed stopping breathing during sleep', 'N'], ['High blood pressure or treatment for hypertension', 'Y']]) {
+    for (const [label, key] of [['Loud snoring (+1)', 'Y'], ['Frequent daytime tiredness / sleepiness (+1)', 'N'], ['Observed stopping breathing during sleep (+1)', 'N'], ['High blood pressure or treatment for hypertension (+1)', 'Y']]) {
       expect(await focused()).toBe(label);
       await page.keyboard.press(key); // Y and N answer
       await page.keyboard.press('Tab');
@@ -504,7 +504,7 @@ describe('Calculators tab keyboard use (headless Chromium)', { timeout: 30000 },
     await page.locator('#calc-stop-bang').getByRole('button', { name: 'Copy result' }).focus();
     await page.keyboard.press('Enter');
     const copied = await page.evaluate(() => window.copied.at(-1));
-    expect(copied.split('\n')[0]).toBe('STOP-BANG: 5/8.');
+    expect(copied.split('\n')[0]).toBe('STOP-BANG: 5/8 — BMI 26.1 kg/m².');
     expect(copied.split('\n')[1]).toMatch(/^Limits: Original eight-item/);
   });
 });

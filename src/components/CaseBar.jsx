@@ -35,6 +35,12 @@ export function caseSummary(state, nowMs) {
   const administered = state.actions?.administered && state.drug && validTimestamp(state.actions.administrationTime, nowMs);
   const schedule = administered ? computeNeurocheckSchedule(state.actions.administrationTime) : null;
   const unconfirmed = state.actions?.agentConfirmed !== state.drug;
+  // An administration entered without the agent is not a usable record: the dose and the 24 h schedule still wait for the
+  // agent, and a pre-treatment hold is still shown first, but the bar names the entry instead of reading as nothing given,
+  // in the note's words ("not documented as given (agent not selected)", workspace-state.js).
+  const administrationIncomplete = !administered && !state.drug
+    && Boolean(state.actions?.administered || validTimestamp(state.actions?.administrationTime, nowMs));
+  const incompleteEntry = 'IV thrombolytic administration recorded without the agent; select the agent given in Encounter. No dose and no 24 h check schedule are shown until it is recorded.';
   // A recorded dose above the agent maximum, or more than 10% off the dose for the recorded weight, is flagged here and in
   // Encounter, as in the note.
   const { aboveMax: overMax, differsFrom } = reviewAdministeredDose(administered ? { drug: state.drug, weight: n.weight, dose: state.actions.administeredDose } : {});
@@ -143,6 +149,7 @@ export function caseSummary(state, nowMs) {
     // bpHigh marks either flag, high or low.
     bpHigh: Boolean(bpFlag), bpTitle: bpFlag || undefined,
     administered: Boolean(administered), administeredAt: administered ? dayClock(state.actions.administrationTime, nowMs) : '',
+    administrationIncomplete,
     glucose: glucose === null ? '' : String(glucose),
     // 50 and 400 are the IVT limits; hypoglycemia is treated below 60 (ais-2026-81, COR 1, acute ischemic stroke).
     glucoseFlag: glucose === null ? '' : glucose < 50 || glucose > 400 ? 'Glucose outside 50–400 mg/dL' : glucose < 60 ? `Glucose below 60 mg/dL: treat hypoglycemia${acuteIschemic ? ' (AHA/ASA 2026, COR 1)' : ''}` : '',
@@ -151,7 +158,9 @@ export function caseSummary(state, nowMs) {
     doseNote: state.decisions?.ivt === 'Not recommended' ? 'IVT clinician decision is Not recommended; no dose shown' : `${!['TNK', 'Alteplase'].includes(state.drug) ? `Select the IV thrombolytic${weight === null ? ' and enter a valid weight (kg)' : ''}` : 'Enter a valid weight (kg)'} in Encounter for dose arithmetic; not an eligibility decision`,
     // An agent pre-filled from the dose calculation is not named until it is confirmed (as in the note).
     doseAboveMax: overMax, doseOff,
-    dose: administered ? { label: unconfirmed ? 'IVT given' : state.drug === 'Alteplase' ? 'Alteplase given' : 'TNK given', value: dayClock(state.actions.administrationTime, nowMs), detail: state.actions.administeredDose ? `${state.actions.administeredDose} mg` : '', title: `Recorded administration time${unconfirmed ? '; confirm the agent given in Encounter' : ''}${overMax ? `; administered dose above the ${overMax} mg maximum` : doseOff && `; ${doseOff}`}`, flag: unconfirmed || overMax || doseOff ? 'caution' : undefined } : hold ? { label: 'IVT dose', value: hold.value, detail: hold.detail, title: hold.title, flag: hold.flag } : dose ? state.drug === 'Alteplase' ? { label: 'Alteplase', value: `${dose.totalDose} mg`, detail: `${dose.bolus} mg bolus` } : { label: 'TNK', value: `${dose.calculatedDose} mg`, detail: dose.volume } : null,
+    dose: administered ? { label: unconfirmed ? 'IVT given' : state.drug === 'Alteplase' ? 'Alteplase given' : 'TNK given', value: dayClock(state.actions.administrationTime, nowMs), detail: state.actions.administeredDose ? `${state.actions.administeredDose} mg` : '', title: `Recorded administration time${unconfirmed ? '; confirm the agent given in Encounter' : ''}${overMax ? `; administered dose above the ${overMax} mg maximum` : doseOff && `; ${doseOff}`}`, flag: unconfirmed || overMax || doseOff ? 'caution' : undefined }
+      : hold ? { label: 'IVT dose', value: hold.value, detail: hold.detail, title: `${hold.title}${administrationIncomplete ? ` ${incompleteEntry}` : ''}`, flag: hold.flag }
+      : administrationIncomplete ? { label: 'IVT given', value: 'Check entry', detail: 'agent not selected', title: incompleteEntry, flag: 'caution' } : dose ? state.drug === 'Alteplase' ? { label: 'Alteplase', value: `${dose.totalDose} mg`, detail: `${dose.bolus} mg bolus` } : { label: 'TNK', value: `${dose.calculatedDose} mg`, detail: dose.volume } : null,
     anticoagulant: n.lastDOACType && n.lastDOACType !== 'none' ? ANTICOAGULANT_LABELS[n.lastDOACType] || 'Anticoagulant' : '',
     aceInhibitor: ACE_INHIBITOR.test(n.medications || ''),
     hasData: Boolean(n.diagnosisCategory || age !== null || timing.timestamp || n.lkwUnknown || exam.complete || exam.count || sbp !== null || glucose !== null || weight !== null)
@@ -299,6 +308,7 @@ export default function CaseBar({ state, documentLabel, blocked, onCopy, copySta
   const field = target => onFocusEncounter && { href: '#/encounter', onClick: event => { event.preventDefault(); onFocusEncounter(target); }, action: 'Open in Encounter' };
   const held = c.dose?.value === 'Held';
   const doseField = c.administered ? 'handoff-title'
+    : c.administrationIncomplete ? 'calc-tnk'
     : state.decisions?.ivt === 'Not recommended' ? 'input-ivt-decision'
     : held ? encounterHoldCue(state, at)?.target || timeField
     : c.dose?.value === 'Check weight' || !c.dose && ['TNK', 'Alteplase'].includes(state.drug) ? 'input-weight'
@@ -325,8 +335,8 @@ export default function CaseBar({ state, documentLabel, blocked, onCopy, copySta
       <Item label="BP" value={c.bp} flag={c.bpHigh ? 'caution' : undefined} title={c.bpTitle} {...(c.bpHigh && bpLink ? { ...cardLink(`${sub}/qr-bp`), action: 'Open BP targets' } : field('input-sbp'))} />
       <Item label="Glucose" short="Glu" value={c.glucose} flag={c.glucoseFlag ? 'caution' : undefined} title={c.glucoseFlag || undefined} {...field('input-glucose')} />
       <Item label="Weight" short="Wt" value={c.weight && `${c.weight} kg`} {...field('input-weight')} />
-      {(acuteIschemic || c.administered || c.door) && <div className="case-bar__treatment">
-        {(acuteIschemic || c.administered) && <Item label={c.dose?.label || 'Dose'} short={given ? 'Alteplase' : c.dose?.label === 'IVT dose' ? 'Dose' : undefined} value={c.dose?.value} detail={given ? <>{doseDetail} <span className="case-bar__short" aria-hidden="true">given</span></> : doseDetail} held={held} flag={c.dose?.flag} title={c.dose?.title || (c.dose ? `Dose arithmetic only; not an eligibility decision${c.doseRange ? `. Weight estimated; ${c.doseRange}` : ''}` : c.doseNote)} {...field(doseField)} />}
+      {(acuteIschemic || c.administered || c.administrationIncomplete || c.door) && <div className="case-bar__treatment">
+        {(acuteIschemic || c.administered || c.administrationIncomplete) && <Item label={c.dose?.label || 'Dose'} short={given ? 'Alteplase' : c.dose?.label === 'IVT dose' ? 'Dose' : undefined} value={c.dose?.value} detail={given ? <>{doseDetail} <span className="case-bar__short" aria-hidden="true">given</span></> : doseDetail} held={held} flag={c.dose?.flag} title={c.dose?.title || (c.dose ? `Dose arithmetic only; not an eligibility decision${c.doseRange ? `. Weight estimated; ${c.doseRange}` : ''}` : c.doseNote)} {...field(doseField)} />}
         {c.door && <Item label={c.door.label} short={c.door.short} value={c.door.value} detail={c.door.detail} quiet flag={c.door.flag} title={c.door.title} {...field('event-timeline')} />}
       </div>}
     </div>

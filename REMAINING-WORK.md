@@ -28,7 +28,7 @@ Open items only, checked against the code on December 26, 2026. Finished work is
 - **Awaiting full publication:** ENRICH-AF (presented in August 2026), LIBREXIA-STROKE (missed its primary end point, by a sponsor announcement without figures in December 2026) and Sleep SMART (completed in July 2026) had no peer-reviewed report when last searched in December 2026.
 - **Unread corrections:** several study cards (for example PRESTIGE-AF, SWITCH, TEMPO-2, CHARM and BASIS) and guideline records cite a correction whose text could not be opened, so its effect is unknown. Two matter most: the AHA/ASA 2026 ischemic stroke guideline (PMID 42507797, applied only in part) and MEMBRANE (PMID 42574002), whose original figures the subdural hematoma card quotes. For earlier releases the SELECT2 notice was read and the EXTEND notice was seen through a web search; neither could be opened again on December 25, 2026. Search for "correction" in `src/reference/`.
 - **Drug labels:** US label pages could not be opened on December 25, 2026. Check the label dates in the DOAC dose check and the asundexian label (last read on December 10, 2026).
-- **Scale definitions:** the original HAS-BLED and modified Fisher papers could not be opened on December 25, 2026. The HAS-BLED alcohol unit follows the 2023 AF guideline, and papers differ on whether blood in one lateral ventricle counts as IVH in modified Fisher.
+- **Scale definitions:** the HAS-BLED and modified Fisher full texts are still unread, but their abstracts were read on December 26, 2026 and confirm what the app implements: HAS-BLED's elderly item is "> 65 years" (Pisters 2010, Chest, PMID 20299623) and the modified Fisher grades are built from cisternal blood and intraventricular hemorrhage, 0 to 4 (Frontera 2006, Neurosurgery, PMID 16823296). What the abstracts do not settle: the exact per-grade thickness wording and the HAS-BLED alcohol unit, which follows the 2023 AF guideline.
 - **No recorded clinical review date:** NIHSS, GCS, creatinine clearance, ICH score, ICH volume and the mRS descriptors.
 - **Trials messages:** seven exclusion messages use hyphen ranges, such as "not 14-180 days" (`error` in `src/evidence/screenerTrials.json`).
 
@@ -41,7 +41,15 @@ Checked and left as they are:
 - **The citation registry's `verificationNotes`** are empty on 34 of 43 records that assert a verified status (`src/evidence/citations.js`, locked with the Protocols tab).
 - **Two findings were refuted** rather than fixed: the published calculator routes (`#/encounter/defuse3`, `#/encounter/tnk-dose`) all resolve, and they are gated on a diagnosis by design; and the creatinine-clearance display rounds across a threshold on purpose, with the unrounded value and a "below 30 before rounding" note beside it.
 
-Smaller items the review raised that are still open: the safety attestation clears silently when the NIHSS changes; a recorded thrombolytic is invisible on the case bar until an agent is selected; the STOP-BANG copy omits its BMI line; the Canadian TIA score reads as a 0–23 scale; mTICI 2a and 2b leave exactly 50% unclassified; the ABC/2 slice-thickness caution fires on a correct thin-slice study; the global search loads the trial registry for 24 subtitles; the segmented control has no hover response; the disabled checkbox in the dark theme falls back to the browser's own.
+Everything else the review raised was closed in 7.18.0: the attestation now says when an examination cleared it; an
+administration recorded without the agent is named on the case bar; a perfusion mismatch over a large core is no longer
+read as imaging selection; the at-a-glance line reads as a hold whenever the case bar holds the dose; the STOP-BANG copy
+carries its BMI and reads symmetrically at 35; the Canadian TIA score is shown on its own scale; every worksheet item
+names the points it scores; mTICI 2b covers exactly half; the ABC/2 slice caution only fires where the unit is in doubt;
+the disabled checkbox and the segmented control are drawn in both themes; the three count lines agree; the global search
+no longer loads the eligibility engine; the precache row reports gzip; `benchmark_config.mjs` is gone; the copied
+screening summary carries the Later detail (without a registry link, which stays a candidate's); and the closed group
+says "not enrolling locally".
 
 ## Engineering
 

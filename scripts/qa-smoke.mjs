@@ -343,7 +343,7 @@ async function main() {
       await calculator.getByLabel('TIA clinical features',{exact:true}).selectOption('weakness');
       await calculator.getByLabel('TIA symptom duration',{exact:true}).selectOption('60plus');
       assert((await calculator.getByRole('status').innerText()).includes('1 item unanswered'));
-      await calculator.getByRole('radiogroup',{name:'History of diabetes',exact:true}).getByLabel('No',{exact:true}).check();
+      await calculator.getByRole('radiogroup',{name:'History of diabetes (+1)',exact:true}).getByLabel('No',{exact:true}).check();
       assert((await calculator.getByRole('status').innerText()).includes('6/7'));
       assert.equal(await calculator.getByRole('button',{name:'Use in Encounter',exact:true}).isEnabled(),false);
       await calculator.getByRole('button',{name:'Copy result',exact:true}).click();

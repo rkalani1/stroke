@@ -29,6 +29,9 @@ export function matchesCalculatorSearch(item, query) {
 }
 // Non-blocking unit-plausibility cautions a result carries; shown beside it and copied with it.
 export const resultCautions = value => [value?.heightWarning, value?.neckWarning].filter(Boolean);
+// One decimal hides which side of the STOP-BANG >35 kg/m² item a BMI fell on, so a rounded 35.0 that did not
+// score the item reads "<35.0" and one that did reads ">35.0". A BMI of exactly 35 scores 0 and needs no marker.
+const bmiFigure = bmi => bmi.toFixed(1) !== '35.0' || bmi === 35 ? bmi.toFixed(1) : bmi > 35 ? '>35.0' : '<35.0';
 
 // Display and copy share one formatter so the copied figure always matches the
 // figure on screen. No interpretation band is added beyond the definitions.
@@ -40,11 +43,15 @@ export function calculatorResultParts(state, definition, value = supplementaryRe
   if (value.category) return { figure:value.category, detail:value.detail || '', text:`${definition.name}: ${value.category}${value.detail ? ` — ${value.detail.replace(/\.$/, '')}` : ''}.` };
   if (value.grade !== undefined) return { figure:String(value.grade), detail:value.description || `GCS ${value.gcs}`,
     text:`${definition.name}: ${value.grade}${value.description ? ` — ${value.description}` : ` (GCS ${value.gcs}).`}` };
-  const figure = value.unit ? `${value.score}${value.unit}` : `${value.score}/${value.max}`;
+  // A worksheet that carries its own unit shows the figure alone rather than a fraction: a percentage, or a score
+  // on a scale that starts below zero (Canadian TIA runs −3 to 23, which "−3/23" would read as 0–23). Negative
+  // scores take the same minus sign as the band text beside them.
+  const figure = value.unit === undefined ? `${value.score}/${value.max}` : `${String(value.score).replace('-', '−')}${value.unit}`;
   const qualifier = definition.id === 'aspects-regions' ? `${data.hemisphere} hemisphere` : definition.id === 'nascet' ? `${data.side} ICA` : '';
-  const detail = qualifier ? qualifier.replace(/^./, letter => letter.toUpperCase()) : value.bmi === undefined ? '' : `BMI ${value.bmi > 35 && value.bmi.toFixed(1) === '35.0' ? '>35.0' : value.bmi.toFixed(1)} kg/m²`;
+  const detail = qualifier ? qualifier.replace(/^./, letter => letter.toUpperCase()) : value.bmi === undefined ? '' : `BMI ${bmiFigure(value.bmi)} kg/m²`;
   if (value.detail) return { figure, detail:value.detail, text:`${definition.name}: ${figure} — ${value.detail}.` };
-  return { figure, detail, text:`${definition.name}: ${figure}${qualifier ? ` (${qualifier})` : ''}.` };
+  // A detail computed here (the BMI behind the STOP-BANG item) is copied too, so the copy carries what the screen shows.
+  return { figure, detail, text:`${definition.name}: ${figure}${qualifier ? ` (${qualifier})` : detail ? ` — ${detail}` : ''}.` };
 }
 
 // Export only the complete instrument result and its source context, never an
@@ -78,6 +85,22 @@ const APPLICABILITY = { tiaConfirmed:true, afConfirmed:true, cryptogenicStrokeWi
 // Items a result needs only when the other answers leave it open (mapReviewedEVT2026).
 const CONDITIONAL = ['evtUnder80', 'evtMassEffect'];
 const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
+// What the shared Encounter age adds to an age-weighted score, so the shared line names the points it contributes
+// as the worksheet's own items do. The bands repeat the scoring functions, which no shared value can reach from
+// here; tests/calculator-points-2026-12-26.test.jsx holds each one to its own engine.
+const AGE_POINTS = {
+  abcd2: age => Number(age >= 60),
+  chadsvasc: age => age >= 75 ? 2 : age >= 65 ? 1 : 0,
+  chadsva: age => age >= 75 ? 2 : age >= 65 ? 1 : 0,
+  'has-bled': age => Number(age > 65),
+  rope: age => age < 30 ? 5 : age < 40 ? 4 : age < 50 ? 3 : age < 60 ? 2 : age < 70 ? 1 : 0,
+  phases: age => Number(age >= 70),
+  'stop-bang': age => Number(age > 50)
+};
+export function sharedAgePoints(state, definition) {
+  const age = numericInput(state?.note?.age, { min:18, max:120, integer:true });
+  return age === null || !AGE_POINTS[definition.id] ? '' : `+${plural(AGE_POINTS[definition.id](age), 'point')}`;
+}
 
 function blockedReason(state, definition, data) {
   const n = state.note || {};

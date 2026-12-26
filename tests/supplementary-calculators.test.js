@@ -219,7 +219,7 @@ describe('mounted calculator controls', { timeout: 30000 }, () => {
     expect(await page.getByRole('status').textContent()).toBe('ABCD²: Pending — 1 item unanswered');
     const apply=page.getByRole('button',{name:'Use in Encounter'}),attest=page.getByRole('checkbox',{name:'Inputs and source limits reviewed'});
     expect(await apply.isDisabled()).toBe(true);expect(await attest.isDisabled()).toBe(true);
-    await answer(page.locator('#calc-abcd2'),'History of diabetes',false);
+    await answer(page.locator('#calc-abcd2'),'History of diabetes (+1)',false);
     expect(await page.getByRole('status').textContent()).toContain('ABCD²: 0/7');expect(await page.locator('#calc-abcd2 .calc-summary-score').textContent()).toBe('0/7');
     expect(await page.evaluate(()=>window.model.supplementary.abcd2.reviewed)).toBe(false);
     expect(await apply.isDisabled()).toBe(true);await attest.check();expect(await apply.isEnabled()).toBe(true);
@@ -263,16 +263,16 @@ describe('mounted calculator controls', { timeout: 30000 }, () => {
     const state=caseState();Object.assign(state.note,{age:'70',sex:'F'});
     await page.evaluate(state=>window.renderTools(state,'chadsvasc'),state);
     const chads=page.locator('#calc-chadsvasc');
-    for(const [label,value] of [['Nonvalvular atrial fibrillation confirmed',true],['Heart failure / LV dysfunction',false],['History of hypertension',true],['History of diabetes',false],['History of stroke / TIA / systemic thromboembolism',true]]) await answer(chads,label,value);
+    for(const [label,value] of [['Nonvalvular atrial fibrillation confirmed',true],['Heart failure / LV dysfunction (+1)',false],['History of hypertension (+1)',true],['History of diabetes (+1)',false],['History of stroke / TIA / systemic thromboembolism (+2)',true]]) await answer(chads,label,value);
     expect(await chads.getByRole('status').textContent()).toBe('CHA₂DS₂-VASc: Pending — 1 item unanswered');
-    await answer(chads,'Vascular disease: prior MI, peripheral arterial disease or aortic plaque',false);
+    await answer(chads,'Vascular disease: prior MI, peripheral arterial disease or aortic plaque (+1)',false);
     expect(await chads.getByRole('status').textContent()).toBe('CHA₂DS₂-VASc: 5/9');
     expect(await chads.locator('input[type="checkbox"]').count()).toBe(0);
     await page.evaluate(state=>window.renderTools(state,'has-bled'),state);
     const bled=page.locator('#calc-has-bled');
     for(const no of await bled.getByRole('radio',{name:'No',exact:true}).all()) await no.check();
     expect(await bled.getByRole('status').textContent()).toBe('HAS-BLED: Pending — Not scored: Atrial fibrillation confirmed — No.');
-    for(const label of ['Atrial fibrillation confirmed','History of stroke','Labile INR / time in therapeutic range below 60%','Concomitant antiplatelet or NSAID use']) await answer(bled,label,true);
+    for(const label of ['Atrial fibrillation confirmed','History of stroke (+1)','Labile INR / time in therapeutic range below 60% (+1)','Concomitant antiplatelet or NSAID use (+1)']) await answer(bled,label,true);
     expect(await bled.getByRole('status').textContent()).toBe('HAS-BLED: 4/9');
   });
 });

@@ -31,8 +31,9 @@ export function EncounterNavigation() {
 // One bar for finding the way around: the sections, and the next missing core entry with the number still
 // missing. The pinned case bar shows the entered values.
 export default function EncounterOverview({ state, now }) {
-  const { missing, hold, next } = encounterOverview(state, now);
-  const status = missing.length ? <><b>{missing.length}</b> core {missing.length === 1 ? 'entry' : 'entries'} missing</> : hold ? 'IVT held' : 'Core entries recorded';
+  const { missing, hold, doseHeld, next } = encounterOverview(state, now);
+  // A held dose counts as a hold here as well, so this line and the case bar's dose never disagree.
+  const status = missing.length ? <><b>{missing.length}</b> core {missing.length === 1 ? 'entry' : 'entries'} missing</> : hold || doseHeld ? 'IVT held' : 'Core entries recorded';
   return <div className="encounter-section-nav">
     <EncounterNavigation />
     <aside className="encounter-next-entry" aria-label="Encounter at a glance">{next

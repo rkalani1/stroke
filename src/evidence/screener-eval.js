@@ -698,7 +698,9 @@ export function buildBriefingNote(state, buckets, nowMs = null, { staleImport = 
   const checkLabel = registryCheckLabel([...eligible, ...pending, ...soon].map(item => item.trial.externalMetadata?.verificationDate));
   const head = item => {
     const m = item.trial.externalMetadata || {};
-    return `- ${item.trial.acronym} (${m.nct || 'no NCT'}) · ${enrollmentLabel(item.trial, item)}${phaseLabel(m) ? ' · ' + phaseLabel(m) : ''} · window ${item.trial.enrollmentWindowText}`;
+    // The status label carries one reason at a time, so a study that is both before its window and
+    // not yet recruiting names the second here.
+    return `- ${item.trial.acronym} (${m.nct || 'no NCT'}) · ${enrollmentLabel(item.trial, item)}${phaseLabel(m) ? ' · ' + phaseLabel(m) : ''} · window ${item.trial.enrollmentWindowText}${item.beforeWindow && item.notYetEnrolling ? ' · before study window' : ''}`;
   };
 
   const lines = ['TRIAL SCREEN — first pass' + (checkLabel ? ` (${checkLabel})` : ''), staleImport === true ? STALE_IMPORT_NOTE : staleImport, conflictNote(state, nowMs),
@@ -706,7 +708,9 @@ export function buildBriefingNote(state, buckets, nowMs = null, { staleImport = 
   if (recorded.length) lines.push('Exclusions recorded: ' + recorded.join('; '));
   lines.push('Anything not listed was not entered and remains unknown.', '');
 
-  const group = (title, detail, items, unknownCount) => {
+  // `registry`: only a candidate carries its registry link into the copied note, so the note stays
+  // readable for the groups a coordinator is not acting on today (trials-2026-10-21).
+  const group = (title, detail, items, unknownCount, registry = true) => {
     lines.push(`${title} (${items.length}) — ${detail}`);
     if (!items.length) lines.push('- None under the entered facts.');
     items.forEach(item => {
@@ -714,16 +718,19 @@ export function buildBriefingNote(state, buckets, nowMs = null, { staleImport = 
       lines.push(head(item) + (unknownCount && item.unknownModeledCount ? ` · ${item.unknownModeledCount} modeled fact${item.unknownModeledCount === 1 ? '' : 's'} unknown` : ''));
       if (confirm.length) lines.push(`  To confirm (${confirm.length}): ${confirm.join('; ')}`);
       lines.push(`  Pathway: ${item.trial.pathway}`);
-      if (item.trial.externalMetadata?.registryUrl) lines.push(`  Registry record: ${item.trial.externalMetadata.registryUrl}`);
+      if (registry && item.trial.externalMetadata?.registryUrl) lines.push(`  Registry record: ${item.trial.externalMetadata.registryUrl}`);
     });
   };
   const listed = { eligible, pending };
   group('POTENTIAL MATCH', 'every modeled criterion met; not a definitive match', potentialMatches(listed), false);
   lines.push('');
   group('INSUFFICIENT INFORMATION', 'at least one modeled fact unknown', insufficientInformation(listed), true);
+  // A Later study renders as a full card on the screen, with what is met, what remains to confirm and
+  // the pathway; the copied note carries the same group() detail, so a coordinator reading the note is
+  // not told less about a study that opens later than about one listed now.
   if (soon.length) {
-    lines.push('', `LATER (${soon.length})`);
-    soon.forEach(item => lines.push(head(item) + (item.beforeWindow && item.notYetEnrolling ? ' · before study window' : '')));
+    lines.push('');
+    group('LATER', 'before window or not yet open', soon, false, false);
   }
   const notMet = relevantNotMet(excluded);
   if (notMet.length) {
