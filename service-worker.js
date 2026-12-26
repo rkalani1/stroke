@@ -101,7 +101,7 @@ const PRECACHE_SHA256 = {
   "./app.js": "284e1dc8875a16982d3f956e6f704dc5d5850f4d03d1bdeaf9d84d803acde2e7",
   "./tailwind.css": "db86c265b08a30eb9bdcbaf3c29fbe6a83373fa3a7f4ff581816039b17cb05a6",
   "./offline.html": "c6a3ece39d8c64a90a201888f255628a974b917c727eced3eefb6c3aa16a8921",
-  "./data/clinical-reference.json": "7e37593299c608d04e2d9d8bacaaf9689e045dd69e3fd9bbf79930afa7638b02",
+  "./data/clinical-reference.json": "857f57c6c45c84c1aadf02e945939591fb497a0b211896d6b5983c7bf600d395",
   "./assets/fonts/bricolage-700.woff2": "251998bb1e7eb46e1292f9120b948e8d805eb8a135044af005ec9762f4f25402",
   "./assets/fonts/ibmplexmono-400.woff2": "f2a033ab563914090b225cfeb959c8e1efa3b8e7d8816af693dcd6cd6fcc33b0",
   "./assets/fonts/ibmplexmono-600.woff2": "f874cf3f1f67e1f9b6235e1d3636a7d39d4528a0fc0350b7b3f12ca0ff1e66b9",
