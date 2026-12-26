@@ -24,7 +24,7 @@ const Reference = lazy(() => import('./Reference.jsx').then(module => ({ default
 const Tools = lazy(() => import('./Tools.jsx'));
 const QuickSearch = lazy(() => import('./components/QuickSearch.jsx'));
 const QuickReference = lazy(() => import('./components/QuickReference.jsx'));
-const APP_VERSION = '7.17.0';
+const APP_VERSION = '7.17.1';
 const getPublicDemoMode = () => {
   if (BUILD_PUBLIC_DEMO) return true;
   return /(^|\.)github\.io$/i.test(window.location.hostname || '');
@@ -224,21 +224,18 @@ function App() {
     const { y } = memory.pending;
     memory.pending = null;
     // A lazily mounted surface grows after the first paint, so the saved offset rarely fits at once.
-    // Each frame, go as near it as the page reaches: a surface that comes back shorter than it was
-    // then opens beside what was being read instead of at the top. Keep waiting only while the page
-    // is still growing; stop when the offset fits, when the height has settled below it, when the
-    // user scrolls or types, when the route changes, or after ten seconds.
+    // Each frame, go as near it as the page reaches: a surface that comes back shorter opens beside what
+    // was being read instead of at the top, and one still arriving is followed as it grows. Only three
+    // things end this: the offset is reached, the user scrolls or types, the route changes, or ten
+    // seconds pass. A quiet height is not one of them — on a loaded machine a surface can sit at its
+    // empty height for many frames before its content arrives.
     const started = performance.now();
-    let frame = 0, settled = 0, height = -1;
+    let frame = 0;
     const stop = () => cancelAnimationFrame(frame);
     const attempt = () => {
       const page = document.documentElement.scrollHeight;
-      settled = page === height ? settled + 1 : 0;
-      height = page;
       window.scrollTo(0, Math.min(y, Math.max(0, page - window.innerHeight)));
-      const reached = Math.abs(window.scrollY - y) <= 2;
-      // Ten frames of the same height mean the surface has finished arriving, wherever that leaves it.
-      if (!reached && settled < 10 && performance.now() - started < 10000) frame = requestAnimationFrame(attempt);
+      if (Math.abs(window.scrollY - y) > 2 && performance.now() - started < 10000) frame = requestAnimationFrame(attempt);
     };
     const events = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
     events.forEach(type => window.addEventListener(type, stop, { passive: true }));
