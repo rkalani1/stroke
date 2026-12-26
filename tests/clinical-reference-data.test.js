@@ -94,7 +94,7 @@ describe('bounded clinical-reference data', () => {
     expect(stale, 'run npm run agent:assets').toEqual([]);
     expect(isDeepStrictEqual(endpoint.data, canonical)).toBe(true);
     expect(endpoint._meta).toMatchObject({ status: 'maintained', schemaVersion: '2.0.0', appVersion: read('package.json').version, count: canonical.topics.length + canonical.studies.length, topicCount: canonical.topics.length, studyCount: canonical.studies.length });
-    expect(endpoint._meta.checksum).toBe(`sha256:${crypto.createHash('sha256').update(JSON.stringify(canonical)).digest('hex').slice(0, 32)}`);
+    expect(endpoint._meta.checksum).toBe(`sha256:${crypto.createHash('sha256').update(JSON.stringify(canonical)).digest('hex')}`);
     expect(endpoint._meta.scope).toContain('not full clinical certification');
   });
 

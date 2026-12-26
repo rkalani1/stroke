@@ -1,6 +1,6 @@
 {
   "name": "stroke",
-  "version": "7.18.4",
+  "version": "7.19.0",
   "description": "Encounter workspace with embedded calculations, protocols, Pulsara summaries and Epic note templates.",
   "engines": {
     "node": ">=22"
@@ -72,9 +72,9 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^8.3.1",
-    "esbuild": "^0.24.0",
+    "esbuild": "^0.28.2",
     "playwright": "^1.57.0",
     "tailwindcss": "^3.4.10",
-    "vitest": "^2.1.9"
+    "vitest": "^5.1.2"
   }
 }

@@ -17,7 +17,7 @@ describe('maintained evidence and explicit portal retirement',()=>{
  });
  it('returns explicit null retirement at every old trial/guideline URL',()=>{
   const {endpoints,archiveRef}=read('docs/retired-endpoints.json');expect(endpoints.length).toBeGreaterThan(100);
-  for(const endpoint of endpoints){const row=read(endpoint);expect(row._meta.status).toBe('retired');expect(row.data).toBeNull();expect(row.retirement.archiveRef).toBe(archiveRef);expect(row.retirement.replacement).toMatch(/\/data\/sources\.json$/);expect(row._meta.checksum).toMatch(/^sha256:[a-f0-9]{32}$/);}
+  for(const endpoint of endpoints){const row=read(endpoint);expect(row._meta.status).toBe('retired');expect(row.data).toBeNull();expect(row.retirement.archiveRef).toBe(archiveRef);expect(row.retirement.replacement).toMatch(/\/data\/sources\.json$/);expect(row._meta.checksum).toMatch(/^sha256:[a-f0-9]{64}$/);}
  });
  it('advertises only maintained routes/tools and preserves review/correction limitations',()=>{
   const api=read('data/index.json');expect(api._meta.schemaVersion).toBe('2.0.0');expect(api.routes.map(r=>r.route)).toContain('#/encounter');expect(api.routes.map(r=>r.route)).toContain('#/trials');expect(api.endpoints.some(e=>e.endsWith('/data/trials.json'))).toBe(true);expect(api.routes.some(r=>/education|research/.test(r.route))).toBe(false);

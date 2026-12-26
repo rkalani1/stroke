@@ -2,8 +2,8 @@
   "_meta": {
     "endpoint": "management-cards",
     "schemaVersion": "2.0.0",
-    "appVersion": "7.18.4",
-    "checksum": "sha256:a25b7a3690110c4d74ef70c888ea60db",
+    "appVersion": "7.19.0",
+    "checksum": "sha256:a25b7a3690110c4d74ef70c888ea60db5a268f6e5e92d2df8f1546d1ebbb0b88",
     "count": 4,
     "source": "Protected public protocol reference bundle",
     "license": "Synthetic educational reference content for qualified review. No warranty.",
