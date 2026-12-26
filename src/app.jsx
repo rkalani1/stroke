@@ -24,7 +24,7 @@ const Reference = lazy(() => import('./Reference.jsx').then(module => ({ default
 const Tools = lazy(() => import('./Tools.jsx'));
 const QuickSearch = lazy(() => import('./components/QuickSearch.jsx'));
 const QuickReference = lazy(() => import('./components/QuickReference.jsx'));
-const APP_VERSION = '7.16.1';
+const APP_VERSION = '7.16.2';
 const getPublicDemoMode = () => {
   if (BUILD_PUBLIC_DEMO) return true;
   return /(^|\.)github\.io$/i.test(window.location.hostname || '');
@@ -223,12 +223,18 @@ function App() {
     if (memory.pending?.surface !== route.surface) return;
     const { y } = memory.pending;
     memory.pending = null;
-    // Lazily mounted surfaces grow after the first paint; retry until the saved offset
-    // fits, and stop as soon as the user scrolls or types. A slow device needs the longer
-    // window: with a tenth of the speed the content of a surface arrives well after a second.
-    let frames = 0, frame = 0;
-    const attempt = () => { window.scrollTo(0, y); if (Math.abs(window.scrollY - y) > 2 && frames++ < 300) frame = requestAnimationFrame(attempt); };
+    // A lazily mounted surface grows after the first paint, so the saved offset rarely fits at
+    // once. Wait for the page to be tall enough rather than for a fixed number of frames: a loaded
+    // machine can take several seconds to render a surface, and a frame budget gives up while it is
+    // still arriving. Stop as soon as the offset fits, the user scrolls or types, the route changes,
+    // or ten seconds pass, so a late-loading image can never pull a settled page away.
+    const started = performance.now();
+    let frame = 0;
     const stop = () => cancelAnimationFrame(frame);
+    const attempt = () => {
+      if (document.documentElement.scrollHeight - window.innerHeight >= y - 2) window.scrollTo(0, y);
+      if (Math.abs(window.scrollY - y) > 2 && performance.now() - started < 10000) frame = requestAnimationFrame(attempt);
+    };
     const events = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
     events.forEach(type => window.addEventListener(type, stop, { passive: true }));
     attempt();
