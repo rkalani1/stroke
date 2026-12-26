@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## v7.18.2 — 2026-12-26 — One line ending everywhere
+
+- **A Windows checkout no longer fails the bundle check.** There was no `.gitattributes`, so a clone with
+  `core.autocrlf` rewrote every text file's line endings and the byte-for-byte comparison with a fresh build
+  failed on files nobody had edited. Text files are now checked out with LF everywhere, and the image, font
+  and archive types are marked binary.
+
 ## v7.18.1 — 2026-12-26 — The fields stay where they are
 
 - **A surface opens where it was left, again.** A request to focus something in the Encounter that the route

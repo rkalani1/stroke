@@ -2,7 +2,7 @@
   "_meta": {
     "endpoint": "calculators",
     "schemaVersion": "2.0.0",
-    "appVersion": "7.18.1",
+    "appVersion": "7.18.2",
     "checksum": "sha256:c1f793bcebb0e2b7b381f0fff0eab11d",
     "count": 35,
     "source": "Canonical retained tool registry",

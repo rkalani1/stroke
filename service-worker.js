@@ -10,9 +10,9 @@
    Old app caches are retired only on activation. Fetch policy is independent.
 */
 
-const APP_VERSION = '7.18.1';
+const APP_VERSION = '7.18.2';
 const CACHE_PREFIX = 'stroke-cache-v';
-const CACHE_NAME  = 'stroke-cache-v7-18-1-utility-review-20261001';
+const CACHE_NAME  = 'stroke-cache-v7-18-2-utility-review-20261001';
 
 // Retired teaching figures and documents must not be served from a stale browser cache or
 // a bookmarked URL after this worker takes control. Every retired file sits under one of
@@ -93,15 +93,15 @@ const APP_CHUNKS = [
 // pair this worker with a previous release's bytes; install refuses anything else.
 // BEGIN GENERATED PRECACHE SHA256
 const PRECACHE_SHA256 = {
-  "./": "fb8401d35f79b6e54312caa6108a1a6afbee300bc1d1aa06c03d6fb44023aa3e",
-  "./index.html": "fb8401d35f79b6e54312caa6108a1a6afbee300bc1d1aa06c03d6fb44023aa3e",
+  "./": "7e2779db9343b8e28d2b9e171f7d99781120511a477d03bc76b2aa21a453b691",
+  "./index.html": "7e2779db9343b8e28d2b9e171f7d99781120511a477d03bc76b2aa21a453b691",
   "./manifest.json": "de988e2e32ae65173d8ec0bf647c17ec3d74a01decdb69c50330bdbc56aa2268",
   "./icon-192.png": "9cd667cf2a5e3c84b0e656417a59b4aac9f0453fea57c8a893e72de2b536553a",
   "./icon-512.png": "4fb24ddf6e0f1fc890c58da553079281d381d725100cfe997f5b5526f5b3c9b6",
-  "./app.js": "284e1dc8875a16982d3f956e6f704dc5d5850f4d03d1bdeaf9d84d803acde2e7",
+  "./app.js": "e219071218c18fe525c06acfb3c93d3e4bae711dd32cc50adde6d631649b5349",
   "./tailwind.css": "db86c265b08a30eb9bdcbaf3c29fbe6a83373fa3a7f4ff581816039b17cb05a6",
   "./offline.html": "c6a3ece39d8c64a90a201888f255628a974b917c727eced3eefb6c3aa16a8921",
-  "./data/clinical-reference.json": "857f57c6c45c84c1aadf02e945939591fb497a0b211896d6b5983c7bf600d395",
+  "./data/clinical-reference.json": "4f0308b2ad8fbb04c3a296f965d08e02f8cded97a5ee390baf523219438ec514",
   "./assets/fonts/bricolage-700.woff2": "251998bb1e7eb46e1292f9120b948e8d805eb8a135044af005ec9762f4f25402",
   "./assets/fonts/ibmplexmono-400.woff2": "f2a033ab563914090b225cfeb959c8e1efa3b8e7d8816af693dcd6cd6fcc33b0",
   "./assets/fonts/ibmplexmono-600.woff2": "f874cf3f1f67e1f9b6235e1d3636a7d39d4528a0fc0350b7b3f12ca0ff1e66b9",
