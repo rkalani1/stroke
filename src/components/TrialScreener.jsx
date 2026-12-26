@@ -6,7 +6,7 @@ import { useDialogChrome } from './use-dialog-chrome.js';
 import { localStudies } from '../evidence/localStudies.js';
 import { screenerTrials } from '../evidence/screenerTrials.js';
 import { eligibilityTables } from '../evidence/eligibilityTables.js';
-import { evaluateAll, CLASSIFICATION_NOTE_LABELS, createInitialScreenerState, anchoredOnsetHours, onsetToHours, numericFact, ONSET_PRESETS, STUDY_FACTS, VISIBLE_FACTS, YES_NO, withClassification, NOT_MET_TEXT, enrollmentLabel, getTimeSortingScore, toConfirm, relevantNotMet, potentialMatches, insufficientInformation, registryCheckAgeText, refinerItems, conflictNote, STALE_IMPORT_NOTE, STALE_UNMODELED_NOTE } from '../evidence/screener-eval.js';
+import { evaluateAll, buildScreenerParams, CLASSIFICATION_NOTE_LABELS, createInitialScreenerState, anchoredOnsetHours, onsetToHours, numericFact, ONSET_PRESETS, STUDY_FACTS, VISIBLE_FACTS, YES_NO, withClassification, NOT_MET_TEXT, enrollmentLabel, getTimeSortingScore, toConfirm, relevantNotMet, potentialMatches, insufficientInformation, registryCheckAgeText, refinerItems, conflictNote, STALE_IMPORT_NOTE, STALE_UNMODELED_NOTE } from '../evidence/screener-eval.js';
 import { screenerPrefillFromEncounter, applyEncounterPrefill, applyAnticoagulant, answerFacts, importChanged } from '../evidence/screener-prefill.js';
 
 const CLASSIFICATIONS = Object.entries(CLASSIFICATION_NOTE_LABELS);
@@ -151,9 +151,11 @@ function NumberFact({ label, field, rule, value, onChange, min, max, step = 1, u
   // The hint sits in the label block so the input stays bottom-aligned with its grid neighbour.
   return <label className={`workspace-field !my-0 justify-between ${span}`}><span>{label}{unit && <span className="font-normal text-mute"> ({unit})</span>}<Note field={field} note={note} />{invalid && <small id={hint} className="block text-xs font-normal text-crit-700 dark:text-crit-300">Treated as unknown: enter <span className="whitespace-nowrap">{rule}</span>.</small>}</span><input type="number" inputMode="decimal" aria-label={unit ? `${label} (${unit})` : label} aria-invalid={invalid || undefined} aria-describedby={[note && noteId(field), invalid && hint].filter(Boolean).join(' ') || undefined} min={min} max={max} step={step} placeholder="Unknown" value={shown} onChange={e => onChange(e.target.value === '' ? 'unselected' : e.target.value)} /></label>;
 }
-function SelectFact({ label, field, note, value, onChange, options, span = '' }) {
+// A fact the engine reads from another answer says so under its label (hint), as an unreadable number does.
+function SelectFact({ label, field, note, hint, value, onChange, options, span = '' }) {
   const current = value === 'unselected' || value === null || value === undefined ? '' : String(value);
-  return <label className={`workspace-field !my-0 justify-between ${span}`}><span>{label}<Note field={field} note={note} /></span><select aria-label={label} aria-describedby={note ? noteId(field) : undefined} value={current} onChange={e => onChange(e.target.value === '' ? 'unselected' : e.target.value)}><option value="">Unknown</option>{options.map(([v, text]) => <option key={v} value={v}>{text}</option>)}</select></label>;
+  const hintId = `trial-${field}-hint`;
+  return <label className={`workspace-field !my-0 justify-between ${span}`}><span>{label}<Note field={field} note={note} />{hint && <small id={hintId} className="block text-xs font-normal text-mute">{hint}</small>}</span><select aria-label={label} aria-describedby={[note && noteId(field), hint && hintId].filter(Boolean).join(' ') || undefined} value={current} onChange={e => onChange(e.target.value === '' ? 'unselected' : e.target.value)}><option value="">Unknown</option>{options.map(([v, text]) => <option key={v} value={v}>{text}</option>)}</select></label>;
 }
 const range = (lo, hi) => Array.from({ length: hi - lo + 1 }, (_, i) => [String(lo + i), String(lo + i)]);
 const asNumber = v => v === 'unselected' ? v : Number(v);
@@ -190,11 +192,17 @@ function KeyFacts({ state, change, replace }) {
 function StudyFacts({ state, change }) {
   const facts = STUDY_FACTS[state.classification] || [];
   if (!facts.length) return null;
+  // The engine reads some of these from the key facts (documented AF establishes ASPIRE's
+  // non-valvular AF or flutter), so the count and each control show the value it was given:
+  // the panel never reports a fact as unanswered while a result already treats it as met.
+  const engine = buildScreenerParams(state);
+  const read = key => { const derived = engine[key === 'ueWeakness' ? 'exUeWeakness' : key]; return derived === undefined ? state[key] : derived; };
+  const unknown = value => ['unselected', '', null, undefined].includes(value);
   // Answered means readable: an invalid number is flagged at its field and not counted.
-  const answered = facts.filter(([key, , spec]) => !['unselected', '', null, undefined].includes(state[key]) && (typeof spec !== 'number' || numericFact(key, state[key]) !== null)).length;
+  const answered = facts.filter(([key, , spec]) => !unknown(read(key)) && (typeof spec !== 'number' || numericFact(key, read(key)) !== null)).length;
   return <details className="rounded-lg border border-line bg-card px-3 open:pb-3"><summary className="text-sm font-semibold"><span>Study-specific facts <span className="font-normal text-mute">({answered} of {facts.length} answered)</span></span></summary><p className="mb-2 text-sm text-mute">Each is read only by the studies named under it. Unknown stays unknown.{state.classification === 'ich' && ' MINUTE needs NIHSS and GCS at presentation; current Encounter scores do not supply these assessments.'}{state.classification === 'ischemic' && ' TESTED needs the NIHSS at presentation; the current Encounter NIHSS does not supply it.'}</p><div className="grid grid-cols-2 gap-x-3 gap-y-2">{facts.map(([key, label, spec, studies]) => typeof spec === 'number'
-    ? <NumberFact key={key} label={label} field={key} note={studies} rule={`a whole number ${key === 'minutePresentationGcs' ? 3 : 0}–${spec}`} min={key === 'minutePresentationGcs' ? 3 : 0} max={spec} value={state[key]} onChange={v => change({ [key]: v })} />
-    : <SelectFact key={key} label={label} field={key} note={studies} options={spec} value={state[key]} onChange={v => change({ [key]: spec === YES_NO ? asBoolean(v) : v })} />)}</div></details>;
+    ? <NumberFact key={key} label={label} field={key} note={studies} rule={`a whole number ${key === 'minutePresentationGcs' ? 3 : 0}–${spec}`} min={key === 'minutePresentationGcs' ? 3 : 0} max={spec} value={read(key)} onChange={v => change({ [key]: v })} />
+    : <SelectFact key={key} label={label} field={key} note={studies} options={spec} value={read(key)} hint={read(key) !== state[key] && !unknown(read(key)) ? 'Answered by the key facts above.' : undefined} onChange={v => change({ [key]: spec === YES_NO ? asBoolean(v) : v })} />)}</div></details>;
 }
 
 // Manual timing entries replace an Encounter LKW anchor (onsetAnchorMs: null).
