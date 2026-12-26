@@ -103,7 +103,7 @@ describe('restored independent Trials workspace', { timeout: 20000 }, () => {
     expect(card).toContain('Recruiting');
     expect(card).not.toContain('Phase N/A');
     expect(card).not.toContain('Local activation');
-    await page.getByRole('button', { name: 'Full criteria for STEP', exact: true }).click();
+    await page.getByRole('button', { name: 'STEP', exact: true }).click();
     const text = await page.getByRole('dialog').innerText();
     expect(text).toContain(`Recorded registry check: ${longDates(record.verificationDate)}`);
     expect(text).toContain(`Last update posted, as recorded at that check: ${longDates(record.registryLastUpdatePosted)}; the live record may be newer.`);
@@ -117,7 +117,7 @@ describe('restored independent Trials workspace', { timeout: 20000 }, () => {
   it('supports modal keyboard closure and removes portalled dialogs on leaving Trials', async () => {
     await page.getByRole('tab', { name: 'Database', exact: true }).click();
     await page.getByRole('searchbox').fill('STEP');
-    const trigger = page.getByRole('button', { name: 'Full criteria for STEP', exact: true });
+    const trigger = page.getByRole('button', { name: 'STEP', exact: true });
     await trigger.click();
     await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Close trial details');
     await page.keyboard.press('Escape');
@@ -263,13 +263,13 @@ describe('restored independent Trials workspace', { timeout: 20000 }, () => {
     for (const acronym of ['STEP', 'MINUTE', 'CLARITY', 'ASPIRE', 'VERIFY']) expect(text).toContain(acronym);
     // Removed from the catalog on 2026-11-01.
     for (const acronym of ['SISTER', 'FASTEST-2']) expect(text).not.toContain(acronym);
-    expect(await overview.getByRole('button', { name: /^Full criteria for / }).count()).toBe(11);
+    expect(await overview.getByRole('heading', { level: 3 }).getByRole('button').count()).toBe(11);
     expect(text).toContain('Reference only (not screened): PICASSO, ESTER-DOAC, EVEREST');
     // 2026-12-26 (T5): the closed group carries its own enrollment label. DISCOVERY's registry record
     // reads RECRUITING; only the local site is closed, so a bare "Not enrolling" read as a registry status.
     expect(text).toContain('Not enrolling locally (registry: recruiting): DISCOVERY.');
     expect(text).not.toContain('Not enrolling: DISCOVERY.');
-    await overview.getByRole('button', { name: 'Full criteria for MINUTE', exact: true }).click();
+    await overview.getByRole('button', { name: 'MINUTE', exact: true }).click();
     expect(await page.getByRole('dialog').innerText()).toContain('Minimally Invasive Neuroendoscopic Ultra-Early Targeted ICH Evacuation');
   });
 
@@ -496,7 +496,7 @@ describe('restored independent Trials workspace', { timeout: 20000 }, () => {
     await page.waitForFunction(() => document.activeElement.textContent === '1 of 24 studies');
     await page.keyboard.press('Tab');
     await page.keyboard.press('Tab');
-    expect(await page.evaluate(() => document.activeElement.getAttribute('aria-label'))).toBe('Full criteria for MINUTE');
+    expect(await page.evaluate(() => [document.activeElement.textContent, document.getElementById(document.activeElement.getAttribute('aria-describedby'))?.textContent])).toEqual(['MINUTE', 'Opens full criteria']);
   });
 
   it('describes an unreadable onset at its field and names the summary preview', async () => {
@@ -549,7 +549,7 @@ describe('restored independent Trials workspace', { timeout: 20000 }, () => {
   it('closes a profile with Back, staying in Trials at the same place', async () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.getByRole('tab', { name: 'Database', exact: true }).click();
-    const trigger = page.getByRole('button', { name: 'Full criteria for STAR', exact: true });
+    const trigger = page.getByRole('button', { name: 'STAR', exact: true });
     await trigger.scrollIntoViewIfNeeded();
     const place = await page.evaluate(() => [scrollY, history.length]);
     expect(place[0]).toBeGreaterThan(1000);
