@@ -41,7 +41,7 @@ Checked and left as they are:
 - **The citation registry's `verificationNotes`** are empty on 34 of 43 records that assert a verified status (`src/evidence/citations.js`, locked with the Protocols tab).
 - **Two findings were refuted** rather than fixed: the published calculator routes (`#/encounter/defuse3`, `#/encounter/tnk-dose`) all resolve, and they are gated on a diagnosis by design; and the creatinine-clearance display rounds across a threshold on purpose, with the unrounded value and a "below 30 before rounding" note beside it.
 
-Smaller items the review raised that are still open: the safety attestation clears silently when the NIHSS changes; a recorded thrombolytic is invisible on the case bar until an agent is selected; the STOP-BANG copy omits its BMI line; the Canadian TIA score reads as a 0–23 scale; mTICI 2a and 2b leave exactly 50% unclassified; the ABC/2 slice-thickness caution fires on a correct thin-slice study; the global search loads the trial registry for 24 subtitles; the segmented control has no hover response; the disabled checkbox in the dark theme falls back to the browser's own.
+Smaller items the review raised that are still open: the safety attestation clears silently when the NIHSS changes; a recorded thrombolytic is invisible on the case bar until an agent is selected; the STOP-BANG copy omits its BMI line; the Canadian TIA score reads as a 0–23 scale; mTICI 2a and 2b leave exactly 50% unclassified; the ABC/2 slice-thickness caution fires on a correct thin-slice study; the segmented control has no hover response; the disabled checkbox in the dark theme falls back to the browser's own.
 
 ## Engineering
 

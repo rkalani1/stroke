@@ -297,8 +297,10 @@ describe('screening summary generation', () => {
     // patient was on OAC at the index event (6–52-week group), which is unknown.
     expect(res.briefingNote).toContain('Inputs: TIA · LKW 6.7 mo');
     // INTERCEPT is not yet open locally (2026-12-11), so it is listed under LATER with its local label.
+    // 2026-12-26 (T2): LATER is written with the same group() detail as the groups above it, so the
+    // copied note carries the "To confirm" and pathway lines its card shows.
     expect(res.briefingNote).toContain('INSUFFICIENT INFORMATION (0) — at least one modeled fact unknown\n- None under the entered facts.');
-    expect(res.briefingNote).toContain('LATER (1)\n- INTERCEPT (NCT05723926) · Not yet open locally (registry: recruiting)');
+    expect(res.briefingNote).toContain('LATER (1) — before window or not yet open\n- INTERCEPT (NCT05723926) · Not yet open locally (registry: recruiting)');
     expect(res.briefingNote.split('\n')[1]).toBe('Statuses are overall registry statuses at that check, except where marked "locally" (dated local study-team check); local site activation is otherwise not confirmed.');
     expect(res.briefingNote).toContain('DOES NOT MEET DOCUMENTED CRITERIA (1)\n- CLARITY: Stroke/TIA occurred > 180 days ago');
   });

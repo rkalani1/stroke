@@ -24,7 +24,6 @@ exclude:
   - TEST_INFRA.md
   - TEST_READY.md
   - android/
-  - benchmark_config.mjs
   - capacitor.config.json
   - config.example.json
   - content/

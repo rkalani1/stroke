@@ -698,7 +698,9 @@ export function buildBriefingNote(state, buckets, nowMs = null, { staleImport = 
   const checkLabel = registryCheckLabel([...eligible, ...pending, ...soon].map(item => item.trial.externalMetadata?.verificationDate));
   const head = item => {
     const m = item.trial.externalMetadata || {};
-    return `- ${item.trial.acronym} (${m.nct || 'no NCT'}) · ${enrollmentLabel(item.trial, item)}${phaseLabel(m) ? ' · ' + phaseLabel(m) : ''} · window ${item.trial.enrollmentWindowText}`;
+    // The status label carries one reason at a time, so a study that is both before its window and
+    // not yet recruiting names the second here.
+    return `- ${item.trial.acronym} (${m.nct || 'no NCT'}) · ${enrollmentLabel(item.trial, item)}${phaseLabel(m) ? ' · ' + phaseLabel(m) : ''} · window ${item.trial.enrollmentWindowText}${item.beforeWindow && item.notYetEnrolling ? ' · before study window' : ''}`;
   };
 
   const lines = ['TRIAL SCREEN — first pass' + (checkLabel ? ` (${checkLabel})` : ''), staleImport === true ? STALE_IMPORT_NOTE : staleImport, conflictNote(state, nowMs),
@@ -721,9 +723,12 @@ export function buildBriefingNote(state, buckets, nowMs = null, { staleImport = 
   group('POTENTIAL MATCH', 'every modeled criterion met; not a definitive match', potentialMatches(listed), false);
   lines.push('');
   group('INSUFFICIENT INFORMATION', 'at least one modeled fact unknown', insufficientInformation(listed), true);
+  // A Later study renders as a full card on the screen, with what is met, what remains to confirm and
+  // the pathway; the copied note carries the same group() detail, so a coordinator reading the note is
+  // not told less about a study that opens later than about one listed now.
   if (soon.length) {
-    lines.push('', `LATER (${soon.length})`);
-    soon.forEach(item => lines.push(head(item) + (item.beforeWindow && item.notYetEnrolling ? ' · before study window' : '')));
+    lines.push('');
+    group('LATER', 'before window or not yet open', soon, false);
   }
   const notMet = relevantNotMet(excluded);
   if (notMet.length) {
