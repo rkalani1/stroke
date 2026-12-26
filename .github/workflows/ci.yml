@@ -13,7 +13,8 @@ jobs:
   unit-tests:
     name: Unit tests (vitest)
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    # Room for a cold browser cache: a miss adds about twelve minutes of system-dependency install.
+    timeout-minutes: 22
 
     steps:
       - name: Checkout
@@ -55,7 +56,7 @@ jobs:
         uses: actions/cache@v5
         with:
           path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+          key: ${{ runner.os }}-playwright-${{ hashFiles('node_modules/playwright-core/package.json') }}
           restore-keys: |
             ${{ runner.os }}-playwright-
 
@@ -113,7 +114,7 @@ jobs:
         uses: actions/cache@v5
         with:
           path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+          key: ${{ runner.os }}-playwright-${{ hashFiles('node_modules/playwright-core/package.json') }}
           restore-keys: |
             ${{ runner.os }}-playwright-
 
@@ -208,7 +209,7 @@ jobs:
         uses: actions/cache@v5
         with:
           path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+          key: ${{ runner.os }}-playwright-${{ hashFiles('node_modules/playwright-core/package.json') }}
           restore-keys: |
             ${{ runner.os }}-playwright-
 
@@ -333,7 +334,7 @@ jobs:
         uses: actions/cache@v5
         with:
           path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+          key: ${{ runner.os }}-playwright-${{ hashFiles('node_modules/playwright-core/package.json') }}
           restore-keys: |
             ${{ runner.os }}-playwright-
 
