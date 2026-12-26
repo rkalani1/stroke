@@ -30,7 +30,9 @@ import { getPublicDemoPhiWarnings } from './public-demo-guardrails.js';
 
 const UNKNOWN = [['', 'Not assessed'], ['true', 'Yes'], ['false', 'No']];
 export { Field } from './components/Field.jsx';
-const NumberField = props => <Field type="number" step="any" {...props} />;
+// Every number field asks a phone for the digit keyboard; the ones that take whole numbers only
+// (age, NIHSS, platelets) pass inputMode="numeric" themselves and keep it.
+const NumberField = props => <Field type="number" step="any" inputMode="decimal" {...props} />;
 const Truth = ({ label, value, onChange, ...rest }) => <Field label={label} value={typeof value === 'boolean' ? String(value) : ''} options={UNKNOWN} onChange={v => onChange(v === '' ? undefined : v === 'true')} {...rest} />;
 const HISTORY_FIELDS = [
   [Field, 'chiefComplaint', 'Chief complaint'],

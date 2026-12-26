@@ -1428,7 +1428,7 @@
         "year": 2025,
         "type": "Randomized trial",
         "checkedAt": "2026-10-01",
-        "access": "Primary abstract read via PubMed/NLM. January 2026 publisher correction checked: two appendix investigator names corrected; no outcome change stated. Full report and supplements not reviewed."
+        "access": "Primary abstract read via PubMed/NLM. February 2026 publisher correction checked: two appendix investigator names corrected; no outcome change stated. Full report and supplements not reviewed."
       }
     ],
     "relatedTopic": "carotid"
@@ -3183,7 +3183,7 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/24645942/",
         "year": 2014,
         "type": "Randomized trial",
-        "checkedAt": "2026-10-01",
+        "checkedAt": "2026-12-12",
         "access": "Primary abstract and indexed notices checked. Full text read 2026-12-12 for the sequential design and early stop for efficacy."
       }
     ],
@@ -3527,7 +3527,7 @@
     "population": "256 patients with anterior-circulation large vessel occlusion, ASPECTS ≥6 and perfusion mismatch at 19 centers in China (median age 71.6; 255 completed). Patients given IVT were excluded.",
     "comparison": "Intra-arterial tenecteplase 0.125 mg/kg versus standard medical treatment; open-label with blinded end point.",
     "result": "mRS 0–1 at 90 days: 40.5% versus 26.4% (RR 1.44, 95% CI 1.06–1.95). Symptomatic ICH within 48 hours 5.6% versus 6.2%; 90-day mortality 21.4% versus 21.7%.",
-    "later": "A 1-year follow-up was published (JAMA research letter, September 2026); its figures have not yet been verified here.",
+    "later": "A 1-year follow-up was published (JAMA research letter, October 2026); its figures have not yet been verified here.",
     "limits": "None of the 7 prespecified secondary efficacy end points differed; the authors state that further trials are needed to confirm the result. Two larger trials of intra-arterial tenecteplase were neutral: POST-TNK (0.0625 mg/kg, half the ANGEL-TNK dose, after eTICI 2c–3 reperfusion; mRS 0–1 49.1% versus 44.1%; aRR 1.15, 95% CI 0.97–1.36) and BRETIS-TNK2 (during thrombectomy; mRS 0–2 40.0% versus 46.8%; OR 0.76, 95% CI 0.50–1.14). BRETIS-TNK2 also had more in-hospital deaths with tenecteplase (11.5% versus 5.3%); 90-day mortality did not differ significantly (18.4% versus 14.5%).",
     "sources": [
       {

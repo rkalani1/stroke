@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## v7.17.0 — 2026-12-26 — Second review of everything outside the Protocols tab
+
+Eight independent reviewers read the content, the Encounter, the trials, the calculators, the design, the engineering and the documentation of 7.16.2; every finding was then checked against its source or reproduced in the browser before anything changed. Two were refuted and are recorded rather than "fixed".
+
+- **A blood pressure or glucose the IVT screen cannot read now holds the thrombolytic dose.** An entry outside the range the screen parses (systolic above 350, diastolic above 250), a transposed pair such as 150/200 or a typo such as 12/8 used to fall through to the waiting branch, so the dose appeared: the more extreme the entry, the less the app held. It now holds and asks for the correction by name.
+- **Search finds the same cards whichever word form is typed:** "statins", "screening", "thrombectomies", "anticoagulation" and "resumption" reach the records written as "statin", "screen", "thrombectomy", "anticoagulant" and "restart". Measured on 28 questions in a clinician's words: the best answer came first in 16, against 13 before.
+- **The trial screener names every study it does not screen** for the chosen classification, instead of the single study named in the code (for ischemic stroke: 7 studies, not 1).
+- **MR-PICS opens at 6 months (180 days), as its registry record says.** The stored rule asked for 184 days, the longest a six-calendar-month span can be, so a patient 181 to 183 days after the stroke was told the window had not opened, and "6 months" typed as months could never satisfy it. TESTED gained the consent criterion its registry record lists.
+- **Anticoagulation timing after an infarct:** the major-infarct row now reads "more than 1.5 cm anywhere in the posterior circulation (brainstem, cerebellum or PCA territory)", ELAN's own wording, and both size rows say the classes are RAF-NOACs'. A PCA-territory infarct over 1.5 cm is major, not moderate.
+- **A file that fails to load no longer leaves a blank page:** a module script that never arrives is not reported to `window.onerror`, so the page stayed empty. The page now says so and offers a reload. The case bar, the Encounter and the workspace itself each keep a message on screen if they fail, as the other surfaces already did.
+- **The service worker's module guard sees every chunk:** names holding a hyphen (`chunk-DD6VITXC.js`) were skipped by its pattern, so a release could stage one unlisted.
+- **Reopening a surface lands at the nearest place it reaches**, instead of retrying an offset that no longer exists for ten seconds.
+- **Smaller things:** number fields ask a phone for the digit keyboard; the Trials database search carries an example; two text sizes return to the type scale; an empty date or time field reads its format hint as a placeholder; three source dates and one check date corrected (ANGEL-TNK's one-year letter, ECST-2's correction, DESTINY II, the ACEP headache policy); the evidence ledger's index lists its last table.
+- **The touch-target check runs with the tests.** It could not start a browser here, so it had never run; it now serves the site itself and passes 33 viewport and page combinations.
+
+The Protocols tab is unchanged: source, snapshot and rendered locks pass.
+
 ## v7.16.2 — 2026-12-26 — Wait for the surface before restoring the place
 
 - **Where a page was left, on a loaded machine:** the retry that restores a surface's scroll position was bounded by a number of frames, so it could give up while the surface was still rendering and leave the page at the top. It is now bounded by time (ten seconds) and scrolls as soon as the page is tall enough. The build runner showed this twice as a failing test; it did not reproduce on this machine, with the old or the new code, under processor slowdowns of 10 to 80 times or with eight copies of the test running at once.

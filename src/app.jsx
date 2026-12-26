@@ -24,7 +24,7 @@ const Reference = lazy(() => import('./Reference.jsx').then(module => ({ default
 const Tools = lazy(() => import('./Tools.jsx'));
 const QuickSearch = lazy(() => import('./components/QuickSearch.jsx'));
 const QuickReference = lazy(() => import('./components/QuickReference.jsx'));
-const APP_VERSION = '7.16.2';
+const APP_VERSION = '7.17.0';
 const getPublicDemoMode = () => {
   if (BUILD_PUBLIC_DEMO) return true;
   return /(^|\.)github\.io$/i.test(window.location.hostname || '');
@@ -223,17 +223,22 @@ function App() {
     if (memory.pending?.surface !== route.surface) return;
     const { y } = memory.pending;
     memory.pending = null;
-    // A lazily mounted surface grows after the first paint, so the saved offset rarely fits at
-    // once. Wait for the page to be tall enough rather than for a fixed number of frames: a loaded
-    // machine can take several seconds to render a surface, and a frame budget gives up while it is
-    // still arriving. Stop as soon as the offset fits, the user scrolls or types, the route changes,
-    // or ten seconds pass, so a late-loading image can never pull a settled page away.
+    // A lazily mounted surface grows after the first paint, so the saved offset rarely fits at once.
+    // Each frame, go as near it as the page reaches: a surface that comes back shorter than it was
+    // then opens beside what was being read instead of at the top. Keep waiting only while the page
+    // is still growing; stop when the offset fits, when the height has settled below it, when the
+    // user scrolls or types, when the route changes, or after ten seconds.
     const started = performance.now();
-    let frame = 0;
+    let frame = 0, settled = 0, height = -1;
     const stop = () => cancelAnimationFrame(frame);
     const attempt = () => {
-      if (document.documentElement.scrollHeight - window.innerHeight >= y - 2) window.scrollTo(0, y);
-      if (Math.abs(window.scrollY - y) > 2 && performance.now() - started < 10000) frame = requestAnimationFrame(attempt);
+      const page = document.documentElement.scrollHeight;
+      settled = page === height ? settled + 1 : 0;
+      height = page;
+      window.scrollTo(0, Math.min(y, Math.max(0, page - window.innerHeight)));
+      const reached = Math.abs(window.scrollY - y) <= 2;
+      // Ten frames of the same height mean the surface has finished arriving, wherever that leaves it.
+      if (!reached && settled < 10 && performance.now() - started < 10000) frame = requestAnimationFrame(attempt);
     };
     const events = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
     events.forEach(type => window.addEventListener(type, stop, { passive: true }));
@@ -443,13 +448,13 @@ function App() {
     {/* Only a tab the worker controls has every screen offline; otherwise (a first visit until its download is complete,
         no service worker) the banner repeats the More panel's status, which says this tab needs internet. */}
     <p className="workspace-offline" role="status">{online ? '' : `Offline · ${navigator.serviceWorker?.controller ? 'the workspace still works; external and source links need internet' : offlineStatus}`}</p>
-    <CaseBar state={state} documentLabel={documentationLabel(state)} blocked={outputWarnings(state).length} onCopy={generateAndCopy} copyStatus={copyStatus} announceCopy={route.surface !== 'encounter'} stacked={caseBarStacked} onFocusEncounter={goToEncounter} />
+    <SurfaceBoundary label="Case bar"><CaseBar state={state} documentLabel={documentationLabel(state)} blocked={outputWarnings(state).length} onCopy={generateAndCopy} copyStatus={copyStatus} announceCopy={route.surface !== 'encounter'} stacked={caseBarStacked} onFocusEncounter={goToEncounter} /></SurfaceBoundary>
     {searchVisited && <SurfaceBoundary label="Search" styled><Suspense fallback={null}><QuickSearch open={searchOpen} onClose={() => setSearchOpen(false)} onFocusEncounter={goToEncounter} onOpenPage={opener => { searchOpener.current = opener; }} version={APP_VERSION} protocolSub={route.surface === 'protocols' && route.sub ? route.sub : protocolSub} /></Suspense></SurfaceBoundary>}
     {/* Always rendered, so screen readers hear the update notice when it appears; a live region inserted together with its text often is not announced. */}
     <p id="app-update-status" className="sr-only" role="status">{updateReady ? updateReady.message || UPDATE_READY_TEXT : ''}</p>
     {updateReady && <aside ref={updateNotice} className="workspace-update" aria-label="App update"><p>{updateReady.message || UPDATE_READY_TEXT}</p><button type="button" onClick={() => acceptUpdate().catch(failedUpdate)}>Reload to update</button><button type="button" onClick={() => { setUpdateReady(null); setUpdateDeferred(true); requestAnimationFrame(() => utilitiesRef.current.firstChild.focus()); }}>Later</button></aside>}
     <main id="workspace-main" tabIndex={-1} aria-label={pageName}>
-      <div hidden={route.surface !== 'encounter'}>{restored && <div role="status" className="workspace-result workspace-inline-action" data-tone="caution" data-restored-encounter><span>{`Encounter restored from this tab as of ${new Date(restored.savedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}. Use New encounter for a different patient.`}</span></div>}{sectionUnavailable && <div role="status" className="workspace-result workspace-inline-action" data-tone="caution"><span>{sectionGroup.title} is not shown for this encounter's diagnosis or setting.</span></div>}{targetUnavailable && <div role="status" tabIndex={-1} data-tool-gate className="workspace-result workspace-inline-action" data-tone="caution"><span>{ichTool ? 'This calculator needs an ICH encounter.' : 'This tool needs an acute ischemic stroke encounter.'}</span><button type="button" className="workspace-secondary-action" onClick={() => update(prev => ({ ...(ichTool ? prev : setEncounterContext(prev, 'acute')), note: { ...prev.note, diagnosisCategory: gateDx } }))}>{gateAction}</button></div>}<Encounter key={epoch} onReset={reset} kept={keepEncounter} onKeep={() => { setKeepEncounterPref(true); setKeepEncounter(true); document.getElementById('encounter-title')?.focus({ preventScroll: true }); }} state={state} update={update} now={now} copyStatus={copyStatus} onCopy={copy} onGenerateAndCopy={generateAndCopy} onGenerate={text => { setState(prev => ({ ...prev, draft: { text, revision: prev.revision, stale: false } })); setCopyStatus(`${documentationLabel(state)} generated below.`); }} /></div>
+      <div hidden={route.surface !== 'encounter'}>{restored && <div role="status" className="workspace-result workspace-inline-action" data-tone="caution" data-restored-encounter><span>{`Encounter restored from this tab as of ${new Date(restored.savedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}. Use New encounter for a different patient.`}</span></div>}{sectionUnavailable && <div role="status" className="workspace-result workspace-inline-action" data-tone="caution"><span>{sectionGroup.title} is not shown for this encounter's diagnosis or setting.</span></div>}{targetUnavailable && <div role="status" tabIndex={-1} data-tool-gate className="workspace-result workspace-inline-action" data-tone="caution"><span>{ichTool ? 'This calculator needs an ICH encounter.' : 'This tool needs an acute ischemic stroke encounter.'}</span><button type="button" className="workspace-secondary-action" onClick={() => update(prev => ({ ...(ichTool ? prev : setEncounterContext(prev, 'acute')), note: { ...prev.note, diagnosisCategory: gateDx } }))}>{gateAction}</button></div>}<SurfaceBoundary label="Encounter" styled><Encounter key={epoch} onReset={reset} kept={keepEncounter} onKeep={() => { setKeepEncounterPref(true); setKeepEncounter(true); document.getElementById('encounter-title')?.focus({ preventScroll: true }); }} state={state} update={update} now={now} copyStatus={copyStatus} onCopy={copy} onGenerateAndCopy={generateAndCopy} onGenerate={text => { setState(prev => ({ ...prev, draft: { text, revision: prev.revision, stale: false } })); setCopyStatus(`${documentationLabel(state)} generated below.`); }} /></SurfaceBoundary></div>
       {protocolVisited && <div hidden={route.surface !== 'protocols'}>{sharedProtocol.safetyReviewRequired && <p role="status" className="workspace-result workspace-inline-action" data-tone={sharedProtocol.safetyReviewSeverity || 'critical'}><span><strong>IVT card held.</strong> {sharedProtocol.safetyReviewReason || 'Unresolved safety or anticoagulant concern in Encounter.'}</span><a href="#/encounter" onClick={event => { event.preventDefault(); goToEncounter('safety-title'); }}>Review in Encounter</a></p>}<SurfaceBoundary label="Quick reference"><Suspense fallback={null}><QuickReference sub={route.sub || 'ischemic'} weightKg={Number(state.note.weight) > 0 && Number(state.note.weight) <= 350 ? Number(state.note.weight) : undefined} reversal={state.context === 'acute' && ['ich', 'sah'].includes(state.note.diagnosisCategory) ? { agent: state.note.lastDOACType, inr: state.note.inr, lastDoseHours: state.note.lastDOACDose && Number.isFinite(Date.parse(state.note.lastDOACDose)) && Date.parse(state.note.lastDOACDose) <= now ? (now - Date.parse(state.note.lastDOACDose)) / 3600000 : null } : undefined} /></Suspense></SurfaceBoundary><p className="workspace-linked">Linked to Encounter: NIHSS, elapsed time and shared measurements update these cards.</p><SurfaceBoundary key={epoch}><Suspense fallback={<p role="status">Loading protocols…</p>}><ProtectedProtocols encounter={sharedProtocol} key={epoch} active={route.surface === 'protocols'} telestrokeNote={state.note} setTelestrokeNote={change => update(prev => ({ ...prev, note: typeof change === 'function' ? change(prev.note) : change }))} nihssScore={encounterNihss(state).total ?? 0} consultationType={state.consultationType === 'phone' ? 'telephone' : 'video'} pocketCardsCaseEpoch={epoch} managementSubTab={route.sub || 'ischemic'} setManagementSubTab={sub => { location.hash = `#/protocols/${sub}`; }} navigateTo={tab => { if (tab === 'encounter') goToEncounter('input-diagnosis'); else location.hash = '#/tools'; }} timeFromLKW={timing.clock ? elapsedEncounterTime({ time: new Date(timing.timestamp), label: timing.label }, new Date(now)) : null} ichVolumeParams={state.volume} setIchVolumeParams={change => update(prev => ({ ...prev, volume: typeof change === 'function' ? change(prev.volume) : change }))} ichVolumeEstimate={protocolVolumeEstimate(volume)} /></Suspense></SurfaceBoundary></div>}
       {trialsVisited && <div hidden={route.surface !== 'trials'}><SurfaceBoundary label="Trials" styled key={epoch}><Suspense fallback={<p role="status">Loading trials…</p>}><Trials key={epoch} sub={route.sub || 'screener'} onNavigate={sub => { location.hash = sub === 'screener' ? '#/trials' : `#/trials/${sub}`; }} active={route.surface === 'trials'} encounter={state} now={now} /></Suspense></SurfaceBoundary></div>}
       {evidenceVisited && <div hidden={route.surface !== 'evidence'}><SurfaceBoundary label="Evidence" styled><Suspense fallback={<p role="status">Loading evidence…</p>}><Reference version={APP_VERSION} focusId={route.focusId} active={route.surface === 'evidence'} /></Suspense></SurfaceBoundary></div>}
@@ -460,4 +465,6 @@ function App() {
   </div>;
 }
 bootstrapTheme();
-createRoot(document.getElementById('root')).render(<App />);
+// A failure anywhere outside a surface used to leave an empty page; the boundary keeps a message
+// and the reload affordance on screen instead.
+createRoot(document.getElementById('root')).render(<SurfaceBoundary label="Workspace" styled><App /></SurfaceBoundary>);

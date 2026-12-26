@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://rkalani1.github.io/stroke/icon-512.png">
   <meta name="twitter:card" content="summary">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <link rel="manifest" href="manifest.json?v=7.16.2">
+  <link rel="manifest" href="manifest.json?v=7.17.0">
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
   <!-- iOS launch screens for the installed app (exact device matches; the service worker caches each on first request, not at install). -->
@@ -42,28 +42,28 @@
   <link rel="apple-touch-startup-image" href="assets/splash/splash-ipad-mini.png"
         media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
   <title>Stroke · Encounter workspace</title>
-  <link rel="modulepreload" href="app.js?v=7.16.2">
+  <link rel="modulepreload" href="app.js?v=7.17.0">
   <!-- BEGIN GENERATED INITIAL MODULE PRELOADS -->
   <link rel="modulepreload" href="chunks/chunk-32ZEAVOF.js">
   <link rel="modulepreload" href="chunks/chunk-3C5ZDFRN.js">
   <link rel="modulepreload" href="chunks/chunk-3EH37YPU.js">
   <link rel="modulepreload" href="chunks/chunk-63GY6ROS.js">
   <link rel="modulepreload" href="chunks/chunk-CCC5QWPU.js">
-  <link rel="modulepreload" href="chunks/chunk-DD6VITXC.js">
+  <link rel="modulepreload" href="chunks/chunk-GD4M6LFK.js">
   <link rel="modulepreload" href="chunks/chunk-HOFJI2PN.js">
   <link rel="modulepreload" href="chunks/chunk-IT4TLS54.js">
-  <link rel="modulepreload" href="chunks/chunk-J33OIHEY.js">
+  <link rel="modulepreload" href="chunks/chunk-PKJ4VWFK.js">
   <link rel="modulepreload" href="chunks/chunk-QPJ3MHXX.js">
   <link rel="modulepreload" href="chunks/chunk-RKNMGIFI.js">
+  <link rel="modulepreload" href="chunks/chunk-SFDGYLLJ.js">
   <link rel="modulepreload" href="chunks/chunk-SXBELJP7.js">
-  <link rel="modulepreload" href="chunks/chunk-ZJFDNNBF.js">
   <!-- END GENERATED INITIAL MODULE PRELOADS -->
-  <link rel="stylesheet" href="tailwind.css?v=7.16.2">
+  <link rel="stylesheet" href="tailwind.css?v=7.17.0">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/publicsans-normal-400.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/bricolage-700.woff2">
   <script>
     (function () {
-      const APP_VERSION = '7.16.2';
+      const APP_VERSION = '7.17.0';
       let pref = null;
       try { pref = localStorage.getItem('stroke.v7.theme'); } catch (_) {}
       const isPublicPages = /(^|\.)github\.io$/i.test(location.hostname || '');
@@ -92,16 +92,18 @@
   <div id="root"></div>
   <noscript>Enable JavaScript to use the Encounter workspace.</noscript>
   <script>
-        window.onerror = function(msg, url, lineNo, columnNo, error) {
-            console.error('Application error:', msg, 'at line', lineNo);
-            if (document.getElementById('runtime-error-notice')) return false;
+        // One notice for two ways a page can fail: an error while the app runs, and a file that never
+        // arrives. A module script that fails to load does not reach window.onerror, only a listener in
+        // the capture phase, so without the second handler the clinician was left with a blank page.
+        function showRuntimeNotice(text) {
+            if (document.getElementById('runtime-error-notice')) return;
             const notice = document.createElement('div');
             notice.id = 'runtime-error-notice';
             notice.setAttribute('role', 'alert');
-            notice.style.cssText = 'position:fixed;bottom:12px;left:12px;right:12px;z-index:10000;max-width:680px;margin:auto;padding:16px;border:2px solid #b91c1c;border-radius:8px;background:#fff;color:#111827;font:16px/1.5 system-ui;box-shadow:0 4px 24px #0003;';
+            notice.style.cssText = 'position:fixed;bottom:12px;left:12px;right:12px;z-index:10000;max-width:680px;margin:auto;padding:16px;border:2px solid #b91c1c;border-radius:8px;background:#fff;color:#111827;font:16px/1.5 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.18);';
             const message = document.createElement('p');
             message.style.margin = '0 0 12px';
-            message.textContent = 'An unexpected error occurred. This page has not reloaded. Recheck current inputs before continuing. Reload only when ready; unsaved inputs will be lost.';
+            message.textContent = text;
             notice.appendChild(message);
             const reload = document.createElement('button');
             reload.type = 'button';
@@ -109,11 +111,20 @@
             reload.style.cssText = 'min-height:44px;padding:8px 16px;border:1px solid #111827;border-radius:4px;background:#fff;color:#111827;font:inherit;cursor:pointer;';
             reload.addEventListener('click', () => window.location.reload());
             notice.appendChild(reload);
-            document.body.appendChild(notice);
+            (document.body || document.documentElement).appendChild(notice);
+        }
+        window.onerror = function(msg, url, lineNo, columnNo, error) {
+            console.error('Application error:', msg, 'at line', lineNo);
+            showRuntimeNotice('An unexpected error occurred. This page has not reloaded. Recheck current inputs before continuing. Reload only when ready; unsaved inputs will be lost.');
             return false;
         };
+        window.addEventListener('error', function (event) {
+            if (!event.target || event.target === window || !event.target.tagName) return;
+            console.error('Application file did not load:', event.target.src || event.target.href || '');
+            showRuntimeNotice('The app could not finish loading. Check the connection and reload; nothing has been entered yet.');
+        }, true);
 
   </script>
-  <script type="module" src="app.js?v=7.16.2"></script>
+  <script type="module" src="app.js?v=7.17.0"></script>
 </body>
 </html>

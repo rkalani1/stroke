@@ -71,10 +71,12 @@ Required guards cover clinical-source tracing, bounded schemas/citations, leak p
 
 Open the site, then **More → Install app**, or use the browser's installation menu. Shortcuts open Encounter, Protocols, Trials or Calculators. Offline core use requires a successful complete online cache installation, which checks every precached file against the build's SHA-256 table before it replaces the previous version; an update downloads only the files that changed, and an uncached first visit requires network. Updates never automatically reload an active session. See [PWA behavior](docs/pwa-and-app.md). Existing optional Capacitor distributions remain in the repository; native builds were not changed or certified by this redesign.
 
-The immediate rollback point is 7.15.4, commit `d7ae8dced52db5b516d124e140d870fed88435b0` on `main`. Earlier versions:
+The immediate rollback point is 7.16.1, commit `d4744ac8cb7275018911aa098fae519daf3bd8dc` on `main`. Earlier versions:
 
 | Version | Last commit on `main` |
 |---|---|
+| 7.16.0 | `ade90c3c718e8b50a2677a4a820773367ed0fd11` |
+| 7.15.4 | `d7ae8dced52db5b516d124e140d870fed88435b0` |
 | 7.15.3 | `7ba855252c9efddafd178955fec0edb025193b08` |
 | 7.15.2 | `7deb5fe8884f8135f4180fc22aa9e788e255a014` |
 | 7.15.1 | `4fa73644d383bf368e6a259c2e9a32ec6bc8c583` |

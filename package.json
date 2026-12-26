@@ -1,6 +1,6 @@
 {
   "name": "stroke",
-  "version": "7.16.2",
+  "version": "7.17.0",
   "description": "Encounter workspace with embedded calculations, protocols, Pulsara summaries and Epic note templates.",
   "engines": {
     "node": ">=22"
@@ -56,7 +56,7 @@
     "check:clinical-claims": "node ./scripts/check-clinical-claims.mjs",
     "check:retirement": "node scripts/check-retirement.mjs",
     "publish:stage": "node scripts/publish-stage.mjs",
-    "test": "npm run check:leak-guard && npm run check:asset-budget && npm run check:clinical-claims && npm run check:retirement && npm run lint:tokens && npm run lint:contrast && npm run test:protocol && npm run validate:citations && npm run validate:pmids && npm run validate:inline-citations && npm run evidence:validate && npm run content:validate && npm run validate:automedbench-lite && node scripts/qa-smoke.mjs --local-only",
+    "test": "npm run check:leak-guard && npm run check:asset-budget && npm run check:clinical-claims && npm run check:retirement && npm run lint:tokens && npm run lint:contrast && npm run lint:touch-targets && npm run test:protocol && npm run validate:citations && npm run validate:pmids && npm run validate:inline-citations && npm run evidence:validate && npm run content:validate && npm run validate:automedbench-lite && node scripts/qa-smoke.mjs --local-only",
     "qa": "npm test && node scripts/qa-smoke.mjs"
   },
   "keywords": [],

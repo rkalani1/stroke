@@ -10,7 +10,9 @@ const TERM_SYNONYMS = {
   __proto__: null,
   alteplase: ['thrombolysis'], tenecteplase: ['thrombolysis'], thrombolytic: ['thrombolysis'], lytic: ['thrombolysis'], reverse: ['reversal'], reversing: ['reversal'], bleed: ['hemorrhage'],
   febrile: ['fever', 'temperature'], fever: ['temperature'], pyrexia: ['fever'], hypotension: ['hypovolemia', 'vasopressor'],
-  a1c: ['diabetes'], hba1c: ['diabetes'], enoxaparin: ['lmwh'], dalteparin: ['lmwh'], warfarin: ['anticoagulation']
+  a1c: ['diabetes'], hba1c: ['diabetes'], enoxaparin: ['lmwh'], dalteparin: ['lmwh'], warfarin: ['anticoagulation'],
+  // The records say "anticoagulant" and "restart"; a clinician may type the other form.
+  anticoagulation: ['anticoagulant'], anticoagulated: ['anticoagulant'], resumption: ['restart'], resume: ['restart'], resuming: ['restart']
 };
 // Whole phrases asked in other words than the records use; one without a record of its own keeps its name as one word
 // that nothing matches, so the answer is marked as a closest match. "Aspirin vs clopidogrel" is not DAPT.

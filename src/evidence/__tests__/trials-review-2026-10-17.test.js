@@ -291,12 +291,19 @@ describe('registry wording restored in to-confirm prompts', () => {
   });
 
   it('MR-PICS requires six calendar months and asks about cortical involvement (TO-12)', () => {
-    // NCT06506279: "Minimum 6 months post-ischemic cortical stroke". Six calendar months span 181–184 days.
-    const at181 = evaluate('MR-PICS', { classification: 'ischemic', onsetVal: 181, onsetUnit: 'days', age: 60 });
-    expect(at181.status).toBe('soon');
-    expect(at181.beforeWindow).toBe(true);
-    expect(evaluate('MR-PICS', { classification: 'ischemic', onsetVal: 184, onsetUnit: 'days', age: 60 }).matchedCriteria).toContain('At least 6 calendar months (≥ 184 days) since the index ischemic stroke');
-    expect(toConfirm(evaluate('MR-PICS', { classification: 'ischemic', onsetVal: 8, onsetUnit: 'months', onsetRangeHours: [4320, null] })).join(' ')).toMatch(/6 calendar months/);
+    // NCT06506279: "Minimum 6 months post-ischemic cortical stroke" — the registry's own words, so six
+    // months is 180 days here, as it is everywhere else in the screener. The earlier 184 days (the longest
+    // a six-calendar-month span can be) put a patient 181 to 183 days after the stroke outside the window,
+    // and "6 months" typed as months reads as 180 days, so it could never be met.
+    const at179 = evaluate('MR-PICS', { classification: 'ischemic', onsetVal: 179, onsetUnit: 'days', age: 60 });
+    expect(at179.status).toBe('soon');
+    expect(at179.beforeWindow).toBe(true);
+    expect(evaluate('MR-PICS', { classification: 'ischemic', onsetVal: 181, onsetUnit: 'days', age: 60 }).beforeWindow).not.toBe(true);
+    expect(evaluate('MR-PICS', { classification: 'ischemic', onsetVal: 180, onsetUnit: 'days', age: 60 }).matchedCriteria).toContain('At least 6 months (≥ 180 days) since the index ischemic stroke');
+    // A range that starts before the window still asks for the exact date; one that starts at or after
+    // 6 months no longer does, because the criterion is then met whatever the exact day.
+    expect(toConfirm(evaluate('MR-PICS', { classification: 'ischemic', onsetVal: 5, onsetUnit: 'months', onsetRangeHours: [2880, 5760] })).join(' ')).toMatch(/6 calendar months/);
+    expect(toConfirm(evaluate('MR-PICS', { classification: 'ischemic', onsetVal: 8, onsetUnit: 'months', onsetRangeHours: [4320, null] })).join(' ')).not.toMatch(/6 calendar months/);
     expect(toConfirm(evaluate('MR-PICS', { classification: 'ischemic' })).join(' ')).toMatch(/involved the cortex/);
   });
 

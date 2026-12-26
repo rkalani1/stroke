@@ -179,8 +179,8 @@ describe('criterion boundaries follow the registry wording', () => {
     ['MR-PICS', 'age', 'between', { age: 22 }, 'met', '"22-75 years of age"'], ['MR-PICS', 'age', 'between', { age: 75 }, 'met', ''],
     ['MR-PICS', 'age', 'between', { age: 21 }, 'not met', ''], ['MR-PICS', 'age', 'between', { age: 76 }, 'not met', ''],
     ['MR-PICS', 'currentMrs', 'in', { currentMrs: 3 }, 'met', '"between 3 and 4 on the modified Rankin Scale"'], ['MR-PICS', 'currentMrs', 'in', { currentMrs: 5 }, 'not met', ''],
-    ['MR-PICS', 'onsetDays', '>=', { onsetVal: 184, onsetUnit: 'days' }, 'met', '"Minimum 6 months" (≥ 184 days covers any 6 calendar months)'],
-    ['MR-PICS', 'onsetDays', '>=', { onsetVal: 183.9, onsetUnit: 'days' }, 'before window', ''],
+    ['MR-PICS', 'onsetDays', '>=', { onsetVal: 180, onsetUnit: 'days' }, 'met', 'NCT06506279 inclusion: "Minimum 6 months post-ischemic cortical stroke" (180 days)'],
+    ['MR-PICS', 'onsetDays', '>=', { onsetVal: 179.9, onsetUnit: 'days' }, 'before window', ''],
     // TELE-REHAB-2 limits from the record read 2026-10-31 (last update posted 2026-10-26); earlier record: 120±30 days, age 18-80.
     ['TELE-REHAB-2', 'onsetDays', 'between', { onsetVal: 90, onsetUnit: 'days' }, 'met', '"onset 90-270 days prior to randomization"'], ['TELE-REHAB-2', 'onsetDays', 'between', { onsetVal: 270, onsetUnit: 'days' }, 'met', ''],
     ['TELE-REHAB-2', 'onsetDays', 'between', { onsetVal: 89, onsetUnit: 'days' }, 'before window', ''], ['TELE-REHAB-2', 'onsetDays', 'between', { onsetVal: 271, onsetUnit: 'days' }, 'not met', ''],

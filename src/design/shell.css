@@ -682,7 +682,10 @@ html[data-theme="dark"] .workspace-field :is(input, select, textarea), html[data
 .calc-item { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; margin: 0; padding-block: 3px; }
 .calc-item + .calc-item { border-top: 1px solid var(--line); }
 .calc-item > span { color: var(--ink); font-weight: 500; line-height: var(--leading-snug); text-wrap: pretty; }
-.calc-item small { display: block; color: var(--ink-2); }
+.calc-item small { display: block; font-size: var(--text-2xs); color: var(--ink-2); }
+/* An empty date or time field shows the browser's own format hint ("mm/dd/yyyy", "--:-- --").
+   It is a prompt, not an entry, so it reads like every other placeholder in the app. */
+.workspace-field input[data-empty]::-webkit-datetime-edit { color: var(--mute); }
 .calc-item .field-error { font-size: var(--text-sm); font-weight: 600; color: var(--caution); }
 .calc-item > select { text-overflow: ellipsis; }
 .calc-item > [aria-invalid] { border-color: var(--caution); box-shadow: inset 0 0 0 1px var(--caution); }
@@ -962,7 +965,7 @@ html[data-theme="dark"] .workspace-inline-links > button { color: rgb(var(--link
 /* 7.15.0: opt-in keeping of the Encounter (More panel) */
 .utility-check { display: flex; align-items: flex-start; gap: var(--space-4); min-height: 44px; padding-block: var(--space-3); font-weight: 600; }
 .utility-check input { margin-top: 3px; width: 20px; height: 20px; flex-shrink: 0; }
-.utility-check small { display: block; font-weight: 400; color: var(--mute); }
+.utility-check small { display: block; font-size: var(--text-2xs); font-weight: 400; color: var(--mute); }
 /* 7.15.0: Evidence "At a glance" tables (acute topics) */
 .reference-glance table { width: 100%; }
 .reference-glance :is(th, td) { padding: 0; text-align: left; vertical-align: top; }
