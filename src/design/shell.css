@@ -216,7 +216,8 @@ html[data-theme="dark"] .workspace-result[data-tone="value"] { color: var(--ink)
    occlusions, Trials filters and onset presets): off is --surface with a
    --c-line-control border (>= 3:1 on every surface); on is the same solid
    --c-accent-2 fill, border included, with --c-on-accent text.
-   Hover only darkens an unselected boundary to --c-accent; focus is always the
+   Hover only darkens an unselected boundary to --c-accent, or, where a segment
+   has no boundary of its own, its label to --ink; focus is always the
    2px --c-focus outline. Dark mode swaps the tokens, so neither pattern needs a
    [data-theme] override. Navigation is separate: the current page is a fill in
    the desktop nav and an --accent-soft wash in the phone tab bar.
@@ -235,6 +236,10 @@ html[data-theme="dark"] .workspace-result[data-tone="value"] { color: var(--ink)
 .segmented input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .segmented span { display: flex; align-items: center; justify-content: center; min-width: 38px; min-height: 38px; margin: 3px; padding: 0 var(--space-6); border-radius: var(--radius-sm); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; color: var(--ink-2); }
 .segmented input:focus-visible + span { outline: 2px solid rgb(var(--c-focus)); outline-offset: 2px; }
+/* The pointer response the other selection patterns have: an unchosen segment's label darkens to the body
+   ink, as the Trials sub-view tabs' does. It reads on an unanswered worksheet Yes/No as well as beside a
+   chosen segment, and leaves the selected fill and the focus ring untouched. */
+.segmented input:not(:checked):hover + span { color: var(--ink); }
 .weight-field { display: flex; align-items: flex-end; gap: var(--space-4); min-width: 0; }
 .weight-field > .workspace-field { flex: 1; }
 .weight-field .unit-toggle { flex-shrink: 0; }
@@ -313,7 +318,10 @@ html[data-theme="dark"] .workspace-result[data-tone="value"] { color: var(--ink)
 #workspace-main { min-width: 0; }
 /* The landing point of the skip link and of search, not a control: a frame around the whole page would read as an error. */
 #workspace-main:focus-visible { outline: none; }
-.workspace-heading { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); margin: var(--space-12) 0 var(--space-9); }
+.workspace-heading { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); margin: var(--space-12) 0 var(--space-5); }
+/* Every surface's count line is the same muted sentence at the end of the title row, with no block margin of
+   its own: the heading sets the rhythm once, so Evidence, Calculators and Trials start their content alike. */
+.workspace-heading > p { margin: 0 0 0 auto; }
 .workspace-secondary-action { min-height: 44px; padding: var(--space-4) var(--space-7); border: 1px solid rgb(var(--c-line-control)); border-radius: var(--radius-md); background: var(--surface); color: var(--ink-2); font-size: var(--text-md); font-weight: 600; }
 .workspace-secondary-action:hover { background: var(--paper-2); color: var(--ink); }
 .calculator-search { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-6); }
@@ -540,7 +548,8 @@ html[data-theme="dark"] .workspace-field :is(input, select, textarea), html[data
   .workspace-shell { padding: 0 var(--space-6) var(--space-10); }
   .workspace-header { margin: 0 -12px; padding-inline: var(--space-6); }
   .utility-panel { width: min(320px, calc(100vw - 24px)); max-height: 60dvh; }
-  .workspace-heading { margin: var(--space-8) 0 var(--space-6); }
+  .workspace-heading { margin: var(--space-8) 0 var(--space-5); }
+  .workspace-heading > p { order: 1; flex: 0 0 100%; margin-left: 0; }
   .quick-reference { padding-top: var(--space-6); }
   h1 { font-size: var(--display-lg); }
   .workflow-section h2 { font-size: var(--display-xs); }
@@ -581,8 +590,7 @@ html[data-theme="dark"] .workspace-field :is(input, select, textarea), html[data
 :is(.reference-surface, .tools-surface, .trials-surface) h2 { font: 700 var(--display-sm)/var(--leading-snug) var(--font-display); letter-spacing: -.01em; }
 /* The count and Clear filters share the title row, tall enough for the button, so the first keystroke never
    moves the page. */
-.reference-surface > .workspace-heading { display: grid; grid-template-columns: 1fr; grid-auto-flow: column; align-items: center; gap: 0 var(--space-6); min-height: 44px; margin-bottom: var(--space-5); }
-.reference-surface > .workspace-heading > p { margin: 0; }
+.reference-surface > .workspace-heading { display: grid; grid-template-columns: 1fr; grid-auto-flow: column; align-items: center; gap: 0 var(--space-6); min-height: 44px; }
 .reference-filters { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(120px, .6fr) minmax(0, 1fr); align-items: end; gap: var(--space-5) var(--space-6); }
 .reference-filters > label { margin: 0; }
 .reference-filters select { text-overflow: ellipsis; }
@@ -651,8 +659,6 @@ html[data-theme="dark"] .workspace-field :is(input, select, textarea), html[data
 .reference-group > h2 { display: flex; gap: var(--space-6); align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: var(--space-4); }
 
 /* Calculators. The worksheets share no wrapper class with the Encounter, so neither one's form rules reach the other. */
-.tools-surface > .workspace-heading > p { margin: 0 0 0 auto; }
-@media (max-width: 639px) { .tools-surface > .workspace-heading > p { order: 1; flex: 0 0 100%; } }
 .tools-surface .tool-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; padding: var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
 :where(.tools-surface) .tool-links a { display: flex; padding: 0 var(--space-5); border: 0; background: none; line-height: var(--leading-tight); }
 .tools-surface .tool-links a::after { content: none; }
@@ -778,8 +784,10 @@ html[data-theme="dark"] .workspace-field :is(input, select, textarea), html[data
 /* Consistent teal checkboxes and radios; protocol attestations match Encounter's 20 px. */
 input[type="checkbox"], input[type="radio"] { accent-color: rgb(var(--cobalt-600)); }
 html[data-theme="dark"] :is(input[type="checkbox"], input[type="radio"]) { accent-color: rgb(var(--cobalt-500)); }
-/* The browser's dark unticked box is a filled grey square, which reads as disabled; ticked boxes stay native. */
-html[data-theme="dark"]:not([data-surface="protocols"]) input[type="checkbox"]:not(:checked, :indeterminate, :disabled) { appearance: none; border: 1px solid rgb(var(--c-line-control)); border-radius: 3px; background: var(--surface-2); }
+/* The browser's dark unticked box is a filled grey square, which reads as disabled; ticked boxes stay native.
+   A disabled box keeps that outline and dims like a disabled button, so "unavailable" never reads as "ticked". */
+html[data-theme="dark"]:not([data-surface="protocols"]) input[type="checkbox"]:not(:checked, :indeterminate) { appearance: none; border: 1px solid rgb(var(--c-line-control)); border-radius: 3px; background: var(--surface-2); }
+html[data-theme="dark"]:not([data-surface="protocols"]) input[type="checkbox"]:disabled { opacity: .55; }
 #tabpanel-protocols input[type="checkbox"] { width: 20px; height: 20px; flex-shrink: 0; }
 /* 44 px tap areas for the case bar's links and Copy without making the bar taller. In the two-row bar the
    lower row's areas hang from the top of their cells, and the first row's lie over them where they meet. */
