@@ -217,9 +217,16 @@ function TimingSection({ state, change, nowMs, lkwChanged }) {
 function StudyOverview({ onDetails }) {
   const reference = LISTED.filter(trial => trial.referenceOnly && trial.status !== 'closed');
   const closed = LISTED.filter(trial => trial.status === 'closed');
+  // Each closed study is listed under its own enrollment label, the one its card and the copied note
+  // carry. A bare "Not enrolling" would be read as the registry status, and DISCOVERY is closed at the
+  // local study-team check while its registry record still reads recruiting.
+  const closedByLabel = [...closed.reduce((groups, trial) => {
+    const label = enrollmentLabel(trial);
+    return groups.set(label, [...(groups.get(label) || []), trial.acronym]);
+  }, new Map())];
   return <section aria-label="Studies in this screener" className="space-y-2">
     <ul className="divide-y divide-line rounded-lg border border-line bg-card">{SCREENED.map(trial => <li key={trial.acronym} className="p-3 text-sm"><StudyEntry trial={trial} onDetails={onDetails} /></li>)}</ul>
-    <p className="text-sm text-mute">{reference.length > 0 && <>Reference only (not screened): {reference.map(t => t.acronym).join(', ')}. </>}{closed.length > 0 && <>Not enrolling: {closed.map(t => t.acronym).join(', ')}. </>}Full criteria for every profile are in Database.</p>
+    <p className="text-sm text-mute">{reference.length > 0 && <>Reference only (not screened): {reference.map(t => t.acronym).join(', ')}. </>}{closedByLabel.map(([label, acronyms]) => <React.Fragment key={label}>{label}: {acronyms.join(', ')}. </React.Fragment>)}Full criteria for every profile are in Database.</p>
   </section>;
 }
 

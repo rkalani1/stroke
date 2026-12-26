@@ -265,7 +265,10 @@ describe('restored independent Trials workspace', { timeout: 20000 }, () => {
     for (const acronym of ['SISTER', 'FASTEST-2']) expect(text).not.toContain(acronym);
     expect(await overview.getByRole('button', { name: /^Full criteria for / }).count()).toBe(11);
     expect(text).toContain('Reference only (not screened): PICASSO, ESTER-DOAC, EVEREST');
-    expect(text).toContain('Not enrolling: DISCOVERY.');
+    // 2026-12-26 (T5): the closed group carries its own enrollment label. DISCOVERY's registry record
+    // reads RECRUITING; only the local site is closed, so a bare "Not enrolling" read as a registry status.
+    expect(text).toContain('Not enrolling locally (registry: recruiting): DISCOVERY.');
+    expect(text).not.toContain('Not enrolling: DISCOVERY.');
     await overview.getByRole('button', { name: 'Full criteria for MINUTE', exact: true }).click();
     expect(await page.getByRole('dialog').innerText()).toContain('Minimally Invasive Neuroendoscopic Ultra-Early Targeted ICH Evacuation');
   });
