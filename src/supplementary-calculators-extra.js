@@ -31,7 +31,8 @@ export function calculateReviewedCanadianTIA(input = {}) {
   if (input.tiaConfirmed !== true || !complete(input, keys)) return null;
   const score = CANADIAN_TIA_ITEMS.reduce((total, [key, , points]) => total + (input[key] ? points : 0), 0);
   const band = score >= 9 ? 'High' : score >= 4 ? 'Medium' : 'Low';
-  return { ...result(score, 23), detail: `${band} source band (low −3 to 3; medium 4–8; high ≥9)` };
+  // The published total runs −3 to 23, so the figure is the score alone: "−3/23" would read as a 0–23 scale.
+  return { ...result(score, 23), unit: '', detail: `${band} source band (low −3 to 3; medium 4–8; high ≥9)` };
 }
 
 const optionScore = (value, allowed) => allowed.includes(value) ? Number(value) : null;

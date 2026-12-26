@@ -195,7 +195,10 @@ export const calculateTNKDoseReviewed = (weightKg, authority = 'guideline') => {
 // ABC/2 slice-thickness unit check, shown only as a separate Encounter calculator line (calculateICHVolumeReviewed,
 // the Protocols projection, the consultation note and the Trials screener prefill do not use it yet). Kothari 1996: C = number of slices with hemorrhage × slice thickness. A thickness of
 // 1 mm or less with C under half the smaller axial diameter most often means centimeters were typed into the
-// millimeter field (a tenfold underestimate). Thin-slice series pass when the slice count makes C plausible.
+// millimeter field (a tenfold underestimate). Thin-slice series pass when the slice count makes C plausible, and
+// also when the count is too large for centimeters to have been meant: read as centimeters, those slices would
+// span more than the 15 cm this file already treats as an implausible intracranial dimension
+// (calculateICHVolumeReviewed), so the thickness can only be the millimeters entered.
 // The 0.5 factor is a heuristic, so the caution never blocks or alters the estimate.
 export const abc2ThicknessCaution = (inputs = {}) => {
   const values = inputs && typeof inputs === 'object' ? inputs : {};
@@ -203,7 +206,7 @@ export const abc2ThicknessCaution = (inputs = {}) => {
   const n = reviewedNumber(values.numSlices);
   if ([a, b, t].some(x => x === null || x <= 0) || n === null || !Number.isInteger(n) || n < 1) return null;
   const cCm = t * n / 10;
-  if (!(t <= 1 && cCm < 0.5 * Math.min(a, b))) return null;
+  if (!(t <= 1 && cCm < 0.5 * Math.min(a, b) && t * n <= 15)) return null;
   const c = Math.round(cCm * 100) / 100;
   return { cCm: c, text: `C (slices × thickness) = ${c} cm, less than half the smaller axial diameter (${Math.min(a, b)} cm). Confirm slice thickness is entered in millimeters (for example 5, not 0.5); if centimeters were entered, the volume, ICH score and volume-based prompts are underestimated tenfold.` };
 };

@@ -365,7 +365,7 @@ describe('Calculators worksheets', { timeout: 120000 }, () => {
     expect(await page.locator('#tabpanel-encounter').getByLabel('Sex', { exact: true }).inputValue()).toBe('F');
     await go('#/tools/chadsvasc');
     await result('chadsvasc').waitFor();
-    expect(await card('chadsvasc').locator('.calc-shared').textContent()).toBe('From Encounter: Age 71 y · Sex Female Edit in Encounter');
+    expect(await card('chadsvasc').locator('.calc-shared').textContent()).toBe('From Encounter: Age 71 y (+1 point) · Sex Female Edit in Encounter');
     expect(await card('chadsvasc').getByLabel('Age (years)', { exact: true }).count()).toBe(0);
   });
   it('finishes STOP-BANG and the DOAC check in place: weight and height too, counted as items of the worksheet', async () => {
@@ -380,14 +380,14 @@ describe('Calculators worksheets', { timeout: 120000 }, () => {
     expect(await height.evaluate(node => document.getElementById(node.getAttribute('aria-describedby')).textContent)).toBe('Out of range: enter 50 to 250.');
     await height.fill('170');
     await sheet.getByLabel('Sex', { exact: true }).selectOption('M');
-    for (const [label, text] of [['Loud snoring', 'Yes'], ['Frequent daytime tiredness / sleepiness', 'No'], ['Observed stopping breathing during sleep', 'No'], ['High blood pressure or treatment for hypertension', 'Yes']]) await answer('stop-bang', label, text);
+    for (const [label, text] of [['Loud snoring (+1)', 'Yes'], ['Frequent daytime tiredness / sleepiness (+1)', 'No'], ['Observed stopping breathing during sleep (+1)', 'No'], ['High blood pressure or treatment for hypertension (+1)', 'Yes']]) await answer('stop-bang', label, text);
     // Snoring, pressure, BMI 41.5 (over 35), age over 50, neck over 40 cm and male sex: 6 of 8.
     expect(await result('stop-bang').textContent()).toBe('STOP-BANG: 6/8 — BMI 41.5 kg/m²');
     await go('#/encounter');
     expect(await page.locator('#input-weight').inputValue()).toBe('120');
     await go('#/tools/stop-bang');
     await result('stop-bang').waitFor();
-    expect(await sheet.locator('.calc-shared').textContent()).toBe('From Encounter: Age 71 y · Sex Male · Weight 120 kg · Height 170 cm Edit in Encounter');
+    expect(await sheet.locator('.calc-shared').textContent()).toBe('From Encounter: Age 71 y (+1 point) · Sex Male · Weight 120 kg · Height 170 cm Edit in Encounter');
     await go('#/tools/doac-label');
     await result('doac-label').waitFor();
     expect(await card('doac-label').getByLabel('Weight (kg)', { exact: true }).count()).toBe(0);
@@ -412,14 +412,14 @@ describe('Calculators worksheets', { timeout: 120000 }, () => {
     await sheet.getByLabel('First BP after TIA: diastolic (mmHg)').fill('80');
     await sheet.getByLabel('TIA clinical features').selectOption('weakness');
     await sheet.getByLabel('TIA symptom duration').selectOption('60plus');
-    await answer('abcd2', 'History of diabetes', 'No');
+    await answer('abcd2', 'History of diabetes (+1)', 'No');
     // Age ≥60 (1), BP ≥140/90 (1), weakness (2), ≥60 min (2).
     expect(await result('abcd2').textContent()).toBe('ABCD²: 6/7');
     await sheet.getByRole('checkbox', { name: 'Inputs and source limits reviewed' }).check();
     await sheet.getByRole('button', { name: 'Use in Encounter', exact: true }).click();
     await sheet.getByText('In Encounter: 6', { exact: true }).waitFor();
     // The answer already given, given again, is no edit: the review and the Encounter score stay.
-    await radio('abcd2', 'History of diabetes', 'No').press('n');
+    await radio('abcd2', 'History of diabetes (+1)', 'No').press('n');
     expect(await sheet.getByRole('checkbox', { name: 'Inputs and source limits reviewed' }).isChecked()).toBe(true);
     expect(await sheet.getByText('In Encounter: 6', { exact: true }).count()).toBe(1);
     const asked = [];
