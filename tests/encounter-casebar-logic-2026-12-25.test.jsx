@@ -140,8 +140,11 @@ describe('the pre-treatment BP limit ends when no reperfusion is open (05)', () 
       [at('2026-12-24', '16:00', { decisions: { ivt: 'Not recommended' } }), PRE_EVT],
       // An unknown LKW does not show that 24 h have passed.
       [at('', '', { note: discovered('2026-12-23', '10:00') }), PRE_IVT],
-      // Past 24 h EVT can still be open with a proximal occlusion, but no IVT window is, so the limit is EVT's.
-      ...[['ICA'], ['M1'], ['M2'], ['Basilar']].flatMap(vesselOcclusion => [[at('2026-12-23', '10:00', { note: { vesselOcclusion } }), 'Not below 185/110 (before EVT)'], [at('2026-12-23', '10:00', { note: { vesselOcclusion }, decisions: { ivt: 'Not recommended' } }), PRE_EVT]]),
+      // Past 24 h EVT can still be open with a proximal occlusion, but no IVT window is, so the limit is EVT's: "at or
+      // below 185/110" (ais-2026-73), the same limit and the same words whether the IVT window closed on the clock or the
+      // decision was recorded as Not recommended. Until 7.20.0 the time-closed path read "Not below 185/110 (before EVT)"
+      // and flagged 185/110 itself; the boundary is in tests/casebar-2026-12-26c.test.jsx.
+      ...[['ICA'], ['M1'], ['M2'], ['Basilar']].flatMap(vesselOcclusion => [[at('2026-12-23', '10:00', { note: { vesselOcclusion } }), PRE_EVT], [at('2026-12-23', '10:00', { note: { vesselOcclusion }, decisions: { ivt: 'Not recommended' } }), PRE_EVT]]),
       // IVT can still be open: recognized 4.5 h ago or less (ais-2026-100), sleep midpoint 9 h ago or less (-101), or a
       // DWI–FLAIR mismatch that still lacks its recognition time.
       [at('2026-12-23', '10:00', { note: { discoveryDate: '2026-12-25', discoveryTime: '07:30' } }), PRE_IVT],

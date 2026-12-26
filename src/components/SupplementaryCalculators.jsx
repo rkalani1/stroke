@@ -130,7 +130,12 @@ function Card({ state, update, definition, selected, pinned, visible, copyContex
   // a disclosure marker (shell.css), and is no tab stop; a pick in the index, and a deep link to a worksheet
   // without fields, still focus it. Shift+Tab then returns to the worksheet's own entry, not to the last one.
   return <details id={`calc-${definition.id}`} className="tool-target calc-card" open={selected || undefined} hidden={!visible}>
-    <summary tabIndex={pinned ? -1 : 0} onClick={pinned ? event => event.preventDefault() : undefined} onKeyDown={pinned ? event => { if (event.key === 'Tab' && event.shiftKey) { event.preventDefault(); event.currentTarget.closest('.calc-split').querySelector('[aria-current="true"]').focus(); } } : undefined}><span className="calc-summary-name" role="heading" aria-level={pinned ? 3 : 4}>{definition.name}</span>{parts && <span className="calc-summary-score" aria-hidden="true">{parts.figure}</span>}</summary>
+    <summary tabIndex={pinned ? -1 : 0} onClick={pinned ? event => event.preventDefault() : undefined} onKeyDown={pinned ? event => { if (event.key === 'Tab' && event.shiftKey) { event.preventDefault(); event.currentTarget.closest('.calc-split').querySelector('[aria-current="true"]').focus(); } } : undefined}><span className="calc-summary-name" role="heading" aria-level={pinned ? 3 : 4}>{definition.name}</span>{/* The score renders only while the card is closed (shell.css hides it when open), which is
+      exactly the state in which the body's role=status Result is out of the accessibility tree: aria-hidden here
+      left a finished worksheet's score in no form at all, so the list read as names alone. It joins the summary's
+      name instead ("ABCD²: 5/7", with the separator inside the span the rule hides), and the heading above it
+      still names the worksheet alone. */}
+      {parts && <span className="calc-summary-score"><span className="sr-only">: </span>{parts.figure}</span>}</summary>
     <div className="calc-body">
       <div>
         <SharedInputs state={state} definition={definition} keys={shared.filter(key => !asked.includes(key))} />

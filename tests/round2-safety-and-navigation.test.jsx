@@ -130,7 +130,8 @@ describe('documentation of decision-relevant values', () => {
   });
   it('writes the safety review state and entered-value conflicts into the note', () => {
     const text = buildSummary(make({ note: { diagnosisCategory: 'ischemic', ivtContraindicationsReviewed: true, plateletCount: '80', tnkContraindicationChecklist: { lowPlatelets: false } } }), now);
-    expect(text).toContain(`IVT safety review: marked complete by clinician; ${SAFETY_ITEMS.length - 1} checklist items unanswered (checklist incomplete)`);
+    // The attestation also names the answer the entered platelet count contradicts (review 2026-12-26).
+    expect(text).toContain(`IVT safety review: marked complete by clinician; 1 "No" answer contradicted by entered values; ${SAFETY_ITEMS.length - 1} checklist items unanswered (checklist incomplete)`);
     expect(text).toContain('Entered values conflicting with a "No" answer: Platelet count <100,000/µL (platelets 80 K/µL)');
   });
 });

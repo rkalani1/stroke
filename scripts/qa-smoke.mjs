@@ -370,8 +370,11 @@ async function main() {
       await calculator.getByLabel('Inputs and source limits reviewed',{exact:true}).check();
       await calculator.getByRole('button',{name:'Use in Encounter',exact:true}).click();
       await page.getByRole('link',{name:'Encounter',exact:true}).click();const score=page.getByLabel('Reviewed ABCD² (0–7)',{exact:true});await openDetails(score);assert.equal(await score.inputValue(),'6');
+      // 2026-12-26 (state-02): a reviewed score survives an edit that does not change it. 60 to 61 keeps the same
+      // ABCD² age point, and the Encounter's own blood pressure is not what this worksheet scores (it has its own
+      // first-BP-after-TIA entries), so neither edit may take the reviewed number away.
+      await page.getByLabel('Age (years)',{exact:true}).fill('61');assert.equal(await score.inputValue(),'6');
       await fillBp(page,'120/70');assert.equal(await score.inputValue(),'6');
-      await page.getByLabel('Age (years)',{exact:true}).fill('61');assert.equal(await score.inputValue(),'');
       await page.getByLabel('Context',{exact:true}).selectOption('follow-up');
       await page.evaluate(()=>{location.hash='#/tools/phq2';});const phq=page.locator('#calc-phq2');await phq.waitFor({state:'visible'});
       for(const select of await phq.locator('select').all()) await select.selectOption('0');

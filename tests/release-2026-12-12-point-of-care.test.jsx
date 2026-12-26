@@ -69,9 +69,13 @@ describe('opt-in keeping of the Encounter in this tab', () => {
     setKeepEncounterPref(true);
     const t = Date.now();
     saveEncounter(state, '7.14.3', t);
-    expect(restoreEncounter('7.15.0', t)).toBeNull();
+    // 2026-12-26 (state-03): a copy that held entries reports why it was dropped, so the person is told
+    // rather than finding an empty form; the copy itself is cleared either way.
+    expect(restoreEncounter('7.15.0', t)).toMatchObject({ discarded: 'version' });
+    expect(window.sessionStorage.getItem(SAVED_KEY)).toBeNull();
     saveEncounter(state, '7.15.0', t);
-    expect(restoreEncounter('7.15.0', t + KEEP_TTL_MS)).toBeNull();
+    expect(restoreEncounter('7.15.0', t + KEEP_TTL_MS)).toMatchObject({ discarded: 'expired' });
+    expect(window.sessionStorage.getItem(SAVED_KEY)).toBeNull();
     saveEncounter(state, '7.15.0', t);
     setKeepEncounterPref(false);
     expect(window.sessionStorage.getItem(SAVED_KEY)).toBeNull();

@@ -2,7 +2,7 @@
   "_meta": {
     "endpoint": "generic-protocols",
     "schemaVersion": "2.0.0",
-    "appVersion": "7.20.0",
+    "appVersion": "7.21.0",
     "checksum": "sha256:294417416d004235b13b1cecbd4926153571e0c4005a1b34152f0c7857f06330",
     "count": 4,
     "source": "Protected public protocol reference bundle",

@@ -4,7 +4,7 @@ import { formatDocumentation } from './documentation-output.js';
 import { reconcileSupplementaryAppliedScores, supplementaryResult } from './supplementary-calculators.js';
 import { NIHSS_ITEMS } from './clinical/nihss-items.js';
 import { SAFETY_ITEMS, BENEFIT_ITEM_IDS } from './clinical/safety-items.js';
-import { calculateNIHSS, calculateICHVolumeReviewed, calculateICHScore, calculateTNKDoseReviewed, calculateAlteplaseDoseReviewed } from './calculators.js';
+import { calculateNIHSS, calculateICHVolumeReviewed, calculateICHScore, calculateTNKDoseReviewed, calculateAlteplaseDoseReviewed, abc2ThicknessCaution } from './calculators.js';
 import { formatPerfusionForExport } from './clinical/perfusion-documentation.js';
 import { reviewAdministeredDose } from './clinical/administered-dose.js';
 import { formatWakeUpScreenForExport } from './clinical/wake-up-documentation.js';
@@ -134,8 +134,34 @@ export function deviceTimeZoneText(nowMs = Date.now()) {
     return `local to the documenting device (${[...new Set([zone, abbreviation])].filter(Boolean).join(', ')})`;
   } catch { return 'local to the documenting device'; }
 }
+// Encounter field each applied worksheet score is written to (the `applications` map of supplementary-calculators.js).
+const REVIEWED_SCORE_IDS = { aspects: 'aspects-regions', pcAspects: 'pc-aspects-regions', abcd2: 'abcd2' };
+const reviewedScoreValue = (state, key) => key === 'abcd2' ? state.dapt?.abcd2 : state[key];
+const withReviewedScore = (state, key, value) => key === 'abcd2' ? { ...state, dapt: { ...state.dapt, abcd2: value } } : { ...state, [key]: value };
+// An Encounter edit withdraws a worksheet attestation (reconcileSupplementaryAppliedScores), and that also deleted the
+// number the attestation was applied from — silently, and while the worksheet went on reporting the same score. But
+// withdrawing an attestation is not the same as deleting a reviewed entry: the Encounter draws exactly that line for
+// the IVT safety review below, and the identical number typed by hand into the same field has always survived, so the
+// score's behaviour turned on provenance the clinician cannot see. The reviewed number therefore stays in its field,
+// with the worksheet attestation withdrawn (it must be given again before the score can be applied anew), whenever the
+// worksheet still produces that same score from the current inputs — an age corrected within one ABCD² band, say.
+// It still goes when the score no longer applies (the context or the working diagnosis changed) and when the head CT
+// read it was taken from changed: the two ASPECTS worksheets score that CT, so their regions may now be stale
+// (WORKSHEET_IMAGING in supplementary-calculators.js, review 2026-12-26).
+function keepReviewedScores(state, proposed, reconciled) {
+  if (state.context !== proposed.context || state.note.diagnosisCategory !== proposed.note.diagnosisCategory
+    || state.note.ctResults !== proposed.note.ctResults) return reconciled;
+  let output = reconciled;
+  for (const [key, id] of Object.entries(REVIEWED_SCORE_IDS)) {
+    const applied = proposed.supplementary?.applied?.[id], kept = reviewedScoreValue(proposed, key);
+    if (!applied || !hasValue(kept) || hasValue(reviewedScoreValue(reconciled, key))) continue;
+    if (supplementaryResult(reconciled, id)?.score === applied.value) output = withReviewedScore(output, key, kept);
+  }
+  return output;
+}
 export function updateEncounter(state, updater) {
-  const next = reconcileSupplementaryAppliedScores(state, typeof updater === 'function' ? updater(state) : { ...state, ...updater });
+  const proposed = typeof updater === 'function' ? updater(state) : { ...state, ...updater };
+  const next = keepReviewedScores(state, proposed, reconcileSupplementaryAppliedScores(state, proposed));
   const contextChanged = next.context !== state.context || next.note.diagnosisCategory !== state.note.diagnosisCategory;
   const nihssChanged = JSON.stringify(nihssSourceInput(next)) !== JSON.stringify(nihssSourceInput(state));
   // A post-treatment re-examination does not reopen the pre-treatment safety review.
@@ -164,11 +190,11 @@ export const setEncounterContext = (state, context) => ({ ...state, context,
 // A manually reviewed score has its own provenance, even when its value is
 // numerically identical to a previously applied worksheet result.
 export function setEncounterReviewedScore(state, key, value) {
-  const id = { aspects: 'aspects-regions', pcAspects: 'pc-aspects-regions', abcd2: 'abcd2' }[key];
+  const id = REVIEWED_SCORE_IDS[key];
   if (!id) return state;
   const applied = { ...state.supplementary?.applied };
   delete applied[id];
-  return { ...state, ...(key === 'abcd2' ? { dapt: { ...state.dapt, abcd2: value } } : { [key]: value }), supplementary: { ...state.supplementary, applied } };
+  return { ...withReviewedScore(state, key, value), supplementary: { ...state.supplementary, applied } };
 }
 // NIHSS rules: an item scored UN (amputation/joint fusion for limb items,
 // intubation/physical barrier for dysarthria) is documented but not scored. With
@@ -411,7 +437,14 @@ function buildConsultationSummary(state, nowMs = Date.now()) {
   const scoreText = (label, raw, value) => value !== null ? `; ${label}: ${value}` : acuteIschemic && hasValue(raw) ? `; [${label} ${String(raw).trim()} invalid; correct before interpretation]` : '';
   // A study time in parentheses reads "time not documented", so it is not mistaken for the study itself.
   const studyTime = text => text === 'not documented' ? 'time not documented' : text;
-  const ctTimestamp = studyTime(hasValue(n.ctDate) ? documentedDateTime(n.ctDate, n.ctTime, nowMs, encounterClockTimestamp(n, 'ct')) : documentedCtTime(n.ctTime)) + studyOrder('ct');
+  const administration = state.actions.administered && state.drug && validTimestamp(state.actions.administrationTime, nowMs);
+  // The head CT that excludes hemorrhage comes before the lytic. A CT recorded after the administration means one of
+  // the two times is wrong, or imaging followed treatment; the note cannot tell which, so it says so where it prints
+  // the CT, as the Encounter does beside the administration it flags (Encounter.jsx ivtOpenItems). Acute care only:
+  // at follow-up the recorded study may be the post-treatment scan, which belongs after the administration.
+  const ctAfterIvt = state.context === 'acute' && administration && validTimestamp(encounterClockTimestamp(n, 'ct'), nowMs) > administration
+    ? ' [head CT recorded after the IVT time; confirm the pre-IVT CT time]' : '';
+  const ctTimestamp = studyTime(hasValue(n.ctDate) ? documentedDateTime(n.ctDate, n.ctTime, nowMs, encounterClockTimestamp(n, 'ct')) : documentedCtTime(n.ctTime)) + studyOrder('ct') + ctAfterIvt;
   const ctaTimestamp = studyTime(documentedDateTime(n.ctaDate, n.ctaTime, nowMs, encounterClockTimestamp(n, 'cta'))) + studyOrder('cta');
   // Later in the course the hemorrhage may have resolved, so only the acute review can contradict the ICH diagnosis.
   const ctReviewIssue = state.context === 'acute' && n.diagnosisCategory === 'ich' && n.ctHemorrhageStatus === 'absent' ? ' [conflicts with the ICH diagnosis; reconcile]' : '';
@@ -436,7 +469,6 @@ function buildConsultationSummary(state, nowMs = Date.now()) {
   if (n.lastDOACType === 'heparin') entry('UFH dose intent', n.anticoagulantDoseIntent === 'prophylactic' ? 'prophylactic SC' : n.anticoagulantDoseIntent === 'therapeutic' ? 'treatment dose' : '');
   // Recorded treatment prints whatever the working diagnosis or context; outside acute ischemic stroke it is flagged.
   const treated = acuteIschemic || treatmentRecorded(state);
-  const administration = state.actions.administered && state.drug && validTimestamp(state.actions.administrationTime, nowMs);
   if (acuteIschemic) {
     // Evaluated at a recorded IVT administration, so a later note does not change the conclusion; otherwise at note time.
     const at = administration || new Date(nowMs);
@@ -448,10 +480,15 @@ function buildConsultationSummary(state, nowMs = Date.now()) {
     const signals = safetyChecklistSignals(n, nowMs, state.details);
     const conflicts = SAFETY_ITEMS.filter(item => signals[item.id]?.conflict && checklist[item.id] === false);
     const unansweredText = unanswered ? `; ${unanswered} checklist item${unanswered === 1 ? '' : 's'} unanswered (checklist incomplete)` : '';
-    entry('Recorded safety concerns', concerns.join('; ') || (unanswered ? 'none recorded (unchecked does not mean reviewed)' : benefitFactors.length ? 'none among contraindications' : 'none; every checklist item answered No'));
+    // An answer contradicted by an entered value is the third reason an attestation cannot be read as a cleared review,
+    // and on the Encounter the most severe: it holds the dose calculation ("Re-review these items"). So it qualifies the
+    // attestation beside the recorded concerns and the unanswered items, and an all-No checklist no longer reads as
+    // clean while the conflicts are listed on the next line.
+    const conflictText = conflicts.length ? `; ${conflicts.length} "No" answer${conflicts.length === 1 ? '' : 's'} contradicted by entered values` : '';
+    entry('Recorded safety concerns', concerns.join('; ') || (unanswered ? 'none recorded (unchecked does not mean reviewed)' : benefitFactors.length ? 'none among contraindications' : `none; every checklist item answered No${conflicts.length ? `, ${conflicts.length} of them contradicted by entered values` : ''}`));
     if (benefitFactors.length) entry('Recorded factors where IVT benefit generally outweighs risk', benefitFactors.join('; '));
     if (conflicts.length) entry('Entered values conflicting with a "No" answer', conflicts.map(item => `${item.label} (${signals[item.id].reason})`).join('; '));
-    entry('IVT safety review', n.ivtContraindicationsReviewed ? `marked complete by clinician${concerns.length ? '; recorded concerns remain' : ''}${unansweredText}` : 'not documented');
+    entry('IVT safety review', n.ivtContraindicationsReviewed ? `marked complete by clinician${concerns.length ? '; recorded concerns remain' : ''}${conflictText}${unansweredText}` : 'not documented');
     if (typeof state.evtMassEffect === 'boolean') entry('Significant mass effect on imaging', state.evtMassEffect ? 'present' : 'absent (reviewed)');
     for (const type of ['ivt', 'evt']) entry(`${type.toUpperCase()} clinician decision`, state.decisions[type] || 'not documented');
   }
@@ -466,7 +503,14 @@ function buildConsultationSummary(state, nowMs = Date.now()) {
     const { aboveMax, differsFrom } = reviewAdministeredDose({ drug: state.drug, weight: n.weight, dose: doseValue });
     const administeredText = !doseRaw ? 'administered dose not recorded' : doseValue === null ? `[administered dose ${doseRaw} invalid; correct before interpretation]` : `administered dose recorded as ${doseValue} mg${aboveMax ? ` (above the ${aboveMax} mg maximum; review)` : differsFrom.length ? ' [differs from the calculated dose by more than 10%; confirm dose and weight]' : ''}`;
     const calculatedText = administration ? ` (${calculated ? `calculated ${state.drug === 'TNK' ? `${calculated.calculatedDose} mg by ${state.doseAuthority === 'fda-label' ? 'US label weight band' : `0.25 mg/kg${calculated.weightKg * 0.25 > 25 ? ' (maximum 25 mg)' : ''}`}` : `${calculated.totalDose} mg total by 0.9 mg/kg${calculated.capped ? ' (maximum 90 mg)' : ''}: ${calculated.bolus} mg bolus, ${calculated.infusion} mg infusion`} for ${Math.round(calculated.weightKg * 10) / 10} kg` : `calculated dose unavailable: weight ${hasValue(n.weight) ? 'invalid' : 'not documented'}`}; ${administeredText})` : '';
-    const preIvtBpText = hasValue(state.details?.preIvtBP) ? `; pre-IVT BP ${String(state.details.preIvtBP).trim()}${hasValue(state.details?.preIvtBPTime) ? ` at ${String(state.details.preIvtBPTime).trim()}` : ''}` : '; pre-IVT BP not documented';
+    // The entered text is printed as written, with the same threshold the Encounter applies to it (Encounter.jsx
+    // ivtOpenItems): below 185/110 before IVT (AHA/ASA 2026, COR 1). Every other value on this line is annotated when
+    // it falls outside what the app stands behind, and an unreadable pair is named rather than passed on as a reading.
+    const preIvtBp = parsePreIvtBp(state.details?.preIvtBP);
+    const preIvtBpReview = !hasValue(state.details?.preIvtBP) ? ''
+      : !preIvtBp ? ' [not readable as a systolic/diastolic pair; correct before interpretation]'
+      : preIvtBp.sbp < 185 && preIvtBp.dbp < 110 ? '' : ` [${preIvtBp.text} not below 185/110 before IVT; review]`;
+    const preIvtBpText = hasValue(state.details?.preIvtBP) ? `; pre-IVT BP ${String(state.details.preIvtBP).trim()}${hasValue(state.details?.preIvtBPTime) ? ` at ${String(state.details.preIvtBPTime).trim()}` : ''}${preIvtBpReview}` : '; pre-IVT BP not documented';
     // Reconcile the record against the LKW and the documented decision (an AM/PM slip or a stale decision).
     const ivtReview = administration ? [precedes(a.administrationTime) && `[IVT time precedes ${precedes(a.administrationTime)}; review recorded dates/times]`, state.decisions.ivt !== 'Recommended' && `[IVT clinician decision is '${state.decisions.ivt || 'not documented'}'; reconcile]`].filter(Boolean).join(' ') : '';
     // A partial record names what is missing and keeps an entered time visible (proposed vs completed action).
@@ -506,13 +550,18 @@ function buildConsultationSummary(state, nowMs = Date.now()) {
   }
   if (n.diagnosisCategory === 'ich') {
     const volume = encounterVolume(state.volume);
-    entry('ABC/2 volume', volume ? volume.unitWarning ? `[ABC/2 volume ${volume.volume} mL implausible; confirm centimeter units before interpretation]` : `${volume.volume} mL (approximate)` : 'incomplete or invalid');
+    // The slice-thickness unit check the Encounter shows beside the estimate (Encounter.jsx: only where the volume is
+    // not already implausible). It is a heuristic, so it does not withhold the ICH score the way an implausible
+    // centimeter entry does; it travels with the volume and names the score's unconfirmed volume point, because the
+    // note is read by people who did not see the screen.
+    const thicknessCaution = volume && !volume.unitWarning ? abc2ThicknessCaution(state.volume) : null;
+    entry('ABC/2 volume', volume ? volume.unitWarning ? `[ABC/2 volume ${volume.volume} mL implausible; confirm centimeter units before interpretation]` : `${volume.volume} mL (approximate)${thicknessCaution ? ` [${thicknessCaution.text.replace(/\.$/, '')}]` : ''}` : 'incomplete or invalid');
     entry('Intraventricular hemorrhage', typeof state.ich.ivh === 'boolean' ? state.ich.ivh ? 'present' : 'absent (reviewed)' : 'not assessed');
     // The recorded location and the infratentorial answer can contradict each other either way.
     const ichLocationConflict = typeof state.ich.infratentorial === 'boolean' && (state.ich.infratentorial ? ['Lobar', 'Deep'] : ['Cerebellar', 'Brainstem']).includes(state.details?.ichLocation);
     entry('Infratentorial origin', typeof state.ich.infratentorial === 'boolean' ? `${state.ich.infratentorial ? 'present' : 'absent (reviewed)'}${ichLocationConflict ? ` [conflicts with ICH location ${state.details.ichLocation}; reconcile before interpretation]` : ''}` : 'not assessed');
     const gcs = reviewedGcs(state.gcs);
-    if (ageValue !== null && gcs !== null && volume && !volume.unitWarning && !ichLocationConflict && typeof state.ich.ivh === 'boolean' && typeof state.ich.infratentorial === 'boolean') entry('ICH score', `${calculateICHScore({ gcs: gcs <= 4 ? 'gcs34' : gcs <= 12 ? 'gcs512' : 'gcs1315', age80: ageValue >= 80, volume30: volume.isLarge, ivh: state.ich.ivh, infratentorial: state.ich.infratentorial, criteriaReviewed: true })}/6 (severity grade; not an individual prognosis)`);
+    if (ageValue !== null && gcs !== null && volume && !volume.unitWarning && !ichLocationConflict && typeof state.ich.ivh === 'boolean' && typeof state.ich.infratentorial === 'boolean') entry('ICH score', `${calculateICHScore({ gcs: gcs <= 4 ? 'gcs34' : gcs <= 12 ? 'gcs512' : 'gcs1315', age80: ageValue >= 80, volume30: volume.isLarge, ivh: state.ich.ivh, infratentorial: state.ich.infratentorial, criteriaReviewed: true })}/6 (severity grade; not an individual prognosis)${thicknessCaution ? ' [the volume point is unconfirmed until the ABC/2 slice-thickness units are checked]' : ''}`);
     // A score that cannot be calculated is stated, with the reason, rather than omitted.
     else entry('ICH score', volume?.unitWarning ? 'withheld: confirm ABC/2 centimeter units' : ichLocationConflict ? 'withheld: ICH location conflicts with infratentorial origin; reconcile' : 'not calculated (requires age, complete GCS, ABC/2 volume, IVH and infratentorial origin)');
   }
@@ -544,17 +593,26 @@ function buildConsultationSummary(state, nowMs = Date.now()) {
   const assessment = documented(state.assessment, ''), medications = documented(n.medications, '');
 
   if (state.documentFormat === 'handoff') {
-    const labels = new Set(['Times', 'ABCD²', 'ICH score', 'Hunt–Hess grade', 'WFNS grade', 'Modified Fisher grade', 'Clinical grade (Hunt–Hess / WFNS)', 'UFH dose intent', 'Anticoagulant exposure', 'Last anticoagulant dose', 'LMWH dose intent', 'Anticoagulant reversal status', 'Recorded safety concerns', 'Recorded factors where IVT benefit generally outweighs risk', 'Entered values conflicting with a "No" answer', 'IVT safety review', 'Significant mass effect on imaging', 'IVT clinician decision', 'EVT clinician decision', 'Recorded reperfusion treatment', 'IVT administration', 'EVT puncture', 'EVT reperfusion', 'Recorded mTICI grade', 'ABC/2 volume', 'Intraventricular hemorrhage', 'Infratentorial origin', 'Clinician rationale / recommendations', 'Monitoring actions documented', 'Disposition', 'Handoff']);
+    // The discussion and consent record travels: each entry is one recorded word, and a consent of 'Declined' beside a
+    // recorded administration or puncture carries the app's own "[... recorded; reconcile]" flag — the kind of
+    // contradiction an oncoming team is handed over to resolve. Only the free-text 'Discussion details' stays out,
+    // with the other narrative history this form leaves behind.
+    const labels = new Set(['Times', 'ABCD²', 'ICH score', 'Hunt–Hess grade', 'WFNS grade', 'Modified Fisher grade', 'Clinical grade (Hunt–Hess / WFNS)', 'UFH dose intent', 'Anticoagulant exposure', 'Last anticoagulant dose', 'LMWH dose intent', 'Anticoagulant reversal status', 'Recorded safety concerns', 'Recorded factors where IVT benefit generally outweighs risk', 'Entered values conflicting with a "No" answer', 'IVT safety review', 'Significant mass effect on imaging', 'IVT clinician decision', 'EVT clinician decision', 'Recorded reperfusion treatment', 'IVT administration', 'EVT puncture', 'EVT reperfusion', 'Recorded mTICI grade', 'IVT discussion', 'IVT consent status', 'IVT consent time', 'EVT discussion', 'EVT consent status', 'EVT consent time', 'ABC/2 volume', 'Intraventricular hemorrhage', 'Infratentorial origin', 'Clinician rationale / recommendations', 'Monitoring actions documented', 'Disposition', 'Handoff']);
     const handoffLine = line => labels.has(line.slice(0, line.indexOf(':'))) || line.startsWith('Wake-up / unknown-onset imaging screen');
     const weight = weightEntry ? ` · Wt ${weightEntry}` : weightRequired ? ' · Wt not documented' : '';
     const labItem = (label, text, required) => hasValue(text) ? `${label} ${text}` : required ? `${label} not documented` : '';
     const labs = [labItem('Glucose', documentedMeasurement('glucose', n.glucose, ' mg/dL'), acute), labItem('Platelets', plateletText, acuteIschemic), labItem('INR', documentedMeasurement('inr', n.inr), inrRequired), labItem('aPTT', documentedMeasurement('ptt', n.ptt, ' s'), pttRequired)].filter(Boolean).join('; ');
+    // The deficit to re-examine against is the first thing the receiving team needs, and this form may carry no NIHSS
+    // items at all (ICH and SAH are scored by GCS) and no Assessment. The history travels beside the medications it
+    // bears on, where one was entered: a comorbidity such as CKD changes contrast and dosing decisions.
+    const deficit = documented(n.symptoms, '[symptoms not documented]'), pastHistory = documented(n.pmh, '');
     return ['Team handoff', `${demographics}${weight} · ${diagnosis}${state.context === 'follow-up' ? ' · follow-up' : ''}`,
-      lkw, `NIHSS: ${examLine}`,
+      `Deficit: ${deficit}`, lkw, `NIHSS: ${examLine}`,
       `CT (${ctTimestamp}): ${ct}`, `CTA: ${cta}`, hasValue(perfusion) ? `CTP: ${perfusion}` : '',
       bpText ? `BP: ${documentedBp(n.presentingBP, ' mmHg')}` : acute ? 'BP: not documented' : '',
       // The receiving team needs the coagulation values behind any reversal or IVT decision.
       labs ? `Labs: ${labs}` : '',
+      pastHistory ? `PMH: ${pastHistory}` : '',
       medications ? `Medications: ${medications}` : '',
       assessment ? `Assessment: ${assessment}` : '',
       ...recommendations.filter(handoffLine)].filter(Boolean).join('\n');

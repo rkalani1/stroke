@@ -78,7 +78,10 @@ export function caseSummary(state, nowMs) {
   //   EVT (mTICI 2b, 2c, or 3) without other indications for specific BP targets, intensive SBP reduction to below 140
   //   mmHg for the first 72 hours is harmful": the cue is about lowering, not about a low reading.
   // - ais-2026-73 (COR 2a): "In patients for whom EVT is planned and who have not received IVT, it is reasonable to
-  //   maintain BP at or below 185/110 mmHg before the procedure": IVT Not recommended, EVT not Not recommended.
+  //   maintain BP at or below 185/110 mmHg before the procedure": no IVT given and none to come, whether it was declined
+  //   or its windows closed on the clock (ivtClosed), with EVT not Not recommended. "At or below" leaves 185/110 itself
+  //   at goal, which the pre-IVT limit (-72, "below 185 ... and below 110") does not: the same reading as the acute-bp
+  //   card ("EVT without IVT: ≤185/110 before the procedure"), so how IVT became unavailable never moves the target.
   // - ais-2026-71 (COR 3: No Benefit) / -70 (COR 2b), patients "who did not receive IVT or EVT": "BP below 220/120 mmHg
   //   ... initiating or reinitiating hypertension treatment within the first 48-72 hours is not effective"; "BP at or
   //   above 220/120 mmHg ... the benefit of initiating or reinitiating hypertension treatment ... is uncertain".
@@ -111,8 +114,8 @@ export function caseSummary(state, nowMs) {
     : evtHours > 24 ? sbp >= 220 || dbp >= 120 ? 'At or above 220/120 more than 24 h after EVT: AHA/ASA 2026 gives no upper BP limit beyond 24 h; confirm the current BP goal' : null
     : evtRecorded ? sbp > 180 || dbp > 105 ? 'Above 180/105 (during and 24 h after EVT)' : null
     : acuteIschemic && noReperfusion ? sbp >= 220 || dbp >= 120 ? 'At or above 220/120 without IVT or EVT: the benefit of starting treatment in the first 48–72 h is uncertain (AHA/ASA 2026, COR 2b)' : null
-    : acuteIschemic && ivtDeclined ? sbp > 185 || dbp > 110 ? 'Above 185/110 (before EVT without IVT)' : null
-    : acuteIschemic && (sbp >= 185 || dbp >= 110) ? `Not below 185/110 (${ivtClosed ? 'before EVT' : 'pre-IVT'})` : null;
+    : acuteIschemic && ivtClosed ? sbp > 185 || dbp > 110 ? 'Above 185/110 (before EVT without IVT)' : null
+    : acuteIschemic && (sbp >= 185 || dbp >= 110) ? 'Not below 185/110 (pre-IVT)' : null;
   // Low side: guards against lowering too far, read from the systolic value alone and shown only where no upper limit is
   // flagged. A value under 50 is an entry still being typed. After EVT a missing time does not end the 72 h, as above.
   const recanalized = evtRecorded && !(evtHours > 72) && ['2b', '2c', '3'].includes(n.ticiScore) && n.vesselOcclusion?.some(vessel => ['ICA', 'M1'].includes(vessel));
@@ -133,6 +136,17 @@ export function caseSummary(state, nowMs) {
   // Estimated weight: show the dose for ±10 kg so a band change is visible before mixing. Once a dose is recorded as
   // given, only that dose shows: a range would read as doubt about what was given.
   const weightRange = dose && !administered && state.details?.weightEstimated === 'yes' && weight !== null ? [Math.max(30, weight - 10), weight + 10].map(value => state.drug === 'Alteplase' ? calculateAlteplaseDoseReviewed(value)?.totalDose : calculateTNKDoseReviewed(value, state.doseAuthority)?.calculatedDose) : null;
+  // Whether anything at all is entered: nothing else is shown without it.
+  const hasData = Boolean(n.diagnosisCategory || age !== null || timing.timestamp || n.lkwUnknown || exam.complete || exam.count || sbp !== null || glucose !== null || weight !== null);
+  // Every entry a value here is measured from: the LKW or discovery clock, the last anticoagulant dose and the sleep
+  // midpoint (both read by the IVT hold and the imaging-selected windows), the 24 h check schedule, the EVT windows, and
+  // any event in the timeline (the door clock runs from the recorded arrival, and each interval is read against now).
+  // The entry, not the value it produces: a time entered in the future is shown as a check to make and turns into a
+  // running value as the clock passes it. src/app.jsx runs the Encounter's clock on the same entries and the two consent
+  // times, which nothing here is measured from.
+  const timeEntries = Boolean(timing.timestamp || n.lastDOACDose || n.wakeUpStrokeWorkflow?.sleepMidpoint
+    || state.actions?.administrationTime || state.actions?.punctureTime || state.actions?.reperfusionTime
+    || Object.values(state.timeline || {}).some(Boolean));
   return {
     door,
     doseRange: weightRange && weightRange.every(value => value !== undefined && value !== null) ? `±10 kg: ${weightRange[0]}–${weightRange[1]} mg` : '',
@@ -167,7 +181,11 @@ export function caseSummary(state, nowMs) {
       : administrationIncomplete ? { label: 'IVT given', value: 'Check entry', detail: 'agent not selected', title: incompleteEntry, flag: 'caution' } : dose ? state.drug === 'Alteplase' ? { label: 'Alteplase', value: `${dose.totalDose} mg`, detail: `${dose.bolus} mg bolus` } : { label: 'TNK', value: `${dose.calculatedDose} mg`, detail: dose.volume } : null,
     anticoagulant: n.lastDOACType && n.lastDOACType !== 'none' ? ANTICOAGULANT_LABELS[n.lastDOACType] || 'Anticoagulant' : '',
     aceInhibitor: ACE_INHIBITOR.test(n.medications || ''),
-    hasData: Boolean(n.diagnosisCategory || age !== null || timing.timestamp || n.lkwUnknown || exam.complete || exam.count || sbp !== null || glucose !== null || weight !== null)
+    hasData,
+    // Whether the bar has to keep reading the clock: it is pinned to every surface, and the Encounter's clock
+    // (src/app.jsx) renders it again only on the Encounter, so a value that stops moving here is shown as current while
+    // it is stale. False while nothing is on screen, so no interval runs behind a bar that is not there.
+    clockRuns: hasData && timeEntries
   };
 }
 
@@ -278,11 +296,12 @@ const cardLink = path => ({ href: `#/protocols/${path}`, onClick: revealIfCurren
 // stacked: below 1024 px the measurements take a second row, so Copy moves into the first one here, in the
 // DOM, and focus order follows what is on screen.
 export default function CaseBar({ state, documentLabel, blocked, onCopy, copyStatus, announceCopy = false, stacked = false, onFocusEncounter }) {
-  // Tick only while the bar shows a time; resume and edits still refresh it.
-  const [now] = useCurrentTime(Boolean(state.note.lkwTime || state.note.discoveryTime || state.note.lastDOACDose || state.actions?.administrationTime));
   const bar = useRef(null);
-  // A timestamp set to "now" can be newer than the last one-second tick.
-  const at = Math.max(now, Date.now()), c = caseSummary(state, at);
+  // Read the clock on every render, so a timestamp set to "now" is never newer than the time it is measured against.
+  const at = Date.now(), c = caseSummary(state, at);
+  // Tick only while a shown value moves with the clock (clockRuns), wherever the clinician is: the bar is pinned to
+  // every surface, so a stopped clock is never out of sight. Resume and edits still refresh it.
+  useCurrentTime(c.clockRuns);
   // Sticky offsets (section nav, scroll padding) follow the bar's real height as it wraps.
   useLayoutEffect(() => {
     const node = bar.current, root = document.documentElement;

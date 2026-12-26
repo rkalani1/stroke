@@ -88,13 +88,19 @@ const nihssLabel = option => option?.replace(/\s*\((?:\d|UN)\)$/, '') ?? '';
 // bulk: the item was set to 0 by bulk entry. Tapping its already-checked option fires no change
 // event, so a click on the checked option confirms it as individually scored.
 function NihssRow({ item, value, bulk, onChange, onKeyDown }) {
+  // .nihss-choice repeats the checked option for the eye (the tiles are small), so it stays aria-hidden;
+  // but its " · set by bulk entry" was the only per-item marker of an unexamined item, which left a screen
+  // reader with the total ("14 items set to 0 by bulk entry") and no way to tell which. The provenance is
+  // the checked option's description instead, so the row says it where the marker shows it.
+  const bulkNote = `nihss-${item.id}-bulk`;
   return <fieldset id={`nihss-${item.id}`} tabIndex={-1} className="nihss-row" onKeyDown={onKeyDown}>
     <legend>{item.name}</legend>
     <div className="nihss-options" role="radiogroup" aria-label={item.name}>{item.options.map(option => <label key={option} className="nihss-option" title={option}>
-      <input type="radio" name={`nihss-${item.id}`} value={option} checked={value === option} onChange={() => onChange(option)} onClick={() => { if (bulk && value === option) onChange(option); }} />
+      <input type="radio" name={`nihss-${item.id}`} value={option} checked={value === option} aria-describedby={bulk && value === option ? bulkNote : undefined} onChange={() => onChange(option)} onClick={() => { if (bulk && value === option) onChange(option); }} />
       <span><b>{nihssScore(option)}</b><small>{nihssLabel(option).replace(/\//g, '/\u200b')}</small></span>
     </label>)}</div>
     {value && <p className="nihss-choice" aria-hidden="true">{nihssScore(value)} · {nihssLabel(value)}{bulk ? ' · set by bulk entry' : ''}</p>}
+    {bulk && <p id={bulkNote} className="sr-only">Set to 0 by bulk entry; not individually scored.</p>}
   </fieldset>;
 }
 const DAPT_BLEEDING_ITEMS = ['currentICH', 'activeInternalBleeding', 'lowPlatelets', 'knownBleedingDiathesis', 'recentGIGUBleeding'];

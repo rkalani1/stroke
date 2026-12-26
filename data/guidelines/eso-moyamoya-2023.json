@@ -2,7 +2,7 @@
   "_meta": {
     "endpoint": "data/guidelines/eso-moyamoya-2023.json",
     "schemaVersion": "2.0.0",
-    "appVersion": "7.20.0",
+    "appVersion": "7.21.0",
     "checksum": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
     "count": 0,
     "source": "Retired historical portal endpoint",

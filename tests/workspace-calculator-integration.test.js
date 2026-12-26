@@ -30,10 +30,14 @@ describe('canonical worksheet/Encounter integration',()=>{
     let state=newEncounter();state.note={...state.note,diagnosisCategory:'tia',age:'60',presentingBP:'140/90'};
     state=reviewed(state,'abcd2',{tiaConfirmed:true,initialSystolic:'140',initialDiastolic:'90',clinicalFeatures:'weakness',duration:'60plus',diabetes:false});
     state=updateEncounter(state,previous=>applySupplementaryScore(previous,'abcd2'));expect(state.dapt.abcd2).toBe(6);
-    state=updateEncounter(state,previous=>({...previous,note:{...previous.note,age:'61'}}));expect(state.dapt.abcd2).toBe('');
+    // 2026-12-26: an age correction withdraws the attestation and its provenance, but no longer deletes the reviewed
+    // number while the worksheet still produces it (the identical number typed by hand has always survived).
+    state=updateEncounter(state,previous=>({...previous,note:{...previous.note,age:'61'}}));
+    expect(state.dapt.abcd2).toBe(6);expect(state.supplementary.applied.abcd2).toBeUndefined();expect(supplementaryReviewed(state,'abcd2')).toBe(false);
     state=updateEncounter(state,previous=>({...previous,note:{...previous.note,age:'60'}}));
     expect(supplementaryResult(state,'abcd2').score).toBe(6);expect(supplementaryReviewed(state,'abcd2')).toBe(false);
-    expect(updateEncounter(state,previous=>applySupplementaryScore(previous,'abcd2')).dapt.abcd2).toBe('');
+    const reapplied=updateEncounter(state,previous=>applySupplementaryScore(previous,'abcd2'));
+    expect(reapplied.supplementary.applied.abcd2).toBeUndefined();expect(reapplied.dapt.abcd2).toBe(6);
     state=change(state,'abcd2','reviewed',true);state=updateEncounter(state,previous=>applySupplementaryScore(previous,'abcd2'));
     state=updateEncounter(state,previous=>({...previous,note:{...previous.note,diagnosisCategory:'ischemic'}}));expect(state.dapt.abcd2).toBe('');
   });

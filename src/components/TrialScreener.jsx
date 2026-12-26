@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { LocalStudies, LocalStudiesNote } from './LocalStudies.jsx';
 import { buttonClass, chipRow, longDates, pairedChipRow, shown, shownPhase } from './trial-display.js';
@@ -100,11 +100,19 @@ export function ExclusionRefiner({ items, checked, onToggle, onClear, summaryRef
 // The mark repeats on every card of its group, so the group reads without colour and after its heading has scrolled away.
 const Mark = ({ mark }) => <span className="trial-mark" data-mark={mark} aria-hidden="true" />;
 
+// The opener is the heading's only child, so its name is the heading's name: an aria-label here used to
+// make every study heading read "Full criteria for X", so heading navigation over a dozen-to-24 studies
+// announced the same four words first and sorted the rotor list under "Full". The acronym is the name
+// (of the button and so of the heading) and the action is its description instead.
+const CRITERIA_ACTION = 'Opens full criteria';
+
 // What a study is, everywhere it is listed. The name opens the stored profile; its status sits under the name on a phone, beside it on wider screens.
 // The links are positioned so that the row below does not cover the lower part of their 44 px.
 function StudyEntry({ trial, result, mark, heading: Heading = 'h3', chips = chipRow, onDetails }) {
+  // Outside the heading: text inside it would join the heading's name.
+  const action = useId();
   return <>
-    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">{mark && <Mark mark={mark} />}<Heading className="!my-0 text-base"><button type="button" className="relative -my-3 py-3 text-left font-bold text-link-600 underline" aria-label={`Full criteria for ${trial.acronym}`} onClick={() => onDetails(trial)}>{trial.acronym}</button></Heading><Chips trial={trial} result={result} className={chips} /><RegistryLink trial={trial} compact /></div>
+    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">{mark && <Mark mark={mark} />}<Heading className="!my-0 text-base"><button type="button" className="relative -my-3 py-3 text-left font-bold text-link-600 underline" aria-describedby={action} onClick={() => onDetails(trial)}>{trial.acronym}</button></Heading><span id={action} className="sr-only">{CRITERIA_ACTION}</span><Chips trial={trial} result={result} className={chips} /><RegistryLink trial={trial} compact /></div>
     <StudyWindow trial={trial} population={!result && trialClassifications(trial).map(c => CLASS_SHORT[c] || c).join(' · ')} />
     <p className="mt-1">{shown(trial.conciseBedsideSummary)}</p>
   </>;
@@ -242,6 +250,8 @@ export function TrialScreener({ copyToClipboard, copied, initialState, onStateCh
   const [state, setState] = useState(() => initialState || createInitialScreenerState());
   const [profile, openProfile, closeProfile] = useProfile(active);
   const refinerRef = useRef(null), classificationsRef = useRef(null), bannerRef = useRef(null);
+  // One description for every opener in the "not met" list: each button is named by its study.
+  const notMetAction = useId();
   const [tick, setTick] = useState(() => Date.now());
   const anchored = typeof state.onsetAnchorMs === 'number';
   useEffect(() => {
@@ -309,8 +319,10 @@ export function TrialScreener({ copyToClipboard, copied, initialState, onStateCh
             <ResultGroup title="Potential match" mark="✓" note={matches.length ? 'Every modeled criterion is met. Not a definitive match: confirm the remaining registry items, protocol, local activation and consent.' : candidates.length ? 'No study has every modeled criterion met.' : 'No possible candidate under the entered facts.'} items={matches} heading="h3" onDetails={openProfile} />
             {insufficient.length > 0 && <ResultGroup title="Insufficient information" mark="?" note="Not ruled out: at least one modeled fact is unknown; confirm and enter it before treating the study as a potential match." items={insufficient} heading="h3" onDetails={openProfile} />}
           </section>
-          {later.length > 0 && <ResultGroup title="Later" mark="→" note="Before window or not yet open." items={later} heading="h2" onDetails={openProfile} />}
-          {notMet.length > 0 && <details className="rounded-lg border border-line bg-paper-2 px-3"><summary className="trial-group"><Mark mark="×" /><span className="min-w-0 py-2">{NOT_MET_TEXT} ({notMet.length})<span className="block text-sm font-normal text-mute">{notMet.map(item => item.trial.acronym).join(', ')}</span></span></summary><ul className="divide-y divide-line border-t border-line">{notMet.map(item => <li key={item.trial.acronym} className="flex items-baseline gap-x-3 pb-2 text-sm"><button type="button" className="shrink-0 text-left font-bold text-link-600 underline" aria-label={`Full criteria for ${item.trial.acronym}`} onClick={() => openProfile(item.trial)}>{item.trial.acronym}</button><span className="min-w-0">{item.exclusionReasons.join('; ')}</span></li>)}</ul></details>}
+          {/* Later is a sibling result group of Potential match and Insufficient information, with the same
+              .trial-group treatment, so it takes their level; ResultGroup then gives its studies h4 as they do. */}
+          {later.length > 0 && <ResultGroup title="Later" mark="→" note="Before window or not yet open." items={later} heading="h3" onDetails={openProfile} />}
+          {notMet.length > 0 && <details className="rounded-lg border border-line bg-paper-2 px-3"><summary className="trial-group"><Mark mark="×" /><span className="min-w-0 py-2">{NOT_MET_TEXT} ({notMet.length})<span className="block text-sm font-normal text-mute">{notMet.map(item => item.trial.acronym).join(', ')}</span></span></summary><span id={notMetAction} className="sr-only">{CRITERIA_ACTION}</span><ul className="divide-y divide-line border-t border-line">{notMet.map(item => <li key={item.trial.acronym} className="flex items-baseline gap-x-3 pb-2 text-sm"><button type="button" className="shrink-0 text-left font-bold text-link-600 underline" aria-describedby={notMetAction} onClick={() => openProfile(item.trial)}>{item.trial.acronym}</button><span className="min-w-0">{item.exclusionReasons.join('; ')}</span></li>)}</ul></details>}
         </>}
         <p className="text-sm text-mute">{unscreened.length > 0 && `Not screened here: ${unscreened.map(trial => trial.acronym).join(', ')} — criteria in Tables and Database. `}Screening does not determine treatment eligibility.</p>
         <div className="divide-y divide-line border-b border-t border-line"><LocalStudiesNote />{results.ready && <details><summary className="text-sm text-ink-2">Preview screening summary</summary><pre role="region" aria-label="Screening summary preview" tabIndex={0} className="mb-3 max-h-72 overflow-y-auto whitespace-pre-wrap break-words rounded-md bg-paper-2 p-3 font-mono text-xs leading-relaxed">{results.briefingNote}</pre></details>}</div>
