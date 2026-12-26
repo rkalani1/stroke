@@ -47,7 +47,8 @@ export default function Trials({ sub = 'screener', onNavigate, active = true, en
   }, []);
   const copied = copyState && !copyState.failed ? copyState.label : null;
   return <section className="trials-surface space-y-4 break-words" aria-labelledby="trials-title">
-    <div><header className="workspace-heading !mb-1 !gap-y-0.5"><h1 id="trials-title">Trials</h1><span className="basis-full text-sm text-mute sm:basis-auto">{RECRUITING} marked recruiting · {screenerTrials.length} study profiles</span></header>
+    {/* The count line Evidence and Calculators carry; no role=status, because these two numbers are fixed at build. */}
+    <div><header className="workspace-heading"><h1 id="trials-title">Trials</h1><p className="workspace-help">{RECRUITING} marked recruiting · {screenerTrials.length} study profiles</p></header>
       <p className="workspace-help">{pageCaveat(now)}</p></div>
     <div role="tablist" aria-label="Trials sub-view" onKeyDown={moveTab} className="flex flex-wrap gap-1 rounded-lg border border-line bg-paper-2 p-1 sm:max-w-md">
       {VIEWS.map(([id, label]) => <button key={id} type="button" id={`trials-${id}-tab`} role="tab" tabIndex={view === id ? 0 : -1} aria-selected={view === id} aria-controls={`trials-${id}-panel`} className={`min-h-[44px] !min-w-max flex-1 basis-0 rounded-md px-2 text-sm font-semibold ${view === id ? 'bg-card text-ink shadow-card' : 'text-mute hover:text-ink-2'}`} onClick={() => navigate(id)}>{label}</button>)}
