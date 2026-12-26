@@ -112,7 +112,7 @@
         },
         {
           "operator": "or",
-          "error": "Does not meet Branch 1 (NIHSS 0-5 + intracranial ICA/M1) or Branch 2 (NIHSS ≥ 8 + non-dominant/co-dominant M2 or M3)",
+          "error": "Does not meet Branch 1 (NIHSS 0–5 + intracranial ICA/M1) or Branch 2 (NIHSS ≥ 8 + non-dominant/co-dominant M2 or M3)",
           "branches": [
             {
               "label": "Meets Branch 1 (Low NIHSS LVO: NIHSS 0-5 + intracranial ICA/M1)",
@@ -517,7 +517,7 @@
             18,
             80
           ],
-          "error": "Age must be 18-80 years",
+          "error": "Age must be 18–80 years",
           "matchedLabel": "Age is {value} (meets 18–80)"
         },
         {
@@ -1007,7 +1007,7 @@
             14,
             180
           ],
-          "error": "LKW-to-randomization not 14-180 days",
+          "error": "LKW-to-randomization not 14–180 days",
           "matchedLabel": "Onset within the 14–180-day window"
         }
       ],
@@ -1407,7 +1407,7 @@
             24,
             96
           ],
-          "error": "LKW-to-consent window not 24-96h",
+          "error": "LKW-to-consent window not 24–96h",
           "matchedLabel": "LKW-to-consent within the 24–96 h window"
         },
         {
@@ -1544,7 +1544,7 @@
             22,
             75
           ],
-          "error": "Requires age 22-75",
+          "error": "Requires age 22–75",
           "matchedLabel": "Age is {value} (meets 22–75)"
         },
         {
@@ -1695,7 +1695,7 @@
             90,
             270
           ],
-          "error": "LKW-to-randomization not 90-270 days",
+          "error": "LKW-to-randomization not 90–270 days",
           "matchedLabel": "Onset within the 90–270-day window"
         },
         {
@@ -1705,7 +1705,7 @@
             18,
             85
           ],
-          "error": "Requires age 18-85",
+          "error": "Requires age 18–85",
           "matchedLabel": "Age is {value} (meets 18–85)"
         },
         {

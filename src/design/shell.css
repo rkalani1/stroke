@@ -343,10 +343,18 @@ a.workspace-secondary-action { display: inline-flex; align-items: center; color:
 .encounter-next-entry { display: flex; align-items: center; justify-content: flex-end; flex: 1 1 11rem; min-width: 0; font-size: var(--text-md); color: var(--ink-2); }
 .encounter-next-entry button { display: flex; flex-direction: column; justify-content: center; padding: var(--space-1) var(--space-6); border-color: rgb(var(--c-accent) / .45); background: var(--accent-soft); color: var(--accent-ink); line-height: var(--leading-snug); text-align: left; }
 .encounter-next-entry small { font-size: var(--text-2xs); font-weight: 500; }
+/* The next entry's name is one line for "NIHSS" and two for "LKW date and time", and the button sits
+   above every field: without a reserved second line, naming the next entry moved the fields below it
+   while a finger was already on its way to one (a tap on Now could land 13 px above the button). */
+
 /* The longest next entry stays on one line beside the buttons: a tablet sets them closer, and below that the select takes their place. */
 @container (max-width: 48em) { .encounter-section-buttons button { padding-inline: var(--space-4); font-size: var(--text-sm); } }
 @container (max-width: 44em) { .encounter-section-buttons { display: none; } .encounter-section-select { display: block; } }
-@container (max-width: 30em) { .encounter-next-entry button { flex: 1; } }
+@container (max-width: 30em) { .encounter-next-entry button { flex: 1;
+  /* On a phone the entry's name wraps as it changes ("LKW date and time", then the same with
+     "(check entry)"), and every field below moved down a line while a finger was on its way to one.
+     The taller line is reserved here only: at the widths above, the bar keeps its single 61 px row. */
+  min-height: calc(2 * var(--text-md) * var(--leading-normal) + var(--text-2xs) * var(--leading-snug) + 2 * var(--space-1)); } }
 .documentation-prompt-actions { display: flex; flex-wrap: wrap; gap: var(--space-4); }
 h1 { font-family: var(--font-display); font-size: var(--display-2xl); font-weight: 700; letter-spacing: -.025em; line-height: var(--leading-tight); }
 .workflow-section { margin: var(--space-8) 0; padding: var(--space-10); background: var(--card); border: 1px solid var(--panel-border); border-radius: var(--radius-lg); box-shadow: var(--elev-1); }

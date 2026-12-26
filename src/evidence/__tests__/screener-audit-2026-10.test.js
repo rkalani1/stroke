@@ -27,7 +27,7 @@ describe('preset onset bands that only touch a study limit at an endpoint (H3)',
     ['ischemic', '24h – 7d', 'STEP', /Did not present to the enrolling hospital within 24 h of LKW/, { presentedWithin24h: false }],
     ['ich', '24h – 7d', 'MINUTE', /16 hours/],
     ['ich', '7 – 30d', 'SATURN', /> 7 days/],
-    ['ich', '> 6mo', 'ASPIRE', /14-180 days/],
+    ['ich', '> 6mo', 'ASPIRE', /14–180 days/],
     // TESTED's window narrowed to 6 days from LKW on 2026-12-11 (presentation ≤ 24 h, then ≤ 5 days to enroll).
     ['ischemic', '30 – 180d', 'TESTED', /enrollment window/],
     ['ischemic', '30 – 180d', 'SCOUTS-3', /> 30 days ago/],
@@ -35,7 +35,7 @@ describe('preset onset bands that only touch a study limit at an endpoint (H3)',
     ['ischemic', '> 6mo', 'CLARITY', /> 180 days ago/],
     // TELE-REHAB-2 left this list on 2026-10-31: its registry window widened to 90-270 days (NCT06682429
     // inclusion 2), which the open-ended '> 6mo' band now overlaps (see the overlapping-band list below).
-    ['ischemic', '7 – 30d', 'VERIFY', /24-96h/]
+    ['ischemic', '7 – 30d', 'VERIFY', /24–96h/]
   ])('%s %s resolves %s as not met', (classification, band, acronym, reason, extra = {}) => {
     const r = evaluateAll(withPreset(classification, band, extra));
     const item = r.excluded.find(i => i.trial.acronym === acronym);
@@ -225,7 +225,7 @@ describe('exact onset, answered exclusions and numeric floors on acute profiles'
     const early = evaluate('VERIFY', { ...base, onsetVal: 10 });
     expect(early.beforeWindow).toBe(true);
     expect(early.status).toBe('soon');
-    expect(evaluate('VERIFY', { ...base, onsetVal: 97 }).exclusionReasons).toEqual(['LKW-to-consent window not 24-96h']);
+    expect(evaluate('VERIFY', { ...base, onsetVal: 97 }).exclusionReasons).toEqual(['LKW-to-consent window not 24–96h']);
   });
 });
 
