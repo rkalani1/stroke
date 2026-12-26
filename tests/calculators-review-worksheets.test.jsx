@@ -7,10 +7,13 @@ import { calculatorDefinitions } from '../src/supplementary-calculator-definitio
 import { calculatorResultParts, reviewedCalculatorText } from '../src/calculator-utilities.js';
 
 describe('worksheet definitions', () => {
-  it('mTICI 2b is more than half of the target territory (Zaidat 2013 consensus)', () => {
-    expect(MTICI_DESCRIPTORS['2b']).toMatch(/more than half/);
-    expect(MTICI_DESCRIPTORS['2b']).not.toMatch(/at least/);
+  // Goyal 2014 Table 3, the revision this worksheet uses because it supplies 2c, grades distal branch filling of
+  // <50% of the territory as 2a and of ≥50% as 2b. The Zaidat 2013 consensus words 2b as "more than half", which
+  // would leave a reperfusion of exactly half in neither grade.
+  it('mTICI 2a is less than half and 2b half or more, so exactly half is 2b (Goyal 2014, Table 3)', () => {
     expect(MTICI_DESCRIPTORS['2a']).toMatch(/less than half/);
+    expect(MTICI_DESCRIPTORS['2b']).toMatch(/half or more/);
+    expect(MTICI_DESCRIPTORS['2b']).not.toMatch(/more than half|at least/);
   });
   const nascet = (minimumDiameterMm, distalDiameterMm) => calculateReviewedNASCET({ side: 'left', patentExtracranialICA: true, nearOcclusion: false, minimumDiameterMm, distalDiameterMm })?.score;
   it('NASCET display never rounds up across the 50% or 70% bands', () => {
@@ -24,16 +27,33 @@ describe('worksheet definitions', () => {
   });
   const stopBang = (weight, heightCm) => calculateReviewedSTOPBANG({ age: '60', sex: 'M', weight, heightCm, neckCm: '38', sb_snoring: false, sb_tired: false, sb_observed: false, sb_pressure: false });
   const definition = calculatorDefinitions.find(item => item.id === 'stop-bang');
-  it('STOP-BANG warns on an inch-like height and never shows BMI 35.0 beside "BMI >35"', () => {
+  it('STOP-BANG warns on an inch-like height and marks which side of BMI 35 a rounded 35.0 fell on', () => {
     expect(stopBang('80', '66').heightWarning).toMatch(/confirm centimeters, not inches/);
     expect(stopBang('80', '66').score).toBe(3);
+    // 140.16 kg at 200 cm is 35.04 kg/m²: the item scores, and one decimal alone would print the threshold itself.
     const justAbove = stopBang('140.16', '200');
     expect(justAbove.bang.bmi).toBe(true);
     expect(calculatorResultParts({}, definition, justAbove).detail).toBe('BMI >35.0 kg/m²');
+    // 139.9 kg at 200 cm is 34.975 kg/m²: the item does not score, so the rounded figure reads below 35 too.
+    const justBelow = stopBang('139.9', '200');
+    expect(justBelow.bang.bmi).toBe(false);
+    expect(calculatorResultParts({}, definition, justBelow).detail).toBe('BMI <35.0 kg/m²');
+    // 140 kg at 200 cm is exactly 35.00, which does not score the >35 item: the figure stands as calculated.
     const atThreshold = stopBang('140', '200');
     expect(atThreshold.bang.bmi).toBe(false);
     expect(atThreshold.heightWarning).toBeUndefined();
     expect(calculatorResultParts({}, definition, atThreshold).detail).toBe('BMI 35.0 kg/m²');
+    expect(calculatorResultParts({}, definition, stopBang('139', '200')).detail).toBe('BMI 34.8 kg/m²');
+  });
+  it('copies the BMI shown beside the STOP-BANG score with it', () => {
+    // Display and copy share one formatter, so a detail computed for the screen belongs in the copied text.
+    // A 60-year-old man of 140.16 kg at 200 cm with a 38 cm neck and all four STOP answers No scores 3:
+    // BMI 35.04 over 35 (1) + age over 50 (1) + male (1), with the neck at or under 40 cm scoring nothing.
+    for (const weight of ['139.9', '140', '140.16']) {
+      const parts = calculatorResultParts({}, definition, stopBang(weight, '200'));
+      expect(parts.text, weight).toBe(`STOP-BANG: ${parts.figure} — ${parts.detail}.`);
+    }
+    expect(calculatorResultParts({}, definition, stopBang('140.16', '200')).text).toBe('STOP-BANG: 3/8 — BMI >35.0 kg/m².');
   });
   it('cites the NASCET method paper and the original mRS report', () => {
     const nascetDefinition = calculatorDefinitions.find(item => item.id === 'nascet');

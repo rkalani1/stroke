@@ -1,7 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { reviewedGcs } from '../encounter-clinical-review.js';
 import { supplementaryResult, supplementaryReviewed, supplementarySourceKey, updateSupplementaryField, applySupplementaryScore, canApplySupplementaryScore, SUPPLEMENTARY_APPLY_IDS, MRS_DESCRIPTORS } from '../supplementary-calculators.js';
-import { matchesCalculatorSearch, reviewedCalculatorText, calculatorProgress, calculatorResultParts, resultCautions, calculatorEntryIssue } from '../calculator-utilities.js';
+import { matchesCalculatorSearch, reviewedCalculatorText, calculatorProgress, calculatorResultParts, resultCautions, calculatorEntryIssue, sharedAgePoints } from '../calculator-utilities.js';
 
 export function useWideReadingPane() {
   const query = '(min-width: 1100px)';
@@ -58,10 +58,12 @@ function Field({ field, value, onChange }) {
 
 // Where the Encounter has an address for the value itself, the link opens it there.
 const SHARED_ROUTES = { gcs:'/gcs', mrs:'/mrs', sahCause:'/section/diagnosis-details' };
-function SharedInputs({ state, keys }) {
+function SharedInputs({ state, definition, keys }) {
   const n = state.note || {}, values = { age:['Age',n.age,'y'], sex:['Sex',n.sex === 'M' ? 'Male' : n.sex === 'F' ? 'Female' : '', ''], bp:['Presenting BP',n.presentingBP,'mmHg'], mrs:['Baseline mRS',n.premorbidMRS,''], gcs:['GCS',reviewedGcs(state.gcs || {}),''], weight:['Weight',n.weight,'kg'], height:['Height',n.heightCm,'cm'], mtici:['Recorded mTICI',n.ticiScore,''], sahCause:['SAH cause',state.details?.sahCause,''] };
   if (!keys.length) return null;
-  return <p className="workspace-help calc-shared"><span>From Encounter: {keys.map((key, index) => { const [label,value,unit] = values[key], missing = value === null || value === undefined || String(value).trim() === ''; return <React.Fragment key={key}><span>{label} <b data-missing={missing || undefined}>{missing ? 'not documented' : `${value}${unit ? ` ${unit}` : ''}`}</b>{index < keys.length - 1 && ' ·'}</span> </React.Fragment>; })}</span><a href={`#/encounter${SHARED_ROUTES[keys[0]] || ''}`}>Edit in Encounter</a></p>;
+  // An age-weighted score names what the shared age adds, as its own items name their points.
+  const agePoints = sharedAgePoints(state, definition);
+  return <p className="workspace-help calc-shared"><span>From Encounter: {keys.map((key, index) => { const [label,value,unit] = values[key], missing = value === null || value === undefined || String(value).trim() === ''; return <React.Fragment key={key}><span>{label} <b data-missing={missing || undefined}>{missing ? 'not documented' : `${value}${unit ? ` ${unit}` : ''}`}</b>{key === 'age' && !missing && agePoints ? ` (${agePoints})` : ''}{index < keys.length - 1 && ' ·'}</span> </React.Fragment>; })}</span><a href={`#/encounter${SHARED_ROUTES[keys[0]] || ''}`}>Edit in Encounter</a></p>;
 }
 
 function Result({ definition, progress, parts }) {
@@ -127,7 +129,7 @@ function Card({ state, update, definition, selected, pinned, visible, copyContex
     <summary tabIndex={pinned ? -1 : 0} onClick={pinned ? event => event.preventDefault() : undefined} onKeyDown={pinned ? event => { if (event.key === 'Tab' && event.shiftKey) { event.preventDefault(); event.currentTarget.closest('.calc-split').querySelector('[aria-current="true"]').focus(); } } : undefined}><span className="calc-summary-name" role="heading" aria-level={pinned ? 3 : 4}>{definition.name}</span>{parts && <span className="calc-summary-score" aria-hidden="true">{parts.figure}</span>}</summary>
     <div className="calc-body">
       <div>
-        <SharedInputs state={state} keys={shared.filter(key => !asked.includes(key))} />
+        <SharedInputs state={state} definition={definition} keys={shared.filter(key => !asked.includes(key))} />
         {definition.id === 'pascal' && <p className="workspace-help calc-shared"><span>RoPE: <b data-missing={!rope || undefined}>{rope ? `${rope.score}/10` : 'incomplete'}</b></span> <a href="#/tools/rope">RoPE worksheet</a></p>}
         {definition.id === 'mrs-descriptors' && <ol start={0} className="workspace-help calc-descriptors">{MRS_DESCRIPTORS.map((text,index) => <li key={index}>{text}</li>)}</ol>}
         {answers.length > 0 && <div className="calc-grid">{asked.map(key => <Field key={key} field={{ ...SHARED_FIELDS[key], hint:'Also entered in the Encounter' }} value={state.note?.[noteKey(key)]} onChange={next => editShared(key,next)} />)}

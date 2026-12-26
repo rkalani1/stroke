@@ -110,11 +110,13 @@ export function calculateReviewedModifiedFisher(input = {}) {
   return { grade:String(grade), description:`${{ absent:'No subarachnoid blood visible', thin:'Thin subarachnoid blood', thick:'Thick subarachnoid blood' }[input.bloodThickness]}; IVH ${input.ivh ? 'present' : 'absent'}.` };
 }
 
+// Revised scale including 2c (Goyal et al., J Neurointerv Surg 2014, Table 3): distal branch filling of <50% of
+// the territory is 2a and of >=50% is 2b, so exactly half is 2b and no result falls between the two grades.
 export const MTICI_DESCRIPTORS = {
   '0':'No forward flow past the occlusion.',
   '1':'Contrast crosses the obstruction with minimal downstream filling.',
   '2a':'Downstream branches fill less than half of the affected territory.',
-  '2b':'Downstream branches fill more than half of the affected territory, short of near-complete reperfusion.',
+  '2b':'Downstream branches fill half or more of the affected territory, short of near-complete reperfusion.',
   '2c':'Almost complete reperfusion; a few distal cortical branches have delayed flow or small emboli.',
   '3':'All downstream branches fill normally with complete reperfusion.'
 };

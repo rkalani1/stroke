@@ -103,13 +103,14 @@ describe('copied results', () => {
   });
   it('name the populations, units and sources of the TIA, AF, SAH and mTICI worksheets', () => {
     expect(definition('canadian-tia').limits).toContain('7,607 patients with TIA or minor stroke');
-    expect(definition('chadsva').fields.find(field => field.key === 'strokeTia').label).toBe('Prior stroke, TIA or arterial thromboembolism');
+    expect(definition('chadsva').fields.find(field => field.key === 'strokeTia').label).toBe('Prior stroke, TIA or arterial thromboembolism (+2)');
     // 2023 ACC/AHA AF guideline, Figure 11: "excessive alcohol intake (8 units/week)".
-    expect(definition('has-bled').fields.find(field => field.key === 'alcohol').label).toBe('Excess alcohol: ≥8 units/week');
+    expect(definition('has-bled').fields.find(field => field.key === 'alcohol').label).toBe('Excess alcohol: ≥8 units/week (+1)');
     // Any IVH (PMC2820121) or IVH in both lateral ventricles (PMC4556224); the original table could not be reopened.
     expect(definition('modified-fisher').limits).toContain('Some reports count IVH only when both lateral ventricles hold blood.');
-    // mTICI 2b is "more than half" in the consensus (Zaidat, Stroke 2013) but "≥50%" in Goyal's table, so the label cites both.
-    expect(definition('mtici').sourceLabel).toMatch(/Goyal .*2b as more than half per Zaidat et al\., Stroke 2013/);
+    // The descriptors follow Goyal's table, which grades exactly half as 2b; the consensus (Zaidat, Stroke 2013)
+    // words 2b as "more than half", so the label cites both and says which one the worksheet shows.
+    expect(definition('mtici').sourceLabel).toMatch(/Goyal .*2b as ≥50% of the territory; Zaidat et al\., Stroke 2013 words it as more than half/);
   });
 });
 
