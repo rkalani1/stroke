@@ -350,9 +350,14 @@ function buildConsultationSummary(state, nowMs = Date.now()) {
   const weightKg = numericInput(n.weight, { min: Number.MIN_VALUE, max: 350 });
   const weightText = weightKg === null ? '' : `${Math.round(weightKg * 10) / 10} kg`;
   const weightEntry = hasValue(n.weight) && weightKg === null ? '[weight invalid; correct before interpretation]' : weightText;
-  // Platelets entered per µL (>= 2000) are shown in K/µL, as the IVT screen reads them.
+  // Platelets entered per µL (>= 2000) are shown in K/µL, as the IVT screen reads them. 1,000–1,999 is the one band that
+  // screen refuses to read (marked thrombocytosis in K/µL, or profound thrombocytopenia typed per µL), so no unit is
+  // asserted for it: the entry carries the same units marker the safety signals and the IVT screen use
+  // (safetyChecklistSignals and ivtLabConcerns in encounter-clinical-review.js), which the same note already prints.
   const platelets = numericInput(n.plateletCount, { min: 0 });
-  const plateletText = !hasValue(n.plateletCount) ? '' : platelets === null ? `[${String(n.plateletCount).trim()} invalid; correct before interpretation]` : `${platelets >= 2000 ? Number((platelets / 1000).toPrecision(6)) : platelets} K/µL`;
+  const plateletText = !hasValue(n.plateletCount) ? '' : platelets === null ? `[${String(n.plateletCount).trim()} invalid; correct before interpretation]`
+    : platelets >= 1000 && platelets < 2000 ? `${platelets} [units unconfirmed: K/µL or per µL]`
+    : `${platelets >= 2000 ? Number((platelets / 1000).toPrecision(6)) : platelets} K/µL`;
   // PCC reversal is weight-based, so weight is decision-relevant for anticoagulated ICH too.
   const medicationAnticoagulant = documentedIvtContext(n, true).medicationReconciliation;
   const anticoagulatedIch = n.diagnosisCategory === 'ich' && (n.lastDOACType && n.lastDOACType !== 'none' || medicationAnticoagulant);

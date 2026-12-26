@@ -291,7 +291,9 @@ describe('the time since IVT on the case bar (12, 18)', () => {
 describe('hypoglycemia below 60 mg/dL (28)', () => {
   const TREAT = 'Glucose below 60 mg/dL: treat hypoglycemia (AHA/ASA 2026, COR 1)', OUTSIDE = 'Glucose outside 50–400 mg/dL';
   it('is flagged from 50 to 59 beside the 50 and 400 IVT limits', () => {
-    for (const [glucose, text] of [['49', OUTSIDE], ['50', TREAT], ['59', TREAT], ['60', ''], ['118', ''], ['400', ''], ['401', OUTSIDE], ['', '']]) expect(summary(ischemic({ note: { glucose } })).glucoseFlag, glucose).toBe(text);
+    // Below 50 both hold: the instruction is given first, and the IVT band beside it (7.19.1). The instruction used to
+    // be lost there, because the wider band was tested first.
+    for (const [glucose, text] of [['49', `${TREAT}. ${OUTSIDE}`], ['50', TREAT], ['59', TREAT], ['60', ''], ['118', ''], ['400', ''], ['401', OUTSIDE], ['', '']]) expect(summary(ischemic({ note: { glucose } })).glucoseFlag, glucose).toBe(text);
     // The IVT limits are unchanged: 55 mg/dL holds nothing.
     expect(summary(ischemic({ note: { glucose: '55' } })).dose.value).toBe('20 mg');
   });
