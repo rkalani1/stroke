@@ -24,7 +24,8 @@ export const trialsEnvelopeCounts = (studies, tables) => ({count:studies.length,
 async function main() {
  const pkg = JSON.parse(await fs.readFile(path.join(ROOT,'package.json'),'utf8'));
  const writes = [], stale = [];
- const checksum = data => 'sha256:'+crypto.createHash('sha256').update(JSON.stringify(data)).digest('hex').slice(0,32);
+ // The whole digest: a reader that recomputes sha256 over this envelope's data and compares must match.
+const checksum = data => 'sha256:'+crypto.createHash('sha256').update(JSON.stringify(data)).digest('hex');
  const envelope = (endpoint, source, data, status='maintained') => ({_meta:{endpoint,schemaVersion:SCHEMA_VERSION,appVersion:pkg.version,checksum:checksum(data),count:Array.isArray(data)?data.length:data===null?0:Object.keys(data).length,source,license:LICENSE,disclaimer:DISCLAIMER,status},data});
  async function write(rel,content) { const str=typeof content==='string'?content:JSON.stringify(content,null,2)+'\n';const abs=path.join(ROOT,rel);if(checkOnly){if(!await generatedFileIsCurrent(abs,str))stale.push(rel);}else await atomicWriteFile(abs,str); }
  const put = (rel,content) => writes.push(write(rel,content));

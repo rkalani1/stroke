@@ -2,8 +2,8 @@
   "_meta": {
     "endpoint": "claims",
     "schemaVersion": "2.0.0",
-    "appVersion": "7.18.4",
-    "checksum": "sha256:d67377827a118a59b001f9203d9ad58d",
+    "appVersion": "7.19.0",
+    "checksum": "sha256:d67377827a118a59b001f9203d9ad58dcc0dcdf1ee5eb92797611d09ae641a73",
     "count": 12,
     "source": "Maintained Encounter/protocol evidence dependency closure",
     "license": "Synthetic educational reference content for qualified review. No warranty.",

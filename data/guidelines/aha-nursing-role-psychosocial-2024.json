@@ -2,8 +2,8 @@
   "_meta": {
     "endpoint": "data/guidelines/aha-nursing-role-psychosocial-2024.json",
     "schemaVersion": "2.0.0",
-    "appVersion": "7.18.4",
-    "checksum": "sha256:74234e98afe7498fb5daf1f36ac2d78a",
+    "appVersion": "7.19.0",
+    "checksum": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
     "count": 0,
     "source": "Retired historical portal endpoint",
     "license": "Synthetic educational reference content for qualified review. No warranty.",

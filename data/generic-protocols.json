@@ -2,8 +2,8 @@
   "_meta": {
     "endpoint": "generic-protocols",
     "schemaVersion": "2.0.0",
-    "appVersion": "7.18.4",
-    "checksum": "sha256:294417416d004235b13b1cecbd492615",
+    "appVersion": "7.19.0",
+    "checksum": "sha256:294417416d004235b13b1cecbd4926153571e0c4005a1b34152f0c7857f06330",
     "count": 4,
     "source": "Protected public protocol reference bundle",
     "license": "Synthetic educational reference content for qualified review. No warranty.",

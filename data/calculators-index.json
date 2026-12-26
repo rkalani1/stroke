@@ -2,8 +2,8 @@
   "_meta": {
     "endpoint": "calculators",
     "schemaVersion": "2.0.0",
-    "appVersion": "7.18.4",
-    "checksum": "sha256:c1f793bcebb0e2b7b381f0fff0eab11d",
+    "appVersion": "7.19.0",
+    "checksum": "sha256:c1f793bcebb0e2b7b381f0fff0eab11d13b94fe8b4477be1616c3856988bef2d",
     "count": 35,
     "source": "Canonical retained tool registry",
     "license": "Synthetic educational reference content for qualified review. No warranty.",

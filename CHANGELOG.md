@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## v7.19.0 — 2026-12-26 — A checksum that verifies, and a toolchain with no advisories
+
+- **The published `_meta.checksum` is now the whole SHA-256 digest.** It was labelled `sha256:` but
+  carried only the first 32 of its 64 characters, so anyone who recomputed the hash of the data they had
+  fetched got a mismatch every time — the value could not do the one job it was published for. A reader
+  that hashes the envelope's `data` now matches it exactly.
+- **The seven npm advisories are gone** (three critical, one high, three moderate), all of them in
+  development tooling: vitest 2 → 5 and esbuild 0.24 → 0.28. Nothing a visitor downloads contained them —
+  `npm audit --omit=dev` reported none before the upgrade — and nothing a visitor downloads changes in
+  substance: the rebuilt bundle differs from the old one only in its chunk hashes and one minifier symbol.
+
 ## v7.18.4 — 2026-12-26 — The iOS wrapper builds from what the build makes
 
 - **`npx cap sync ios` works again, and pins what is installed.** `capacitor.config.json` pointed its web
