@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## v7.17.1 — 2026-12-26 — Follow the surface until it is there
+
+- **Reopening a surface restores the place again.** 7.17.0 stopped the retry once the page height had been
+  unchanged for ten frames, to end it sooner on a surface that comes back shorter. On a loaded machine a
+  surface sits at its empty height for many frames before its content arrives, so the retry stopped first
+  and the page stayed at the top: the build runner showed it on the first release build. The retry now ends
+  only when the offset is reached, when the user scrolls or types, when the route changes, or after ten
+  seconds; a shorter surface still opens at the nearest place it reaches.
+
 ## v7.17.0 — 2026-12-26 — Second review of everything outside the Protocols tab
 
 Eight independent reviewers read the content, the Encounter, the trials, the calculators, the design, the engineering and the documentation of 7.16.2; every finding was then checked against its source or reproduced in the browser before anything changed. Two were refuted and are recorded rather than "fixed".
