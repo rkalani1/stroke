@@ -206,12 +206,21 @@ const precache = corePrecacheBytes();
 // 424.8 KB raw; all JS 300.5 KB gzip / 979.3 KB raw; tailwind.css 125.6 KB. The smaller fonts
 // save 45 KB, so a first visit still downloads less than 7.15.3 did. Nothing safety-related was trimmed. Reviewed ceilings
 // keep 1–2% headroom: initial 148 KB gzip / 432 KB raw, all JS 306 KB gzip / 996 KB raw, CSS 128 KB.
+// 2026-12-26 v7.20.0 (reviewed raise): thirteen defects an independent review found in 7.19.0 are fixed here, among
+// them a wake-up MRI screen that read as unmet on three of the four surfaces that report it, a platelet entry the
+// note printed in units the screen refuses to assume, and a treat-hypoglycemia instruction that disappeared below
+// 50 mg/dL. The payload they add is small and none of it is deferrable without a wait at the moment of use: the two
+// candidates recorded in REMAINING-WORK.md (the note builder and the Encounter worksheets) both make Copy or the
+// identifier check wait on a second file. Measured at the release build: initial 147.9 KB gzip / 428.0 KB raw;
+// all JS 306.2 KB gzip / 992.6 KB raw; tailwind.css 125.9 KB. Reviewed ceilings keep ~2% headroom again:
+// initial 152 KB gzip, all JS 312 KB gzip and all JS 1008 KB raw; the initial-raw and CSS ceilings are unchanged,
+// with 1.0% and 1.6% left.
 const checks = [
   {
     id: 'app-js-gzip',
     label: 'Initial module graph (gzip)',
     actual: sumSizes(manifest.initial, gzipSizeOf),
-    budget: 148 * KB, // 7.16.0 (measured 146.2 KB); before 7.16.0 137 KB: 7.15.0 (measured 134.2 KB); 7.12.0 was 133 KB: 7.12.0 (measured 129.99 KB); 7.9.0 was 130 KB: 7.9.0: verified safety logic plus 7.8.1-7.8.3 shell code (measured 128.06 KB; 128.33 KB at the final build); 7.8.0 was 128 KB
+    budget: 152 * KB, // 7.20.0 (measured 147.9 KB); 7.16.0 was 148 KB (measured 146.2 KB); before 7.16.0 137 KB: 7.15.0 (measured 134.2 KB); 7.12.0 was 133 KB: 7.12.0 (measured 129.99 KB); 7.9.0 was 130 KB: 7.9.0: verified safety logic plus 7.8.1-7.8.3 shell code (measured 128.06 KB; 128.33 KB at the final build); 7.8.0 was 128 KB
     unit: KB,
     unitLabel: 'KB',
     note: 'route-level code splitting is the lever that moves this',
@@ -228,12 +237,12 @@ const checks = [
   {
     id: 'all-js-gzip', label: 'All offline JavaScript (gzip)',
     actual: sumSizes(manifest.files.map(file => file.path), gzipSizeOf),
-    budget: 306 * KB, unit: KB, unitLabel: 'KB', note: 'Deferred modules still count toward the whole payload', // 7.16.0 (measured 300.5 KB); before 7.16.0 282 KB: 7.15.0 (measured 277.7 KB); 7.14.0 was 276 KB: 7.14.0 (measured 270.2 KB); 7.12.0 was 268 KB
+    budget: 312 * KB, unit: KB, unitLabel: 'KB', note: 'Deferred modules still count toward the whole payload', // 7.20.0 (measured 306.2 KB); 7.16.0 was 306 KB (measured 300.5 KB); before 7.16.0 282 KB: 7.15.0 (measured 277.7 KB); 7.14.0 was 276 KB: 7.14.0 (measured 270.2 KB); 7.12.0 was 268 KB
   },
   {
     id: 'all-js-raw', label: 'All offline JavaScript (raw)',
     actual: sumSizes(manifest.files.map(file => file.path), sizeOf),
-    budget: 996 * KB, unit: MB, unitLabel: 'MB', note: '', // 7.16.0 (measured 979.3 KB); before 7.16.0 936 KB: 7.15.0 (measured 920.0 KB); 7.14.0 was 916 KB: 7.14.0 (measured 898.5 KB); 7.12.0 was 884 KB
+    budget: 1008 * KB, unit: MB, unitLabel: 'MB', note: '', // 7.16.0 (measured 979.3 KB); before 7.16.0 936 KB: 7.15.0 (measured 920.0 KB); 7.14.0 was 916 KB: 7.14.0 (measured 898.5 KB); 7.12.0 was 884 KB
   },
   {
     id: 'tailwind-css',

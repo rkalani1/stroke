@@ -55,9 +55,11 @@ no longer loads the eligibility engine; the precache row reports gzip; `benchmar
 screening summary carries the Later detail (without a registry link, which stays a candidate's); and the closed group
 says "not enrolling locally".
 
+- **A second, independent review of 7.19.0** (five reviewers with no knowledge of the earlier rounds) found 14 defects; 13 were reproduced by a verifier and fixed in 7.20.0, and one — a claim that the SICAS card omits BASIS's corrections — was refuted. The earlier rounds had not covered the wake-up population limits, the ambiguous platelet band, glucose below 50 mg/dL, an applied score surviving unrelated edits, or the three layout faults; they are closed now with 65 new tests.
+
 ## Engineering
 
-- **Size budgets:** 7.16.0 raised the ceilings (initial JavaScript 137 to 148 KB gzip, all JavaScript 282 to 306 KB) and keeps 1–2% headroom. Before the next raise, two parts could load later, neither for free: the note builder (6.7 KB less at first load, 2 KB more offline, and Copy waits for a second file) and the Encounter worksheets (up to 6.8 KB, but the identifier check before Copy reads them).
+- **Size budgets:** 7.20.0 raised the ceilings again (initial 148 to 152 KB gzip, all JavaScript 306 to 312 KB gzip and 996 to 1008 KB raw) for the thirteen fixes of the December 26 review; `scripts/check-asset-budget.mjs` records the reason. Before the next raise, two parts could load later, neither for free: the note builder (6.7 KB less at first load, 2 KB more offline, and Copy waits for a second file) and the Encounter worksheets (up to 6.8 KB, but the identifier check before Copy reads them).
 - **Latency limits (engineering-19):** the browser smoke test allows 40–46 s per run and 15–22 s per section; measured times are under 8 s and 4 s. Left loose on purpose: on December 26, 2026 a cold browser cache added twelve minutes to a build-runner job, and a tight limit would have turned that into a failed release rather than a slow one.
 - **Real devices:** the recorded checks of install, launch and offline use ran in headless Chromium, not on a phone.
 - **Unused code (ENG-7, ENG-8):** four scripts (`codemod-v7.mjs`, `crop-assets.mjs`, `lighthouse-pwa.sh`, `review-responsive.mjs`) and the export `TELESTROKE_MAP_LINK` in the locked `src/ProtectedProtocols.jsx` are used nowhere.

@@ -1,5 +1,35 @@
 # CHANGELOG
 
+## v7.20.0 — 2026-12-26 — Thirteen defects an independent review found
+
+Five reviewers went over the live 7.19.0 with no knowledge of the eight rounds before it; verifiers reproduced
+each finding before it was fixed. One was refuted and changed nothing.
+
+- **A documented wake-up MRI screen now reads the same on every surface.** Above the trial's age (> 80) or NIHSS
+  (> 25) limit, only the Encounter's IVT row knew the screen was documented: the case bar, the Encounter's own
+  imaging-selected row and the copied note all reported the imaging screen as missing, so a note for an 85-year-old
+  contradicted itself in consecutive sentences and the case bar sent the clinician back for MRI entries that were
+  already there. All four now name the population limit the 2026 guideline does not impose.
+- **A platelet entry of 1,000–1,999 keeps its unit caveat in the note.** The screen refuses to interpret that band
+  ("confirm units"), but the note printed "Plt: 1500 K/µL" as fact and then called the same number
+  "< 100,000/µL" two sentences later — one note asserting both marked thrombocytosis and profound thrombocytopenia.
+- **Every glucose below 60 mg/dL carries the treat-hypoglycemia instruction**, in every working diagnosis. Below
+  50 the instruction used to disappear, leaving only an IVT eligibility window that an ICH or TIA patient cannot use.
+- **The at-a-glance cue waits for the review the IVT screen waits for**, instead of reading the attestation
+  checkbox alone as a completed safety review while 42 items sat unanswered beside it.
+- **An applied ASPECTS survives unrelated imaging edits.** Entering a CT time or any CTA field used to erase a score
+  pushed into the Encounter, silently.
+- **Worksheet number fields name what they cannot read.** A fractional entry in an integer-only field and an
+  unreadable one such as "2e" were dropped with no message and no `aria-invalid`.
+- **The Evidence feed keeps whole sentences**, and a source's correction notice is no longer dropped where the card
+  carries its own note for the same paper — it reached none of 10 topic cards, including the anticoagulation-timing card.
+- **The trial screener counts a fact as answered once the key facts answer it**, rather than reading "0 of 6".
+- **The runtime-error notice no longer covers the bottom navigation**, the Calculators index pins as intended at
+  1100 px and wider, and the install sheet stays usable on a short screen.
+- **Size ceilings raised deliberately** (initial 148 → 152 KB gzip, all JavaScript 306 → 312 KB gzip and 996 → 1008 KB
+  raw) because these fixes consumed the headroom 7.16.0 left; `scripts/check-asset-budget.mjs` records why, and the
+  two deferral candidates stay recorded rather than taken, since both make Copy or the identifier check wait.
+
 ## v7.19.0 — 2026-12-26 — A checksum that verifies, and a toolchain with no advisories
 
 - **The published `_meta.checksum` is now the whole SHA-256 digest.** It was labelled `sha256:` but
