@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## v7.18.3 — 2026-12-26 — Launch images for five more devices
+
+- **An installed app opens on its own launch screen on five devices that had none:** iPhone XR and 11,
+  iPhone XS Max and 11 Pro Max, iPad Air 11-inch, iPad Pro 11-inch (M4) and iPad Pro 13-inch (M4). Each is
+  drawn from the existing artwork by the rule the other twelve already follow — the mark at 23.0% of the
+  canvas width, centred at 49.7% of its height — so every device shows the same screen at its own size.
+
 ## v7.18.2 — 2026-12-26 — One line ending everywhere
 
 - **A Windows checkout no longer fails the bundle check.** There was no `.gitattributes`, so a clone with
