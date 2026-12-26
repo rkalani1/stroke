@@ -79,7 +79,12 @@ function itemAnswered(field, value) {
 // Worksheet number ranges as the scoring functions read them (supplementary-calculators.js): the field's min and
 // max, except where a function is stricter (a diameter or aneurysm size must be above 0; PHASES reads up to 200 mm).
 const STRICTER = { sizeMm: [0, 200, 1], minimumDiameterMm: [0, , 1], distalDiameterMm: [0, , 1] };
-export const calculatorEntryIssue = (field, value) => field.type === 'number' ? entryIssue(value, STRICTER[field.key] || [field.min, field.max]) : undefined;
+// A field counts whole numbers only where it declares the step the control gets (SupplementaryCalculators.jsx reads
+// `field.step || 'any'`): the three counts and scores whose engines call numericInput with integer: true. The other
+// number fields leave the step unset, and their engines read a decimal (a creatinine of 1.5, a BP of 140.5), so the
+// Encounter's own `field.step !== 'any'` test cannot be used here — it would reject entries the score accepts.
+const wholeNumbersOnly = field => (field.step || 'any') !== 'any';
+export const calculatorEntryIssue = (field, value) => field.type === 'number' ? entryIssue(value, STRICTER[field.key] || [field.min, field.max, undefined, wholeNumbersOnly(field)]) : undefined;
 // Applicability items whose answer, when contrary, leaves the source population.
 const APPLICABILITY = { tiaConfirmed:true, afConfirmed:true, cryptogenicStrokeWithPfo:true, unrupturedSaccular:true, sahConfirmed:true, patentExtracranialICA:true, nearOcclusion:false };
 // Items a result needs only when the other answers leave it open (mapReviewedEVT2026).

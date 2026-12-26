@@ -233,6 +233,17 @@ async function main() {
       await page.getByLabel('Glucose (mg/dL)', { exact: true }).fill('110');
       await page.getByLabel('Safety review completed by clinician', { exact: true }).check();
       for (const type of ['IVT', 'EVT']) await page.getByLabel(`${type} clinician decision`, { exact: true }).selectOption('Specialist review');
+      // 2026-12-26 (enc-4): the attestation alone is not a recorded safety review while the panel beside it still
+      // lists unanswered items, because the IVT screen does not read it as one either. The cue keeps naming it.
+      assert((await overview.innerText()).includes('Safety review'));
+      await page.locator('#safety-checklist > summary').click();
+      page.once('dialog', dialog => dialog.accept());
+      await page.getByRole('button', { name: 'Mark unanswered as No', exact: true }).click();
+      // "Mark unanswered as No" deliberately skips an item an entered value relates to — here "Hemorrhage on CT
+      // imaging", because the CT hemorrhage review reads "uncertain" — so the cue still names the safety review.
+      assert((await overview.innerText()).includes('Safety review'));
+      await page.getByLabel('Hemorrhage on CT imaging', { exact: true }).selectOption('false');
+      await overview.getByText('IVT held').first().waitFor({ timeout: 10000 });
       assert((await overview.innerText()).includes('IVT held'));
       assert((await overview.innerText()).includes('Next: CT hemorrhage review'));
       const nav = page.getByRole('navigation', { name: 'Encounter sections' });

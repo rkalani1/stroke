@@ -65,17 +65,23 @@ describe('canonical wake-up screen documentation', () => {
     expect(text).toContain('MRI lesion extent reviewed: no.');
   });
 
+  // A measured age above 80 or NIHSS above 25 is the one way the screen is not met with every MRI and time criterion
+  // documented, so the line names that trial limit (which AHA/ASA 2026 does not impose) rather than reading as a screen
+  // nobody completed; every other way leaves a criterion unanswered or outside the window.
+  const INCOMPLETE = 'MRI (WAKE-UP): incomplete or not met;';
+  const population = limit => `MRI (WAKE-UP): MRI and recognition-time criteria documented; ${limit}; AHA/ASA 2026 (COR 2a, LOE B-R) sets no such limit;`;
   it.each([
-    ['missing age', { age: '' }], ['measured age overrides checked box', { age: '81' }],
-    ['missing NIHSS', { nihss: '' }], ['measured NIHSS overrides checked box', { nihss: '26' }],
-    ['hemorrhage not excluded', { ctHemorrhageStatus: '' }],
-    ['known onset', { lkwUnknown: false }], ['missing discovery date', { discoveryDate: '' }],
-    ['missing discovery time', { discoveryTime: '' }], ['expired recognition time', { discoveryTime: '06:00' }],
-    ['future recognition time', { discoveryTime: '13:00' }]
-  ])('uses the canonical MRI result for %s', (_label, patch) => {
+    ['missing age', { age: '' }, INCOMPLETE], ['measured age overrides checked box', { age: '81' }, population('age 81 is above the WAKE-UP limit (80)')],
+    ['missing NIHSS', { nihss: '' }, INCOMPLETE], ['measured NIHSS overrides checked box', { nihss: '26' }, population('NIHSS 26 is above the WAKE-UP limit (25)')],
+    ['hemorrhage not excluded', { ctHemorrhageStatus: '' }, INCOMPLETE],
+    ['known onset', { lkwUnknown: false }, INCOMPLETE], ['missing discovery date', { discoveryDate: '' }, INCOMPLETE],
+    ['missing discovery time', { discoveryTime: '' }, INCOMPLETE], ['expired recognition time', { discoveryTime: '06:00' }, INCOMPLETE],
+    ['future recognition time', { discoveryTime: '13:00' }, INCOMPLETE]
+  ])('uses the canonical MRI result for %s', (_label, patch, expected) => {
     const note = { ...mri, ...patch, wakeUpStrokeWorkflow: { ...mri.wakeUpStrokeWorkflow, ageEligible: true, nihssEligible: true } };
     expect(evaluateWakeUpScreen(note, now).wakeUpEligible).toBe(false);
-    expect(status(note)).toContain('MRI (WAKE-UP): incomplete or not met;');
+    expect(status(note)).toContain(expected);
+    expect(status(note)).not.toContain('partial source screen met');
   });
 
   // The Encounter records these as Yes / No / Not assessed selects: an explicit No (false) is a finding and prints
@@ -140,7 +146,8 @@ describe('canonical wake-up screen documentation', () => {
   it('uses measured values rather than legacy checkbox claims and preserves zero', () => {
     const note = { ...mri, age: '81', nihss: '0', wakeUpStrokeWorkflow: { ...mri.wakeUpStrokeWorkflow, ageEligible: true, nihssEligible: true } };
     expect(formatWakeUpScreenForExport(note, now)).toContain('Documented age: 81; NIHSS: 0.');
-    expect(status(note)).toContain('incomplete or not met;');
+    expect(status(note)).toContain(population('age 81 is above the WAKE-UP limit (80)'));
+    expect(status(note)).not.toContain('partial source screen met');
   });
 
   it('uses canonical structured perfusion fallback without reviving a deliberately cleared field', () => {

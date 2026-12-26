@@ -80,14 +80,18 @@ export function sleepMidpointIssue(note = {}, now = new Date()) {
   const midpoint = hoursSince(note.wakeUpStrokeWorkflow?.sleepMidpoint, now), lkw = note.lkwUnknown ? null : hoursSince(encounterClockTimestamp(note, 'lkw'), now), discovery = hoursSince(encounterClockTimestamp(note, 'discovery'), now);
   return midpoint === null ? '' : lkw !== null && midpoint > lkw ? 'precedes LKW' : discovery !== null && midpoint < discovery ? 'follows symptom discovery' : '';
 }
-// The Encounter's IVT line when the WAKE-UP MRI and time criteria are met and only a population limit (age 18–80, NIHSS ≤25,
-// pre-stroke mRS 0–1) is not: it names the limit, so nobody looks for a missing MRI entry. '' in every other case. The
-// limits belong to the trial; the 2026 recommendation (ais-2026-100, COR 2a, B-R) states none of them.
-function wakeUpPopulationGap(note, now) {
+// The WAKE-UP MRI and recognition-time criteria documented and only a population limit (age 18–80, NIHSS ≤25, pre-stroke
+// mRS 0–1) not met: the limit is named, so nobody looks for a missing MRI entry. null in every other case. Age above 80
+// and NIHSS above 25 also fail evaluateWakeUpScreen itself, so every surface that reports that screen reads this as well
+// (the case-bar dose hold, the Encounter imaging-selected line and the exported note), not only the IVT line. The limits
+// belong to the trial; the 2026 recommendation (ais-2026-100, COR 2a, B-R) states none of them. `limits` and `guideline`
+// are the parts, for the surfaces that compose their own sentence; `text` is the sentence the IVT line shows.
+export function wakeUpPopulationGap(note = {}, now = new Date()) {
   const age = numericInput(note.age, { min: 18, max: 120 }), nihss = documentedExamScore(note), mrs = numericInput(note.premorbidMRS, { min: 0, max: 6, integer: true });
   const limits = [age > 80 && `age ${age} is above the WAKE-UP limit (80)`, nihss > 25 && `NIHSS ${nihss} is above the WAKE-UP limit (25)`, mrs > 1 && `pre-stroke mRS ${mrs} is outside the WAKE-UP population (0–1)`].filter(Boolean);
-  if (!limits.length || !evaluateWakeUpScreen({ ...note, ...(age > 80 ? { age: 80 } : {}), ...(nihss > 25 ? { nihss: 25 } : {}) }, now).wakeUpEligible) return '';
-  return `MRI mismatch and recognition time are documented; ${limits.join('; ')}. AHA/ASA 2026 (COR 2a, LOE B-R) ${age > 80 || nihss > 25 ? 'sets no such' : 'states no baseline'} limit: individualize with the stroke team.`;
+  if (!limits.length || !evaluateWakeUpScreen({ ...note, ...(age > 80 ? { age: 80 } : {}), ...(nihss > 25 ? { nihss: 25 } : {}) }, now).wakeUpEligible) return null;
+  const guideline = `AHA/ASA 2026 (COR 2a, LOE B-R) ${age > 80 || nihss > 25 ? 'sets no such' : 'states no baseline'} limit`;
+  return { limits, guideline, text: `MRI mismatch and recognition time are documented; ${limits.join('; ')}. ${guideline}: individualize with the stroke team.` };
 }
 
 // Drug-class review, not a pharmacokinetic estimate of thrombolysis eligibility.
@@ -280,7 +284,7 @@ export function evaluateVideoTreatment({ note = {}, clock, aspects, pcAspects, m
   const beyond24h = 'More than 24 h from LKW: outside every AHA/ASA 2026 IVT window unless symptoms were recognized ≤4.5 h ago (MRI mismatch) or the sleep midpoint was ≤9 h ago (perfusion mismatch).';
   // Rounded up: 4 h 31 min never reads as "4.5 h ... is outside the standard 4.5 h window".
   const windowNote = !outsideStandardWindow ? '' : hours > 24 ? ` ${beyond24h}` : ` ${(Math.ceil(Number((hours * 10).toFixed(6))) / 10).toFixed(1)} h from LKW is outside the standard 4.5 h window; IVT only through an imaging-selected extended-window pathway.`;
-  const gap = encounter && !wake.extendEligible ? wakeUpPopulationGap(note, now) : '', populationGap = gap && { ...pending(gap), caution: true };
+  const gap = encounter && !wake.extendEligible ? wakeUpPopulationGap(note, now) : null, populationGap = gap && { ...pending(gap.text), caution: true };
   const midpointIssue = encounter && wake.extendEligible && !wake.wakeUpEligible && !(hours !== null && hours <= 4.5) && sleepMidpointIssue(note, now);
   // BP or glucose can be corrected; the missing imaging pathway of an unknown onset cannot, so the same line names it.
   const onsetNote = encounter && note.lkwUnknown === true && !wake.wakeUpEligible && !wake.extendEligible && !populationGap ? ' Onset is unknown: IVT also needs the MRI/recognition or perfusion/sleep-midpoint pathway.' : '';

@@ -22,7 +22,7 @@ import { reversalDoseLine } from './clinical/reversal-dose.js';
 import { getClinicalClaim } from './clinical/claim-registry.js';
 import { MTICI_DESCRIPTORS } from './supplementary-calculators.js';
 import { calculateTNKDoseReviewed, calculateAlteplaseDoseReviewed, calculateCrClReviewed, calculateICHVolumeReviewed, calculateICHScore, abc2ThicknessCaution } from './calculators.js';
-import { evaluateVideoTreatment, evaluateWakeUpScreen, assessAnticoagulantExposure, documentedIvtContext, uncoveredAnticoagulant, sleepMidpointIssue, safetyChecklistSignals, postpartumCue, contradictedAsYes, numericInput, reviewedGcs, GCS_RESPONSES, wakeUpPremorbidGap } from './encounter-clinical-review.js';
+import { evaluateVideoTreatment, evaluateWakeUpScreen, assessAnticoagulantExposure, documentedIvtContext, uncoveredAnticoagulant, sleepMidpointIssue, safetyChecklistSignals, postpartumCue, contradictedAsYes, numericInput, reviewedGcs, GCS_RESPONSES, wakeUpPopulationGap, wakeUpPremorbidGap } from './encounter-clinical-review.js';
 import { evaluateDAWN, evaluateDEFUSE3, evaluateLargeCoreEVT, recommendAcuteDAPT, computeNeurocheckSchedule, daptReviewComplete } from './calculators-extended.js';
 import { setEncounterContext, setEncounterReviewedScore, activeNote, DIAGNOSES, encounterVolume, encounterTiming, encounterNihss, validTimestamp, outputWarnings, buildSummary, daptReperfusionReview, daptAnticoagulationReview, parsePreIvtBp, nihssUnenteredItems, nihssBulkZeroItems, nihssWithBulkZero, setNihssItem, unfilledPromptCount, treatmentContext } from './workspace-state.js';
 import { encounterDetailWarningSources, treatmentGaps } from './encounter-details.js';
@@ -225,7 +225,10 @@ export default function Encounter({ state: s, update, now, onGenerate, onCopy, o
   const screen = acuteIschemic ? evaluateVideoTreatment({ note: screenNote, clock: timing.clock ? { total: timing.hours, label: timing.label } : null, aspects: s.aspects, pcAspects: s.pcAspects, massEffect: s.evtMassEffect, now: new Date(now), encounter: true }) : null;
   const exposure = acuteIschemic ? assessAnticoagulantExposure(active, new Date(now), true) : null;
   const wake = acuteIschemic ? evaluateWakeUpScreen(active, new Date(now)) : null;
-  const wakeUpGap = acuteIschemic ? wakeUpPremorbidGap(active, new Date(now)) : null;
+  // What the imaging-selected line says when the MRI mismatch and the recognition time are documented and only the trial's
+  // population is not met: the pre-stroke mRS keeps its own sentence, and an age above 80 or an NIHSS above 25, which hold
+  // the screen itself, name the trial limit here too, as the IVT line below already does.
+  const wakeUpGap = acuteIschemic ? wakeUpPremorbidGap(active, new Date(now)) || wakeUpPopulationGap(active, new Date(now))?.text || null : null;
   const administration = s.actions.administered && s.drug && validTimestamp(s.actions.administrationTime, now);
   // The pre-treatment screens end with a usable treatment record; the case bar and Section 4 take over.
   if (screen && administration) screen.tnk = { reason: 'IV thrombolysis is recorded; this pre-treatment screen no longer applies.' };
@@ -375,7 +378,9 @@ export default function Encounter({ state: s, update, now, onGenerate, onCopy, o
       <Settled>
       <div role="status">{bpOrderIssue && <Result tone="caution" role={null}>Check BP order: systolic should exceed diastolic.</Result>}</div>
       <div role="status">{bpGuidance && <p className="workspace-result workspace-inline-action" data-tone="caution"><span>{bpGuidance}</span><a href={`#/protocols/${['ich', 'sah'].includes(n.diagnosisCategory) ? 'ich' : 'ischemic'}/qr-bp`}>BP targets</a></p>}</div>
-      <div role="status">{caseFlags.glucoseFlag && <Result tone="caution" role={null}>{`${caseFlags.glucoseFlag}${caseFlags.glucoseFlag.startsWith('Glucose outside') ? `: correct it${acuteIschemic ? ' and reassess the deficit before any IVT decision' : ''}` : ''}.`}</Result>}</div>
+      {/* The correction belongs to the IVT-band sentence, which the case bar puts last when a hypoglycemia instruction
+          precedes it (components/CaseBar.jsx), so it is asked for once, at the end. */}
+      <div role="status">{caseFlags.glucoseFlag && <Result tone="caution" role={null}>{`${caseFlags.glucoseFlag}${caseFlags.glucoseFlag.endsWith('Glucose outside 50–400 mg/dL') ? `: correct it${acuteIschemic ? ' and reassess the deficit before any IVT decision' : ''}` : ''}.`}</Result>}</div>
       <div role="status">{s.context === 'acute' && n.diagnosisCategory === 'ich' && n.ctHemorrhageStatus === 'absent' && <Result tone="caution" role={null}>CT hemorrhage review is recorded as absent; reconcile it with the ICH diagnosis.</Result>}{s.context === 'acute' && ['ct', 'cta'].map(study => studyOrder(study) && <Result key={study} tone="caution" role={null}>{studyOrder(study)}</Result>)}</div>
       </Settled>
       <div id="calc-nihss" tabIndex={-1} className="tool-target"><div className="nihss-head"><h3>NIHSS</h3><fieldset className="segmented"><legend className="sr-only">Current NIHSS source</legend>{[['itemized', 'Itemized'], ['reported', 'Reported total']].map(([value, label]) => <label key={value}><input type="radio" name="nihss-source" value={value} checked={exam.source === value} onChange={() => update(prev => ({ ...prev, nihssSource: value }))} id={value === 'itemized' ? 'input-nihss-source' : undefined} /><span>{label}</span></label>)}</fieldset></div>

@@ -1,4 +1,4 @@
-import { documentedExamScore, evaluateWakeUpScreen, numericInput, sleepMidpointIssue } from '../encounter-clinical-review.js';
+import { documentedExamScore, evaluateWakeUpScreen, numericInput, sleepMidpointIssue, wakeUpPopulationGap } from '../encounter-clinical-review.js';
 import { computeLKWCountdown } from '../calculators-extended.js';
 import { formatRecordedInstant, enteredTime } from './timestamp.js';
 
@@ -36,7 +36,12 @@ export function formatWakeUpScreenForExport(note = {}, now = new Date(), evaluat
   // window by a sleep midpoint that cannot be right.
   const mrs = numericInput(note.premorbidMRS, { min: 0, max: 6, integer: true }), midpointIssue = isCtp && sleepMidpointIssue(note, now);
   const metText = isMri && mrs > 1 ? `MRI and recognition-time criteria documented; pre-stroke mRS ${mrs} is outside the WAKE-UP population (0–1)` : midpointIssue ? `perfusion criteria documented; sleep midpoint ${midpointIssue}, so the time window is unconfirmed` : 'partial source screen met';
-  const lines = [`Wake-up / unknown-onset imaging screen — ${pathway}: ${met ? metText : notApplicable ? 'not applicable (known LKW within 4.5 h)' : 'incomplete or not met'}; ${reviewLimit}${evaluated && `; ${evaluated}`}.`];
+  // An age above 80 or an NIHSS above 25 holds the MRI screen itself, so it is not met although the MRI mismatch and the
+  // recognition time are documented: the trial limit is named here, as it is on the Encounter's IVT line, instead of a
+  // line reading "incomplete or not met" beside documented MRI answers.
+  const population = isMri && !met && !notApplicable ? wakeUpPopulationGap(note, now) : null;
+  const unmetText = population ? `MRI and recognition-time criteria documented; ${population.limits.join('; ')}; ${population.guideline}` : 'incomplete or not met';
+  const lines = [`Wake-up / unknown-onset imaging screen — ${pathway}: ${met ? metText : notApplicable ? 'not applicable (known LKW within 4.5 h)' : unmetText}; ${reviewLimit}${evaluated && `; ${evaluated}`}.`];
   if (!notApplicable) lines.push(`Documented age: ${recordedNumber(numericInput(note.age, { min: 0 }))}; NIHSS: ${recordedNumber(documentedExamScore(note))}.`);
 
   if (isMri) {

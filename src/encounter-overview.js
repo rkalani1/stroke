@@ -2,6 +2,7 @@ import { caseSummary } from './components/CaseBar.jsx';
 import { numericInput } from './encounter-clinical-review.js';
 import { TIA_RISK_FIELDS } from './encounter-details.js';
 import { ivtHold } from './ivt-hold.js';
+import { SAFETY_ITEMS } from './clinical/safety-items.js';
 import { DIAGNOSES, encounterTiming, encounterNihss, encounterVolume, nihssUnenteredItems } from './workspace-state.js';
 
 const bpValues = state => String(state.note.presentingBP || '').split('/').map(value => numericInput(value, { min: 1, max: 400 }));
@@ -32,7 +33,11 @@ export function encounterOverview(state, now) {
   const age = [number(n.age, 0, 120), 'Age', 'input-age', n.age];
   const weight = [number(n.weight, Number.MIN_VALUE, 350), 'Weight', 'input-weight', n.weight];
   const mrs = [number(n.premorbidMRS, 0, 6, true), 'Baseline mRS', 'calc-mrs'];
-  const safety = [n.ivtContraindicationsReviewed || decisions.ivt === 'Not recommended' || state.actions.administered, 'Safety review', 'safety-title'];
+  // The IVT screen reads the attestation as a completed review only with every contraindication item answered
+  // (screenNote in Encounter.jsx), so this cue uses the same test: the attestation checkbox alone never reads as a
+  // recorded safety review while the panel beside it still lists unanswered items and the screen waits for the review.
+  const reviewed = n.ivtContraindicationsReviewed && SAFETY_ITEMS.every(item => typeof n.tnkContraindicationChecklist[item.id] === 'boolean');
+  const safety = [reviewed || decisions.ivt === 'Not recommended' || state.actions.administered, 'Safety review', 'safety-title'];
   const ivt = [decisions.ivt, 'IVT clinician decision', 'input-ivt-decision'];
   const vessels = [n.vesselOcclusion.length || decisions.evt, 'Vessel imaging', 'input-vessels'];
   const aspects = [decisions.evt || !basilar && !/ICA|M1|M2/.test(n.vesselOcclusion.join()) || number(basilar ? state.pcAspects : state.aspects, 0, 10, true), ...(basilar ? ['pc-ASPECTS', 'calc-pc-aspects', state.pcAspects] : ['ASPECTS', 'calc-aspects', state.aspects])];

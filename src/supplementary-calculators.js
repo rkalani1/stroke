@@ -180,11 +180,18 @@ export const SUPPLEMENTARY_IDS = Object.keys(engines);
 // prose so opening Encounter does not eagerly load the calculator directory.
 const sharedInputs = { abcd2:['age'], chadsvasc:['age','sex'], 'has-bled':['age'], rope:['age'], pascal:['age'], phases:['age'], 'mrs-descriptors':['mrs'], wfns:['gcs'], 'modified-fisher':['sahCause'], mtici:['mtici'], 'stop-bang':['age','sex','weight','height'] };
 const canonicalValue = value => value === undefined ? null : value;
+// The documented imaging each worksheet's own read depends on, so a change there withdraws the attestation and
+// discards the score it was applied from. The two ASPECTS worksheets score early ischemic change on the
+// non-contrast head CT alone: a study timestamp and every CTA entry are outside that read, and recording one
+// must not erase a score already in the Encounter (review 2026-12-26). The SAH and carotid worksheets, whose
+// reads are not applied to an Encounter score, still key on every documented study.
+const ALL_STUDIES = ['ctDate','ctTime','ctResults','ctaDate','ctaTime','ctaResults'];
+const WORKSHEET_IMAGING = { 'aspects-regions':['ctResults'], 'pc-aspects-regions':['ctResults'], 'modified-fisher':ALL_STUDIES, nascet:ALL_STUDIES };
 export function supplementarySourceKey(state, id) {
   const n = state.note || {};
   const values = { context: state.context ?? null, diagnosis: n.diagnosisCategory ?? null };
   for (const key of sharedInputs[id] || []) values[key] = canonicalValue(({age:n.age,sex:n.sex,bp:n.presentingBP,mrs:n.premorbidMRS,gcs:state.gcs,weight:n.weight,height:n.heightCm,sahCause:state.details?.sahCause,mtici:n.ticiScore})[key]);
-  if (['aspects-regions','pc-aspects-regions','modified-fisher','nascet'].includes(id)) values.imaging = [n.ctDate,n.ctTime,n.ctResults,n.ctaDate,n.ctaTime,n.ctaResults].map(canonicalValue);
+  if (WORKSHEET_IMAGING[id]) values.imaging = WORKSHEET_IMAGING[id].map(key => canonicalValue(n[key]));
   if (id === 'pascal') values.rope = [supplementarySourceKey(state, 'rope'), state.supplementary?.rope || {}];
   return JSON.stringify(values);
 }

@@ -451,6 +451,12 @@ html[data-surface="encounter"] [data-view] .workspace-field > :is(input, select,
 /* The update notice floats above the content so it never pushes the form while someone is tapping. */
 .workspace-update { position: fixed; z-index: 55; right: 16px; bottom: 16px; max-width: 420px; padding: var(--space-8); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); box-shadow: var(--elev-2, var(--elev-1)); font-size: var(--text-md); }
 @media (max-width: 768px) { .workspace-update { left: 12px; right: 12px; margin: 0 auto; bottom: calc(76px + env(safe-area-inset-bottom)); } }
+/* The runtime-error notice (index.html) is pinned to the same lower edge, above everything (z-index 10000), so
+   where the nav is docked it covered all five primary tabs and swallowed every tap on them. It clears the dock
+   at the update notice's offset above; !important because the notice carries its own inline geometry, which has
+   to stand on its own when the stylesheet is the file that never arrived — and in that case there is no docked
+   nav under it either, since .workspace-secondary is then an ordinary row in the flow. */
+@media (max-width: 768px) { #runtime-error-notice { bottom: calc(76px + env(safe-area-inset-bottom)) !important; } }
 /* While the notice shows, reserve scroll room so it never covers the note's Copy and Generate buttons,
    and pad the root scrollport past it so Tab never moves focus underneath it (WCAG 2.4.11). The
    shell publishes the notice's measured height as --update-notice-h (it grows with larger text). */
@@ -821,7 +827,15 @@ html[data-theme="dark"]:not([data-surface="protocols"]) input[type="checkbox"]:d
   #tabpanel-protocols :is(.protocol-breadcrumb, .protocol-subtabs) { position: static; }
 }
 .reading-split, .calc-split { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: var(--space-8); align-items: start; }
-.reading-index, .calc-index { position: sticky; top: calc(var(--header-h) + var(--case-bar-h) + 12px); max-height: calc(100dvh - var(--header-h) - var(--case-bar-h) - 24px); overflow: auto; scroll-padding-top: 40px; scrollbar-width: thin; }
+/* The index is sticky inside its own grid row, so the room it can occupy ends where that row does — and the page
+   keeps a frame of its own below that row: the surface's bottom margin, the shell's bottom padding and border,
+   and the body's padding (24 + 32 + 1 + 24 = 81px). An index as tall as the scrollport less the chrome is exactly
+   that frame too tall for its row, so at the end of a long page the row has run out and the index rides up under
+   the header, taking its first group heading with it — and where the pane beside it is the shorter of the two,
+   the row is only as tall as the index itself, which leaves sticky no range at all and the index scrolls away
+   with the page. The 93px below is that frame plus the 12px of air above the index: reserving it keeps every
+   group label clear of the chrome at every scroll position, whichever pane is the taller. */
+.reading-index, .calc-index { position: sticky; top: calc(var(--header-h) + var(--case-bar-h) + 12px); max-height: calc(100dvh - var(--header-h) - var(--case-bar-h) - 93px); overflow: auto; scroll-padding-top: 40px; scrollbar-width: thin; }
 .reading-index h2, .calc-index h3 { position: sticky; top: 0; z-index: 1; margin: 0; padding: var(--space-6) var(--space-5) var(--space-3); background: var(--shell-bg); font: 700 var(--text-xs)/var(--leading-tight) var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
 .reading-index ul, .calc-index ul { margin: 0; padding: 0; list-style: none; }
 .reading-index button, .calc-index button { display: block; width: 100%; min-height: 44px; padding: var(--space-2) var(--space-5); border: 0; border-radius: 0 var(--radius-md) var(--radius-md) 0; background: transparent; color: var(--ink); text-align: left; font: 500 var(--text-sm)/var(--leading-snug) var(--font-sans); }
@@ -914,10 +928,15 @@ div.reading-index .reference-headline { font-size: var(--text-sm); }
   html:not([data-surface="protocols"]) { scroll-padding-top: 8px; }
   html[data-surface="encounter"] .encounter-workflow :is(h2, h3, input, select, textarea, fieldset, .tool-target, .encounter-details) { scroll-margin-top: 0; }
   html[data-surface="encounter"] :is(#workspace-main, #calc-defuse3, #calc-alteplase) { scroll-margin-top: 0; }
-  html:not([data-surface="protocols"]) :is(.reading-index, .calc-index) { top: 12px; max-height: calc(100dvh - 24px); }
+  html:not([data-surface="protocols"]) :is(.reading-index, .calc-index) { top: 12px; max-height: calc(100dvh - 93px); }
 }
 /* A phone held sideways is wider than the phone layout: keep the 16px below which iOS zooms into a field. */
 @media (max-height: 440px) and (pointer: coarse) { html:not([data-surface="protocols"]) .workspace-field :is(input, select, textarea) { font-size: var(--text-xl); } }
+/* Add to Home Screen (InstallAppButton.jsx): the sheet locks the page behind it, so it has to fit the window
+   and carry its own scroll — below about 370 px of window height its heading and Close button were off the
+   top edge with no way back (WCAG 1.4.10 at 320 px of height, i.e. 400% zoom on a 1280x800 screen). The
+   scroll container takes a tab stop, so it can also be scrolled from the keyboard. */
+.install-sheet { max-height: calc(100dvh - var(--space-8)); overflow-y: auto; overscroll-behavior: contain; }
 /* Trial-criteria dialog: title and Close stay visible while it scrolls, except on short screens. */
 @media (min-height: 441px) { .trial-details__head { position: sticky; top: 0; } }
 .quick-search__field input::placeholder { color: var(--mute); }

@@ -2,6 +2,7 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import { reviewedGcs } from '../encounter-clinical-review.js';
 import { supplementaryResult, supplementaryReviewed, supplementarySourceKey, updateSupplementaryField, applySupplementaryScore, canApplySupplementaryScore, SUPPLEMENTARY_APPLY_IDS, MRS_DESCRIPTORS } from '../supplementary-calculators.js';
 import { matchesCalculatorSearch, reviewedCalculatorText, calculatorProgress, calculatorResultParts, resultCautions, calculatorEntryIssue, sharedAgePoints } from '../calculator-utilities.js';
+import { usePartialEntry } from './Field.jsx';
 
 export function useWideReadingPane() {
   const query = '(min-width: 1100px)';
@@ -46,14 +47,17 @@ function YesNo({ label, value, onChange }) {
 }
 
 function Field({ field, value, onChange }) {
-  // An entry the score cannot use is named in the label block, which keeps the input level with its row.
-  const id = useId(), issue = calculatorEntryIssue(field, value), described = issue || field.hint ? id : undefined;
-  const label = <span>{field.text || field.label}{described && <small id={id} className={issue ? 'field-error' : undefined}>{issue || field.hint}</small>}</span>;
+  // An entry the score cannot use is named in the label block, which keeps the input level with its row. A number
+  // the control could not read at all ("2e", "-") records nothing and fires no further change event, so the field
+  // is checked on leaving it and names itself in the Encounter's own words (usePartialEntry in Field.jsx).
+  const id = useId(), { setPartial, issue: unreadable } = usePartialEntry('number');
+  const issue = unreadable && !String(value ?? '').trim() ? unreadable : calculatorEntryIssue(field, value), described = issue || field.hint ? id : undefined;
+  const label = <span>{field.text || field.label}{described && <small id={id} role={unreadable && issue === unreadable ? 'alert' : undefined} className={issue ? 'field-error' : undefined}>{issue || field.hint}</small>}</span>;
   if (field.type === 'truth') return <div className="workspace-field calc-item">{label}<YesNo label={field.label} value={value} onChange={onChange} /></div>;
   return <label className="workspace-field calc-item" data-stacked={field.options?.some(([,text]) => text.length > INLINE_OPTION) || undefined}>{label}{field.options ?
     <select aria-label={field.label} aria-describedby={described} value={value ?? ''} onChange={event => onChange(event.target.value)}>
       <option value="">Select…</option>{field.options.map(([key,text]) => <option key={key} value={key}>{text}</option>)}
-    </select> : <input aria-label={field.label} type="number" inputMode="decimal" min={field.min} max={field.max} step={field.step || 'any'} value={value ?? ''} aria-invalid={issue ? true : undefined} aria-describedby={described} onChange={event => onChange(event.target.value)} />}</label>;
+    </select> : <input aria-label={field.label} type="number" inputMode="decimal" min={field.min} max={field.max} step={field.step || 'any'} value={value ?? ''} aria-invalid={issue ? true : undefined} aria-describedby={described} onBlur={event => setPartial(event.target.validity.badInput)} onChange={event => { setPartial(false); onChange(event.target.value); }} />}</label>;
 }
 
 // Where the Encounter has an address for the value itself, the link opens it there.

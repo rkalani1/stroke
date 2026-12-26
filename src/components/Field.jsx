@@ -17,12 +17,19 @@ export const Settled = ({ children }) => useSettled(children);
 // An entry typed only in part ("06:15" without AM or PM, "82kg") has no value and fires no change event, so the field is
 // checked on leaving it.
 const EXPECTED = { number: 'a number', date: 'month, day and year', time: 'hours, minutes and AM or PM', 'datetime-local': 'the full date, and the time with AM or PM' };
+// Shared with the worksheet fields (SupplementaryCalculators.jsx), so a number no control can read ("2e", "-")
+// names itself there in the same words, rather than being dropped in silence. `partial` drives the live region;
+// `issue` is the message, which an entry that did record a value never shows.
+export function usePartialEntry(type) {
+  const [partial, setPartial] = React.useState(false);
+  return { partial, setPartial, issue: partial ? `Not recorded: enter ${EXPECTED[type]}.` : undefined };
+}
 
 // error (number fields the Encounter range-checks, encounter-inputs.js): undefined when nothing is entered, false
 // for an entry the Encounter uses, else the message shown under the input. aria-invalid is set either way because
 // Chromium reports a native min/max as invalid, and some are narrower than the Encounter's own range (glucose min 1).
 export function Field({ label, value, onChange, options, type = 'text', error, ...props }) {
-  const hint = React.useId(), [partial, setPartial] = React.useState(false), typed = React.useRef({ text: '', before: '' });
+  const hint = React.useId(), { partial, setPartial, issue: unreadable } = usePartialEntry(type), typed = React.useRef({ text: '', before: '' });
   const dated = /date|time/.test(type), read = ({ value: now }) => {
     if (!dated) return {};
     const { text, before, unread, next } = typed.current, result = readTyped(type, text, before, next ? '' : now);
@@ -65,7 +72,7 @@ export function Field({ label, value, onChange, options, type = 'text', error, .
   // Times show to the minute even where "Now" stored seconds: beside a seconds part the browser takes the A of a typed
   // "0615AM" for seconds, so the time stays incomplete or keeps its PM.
   const shown = type.includes('time') ? String(displayed ?? '').replace(/(\d{2}:\d{2}):\d{2}(?:\.\d+)?$/, '$1') : displayed ?? '';
-  const issue = useSettled(partial && !value ? `Not recorded: enter ${EXPECTED[type]}.` : error);
+  const issue = useSettled(unreadable && !value ? unreadable : error);
   const control = <label className="workspace-field"><span>{label}</span>{options ? <select aria-label={label} value={value ?? ''} onChange={e => onChange(e.target.value)} {...props}>{options.map(([v, text]) => <option key={String(v)} value={v}>{text}</option>)}</select> : <input aria-label={label} aria-invalid={issue === undefined ? undefined : Boolean(issue)} value={shown} type={type} data-empty={!shown && ['date', 'time', 'datetime-local'].includes(type) || undefined} onChange={({ target }) => { if (target.value && !/\d/.test(typed.current.text)) typed.current.before = target.value; setPartial(false); onChange(target.value); }} onBlur={EXPECTED[type] && leave} {...(dated && { onFocus: ({ target }) => { typed.current = { text: '', before: target.value }; }, onPointerDown: restart, onKeyDown: press })} {...props} aria-describedby={[props['aria-describedby'], issue && hint].filter(Boolean).join(' ') || undefined} />}{issue && <small id={hint} role={partial ? 'alert' : undefined} className="field-error">{issue}</small>}</label>;
   return type === 'datetime-local' ? <div>{control}<TimestampOccurrence label={label} value={displayed} instant={value} onChange={instant => onChange(instant || displayed)} /></div> : control;
 }

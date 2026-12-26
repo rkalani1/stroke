@@ -97,7 +97,8 @@ function AddToHomeScreenSheet({ onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="install-sheet-title"
-        className="fixed inset-x-0 bottom-0 z-[71] rounded-t-xl border border-line bg-card p-5 shadow-pop sm:inset-x-4 sm:bottom-auto sm:top-1/2 sm:mx-auto sm:max-w-md sm:-translate-y-1/2 sm:rounded-xl"
+        tabIndex={0}
+        className="install-sheet fixed inset-x-0 bottom-0 z-[71] rounded-t-xl border border-line bg-card p-5 shadow-pop sm:inset-x-4 sm:bottom-auto sm:top-1/2 sm:mx-auto sm:max-w-md sm:-translate-y-1/2 sm:rounded-xl"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
