@@ -36,13 +36,13 @@
       },
       {
         "situation": "Moderate infarct",
-        "action": "Start within 48 h. Moderate: one cortical branch of the MCA, ACA or PCA, the deep MCA branch or the internal border zone",
-        "grade": "ELAN early arm"
+        "action": "Start within 48 h. Moderate: one cortical branch of the MCA or ACA, the deep MCA branch or the internal border zone; a posterior lesion over 1.5 cm counts as major",
+        "grade": "ELAN early arm (sizes as RAF-NOACs classes)"
       },
       {
         "situation": "Major infarct",
-        "action": "Start on day 6–7. Major: a whole MCA, ACA or PCA territory, two or more MCA branches, more than one artery territory (such as MCA plus ACA), or brainstem or cerebellum >1.5 cm",
-        "grade": "ELAN early arm"
+        "action": "Start on day 6–7. Major: a whole MCA, ACA or PCA territory, two or more MCA branches, more than one artery territory (such as MCA plus ACA), or more than 1.5 cm anywhere in the posterior circulation (brainstem, cerebellum or PCA territory)",
+        "grade": "ELAN early arm (sizes as RAF-NOACs classes)"
       },
       {
         "situation": "After IVT",

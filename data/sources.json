@@ -2,7 +2,7 @@
   "_meta": {
     "endpoint": "sources",
     "schemaVersion": "2.0.0",
-    "appVersion": "7.16.2",
+    "appVersion": "7.17.0",
     "checksum": "sha256:6f02bdeefe0fb7e5df1b212201c828ce",
     "count": 34,
     "source": "Canonical clinical claims, source identities and retained primary-source projections",

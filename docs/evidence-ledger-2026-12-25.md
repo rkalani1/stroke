@@ -8,7 +8,7 @@ This ledger lists the changes to evidence, trial, calculator and Encounter state
 - **Protocols:** no Protocols file was changed. Points for its owner are in [protocols-review-notes-2026-12.md](protocols-review-notes-2026-12.md).
 - Interface, accessibility and engineering changes are in the [changelog](../CHANGELOG.md), not here.
 
-Tables: [2.1 Acute](#21-acute) · [2.2 Hemorrhage and the ICH guideline](#22-hemorrhage-and-the-ahaasa-ich-guideline-of-december-17-2026) · [2.3 Vascular and prevention](#23-vascular-and-prevention) · [2.4 Clinic, hospital and recovery](#24-clinic-hospital-and-recovery) · [2.5 Study cards](#25-study-cards) · [2.6 Recommendations and superseded guidelines](#26-recommendations-and-superseded-guidelines) · [2.7 Trials](#27-trials) · [2.8 Calculators and Encounter](#28-calculators-and-encounter-statements) · [2.9 Changes without a finding id](#29-changes-without-a-finding-id)
+Tables: [2.1 Acute](#21-acute) · [2.2 Hemorrhage and the ICH guideline](#22-hemorrhage-and-the-ahaasa-ich-guideline-of-december-17-2026) · [2.3 Vascular and prevention](#23-vascular-and-prevention) · [2.4 Clinic, hospital and recovery](#24-clinic-hospital-and-recovery) · [2.5 Study cards](#25-study-cards) · [2.6 Recommendations and superseded guidelines](#26-recommendations-and-superseded-guidelines) · [2.7 Trials](#27-trials) · [2.8 Calculators and Encounter](#28-calculators-and-encounter-statements) · [2.9 Changes without a finding id](#29-changes-without-a-finding-id) · [2.10 Corrections from the second review of the Encounter](#210-corrections-from-the-second-review-of-the-encounter)
 
 ## 1. Scope, method and access
 

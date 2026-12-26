@@ -258,6 +258,14 @@ export function evaluateVideoTreatment({ note = {}, clock, aspects, pcAspects, m
   const systolic = numericInput(bpParts?.[1], { min: 40, max: 350 });
   const diastolic = numericInput(bpParts?.[2], { min: 20, max: 250 });
   const glucose = numericInput(note.glucose, { min: 1, max: 2000 });
+  // What the clinician has written but this screen cannot read: an entry the Encounter accepts but that falls
+  // outside the range parsed here (SBP above 350, DBP above 250), a pair whose systolic is not above its
+  // diastolic, or a glucose outside 1-2000 mg/dL. An empty entry is not unreadable: it is still to be filled in.
+  const written = value => typeof value === 'string' && value.trim() !== '';
+  const unreadable = [
+    written(note.presentingBP) && (systolic === null || diastolic === null || systolic <= diastolic) ? `BP ${note.presentingBP.trim()}` : '',
+    written(note.glucose) && glucose === null ? `glucose ${note.glucose.trim()}` : ''
+  ].filter(Boolean);
   const pcScore = numericInput(pcAspects, { min: 0, max: 10, integer: true });
   // A completed-review attestation cannot erase a separately documented concern.
   // Relative factors trigger specialist review, never a permanent exclusion label.
@@ -294,7 +302,11 @@ export function evaluateVideoTreatment({ note = {}, clock, aspects, pcAspects, m
   else if (note.ivtContraindicationsReviewed !== true) tnk = pending(`Complete the IVT contraindication review.${windowNote}`);
   // A population gap waits for the BP, glucose and anticoagulant prompts, as it does with an unknown LKW.
   else if (outsideStandardWindow && !populationGap) tnk = pending(hours > 24 ? beyond24h : 'Outside the standard IVT window. A complete imaging-selected, drug-specific pathway is required.');
-  else if (systolic === null || diastolic === null || systolic <= diastolic || glucose === null) tnk = pending('Document valid current BP and glucose in mg/dL; an attestation does not fill missing measurements.');
+  // A value the clinician has recorded that this screen cannot read (outside the range it parses, or a
+  // transposed pair such as 150/200) holds the dose and asks for a correction. Before this, an unreadable
+  // entry fell through to the waiting branch below, so the higher the BP, the less the app held.
+  else if (unreadable.length) tnk = review(`Correct the recorded ${unreadable.join(' and ')}: IV thrombolysis is held until ${unreadable.length > 1 ? 'they are' : 'it is'} readable.`);
+  else if (systolic === null || diastolic === null || glucose === null) tnk = pending('Document valid current BP and glucose in mg/dL; an attestation does not fill missing measurements.');
   else if (systolic >= 185 || diastolic >= 110 || glucose < 50 || glucose > 400) tnk = review(`Correct ${encounter ? [(systolic >= 185 || diastolic >= 110) && `BP ${systolic}/${diastolic} (must be below 185/110 before IVT)`, (glucose < 50 || glucose > 400) && `glucose ${glucose} mg/dL (50–400 for IVT)`].filter(Boolean).join(' and ') : 'the recorded BP or severe glucose derangement'} and reassess persistent deficits before an IVT decision; no eligibility is inferred from this screen.${onsetNote}`);
   else if (exposure.status !== 'none') tnk = { ...pending(exposure.reason + '. Resolve the anticoagulant assessment before an IVT decision.'), caution: exposure.status === 'review' };
   else if (populationGap) tnk = populationGap;

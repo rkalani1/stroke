@@ -31,6 +31,14 @@ const ALIASES = [
   [/(\d) to (?=\d)/g, '$1 '],
   [/(\d) ?(?:hours?|hrs?|h)\b/g, '$1 h'],
   [/(\d)(k?g|lbs?|[cm]m|m[gl])\b/g, '$1 $2'],
+  // One word form for queries and records alike, so a plural or a verb form still finds the same records.
+  // Only these clinical words: the normalized text is read elsewhere, so "nondisabling" keeps its form.
+  [/\bstatins\b/g, 'statin'],
+  [/\bthrombectomies\b/g, 'thrombectomy'],
+  [/\bscreen(?:ing|ings|ed|s)\b/g, 'screen'],
+  [/\bbleed(?:ing|s)\b/g, 'bleed'],
+  [/\bseizures\b/g, 'seizure'],
+  [/\baneurysms\b/g, 'aneurysm'],
   // "ASA" is aspirin, except in "AHA/ASA".
   [/\b(aha )?asa\b/g, (match, aha) => aha ? match : 'aspirin'],
   [/\bdual antiplatelets?(?: therapy)?\b/g, 'dual antiplatelet therapy dapt'],

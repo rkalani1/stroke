@@ -1,6 +1,6 @@
 # Remaining work
 
-Open items only, checked against the code on December 25, 2026. Finished work is in the [changelog](CHANGELOG.md). Remove a line when it is done.
+Open items only, checked against the code on December 26, 2026. Finished work is in the [changelog](CHANGELOG.md). Remove a line when it is done.
 
 ## Owner decisions
 
@@ -32,11 +32,21 @@ Open items only, checked against the code on December 25, 2026. Finished work is
 - **No recorded clinical review date:** NIHSS, GCS, creatinine clearance, ICH score, ICH volume and the mRS descriptors.
 - **Trials messages:** seven exclusion messages use hyphen ranges, such as "not 14-180 days" (`error` in `src/evidence/screenerTrials.json`).
 
+## From the review of December 26, 2026
+
+Checked and left as they are:
+
+- **Calculators unmounts on leave while Protocols, Trials and Evidence stay mounted** behind `hidden`. The asymmetry is real; the cost measured was about 13 ms of rendering when Calculators is reopened, and the mounted surfaces are what hold memory. No change made.
+- **The unanswered Yes/No control in a worksheet** is drawn as a pale wash (`--paper-2` on `--card`, measured 1.11:1). Whether WCAG 1.4.11 applies to it is contested, and the project records an exemption for a control whose state is also named in text. Left for an owner decision.
+- **The citation registry's `verificationNotes`** are empty on 34 of 43 records that assert a verified status (`src/evidence/citations.js`, locked with the Protocols tab).
+- **Two findings were refuted** rather than fixed: the published calculator routes (`#/encounter/defuse3`, `#/encounter/tnk-dose`) all resolve, and they are gated on a diagnosis by design; and the creatinine-clearance display rounds across a threshold on purpose, with the unrounded value and a "below 30 before rounding" note beside it.
+
+Smaller items the review raised that are still open: the safety attestation clears silently when the NIHSS changes; a recorded thrombolytic is invisible on the case bar until an agent is selected; the STOP-BANG copy omits its BMI line; the Canadian TIA score reads as a 0–23 scale; mTICI 2a and 2b leave exactly 50% unclassified; the ABC/2 slice-thickness caution fires on a correct thin-slice study; the global search loads the trial registry for 24 subtitles; the segmented control has no hover response; the disabled checkbox in the dark theme falls back to the browser's own.
+
 ## Engineering
 
 - **Size budgets:** 7.16.0 raised the ceilings (initial JavaScript 137 to 148 KB gzip, all JavaScript 282 to 306 KB) and keeps 1–2% headroom. Before the next raise, two parts could load later, neither for free: the note builder (6.7 KB less at first load, 2 KB more offline, and Copy waits for a second file) and the Encounter worksheets (up to 6.8 KB, but the identifier check before Copy reads them).
 - **Latency limits (engineering-19):** the browser smoke test allows 40–46 s per run and 15–22 s per section; measured times were under 8 s and 4 s. The `live/*` limits are never read, and the advisory step in `live-smoke.yml` repeats the step before it. Proposed: 20 s and 8 s, and delete the February 2026 latency files.
-- **Outside links:** the new citation and source-link checks have run only against simulated servers, never against the real sites. After the release, start Live Smoke Audit and Currency watch (check: citations) once by hand.
 - **"Now" right after typing:** the line under the field grows when a typed time settles, which moves the Now button. A click that starts before the settle can be lost (measured in Chromium with a stopped clock; with a running clock the click landed every time). Reserving the line's height would remove it.
 - **Real devices:** the recorded checks of install, launch and offline use ran in headless Chromium, not on a phone.
 - **iOS launch images (PWA-05):** 12 sizes exist; several current devices have none.

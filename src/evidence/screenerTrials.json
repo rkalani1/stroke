@@ -305,7 +305,8 @@
       "Caused by intracranial occlusion of the ICA, M1, or dominant M2",
       "mRS 3-4 for at least 3 months prior to stroke onset",
       "Presenting CT ASPECTS ≥ 3 or MRI ASPECTS ≥ 4",
-      "Presenting NIHSS ≥ 6"
+      "Presenting NIHSS ≥ 6",
+      "Informed consent from the patient if competent, or from a legally authorized representative"
     ],
     "exactExclusionCriteria": [
       "Terminal illness at time of stroke",
@@ -1531,9 +1532,9 @@
         {
           "field": "onsetDays",
           "operator": ">=",
-          "value": 184,
+          "value": 180,
           "error": "Requires at least 6 months after ischemic cortical stroke",
-          "matchedLabel": "At least 6 calendar months (≥ 184 days) since the index ischemic stroke",
+          "matchedLabel": "At least 6 months (≥ 180 days) since the index ischemic stroke",
           "pendingLabel": "Confirm at least 6 calendar months since the index ischemic cortical stroke"
         },
         {

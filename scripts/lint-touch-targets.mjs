@@ -39,6 +39,9 @@ if (urlFlag !== -1 && (!args[urlFlag + 1] || args[urlFlag + 1].startsWith('-')))
   exit(1);
 }
 const URL = process.env.LINT_URL || (urlFlag === -1 ? args[0] : args[urlFlag + 1]) || 'http://localhost:8080';
+// With no URL given and nothing serving, the check serves the repository itself, so it runs
+// anywhere `npm test` does instead of needing a server started beside it.
+const asked = Boolean(process.env.LINT_URL || args.length);
 const ROUTES = [
   '/#/encounter', '/#/protocols/ischemic', '/#/protocols/ich', '/#/tools', '/#/trials', '/#/trials/tables', '/#/trials/database', '/#/evidence'
 ];
@@ -68,8 +71,24 @@ const MIN = 44;
 
 const offenders = [];
 
-const browser = await chromium.launch(process.env.STROKE_CHROMIUM_PATH
-  ? { executablePath: process.env.STROKE_CHROMIUM_PATH } : {});
+// Start a server when the default URL is not answered and none was asked for.
+let ownServer = null, target = URL;
+if (!asked) {
+  const probe = await fetch(URL).then(() => true, () => false);
+  if (!probe) {
+    const { servePublished } = await import('./qa-smoke.mjs');
+    ownServer = await servePublished(() => process.cwd(), 4188);
+    target = (ownServer.url || 'http://127.0.0.1:4188/').replace(/\/$/, '');   // routes start with a slash
+  }
+}
+// The same fallbacks the other browser checks use: an explicit path, the installed channel, then the
+// default. Without them this check cannot start here, which is why it never ran in CI.
+const launchOptions = [...(process.env.STROKE_CHROMIUM_PATH ? [{ executablePath: process.env.STROKE_CHROMIUM_PATH }] : []), { channel: 'chromium' }, {}];
+let browser, launchError;
+for (const option of launchOptions) {
+  try { browser = await chromium.launch(option); break; } catch (error) { launchError = error; }
+}
+if (!browser) throw launchError;
 const ctx = await browser.newContext();
 const page = await ctx.newPage();
 
@@ -79,10 +98,10 @@ for (const { route, state = '', prepare } of PAGES) {
     try {
       // A hash change alone would keep the entries and the open dialog of the page before.
       await page.goto('about:blank');
-      await page.goto(URL + route, { waitUntil: 'networkidle' });
+      await page.goto(target + route, { waitUntil: 'networkidle' });
     } catch (err) {
       if (String(err).includes('ERR_CONNECTION_REFUSED')) {
-        console.error(`✕ lint:touch-targets — cannot reach ${URL}. Start a server first (e.g. python3 -m http.server 8080) or pass --url / LINT_URL.`);
+        console.error(`✕ lint:touch-targets — cannot reach ${target}. Start a server first (e.g. python3 -m http.server 8080) or pass --url / LINT_URL.`);
         exit(1);
       }
       throw err;
