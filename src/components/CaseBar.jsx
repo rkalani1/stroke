@@ -15,11 +15,31 @@ const SHORT_DX = { ischemic: 'Ischemic', ich: 'ICH', sah: 'SAH', tia: 'TIA', cvt
 export const ANTICOAGULANT_LABELS = { apixaban: 'Apixaban', rivaroxaban: 'Rivaroxaban', dabigatran: 'Dabigatran', edoxaban: 'Edoxaban', warfarin: 'Warfarin', heparin: 'Heparin', lmwh: 'LMWH', other: 'Anticoagulant' };
 const pad = value => String(value).padStart(2, '0');
 const clockTime = at => new Date(at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-// A time on another day carries its date: "Dec 25, 5:00 AM".
-const dayClock = (at, nowMs) => `${new Date(at).toDateString() === new Date(nowMs).toDateString() ? '' : `${new Date(at).toLocaleDateString([], { month: 'short', day: 'numeric' })}, `}${clockTime(at)}`;
+// A time on another day carries its date: "Dec 25, 5:00 AM". The one convention for a recorded instant shown as a clock
+// time anywhere in the shell (src/app.jsx uses it for the restored-encounter banner, whose 12 h window spans midnight).
+export const dayClock = (at, nowMs) => `${new Date(at).toDateString() === new Date(nowMs).toDateString() ? '' : `${new Date(at).toLocaleDateString([], { month: 'short', day: 'numeric' })}, `}${clockTime(at)}`;
 // Phone pill: checks are at most an hour apart, so h:mm without AM/PM is unambiguous there.
 const shortClock = at => { const d = new Date(at); return `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}`; };
 export const hoursMinutes = ms => { const minutes = Math.max(0, Math.floor(ms / 60000)); return `${Math.floor(minutes / 60)}:${pad(minutes % 60)}`; };
+const entered = value => value !== null && value !== undefined && String(value).trim() !== '';
+const listed = items => items.length > 2 ? `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}` : items.join(' and ');
+
+// Why a recorded IV thrombolytic administration cannot be read as given, in the order the bar names it: the agent first
+// (no dose and no 24 h schedule without it), then the time, then the checkbox. The reasons the note gives for the same
+// record (ivtMissing in workspace-state.js), and for the time the sentence the Encounter gives for the same field
+// ("future, invalid or an unresolved repeated hour"). `detail` is the short phrase the bar cell shows, `without` and
+// `fix` the long ones its title reads. Nothing recorded at all, and a complete record, are not gaps: both are empty.
+function administrationGaps(state, nowMs) {
+  const a = state.actions || {}, time = a.administrationTime, typed = entered(time);
+  if (!a.administered && !typed) return [];
+  if (a.administered && state.drug && validTimestamp(time, nowMs)) return [];
+  return [
+    !state.drug && { detail: 'agent not selected', without: 'without the agent', fix: 'select the agent given' },
+    !typed && { detail: 'time not entered', without: 'without an administration time', fix: 'enter the administration date and time' },
+    typed && !validTimestamp(time, nowMs) && { detail: 'check the time entered', without: 'with an administration time that is in the future, invalid or an unresolved repeated hour', fix: 'correct the administration date and time' },
+    !a.administered && { detail: 'administration not ticked', without: 'without the administration checkbox ticked', fix: 'tick "IV thrombolytic administration explicitly recorded" if the drug was given' }
+  ].filter(Boolean);
+}
 
 // Read-only projection of the current Encounter for the sticky case bar.
 // It never decides eligibility: window references are elapsed-time arithmetic.
@@ -35,12 +55,16 @@ export function caseSummary(state, nowMs) {
   const administered = state.actions?.administered && state.drug && validTimestamp(state.actions.administrationTime, nowMs);
   const schedule = administered ? computeNeurocheckSchedule(state.actions.administrationTime) : null;
   const unconfirmed = state.actions?.agentConfirmed !== state.drug;
-  // An administration entered without the agent is not a usable record: the dose and the 24 h schedule still wait for the
-  // agent, and a pre-treatment hold is still shown first, but the bar names the entry instead of reading as nothing given,
-  // in the note's words ("not documented as given (agent not selected)", workspace-state.js).
-  const administrationIncomplete = !administered && !state.drug
-    && Boolean(state.actions?.administered || validTimestamp(state.actions?.administrationTime, nowMs));
-  const incompleteEntry = 'IV thrombolytic administration recorded without the agent; select the agent given in Encounter. No dose and no 24 h check schedule are shown until it is recorded.';
+  // An administration entered without the agent, without a usable time, or without the checkbox is not a record the app
+  // can read as given: the dose arithmetic, the estimated-weight range and the 24 h schedule still wait for it, and a
+  // pre-treatment hold is still shown first, but the bar names the entry instead of reading as nothing given. It is the
+  // note's own test and the note's own reasons (ivtMissing / ivtNotGiven in workspace-state.js), so a record the note
+  // reports as "not documented as given" is never shown here as a dose still to give.
+  const gaps = administrationGaps(state, nowMs);
+  const administrationIncomplete = !administered && gaps.length > 0;
+  const incompleteEntry = administrationIncomplete
+    ? `IV thrombolytic administration recorded ${listed(gaps.map(gap => gap.without))}. In Encounter, ${gaps.map(gap => gap.fix).join('; ')}. No dose and no 24 h check schedule are shown until the record is complete.`
+    : '';
   // A recorded dose above the agent maximum, or more than 10% off the dose for the recorded weight, is flagged here and in
   // Encounter, as in the note.
   const { aboveMax: overMax, differsFrom } = reviewAdministeredDose(administered ? { drug: state.drug, weight: n.weight, dose: state.actions.administeredDose } : {});
@@ -134,8 +158,9 @@ export function caseSummary(state, nowMs) {
     : dido ? { label: 'Door-in–out', short: 'DIDO', value: `${dido.minutes} min` }
     : arrival && nowMs >= arrival.getTime() ? { label: 'Door', value: formatElapsed(Math.floor((nowMs - arrival.getTime()) / 60000)), detail: 'since arrival', title: 'Minutes since the recorded ED arrival' } : null;
   // Estimated weight: show the dose for ±10 kg so a band change is visible before mixing. Once a dose is recorded as
-  // given, only that dose shows: a range would read as doubt about what was given.
-  const weightRange = dose && !administered && state.details?.weightEstimated === 'yes' && weight !== null ? [Math.max(30, weight - 10), weight + 10].map(value => state.drug === 'Alteplase' ? calculateAlteplaseDoseReviewed(value)?.totalDose : calculateTNKDoseReviewed(value, state.doseAuthority)?.calculatedDose) : null;
+  // given, only that dose shows: a range would read as doubt about what was given. An administration recorded but not
+  // readable as given is the same case — a range to mix must not stand beside it.
+  const weightRange = dose && !administered && !administrationIncomplete && state.details?.weightEstimated === 'yes' && weight !== null ? [Math.max(30, weight - 10), weight + 10].map(value => state.drug === 'Alteplase' ? calculateAlteplaseDoseReviewed(value)?.totalDose : calculateTNKDoseReviewed(value, state.doseAuthority)?.calculatedDose) : null;
   // Whether anything at all is entered: nothing else is shown without it.
   const hasData = Boolean(n.diagnosisCategory || age !== null || timing.timestamp || n.lkwUnknown || exam.complete || exam.count || sbp !== null || glucose !== null || weight !== null);
   // Every entry a value here is measured from: the LKW or discovery clock, the last anticoagulant dose and the sleep
@@ -178,7 +203,7 @@ export function caseSummary(state, nowMs) {
     doseAboveMax: overMax, doseOff,
     dose: administered ? { label: unconfirmed ? 'IVT given' : state.drug === 'Alteplase' ? 'Alteplase given' : 'TNK given', value: dayClock(state.actions.administrationTime, nowMs), detail: state.actions.administeredDose ? `${state.actions.administeredDose} mg` : '', title: `Recorded administration time${unconfirmed ? '; confirm the agent given in Encounter' : ''}${overMax ? `; administered dose above the ${overMax} mg maximum` : doseOff && `; ${doseOff}`}`, flag: unconfirmed || overMax || doseOff ? 'caution' : undefined }
       : hold ? { label: 'IVT dose', value: hold.value, detail: hold.detail, title: `${hold.title}${administrationIncomplete ? ` ${incompleteEntry}` : ''}`, flag: hold.flag }
-      : administrationIncomplete ? { label: 'IVT given', value: 'Check entry', detail: 'agent not selected', title: incompleteEntry, flag: 'caution' } : dose ? state.drug === 'Alteplase' ? { label: 'Alteplase', value: `${dose.totalDose} mg`, detail: `${dose.bolus} mg bolus` } : { label: 'TNK', value: `${dose.calculatedDose} mg`, detail: dose.volume } : null,
+      : administrationIncomplete ? { label: 'IVT given', value: 'Check entry', detail: gaps[0].detail, title: incompleteEntry, flag: 'caution' } : dose ? state.drug === 'Alteplase' ? { label: 'Alteplase', value: `${dose.totalDose} mg`, detail: `${dose.bolus} mg bolus` } : { label: 'TNK', value: `${dose.calculatedDose} mg`, detail: dose.volume } : null,
     anticoagulant: n.lastDOACType && n.lastDOACType !== 'none' ? ANTICOAGULANT_LABELS[n.lastDOACType] || 'Anticoagulant' : '',
     aceInhibitor: ACE_INHIBITOR.test(n.medications || ''),
     hasData,
@@ -336,7 +361,8 @@ export default function CaseBar({ state, documentLabel, blocked, onCopy, copySta
   const field = target => onFocusEncounter && { href: '#/encounter', onClick: event => { event.preventDefault(); onFocusEncounter(target); }, action: 'Open in Encounter' };
   const held = c.dose?.value === 'Held';
   const doseField = c.administered ? 'handoff-title'
-    : c.administrationIncomplete ? 'calc-tnk'
+    // An incomplete record opens the agent select when that is what is missing, else the administration record itself.
+    : c.administrationIncomplete ? (state.drug ? 'handoff-title' : 'calc-tnk')
     : state.decisions?.ivt === 'Not recommended' ? 'input-ivt-decision'
     : held ? encounterHoldCue(state, at)?.target || timeField
     : c.dose?.value === 'Check weight' || !c.dose && ['TNK', 'Alteplase'].includes(state.drug) ? 'input-weight'
