@@ -16,7 +16,7 @@ No file of the Protocols tab was changed. Its source lock, its example-content s
 
 ## Decisions for you
 
-1. **The case bar holds the dose only once the other IVT entries are complete.** Until then a dose stands beside a BP of 185/110 or more, a glucose outside 50–400 mg/dL or a deficit recorded as non-disabling. BP and glucose are flagged in their own cells; a non-disabling deficit is not. The safety reviewer recommends holding the dose at once. It changes released behaviour, so it was not done.
+1. **Decided on December 26, 2026: leave as released.** The case bar holds the dose only once the other IVT entries are complete. Until then a dose stands beside a BP of 185/110 or more, a glucose outside 50–400 mg/dL or a deficit recorded as non-disabling. BP and glucose are flagged in their own cells; a non-disabling deficit is not. The safety reviewer had recommended holding the dose at once; the owner chose to keep the released behaviour, so no change was made and the question is closed.
 2. **After the reperfusion window** (no treatment open any more) only 220/120 or above is flagged. This follows AHA/ASA 2026 and is the one place where the bar warns less than 7.15.3 did.
 3. **A head CT timed before the LKW** shows a caution but does not hold the IVT screen.
 4. **"DOAC", "NOAC", "LMWH" and "blood thinner"** typed in the medication list hold nothing, because a "no DOAC" would then hold the dose as well.
