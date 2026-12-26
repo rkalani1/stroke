@@ -1,7 +1,7 @@
 {
   "appId": "app.stroke.demo",
   "appName": "Stroke",
-  "webDir": "dist",
+  "webDir": "output/site",
   "server": {
     "androidScheme": "https"
   },

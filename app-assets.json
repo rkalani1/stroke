@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "appVersion": "7.18.3",
+  "appVersion": "7.18.4",
   "buildTarget": "public",
   "entry": "app.js",
   "initial": [
@@ -22,8 +22,8 @@
     {
       "path": "app.js",
       "bytes": 126281,
-      "gzipBytes": 40637,
-      "sha256": "d9e6074d9d27780be63c04531fa736a23c0c16ff5aeca974aed83b147ed1e5b0"
+      "gzipBytes": 40636,
+      "sha256": "f6c2832084dc34ffbd91e97f53a34ddff7cdd0a578ee1b4bf8b4d5e073471ea1"
     },
     {
       "path": "chunks/chunk-32ZEAVOF.js",

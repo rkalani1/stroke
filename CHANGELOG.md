@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## v7.18.4 — 2026-12-26 — The iOS wrapper builds from what the build makes
+
+- **`npx cap sync ios` works again, and pins what is installed.** `capacitor.config.json` pointed its web
+  directory at `dist`, which this repository does not build; the command stopped with "Could not find the
+  web assets directory". It now points at `output/site`, the directory `npm run build` stages, and the
+  sync it enables rewrote `Package.swift` from Capacitor 8.3.1 to the 8.6.2 that `package-lock.json` holds.
+- **REMAINING-WORK.md** separates decisions already made from decisions still open, so the open list is
+  what it says it is.
+
 ## v7.18.3 — 2026-12-26 — Launch images for five more devices
 
 - **An installed app opens on its own launch screen on five devices that had none:** iPhone XR and 11,

@@ -9,13 +9,18 @@ Open items only, checked against the code on December 26, 2026. Finished work is
 - **Protocols and the new Encounter checks:** some checks added in 7.16.0 show only in the case bar, the Encounter and its notes: the dose hold by time since LKW, the BP cues for low values and beyond 24 h, glucose below 60 mg/dL, more anticoagulant names and the check of the recorded dose.
 - **Calculated dose in the copied note (task-flow-13):** before treatment the note says "Recommended" without agent or dose, so that a calculated dose cannot read as given. The owner can decide otherwise.
 - **Two Encounter rules (encounter-07, -08):** a head CT timed before the LKW shows a caution but does not hold the IVT screen. The words "DOAC", "NOAC", "LMWH" and "blood thinner" in the medication list hold nothing, because "no DOAC" would then hold the dose.
-- **Dose beside a value that needs correction — settled on December 26, 2026, leave as released:** the case bar holds the IVT dose for a BP of 185/110 or more, a glucose outside 50–400 mg/dL or a non-disabling deficit only once the other IVT entries are complete, as in earlier releases. Until then the dose stands beside the value; BP and glucose are flagged there, a non-disabling deficit is not. The safety reviewer had recommended holding it at once; the owner kept the released behaviour. Do not change this without asking the owner again.
-- **BP after the reperfusion window:** when no reperfusion treatment is open any more, only 220/120 or above is flagged, as in AHA/ASA 2026; earlier releases also flagged 185/110.
 - **Protocols copy buttons (ENG-10):** a blocked clipboard fails without a message for the extended-window script and the safety pause (`src/pocket-cards.jsx`, locked).
 - **Content-Security-Policy (PWA-04):** none is set, because a page-wide policy would also govern Protocols.
 - **Shared origin (PWA-03):** other pages on `rkalani1.github.io` can write to this site's caches; only a separate domain would prevent that.
 - **mRS wording (copy-05, copy-07):** Encounter, notes, Trials and Calculators use five names and three sets of descriptors. One agreed wording is needed first, because it changes note output.
 - **Old GitHub items:** issues #28, #30, #32, #109, #114, #215, #263, #271, #282 and #285 and pull requests #26, #113, #137, #141, #191, #194, #196, #214, #270 and #284 are already covered or were written for the app before the 7.0.0 redesign. The owner can close them.
+
+## Decisions already made
+
+Kept here so a later pass does not reopen them.
+
+- **Dose beside a value that needs correction — settled on December 26, 2026, leave as released:** the case bar holds the IVT dose for a BP of 185/110 or more, a glucose outside 50–400 mg/dL or a non-disabling deficit only once the other IVT entries are complete, as in earlier releases. Until then the dose stands beside the value; BP and glucose are flagged there, a non-disabling deficit is not. The safety reviewer had recommended holding it at once; the owner kept the released behaviour. Do not change this without asking the owner again.
+- **BP after the reperfusion window:** when no reperfusion treatment is open any more, only 220/120 or above is flagged, as in AHA/ASA 2026; earlier releases also flagged 185/110.
 
 ## Evidence
 
@@ -55,7 +60,6 @@ says "not enrolling locally".
 - **Size budgets:** 7.16.0 raised the ceilings (initial JavaScript 137 to 148 KB gzip, all JavaScript 282 to 306 KB) and keeps 1–2% headroom. Before the next raise, two parts could load later, neither for free: the note builder (6.7 KB less at first load, 2 KB more offline, and Copy waits for a second file) and the Encounter worksheets (up to 6.8 KB, but the identifier check before Copy reads them).
 - **Latency limits (engineering-19):** the browser smoke test allows 40–46 s per run and 15–22 s per section; measured times are under 8 s and 4 s. Left loose on purpose: on December 26, 2026 a cold browser cache added twelve minutes to a build-runner job, and a tight limit would have turned that into a failed release rather than a slow one.
 - **Real devices:** the recorded checks of install, launch and offline use ran in headless Chromium, not on a phone.
-- **iOS package:** `Package.swift` pins Capacitor 8.3.1, but `package-lock.json` has 8.6.2. Run `npx cap sync ios` before an iOS build.
 - **Data checksum:** `_meta.checksum` is labeled `sha256:` but holds half of the digest. Left as it is: the value is published to anything reading the data files, so lengthening it is a format change for an owner to make, not a repair.
 - **npm advisories:** all are in development tooling and the local MCP server. After the December 2026 lock-file update the rest need major upgrades: vitest 5 (with vite), esbuild 0.28, zod 4 (`mcp/`) and `tar`, which waits for a newer `@capacitor/cli`.
 - **Unused code (ENG-7, ENG-8):** four scripts (`codemod-v7.mjs`, `crop-assets.mjs`, `lighthouse-pwa.sh`, `review-responsive.mjs`) and the export `TELESTROKE_MAP_LINK` in the locked `src/ProtectedProtocols.jsx` are used nowhere.
