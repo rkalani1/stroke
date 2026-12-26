@@ -442,9 +442,10 @@ describe('a tap on the open tab returns to the top (17)', { timeout: 60000 }, ()
       await poll(() => page.evaluate(() => scrollY), surface).toBe(0);
       expect(await page.evaluate(() => { const link = document.activeElement, box = link.getBoundingClientRect(); return link.getAttribute('aria-current') === 'page' && box.top >= 0 && box.bottom <= innerHeight; }), surface).toBe(true);
     }
-    // Another tab still opens where it was left.
+    // Another tab still opens where it was left. A loaded machine can take seconds to render
+    // the surface again, and the position is restored only once it is there, so wait longer here.
     const left = await down(); await press(tab('encounter')); await press(tab('tools'));
-    await poll(() => page.evaluate(() => scrollY)).toBe(left);
+    await expect.poll(() => page.evaluate(() => scrollY), { timeout: 25000, interval: 50 }).toBe(left);
   });
   it('the brand and the case bar\'s diagnosis do the same, also from a tool link and with a field focused', async () => {
     // Safari does not focus a link that is clicked: the field scrolled away must not keep the focus there either.

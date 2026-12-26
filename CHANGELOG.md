@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## v7.16.2 — 2026-12-26 — Wait for the surface before restoring the place
+
+- **Where a page was left, on a loaded machine:** the retry that restores a surface's scroll position was bounded by a number of frames, so it could give up while the surface was still rendering and leave the page at the top. It is now bounded by time (ten seconds) and scrolls as soon as the page is tall enough. The build runner showed this twice as a failing test; it did not reproduce on this machine, with the old or the new code, under processor slowdowns of 10 to 80 times or with eight copies of the test running at once.
+- The test that caught it now waits longer for the surface, because the position is restored only once the surface is there.
+
 ## v7.16.1 — 2026-12-25 — Keep the place on a slow device
 
 - **Where a page was left:** reopening Calculators or Evidence on a slow device returned to the top instead of the place you left; the app now waits for the page to arrive before it restores the position (up to five seconds). Measured with the processor slowed 10 and 20 times.
