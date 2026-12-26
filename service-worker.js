@@ -98,7 +98,7 @@ const PRECACHE_SHA256 = {
   "./manifest.json": "de988e2e32ae65173d8ec0bf647c17ec3d74a01decdb69c50330bdbc56aa2268",
   "./icon-192.png": "9cd667cf2a5e3c84b0e656417a59b4aac9f0453fea57c8a893e72de2b536553a",
   "./icon-512.png": "4fb24ddf6e0f1fc890c58da553079281d381d725100cfe997f5b5526f5b3c9b6",
-  "./app.js": "fd9bb5e837972da7f40bf637a85e4f08750d722fa31e22deb58c658d8acec78a",
+  "./app.js": "284e1dc8875a16982d3f956e6f704dc5d5850f4d03d1bdeaf9d84d803acde2e7",
   "./tailwind.css": "db86c265b08a30eb9bdcbaf3c29fbe6a83373fa3a7f4ff581816039b17cb05a6",
   "./offline.html": "c6a3ece39d8c64a90a201888f255628a974b917c727eced3eefb6c3aa16a8921",
   "./data/clinical-reference.json": "7e37593299c608d04e2d9d8bacaaf9689e045dd69e3fd9bbf79930afa7638b02",

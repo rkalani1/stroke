@@ -2,6 +2,12 @@
 
 ## v7.18.1 — 2026-12-26 — The fields stay where they are
 
+- **A surface opens where it was left, again.** A request to focus something in the Encounter that the route
+  outran — the hash moved on before the panel showed — stayed set, and from then on every surface opened at
+  the top instead of where it was left. The request is dropped when the route goes elsewhere. The restore
+  also follows the workspace as it grows, for up to thirty seconds, so a surface that takes a long time to
+  render on a loaded machine still lands where it was left.
+
 - **Typing a time no longer moves the fields below it.** The button above the Encounter names the next entry to
   make, and that name grows a line as entries are filled in; every field below it then moved down 13 px, so a tap
   aimed at Now could land above the button. The button reserves the taller line, and the measured movement is zero.

@@ -202,7 +202,11 @@ function App() {
     const changed = () => {
       const next = parseWorkspaceRoute(location.hash), memory = scrollMemory.current, sub = next.sub || '';
       if (utilitiesRef.current?.open) utilitiesRef.current.open = false;
-      if (next.surface !== memory.surface) {
+      // A focus target is for the Encounter alone (goToEncounter). One that was never used — the route
+    // moved on before the panel showed — must not travel: left set, it suppressed the restored position
+    // of every surface opened afterwards, which read as a page that would not go back to its place.
+    if (next.surface !== 'encounter') memory.focus = null;
+    if (next.surface !== memory.surface) {
         const left = memory.left?.surface === memory.surface && memory.left.sub === memory.sub ? memory.left.y : window.scrollY;
         memory.positions[memory.surface] = { sub: memory.sub, y: left };
         const saved = memory.positions[next.surface];
@@ -223,23 +227,30 @@ function App() {
     if (memory.pending?.surface !== route.surface) return;
     const { y } = memory.pending;
     memory.pending = null;
-    // A lazily mounted surface grows after the first paint, so the saved offset rarely fits at once.
-    // Each frame, go as near it as the page reaches: a surface that comes back shorter opens beside what
-    // was being read instead of at the top, and one still arriving is followed as it grows. Only three
-    // things end this: the offset is reached, the user scrolls or types, the route changes, or ten
-    // seconds pass. A quiet height is not one of them — on a loaded machine a surface can sit at its
-    // empty height for many frames before its content arrives.
+    // A lazily mounted surface grows after the first paint, so the saved offset rarely fits at once. Each
+    // attempt goes as near it as the page reaches, so a surface that comes back shorter opens beside what was
+    // being read. Frames carry the first ten seconds; after that the workspace's own growth is the signal, for
+    // up to thirty, because a loaded machine can take that long to render a surface and a frame budget alone
+    // leaves the page at the top. Reaching the offset, the user scrolling or typing, and the route changing all
+    // end it, so nothing pulls a settled page away.
     const started = performance.now();
-    let frame = 0;
-    const stop = () => cancelAnimationFrame(frame);
+    let frame = 0, observer = null;
+    const stop = () => { cancelAnimationFrame(frame); observer?.disconnect(); observer = null; };
     const attempt = () => {
       const page = document.documentElement.scrollHeight;
       window.scrollTo(0, Math.min(y, Math.max(0, page - window.innerHeight)));
-      if (Math.abs(window.scrollY - y) > 2 && performance.now() - started < 10000) frame = requestAnimationFrame(attempt);
+      if (Math.abs(window.scrollY - y) <= 2) stop();
     };
+    const tick = () => { attempt(); if (observer !== null || performance.now() - started < 10000) frame = requestAnimationFrame(tick); };
     const events = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
     events.forEach(type => window.addEventListener(type, stop, { passive: true }));
+    const workspace = document.getElementById('workspace-main');
+    if (workspace && typeof ResizeObserver === 'function') {
+      observer = new ResizeObserver(() => { if (performance.now() - started < 30000) attempt(); else stop(); });
+      observer.observe(workspace);
+    }
     attempt();
+    if (Math.abs(window.scrollY - y) > 2) frame = requestAnimationFrame(tick);
     return () => { stop(); events.forEach(type => window.removeEventListener(type, stop)); };
   }, [route]);
   useEffect(() => {

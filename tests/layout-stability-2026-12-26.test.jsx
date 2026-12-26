@@ -35,7 +35,7 @@ async function open() {
     const relative = new URL(route.request().url()).pathname.slice(1);
     if (relative === '') return route.fulfill({ contentType: 'text/html', body: '<!doctype html><html><head><link rel="stylesheet" href="tailwind.css"></head><body><div id="root"></div><script type="module" src="app.js"></script></body></html>' });
     if (relative === 'tailwind.css') return route.fulfill({ contentType: 'text/css', body: css });
-    if (relative === 'data/clinical-reference.json') return route.fulfill({ contentType: 'application/json', body: read(relative) });
+    if (relative.startsWith('data/') && relative.endsWith('.json')) return route.fulfill({ contentType: 'application/json', body: read(relative) });
     return files.has(relative) ? route.fulfill({ contentType: 'text/javascript', body: files.get(relative) }) : route.fulfill({ status: 404, body: '' });
   });
   page = await context.newPage();
