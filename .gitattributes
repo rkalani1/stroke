@@ -1,0 +1,14 @@
+# The committed bundle is compared byte for byte with a fresh build (check-committed-bundle), so every
+# text file has to arrive the same way on every machine. Without this, a Windows checkout with
+# core.autocrlf=true rewrites the line endings and the check fails on files nobody edited.
+* text=auto eol=lf
+
+# Binary files are never translated.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.woff2 binary
+*.gz binary
+*.br binary
+*.pdf binary

@@ -57,7 +57,6 @@ says "not enrolling locally".
 - **Real devices:** the recorded checks of install, launch and offline use ran in headless Chromium, not on a phone.
 - **iOS launch images (PWA-05):** 12 sizes exist; several current devices have none.
 - **iOS package:** `Package.swift` pins Capacitor 8.3.1, but `package-lock.json` has 8.6.2. Run `npx cap sync ios` before an iOS build.
-- **Data checksum:** `_meta.checksum` is labeled `sha256:` but holds half of the digest. A fix changes a published format.
+- **Data checksum:** `_meta.checksum` is labeled `sha256:` but holds half of the digest. Left as it is: the value is published to anything reading the data files, so lengthening it is a format change for an owner to make, not a repair.
 - **npm advisories:** all are in development tooling and the local MCP server. After the December 2026 lock-file update the rest need major upgrades: vitest 5 (with vite), esbuild 0.28, zod 4 (`mcp/`) and `tar`, which waits for a newer `@capacitor/cli`.
-- **Line endings:** there is no `.gitattributes`, so a Windows checkout with `core.autocrlf` fails `check-committed-bundle`.
 - **Unused code (ENG-7, ENG-8):** four scripts (`codemod-v7.mjs`, `crop-assets.mjs`, `lighthouse-pwa.sh`, `review-responsive.mjs`) and the export `TELESTROKE_MAP_LINK` in the locked `src/ProtectedProtocols.jsx` are used nowhere.
