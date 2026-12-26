@@ -220,7 +220,7 @@ describe('mounted calculator controls', { timeout: 30000 }, () => {
     const apply=page.getByRole('button',{name:'Use in Encounter'}),attest=page.getByRole('checkbox',{name:'Inputs and source limits reviewed'});
     expect(await apply.isDisabled()).toBe(true);expect(await attest.isDisabled()).toBe(true);
     await answer(page.locator('#calc-abcd2'),'History of diabetes (+1)',false);
-    expect(await page.getByRole('status').textContent()).toContain('ABCD²: 0/7');expect(await page.locator('#calc-abcd2 .calc-summary-score').textContent()).toBe('0/7');
+    expect(await page.getByRole('status').textContent()).toContain('ABCD²: 0/7');expect(await page.locator('#calc-abcd2 .calc-summary-score').textContent()).toBe(': 0/7'); // the leading separator is sr-only, for the collapsed summary's name
     expect(await page.evaluate(()=>window.model.supplementary.abcd2.reviewed)).toBe(false);
     expect(await apply.isDisabled()).toBe(true);await attest.check();expect(await apply.isEnabled()).toBe(true);
     await apply.click();expect(await page.evaluate(()=>window.model.dapt.abcd2)).toBe(0);expect(await page.locator('#calc-abcd2').getByText('In Encounter: 0').count()).toBe(1);

@@ -268,12 +268,22 @@ function App() {
   // that page has taken it (a card, field or study), the page does.
   // A link that opens another tab is hidden with its own page: that page takes the focus too.
   const searchOpener = useRef(null), shownSurface = useRef(route.surface);
+  // A tap on the primary nav leaves focus on the link, and neither the new title nor the main landmark's
+  // name is announced on a hash route change: the surface changed with no confirmation at all. The new
+  // page name goes to a polite region instead — but only when the focus below has not moved into main,
+  // which names the surface as it lands there, so the two never announce the same change twice.
+  const [surfaceName, setSurfaceName] = useState('');
   useEffect(() => {
     const main = document.getElementById('workspace-main'), at = document.activeElement, target = route.target || route.tool || route.section || route.focusId;
-    const left = shownSurface.current !== route.surface && !target && (at === document.body || at.closest('[hidden]'));
+    const changed = shownSurface.current !== route.surface;
+    const left = changed && !target && (at === document.body || at.closest('[hidden]'));
     shownSurface.current = route.surface;
-    if (left || searchOpener.current && (at === searchOpener.current || !main.contains(at))) main.focus({ preventScroll: true });
+    const focused = Boolean(left || searchOpener.current && (at === searchOpener.current || !main.contains(at)));
+    if (focused) main.focus({ preventScroll: true });
     searchOpener.current = null;
+    // Only a surface change, so a move inside one (a Trials tab, a tool deep link) neither repeats the
+    // surface nor cancels an announcement still being read.
+    if (changed) setSurfaceName(focused ? '' : pageName);
   }, [route]);
   // shell.css sizes the root scroll padding per surface (the Encounter's sticky section nav).
   useLayoutEffect(() => { document.documentElement.dataset.surface = route.surface; }, [route.surface]);
@@ -460,6 +470,8 @@ function App() {
     {searchVisited && <SurfaceBoundary label="Search" styled><Suspense fallback={null}><QuickSearch open={searchOpen} onClose={() => setSearchOpen(false)} onFocusEncounter={goToEncounter} onOpenPage={opener => { searchOpener.current = opener; }} version={APP_VERSION} protocolSub={route.surface === 'protocols' && route.sub ? route.sub : protocolSub} /></Suspense></SurfaceBoundary>}
     {/* Always rendered, so screen readers hear the update notice when it appears; a live region inserted together with its text often is not announced. */}
     <p id="app-update-status" className="sr-only" role="status">{updateReady ? updateReady.message || UPDATE_READY_TEXT : ''}</p>
+    {/* Empty until a surface change that moves no focus, and always rendered, for the same reason. */}
+    <p id="app-surface-status" className="sr-only" role="status">{surfaceName}</p>
     {updateReady && <aside ref={updateNotice} className="workspace-update" aria-label="App update"><p>{updateReady.message || UPDATE_READY_TEXT}</p><button type="button" onClick={() => acceptUpdate().catch(failedUpdate)}>Reload to update</button><button type="button" onClick={() => { setUpdateReady(null); setUpdateDeferred(true); requestAnimationFrame(() => utilitiesRef.current.firstChild.focus()); }}>Later</button></aside>}
     <main id="workspace-main" tabIndex={-1} aria-label={pageName}>
       <div hidden={route.surface !== 'encounter'}>{restored && <div role="status" className="workspace-result workspace-inline-action" data-tone="caution" data-restored-encounter><span>{`Encounter restored from this tab as of ${new Date(restored.savedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}. Use New encounter for a different patient.`}</span></div>}{sectionUnavailable && <div role="status" className="workspace-result workspace-inline-action" data-tone="caution"><span>{sectionGroup.title} is not shown for this encounter's diagnosis or setting.</span></div>}{targetUnavailable && <div role="status" tabIndex={-1} data-tool-gate className="workspace-result workspace-inline-action" data-tone="caution"><span>{ichTool ? 'This calculator needs an ICH encounter.' : 'This tool needs an acute ischemic stroke encounter.'}</span><button type="button" className="workspace-secondary-action" onClick={() => update(prev => ({ ...(ichTool ? prev : setEncounterContext(prev, 'acute')), note: { ...prev.note, diagnosisCategory: gateDx } }))}>{gateAction}</button></div>}<SurfaceBoundary label="Encounter" styled><Encounter key={epoch} onReset={reset} kept={keepEncounter} onKeep={() => { setKeepEncounterPref(true); setKeepEncounter(true); document.getElementById('encounter-title')?.focus({ preventScroll: true }); }} state={state} update={update} now={now} copyStatus={copyStatus} onCopy={copy} onGenerateAndCopy={generateAndCopy} onGenerate={text => { setState(prev => ({ ...prev, draft: { text, revision: prev.revision, stale: false } })); setCopyStatus(`${documentationLabel(state)} generated below.`); }} /></SurfaceBoundary></div>
