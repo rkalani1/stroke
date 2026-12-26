@@ -6,7 +6,7 @@ describe('restored optional documentation formats', () => {
   it.each(['phone', 'video'])('produces a compact team handoff from current canonical facts in %s', consultationType => {
     const state = newEncounter();
     Object.assign(state, { consultationType, documentFormat: 'handoff', nihssSource: 'reported', reportedNihss: '0', drug: 'TNK', rationale: 'Confirm receiving-team plan.' });
-    Object.assign(state.note, { diagnosisCategory: 'ischemic', age: '65', sex: 'F', lkwUnknown: true, discoveryDate: '2026-10-01', discoveryTime: '11:00', ctResults: 'No hemorrhage described', ctaResults: 'No occlusion described', pmh: 'LONG HISTORY NOT FOR THE COMPACT HANDOFF' });
+    Object.assign(state.note, { diagnosisCategory: 'ischemic', age: '65', sex: 'F', lkwUnknown: true, discoveryDate: '2026-10-01', discoveryTime: '11:00', ctResults: 'No hemorrhage described', ctaResults: 'No occlusion described', pmh: 'CKD stage 3, prior lacunar stroke', symptoms: 'dense right hemiplegia, global aphasia' });
     Object.assign(state.actions, { administrationTime: '2026-10-01T11:30', administered: false, disposition: 'Transfer', handoff: 'Pending transport.' });
     state.details = { transferStatus: 'Requested', transferDestination: 'Receiving stroke service', transferAcceptance: 'no', dischargeReview: 'Planning', hospitalCourse: 'LONG HOSPITAL COURSE NOT FOR HANDOFF' };
     const note = buildSummary(state, now);
@@ -17,7 +17,10 @@ describe('restored optional documentation formats', () => {
     expect(note).toContain('IVT administration: not documented as given (administration checkbox not ticked); entered time 2026-10-01 11:30 retained for review');
     expect(note).toContain('Receiving service acceptance documented: No');
     expect(note).toContain('Handoff: Pending transport.');
-    expect(note).not.toContain('LONG HISTORY');
+    // The deficit to re-examine against and the history behind contrast and dosing travel with the handoff
+    // (review 2026-12-26); the narrative hospital course still does not.
+    expect(note).toContain('Deficit: dense right hemiplegia, global aphasia');
+    expect(note).toContain('PMH: CKD stage 3, prior lacunar stroke');
     expect(note).not.toContain('LONG HOSPITAL');
     expect(note).not.toContain('TNK at');
     expect(note.split(state.rationale)).toHaveLength(2);

@@ -37,13 +37,20 @@ const SET_UP = /^(?:context|consultationType|documentFormat|weightUnit|nihssSour
 const entries = state => JSON.stringify(state, (key, value) => value === '' || SET_UP.test(key) ? undefined : value);
 const BLANK = entries(newEncounter());
 export const hasEntries = state => entries(state) !== BLANK;
-// The saved Encounter when keeping is on, the version matches and it is under 12 hours old; otherwise null
-// (and anything stale or unreadable is removed).
+// The saved Encounter when keeping is on, the version matches and it is under 12 hours old. Anything else is
+// removed, and a copy that was there and had entries comes back as { discarded } instead of null, so the person
+// can be told why their entries are gone rather than finding an empty form: an update to a new version is the one
+// cause they cannot see coming, and the 12-hour limit is the one they can. Nothing stored at all stays null.
 export function restoreEncounter(version, nowMs = Date.now()) {
   if (!keepEncounterPref()) { clearSavedEncounter(); return null; }
   let saved = null;
   try { saved = JSON.parse(storage('sessionStorage')?.getItem(SAVED_KEY) || 'null'); } catch { saved = null; }
   const fresh = saved && saved.version === version && typeof saved.savedAt === 'number' && nowMs - saved.savedAt >= 0 && nowMs - saved.savedAt < KEEP_TTL_MS && saved.state && typeof saved.state === 'object' && saved.state.note;
-  if (!fresh) { clearSavedEncounter(); return null; }
+  if (!fresh) {
+    const had = saved && saved.state && hasEntries({ ...newEncounter(), ...saved.state });
+    const why = !had ? null : saved.version !== version ? 'version' : typeof saved.savedAt !== 'number' || nowMs - saved.savedAt < 0 ? 'unreadable' : 'expired';
+    clearSavedEncounter();
+    return why ? { discarded: why, savedAt: typeof saved.savedAt === 'number' ? saved.savedAt : null } : null;
+  }
   return { state: saved.state, savedAt: saved.savedAt };
 }

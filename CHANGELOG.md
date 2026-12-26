@@ -1,5 +1,30 @@
 # CHANGELOG
 
+## v7.21.0 — 2026-12-26 — Fifteen more an independent review found
+
+A second review of the live 7.20.0, again by reviewers who knew nothing of the rounds before it, on angles the
+first pass had not used: what the app writes out, what it keeps between loads, whether two surfaces ever state
+the same fact differently, what a screen reader is told, and how the installed app updates. Fifteen findings,
+every one reproduced by a verifier before it was fixed. The offline and update path came back clean.
+
+- **The copied note carries the cautions the screen shows.** Three were reaching the clinician who typed the entry
+  and nobody downstream: the ABC/2 slice-thickness warning (so a 150 mL hematoma could read as 15 mL with an ICH
+  score a point lower), a head CT timestamped after the thrombolysis time, and a pre-IVT blood pressure above
+  185/110 printed as an unremarkable observation.
+- **The team handoff carries the discussion and consent record** — including the app's own reconcile flag on a
+  declined consent — and now states the presenting deficit and past medical history, which it dropped entirely.
+- **The note no longer reports "every contraindication answered No"** when entered values contradict those answers.
+- **A reviewed worksheet score stays when an edit cannot change it.** Correcting an age from 72 to 73 silently
+  deleted an applied ABCD², while the worksheet went on showing it; the attestation is still withdrawn, but the
+  reviewed number stays whenever the worksheet still produces it.
+- **The door clock keeps running.** Pinned to every surface but re-rendered only on the Encounter, it froze
+  wherever else the clinician was working and showed a stale figure as current.
+- **One blood-pressure target for EVT without thrombolysis**, whether thrombolysis was declined or its window closed.
+- **Entries cleared by an update say so**, instead of leaving an empty form where the kept encounter was.
+- **Five fixes for screen-reader users:** study headings that all announced alike, two heading levels for one kind
+  of group, the "set by bulk entry" marker hidden inside an aria-hidden element, a completed worksheet's score
+  visible but unavailable, and a surface change that announced nothing.
+
 ## v7.20.0 — 2026-12-26 — Thirteen defects an independent review found
 
 Five reviewers went over the live 7.19.0 with no knowledge of the eight rounds before it; verifiers reproduced
