@@ -708,7 +708,9 @@ export function buildBriefingNote(state, buckets, nowMs = null, { staleImport = 
   if (recorded.length) lines.push('Exclusions recorded: ' + recorded.join('; '));
   lines.push('Anything not listed was not entered and remains unknown.', '');
 
-  const group = (title, detail, items, unknownCount) => {
+  // `registry`: only a candidate carries its registry link into the copied note, so the note stays
+  // readable for the groups a coordinator is not acting on today (trials-2026-10-21).
+  const group = (title, detail, items, unknownCount, registry = true) => {
     lines.push(`${title} (${items.length}) — ${detail}`);
     if (!items.length) lines.push('- None under the entered facts.');
     items.forEach(item => {
@@ -716,7 +718,7 @@ export function buildBriefingNote(state, buckets, nowMs = null, { staleImport = 
       lines.push(head(item) + (unknownCount && item.unknownModeledCount ? ` · ${item.unknownModeledCount} modeled fact${item.unknownModeledCount === 1 ? '' : 's'} unknown` : ''));
       if (confirm.length) lines.push(`  To confirm (${confirm.length}): ${confirm.join('; ')}`);
       lines.push(`  Pathway: ${item.trial.pathway}`);
-      if (item.trial.externalMetadata?.registryUrl) lines.push(`  Registry record: ${item.trial.externalMetadata.registryUrl}`);
+      if (registry && item.trial.externalMetadata?.registryUrl) lines.push(`  Registry record: ${item.trial.externalMetadata.registryUrl}`);
     });
   };
   const listed = { eligible, pending };
@@ -728,7 +730,7 @@ export function buildBriefingNote(state, buckets, nowMs = null, { staleImport = 
   // not told less about a study that opens later than about one listed now.
   if (soon.length) {
     lines.push('');
-    group('LATER', 'before window or not yet open', soon, false);
+    group('LATER', 'before window or not yet open', soon, false, false);
   }
   const notMet = relevantNotMet(excluded);
   if (notMet.length) {
