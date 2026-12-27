@@ -24,7 +24,7 @@ const Reference = lazy(() => import('./Reference.jsx').then(module => ({ default
 const Tools = lazy(() => import('./Tools.jsx'));
 const QuickSearch = lazy(() => import('./components/QuickSearch.jsx'));
 const QuickReference = lazy(() => import('./components/QuickReference.jsx'));
-const APP_VERSION = '7.22.1';
+const APP_VERSION = '7.22.2';
 const getPublicDemoMode = () => {
   if (BUILD_PUBLIC_DEMO) return true;
   return /(^|\.)github\.io$/i.test(window.location.hostname || '');
@@ -449,7 +449,11 @@ function App() {
   // another tab or window; Protocols is left as is.
   const toTop = event => {
     const link = event.target.closest('.workspace-header a, .workspace-secondary a, .case-bar__dx');
-    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || route.surface === 'protocols' || parseWorkspaceRoute(link.hash).surface !== route.surface) return;
+    // Against the address bar, not the rendered route: a tap is answered before the next render, so on two taps in
+    // quick succession this still held the surface the first one left, and the second read as a tap on the tab
+    // already open — scrolling to the top of a surface it was in fact opening, over the position being restored.
+    const here = parseWorkspaceRoute(location.hash).surface;
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || here === 'protocols' || parseWorkspaceRoute(link.hash).surface !== here) return;
     window.scrollTo(0, 0); link.focus({ preventScroll: true });
   };
   const timing = encounterTiming(state.note, now);
