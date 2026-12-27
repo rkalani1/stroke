@@ -32,7 +32,10 @@ const relativeContraindications = [
                                   { id: 'abnormalCoagUnknown', label: 'Abnormal aPTT, TT, or anti-Xa with unknown anticoagulant use', note: null },
                                   { id: 'preexistingDisability', label: 'Pre-existing disability', note: 'individualize — weigh goals of care' },
                                   { id: 'acutePericarditis', label: 'Acute pericarditis', note: null },
-                                  { id: 'unrupturedAneurysm10mm', label: 'Unruptured unsecured intracranial aneurysm >10 mm', note: null },
+                                  // The benefit row below quotes the cited band ("small or moderate-sized (<10 mm)", AHA/ASA
+                                  // 2019 AIS update, Stroke 2019;50:e344-e418); this row is its complement, so it starts at
+                                  // 10 mm. With ">10 mm" a 10.0 mm unsecured aneurysm matched neither row.
+                                  { id: 'unrupturedAneurysm10mm', label: 'Unruptured unsecured intracranial aneurysm ≥10 mm', note: null },
                                   { id: 'largeInfarct', label: 'Extensive hypoattenuation (>1/3 MCA territory)', note: 're-evaluate onset/benefit' },
                                   { id: 'extensiveHypoattenuation', label: 'Frank hypodensity suggesting established infarct', note: 'weigh against clinical deficit' },
                                   { id: 'cerebralMicrobleeds', label: 'Cerebral microbleeds >10 on prior MRI', note: 'uncertain sICH risk (COR 2b)' },

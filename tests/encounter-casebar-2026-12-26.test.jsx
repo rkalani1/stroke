@@ -70,14 +70,17 @@ describe('an examination change that clears the safety attestation says so besid
 });
 
 describe('an administration recorded without the agent is visible on the case bar (ENC-03)', () => {
-  const TITLE = 'IV thrombolytic administration recorded without the agent; select the agent given in Encounter. No dose and no 24 h check schedule are shown until it is recorded.';
+  // The title names every reason the note gives for the same record (SWEEP-01), so the time-alone entry adds the
+  // checkbox to the agent; tests/encounter-bar-note-2026-12-26d.test.jsx covers the gaps that are not the agent.
+  const TITLE = 'IV thrombolytic administration recorded without the agent. In Encounter, select the agent given. No dose and no 24 h check schedule are shown until the record is complete.';
+  const TITLE_UNTICKED = 'IV thrombolytic administration recorded without the agent and without the administration checkbox ticked. In Encounter, select the agent given; tick "IV thrombolytic administration explicitly recorded" if the drug was given. No dose and no 24 h check schedule are shown until the record is complete.';
   const partial = (patch = {}) => ischemic({ drug: '', ...patch, actions: { administrationTime: `${DAY}T09:00`, administeredDose: '20', ...patch.actions } });
   it('names the entry, by the checkbox or by the time alone, instead of reading as nothing given', () => {
     // Before 7.17.2 the bar showed only "Dose —" here, so a recorded administration was invisible on it.
-    for (const [label, state] of [['checkbox ticked', partial({ actions: { administered: true } })], ['time alone', partial()]]) {
+    for (const [label, state, title] of [['checkbox ticked', partial({ actions: { administered: true } }), TITLE], ['time alone', partial(), TITLE_UNTICKED]]) {
       const summary = caseSummary(state, NOW);
       expect(summary.administrationIncomplete, label).toBe(true);
-      expect(summary.dose, label).toEqual({ label: 'IVT given', value: 'Check entry', detail: 'agent not selected', title: TITLE, flag: 'caution' });
+      expect(summary.dose, label).toEqual({ label: 'IVT given', value: 'Check entry', detail: 'agent not selected', title, flag: 'caution' });
       expect(bar(state), label).toContain('IVT given Check entry');
       expect(bar(state), label).toContain('agent not selected');
     }

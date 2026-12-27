@@ -85,7 +85,11 @@ export default function QuickSearch({ open, onClose, version, trials = SEARCH_TR
     if (event.key === 'ArrowUp') { event.preventDefault(); setActive(value => Math.max(value - 1, 0)); }
     if (event.key === 'Enter' && flat[active]) { event.preventDefault(); go(flat[active]); }
   };
-  const option = (record, index) => <a key={record.id} id={`qs-${record.id}`} className="quick-search__option" role="option" aria-selected={index === active} data-active={index === active} data-more={record.more ? '' : undefined} href={record.href || '#'} target={record.external ? '_blank' : undefined} rel={record.external ? 'noopener noreferrer' : undefined} onMouseMove={() => setActive(index)} onClick={event => { event.preventDefault(); go(record); }}>
+  // One cursor over the list. The combobox owns it (aria-activedescendant, aria-selected and the highlight all name the
+  // same row), so the options are not Tab stops as well: a Tab that moved DOM focus to one row while the ARIA state and
+  // the highlight stayed on another left two rows reading as current. Tab goes input -> close; the footer's arrow model
+  // is the only way through the results, and a mouse or a programmatic focus still reaches each anchor.
+  const option = (record, index) => <a key={record.id} id={`qs-${record.id}`} className="quick-search__option" role="option" tabIndex={-1} aria-selected={index === active} data-active={index === active} data-more={record.more ? '' : undefined} href={record.href || '#'} target={record.external ? '_blank' : undefined} rel={record.external ? 'noopener noreferrer' : undefined} onMouseMove={() => setActive(index)} onClick={event => { event.preventDefault(); go(record); }}>
     <span className="quick-search__title">{record.again && <span className="sr-only">Search again: </span>}{record.title}</span>{record.subtitle && <span className="quick-search__meta">{record.subtitle}</span>}
   </a>;
   let position = -1;
@@ -99,7 +103,10 @@ export default function QuickSearch({ open, onClose, version, trials = SEARCH_TR
         {/* The visible word starts the accessible name: "Esc" with a keyboard, "Close" on touch (shell.css). */}
         <button type="button" className="quick-search__close" onClick={onClose}><span className="quick-search__close-key">Esc<span className="sr-only">, close search</span></span><span className="quick-search__close-touch">Close<span className="sr-only"> search</span></span></button>
       </div>
-      <div ref={list} className="quick-search__results">
+      {/* tabIndex -1 declines Chromium's keyboard-focusable-scroller stop: with no tabbable child left, the results panel
+          would otherwise be the one scroll container in the app that Tab lands on, carrying the browser's own 1 px ring.
+          The arrow keys already scroll it — they move the cursor and bring its row into view. */}
+      <div ref={list} className="quick-search__results" tabIndex={-1}>
         {closest && <p className="quick-search__hint">{closest}</p>}
         {/* A missing Evidence index is not "no matches": say what was not searched, and offer a retry. */}
         {(indexNote || query.trim() && !found) && <p className="quick-search__hint">{query.trim() && !found && 'No matches. '}{indexNote ? `${indexNote}.` : 'Try a drug, score, trial or topic.'}{failed && <> <button type="button" className="workspace-secondary-action" onClick={() => { retry(); input.current?.focus(); }}>Retry evidence download</button></>}</p>}

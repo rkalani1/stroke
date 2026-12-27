@@ -215,6 +215,10 @@ const precache = corePrecacheBytes();
 // all JS 306.2 KB gzip / 992.6 KB raw; tailwind.css 125.9 KB. Reviewed ceilings keep ~2% headroom again:
 // initial 152 KB gzip, all JS 312 KB gzip and all JS 1008 KB raw; the initial-raw and CSS ceilings are unchanged,
 // with 1.0% and 1.6% left.
+// 2026-12-27 v7.22.0 (reviewed raise): the exhaustive sweeps of 7.21.0 found 22 defects, 18 of them cautions the
+// screen showed that no note carried — a hematoma volume, a dose, a blood pressure and an anticoagulant exposure
+// among them. Carrying them costs bytes in the initial graph, which was 1.0% from its raw ceiling. Raised to
+// 444 KB raw (measured 437.5 KB); the gzip ceilings set yesterday still hold.
 const checks = [
   {
     id: 'app-js-gzip',
@@ -229,7 +233,7 @@ const checks = [
     id: 'app-js-raw',
     label: 'Initial module graph (raw)',
     actual: sumSizes(manifest.initial, sizeOf),
-    budget: 432 * KB, // 7.16.0 (measured 424.8 KB); before 7.16.0 400 KB: 7.15.0 (measured 393.5 KB); 7.12.0 was 390 KB: 7.12.0 (measured 381.7 KB); 7.9.0 was 380 KB: 7.9.0 (measured 376.9 KB; 377.4 KB at the final build); 7.8.0 was 376 KB (measured 366.5 KB)
+    budget: 444 * KB, // 7.16.0 (measured 424.8 KB); before 7.16.0 400 KB: 7.15.0 (measured 393.5 KB); 7.12.0 was 390 KB: 7.12.0 (measured 381.7 KB); 7.9.0 was 380 KB: 7.9.0 (measured 376.9 KB; 377.4 KB at the final build); 7.8.0 was 376 KB (measured 366.5 KB)
     unit: MB,
     unitLabel: 'MB',
     note: 'parse/execute cost scales with this, not the gzip figure',

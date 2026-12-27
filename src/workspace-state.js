@@ -1,4 +1,5 @@
 import { formatEncounterDetails, encounterDetailWarnings, TIA_RISK_FIELDS, treatmentGaps } from './encounter-details.js';
+import { tiaReadinessEntries } from './clinical/tia-readiness-documentation.js';
 import { formatTimeline, encounterClockTimestamp, evtReperfusionIssue, treatmentRecorded, reversalIssue } from './encounter-timeline.js';
 import { formatDocumentation } from './documentation-output.js';
 import { reconcileSupplementaryAppliedScores, supplementaryResult } from './supplementary-calculators.js';
@@ -7,8 +8,9 @@ import { SAFETY_ITEMS, BENEFIT_ITEM_IDS } from './clinical/safety-items.js';
 import { calculateNIHSS, calculateICHVolumeReviewed, calculateICHScore, calculateTNKDoseReviewed, calculateAlteplaseDoseReviewed, abc2ThicknessCaution } from './calculators.js';
 import { formatPerfusionForExport } from './clinical/perfusion-documentation.js';
 import { reviewAdministeredDose } from './clinical/administered-dose.js';
+import { reviewBpCues, parsePreIvtBp } from './clinical/bp-cues.js';
 import { formatWakeUpScreenForExport } from './clinical/wake-up-documentation.js';
-import { numericInput, reviewedGcs, gcsDocumentation, evaluateVideoTreatment, reviewedTiaDisposition, documentedIvtContext, uncoveredAnticoagulant, sleepMidpointIssue, assessAnticoagulantExposure, safetyChecklistSignals } from './encounter-clinical-review.js';
+import { numericInput, reviewedGcs, gcsDocumentation, evaluateVideoTreatment, evaluateWakeUpScreen, reviewedTiaDisposition, documentedIvtContext, uncoveredAnticoagulant, sleepMidpointIssue, assessAnticoagulantExposure, safetyChecklistSignals, postpartumCue } from './encounter-clinical-review.js';
 import { computeLKWCountdown, computeNeurocheckSchedule } from './calculators-extended.js';
 import { timestampCandidates, formatRecordedInstant, enteredTime } from './clinical/timestamp.js';
 import { getPublicDemoPhiWarnings } from './public-demo-guardrails.js';
@@ -286,14 +288,53 @@ export async function copySummary(stateRef, text, writeText) {
 // Documentation is generated only from the current canonical sources. The
 // templates format recorded facts and clinician text; they never attest care.
 const hasValue = value => value !== '' && value !== null && value !== undefined && String(value).trim() !== '';
-// Last plausible "SBP/DBP" pair in the free-text pre-IVT BP field (a trajectory such as
-// "200/110 then 175/95" ends on the pre-treatment value; dates such as 10/03 are skipped), or null.
-export function parsePreIvtBp(value) {
-  const pairs = [...String(value ?? '').matchAll(/(\d{2,3})\s*\/\s*(\d{2,3})/g)]
-    .map(match => ({ sbp: Number(match[1]), dbp: Number(match[2]) }))
-    .filter(({ sbp, dbp }) => sbp >= 50 && sbp <= 300 && dbp >= 20 && dbp <= 200 && sbp > dbp);
-  const last = pairs[pairs.length - 1];
-  return last ? { ...last, text: `${last.sbp}/${last.dbp}` } : null;
+// The free-text pre-IVT BP reader now lives with the BP cues that use it (clinical/bp-cues.js).
+export { parsePreIvtBp };
+// The recorded IV thrombolytic administration (checkbox, agent and a valid past timestamp), as the case bar, the
+// Encounter open items and the note all read it.
+const recordedAdministration = (state, nowMs) => Boolean(state.actions?.administered && state.drug && validTimestamp(state.actions.administrationTime, nowMs));
+// The BP cues the case bar shows beside the entered reading, for the note to carry: one rule for both surfaces, so a
+// cue the clinician saw on screen is a cue the receiving or ICU team reads. The rules, their sources and their
+// precedence live in clinical/bp-cues.js; this supplies the encounter readings they need. Maintaining BP below 180/105
+// for the first 24 h after IVT is AHA/ASA 2026 COR 1.
+export const bpCueReview = (state, nowMs = Date.now()) => reviewBpCues(state, nowMs, {
+  timing: encounterTiming(state.note || {}, nowMs),
+  nihss: encounterNihss(state).total,
+  volume: encounterVolume(state.volume || {})
+});
+// The upper phase limit alone ('' while the acute-ICH target above 140 systolic applies, and for a reading at goal or
+// one that cannot be read as a pair). Pinned to the case bar over a grid by tests/note-cautions-2026-12-26d.test.jsx;
+// the note prints the whole cue (bpCueReview), low side included.
+export const bpPhaseLimitReview = (state, nowMs = Date.now()) => bpCueReview(state, nowMs).phase;
+// Whether an imaging-selected pathway is recorded for a thrombolysis given at `at`: a DWI-FLAIR mismatch, or a
+// perfusion mismatch inside the ischemic-core limit the perfusion screen itself reads (EXTEND, core <70 mL) — a ratio
+// and a mismatch volume over a large core are not an imaging selection. One home for the check the note
+// (ivtImagingSelectionGap) and the Encounter's open items (Encounter.jsx ivtOpenItems) both make; read at the recorded
+// administration, so an exam that has changed since does not alter the conclusion. False with no usable `at`.
+export function ivtImagingSelectionRecorded(note = {}, at) {
+  const { dwi, flair } = note.wakeUpStrokeWorkflow || {};
+  if (dwi?.positiveForLesion === true && flair?.noMarkedHyperintensity === true) return true;
+  if (!at) return false;
+  const screen = evaluateWakeUpScreen(note, at);
+  return Boolean(screen.perfusionCoreOk && screen.perfusionRatioOk && screen.perfusionMismatchVolOk);
+}
+// Past 4.5 h from a known LKW, or with the LKW unknown, IV thrombolysis needs imaging selection: a recorded DWI-FLAIR
+// mismatch, or a perfusion mismatch inside the ischemic-core limit the perfusion screen itself reads (EXTEND, core
+// <70 mL). The same check the Encounter lists among the administration's open items (Encounter.jsx ivtOpenItems);
+// '' when it does not apply or a mismatch is recorded. Evaluated at the recorded administration, so a later note does
+// not change the conclusion.
+export function ivtImagingSelectionGap(state, nowMs = Date.now()) {
+  // state.note, not activeNote: this returns '' outside acute ischemic stroke, where the two differ, and nothing read
+  // here (the DWI/FLAIR answers and the perfusion volumes) depends on the projected NIHSS activeNote fills in.
+  const n = state.note || {};
+  if (!(state.context === 'acute' && n.diagnosisCategory === 'ischemic')) return '';
+  const administration = recordedAdministration(state, nowMs) ? validTimestamp(state.actions.administrationTime, nowMs) : null;
+  if (!administration) return '';
+  const lkwAt = n.lkwUnknown ? null : validTimestamp(encounterClockTimestamp(n, 'lkw'), nowMs);
+  const elapsedMs = lkwAt ? administration.getTime() - lkwAt.getTime() : null;
+  if (!(n.lkwUnknown || elapsedMs > 4.5 * 3600000)) return '';
+  if (ivtImagingSelectionRecorded(n, administration)) return '';
+  return `given ${n.lkwUnknown ? 'with LKW unknown' : `${(elapsedMs / 3600000).toFixed(1)} h after LKW`} and no MRI or perfusion mismatch recorded`;
 }
 const documented = (value, fallback = 'not documented') => hasValue(value) ? String(value).trim() : fallback;
 const timestampReview = value => timestampCandidates(value).length > 1 ? 'ambiguous local time; choose the recorded clock occurrence before interpretation' : 'invalid or future; correct before interpretation';
@@ -339,6 +380,11 @@ export function documentedMeasurement(key, value, unit = '') {
   if (number === null) return `[${raw} invalid; correct before interpretation]`;
   // The field is labelled °F; a value below 80 °F reads as a Celsius entry.
   if (key === 'temperature' && number < 80) return `[${raw} °F implausible; check unit]`;
+  // The unit caution the creatinine-clearance panel shows beside the entry (calculators.js: above 20 mg/dL asks for
+  // unit confirmation rather than rejecting the value, 1 mg/dL = 88.4 µmol/L). The panel sits inside a collapsed
+  // disclosure, so the note is the only other place the caution can reach a reader; creatinine drives DOAC dose
+  // review and contrast decisions downstream.
+  if (key === 'creatinine' && number > 20) return `${enteredNumber(raw, number)}${unit} [above 20 mg/dL; confirm the unit — if the laboratory reports µmol/L, divide by 88.4 and re-enter]`;
   return `${enteredNumber(raw, number)}${unit}`;
 }
 const unfilledPromptPattern = /:[ \t]*\[ \][ \t]*$/gm;
@@ -374,7 +420,13 @@ function buildConsultationSummary(state, nowMs = Date.now()) {
   const ageValue = numericInput(n.age, { min: 0, max: 120 });
   const demographics = `${hasValue(n.age) && ageValue === null ? `[age ${String(n.age).trim()} invalid; correct before interpretation]` : documented(n.age, '[age not documented]')} year old ${sex}`;
   const weightKg = numericInput(n.weight, { min: Number.MIN_VALUE, max: 350 });
-  const weightText = weightKg === null ? '' : `${Math.round(weightKg * 10) / 10} kg`;
+  // Below 30 kg the case bar withholds the dose ("Check weight") and the Encounter raises an implausibility caution
+  // (components/CaseBar.jsx doseHold and Encounter.jsx doseCautions, the same limit as the MCP dose contract): most
+  // often a decimal slip or a pounds entry. The caution travels with every printing of the weight and with the dose
+  // calculated from it, because the note's own administered-dose check measures against this same weight and so
+  // reports no discrepancy. There is no upper plausibility band: above 350 kg the entry is already invalid.
+  const weightImplausible = weightKg !== null && weightKg < 30 ? ' [below 30 kg; implausible for adult dosing, confirm kilograms and decimal placement]' : '';
+  const weightText = weightKg === null ? '' : `${Math.round(weightKg * 10) / 10} kg${weightImplausible}`;
   const weightEntry = hasValue(n.weight) && weightKg === null ? '[weight invalid; correct before interpretation]' : weightText;
   // Platelets entered per µL (>= 2000) are shown in K/µL, as the IVT screen reads them. 1,000–1,999 is the one band that
   // screen refuses to read (marked thrombocytosis in K/µL, or profound thrombocytopenia typed per µL), so no unit is
@@ -389,7 +441,12 @@ function buildConsultationSummary(state, nowMs = Date.now()) {
   const anticoagulatedIch = n.diagnosisCategory === 'ich' && (n.lastDOACType && n.lastDOACType !== 'none' || medicationAnticoagulant);
   // Acute ischemic stroke: an unanswered disabling-deficit question is stated, never omitted.
   const disabling = !acuteIschemic ? '' : `Disabling deficit: ${typeof n.disablingDeficit === 'boolean' ? n.disablingDeficit ? 'yes' : 'no' : 'not assessed'}`;
-  const bpText = documentedBp(n.presentingBP), glucoseText = documentedMeasurement('glucose', n.glucose);
+  // Every BP cue the case bar flags beside this same value (bpCueReview): the upper limit in force at the recorded
+  // phase, the acute-ICH target above 140 systolic, or a low-side warning against lowering too far. The reading the
+  // clinician saw flagged on screen carries that flag into every note, for the receiving or ICU team.
+  const bpCueFlag = bpCueReview(state, nowMs).text, bpAnnotation = bpCueFlag ? ` [${bpCueFlag}]` : '';
+  const bpValue = documentedBp(n.presentingBP);
+  const bpText = bpValue ? `${bpValue}${bpAnnotation}` : '', glucoseText = documentedMeasurement('glucose', n.glucose);
   const chiefComplaint = documented(n.chiefComplaint);
   // The telephone paragraph sets symptoms and past history inside one sentence: an entry's own closing period, comma or
   // semicolon goes (an abbreviation such as "b.i.d." keeps its period), and "None" reads as a phrase.
@@ -461,18 +518,33 @@ function buildConsultationSummary(state, nowMs = Date.now()) {
   const acuteHemorrhage = state.context === 'acute' && ['ich', 'sah'].includes(n.diagnosisCategory);
   const exposureReconcile = uncoveredAnticoagulant(n) ? ` [medication record names an${n.lastDOACType && n.lastDOACType !== 'none' ? 'other' : ''} anticoagulant; reconcile actual use and last dose]` : '';
   if (acuteIschemic || acuteHemorrhage || hasValue(n.lastDOACType) || (state.context === 'acute' && medicationAnticoagulant)) entry('Anticoagulant exposure', `${n.lastDOACType ? ANTICOAGULANT_LABEL[n.lastDOACType] || n.lastDOACType : 'not assessed'}${exposureReconcile}`);
-  if (n.lastDOACType && n.lastDOACType !== 'none' && n.lastDOACDose) entry('Last anticoagulant dose', recordedTime(n.lastDOACDose, nowMs));
+  // The timing is the whole question for an exposure that can block thrombolysis (therapeutic LMWH within 24 h is an
+  // absolute exclusion on the app's own checklist, and the IVT card is held for exactly this entry), so a recorded
+  // agent without a last-dose time says so rather than dropping the line: the same convention as INR, aPTT and
+  // "Anticoagulant reversal status: not documented" elsewhere in this note.
+  if (n.lastDOACType && n.lastDOACType !== 'none') entry('Last anticoagulant dose', hasValue(n.lastDOACDose) ? recordedTime(n.lastDOACDose, nowMs) : 'not documented');
   // The Encounter asks for time-critical reversal here, so a missing status is stated (the timeline does it for a recorded time).
   if (acuteHemorrhage && (n.lastDOACType ? n.lastDOACType !== 'none' : medicationAnticoagulant) && !hasValue(state.details?.ichReversalStatus) && !reversalIssue(state)) entry('Anticoagulant reversal status', 'not documented');
-  if (n.lastDOACType === 'lmwh') entry('LMWH dose intent', n.anticoagulantDoseIntent);
+  // Dose intent decides whether the exposure blocks IVT at all, so an unselected intent is stated, not omitted.
+  if (n.lastDOACType === 'lmwh') entry('LMWH dose intent', hasValue(n.anticoagulantDoseIntent) ? n.anticoagulantDoseIntent : 'not documented');
   // Documentation only: prophylactic SC heparin is standard care, unlike treatment-dose UFH.
-  if (n.lastDOACType === 'heparin') entry('UFH dose intent', n.anticoagulantDoseIntent === 'prophylactic' ? 'prophylactic SC' : n.anticoagulantDoseIntent === 'therapeutic' ? 'treatment dose' : '');
+  if (n.lastDOACType === 'heparin') entry('UFH dose intent', n.anticoagulantDoseIntent === 'prophylactic' ? 'prophylactic SC' : n.anticoagulantDoseIntent === 'therapeutic' ? 'treatment dose' : hasValue(n.anticoagulantDoseIntent) ? `${String(n.anticoagulantDoseIntent).trim()} (unrecognized selection; review)` : 'not documented');
   // Recorded treatment prints whatever the working diagnosis or context; outside acute ischemic stroke it is flagged.
   const treated = acuteIschemic || treatmentRecorded(state);
   if (acuteIschemic) {
     // Evaluated at a recorded IVT administration, so a later note does not change the conclusion; otherwise at note time.
+    // The imaging screen itself is ischemic-only: it is never projected into an ICH, SAH or mimic note.
     const at = administration || new Date(nowMs);
     if (n.lkwUnknown || n.wakeUpStrokeWorkflow.mriAvailable !== undefined) recommendations.push(formatWakeUpScreenForExport(n, at, `evaluated at ${administration ? 'the recorded IVT administration' : 'note generation'}, ${formatRecordedInstant(`${at.toISOString().slice(0, 16)}Z`, nowMs)}`));
+  }
+  // The safety record belongs to the treatment, not to the working diagnosis: with an IVT or EVT recorded, the
+  // Encounter keeps listing the recorded concerns, the attestation and the clinician decisions as open items beside
+  // the administration whatever the diagnosis became (a thrombolysed mimic, a post-lytic ICH). So these lines carry on
+  // the same `treated` test the treatment lines use, with the reconciliation flag printed first.
+  if (treated) {
+    // Printed before the safety lines so a reader meets the diagnosis mismatch first; '' (and so dropped) for an
+    // acute ischemic encounter, which is the only context where nothing needs reconciling.
+    entry('Recorded reperfusion treatment', treatmentContext(state) && (n.diagnosisCategory === 'ischemic' ? 'from the index stroke (follow-up encounter); confirm against the acute record' : `[${treatmentContext(state)}; reconcile]`));
     const checklist = n.tnkContraindicationChecklist || {};
     const concerns = Object.keys(checklist).filter(key => checklist[key] === true && !BENEFIT_ITEM_IDS.has(key)).map(key => SAFETY_ITEMS.find(item => item.id === key)?.label || key);
     const benefitFactors = Object.keys(checklist).filter(key => checklist[key] === true && BENEFIT_ITEM_IDS.has(key)).map(key => SAFETY_ITEMS.find(item => item.id === key)?.label || key);
@@ -488,14 +560,24 @@ function buildConsultationSummary(state, nowMs = Date.now()) {
     entry('Recorded safety concerns', concerns.join('; ') || (unanswered ? 'none recorded (unchecked does not mean reviewed)' : benefitFactors.length ? 'none among contraindications' : `none; every checklist item answered No${conflicts.length ? `, ${conflicts.length} of them contradicted by entered values` : ''}`));
     if (benefitFactors.length) entry('Recorded factors where IVT benefit generally outweighs risk', benefitFactors.join('; '));
     if (conflicts.length) entry('Entered values conflicting with a "No" answer', conflicts.map(item => `${item.label} (${signals[item.id].reason})`).join('; '));
-    entry('IVT safety review', n.ivtContraindicationsReviewed ? `marked complete by clinician${concerns.length ? '; recorded concerns remain' : ''}${conflictText}${unansweredText}` : 'not documented');
-    if (typeof state.evtMassEffect === 'boolean') entry('Significant mass effect on imaging', state.evtMassEffect ? 'present' : 'absent (reviewed)');
+    // The one caution that exists because no checklist item asks about the postpartum state: without it the note sets
+    // "Recorded safety concerns: none; every checklist item answered No" beside the recorded pregnancy/postpartum
+    // context with nothing naming what is still to confirm (postpartumCue in encounter-clinical-review.js).
+    entry('Checklist answer to confirm', postpartumCue(n, state.details));
+    // The attestation is read from the stored entry, not the projection: outside acute ischemic stroke activeNote
+    // clears it (the pre-treatment screen no longer applies), but with a treatment recorded the review the clinician
+    // gave is part of that treatment's record. A review the examination withdrew is not a review never done — the app
+    // tracks the difference (safetyReviewStale) and says so on screen, so the note says it too instead of printing
+    // the same "not documented" for both.
+    entry('IVT safety review', state.note.ivtContraindicationsReviewed ? `marked complete by clinician${concerns.length ? '; recorded concerns remain' : ''}${conflictText}${unansweredText}`
+      : state.safetyReviewStale ? `withdrawn — the examination changed after the attestation; confirm the safety review again for the current NIHSS${concerns.length ? '; recorded concerns remain' : ''}${conflictText}${unansweredText}`
+      : 'not documented');
+    // Mass effect is the EVT imaging review, so it stays with the acute ischemic encounter that asks for it.
+    if (acuteIschemic && typeof state.evtMassEffect === 'boolean') entry('Significant mass effect on imaging', state.evtMassEffect ? 'present' : 'absent (reviewed)');
     for (const type of ['ivt', 'evt']) entry(`${type.toUpperCase()} clinician decision`, state.decisions[type] || 'not documented');
   }
   if (treated) {
-    const context = treatmentContext(state), a = state.actions;
-    // At follow-up of an ischemic stroke the treatment is its history: nothing to reconcile, only to confirm.
-    entry('Recorded reperfusion treatment', context && (n.diagnosisCategory === 'ischemic' ? 'from the index stroke (follow-up encounter); confirm against the acute record' : `[${context}; reconcile]`));
+    const a = state.actions;
     const calculated = administration ? state.drug === 'TNK' ? calculateTNKDoseReviewed(n.weight, state.doseAuthority) : calculateAlteplaseDoseReviewed(n.weight) : null;
     // The recorded administered dose is reported whether or not the calculated dose is available.
     const doseRaw = hasValue(a.administeredDose) ? String(a.administeredDose).trim() : '';
@@ -503,23 +585,44 @@ function buildConsultationSummary(state, nowMs = Date.now()) {
     const { aboveMax, differsFrom } = reviewAdministeredDose({ drug: state.drug, weight: n.weight, dose: doseValue });
     const administeredText = !doseRaw ? 'administered dose not recorded' : doseValue === null ? `[administered dose ${doseRaw} invalid; correct before interpretation]` : `administered dose recorded as ${doseValue} mg${aboveMax ? ` (above the ${aboveMax} mg maximum; review)` : differsFrom.length ? ' [differs from the calculated dose by more than 10%; confirm dose and weight]' : ''}`;
     const calculatedText = administration ? ` (${calculated ? `calculated ${state.drug === 'TNK' ? `${calculated.calculatedDose} mg by ${state.doseAuthority === 'fda-label' ? 'US label weight band' : `0.25 mg/kg${calculated.weightKg * 0.25 > 25 ? ' (maximum 25 mg)' : ''}`}` : `${calculated.totalDose} mg total by 0.9 mg/kg${calculated.capped ? ' (maximum 90 mg)' : ''}: ${calculated.bolus} mg bolus, ${calculated.infusion} mg infusion`} for ${Math.round(calculated.weightKg * 10) / 10} kg` : `calculated dose unavailable: weight ${hasValue(n.weight) ? 'invalid' : 'not documented'}`}; ${administeredText})` : '';
+    // A dose calculated from an implausible weight reads as a correctly calculated dose, and reviewAdministeredDose
+    // above measures the given dose against that same weight, so it reports no discrepancy either. The caution
+    // therefore travels with the calculated dose, as its own clause: the dose-arithmetic wording on the line above is
+    // a reviewed clinical statement fingerprinted by the claim trace (docs/clinical-claim-occurrences.json), and
+    // nothing about the arithmetic itself changes here.
+    const doseWeightCaveat = administration && calculated && weightImplausible ? ` [calculated from ${Math.round(weightKg * 10) / 10} kg, an implausible adult weight; the calculated dose and this dose check are unreliable until the kilograms are confirmed]` : '';
     // The entered text is printed as written, with the same threshold the Encounter applies to it (Encounter.jsx
     // ivtOpenItems): below 185/110 before IVT (AHA/ASA 2026, COR 1). Every other value on this line is annotated when
     // it falls outside what the app stands behind, and an unreadable pair is named rather than passed on as a reading.
+    // With no pre-IVT BP recorded the Encounter checks the entered BP against the same limit and lists it as an open
+    // item on the administration; without that clause the note printed the entered pressure bare.
     const preIvtBp = parsePreIvtBp(state.details?.preIvtBP);
     const preIvtBpReview = !hasValue(state.details?.preIvtBP) ? ''
       : !preIvtBp ? ' [not readable as a systolic/diastolic pair; correct before interpretation]'
       : preIvtBp.sbp < 185 && preIvtBp.dbp < 110 ? '' : ` [${preIvtBp.text} not below 185/110 before IVT; review]`;
-    const preIvtBpText = hasValue(state.details?.preIvtBP) ? `; pre-IVT BP ${String(state.details.preIvtBP).trim()}${hasValue(state.details?.preIvtBPTime) ? ` at ${String(state.details.preIvtBPTime).trim()}` : ''}${preIvtBpReview}` : '; pre-IVT BP not documented';
-    // Reconcile the record against the LKW and the documented decision (an AM/PM slip or a stale decision).
-    const ivtReview = administration ? [precedes(a.administrationTime) && `[IVT time precedes ${precedes(a.administrationTime)}; review recorded dates/times]`, state.decisions.ivt !== 'Recommended' && `[IVT clinician decision is '${state.decisions.ivt || 'not documented'}'; reconcile]`].filter(Boolean).join(' ') : '';
+    // An absent BP needs no clause of its own here: every format already states "BP not documented" with the vitals.
+    const [enteredSbp, enteredDbp = null] = String(n.presentingBP || '').split('/').map(value => numericInput(value, { min: 1, max: 400 }));
+    const enteredBpReview = enteredSbp !== null && enteredDbp !== null && (enteredSbp >= 185 || enteredDbp >= 110)
+      ? ` [entered BP ${enteredSbp}/${enteredDbp} not below 185/110 before IVT; record the last pre-IVT BP and time]` : '';
+    const preIvtBpText = hasValue(state.details?.preIvtBP) ? `; pre-IVT BP ${String(state.details.preIvtBP).trim()}${hasValue(state.details?.preIvtBPTime) ? ` at ${String(state.details.preIvtBPTime).trim()}` : ''}${preIvtBpReview}${preIvtBp ? '' : enteredBpReview}` : `; pre-IVT BP not documented${enteredBpReview}`;
+    // Reconcile the record against the LKW, the imaging-selected pathway and the documented decision (an AM/PM slip, a
+    // treatment outside the standard window with no mismatch recorded, or a stale decision). Thrombolysis past 4.5 h
+    // without documented imaging selection is off-guideline, and this note is what the receiving team, the stroke
+    // registry and any later review read; the Encounter lists it beside the administration (Encounter.jsx ivtOpenItems).
+    const imagingSelectionGap = ivtImagingSelectionGap(state, nowMs);
+    const ivtReview = administration ? [precedes(a.administrationTime) && `[IVT time precedes ${precedes(a.administrationTime)}; review recorded dates/times]`,
+      imagingSelectionGap && `[${imagingSelectionGap}; confirm the imaging-selected pathway]`,
+      state.decisions.ivt !== 'Recommended' && `[IVT clinician decision is '${state.decisions.ivt || 'not documented'}'; reconcile]`].filter(Boolean).join(' ') : '';
     // A partial record names what is missing and keeps an entered time visible (proposed vs completed action).
     const ivtTime = a.administrationTime, ivtTimeValid = validTimestamp(ivtTime, nowMs);
     const ivtMissing = [!a.administered && 'administration checkbox not ticked', !state.drug && 'agent not selected', !hasValue(ivtTime) && 'timestamp not entered', hasValue(ivtTime) && !ivtTimeValid && `entered time ${enteredTime(ivtTime, nowMs)} is ${timestampReview(ivtTime)}`].filter(Boolean);
-    const ivtNotGiven = !a.administered && !hasValue(ivtTime) ? 'not documented as given' : `not documented as given (${ivtMissing.join('; ')})${ivtTimeValid ? `; entered time ${formatRecordedInstant(ivtTime, nowMs)} retained for review` : ''}`;
+    // A dose entered against an incomplete record is kept here too, the way the entered time is: otherwise a dose that
+    // was given but mis-timestamped is held nowhere but the input field, and travels in no note format.
+    const retainedDose = !doseRaw ? '' : `; ${administeredText}${doseValue === null ? '' : ', retained for review'}`;
+    const ivtNotGiven = `${!a.administered && !hasValue(ivtTime) ? 'not documented as given' : `not documented as given (${ivtMissing.join('; ')})${ivtTimeValid ? `; entered time ${formatRecordedInstant(ivtTime, nowMs)} retained for review` : ''}`}${retainedDose}`;
     // The agent field is pre-filled from the dose-calculation selection until the clinician confirms it.
     const agentUnconfirmed = administration && a.agentConfirmed !== state.drug ? ' [agent pre-filled from the dose-calculation selection; confirm the agent given]' : '';
-    entry('IVT administration', administration ? `${state.drug} at ${formatRecordedInstant(ivtTime, nowMs)}${calculatedText}${preIvtBpText}${ivtReview ? ` ${ivtReview}` : ''}${agentUnconfirmed}` : ivtNotGiven);
+    entry('IVT administration', administration ? `${state.drug} at ${formatRecordedInstant(ivtTime, nowMs)}${calculatedText}${doseWeightCaveat}${preIvtBpText}${ivtReview ? ` ${ivtReview}` : ''}${agentUnconfirmed}` : ivtNotGiven);
     // A recorded EVT action (puncture, reperfusion or mTICI) against a non-'Recommended' decision is flagged once, on the
     // puncture line, else the reperfusion line, else the missing-puncture line.
     const evtLine = a.punctureTime || !a.reperfusionTime ? 'punctureTime' : 'reperfusionTime';
@@ -530,14 +633,21 @@ function buildConsultationSummary(state, nowMs = Date.now()) {
     ].filter(Boolean).join(' ');
     // Like IVT administration, a missing puncture time is stated: a recommendation or consent never implies the procedure.
     for (const [key, label] of [['punctureTime', 'EVT puncture'], ['reperfusionTime', 'EVT reperfusion']]) {
-      // An unusable entered time is printed with its reason only; it is never read as a performed procedure.
+      // An unusable entered time is printed with its own reason and is never read as a performed procedure, but it
+      // still carries the reconciliation flags: those are triggered by any entered puncture, reperfusion or mTICI
+      // entry, not by a usable one, so correcting the timestamp must not be what makes a procedure-versus-decision
+      // contradiction appear.
       const issue = key === 'reperfusionTime' ? evtReperfusionIssue(state, nowMs).replace(/\.$/, '') : '', flags = evtFlags(key).replace(/^\[/, ' [');
       entry(label, !a[key] ? key === 'punctureTime' ? `not documented${treatmentGaps(state).evt ? ` [${treatmentGaps(state).evt} recorded; reconcile]` : ''}${flags}` : ''
-        : validTimestamp(a[key], nowMs) ? `${formatRecordedInstant(a[key], nowMs)}${issue ? ` (${issue})` : ''}${flags}` : recordedTime(a[key], nowMs));
+        : validTimestamp(a[key], nowMs) ? `${formatRecordedInstant(a[key], nowMs)}${issue ? ` (${issue})` : ''}${flags}` : `${recordedTime(a[key], nowMs)}${flags}`);
     }
     entry('Recorded mTICI grade', state.note.ticiScore);
-    // A Declined consent beside a recorded administration or puncture is reconciled, as a contrary decision is.
-    const consentStatus = (status, done, action) => `${status || 'not documented'}${status === 'Declined' && done ? ` [${action} recorded; reconcile]` : ''}`;
+    // A Declined consent beside a recorded administration or puncture is reconciled, as a contrary decision is. A
+    // presumed basis is not a recorded conversation: the circumstances that allow it (an incapacitated patient with no
+    // reachable surrogate, in an emergency) are what a later reader has to be able to check, so the status carries that
+    // qualifier wherever it is recorded. This is the one home for that wording; the unused buildEvtConsentText builder
+    // that also held it has been removed.
+    const consentStatus = (status, done, action) => `${status || 'not documented'}${status === 'Presumed basis' ? ' [presumed consent basis recorded; verify and document the circumstances]' : ''}${status === 'Declined' && done ? ` [${action} recorded; reconcile]` : ''}`;
     entry('IVT discussion', a.discussion || 'not documented');
     entry('IVT consent status', consentStatus(a.consent, a.administered, 'administration'));
     const consentAfter = (value, actionTime) => validTimestamp(value, nowMs) && validTimestamp(actionTime, nowMs) && new Date(value).getTime() > new Date(actionTime).getTime();
@@ -578,6 +688,9 @@ function buildConsultationSummary(state, nowMs = Date.now()) {
     const abcd2 = numericInput(state.dapt?.abcd2, { min: 0, max: 7, integer: true });
     entry('ABCD²', abcd2 !== null ? `${abcd2}/7 (reviewed)` : hasValue(state.dapt?.abcd2) ? `[ABCD² ${String(state.dapt.abcd2).trim()} invalid; correct before interpretation]` : 'not documented');
   }
+  // The TIA disposition review decides admission against discharge, and reached no note: it is printed here,
+  // beside the score it reads. encounterTiaReadiness is null outside an acute TIA encounter, and tiaReadinessEntries(null) is [].
+  for (const [label, value] of tiaReadinessEntries(encounterTiaReadiness(state))) entry(label, value);
   entry('Discussion details', markUnfilledPrompts(state.actions.discussionDetails));
   entry('Clinician rationale / recommendations', state.rationale);
   entry('Monitoring actions documented', markUnfilledPrompts(state.actions.monitoring));
@@ -597,11 +710,14 @@ function buildConsultationSummary(state, nowMs = Date.now()) {
     // recorded administration or puncture carries the app's own "[... recorded; reconcile]" flag — the kind of
     // contradiction an oncoming team is handed over to resolve. Only the free-text 'Discussion details' stays out,
     // with the other narrative history this form leaves behind.
-    const labels = new Set(['Times', 'ABCD²', 'ICH score', 'Hunt–Hess grade', 'WFNS grade', 'Modified Fisher grade', 'Clinical grade (Hunt–Hess / WFNS)', 'UFH dose intent', 'Anticoagulant exposure', 'Last anticoagulant dose', 'LMWH dose intent', 'Anticoagulant reversal status', 'Recorded safety concerns', 'Recorded factors where IVT benefit generally outweighs risk', 'Entered values conflicting with a "No" answer', 'IVT safety review', 'Significant mass effect on imaging', 'IVT clinician decision', 'EVT clinician decision', 'Recorded reperfusion treatment', 'IVT administration', 'EVT puncture', 'EVT reperfusion', 'Recorded mTICI grade', 'IVT discussion', 'IVT consent status', 'IVT consent time', 'EVT discussion', 'EVT consent status', 'EVT consent time', 'ABC/2 volume', 'Intraventricular hemorrhage', 'Infratentorial origin', 'Clinician rationale / recommendations', 'Monitoring actions documented', 'Disposition', 'Handoff']);
+    const labels = new Set(['Times', 'ABCD²', 'TIA disposition review', 'High-risk features reviewed', 'TIA workup / follow-up gaps', 'ICH score', 'Hunt–Hess grade', 'WFNS grade', 'Modified Fisher grade', 'Clinical grade (Hunt–Hess / WFNS)', 'UFH dose intent', 'Anticoagulant exposure', 'Last anticoagulant dose', 'LMWH dose intent', 'Anticoagulant reversal status', 'Recorded safety concerns', 'Recorded factors where IVT benefit generally outweighs risk', 'Entered values conflicting with a "No" answer', 'Checklist answer to confirm', 'IVT safety review', 'Significant mass effect on imaging', 'IVT clinician decision', 'EVT clinician decision', 'Recorded reperfusion treatment', 'IVT administration', 'EVT puncture', 'EVT reperfusion', 'Recorded mTICI grade', 'IVT discussion', 'IVT consent status', 'IVT consent time', 'EVT discussion', 'EVT consent status', 'EVT consent time', 'ABC/2 volume', 'Intraventricular hemorrhage', 'Infratentorial origin', 'Clinician rationale / recommendations', 'Monitoring actions documented', 'Disposition', 'Handoff']);
     const handoffLine = line => labels.has(line.slice(0, line.indexOf(':'))) || line.startsWith('Wake-up / unknown-onset imaging screen');
     const weight = weightEntry ? ` · Wt ${weightEntry}` : weightRequired ? ' · Wt not documented' : '';
     const labItem = (label, text, required) => hasValue(text) ? `${label} ${text}` : required ? `${label} not documented` : '';
-    const labs = [labItem('Glucose', documentedMeasurement('glucose', n.glucose, ' mg/dL'), acute), labItem('Platelets', plateletText, acuteIschemic), labItem('INR', documentedMeasurement('inr', n.inr), inrRequired), labItem('aPTT', documentedMeasurement('ptt', n.ptt, ' s'), pttRequired)].filter(Boolean).join('; ');
+    // Creatinine travels when one was entered (never as a "not documented" prompt, which this short form leaves out):
+    // it drives DOAC dose review and contrast decisions for the receiving team, and it is the entry whose unit caution
+    // would otherwise reach no handoff at all.
+    const labs = [labItem('Glucose', documentedMeasurement('glucose', n.glucose, ' mg/dL'), acute), labItem('Platelets', plateletText, acuteIschemic), labItem('INR', documentedMeasurement('inr', n.inr), inrRequired), labItem('aPTT', documentedMeasurement('ptt', n.ptt, ' s'), pttRequired), labItem('Cr', documentedMeasurement('creatinine', n.creatinine, ' mg/dL'), false)].filter(Boolean).join('; ');
     // The deficit to re-examine against is the first thing the receiving team needs, and this form may carry no NIHSS
     // items at all (ICH and SAH are scored by GCS) and no Assessment. The history travels beside the medications it
     // bears on, where one was entered: a comorbidity such as CKD changes contrast and dosing decisions.
@@ -609,7 +725,7 @@ function buildConsultationSummary(state, nowMs = Date.now()) {
     return ['Team handoff', `${demographics}${weight} · ${diagnosis}${state.context === 'follow-up' ? ' · follow-up' : ''}`,
       `Deficit: ${deficit}`, lkw, `NIHSS: ${examLine}`,
       `CT (${ctTimestamp}): ${ct}`, `CTA: ${cta}`, hasValue(perfusion) ? `CTP: ${perfusion}` : '',
-      bpText ? `BP: ${documentedBp(n.presentingBP, ' mmHg')}` : acute ? 'BP: not documented' : '',
+      bpValue ? `BP: ${documentedBp(n.presentingBP, ' mmHg')}${bpAnnotation}` : acute ? 'BP: not documented' : '',
       // The receiving team needs the coagulation values behind any reversal or IVT decision.
       labs ? `Labs: ${labs}` : '',
       pastHistory ? `PMH: ${pastHistory}` : '',

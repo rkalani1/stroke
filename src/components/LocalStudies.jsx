@@ -21,7 +21,8 @@ export function LocalStudyCard({ study }) {
     <div className="flex flex-wrap items-center gap-x-2 gap-y-1"><h4 className="text-base font-bold">{study.name}</h4><span className={pairedChipRow}><span className="inline-flex items-center rounded-full border border-transparent bg-paper-2 px-2 py-0.5 text-xs font-semibold text-ink-2">{longDates(study.statusLabel.replace(SHARED_CHECK, ''))}</span><span className="inline-flex items-center rounded-full border border-line px-2 py-0.5 text-xs font-semibold text-ink-2">{study.kind}</span></span></div>
     {study.window && <p className="mt-1"><span className="font-semibold">Window:</span> {shown(study.window)}</p>}
     <p className="mt-1">{study.summary}</p>
-    <details><summary className="font-semibold">Criteria and visits</summary><div className="space-y-2 pb-3">
+    {/* Database lists four of these at once: the name says which study's criteria open (WCAG 2.4.6). */}
+    <details><summary className="font-semibold"><span>Criteria and visits</span><span className="sr-only"> · {study.name}</span></summary><div className="space-y-2 pb-3">
       {study.fullName && <p>{study.fullName}</p>}
       {lists.map(([label, items]) => <div key={label}><p className="font-semibold">{label}</p><ul className="list-disc pl-5">{items.map(item => <li key={item}>{item}</li>)}</ul></div>)}
       <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5">{facts.map(([label, value]) => <React.Fragment key={label}><dt className="font-semibold">{label}</dt><dd>{value}</dd></React.Fragment>)}</dl>
