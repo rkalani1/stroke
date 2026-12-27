@@ -20,6 +20,13 @@ const STARTS = [
 // below Evidence matches.
 export { SEARCH_TRIALS };
 const groupId = group => `qs-group-${group.toLowerCase().replace(/[^a-z]+/g, '-')}`;
+// This dialog's own controls, in document order: the field, the Esc button, and the retry offered when the
+// evidence index failed. Chromium's wrap for a modal <dialog> runs through the document body, so one Shift+Tab
+// from the field (or two Tabs) left focus on nothing at all while the dialog stayed open and went on showing a
+// highlighted row — and the three keys the footer promises answered nothing from there. The two portalled sheets
+// wrap Tab themselves (use-dialog-chrome.js); this is the same ring. The option rows are deliberately outside it:
+// they carry tabIndex -1, and the cursor over them moves with the arrow keys.
+const TAB_STOPS = 'input, button, [href]:not([tabindex="-1"])';
 
 // One search across navigation, protocols, calculators, evidence and trials.
 // Results are links; selecting one only changes the route.
@@ -79,11 +86,23 @@ export default function QuickSearch({ open, onClose, version, trials = SEARCH_TR
     if (here) requestAnimationFrame(() => window.dispatchEvent(new HashChangeEvent('hashchange')));
     else location.hash = record.href;
   };
+  const wrapTab = event => {
+    const stops = dialog.current ? [...dialog.current.querySelectorAll(TAB_STOPS)] : [];
+    if (!stops.length) return;
+    const first = stops[0], last = stops[stops.length - 1], here = document.activeElement;
+    if (!stops.includes(here)) { event.preventDefault(); first.focus(); }
+    else if (event.shiftKey && here === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && here === last) { event.preventDefault(); first.focus(); }
+  };
+  // Attached to the dialog rather than to the field, so the cursor the footer describes answers from every stop
+  // the dialog offers. Enter stays with the control that holds it (Esc, or the evidence retry); from the field it
+  // opens the highlighted row.
   const onKeyDown = event => {
     if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); onClose(); return; }
+    if (event.key === 'Tab') { wrapTab(event); return; }
     if (event.key === 'ArrowDown') { event.preventDefault(); setActive(value => Math.min(value + 1, flat.length - 1)); }
     if (event.key === 'ArrowUp') { event.preventDefault(); setActive(value => Math.max(value - 1, 0)); }
-    if (event.key === 'Enter' && flat[active]) { event.preventDefault(); go(flat[active]); }
+    if (event.key === 'Enter' && flat[active] && !event.target.closest?.('button, [href]')) { event.preventDefault(); go(flat[active]); }
   };
   // One cursor over the list. The combobox owns it (aria-activedescendant, aria-selected and the highlight all name the
   // same row), so the options are not Tab stops as well: a Tab that moved DOM focus to one row while the ARIA state and
@@ -95,11 +114,11 @@ export default function QuickSearch({ open, onClose, version, trials = SEARCH_TR
   let position = -1;
   // The native close event arrives a task after close(). If search was reopened in between (Esc,
   // then Ctrl+K straight away), that late event belongs to the old dialog and must not shut the new one.
-  return <dialog ref={dialog} className="quick-search" aria-label="Search" onClose={() => { if (!dialog.current?.open) onClose(); }} onCancel={event => { event.preventDefault(); onClose(); }} onClick={event => { if (event.target === dialog.current) onClose(); }}>
+  return <dialog ref={dialog} className="quick-search" aria-label="Search" onKeyDown={onKeyDown} onClose={() => { if (!dialog.current?.open) onClose(); }} onCancel={event => { event.preventDefault(); onClose(); }} onClick={event => { if (event.target === dialog.current) onClose(); }}>
     <div className="quick-search__panel">
       <div className="quick-search__field">
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-        <input ref={input} type="text" inputMode="search" enterKeyHint="go" role="combobox" aria-expanded="true" aria-controls="quick-search-results" aria-activedescendant={flat[active] ? `qs-${flat[active].id}` : undefined} aria-label="Search protocols, calculators, evidence and trials" placeholder="Drug, score or topic" value={query} onChange={event => setQuery(event.target.value)} onKeyDown={onKeyDown} autoComplete="off" spellCheck="false" />
+        <input ref={input} type="text" inputMode="search" enterKeyHint="go" role="combobox" aria-expanded="true" aria-controls="quick-search-results" aria-activedescendant={flat[active] ? `qs-${flat[active].id}` : undefined} aria-label="Search protocols, calculators, evidence and trials" placeholder="Drug, score or topic" value={query} onChange={event => setQuery(event.target.value)} autoComplete="off" spellCheck="false" />
         {/* The visible word starts the accessible name: "Esc" with a keyboard, "Close" on touch (shell.css). */}
         <button type="button" className="quick-search__close" onClick={onClose}><span className="quick-search__close-key">Esc<span className="sr-only">, close search</span></span><span className="quick-search__close-touch">Close<span className="sr-only"> search</span></span></button>
       </div>
