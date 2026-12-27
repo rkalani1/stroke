@@ -27,7 +27,18 @@ export function newEncounter() {
 export function encounterVolume(volume) {
   const thickness = numericInput(volume.thicknessMm, { min: Number.MIN_VALUE });
   const slices = numericInput(volume.numSlices, { min: 1, integer: true });
-  return thickness === null || slices === null ? null : calculateICHVolumeReviewed({ lengthCm: volume.a, widthCm: volume.b, slicesCm: thickness * slices / 10 });
+  if (thickness === null || slices === null) return null;
+  const slicesCm = thickness * slices / 10;
+  const result = calculateICHVolumeReviewed({ lengthCm: volume.a, widthCm: volume.b, slicesCm });
+  if (!result || result.unitWarning) return result;
+  // The shared card's plausibility check is "above 15 cm", and a tenfold slip of 1.5 cm lands on exactly 15 —
+  // the one value it misses, and the commonest slip there is. The Encounter's own caution is inclusive, so a
+  // dimension of 15 cm or more is named rather than scored silently. The shared estimate and its Protocols
+  // projection keep the published test.
+  const dimensions = [volume.a, volume.b, slicesCm].map(numericInput);
+  return dimensions.some(dimension => dimension !== null && dimension >= 15)
+    ? { ...result, unitWarning: 'Confirm all three dimensions are in centimeters. A dimension of 15 cm or more is implausible: entering millimeters for one dimension inflates ABC/2 tenfold.' }
+    : result;
 }
 // Clinical thresholds use the unrounded ABC/2 flags, never its display value.
 export function protocolVolumeEstimate(volume) {

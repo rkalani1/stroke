@@ -1,0 +1,88 @@
+import React from 'react';
+import { entryDigits, foldNumericDigits, readNumericEntry } from './numeric-entry.js';
+
+// What a clinician typed into a number field, kept so readNumericEntry — not the control — decides what
+// the entry says. The control is left as type="number" (the field grid, the phone keypad and the native
+// step behaviour all read that type); it simply no longer has the last word on the value.
+//
+// src/typed-date-time.js already does this for dates and times, because "the browser ... misreads what
+// clinicians type, without a message". The same reading is applied here, with the same shape: the typed
+// characters are collected as they arrive, an edit that moves the caret or deletes starts the reading
+// again, and the control's own value is used whenever it is the better record of the entry.
+//
+// Collected on beforeinput rather than keydown: a keypad set to another numeral system, a paste and an
+// IME all deliver their characters there, and none of them is a key press.
+const RESTART_KEY = /^(?:Backspace|Delete|Home|End|Page|Arrow|Escape|Undo|Redo|Cut|Clear)/;
+const FRESH = { base: '', typed: '', stale: true };
+
+// A control only ever drops characters from what was typed, and the field only ever shows a comma this reader
+// read as a decimal point back as that point. So a control value that is what the typed record would be with
+// characters taken out is that record, mangled — and one that holds a point the typed record cannot account
+// for (the caret moved inside the entry, or a selection was replaced) is the better record of the entry.
+const mangles = (control, candidate) => {
+  const folded = foldNumericDigits(candidate).replace(/,/g, '.');
+  let at = 0;
+  for (const character of control) {
+    at = folded.indexOf(character, at) + 1;
+    if (at === 0) return false;
+  }
+  return true;
+};
+
+// The text the entry is read from. Chromium drops the characters a number cannot hold but keeps every
+// digit, in order, so a typed entry whose digits the control kept, and from which the control's value is a
+// deletion, is the entry the control mangled. Where the control holds nothing at all, the characters typed
+// since the last restart are the only record of the entry; where neither candidate explains the control's
+// value, the control is the better record and what was typed is not trusted.
+export function entrySource({ base, typed, stale }, control) {
+  if (stale) return control;
+  for (const candidate of [base + typed, typed]) {
+    if (entryDigits(candidate) === entryDigits(control) && mangles(control, candidate)) return candidate;
+  }
+  return control === '' ? typed || base + typed : control;
+}
+
+/**
+ * Route one numeric field through the shared reader.
+ * @param value the recorded entry, as the surface stores and shows it
+ * @param onChange called with the canonical text to record, or '' for an entry that is refused
+ * @param range the field's plausible range, which decides a genuinely two-way comma (numeric-entry.js)
+ * @returns `issue` (the refusal message, or undefined), `onChange` for the control, and the handlers the
+ *   control needs. onBlurCapture rather than onBlur, so a surface's own blur guard still runs.
+ */
+export function useNumericEntry({ value, onChange, range }) {
+  const typed = React.useRef(FRESH);
+  const [entry, setEntry] = React.useState({ issue: undefined, value });
+  // A value the surface replaced by itself (a new encounter, a unit switch, an imported fact) is a new
+  // entry: nothing typed before it still describes the field, and no refusal of it still stands.
+  if (entry.value !== value) {
+    typed.current = FRESH;
+    setEntry({ issue: undefined, value });
+  }
+  const resolve = control => {
+    // Leaving the field after a refusal finds it empty, because the refusal emptied it. That is not an entry
+    // cleared on purpose: the message stands until something is typed into the field again.
+    if (entry.issue !== undefined && typed.current.stale && control === '' && String(value ?? '') === '') return;
+    const reading = readNumericEntry(entrySource(typed.current, control), { range });
+    const next = reading.status === 'ok' ? reading.text : '';
+    // A refused entry records nothing and leaves the field empty, as the app already does for an entry no
+    // control could read: the next character typed starts a fresh reading rather than extending a refusal.
+    typed.current = reading.status === 'ok' ? typed.current : FRESH;
+    if (entry.issue !== reading.message || entry.value !== next) setEntry({ issue: reading.message, value: next });
+    if (next !== value) onChange(next);
+  };
+  return {
+    issue: entry.issue,
+    onChange: resolve,
+    handlers: {
+      onFocus: () => { typed.current = FRESH; },
+      onPointerDown: () => { typed.current = FRESH; },
+      onKeyDown: event => { if (RESTART_KEY.test(event.key) || event.ctrlKey || event.metaKey) typed.current = FRESH; },
+      onBeforeInput: event => {
+        if (typed.current.stale) typed.current = { base: event.target.value ?? '', typed: '', stale: false };
+        typed.current = { ...typed.current, typed: typed.current.typed + (event.data ?? '') };
+      },
+      onBlurCapture: event => resolve(event.target.value)
+    }
+  };
+}
