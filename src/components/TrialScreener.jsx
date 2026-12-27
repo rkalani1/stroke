@@ -6,6 +6,7 @@ import { useDialogChrome } from './use-dialog-chrome.js';
 import { localStudies } from '../evidence/localStudies.js';
 import { screenerTrials } from '../evidence/screenerTrials.js';
 import { eligibilityTables } from '../evidence/eligibilityTables.js';
+import { useNumericEntry } from '../clinical/numeric-entry-control.js';
 import { evaluateAll, buildScreenerParams, CLASSIFICATION_NOTE_LABELS, createInitialScreenerState, anchoredOnsetHours, onsetToHours, numericFact, ONSET_PRESETS, STUDY_FACTS, VISIBLE_FACTS, YES_NO, withClassification, NOT_MET_TEXT, enrollmentLabel, getTimeSortingScore, toConfirm, relevantNotMet, potentialMatches, insufficientInformation, registryCheckAgeText, refinerItems, conflictNote, STALE_IMPORT_NOTE, STALE_UNMODELED_NOTE } from '../evidence/screener-eval.js';
 import { screenerPrefillFromEncounter, applyEncounterPrefill, applyAnticoagulant, answerFacts, importChanged } from '../evidence/screener-prefill.js';
 
@@ -153,11 +154,15 @@ function EncounterBanner({ prefill, onUse, applied, stale, conflict, bannerRef, 
 const noteId = field => `trial-${field}-note`;
 const Note = ({ field, note }) => note ? <small id={noteId(field)} className="block text-xs font-normal text-mute"><DotList items={note} /></small> : null;
 // An entry the criteria cannot read (out of range, fractional score) stays on screen, flagged as unknown.
+// An entry the control itself could not read is refused by the shared reader before that, in the Encounter's
+// own words: until this the screener had no unreadable-entry guard at all, so "2e" was dropped in silence and
+// a decimal comma became a ten-times-larger fact ("2,5" hours from last known well recorded as 25).
 function NumberFact({ label, field, rule, value, onChange, min, max, step = 1, unit, note, span = '' }) {
   const shown = value === 'unselected' || value === null || value === undefined ? '' : value;
-  const invalid = shown !== '' && numericFact(field, shown) === null, hint = `trial-${field}-invalid`;
+  const { issue: refused, onChange: record, handlers } = useNumericEntry({ value: shown, onChange: next => onChange(next === '' ? 'unselected' : next), range: { min, max, integer: step === 1 } });
+  const invalid = refused !== undefined || (shown !== '' && numericFact(field, shown) === null), hint = `trial-${field}-invalid`;
   // The hint sits in the label block so the input stays bottom-aligned with its grid neighbour.
-  return <label className={`workspace-field !my-0 justify-between ${span}`}><span>{label}{unit && <span className="font-normal text-mute"> ({unit})</span>}<Note field={field} note={note} />{invalid && <small id={hint} className="block text-xs font-normal text-crit-700 dark:text-crit-300">Treated as unknown: enter <span className="whitespace-nowrap">{rule}</span>.</small>}</span><input type="number" inputMode="decimal" aria-label={unit ? `${label} (${unit})` : label} aria-invalid={invalid || undefined} aria-describedby={[note && noteId(field), invalid && hint].filter(Boolean).join(' ') || undefined} min={min} max={max} step={step} placeholder="Unknown" value={shown} onChange={e => onChange(e.target.value === '' ? 'unselected' : e.target.value)} /></label>;
+  return <label className={`workspace-field !my-0 justify-between ${span}`}><span>{label}{unit && <span className="font-normal text-mute"> ({unit})</span>}<Note field={field} note={note} />{invalid && <small id={hint} role={refused ? 'alert' : undefined} className="block text-xs font-normal text-crit-700 dark:text-crit-300">{refused || <>Treated as unknown: enter <span className="whitespace-nowrap">{rule}</span>.</>}</small>}</span><input type="number" inputMode="decimal" aria-label={unit ? `${label} (${unit})` : label} aria-invalid={invalid || undefined} aria-describedby={[note && noteId(field), invalid && hint].filter(Boolean).join(' ') || undefined} min={min} max={max} step={step} placeholder="Unknown" value={shown} {...handlers} onChange={e => record(e.target.value)} /></label>;
 }
 // A fact the engine reads from another answer says so under its label (hint), as an unreadable number does.
 function SelectFact({ label, field, note, hint, value, onChange, options, span = '' }) {
@@ -223,8 +228,13 @@ function TimingSection({ state, change, nowMs, lkwChanged }) {
   const invalid = live === null && exact && onsetToHours(state.onsetVal, 'hours') === null;
   const pressed = preset => Array.isArray(state.onsetRangeHours) && state.onsetRangeHours[0] === preset.rangeHours[0] && state.onsetRangeHours[1] === preset.rangeHours[1];
   const shown = live !== null ? Math.round(live * 100) / 100 : exact ? state.onsetVal : '';
+  // Time from last known well gates every window-based filter here, so this entry goes through the same reader
+  // as every other number in the app: "2,5" is two and a half hours, not twenty-five, and an entry it refuses
+  // records no onset at all, so the line below never confirms an interval the app could not read as written.
+  const onsetEntry = useNumericEntry({ value: String(shown ?? ''), onChange: next => change({ ...NO_ONSET, onsetVal: next || null }), range: { min: 0 } });
   return <section><h2 className="mb-3">2. Time since last known well</h2><div className="flex flex-wrap gap-2">{ONSET_PRESETS.map(preset => <button key={preset.name} type="button" className={`${buttonClass} !min-w-min flex-1 basis-[30%] !px-1.5 sm:basis-[14%] lg:basis-[30%]`} aria-pressed={pressed(preset)} onClick={() => change({ onsetVal: preset.val, onsetUnit: preset.unit, onsetRangeHours: preset.rangeHours, onsetAnchorMs: null })}>{preset.name}{' '}<span className="block text-xs text-mute">{preset.desc}</span></button>)}</div>
-    <label htmlFor="trial-exact-onset" className="mt-2 block text-sm font-semibold text-ink-2">Exact hours from LKW</label><div className="workspace-field !my-1"><div className="flex flex-wrap items-center gap-2"><input id="trial-exact-onset" className="!w-auto min-w-0 flex-1 basis-24 sm:max-w-44" type="number" inputMode="decimal" aria-label="Exact hours from LKW" aria-describedby="trial-onset-note" aria-invalid={invalid || undefined} min={0} step={0.1} placeholder="Optional" value={shown} onChange={e => change({ ...NO_ONSET, onsetVal: e.target.value || null })} /><button type="button" className={buttonClass} onClick={() => change(NO_ONSET)}>Clear onset to unknown</button></div></div>
+    <label htmlFor="trial-exact-onset" className="mt-2 block text-sm font-semibold text-ink-2">Exact hours from LKW</label><div className="workspace-field !my-1"><div className="flex flex-wrap items-center gap-2"><input id="trial-exact-onset" className="!w-auto min-w-0 flex-1 basis-24 sm:max-w-44" type="number" inputMode="decimal" aria-label="Exact hours from LKW" aria-describedby={['trial-onset-note', onsetEntry.issue && 'trial-onset-entry'].filter(Boolean).join(' ')} aria-invalid={invalid || Boolean(onsetEntry.issue) || undefined} min={0} step={0.1} placeholder="Optional" value={shown} {...onsetEntry.handlers} onChange={e => onsetEntry.onChange(e.target.value)} /><button type="button" className={buttonClass} onClick={() => change(NO_ONSET)}>Clear onset to unknown</button></div></div>
+    {onsetEntry.issue && <p id="trial-onset-entry" role="alert" className="mt-2 text-sm text-crit-700 dark:text-crit-300">{onsetEntry.issue}</p>}
     <p id="trial-onset-note" className={`mt-2 text-sm ${invalid ? 'text-crit-700 dark:text-crit-300' : 'text-mute'}`}>{live !== null ? (lkwChanged ? 'Counting from the earlier imported LKW; the Encounter LKW has since changed.' : 'Live from the Encounter LKW time; updates as time passes. Editing replaces it.') : state.onsetVal === null ? 'Onset not recorded; timing remains unknown.' : invalid ? 'Not a valid interval; timing remains unknown.' : exact ? 'Exact interval entered.' : 'Selected range only; confirm the exact interval required by each study.'}</p></section>;
 }
 
