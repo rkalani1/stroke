@@ -100,7 +100,9 @@ function AddToHomeScreenSheet({ onClose }) {
         tabIndex={0}
         className="install-sheet fixed inset-x-0 bottom-0 z-[71] rounded-t-xl border border-line bg-card p-5 shadow-pop sm:inset-x-4 sm:bottom-auto sm:top-1/2 sm:mx-auto sm:max-w-md sm:-translate-y-1/2 sm:rounded-xl"
       >
-        <div className="flex items-start justify-between gap-3">
+        {/* install-sheet__head: shell.css lets the title block shrink, so at enlarged text the ✕ stays inside
+            the sheet instead of being pushed past its right edge. */}
+        <div className="install-sheet__head flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
             <span
               aria-hidden="true"
