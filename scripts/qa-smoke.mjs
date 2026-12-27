@@ -395,7 +395,7 @@ async function main() {
       const screen = page.getByRole('tabpanel', { name: 'Screener', exact: true });
       await screen.getByText('Choose a classification to see possible study profiles.', { exact: true }).waitFor({ state: 'visible' });
       await screen.getByRole('button', { name: 'Ischemic stroke', exact: true }).click();
-      await screen.getByRole('button', { name: /4.5 – 24h/ }).click();
+      await screen.getByRole('button', { name: /4\.5–24 h/ }).click();
       await screen.getByRole('heading', { name: /possible candidates/i }).waitFor({ state: 'visible' });
       await page.getByRole('tab', { name: 'Tables', exact: true }).click();
       const tables = page.getByRole('tabpanel', { name: 'Tables', exact: true });
@@ -439,10 +439,10 @@ async function main() {
         for (const term of ['EITHER lateral ventricle', 'coagulation factor deficiency', 'DNR/DNI', 'severe dementia', 'another interventional drug or device trial']) assert(note.includes(term), term);
         assert(note.includes('Confirm actual randomization can occur within 16 hours'));
         await nihss.fill('5');
-        assert((await summary.innerText()).includes('NIHSS < 6 at presentation'));
+        assert((await summary.innerText()).includes('NIHSS <6 at presentation'));
         await nihss.fill('6.5');
         assert.equal(await nihss.getAttribute('aria-invalid'), 'true');
-        assert((await summary.innerText()).includes('Confirm NIHSS ≥ 6 at presentation'));
+        assert((await summary.innerText()).includes('Confirm NIHSS ≥6 at presentation'));
         await screen.getByRole('button', { name: 'Ischemic stroke', exact: true }).click();
         // TESTED asks for the NIHSS at presentation too, so the entry stays; the GCS belongs to the ICH studies.
         assert.equal(await nihss.inputValue(), '6.5'); assert.equal(await gcs.count(), 0);

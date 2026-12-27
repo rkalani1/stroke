@@ -130,8 +130,8 @@ describe('notes, calculators and content', () => {
       'Closure may be reasonable if the patient can tolerate at least 45 days of anticoagulation [AHA 2021 · COR 2b]']));
   });
   it('labels outpatient trial tables Day 14 onward', () => {
-    expect(PHASE_LABELS.outpatient).toBe('Outpatient (Day 14 Onward)');
-    expect(eligibilityTables.filter(table => table.phase === 'outpatient').map(table => table.title)).toEqual(['Ischemic Stroke — Outpatient (Day 14 Onward)', 'Intracerebral Hemorrhage (ICH) — Outpatient (Day 14 Onward)']);
+    expect(PHASE_LABELS.outpatient).toBe('Outpatient (day 14 onward)');
+    expect(eligibilityTables.filter(table => table.phase === 'outpatient').map(table => table.title)).toEqual(['Ischemic stroke — Outpatient (day 14 onward)', 'Intracerebral hemorrhage (ICH) — Outpatient (day 14 onward)']);
   });
 });
 

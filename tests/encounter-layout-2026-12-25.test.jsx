@@ -91,14 +91,14 @@ describe('Encounter markup', () => {
 
   it('names an out-of-range detail number under its field, as the note flags it (accessibility 05)', () => {
     const details = value => renderToStaticMarkup(<EncounterDetails section="handoff" state={make({ details: { dischargeNihss: value } })} update={() => {}} />);
-    expect(details('99')).toMatch(/<input[^>]*id="encounter-detail-dischargeNihss"[^>]*aria-describedby="([^"]+)"[^>]*\/><small id="\1" class="field-error">Out of range: enter a whole number from 0 to 42\.<\/small>/);
+    expect(details('99')).toMatch(/<input[^>]*id="encounter-detail-dischargeNihss"[^>]*aria-describedby="([^"]+)"[^>]*\/><small id="\1" class="field-error">Out of range: enter a whole number 0–42\.<\/small>/);
     expect(details('99')).toContain('aria-invalid="true"');
     expect(details('42')).not.toContain('field-error');
   });
 
   it('names an out-of-range reported NIHSS under its field, like every other number', () => {
     const reported = value => render(make({ nihssSource: 'reported', reportedNihss: value }));
-    expect(reported('50')).toMatch(/<input[^>]*id="input-reported-nihss"[^>]*aria-describedby="([^"]+)"[^>]*\/><small id="\1" class="field-error">Out of range: enter a whole number from 0 to 42\.<\/small>/);
+    expect(reported('50')).toMatch(/<input[^>]*id="input-reported-nihss"[^>]*aria-describedby="([^"]+)"[^>]*\/><small id="\1" class="field-error">Out of range: enter a whole number 0–42\.<\/small>/);
     for (const value of ['', '42']) expect(reported(value)).not.toContain('field-error');
   });
 

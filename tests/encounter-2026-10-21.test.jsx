@@ -220,7 +220,7 @@ describe('entries that cannot be used are named where they are entered', { timeo
     await next.click();
     expect(await page.evaluate(() => document.activeElement?.id)).toBe('input-weight');
     await page.fill('#calc-aspects', '11');
-    expect(await page.locator('#calc-aspects').evaluate(node => [node.getAttribute('aria-invalid'), document.getElementById(node.getAttribute('aria-describedby'))?.textContent])).toEqual(['true', 'Out of range: enter a whole number from 0 to 10.']);
+    expect(await page.locator('#calc-aspects').evaluate(node => [node.getAttribute('aria-invalid'), document.getElementById(node.getAttribute('aria-describedby'))?.textContent])).toEqual(['true', 'Out of range: enter a whole number 0–10.']);
     await page.evaluate(() => { for (const d of document.querySelectorAll('#tabpanel-encounter details:not([open])')) d.open = true; });
     await field('EVT puncture timestamp (local)').fill('2026-10-21T11:30');
     expect(await page.locator('#handoff .workspace-result', { hasText: 'EVT puncture' }).innerText()).toBe('Check EVT puncture: future, invalid or an unresolved repeated hour; flagged in the note until corrected.');

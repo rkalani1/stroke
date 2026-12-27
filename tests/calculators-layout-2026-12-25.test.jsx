@@ -377,7 +377,7 @@ describe('Calculators worksheets', { timeout: 120000 }, () => {
     for (const [label, value] of [['Age (years)', '71'], ['Weight (kg)', '120'], ['Height (cm)', '17'], ['Measured neck circumference (cm)', '43']]) await sheet.getByLabel(label, { exact: true }).fill(value);
     const height = sheet.getByLabel('Height (cm)', { exact: true });
     expect(await height.getAttribute('aria-invalid')).toBe('true');
-    expect(await height.evaluate(node => document.getElementById(node.getAttribute('aria-describedby')).textContent)).toBe('Out of range: enter 50 to 250.');
+    expect(await height.evaluate(node => document.getElementById(node.getAttribute('aria-describedby')).textContent)).toBe('Out of range: enter 50–250.');
     await height.fill('170');
     await sheet.getByLabel('Sex', { exact: true }).selectOption('M');
     for (const [label, text] of [['Loud snoring (+1)', 'Yes'], ['Frequent daytime tiredness / sleepiness (+1)', 'No'], ['Observed stopping breathing during sleep (+1)', 'No'], ['High blood pressure or treatment for hypertension (+1)', 'Yes']]) await answer('stop-bang', label, text);

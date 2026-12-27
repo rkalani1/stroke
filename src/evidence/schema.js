@@ -191,6 +191,11 @@ export function validateGuideline(g, ctx = {}) {
   pushIf(errors, !KEBAB_ID.test(g.id || ''), `${where}: id must be kebab-case`);
   pushIf(errors, !g.name, `${where}: name required`);
   pushIf(errors, !g.organization, `${where}: organization required`);
+  // Same verification contract as citations and recommendations: every shipped
+  // guideline record carries both fields, so the gate checks them here too.
+  pushIf(errors, !VERIFICATION_VALUES.includes(g.verificationStatus), `${where}: verificationStatus invalid`);
+
+  checkVerificationNotes(g, where, errors);
 
   if (ctx.knownCitationIds && g.citationId && !ctx.knownCitationIds.has(g.citationId)) {
     errors.push(`${where}: citationId references unknown citation '${g.citationId}'`);

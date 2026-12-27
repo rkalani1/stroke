@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## v7.23.0 — 2026-12-27 — One name, one unit, one form
+
+A fourth round enumerated four more classes: every scoring function against an implementation written from its
+published definition alone, every claim that cites a source against that source, every code path no test reaches,
+and every string a clinician can read. The two that decide what a clinician is told came back clean — 53 functions
+compared over 6,076,300 inputs, and 2,484 citation-bearing statements, with the single disagreement in each
+refuted on the source. Twenty findings in the other two are fixed here.
+
+- **The modified Rankin Scale is defined once.** It was written three ways across the Encounter, and the three did
+  not agree with each other; they now agree with the published scale.
+- **One unit and one comparison, everywhere.** Platelet counts were written four ways; a bound was "from 0 to 42"
+  in one place and "0–42" in another; the trial profiles mixed "≥50%" with "≥ 50%", hyphens with en dashes, and
+  "hours" with "h" inside a single chip. The app says one thing per concept now, in the form it already used most,
+  and four trial criteria were corrected to the words their registry records use.
+- **A trial screen that cannot load says so**, instead of leaving the question silently unanswered.
+- **A validator that nothing called is called**, and a test that claimed to exercise a dialog's scrolling now does.
+
 ## v7.22.2 — 2026-12-27 — A second tap opens the tab, it does not scroll to the top
 
 - **Two taps in quick succession no longer throw away where you were.** Tapping the tab you are already on returns

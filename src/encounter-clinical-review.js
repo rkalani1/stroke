@@ -370,10 +370,13 @@ export function evaluateVideoTreatment({ note = {}, clock, aspects, pcAspects, m
 
 // GCS owner structured assessment aid, checked 2026-10-01:
 // https://www.glasgowcomascale.org/download-aid/
+// The aid's responses in this app's US spelling and grammar, not a verbatim copy: it prints
+// "Orientated" and "Obey commands" where these labels read "Oriented" and "Obeys commands". Keep the
+// whole list in one spelling — "Localising" beside "Oriented" told a reader the labels were quoted.
 export const GCS_RESPONSES = {
   eye: ['None', 'To pressure', 'To sound', 'Spontaneous'],
   verbal: ['None', 'Sounds', 'Words', 'Confused', 'Oriented'],
-  motor: ['None', 'Extension', 'Abnormal flexion', 'Normal flexion', 'Localising', 'Obeys commands']
+  motor: ['None', 'Extension', 'Abnormal flexion', 'Normal flexion', 'Localizing', 'Obeys commands']
 };
 // Do not total an untestable component or impute one.
 export function reviewedGcs(items = {}) {

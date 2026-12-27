@@ -129,7 +129,7 @@ describe('NIHSS bulk-entry provenance travels with the import (trials-code#2, e2
 });
 
 describe('MR-PICS reports only what was answered (trials-code#3)', () => {
-  // NCT06506279: "Levels of hemiparesis that warrant surgical intervention (upper limb impairment)"; UEFM 25-45.
+  // NCT06506279: "Levels of hemiparesis that warrant surgical intervention (upper limb impairment)"; UEFM 25–45.
   it('does not claim unilateral weakness from a generic upper-limb deficit', () => {
     const r = evaluate('MR-PICS', { classification: 'ischemic', onsetVal: 8, onsetUnit: 'months', age: 60, currentMrs: 3, ueWeakness: true, availability_54w: true,
       exclusions: { exTherapeuticAnticoagulation: false, exHistoryDvtPe: false, exSeizures: false, exSpontaneousHemorrhagicStroke: false, exPregnancy: false, exMrPicsCommunication: false } });
@@ -147,7 +147,7 @@ describe('the copied summary reports only exclusion answers the refiner shows (t
     const at = hours => S({ classification: 'ich', onsetVal: hours, onsetUnit: 'hours', exclusions: { exSecondaryIch: true } });
     expect(refinerItems(at(10)).map(i => i.id)).toContain('exSecondaryIch');
     expect(evaluateAll(at(10)).briefingNote).toContain(`Exclusions recorded: ${label}: present`);
-    // MINUTE (the item's only study) is outside ≤ 16 h at 30 h, so the refiner no longer asks.
+    // MINUTE (the item's only study) is outside ≤16 h at 30 h, so the refiner no longer asks.
     expect(refinerItems(at(30)).map(i => i.id)).not.toContain('exSecondaryIch');
     expect(evaluateAll(at(30)).briefingNote).not.toContain(label);
     expect(refinerItems(at(15)).map(i => i.id)).toContain('exSecondaryIch');
@@ -288,30 +288,32 @@ describe('Encounter conflicts never make a screen less cautious (e2e#6 verificat
 });
 
 describe('registry wording re-read on 2026-10-22', () => {
-  // The SISTER wording checks (reperfusion candidacy, bleeding-risk exclusions, MRI ASPECTS ≥ 7, NIHSS 4–5)
+  // The SISTER wording checks (reperfusion candidacy, bleeding-risk exclusions, MRI ASPECTS ≥7, NIHSS 4–5)
   // left with SISTER on 2026-11-01; TESTED keeps the MRI ASPECTS check, in the prompts and the copied summary.
   it('TESTED asks for the MRI ASPECTS threshold', () => {
     // TESTED (NCT05911568): "CT ... ASPECT score ≥3 or MRI ASPECT score ≥4".
-    expect(toConfirm(evaluate('TESTED', { classification: 'ischemic', aspects: 3 }))).toContain('If ASPECTS was scored on MRI (DWI), confirm MRI ASPECTS ≥ 4');
+    expect(toConfirm(evaluate('TESTED', { classification: 'ischemic', aspects: 3 }))).toContain('If ASPECTS was scored on MRI (DWI), confirm MRI ASPECTS ≥4');
     const note = evaluateAll(S({ classification: 'ischemic', onsetVal: 10, age: 60, nihss: 8, aspects: 8, preMrs: 3 })).briefingNote;
-    expect(note).toContain('If ASPECTS was scored on MRI (DWI), confirm MRI ASPECTS ≥ 4');
+    expect(note).toContain('If ASPECTS was scored on MRI (DWI), confirm MRI ASPECTS ≥4');
   });
 
-  it('STEP reads presentation to the enrolling hospital, not hours at screening (NCT06289985)', () => {
+  it('STEP reads presentation to the study hospital, not hours at screening (NCT06289985)', () => {
     // EVT expansion domain inclusion 3: "Presentation to enrolling hospital within 24 hours of last known well/stroke onset".
+    // The app says "study hospital" throughout, because one control answers this for both STEP and TESTED
+    // (TESTED's own registry inclusion 3 reads "study hospital"); STEP's sourceGaps keeps the registry's word.
     const facts = { classification: 'ischemic', onsetVal: 24.5, age: 70, nihss: 3, vessel: 'ica_m1', aspects: 9, preMrs: 0 };
     const presented = evaluate('STEP', { ...facts, presentedWithin24h: true });
     expect(presented.status).not.toBe('excluded');
-    expect(presented.matchedCriteria).toContain('Presented to the enrolling hospital ≤ 24 h from LKW');
-    expect(evaluate('STEP', { ...facts, presentedWithin24h: false }).exclusionReasons).toContain('Did not present to the enrolling hospital within 24 h of LKW');
+    expect(presented.matchedCriteria).toContain('Presented to the study hospital ≤24 h from LKW');
+    expect(evaluate('STEP', { ...facts, presentedWithin24h: false }).exclusionReasons).toContain('Did not present to the study hospital within 24 h of LKW');
     const unknown = evaluate('STEP', facts);
     expect([unknown.status, unknown.completeness]).toEqual(['pending', 'insufficient-information']);
-    expect(toConfirm(unknown)).toContain('Confirm presentation to the enrolling hospital ≤ 24 h from LKW');
-    // Puncture ≤ 2 h from qualifying imaging stays a to-confirm item whatever the timing.
-    expect(toConfirm(unknown)).toContain('Confirm arterial puncture can start ≤ 2 h from qualifying CTA/MRA or CTP/MRP imaging and the occlusion is not suspected to be chronic');
+    expect(toConfirm(unknown)).toContain('Confirm presentation to the study hospital ≤24 h from LKW');
+    // Puncture ≤2 h from qualifying imaging stays a to-confirm item whatever the timing.
+    expect(toConfirm(unknown)).toContain('Confirm arterial puncture can start ≤2 h from qualifying CTA/MRA or CTP/MRP imaging and the occlusion is not suspected to be chronic');
     expect(STUDY_FACTS.ischemic.find(([key]) => key === 'presentedWithin24h')[3]).toEqual(['STEP', 'TESTED']);
     // Within 24 h at screening still meets the timing criterion without the presentation fact.
-    expect(evaluate('STEP', { ...facts, onsetVal: 3 }).matchedCriteria).toContain('Within 24 h of LKW at screening (so presented ≤ 24 h)');
+    expect(evaluate('STEP', { ...facts, onsetVal: 3 }).matchedCriteria).toContain('Within 24 h of LKW at screening (so presented ≤24 h)');
   });
 
   it('INTERCEPT does not call a TIA imaging-positive before imaging is entered (NCT05723926 inclusion 2)', () => {
@@ -327,7 +329,7 @@ describe('registry wording re-read on 2026-10-22', () => {
     expect(aspire.pendingLabel).toBe('Confirm no earlier ICH within the 12 months before the index ICH');
     expect(aspire.error).toBe('Excludes an earlier ICH within the 12 months before the index ICH');
     // SCOUTS-3 exclusion 5: "Use of positive airway pressure within 14 days prior to stroke".
-    expect(item('exCpapUse14d').label).toBe('Positive airway pressure (e.g., CPAP) use within 14 days before the stroke');
+    expect(item('exCpapUse14d').label).toBe('Positive airway pressure use (e.g., CPAP) within 14 days before the stroke');
     expect(trial('SCOUTS-3').eligibility.exclusions.find(e => e.field === 'exCpapUse14d').pendingLabel).toBe('Confirm no positive airway pressure use (CPAP or other PAP) within 14 days before the stroke');
     // VERIFY exclusion 1: "UE injury or conditions on paretic side that limited use prior to the stroke".
     expect(item('exPriorUeCondition').label).toBe('Prior paretic-side upper extremity condition limiting use');

@@ -58,7 +58,7 @@ describe('labels and pathways', () => {
   it('uses the registry term for STEP branch 2', () => {
     const r = evaluateAll({ ...createInitialScreenerState(), classification: 'ischemic', onsetVal: 3, onsetUnit: 'hours', age: 70, nihss: 10, aspects: 8, preMrs: 0, vessel: 'm2_m3_nd' });
     const step = [...r.eligible, ...r.pending].find(i => i.trial.acronym === 'STEP');
-    expect(step.matchedCriteria).toContain('Meets Branch 2 (Medium/distal vessel occlusion: NIHSS ≥ 8 + non-dominant/co-dominant M2 or M3)');
+    expect(step.matchedCriteria).toContain('Meets Branch 2 (Medium/distal vessel occlusion: NIHSS ≥8 + non-dominant/co-dominant M2 or M3)');
     expect(JSON.stringify(trial('STEP'))).not.toContain('Severe MVO');
   });
   it('uses generic consult pathways', () => {

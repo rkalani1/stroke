@@ -39,17 +39,17 @@ describe('TESTED reads the presenting NIHSS, not the current one', () => {
   it('keeps a patient who presented with 14 and scores 2 on day 3', () => {
     const r = evaluate('TESTED', { ...facts, nihss: 2, minutePresentationNihss: 14 });
     expect([r.status, r.completeness]).toEqual(['pending', 'potential-match']);
-    expect(r.matchedCriteria).toContain('NIHSS at presentation is 14 (meets ≥ 6)');
+    expect(r.matchedCriteria).toContain('NIHSS at presentation is 14 (meets ≥6)');
   });
   it('is not met with a presenting score of 5, whatever the current score', () => {
     const r = evaluate('TESTED', { ...facts, nihss: 20, minutePresentationNihss: 5 });
-    expect([r.status, r.exclusionReasons]).toEqual(['excluded', ['NIHSS < 6 at presentation']]);
+    expect([r.status, r.exclusionReasons]).toEqual(['excluded', ['NIHSS <6 at presentation']]);
   });
   it('stays unknown while only the current score is known', () => {
     for (const nihss of [2, 20]) {
       const r = evaluate('TESTED', { ...facts, nihss });
       expect([r.status, r.completeness, r.unknownModeledCount], `NIHSS ${nihss}`).toEqual(['pending', 'insufficient-information', 1]);
-      expect(r.pendingCriteria).toContain('Confirm NIHSS ≥ 6 at presentation');
+      expect(r.pendingCriteria).toContain('Confirm NIHSS ≥6 at presentation');
     }
   });
   it('a low current NIHSS in the Encounter neither answers it nor drops TESTED from the acute prompt', () => {
@@ -70,20 +70,22 @@ describe('TESTED presentation within 24 h of LKW', () => {
   const facts = { classification: 'ischemic', age: 70, vessel: 'ica_m1', preMrs: 3, aspects: 6, minutePresentationNihss: 12, exclusions: absent('TESTED') };
   it.each([
     ['3 h from LKW, not answered', hours(3), 'potential-match'], ['24 h, not answered', hours(24), 'potential-match'],
-    ['the 4.5 – 24 h preset, not answered', preset('4.5 – 24h'), 'potential-match'],
-    ['24.1 h, not answered', hours(24.1), 'insufficient-information'], ['the 24 h – 7 d preset, not answered', preset('24h – 7d'), 'insufficient-information'],
+    ['the 4.5 – 24 h preset, not answered', preset('4.5–24 h'), 'potential-match'],
+    ['24.1 h, not answered', hours(24.1), 'insufficient-information'], ['the 24 h – 7 d preset, not answered', preset('24 h–7 days'), 'insufficient-information'],
     ['30 h, presented in time', { ...hours(30), presentedWithin24h: true }, 'potential-match']
   ])('%s', (_, timing, completeness) => {
     const r = evaluate('TESTED', { ...facts, ...timing });
     expect([r.status, r.completeness]).toEqual(['pending', completeness]);
-    expect(r.pendingCriteria.includes('Confirm presentation to the study hospital ≤ 24 h from LKW')).toBe(completeness !== 'potential-match');
+    expect(r.pendingCriteria.includes('Confirm presentation to the study hospital ≤24 h from LKW')).toBe(completeness !== 'potential-match');
   });
-  // NCT06289985 inclusion 3: "Presentation to enrolling hospital within 24 hours of last known well/stroke onset".
+  // NCT06289985 inclusion 3: "Presentation to enrolling hospital within 24 hours of last known well/stroke onset";
+  // NCT05911568 inclusion 3 reads "study hospital". One control answers both, so the app says "study hospital"
+  // throughout and STEP's sourceGaps keeps the registry's own word (STR-12, 2026-12-27).
   const step = { classification: 'ischemic', age: 66, nihss: 3, vessel: 'ica_m1', aspects: 9, preMrs: 0, exclusions: absent('STEP') };
   const verdict = (acronym, base, hospital, patch) => {
     const r = evaluate(acronym, { ...base, ...patch }), late = `Did not present to the ${hospital} hospital within 24 h of LKW`;
     if (r.status === 'excluded') { expect(r.exclusionReasons).toEqual([late]); return 'not met'; }
-    return r.pendingCriteria.includes(`Confirm presentation to the ${hospital} hospital ≤ 24 h from LKW`) ? 'to confirm' : 'met';
+    return r.pendingCriteria.includes(`Confirm presentation to the ${hospital} hospital ≤24 h from LKW`) ? 'to confirm' : 'met';
   };
   it.each([
     // LKW; then the verdict with no answer, with "Yes" and with "No". Within 24 h the clock contradicts a "No".
@@ -91,11 +93,11 @@ describe('TESTED presentation within 24 h of LKW', () => {
     ['unknown', {}, ['to confirm', 'met', 'not met']], ['unreadable', hours('-1'), ['to confirm', 'met', 'not met']]
   ])('STEP and TESTED with an LKW of %s', (_, timing, expected) => {
     const verdicts = (...study) => ['unselected', true, false].map(presentedWithin24h => verdict(...study, { ...timing, presentedWithin24h }));
-    expect(verdicts('STEP', step, 'enrolling'), 'STEP').toEqual(expected);
+    expect(verdicts('STEP', step, 'study'), 'STEP').toEqual(expected);
     expect(verdicts('TESTED', facts, 'study'), 'TESTED').toEqual(expected);
   });
   it('names the study hospital in the question, so an earlier arrival elsewhere is not a "Yes"', () => {
-    expect(markup(<TrialScreener initialState={S({ classification: 'ischemic' })} />)).toContain('aria-label="Presented to the study hospital ≤ 24 h from LKW"');
+    expect(markup(<TrialScreener initialState={S({ classification: 'ischemic' })} />)).toContain('aria-label="Presented to the study hospital ≤24 h from LKW"');
   });
 });
 
@@ -207,7 +209,7 @@ describe('INTERCEPT timing groups', () => {
   // stroke, with index stroke occurring 6 to 52 weeks from enrollment". Not yet open locally, so never listed as a candidate.
   const facts = { classification: 'ischemic', age: 70, afibHistory: true, exclusions: absent('INTERCEPT') };
   it('meets the timing criterion across the 30 – 180 d preset on OAC, and leaves it open otherwise', () => {
-    const at = takingOac => evaluate('INTERCEPT', { ...facts, ...preset('30 – 180d'), takingOac });
+    const at = takingOac => evaluate('INTERCEPT', { ...facts, ...preset('30–180 days'), takingOac });
     expect([at(true).status, at(true).completeness]).toEqual(['soon', 'potential-match']);
     expect(at(true).matchedCriteria).toContain('Timing group: index stroke within 52 weeks before enrollment while on OAC at the index stroke');
     for (const takingOac of [false, 'unselected']) expect([at(takingOac).status, at(takingOac).completeness], String(takingOac)).toEqual(['soon', 'insufficient-information']);
@@ -225,12 +227,12 @@ describe('MINUTE, ASPIRE and SATURN state their limits where they are read', () 
   it('MINUTE names the 2-hour arrival limit in its window label, so the Encounter prompt shows it', () => {
     // NCT07260916 inclusion 8: "Randomization within 16 hours from LKW and within 2 hours of arrival to the randomizing center."
     const minute = prompted(acuteEncounter({ diagnosisCategory: 'ich', age: '60' }, 3)).find(t => t.acronym === 'MINUTE');
-    expect(minute.enrollmentWindowText).toBe('≤ 16 hours; randomize ≤ 2 hours from arrival');
+    expect(minute.enrollmentWindowText).toBe('≤16 h; randomize ≤2 h from arrival');
   });
   it('ASPIRE lists its laboratory, blood pressure and device exclusions with their thresholds', () => {
     // NCT03907046: "Serum creatinine ≥2.5 mg/dL"; "hemoglobin <8 g/dL"; "<100 x 10^9/L"; "Child-Pugh score B or C"; "≥180 mm Hg".
     const listed = trial('ASPIRE').exactExclusionCriteria.join(' '), asked = toConfirm(evaluate('ASPIRE', { classification: 'ich' })).join(' ');
-    for (const limit of [/creatinine ≥ 2\.5 mg\/dL/, /hemoglobin \(< 8 g\/dL\)|hemoglobin < 8 g\/dL/, /< 100 × 10⁹\/L/, /Child-Pugh B/, /systolic BP ≥ 180 mmHg/, /left atrial appendage closure/, /aspirin or apixaban/, /breastfeeding/]) {
+    for (const limit of [/creatinine ≥2\.5 mg\/dL/, /hemoglobin \(<8 g\/dL\)|hemoglobin <8 g\/dL/, /<100 × 10⁹\/L/, /Child-Pugh B/, /systolic BP ≥180 mmHg/, /left atrial appendage closure/, /aspirin or apixaban/, /breastfeeding/]) {
       expect(listed).toMatch(limit);
       expect(asked).toMatch(limit);
     }
@@ -241,10 +243,10 @@ describe('MINUTE, ASPIRE and SATURN state their limits where they are read', () 
   it('SATURN times its ICH score at presentation in the criteria, the question, the prompt and the reason', () => {
     // NCT03936361 exclusion 11: "ICH score >3 upon presentation." Enrollment can follow up to 7 days later.
     const saturn = trial('SATURN'), item = evaluation.EXCLUSION_ITEMS.find(entry => entry.id === 'exIchScore3');
-    expect(saturn.exactExclusionCriteria).toContain('ICH score > 3 on presentation');
-    expect([item.label, item.trials]).toEqual(['ICH score > 3 on presentation', ['SATURN']]);
-    expect(toConfirm(evaluate('SATURN', { classification: 'ich' }))).toContain('Confirm the ICH score on presentation was ≤ 3');
-    expect(evaluate('SATURN', { classification: 'ich', exclusions: { exIchScore3: true } }).exclusionReasons).toEqual(['Excludes ICH score > 3 on presentation']);
+    expect(saturn.exactExclusionCriteria).toContain('ICH score >3 on presentation');
+    expect([item.label, item.trials]).toEqual(['ICH score >3 on presentation', ['SATURN']]);
+    expect(toConfirm(evaluate('SATURN', { classification: 'ich' }))).toContain('Confirm the ICH score on presentation was ≤3');
+    expect(evaluate('SATURN', { classification: 'ich', exclusions: { exIchScore3: true } }).exclusionReasons).toEqual(['Excludes ICH score >3 on presentation']);
   });
 });
 

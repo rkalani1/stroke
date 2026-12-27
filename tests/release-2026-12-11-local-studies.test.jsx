@@ -42,7 +42,7 @@ describe('local studies without a registry record', () => {
 describe('TESTED enrollment window (local study team, 2026-05-26)', () => {
   it('screens up to 6 days from LKW: presentation within 24 h, then enrollment within 5 days', () => {
     const t = trial('TESTED');
-    expect(t.enrollmentWindowText).toBe('Presentation ≤ 24 hours; enroll ≤ 5 days after presentation');
+    expect(t.enrollmentWindowText).toBe('Presentation ≤24 h; enroll ≤5 days after presentation');
     expect(t.eligibility.criteria.find(c => c.field === 'onsetDays').value).toBe(6);
     expect(t.sourceGaps.at(-1)).toMatch(/^Local study-team note 2026-05-26: .*up to 5 days after presentation/);
   });

@@ -2,14 +2,18 @@
 // criteria are shared with Database; reference-only profiles (not screened)
 // appear here when recruiting. Profiles that are not enrolling are Database-only.
 import { screenerTrials } from './screenerTrials.js';
-export const PHASE_LABELS = {"acute": "Acute (Onset ≤ 24 Hours)", "inpatient": "Inpatient (Admission to Day 30)", "outpatient": "Outpatient (Day 14 Onward)"};
-export const CATEGORY_LABELS = {"ischemic": "Ischemic Stroke", "ich": "Intracerebral Hemorrhage (ICH)"};
+// Sentence case, as the phase headings and every other label outside the protected Protocols content
+// are: these are the names the table's accessible name and the copy label are built from, so a
+// screen-reader user and a sighted colleague hear and read the same group name. They must stay
+// identical to PHASE_DISPLAY in src/components/EligibilityTables.jsx, which renders the heading.
+export const PHASE_LABELS = {"acute": "Acute (onset ≤ 24 hours)", "inpatient": "Inpatient (admission to day 30)", "outpatient": "Outpatient (day 14 onward)"};
+export const CATEGORY_LABELS = {"ischemic": "Ischemic stroke", "ich": "Intracerebral hemorrhage (ICH)"};
 const groups = [
   {
     "id": "ischemic-acute",
     "category": "ischemic",
     "phase": "acute",
-    "title": "Ischemic Stroke — Acute (Onset ≤ 24 Hours)",
+    "title": "Ischemic stroke — Acute (onset ≤ 24 hours)",
     "trials": [
       "STEP",
       "PICASSO",
@@ -24,7 +28,7 @@ const groups = [
     "id": "ischemic-inpatient",
     "category": "ischemic",
     "phase": "inpatient",
-    "title": "Ischemic Stroke — Inpatient (Admission to Day 30)",
+    "title": "Ischemic stroke — Inpatient (admission to day 30)",
     "trials": [
       "VERIFY",
       "TESTED",
@@ -37,7 +41,7 @@ const groups = [
     "id": "ischemic-outpatient",
     "category": "ischemic",
     "phase": "outpatient",
-    "title": "Ischemic Stroke — Outpatient (Day 14 Onward)",
+    "title": "Ischemic stroke — Outpatient (day 14 onward)",
     "trials": [
       "CLARITY",
       "TELE-REHAB-2",
@@ -50,7 +54,7 @@ const groups = [
     "id": "ich-acute",
     "category": "ich",
     "phase": "acute",
-    "title": "Intracerebral Hemorrhage (ICH) — Acute (Onset ≤ 24 Hours)",
+    "title": "Intracerebral hemorrhage (ICH) — Acute (onset ≤ 24 hours)",
     "trials": [
       "MINUTE",
       "SATURN"
@@ -60,7 +64,7 @@ const groups = [
     "id": "ich-inpatient",
     "category": "ich",
     "phase": "inpatient",
-    "title": "Intracerebral Hemorrhage (ICH) — Inpatient (Admission to Day 30)",
+    "title": "Intracerebral hemorrhage (ICH) — Inpatient (admission to day 30)",
     "trials": [
       "SATURN",
       "SCOUTS-3",
@@ -71,7 +75,7 @@ const groups = [
     "id": "ich-outpatient",
     "category": "ich",
     "phase": "outpatient",
-    "title": "Intracerebral Hemorrhage (ICH) — Outpatient (Day 14 Onward)",
+    "title": "Intracerebral hemorrhage (ICH) — Outpatient (day 14 onward)",
     "trials": [
       "ASPIRE",
       "TELE-REHAB-2"

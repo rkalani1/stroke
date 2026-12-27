@@ -1,11 +1,17 @@
 import { reviewedNumber } from './reviewed-number.js';
+import { MRS_DESCRIPTORS } from './supplementary-calculators.js';
 
 const LB_KG = 0.45359237;
-export const MRS_OPTIONS = [
-  ['', 'Not assessed'], ['0', '0 · No symptoms'], ['1', '1 · No significant disability'],
-  ['2', '2 · Slight disability; independent in own affairs'], ['3', '3 · Some help; walks independently'],
-  ['4', '4 · Help with walking and bodily needs'], ['5', '5 · Constant nursing care'], ['6', '6 · Death']
-];
+// One wording defines the mRS. The Baseline mRS select names each grade with the leading clause of the
+// Calculators' mRS descriptor card (MRS_DESCRIPTORS, the app's cited paraphrase of van Swieten et al.,
+// Stroke 1988), so the Encounter cannot drift from the reference a clinician opens beside it. That keeps
+// the published grade names on 3-5 ("Moderate", "Moderately severe", "Severe disability") and keeps
+// grade 1 ("Symptoms without significant disability") distinguishable from grade 0, which matters because
+// the app applies prestroke mRS 0-1 as its EVT gate. Separator: the em dash the GCS selects and the
+// discharge / follow-up mRS selects on this same tab use.
+// Drop a trailing parenthetical first, so grade 6 is "Death", not "Death (recorded outcome".
+const mrsGradeName = descriptor => descriptor.replace(/\s*\([^)]*\)/g, '').replace(/[.;].*$/, '').trim();
+export const MRS_OPTIONS = [['', 'Not assessed'], ...MRS_DESCRIPTORS.map((descriptor, grade) => [String(grade), `${grade} — ${mrsGradeName(descriptor)}`])];
 export function weightInKg(value, unit) {
   if (value === '') return '';
   const number = Number(value);
@@ -32,7 +38,10 @@ export function entryIssue(value, range, shown = range) {
   const [min = -Infinity, max = Infinity, above, whole] = range, number = reviewedNumber(value);
   if (number !== null && (above ? number > min : number >= min) && number <= max && (!whole || Number.isInteger(number))) return false;
   const [low, high = Infinity, over, integer] = shown;
-  return `Out of range: enter ${integer ? 'a whole number ' : ''}${high < Infinity ? `${over ? `above ${low}, up` : integer ? `from ${low}` : low} to ${high}` : over ? `above ${low}` : `${integer ? 'of ' : ''}${low} or more`}.`;
+  // One shape per bound. An inclusive two-sided bound prints as `low–high`, the form the Trials
+  // screener ("enter a whole number 0–42") and this tab's own field labels ("Reported NIHSS total
+  // (0–42)") already use; an excluded lower bound cannot be written as a range, so it keeps its words.
+  return `Out of range: enter ${integer ? 'a whole number ' : ''}${high < Infinity ? (over ? `above ${low}, up to ${high}` : `${low}–${high}`) : over ? `above ${low}` : `${integer ? 'of ' : ''}${low} or more`}.`;
 }
 export function nihssKeyboardOption(item, key) {
   if (/^[0-4]$/.test(key)) return item.options.find(option => option.endsWith(`(${key})`));

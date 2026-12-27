@@ -107,7 +107,7 @@ describe('profile corrections from the registry text read on 2026-10-21', () => 
     expect(r.status).toBe('soon'); // not yet open locally (2026-12-11)
     expect(r.completeness).toBe('potential-match');
     const c = toConfirm(r).join(' ');
-    for (const re of [/ARAT 14–44/, /Box & Block ≥ 1 block in 60 s/, /no surrogate consent/, /GDS > 10\/15/, /MoCA < 22/, /English or Spanish/, /1\.5-hour drive/, /MRI contraindication/, /isolation precautions/, /Negative pregnancy test required if of child-bearing potential/]) expect(c).toMatch(re);
+    for (const re of [/ARAT 14–44/, /Box & Block ≥1 block in 60 s/, /no surrogate consent/, /GDS >10\/15/, /MoCA <22/, /English or Spanish/, /1\.5-hour drive/, /MRI contraindication/, /isolation precautions/, /Negative pregnancy test required if of child-bearing potential/]) expect(c).toMatch(re);
     expect(trial('TELE-REHAB-2').exactExclusionCriteria.join(' ')).toMatch(/Pregnant/);
   });
 
@@ -120,7 +120,7 @@ describe('profile corrections from the registry text read on 2026-10-21', () => 
     for (const re of [/history of pneumothorax or bullous emphysema/, /general anesthesia or conscious sedation within 48 h before the planned sleep study/, /CSF leak or pneumocephalus within 3 months/, /aspiration risk/]) expect(scouts).toMatch(re);
     expect(toConfirm(evaluate('VERIFY', { classification: 'ischemic' })).join(' ')).toMatch(/behavioral testing at 48–120 h, TMS at 72–168 h and MRI at 48–168 h/);
     const mrPics = toConfirm(evaluate('MR-PICS', { classification: 'ischemic' })).join(' ');
-    for (const re of [/NIHSS item 11 = 2/, /occupational, physical or speech therapy outside the protocol/, /GDS > 10/]) expect(mrPics).toMatch(re);
+    for (const re of [/NIHSS item 11 = 2/, /occupational, physical or speech therapy outside the protocol/, /GDS >10/]) expect(mrPics).toMatch(re);
     // NCT06506279 brief summary: "We will be structuring this study as an open prospective feasibility study."
     expect(trial('MR-PICS').sourceHypothesisText).toMatch(/^Open prospective feasibility study/);
   });
@@ -128,9 +128,9 @@ describe('profile corrections from the registry text read on 2026-10-21', () => 
   it('MINUTE states the screening-time interval, never an assumed randomization time (NCT07260916)', () => {
     // Inclusion 8: "Randomization within 16 hours from LKW and within 2 hours of arrival to the randomizing center."
     const met = evaluate('MINUTE', { classification: 'ich', onsetVal: 3 });
-    expect(met.matchedCriteria).toContain('Within 16 h of LKW at screening (registry: randomization ≤ 16 h from LKW and ≤ 2 h of arrival)');
+    expect(met.matchedCriteria).toContain('Within 16 h of LKW at screening (registry: randomization ≤16 h from LKW and ≤2 h of arrival)');
     expect(met.matchedCriteria.join(' ')).not.toMatch(/Randomization is/);
-    expect(evaluate('MINUTE', { classification: 'ich', onsetVal: 17 }).exclusionReasons).toContain('More than 16 hours from LKW at screening (registry: randomization ≤ 16 hours from LKW)');
+    expect(evaluate('MINUTE', { classification: 'ich', onsetVal: 17 }).exclusionReasons).toContain('More than 16 hours from LKW at screening (registry: randomization ≤16 hours from LKW)');
   });
 });
 
@@ -141,7 +141,7 @@ describe('criterion boundaries follow the registry wording', () => {
     // "Presentation to enrolling hospital within 24 hours of last known well/stroke onset" (r3-trials, 2026-10-22).
     ['STEP', 'onsetHours', 'or', { onsetVal: 24 }, 'met', '"within 24 hours"'], ['STEP', 'onsetHours', 'or', { onsetVal: 24.01 }, 'unknown', 'presentation time unknown'],
     ['STEP', 'onsetHours', 'or', { onsetVal: 24.01, presentedWithin24h: false }, 'not met', ''], ['STEP', 'onsetHours', 'or', { onsetVal: 30, presentedWithin24h: true }, 'met', ''],
-    // App acute screening limit (not registry text; r3-trials second verification): presentation ≤ 24 h meets STEP timing only within 30 h of LKW.
+    // App acute screening limit (not registry text; r3-trials second verification): presentation ≤24 h meets STEP timing only within 30 h of LKW.
     ['STEP', 'onsetHours', '<=', { onsetVal: 30 }, 'met', 'app limit'], ['STEP', 'onsetHours', '<=', { onsetVal: 30.01 }, 'not met', ''],
     ['STEP', 'aspects', '>=', { aspects: 6 }, 'met', '"CT ASPECT score <6" excluded'], ['STEP', 'aspects', '>=', { aspects: 5 }, 'not met', ''],
     ['STEP', 'preMrs', '<=', { preMrs: 2 }, 'met', '"Pre-stroke modified Rankin Scale score 0-2"'], ['STEP', 'preMrs', '<=', { preMrs: 3 }, 'not met', ''],
@@ -154,22 +154,22 @@ describe('criterion boundaries follow the registry wording', () => {
     ['TESTED', 'minutePresentationNihss', '>=', { minutePresentationNihss: 6 }, 'met', '"Presenting NIH Stroke Scale score ≥6"'], ['TESTED', 'minutePresentationNihss', '>=', { minutePresentationNihss: 5 }, 'not met', ''],
     ['TESTED', 'minutePresentationNihss', '>=', { nihss: 20 }, 'unknown', 'the current NIHSS does not supply it'],
     ['TESTED', 'vessel', 'in', { vessel: 'dominant_m2' }, 'met', '"M1 or dominant M2"'], ['TESTED', 'vessel', 'in', { vessel: 'm2_m3_nd' }, 'not met', ''],
-    ['MINUTE', 'age', 'between', { age: 80 }, 'met', '"Age ≥ 18 and ≤ 80 years"'], ['MINUTE', 'age', 'between', { age: 81 }, 'not met', ''],
+    ['MINUTE', 'age', 'between', { age: 80 }, 'met', '"Age ≥18 and ≤80 years"'], ['MINUTE', 'age', 'between', { age: 81 }, 'not met', ''],
     ['MINUTE', 'age', 'between', { age: 18 }, 'met', ''], ['MINUTE', 'age', 'between', { age: 17 }, 'not met', ''],
-    ['MINUTE', 'ichVolume', '>=', { ichVolume: 20 }, 'met', '"BGH of volume ≥ 20 mL"'], ['MINUTE', 'ichVolume', '>=', { ichVolume: '19.9' }, 'not met', ''],
+    ['MINUTE', 'ichVolume', '>=', { ichVolume: 20 }, 'met', '"BGH of volume ≥20 mL"'], ['MINUTE', 'ichVolume', '>=', { ichVolume: '19.9' }, 'not met', ''],
     ['MINUTE', 'ichVolume', '>=', { ichVolume: 19.9 }, 'not met', ''],
     ['MINUTE', 'minutePresentationGcs', '>=', { minutePresentationGcs: 7 }, 'met', '"GCS score <7" excluded'], ['MINUTE', 'minutePresentationGcs', '>=', { minutePresentationGcs: 6 }, 'not met', ''],
     ['MINUTE', 'onsetHours', '<=', { onsetVal: 16 }, 'met', '"within 16 hours from LKW"'], ['MINUTE', 'onsetHours', '<=', { onsetVal: 16.1 }, 'not met', ''],
     ['MINUTE', 'ichLocation', '==', { ichLocation: 'thalamic' }, 'not met', '"non-thalamic, BGH"'],
     ['CLARITY', 'age', '>=', { age: 40 }, 'met', '"≥40 years"'], ['CLARITY', 'age', '>=', { age: 39 }, 'not met', ''],
     ['CLARITY', 'onsetDays', '<=', { onsetVal: 180, onsetUnit: 'days' }, 'met', '"within 180 days"'], ['CLARITY', 'onsetDays', '<=', { onsetVal: 181, onsetUnit: 'days' }, 'not met', ''],
-    ['INTERCEPT', null, 'or', { onsetVal: 41, onsetUnit: 'days' }, 'met', '"< 6 week" (any OAC status)'],
+    ['INTERCEPT', null, 'or', { onsetVal: 41, onsetUnit: 'days' }, 'met', '"<6 week" (any OAC status)'],
     ['INTERCEPT', null, 'or', { onsetVal: 42, onsetUnit: 'days', takingOac: false }, 'not met', '"6 to 52 weeks" only on OAC'],
     ['INTERCEPT', null, 'or', { onsetVal: 42, onsetUnit: 'days', takingOac: true }, 'met', ''], ['INTERCEPT', null, 'or', { onsetVal: 364, onsetUnit: 'days', takingOac: true }, 'met', ''],
     ['INTERCEPT', null, 'or', { onsetVal: 365, onsetUnit: 'days', takingOac: true }, 'not met', ''], ['INTERCEPT', null, 'or', { onsetVal: 100, onsetUnit: 'days' }, 'unknown', ''],
     ['ASPIRE', 'onsetDays', 'between', { onsetVal: 14, onsetUnit: 'days' }, 'met', '"within 14-180 days after ICH onset"'], ['ASPIRE', 'onsetDays', 'between', { onsetVal: 180, onsetUnit: 'days' }, 'met', ''],
     ['ASPIRE', 'onsetDays', 'between', { onsetVal: 13, onsetUnit: 'days' }, 'before window', ''], ['ASPIRE', 'onsetDays', 'between', { onsetVal: 181, onsetUnit: 'days' }, 'not met', ''],
-    ['SATURN', 'age', '>=', { age: 50 }, 'met', '"Age ≥ 50 years"'], ['SATURN', 'age', '>=', { age: 49 }, 'not met', ''],
+    ['SATURN', 'age', '>=', { age: 50 }, 'met', '"Age ≥50 years"'], ['SATURN', 'age', '>=', { age: 49 }, 'not met', ''],
     ['SATURN', 'onsetDays', '<=', { onsetVal: 7, onsetUnit: 'days' }, 'met', '"within 7 days of the onset"'], ['SATURN', 'onsetDays', '<=', { onsetVal: 169 }, 'not met', ''],
     ['SATURN', 'preMrs', '<=', { preMrs: 3 }, 'met', '"Pre-morbid mRS >3" excluded'], ['SATURN', 'preMrs', '<=', { preMrs: 4 }, 'not met', ''],
     ['SCOUTS-3', 'onsetDays', '<=', { onsetVal: 30, onsetUnit: 'days' }, 'met', '"within past 30 days"'], ['SCOUTS-3', 'onsetDays', '<=', { onsetVal: 31, onsetUnit: 'days' }, 'not met', ''],
@@ -269,11 +269,11 @@ describe('Encounter LKW import across midnight, daylight saving and invalid time
     expect(onsetSummary(state, now)).toBe('LKW 1.3 h (Encounter LKW 2026-10-20 23:30, as of 2026-10-21 00:45)');
     // Same local day: clock times only.
     expect(onsetSummary(state, new Date(2026, 9, 20, 23, 50).getTime())).toBe('LKW 0.3 h (Encounter LKW 23:30, as of 23:50)');
-    // MINUTE (≤ 16 h from LKW) closes at 15:30 the day after the 23:30 LKW; the live interval spans midnight.
+    // MINUTE (≤16 h from LKW) closes at 15:30 the day after the 23:30 LKW; the live interval spans midnight.
     const open = evaluateAll(state, screenerTrials, new Date(2026, 9, 21, 15, 29).getTime());
     expect(open.excluded.some(i => i.trial.acronym === 'MINUTE')).toBe(false);
     const r = evaluateAll(state, screenerTrials, new Date(2026, 9, 21, 15, 31).getTime());
-    expect(r.excluded.find(i => i.trial.acronym === 'MINUTE').exclusionReasons).toContain('More than 16 hours from LKW at screening (registry: randomization ≤ 16 hours from LKW)');
+    expect(r.excluded.find(i => i.trial.acronym === 'MINUTE').exclusionReasons).toContain('More than 16 hours from LKW at screening (registry: randomization ≤16 hours from LKW)');
   }));
 
   it('imports a repeated daylight-saving hour only with an explicit occurrence, and prints its offset', () => inZone('America/Los_Angeles', () => {
@@ -309,7 +309,7 @@ describe('Encounter LKW import across midnight, daylight saving and invalid time
   });
 
   it('imports a threshold-safe ABC/2 volume, so rounding never crosses a study limit', () => {
-    // ABC/2 = 7.9 × 8.1 × (10 × 0.0625 cm) / 2 = 19.996875 mL: below MINUTE's "volume ≥ 20 mL".
+    // ABC/2 = 7.9 × 8.1 × (10 × 0.0625 cm) / 2 = 19.996875 mL: below MINUTE's "volume ≥20 mL".
     const e = encounter({ diagnosisCategory: 'ich' }, { volume: { a: '7.9', b: '8.1', thicknessMm: '0.625', numSlices: '10' } });
     const state = applyEncounterPrefill(fresh(), screenerPrefillFromEncounter(e, Date.now()), fresh());
     expect(state.ichVolume).toBeLessThan(20);
@@ -386,7 +386,7 @@ describe('on-call clarity of the key facts and timing controls', () => {
 //   TELE-REHAB-2 NCT06682429 incl. 2 "due to ischemia or intracerebral hemorrhage (ICH)", 3 "upper extremity
 //     deficits", 6 "signed by the subject (i.e., no surrogate consent)".
 //   SCOUTS-3 NCT06722755 description "recruited upon IPR admission"; excl. 9 "Anticipated inpatient rehabilitation
-//     length of stay < 5 nights"; incl. 2 "acute ischemic infarction or intraparenchymal hemorrhage".
+//     length of stay <5 nights"; incl. 2 "acute ischemic infarction or intraparenchymal hemorrhage".
 //   CLARITY NCT07174414 incl. 2 "Ischemic stroke or high-risk TIA (ABCD2 score ≥6)", 4 "single or dual antithrombotic
 //     therapy with aspirin, clopidogrel and/or ticagrelor".
 const inputsOf = state => evaluateAll(state).briefingNote.split('\n').find(line => line.startsWith('Inputs: '));
@@ -399,14 +399,14 @@ const optionsOf = (html, label) => {
 };
 const LABELS = {
   minutePresentationNihss: 'NIHSS at presentation', minutePresentationGcs: 'GCS at presentation',
-  presentedWithin24h: 'Presented to the study hospital ≤ 24 h from LKW', afOrFlutterHistory: 'Non-valvular AF or atrial flutter', unilateralSymptomatic: 'Unilateral symptoms', ueWeakness: 'Upper-limb motor deficit',
+  presentedWithin24h: 'Presented to the study hospital ≤24 h from LKW', afOrFlutterHistory: 'Non-valvular AF or atrial flutter', unilateralSymptomatic: 'Unilateral symptoms', ueWeakness: 'Upper-limb motor deficit',
   self_consent: 'Able to self-consent', language: 'Fluent language', currentMrs: 'Current mRS', availability_54w: 'Available for the 54-week study',
-  rehab: 'Inpatient rehab, stay ≥ 5 nights expected', abcd2: 'ABCD2 score', antithromboticSoc: 'Guideline antithrombotic therapy (aspirin, clopidogrel and/or ticagrelor)'
+  rehab: 'Inpatient rehab, stay ≥5 nights expected', abcd2: 'ABCD2 score', antithromboticSoc: 'Guideline antithrombotic therapy (aspirin, clopidogrel and/or ticagrelor)'
 };
 
 describe('study-specific facts have screener controls (TR-11 follow-up)', () => {
   const expected = {
-    // r3-trials (2026-10-22): STEP reads presentation ≤ 24 h; ASPIRE's AF-or-flutter fact has its own control.
+    // r3-trials (2026-10-22): STEP reads presentation ≤24 h; ASPIRE's AF-or-flutter fact has its own control.
     ischemic: [['minutePresentationNihss', ['TESTED']], ['presentedWithin24h', ['STEP', 'TESTED']], ['unilateralSymptomatic', ['VERIFY']], ['ueWeakness', ['VERIFY', 'MR-PICS', 'TELE-REHAB-2']], ['self_consent', ['VERIFY', 'TELE-REHAB-2']],
       ['language', ['VERIFY']], ['currentMrs', ['CLARITY', 'MR-PICS']], ['availability_54w', ['MR-PICS']], ['rehab', ['SCOUTS-3']], ['antithromboticSoc', ['CLARITY']]],
     tia: [['currentMrs', ['CLARITY']], ['abcd2', ['CLARITY']], ['antithromboticSoc', ['CLARITY']]],
@@ -458,7 +458,7 @@ describe('study-specific facts have screener controls (TR-11 follow-up)', () => 
     for (const key of ['presentedWithin24h', 'unilateralSymptomatic', 'ueWeakness', 'self_consent', 'availability_54w', 'antithromboticSoc']) {
       expect(optionsOf(html, LABELS[key]), key).toEqual([['', true], ['true', false], ['false', false]]);
     }
-    // VERIFY "English or Spanish"; SCOUTS-3 inpatient rehabilitation with stay ≥ 5 nights.
+    // VERIFY "English or Spanish"; SCOUTS-3 inpatient rehabilitation with stay ≥5 nights.
     const language = crit('VERIFY', 'language'), rehab = crit('SCOUTS-3', 'rehab');
     expect(optionsOf(html, LABELS.language)).toEqual([['', true], ['english', false], ['spanish', false], ['other', false]]);
     expect(optionsOf(html, LABELS.rehab)).toEqual([['', true], ['yes', false], ['none', false]]);
@@ -494,13 +494,13 @@ describe('study-specific facts have screener controls (TR-11 follow-up)', () => 
 
   it('prints study facts in the copied summary only when visible and answered, as the option chosen', () => {
     const all = { presentedWithin24h: true, unilateralSymptomatic: false, ueWeakness: true, self_consent: false, language: 'spanish', currentMrs: '4', availability_54w: true, rehab: 'none', abcd2: '6', antithromboticSoc: true };
-    expect(inputsOf(S({ classification: 'ich', ...all }))).toBe('Inputs: Hemorrhage (ICH) · LKW unknown · upper-limb motor deficit: Yes · able to self-consent: No · inpatient rehab, stay ≥ 5 nights expected: No');
+    expect(inputsOf(S({ classification: 'ich', ...all }))).toBe('Inputs: Hemorrhage (ICH) · LKW unknown · upper-limb motor deficit: Yes · able to self-consent: No · inpatient rehab, stay ≥5 nights expected: No');
     expect(inputsOf(S({ classification: 'tia', ...all }))).toBe('Inputs: TIA · LKW unknown · current mRS: 4 · ABCD2 score: 6 · guideline antithrombotic therapy (aspirin, clopidogrel and/or ticagrelor): Yes');
-    expect(inputsOf(S({ classification: 'ischemic', ...all }))).toBe('Inputs: Ischemic stroke · LKW unknown · presented to the study hospital ≤ 24 h from LKW: Yes · unilateral symptoms: No · upper-limb motor deficit: Yes · able to self-consent: No · fluent language: Spanish · current mRS: 4 · available for the 54-week study: Yes · inpatient rehab, stay ≥ 5 nights expected: No · guideline antithrombotic therapy (aspirin, clopidogrel and/or ticagrelor): Yes');
-    expect(inputsOf(S({ classification: 'ischemic', language: 'other', rehab: 'yes', currentMrs: '0' }))).toBe('Inputs: Ischemic stroke · LKW unknown · fluent language: Neither · current mRS: 0 · inpatient rehab, stay ≥ 5 nights expected: Yes');
+    expect(inputsOf(S({ classification: 'ischemic', ...all }))).toBe('Inputs: Ischemic stroke · LKW unknown · presented to the study hospital ≤24 h from LKW: Yes · unilateral symptoms: No · upper-limb motor deficit: Yes · able to self-consent: No · fluent language: Spanish · current mRS: 4 · available for the 54-week study: Yes · inpatient rehab, stay ≥5 nights expected: No · guideline antithrombotic therapy (aspirin, clopidogrel and/or ticagrelor): Yes');
+    expect(inputsOf(S({ classification: 'ischemic', language: 'other', rehab: 'yes', currentMrs: '0' }))).toBe('Inputs: Ischemic stroke · LKW unknown · fluent language: Neither · current mRS: 0 · inpatient rehab, stay ≥5 nights expected: Yes');
     expect(inputsOf(S({ classification: 'ischemic' }))).toBe('Inputs: Ischemic stroke · LKW unknown');
     // Legacy boolean entries print as the engine reads them; a value no option offers is marked unknown.
-    expect(inputsOf(S({ classification: 'ich', rehab: true }))).toBe('Inputs: Hemorrhage (ICH) · LKW unknown · inpatient rehab, stay ≥ 5 nights expected: Yes');
+    expect(inputsOf(S({ classification: 'ich', rehab: true }))).toBe('Inputs: Hemorrhage (ICH) · LKW unknown · inpatient rehab, stay ≥5 nights expected: Yes');
     expect(inputsOf(S({ classification: 'ich', self_consent: 'maybe' }))).toBe('Inputs: Hemorrhage (ICH) · LKW unknown · able to self-consent: maybe (invalid entry; treated as unknown)');
   });
 
@@ -534,16 +534,16 @@ describe('answering every modeled fact with registry-consistent values (TR-11 fo
     { ueWeakness: [false, 'Requires moderate upper extremity weakness'], self_consent: [false, 'Patient must be able to self-consent'] }, /ARAT 14–44/],
     ['MR-PICS', { classification: 'ischemic', onsetVal: 184, onsetUnit: 'days', age: 75, currentMrs: '4', ueWeakness: true, availability_54w: true,
       exclusions: absent('exTherapeuticAnticoagulation', 'exHistoryDvtPe', 'exSeizures', 'exSpontaneousHemorrhagicStroke', 'exPregnancy', 'exMrPicsCommunication') },
-    { currentMrs: ['2', 'Current (post-stroke) mRS must be 3 or 4'], ueWeakness: [false, 'Requires moderate unilateral upper extremity weakness'], availability_54w: [false, 'Requires availability for 54 weeks of visits'] }, /UEFM 25-45/],
+    { currentMrs: ['2', 'Current (post-stroke) mRS must be 3 or 4'], ueWeakness: [false, 'Requires moderate unilateral upper extremity weakness'], availability_54w: [false, 'Requires availability for 54 weeks of visits'] }, /UEFM 25–45/],
     ['SCOUTS-3', { classification: 'ischemic', onsetVal: 30, onsetUnit: 'days', age: 18, rehab: 'yes',
       exclusions: absent('exIncarcerated', 'exPregnancy', 'exTrach', 'exCpapUse14d', 'exSecondaryIchOrSah') },
-    { rehab: ['none', 'Must have inpatient rehabilitation placement and expected length of stay ≥ 5 nights'] }, /consent-giver/],
+    { rehab: ['none', 'Must have inpatient rehabilitation placement and expected length of stay ≥5 nights'] }, /consent-giver/],
     // TESTED's error names LKW, as its registry inclusion does (copy-03, 2026-11-14; formerly "…within 24h of onset").
     // At 30 h, so that the presentation answer decides; the NIHSS is the presenting one.
     ['TESTED', { classification: 'ischemic', onsetVal: 30, onsetUnit: 'hours', age: 18, vessel: 'dominant_m2', preMrs: 4, minutePresentationNihss: 6, aspects: 3, presentedWithin24h: true, exclusions: absent('exTerminalIllness') },
     { presentedWithin24h: [false, 'Did not present to the study hospital within 24 h of LKW'] }, /stable for at least 3 months/],
     ['CLARITY', { classification: 'tia', onsetVal: 180, onsetUnit: 'days', age: 40, abcd2: '6', antithromboticSoc: true, afibHistory: false, exclusions: absent('exBrainBleed2y', 'exCongestiveHeartFailure') },
-    { abcd2: ['5', 'Requires ischemic stroke or high-risk TIA (ABCD2 score ≥ 6)'], antithromboticSoc: [false, 'Requires guideline-based single or dual antithrombotic therapy with aspirin, clopidogrel and/or ticagrelor'] }, /≥ 2 listed risk factors/]
+    { abcd2: ['5', 'Requires ischemic stroke or high-risk TIA (ABCD2 score ≥6)'], antithromboticSoc: [false, 'Requires guideline-based single or dual antithrombotic therapy with aspirin, clopidogrel and/or ticagrelor'] }, /≥2 listed risk factors/]
   ];
 
   it.each(studies)('%s reaches a potential match, with its registry items still to confirm', (acronym, facts, contrary, item) => {

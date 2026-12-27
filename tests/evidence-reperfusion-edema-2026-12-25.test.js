@@ -57,9 +57,9 @@ describe('minor-stroke antiplatelet table', () => {
   it('gives each trial its own first-day aspirin dose, as the Encounter does', () => {
     // CHANCE "75 to 300 mg on day 1"; INSPIRES "100 to 300 mg on day 1 and 100 mg daily on days 2 to 21"; THALES "300 to 325 mg on the first day".
     expect(topic('minor-stroke-antiplatelets').consider[1]).toMatch(/^Aspirin on day 1: 75–300 mg with clopidogrel \(CHANCE; INSPIRES 100–300 mg\) or 300–325 mg with ticagrelor \(THALES\), then 75–100 mg daily\./);
-    expect(recommendAcuteDAPT({ ...reviewed, nihss: 2, timeFromOnsetH: 6 }).dosing).toContain('CHANCE 75-300 mg on day 1');
+    expect(recommendAcuteDAPT({ ...reviewed, nihss: 2, timeFromOnsetH: 6 }).dosing).toContain('CHANCE 75–300 mg on day 1');
     expect(recommendAcuteDAPT({ ...reviewed, nihss: 2, timeFromOnsetH: 60, atherosclerotic: true }).dosing).toContain('aspirin 100–300 mg on day 1 then 100 mg daily for 21 days');
-    expect(recommendAcuteDAPT({ ...reviewed, nihss: 5, timeFromOnsetH: 20 }).dosing).toContain('ASA 300-325 mg load then 75-100 mg daily');
+    expect(recommendAcuteDAPT({ ...reviewed, nihss: 5, timeFromOnsetH: 20 }).dosing).toContain('ASA 300–325 mg load then 75–100 mg daily');
   });
 
   it('gives the wider AHA 2021 start window that the Encounter mentions, with its source', () => {
