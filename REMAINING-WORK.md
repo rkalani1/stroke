@@ -24,6 +24,18 @@ Kept here so a later pass does not reopen them.
 
 ## Verified by enumeration
 
+- **Every way a number reaches the app (2026-12-27):** all 44 numeric fields outside Protocols × 10 locales
+  (en-US, en-GB, de-DE, fr-FR, es-ES, pt-BR, ru-RU, pl-PL, hi-IN, ar-EG) × comma and point decimals, grouped
+  thousands, signs, spaces, Arabic-Indic, Devanagari and fullwidth digits, paste, autofill and trailing units —
+  624 entries, plus the kilogram/pound toggle on every path that reads a weight. Nine defects, five of them
+  safety, all fixed in 7.25.0.
+- **Operating the app by keyboard alone (2026-12-27):** every flow completed without a pointer at two sizes — a
+  full encounter to a copied note, a trial screen to a study dialog, search, Evidence, every disclosure, the
+  install sheet and a theme change. Three faults, two confirmed and fixed in 7.25.0; every flow completed.
+- **A page left open for a shift (2026-12-27):** a twelve-hour session of 180 interaction cycles crossing
+  midnight. No measure grew without bound — listeners, timers, observers, heap and DOM nodes all steady — and
+  the app still computed correctly at the end. Two displayed ages were wrong; both fixed in 7.25.0.
+
 - **Every sequence of actions (2026-12-27):** 470 random sequences, 25,177 steps, 35,062 applied actions, plus 3,922
   mechanically enumerated, each asserting after every step that the case bar and the Encounter agree, that no dose
   shows while a hold is in force, that every value shown was entered or derived, and that the route, the rendered

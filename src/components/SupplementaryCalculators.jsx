@@ -2,6 +2,9 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import { reviewedGcs } from '../encounter-clinical-review.js';
 import { supplementaryResult, supplementaryReviewed, supplementarySourceKey, updateSupplementaryField, applySupplementaryScore, canApplySupplementaryScore, SUPPLEMENTARY_APPLY_IDS, MRS_DESCRIPTORS } from '../supplementary-calculators.js';
 import { matchesCalculatorSearch, reviewedCalculatorText, calculatorProgress, calculatorResultParts, resultCautions, calculatorEntryIssue, sharedAgePoints } from '../calculator-utilities.js';
+import { useNumericEntry } from '../clinical/numeric-entry-control.js';
+import { weightEntryKg } from '../clinical/weight-entry.js';
+import { displayWeight, weightLimit } from '../encounter-inputs.js';
 import { usePartialEntry } from './Field.jsx';
 
 export function useWideReadingPane() {
@@ -28,6 +31,11 @@ const SHARED_FIELDS = {
   weight: { type:'number', label:'Weight (kg)', min:0, max:350 },
   height: { type:'number', label:'Height (cm)', min:50, max:250 }
 };
+// The weight is the one shared field with a unit the clinician chose in the Encounter, and this is the only
+// other place the app asks for the weight itself. The field follows that selection — label, range and
+// conversion — so a clinician who selected pounds is not handed a kilogram field whose figure the dose then
+// reads as kilograms (176 lb entered here became a 176 kg patient and a capped 25 mg tenecteplase dose).
+const sharedWeightField = unit => unit === 'lb' ? { ...SHARED_FIELDS.weight, label:'Weight (lb)', max:weightLimit('lb') } : SHARED_FIELDS.weight;
 const noteKey = key => key === 'height' ? 'heightCm' : key;
 const APPLY_SCOPE = { abcd2:'Acute TIA Encounter only.', 'aspects-regions':'Acute ischemic Encounter only.', 'pc-aspects-regions':'Acute ischemic Encounter only.' };
 
@@ -51,13 +59,18 @@ function Field({ field, value, onChange }) {
   // the control could not read at all ("2e", "-") records nothing and fires no further change event, so the field
   // is checked on leaving it and names itself in the Encounter's own words (usePartialEntry in Field.jsx).
   const id = useId(), { setPartial, issue: unreadable } = usePartialEntry('number');
-  const issue = unreadable && !String(value ?? '').trim() ? unreadable : calculatorEntryIssue(field, value), described = issue || field.hint ? id : undefined;
-  const label = <span>{field.text || field.label}{described && <small id={id} role={unreadable && issue === unreadable ? 'alert' : undefined} className={issue ? 'field-error' : undefined}>{issue || field.hint}</small>}</span>;
+  // The same reader the Encounter's number fields use, so a decimal comma, another numeral system or a second
+  // decimal point reaches the score as written or is refused here in the same words (src/clinical/numeric-entry.js).
+  // The range given to it is the field's declared one; the three worksheet entries STRICTER narrows in
+  // calculator-utilities.js keep their own flag, which fires on the recorded value as before.
+  const { issue: refused, onChange: record, handlers } = useNumericEntry({ value, onChange, range: { min: field.min, max: field.max, integer: (field.step || 'any') !== 'any' } });
+  const issue = refused || (unreadable && !String(value ?? '').trim() ? unreadable : calculatorEntryIssue(field, value)), described = issue || field.hint ? id : undefined;
+  const label = <span>{field.text || field.label}{described && <small id={id} role={refused || (unreadable && issue === unreadable) ? 'alert' : undefined} className={issue ? 'field-error' : undefined}>{issue || field.hint}</small>}</span>;
   if (field.type === 'truth') return <div className="workspace-field calc-item">{label}<YesNo label={field.label} value={value} onChange={onChange} /></div>;
   return <label className="workspace-field calc-item" data-stacked={field.options?.some(([,text]) => text.length > INLINE_OPTION) || undefined}>{label}{field.options ?
     <select aria-label={field.label} aria-describedby={described} value={value ?? ''} onChange={event => onChange(event.target.value)}>
       <option value="">Select…</option>{field.options.map(([key,text]) => <option key={key} value={key}>{text}</option>)}
-    </select> : <input aria-label={field.label} type="number" inputMode="decimal" min={field.min} max={field.max} step={field.step || 'any'} value={value ?? ''} aria-invalid={issue ? true : undefined} aria-describedby={described} onBlur={event => setPartial(event.target.validity.badInput)} onChange={event => { setPartial(false); onChange(event.target.value); }} />}</label>;
+    </select> : <input aria-label={field.label} type="number" inputMode="decimal" min={field.min} max={field.max} step={field.step || 'any'} value={value ?? ''} aria-invalid={issue ? true : undefined} aria-describedby={described} {...handlers} onBlur={event => setPartial(event.target.validity.badInput)} onChange={event => { setPartial(false); record(event.target.value); }} />}</label>;
 }
 
 // Where the Encounter has an address for the value itself, the link opens it there.
@@ -84,7 +97,7 @@ function EncounterUse({ state, definition, complete, edit, update }) {
   if (NOTE_IDS.includes(id)) return <div className="calc-encounter">{attestation}<p className="workspace-help">Adds the score to follow-up notes; later edits clear it.</p></div>;
   return <div className="calc-encounter">{attestation}
     <div className="calc-actions"><button type="button" className="workspace-secondary-action" disabled={!canApplySupplementaryScore(state,id)} onClick={() => update(previous => applySupplementaryScore(previous,id))}>Use in Encounter</button>
-      {applied && <span className="workspace-help calc-applied">In Encounter: {applied.value}</span>}</div>
+      {applied && <span className="workspace-help calc-applied" role="status">In Encounter: {applied.value}</span>}</div>
     <p className="workspace-help">Replaces the Encounter score; later edits clear it. {APPLY_SCOPE[id]}</p>
   </div>;
 }
@@ -93,7 +106,13 @@ function Card({ state, update, definition, selected, pinned, visible, copyContex
   // Asked for here only when the Encounter had none on opening: a value documented there is shown, not edited, so
   // a worksheet used for someone else cannot overwrite the current patient's.
   const shared = definition.shared || [], [asked] = useState(() => shared.filter(key => SHARED_FIELDS[key] && !String(state.note?.[noteKey(key)] ?? '').trim()));
+  // The typed pound text, kept only while it still represents the stored kilograms, so an entry in progress
+  // ("176.") is not rewritten under the caret by the figure it converts back to. The Encounter keeps its own
+  // weightEntry for the same reason.
+  const [weightText, setWeightText] = useState(null);
   const data = state.supplementary?.[definition.id] || {}, progress = calculatorProgress(state,definition,asked), parts = calculatorResultParts(state,definition,progress.value);
+  const weightUnit = state.weightUnit === 'lb' ? 'lb' : 'kg';
+  const weightShown = typeof weightText === 'string' && weightEntryKg(weightText, weightUnit) === state.note?.weight ? weightText : displayWeight(state.note?.weight ?? '', weightUnit);
   const epoch = useRef(0), fallback = useRef(null), [copyState, setCopyState] = useState(null);
   const context = JSON.stringify([supplementarySourceKey(state,definition.id), data, visible, copyContext]);
   const previousContext = useRef(context);
@@ -141,7 +160,7 @@ function Card({ state, update, definition, selected, pinned, visible, copyContex
         <SharedInputs state={state} definition={definition} keys={shared.filter(key => !asked.includes(key))} />
         {definition.id === 'pascal' && <p className="workspace-help calc-shared"><span>RoPE: <b data-missing={!rope || undefined}>{rope ? `${rope.score}/10` : 'incomplete'}</b></span> <a href="#/tools/rope">RoPE worksheet</a></p>}
         {definition.id === 'mrs-descriptors' && <ol start={0} className="workspace-help calc-descriptors">{MRS_DESCRIPTORS.map((text,index) => <li key={index}>{text}</li>)}</ol>}
-        {answers.length > 0 && <div className="calc-grid">{asked.map(key => <Field key={key} field={{ ...SHARED_FIELDS[key], hint:'Also entered in the Encounter' }} value={state.note?.[noteKey(key)]} onChange={next => editShared(key,next)} />)}
+        {answers.length > 0 && <div className="calc-grid">{asked.map(key => key === 'weight' ? <Field key={key} field={{ ...sharedWeightField(weightUnit), hint:'Also entered in the Encounter' }} value={weightShown} onChange={next => { setWeightText(next); editShared('weight', weightEntryKg(next, weightUnit)); }} /> : <Field key={key} field={{ ...SHARED_FIELDS[key], hint:'Also entered in the Encounter' }} value={state.note?.[noteKey(key)]} onChange={next => editShared(key,next)} />)}
           {definition.fields.map(field => <Field key={field.key} field={field} value={data[field.key]} onChange={next => edit(field.key,next)} />)}
           {definition.regions && <p className="workspace-field calc-item"><b>Early ischemic change</b></p>}
           {definition.regions?.map(region => { const text = `${region.label}${region.weight === 2 ? ' (2 points)' : ''}`; return <Field key={region.key} field={{type:'truth',label:`Early ischemic change: ${text}`,text}} value={data.regions?.[region.key]} onChange={next => edit('regions',previous => ({ ...previous, [region.key]:next }))} />; })}
