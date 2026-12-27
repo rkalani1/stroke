@@ -38,13 +38,16 @@ function CriteriaList({ lines }) {
   return <ul className="list-disc space-y-1 pl-4">{lines.length ? lines.map((line, i) => <li key={i}>{shown(line)}</li>) : <li>Not specified in the stored source profile.</li>}</ul>;
 }
 
+// Every acronym on the page carries one of these, and the Criteria opener below can collide word for word with
+// another study's (the counts coincide), so each name ends with its own study for a list of controls or a spoken
+// command to tell them apart (WCAG 2.4.6). The visible wording leads, unchanged.
 function SourceGaps({ trial }) {
-  return trial.sourceGaps?.length > 0 && <details><summary className="py-1.5 font-semibold">Source gaps / confirmation required</summary><CriteriaList lines={trial.sourceGaps} /></details>;
+  return trial.sourceGaps?.length > 0 && <details><summary className="py-1.5 font-semibold"><span>Source gaps / confirmation required</span><span className="sr-only"> · {trial.acronym}</span></summary><CriteriaList lines={trial.sourceGaps} /></details>;
 }
 
 // Below the table's width each study is one row: what it is, then its criteria on request.
 function StudyCard({ trial }) {
-  return <article className="px-3 pt-3 text-sm"><StudyIdentity trial={trial} /><StudySummary trial={trial} /><details className="open:pb-3"><summary className="font-semibold">Criteria: {trial.eligibility.length} inclusion · {trial.exclusions.length} exclusion</summary><div className="grid gap-3 sm:grid-cols-2">{[['Inclusion criteria', trial.eligibility], ['Exclusion criteria', trial.exclusions]].map(([label, lines]) => <div key={label}><h4 className="mb-1 font-semibold">{label}</h4><CriteriaList lines={lines} /></div>)}</div><SourceGaps trial={trial} /></details></article>;
+  return <article className="px-3 pt-3 text-sm"><StudyIdentity trial={trial} /><StudySummary trial={trial} /><details className="open:pb-3"><summary className="font-semibold"><span>Criteria: {trial.eligibility.length} inclusion · {trial.exclusions.length} exclusion</span><span className="sr-only"> · {trial.acronym}</span></summary><div className="grid gap-3 sm:grid-cols-2">{[['Inclusion criteria', trial.eligibility], ['Exclusion criteria', trial.exclusions]].map(([label, lines]) => <div key={label}><h4 className="mb-1 font-semibold">{label}</h4><CriteriaList lines={lines} /></div>)}</div><SourceGaps trial={trial} /></details></article>;
 }
 
 const cellClass = 'break-words p-3';

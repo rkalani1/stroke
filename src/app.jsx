@@ -423,10 +423,11 @@ function App() {
     const result = await copySummary(stateRef, text, value => navigator.clipboard.writeText(value));
     reportCopy(result, documentationLabel(current), () => goToEncounter('handoff-title', () => document.querySelector('[data-generated-note]')?.select()));
   };
-  // A tap on the open tab, the brand or the case bar's diagnosis returns to the top of the surface already shown, at once (no
-  // motion) and with focus on the pressed link. A modified click opens another tab or window; Protocols is left as is.
+  // A tap on the open tab (in the header, or in the bar docked below the content), the brand or the case bar's diagnosis returns
+  // to the top of the surface already shown, at once (no motion) and with focus on the pressed link. A modified click opens
+  // another tab or window; Protocols is left as is.
   const toTop = event => {
-    const link = event.target.closest('.workspace-header a, .case-bar__dx');
+    const link = event.target.closest('.workspace-header a, .workspace-secondary a, .case-bar__dx');
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || route.surface === 'protocols' || parseWorkspaceRoute(link.hash).surface !== route.surface) return;
     window.scrollTo(0, 0); link.focus({ preventScroll: true });
   };
@@ -464,7 +465,11 @@ function App() {
     <header className="workspace-header"><a className="workspace-brand" href="#/encounter"><span className="workspace-mark" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg></span>Stroke</a>
       {/* The visible "Search" starts the accessible name (WCAG 2.5.3); the shortcut hint is decoration. */}
       <button type="button" className="workspace-search" onClick={openSearch} aria-keyshortcuts="Control+K Meta+K"><SearchIcon /><span className="workspace-search__text">Search</span><span className="sr-only"> protocols, calculators, evidence and trials</span><kbd aria-hidden="true">{MAC_LIKE ? '⌘K' : 'Ctrl K'}</kbd></button>
-      {navDocked ? [utilities, primaryNav] : [primaryNav, utilities]}</header>
+      {/* Docked at the lower edge (shell.css, 768 px and below) the nav is rendered after <main>, so Tab reaches it where it is
+          seen rather than ahead of the external references, the case bar and every field it sits below (WCAG 2.4.3); the
+          header then holds the brand, Search and More in that order. Both branches are arrays, so crossing the breakpoint
+          reconciles More by key instead of remounting it with its panel. */}
+      {navDocked ? [utilities] : [primaryNav, utilities]}</header>
     {externalReferences}
     {/* Only a tab the worker controls has every screen offline; otherwise (a first visit until its download is complete,
         no service worker) the banner repeats the More panel's status, which says this tab needs internet. */}
@@ -485,6 +490,7 @@ function App() {
       {/* One plain name for the heading and the window title; Search opens the global search dialog. */}
       {route.surface === 'retired' && <section className="retirement-message"><h1>Page retired</h1><p>This page is no longer part of Stroke. Search for what you need, or open Encounter or Calculators.</p><p className="workspace-inline-links"><button type="button" onClick={openSearch}>Search</button><a href="#/encounter">Encounter</a><a href="#/tools">Calculators</a></p></section>}
     </main>
+    {navDocked && primaryNav}
   </div>;
 }
 bootstrapTheme();
