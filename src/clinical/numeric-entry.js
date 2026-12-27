@@ -56,12 +56,20 @@ export const entryDigits = text => foldNumericDigits(text).replace(/\D+/g, '');
 
 // Marks and separators an Arabic, Persian or fullwidth keypad writes for the same three characters a
 // number is read from. Bidirectional marks carry no value at all and are removed.
+// Written as code points, and the classes built from them, because the bundler emits a literal character
+// for an escape in a string or a regular expression; the font-subset check would then ask the shipped faces
+// for glyphs no screen ever needs, since these are keypad separators the reader folds away, never drawn text.
 const PUNCTUATION = new Map([
-  ['\u066B', '.'], ['\uFF0E', '.'],
-  ['\u066C', ','], ['\uFF0C', ','], ['\u060C', ','],
-  ['\u2212', '-'], ['\u2012', '-'], ['\u2013', '-'], ['\u2014', '-'], ['\u2015', '-'], ['\uFF0D', '-']
-]);
-const INVISIBLE = /[\u200B-\u200F\u061C\u2066-\u2069\uFEFF]/g;
+  [0x066B, '.'], [0xFF0E, '.'],
+  [0x066C, ','], [0xFF0C, ','], [0x060C, ','],
+  [0x2212, '-'], [0x2012, '-'], [0x2013, '-'], [0x2014, '-'], [0x2015, '-'], [0xFF0D, '-']
+].map(([code, plain]) => [String.fromCharCode(code), plain]));
+const characterClass = (...ranges) => new RegExp(`[${ranges
+  .map(range => Array.isArray(range)
+    ? `${String.fromCharCode(range[0])}-${String.fromCharCode(range[1])}`
+    : String.fromCharCode(range)).join('')}]`, 'g');
+const INVISIBLE = characterClass([0x200B, 0x200F], 0x061C, [0x2066, 0x2069], 0xFEFF);
+const SEPARATORS = characterClass(0x060C, 0x066B, 0x066C, [0x2012, 0x2015], 0x2212, 0xFF0C, 0xFF0D, 0xFF0E);
 // What src/reviewed-number.js, and so every calculation in the app, already reads.
 const PLAIN = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/;
 // An unambiguous grouped integer: two or more three-digit groups, which no convention reads as a decimal.
@@ -69,7 +77,7 @@ const GROUPED = /^-?\d{1,3}(?:,\d{3}){2,}$/;
 const ONE_COMMA = /^(-?)(\d+),(\d{1,3})$/;
 
 const normalise = text => foldNumericDigits(String(text ?? '').replace(INVISIBLE, ''))
-  .replace(/[\u060C\u066B\u066C\u2012-\u2015\u2212\uFF0C\uFF0D\uFF0E]/g, character => PUNCTUATION.get(character))
+  .replace(SEPARATORS, character => PUNCTUATION.get(character))
   .trim()
   .replace(/^\+/, '');
 

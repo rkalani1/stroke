@@ -97,7 +97,7 @@ function EncounterUse({ state, definition, complete, edit, update }) {
   if (NOTE_IDS.includes(id)) return <div className="calc-encounter">{attestation}<p className="workspace-help">Adds the score to follow-up notes; later edits clear it.</p></div>;
   return <div className="calc-encounter">{attestation}
     <div className="calc-actions"><button type="button" className="workspace-secondary-action" disabled={!canApplySupplementaryScore(state,id)} onClick={() => update(previous => applySupplementaryScore(previous,id))}>Use in Encounter</button>
-      {applied && <span className="workspace-help calc-applied">In Encounter: {applied.value}</span>}</div>
+      {applied && <span className="workspace-help calc-applied" role="status">In Encounter: {applied.value}</span>}</div>
     <p className="workspace-help">Replaces the Encounter score; later edits clear it. {APPLY_SCOPE[id]}</p>
   </div>;
 }

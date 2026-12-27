@@ -215,6 +215,14 @@ const precache = corePrecacheBytes();
 // all JS 306.2 KB gzip / 992.6 KB raw; tailwind.css 125.9 KB. Reviewed ceilings keep ~2% headroom again:
 // initial 152 KB gzip, all JS 312 KB gzip and all JS 1008 KB raw; the initial-raw and CSS ceilings are unchanged,
 // with 1.0% and 1.6% left.
+// 2026-12-27 v7.25.0 (reviewed raise): driving all 44 numeric fields under ten locales found that a comma
+// decimal was recorded as a ten-times-larger number everywhere — a weight typed 7,5 became 75 kg and the
+// tenecteplase dose 18.75 mg instead of 1.88 — and that digits from other keypads were dropped silently. The fix
+// is one shared reader in front of every numeric entry (src/clinical/numeric-entry.js and its hook), which must
+// be in the initial graph because the Encounter's fields are. Measured at the release build: initial 153.3 KB
+// gzip; all JS 312.6 KB gzip / 1012.3 KB raw. Ceilings raised to 156 KB, 318 KB and 1024 KB, keeping ~1.7%,
+// ~1.7% and ~1.2% headroom. The other three ceilings are unchanged. A tenfold dosing error is not a trade worth
+// 2 KB of transfer.
 // 2026-12-27 v7.22.0 (reviewed raise): the exhaustive sweeps of 7.21.0 found 22 defects, 18 of them cautions the
 // screen showed that no note carried — a hematoma volume, a dose, a blood pressure and an anticoagulant exposure
 // among them. Carrying them costs bytes in the initial graph, which was 1.0% from its raw ceiling. Raised to
@@ -224,7 +232,7 @@ const checks = [
     id: 'app-js-gzip',
     label: 'Initial module graph (gzip)',
     actual: sumSizes(manifest.initial, gzipSizeOf),
-    budget: 152 * KB, // 7.20.0 (measured 147.9 KB); 7.16.0 was 148 KB (measured 146.2 KB); before 7.16.0 137 KB: 7.15.0 (measured 134.2 KB); 7.12.0 was 133 KB: 7.12.0 (measured 129.99 KB); 7.9.0 was 130 KB: 7.9.0: verified safety logic plus 7.8.1-7.8.3 shell code (measured 128.06 KB; 128.33 KB at the final build); 7.8.0 was 128 KB
+    budget: 156 * KB, // 7.20.0 (measured 147.9 KB); 7.16.0 was 148 KB (measured 146.2 KB); before 7.16.0 137 KB: 7.15.0 (measured 134.2 KB); 7.12.0 was 133 KB: 7.12.0 (measured 129.99 KB); 7.9.0 was 130 KB: 7.9.0: verified safety logic plus 7.8.1-7.8.3 shell code (measured 128.06 KB; 128.33 KB at the final build); 7.8.0 was 128 KB
     unit: KB,
     unitLabel: 'KB',
     note: 'route-level code splitting is the lever that moves this',
@@ -241,12 +249,12 @@ const checks = [
   {
     id: 'all-js-gzip', label: 'All offline JavaScript (gzip)',
     actual: sumSizes(manifest.files.map(file => file.path), gzipSizeOf),
-    budget: 312 * KB, unit: KB, unitLabel: 'KB', note: 'Deferred modules still count toward the whole payload', // 7.20.0 (measured 306.2 KB); 7.16.0 was 306 KB (measured 300.5 KB); before 7.16.0 282 KB: 7.15.0 (measured 277.7 KB); 7.14.0 was 276 KB: 7.14.0 (measured 270.2 KB); 7.12.0 was 268 KB
+    budget: 318 * KB, unit: KB, unitLabel: 'KB', note: 'Deferred modules still count toward the whole payload', // 7.20.0 (measured 306.2 KB); 7.16.0 was 306 KB (measured 300.5 KB); before 7.16.0 282 KB: 7.15.0 (measured 277.7 KB); 7.14.0 was 276 KB: 7.14.0 (measured 270.2 KB); 7.12.0 was 268 KB
   },
   {
     id: 'all-js-raw', label: 'All offline JavaScript (raw)',
     actual: sumSizes(manifest.files.map(file => file.path), sizeOf),
-    budget: 1008 * KB, unit: MB, unitLabel: 'MB', note: '', // 7.16.0 (measured 979.3 KB); before 7.16.0 936 KB: 7.15.0 (measured 920.0 KB); 7.14.0 was 916 KB: 7.14.0 (measured 898.5 KB); 7.12.0 was 884 KB
+    budget: 1024 * KB, unit: MB, unitLabel: 'MB', note: '', // 7.16.0 (measured 979.3 KB); before 7.16.0 936 KB: 7.15.0 (measured 920.0 KB); 7.14.0 was 916 KB: 7.14.0 (measured 898.5 KB); 7.12.0 was 884 KB
   },
   {
     id: 'tailwind-css',

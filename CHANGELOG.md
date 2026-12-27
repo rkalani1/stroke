@@ -1,5 +1,29 @@
 # CHANGELOG
 
+## v7.25.0 — 2026-12-27 — Every number is read the way it was typed
+
+Driving all 44 numeric fields under ten locales with comma decimals, grouped thousands, other numeral systems,
+pasted and autofilled values found that the app was recording numbers the clinician did not write — 216 of 624
+entries, with no message. This is the most serious fault this review has found.
+
+- **A comma decimal was recorded as a ten-times-larger number, everywhere.** A weight typed "7,5" was recorded as
+  75 kg, and the tenecteplase dose read 18.75 mg instead of 1.88 mg. Typed "7.5" the app correctly warns that the
+  weight is implausible for adult dosing — so the comma was exactly the keystroke that defeated the guard written
+  to catch this. On the laboratory fields the wrong value landed inside the accepted range: an INR of "1,2" became
+  12 and held thrombolysis for a coagulopathy the patient did not have; a creatinine of "1,2" became 12 mg/dL and
+  the clearance 6.5 mL/min instead of 64.8.
+- **Numbers from other keypads were dropped silently.** Arabic-Indic and Devanagari digits left the field empty
+  with no message, because the browser does not report them as bad input.
+- **One reader now sits in front of every numeric field.** It keeps what was typed — a keypad in any numeral
+  system, a paste and dictation all go through it — folds the digits, and reads a comma decimal as a decimal. Where
+  an entry genuinely reads two ways, it is refused and the clinician is told, the way an ambiguous local time
+  already is. No dose is ever computed from a number nobody wrote.
+- **The ABC/2 unit caution now fires at exactly 15 cm**, the value a ten-times slip of 1.5 lands on and the one the
+  old "above 15 cm" test missed.
+- **Four more.** The screener no longer confirms an interval it could not read. The two weight units round-trip,
+  and one selection reaches every surface. A keyboard user is told when a score replaces one in the Encounter. The
+  restore banner and the registry age stay right after hours on one page.
+
 ## v7.24.1 — 2026-12-27 — Every surface reflows at 200% text zoom
 
 Rendering all 220 views across 67 widths, two themes and two text sizes — 60,112 combinations, each checked for
