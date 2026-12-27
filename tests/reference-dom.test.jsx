@@ -4,6 +4,8 @@ import { chromium } from 'playwright';
 import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
 import { validReferenceData, searchReference, referenceText } from '../src/reference-search.js';
+// On screen a checked date reads as prose, as it does on Trials; the data and the copied note keep the ISO value.
+import { longDates } from '../src/components/trial-display.js';
 import { readClinicalReference } from '../scripts/reference-data.mjs';
 const data = readClinicalReference();
 const envelope = { _meta: { appVersion: 'test', schemaVersion: '2.0.0' }, data };
@@ -78,7 +80,7 @@ describe('curated reference integrity and interaction',()=>{
       const rendered=await page.locator('[data-reference-id] [data-reference-id]').evaluateAll(cards=>cards.map(card=>({id:card.dataset.referenceId,parent:card.parentElement.closest('[data-reference-id]').dataset.referenceId,text:card.innerText,provenance:card.querySelector(':scope > .reference-body > .reference-sources .reference-provenance').textContent,sourcesOpen:card.querySelector(':scope > .reference-body > .reference-sources').open,links:[...card.querySelectorAll('a')].map(a=>a.href)})));
       expect(rendered).toHaveLength(data.studies.length);
       // Sources stay collapsed; provenance remains in the DOM behind its own disclosure.
-      for(const study of data.studies){const card=rendered.find(record=>record.id===study.id);expect(card.parent).toBe(study.relatedTopic);expect(card.sourcesOpen).toBe(false);expect(card.text).toContain(study.headline);for(const field of ['question','population','comparison','result','later','limits'])if(field!=='later'||study.later)expect(card.text).toContain(study[field]);for(const source of study.sources){expect(card.links).toContain(source.url);expect(card.provenance).toContain(source.access);}}
+      for(const study of data.studies){const card=rendered.find(record=>record.id===study.id);expect(card.parent).toBe(study.relatedTopic);expect(card.sourcesOpen).toBe(false);expect(card.text).toContain(study.headline);for(const field of ['question','population','comparison','result','later','limits'])if(field!=='later'||study.later)expect(card.text).toContain(study[field]);for(const source of study.sources){expect(card.links).toContain(source.url);expect(card.provenance).toContain(longDates(source.access));}}
     }finally{await page.close();}
   });
   it('puts later data directly after the result, on the card and in the copied text, only when a study has it',async()=>{
@@ -268,7 +270,9 @@ describe('summary rendering threshold and 7.14.0 reading aids', () => {
       await jumps.filter({ hasText: 'Summary' }).click();
       expect(await page.evaluate(() => document.activeElement?.matches('[data-reference-id="ich-management"] > summary'))).toBe(true);
       const topic = data.topics.find(record => record.id === 'ich-management');
-      expect(await body.locator('.reference-checked').textContent()).toBe(`Sources checked through ${topic.sources.map(source => source.checkedAt).sort().at(-1)}`);
+      const checkedThrough = topic.sources.map(source => source.checkedAt).sort().at(-1);
+      expect(await body.locator('.reference-checked').textContent()).toBe(`Sources checked through ${longDates(checkedThrough)}`);
+      expect(await body.locator('.reference-checked time').getAttribute('datetime')).toBe(checkedThrough);
       const changes = page.locator('details.reference-changes');
       expect(await changes.evaluate(node => node.open)).toBe(false);
       await changes.locator(':scope > summary').click();

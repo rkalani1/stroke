@@ -1583,7 +1583,7 @@
         "id": "eso-ich-2025-pico3.2.1-r1"
       },
       {
-        "text": "In adults with ICH associated with use of vitamin K-antagonists (VKA), we recommend using 4-factor PCC dosages in the range from 30 to 50 IU/kg if INR >= 2.0 and 10 IU/kg if INR is 1.3-1.9 combined with use of intravenous vitamin K (10 mg) to normalise and prevent subsequent increase of INR.",
+        "text": "In adults with ICH associated with use of vitamin K-antagonists (VKA), we recommend using 4-factor PCC dosages in the range from 30 to 50 IU/kg if INR ≥2.0 and 10 IU/kg if INR is 1.3-1.9 combined with use of intravenous vitamin K (10 mg) to normalise and prevent subsequent increase of INR.",
         "cor": "Statement",
         "loe": "Expert consensus",
         "source": "ESO/EANS ICH 2025 · eso-ich-2025-pico3.3.1.1-c1 · PICO 3.3.1.1",
@@ -1597,7 +1597,7 @@
         "id": "eso-ich-2025-pico3.3.2.1-c1"
       },
       {
-        "text": "In adults with anticoagulant-associated ICH associated with use of direct thrombin inhibitor (dabigatran) we suggest the immediate use of idarucizumab (2 x 2.5 g intravenously).",
+        "text": "In adults with anticoagulant-associated ICH associated with use of direct thrombin inhibitor (dabigatran) we suggest the immediate use of idarucizumab (2 × 2.5 g intravenously).",
         "cor": "Statement",
         "loe": "Expert consensus",
         "source": "ESO/EANS ICH 2025 · eso-ich-2025-pico3.3.2.4-c1 · PICO 3.3.2.4",
@@ -1765,7 +1765,7 @@
         "id": "caa-icaa-wso-2025-15"
       },
       {
-        "text": "In patients with CAA-related ICH or cSAH and high-risk atrial fibrillation (CHA2DS2-VASc >= 2), it is unclear whether anticoagulation should be resumed or avoided. Based on the current evidence, anticoagulation may be avoided in this situation.",
+        "text": "In patients with CAA-related ICH or cSAH and high-risk atrial fibrillation (CHA₂DS₂-VASc ≥2), it is unclear whether anticoagulation should be resumed or avoided. Based on the current evidence, anticoagulation may be avoided in this situation.",
         "cor": "Weak",
         "loe": "Ungraded",
         "source": "ICAA/WSO CAA Statement 2025 · caa-icaa-wso-2025-16",
@@ -1779,7 +1779,7 @@
         "id": "caa-icaa-wso-2025-17"
       },
       {
-        "text": "In patients with ICH attributed to CAA, blood pressure (BP) should be regularly monitored to maintain a long-term target of <=130/80 mm Hg to reduce risk of ICH recurrence. Home BP monitoring may be helpful to empower patients, improve medication adherence, and allow more frequent and accurate BP measurements to avoid BP variability.",
+        "text": "In patients with ICH attributed to CAA, blood pressure (BP) should be regularly monitored to maintain a long-term target of ≤130/80 mm Hg to reduce risk of ICH recurrence. Home BP monitoring may be helpful to empower patients, improve medication adherence, and allow more frequent and accurate BP measurements to avoid BP variability.",
         "cor": "Strong",
         "loe": "Ungraded",
         "source": "ICAA/WSO CAA Statement 2025 · caa-icaa-wso-2025-24",
