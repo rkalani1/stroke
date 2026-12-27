@@ -314,6 +314,8 @@ async function open(hash, { viewport = { width: 390, height: 844 }, init, now } 
   context = await browser.newContext({ serviceWorkers: 'block', viewport });
   if (now) await context.clock.setFixedTime(now);
   await context.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async () => {} } }));
+  // Every scroll the page makes, so a position that never moved can say whether anything tried to move it.
+  await context.addInitScript(() => { window.__scrolls = []; const real = window.scrollTo.bind(window); window.scrollTo = (...args) => { window.__scrolls.push(args.join(',')); return real(...args); }; });
   if (init) await context.addInitScript(init);
   await context.route(`${ORIGIN}**`, route => {
     const relative = new URL(route.request().url()).pathname.slice(1);
@@ -480,7 +482,7 @@ describe('a tap on the open tab returns to the top (17)', { timeout: 60000 }, ()
     await page.locator('.calc-split, .calc-card').first().waitFor({ state: 'visible', timeout: 30000 });
     // On the rare runner failure this has shown, say what the page looked like: the position alone cannot tell a
     // restore that never ran from one that ran against a page with nothing to scroll.
-    const seen = async () => page.evaluate(() => ({ y: scrollY, page: document.documentElement.scrollHeight, view: innerHeight, hash: location.hash, surface: !!document.querySelector('.calc-split, .calc-card') }));
+    const seen = async () => page.evaluate(() => ({ y: scrollY, page: document.documentElement.scrollHeight, view: innerHeight, hash: location.hash, surface: !!document.querySelector('.calc-split, .calc-card'), scrolls: (window.__scrolls || []).slice(-6), tried: (window.__scrolls || []).length }));
     try {
       await expect.poll(() => page.evaluate(() => scrollY), { timeout: 25000, interval: 50 }).toBe(left);
     } catch (error) {
