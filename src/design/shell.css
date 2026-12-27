@@ -28,7 +28,10 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 @container (max-width: 5.3em) { .workspace-search__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 .search-ico { width: 18px; height: 18px; flex-shrink: 0; }
 .nav-ico { display: none; width: 18px; height: 18px; flex-shrink: 0; }
-.workspace-secondary { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-2); padding: var(--space-2); background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius-card); font-size: var(--text-md); }
+/* One row wherever the five tabs fit, but never wider than the header's content box: at 200 % text zoom the track
+   measured 727 px against a 671 px column in the 769–808 px band where it first un-docks, and hung 40 px to the
+   left of the brand above it, outside the page frame. */
+.workspace-secondary { display: flex; flex-wrap: wrap; max-width: 100%; align-items: center; gap: var(--space-2); padding: var(--space-2); background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius-card); font-size: var(--text-md); }
 .workspace-secondary > a, .workspace-utilities > summary { display: flex; align-items: center; justify-content: center; gap: var(--space-3); min-width: 44px; min-height: 40px; padding: var(--space-4) var(--space-7); border-radius: var(--radius-md); color: var(--ink-2); text-decoration: none; font-weight: 600; white-space: nowrap; transition: background-color calc(var(--dur) * var(--motion-scale)) var(--ease), color calc(var(--dur) * var(--motion-scale)) var(--ease); }
 .workspace-secondary > a:hover, .workspace-utilities > summary:hover { background: var(--surface); color: var(--ink); }
 .workspace-secondary > a[aria-current="page"] { background: rgb(var(--c-accent-2)); color: rgb(var(--c-on-accent)); box-shadow: var(--elev-1); }
@@ -184,7 +187,10 @@ html[data-theme="dark"] .quick-search__results a[data-more] .quick-search__title
 .quick-search__chips .quick-search__group { flex-basis: 100%; margin-inline: 0; }
 .quick-search__chips a[role="option"] { align-items: center; padding: var(--space-3) var(--space-6); border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface-2); }
 .quick-search__chips a[data-active="true"] { border-color: currentColor; background: var(--accent-soft); box-shadow: none; }
-.quick-search__chips .quick-search__title { font-size: var(--text-md); }
+/* No chip is wider than the row it wraps in: at 200 % text zoom "IVT contraindications" measured 254 px in a
+   216 px row and was cut, without an ellipsis, at the dialog's border (the dialog hides overflow). */
+.quick-search__chips a[role="option"] { max-width: 100%; }
+.quick-search__chips .quick-search__title { min-width: 0; overflow-wrap: break-word; font-size: var(--text-md); }
 .quick-search__hint { padding: var(--space-5) var(--space-4); color: var(--mute); font-size: var(--text-md); }
 @media (pointer: coarse) { .quick-search__footer { display: none !important; } .quick-search__close { border: 0; background: none; font: 600 var(--text-md) var(--font-sans); } .quick-search__close-key { display: none; } .quick-search__close-touch { display: inline; } }
 /* The key hints wrap rather than clip under wider text spacing (WCAG 1.4.12; the dialog hides overflow). */
@@ -232,6 +238,13 @@ html[data-theme="dark"] .workspace-result[data-tone="value"] { color: var(--ink)
 .vessel-chips button[aria-pressed="false"]:hover, .trials-surface button[aria-pressed="false"]:hover, .nihss-option:hover input:not(:checked) + span { border-color: rgb(var(--c-accent)); }
 /* ── Encounter quick-entry controls ── */
 .segmented { display: inline-flex; gap: var(--space-1); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--paper-2); }
+/* The NIHSS source track wraps rather than force its intrinsic width on the column: at 200 % text zoom
+   "Itemized / Reported total" measured 347 px inside a 266 px column, put "Reported total" off the right edge of
+   a 320 px screen and dragged the whole Encounter sideways (WCAG 1.4.10). Only this track: it is the one the
+   measurement found, and it is shrink-to-fit here, so its options stay on one line wherever they fit and nothing
+   moves at the default text size. (The toolbar's tracks are grid items, stretched to the track width; wrapping
+   them would stack Telephone/Video at 320 px, where they overrun their cell by 0.6 px today.) */
+.nihss-head > .segmented { flex-wrap: wrap; }
 .segmented label { position: relative; display: block; }
 .segmented input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .segmented span { display: flex; align-items: center; justify-content: center; min-width: 38px; min-height: 38px; margin: 3px; padding: 0 var(--space-6); border-radius: var(--radius-sm); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; color: var(--ink-2); }
@@ -364,7 +377,12 @@ h1 { font-family: var(--font-display); font-size: var(--display-2xl); font-weigh
 h3 { font-family: var(--font-sans); font-weight: 700; margin: var(--space-6) 0; }
 .field-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); }
 .workspace-field { display: flex; flex-direction: column; gap: var(--space-3); margin: var(--space-4) 0; font-size: var(--text-md); min-width: 0; }
-.workspace-field > span { font-weight: 600; color: var(--ink-2); }
+/* A field label breaks inside a word rather than painting over the next column's label. The vitals and lab grids
+   keep fixed fractions (3 columns, or 2 under 480px), so at 200% text zoom a label such as "Diastolic BP (mmHg)"
+   is wider than its own cell; without this it overprinted its neighbour and the reader could not tell which box
+   was systolic and which diastolic (WCAG 1.4.4). break-word, not anywhere: it never changes an intrinsic width,
+   so nothing moves at the default text size. */
+.workspace-field > span { font-weight: 600; color: var(--ink-2); overflow-wrap: break-word; }
 .workspace-field input, .workspace-field select, .workspace-field textarea, .generated-summary textarea { background: var(--surface); color: var(--ink); border: 1px solid rgb(var(--c-line-control)); border-radius: var(--radius-md); padding: var(--space-5) var(--space-6); width: 100%; box-shadow: var(--inner-hi); transition: border-color calc(var(--dur) * var(--motion-scale)) var(--ease), box-shadow calc(var(--dur) * var(--motion-scale)) var(--ease); }
 .workspace-field :is(input, select, textarea):focus-visible { border-color: rgb(var(--c-focus)); box-shadow: 0 0 0 3px rgb(var(--c-focus) / .12); }
 .workspace-field textarea { resize: vertical; }
@@ -669,11 +687,18 @@ html[data-theme="dark"] .workspace-field :is(input, select, textarea), html[data
   .workspace-external__link { padding-inline: var(--space-2); font-size: var(--text-xs); }
 }
 .reference-group { margin: var(--space-12) 0; }
-/* The topic count stays on the title's first line instead of wrapping under a long title. */
-.reference-group > h2 { display: flex; gap: var(--space-6); align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: var(--space-4); }
+/* The topic count stays on the title's first line, as before. The title may now break inside a word, so it
+   shrinks to the space the count leaves instead of holding the width of its longest word: at 200 % text zoom
+   "antithrombotics" alone measured 305 px of a 296 px box and pushed the count off a 320 px screen entirely
+   (WCAG 1.4.4). anywhere, not break-word: only anywhere lets the flex item shrink that far. */
+.reference-group > h2 { display: flex; overflow-wrap: anywhere; gap: var(--space-6); align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: var(--space-4); }
 
 /* Calculators. The worksheets share no wrapper class with the Encounter, so neither one's form rules reach the other. */
-.tools-surface .tool-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; padding: var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+/* Two columns while a column is at least 7rem wide, one when it is not — the same reflow the Encounter toolbar
+   uses. 7rem is measured in root font sizes, so at the default text size the track is the 45 % share and the two
+   columns are unchanged at every width below 640 px; at 200 % text zoom 7rem is 224 px, wider than half of a
+   320 px screen, and the index drops to one column instead of running "ICH volume" and "GCS" off the edge. */
+.tools-surface .tool-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(7rem, 45%)), 1fr)); gap: 0; padding: var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
 :where(.tools-surface) .tool-links a { display: flex; padding: 0 var(--space-5); border: 0; background: none; line-height: var(--leading-tight); }
 .tools-surface .tool-links a::after { content: none; }
 @media (min-width: 640px) {
@@ -939,6 +964,13 @@ div.reading-index .reference-headline { font-size: var(--text-sm); }
 .install-sheet { max-height: calc(100dvh - var(--space-8)); overflow-y: auto; overscroll-behavior: contain; }
 /* Trial-criteria dialog: title and Close stay visible while it scrolls, except on short screens. */
 @media (min-height: 441px) { .trial-details__head { position: sticky; top: 0; } }
+/* Both dismissable overlays put the title and the dismiss control in one flex row, and the title block held the
+   width of its own longest word: at 200 % text zoom and 320 px that pushed the trial dialog's Close button past
+   the dialog's edge, where it was cut to "Cl", and put the install sheet's ✕ 59 px off the screen, leaving an
+   empty outline. The title block may now shrink instead, and the control stays whole and inside the overlay at
+   every width. Shrinking, not wrapping: wrapping would drop the control to its own line at the default text size
+   below 414 px (the trial dialog) and at 320 px (the sheet), and neither moves now. */
+:is(.trial-details__head, .install-sheet__head) > :first-child { min-width: 0; }
 .quick-search__field input::placeholder { color: var(--mute); }
 /* Wide Evidence index: the topic count sits apart from its section heading. */
 .reading-index h2 > span { font: 400 var(--text-xs)/var(--leading-none) var(--mono-font); letter-spacing: 0; text-transform: none; color: var(--mute); }
@@ -1022,6 +1054,11 @@ html[data-theme="dark"] .workspace-inline-links > button { color: rgb(var(--link
   .reference-body h3 { font-size: var(--text-xl); }
 }
 .status-rows p + p { margin-top: var(--space-3); }
+/* Local-study facts: the label track may shrink below its own longest label rather than holding its full width
+   and pushing the value column off the screen — at 200 % text zoom each card measured 375 px in a 296 px
+   container, cutting enrolment windows and study designs at the screen edge. The labels are short, so at the
+   default text size the track is already narrower than the space available and the two columns do not move. */
+.local-study-facts { grid-template-columns: fit-content(45%) minmax(0, 1fr); overflow-wrap: break-word; }
 /* Trials result groups: a filled disc for a match, a hollow one for the rest, each with its own glyph. */
 .trials-surface .trial-group { margin: 0; font: 700 var(--text-xl)/var(--leading-snug) var(--font-sans); letter-spacing: 0; }
 /* Number boxes as tall as the lists beside them (a list ignores the line height). */
@@ -1036,6 +1073,11 @@ html[data-theme="dark"] .workspace-inline-links > button { color: rgb(var(--link
 /* Short wide screens: the header does not stick, so the column names and the facts column start at the top. Below 1024 px
    the column does not scroll by itself: a height limit there would put the results on top of the facts. */
 @media (max-height: 440px) and (min-width: 1024px) { .trials-surface :is(th, .trial-screening-filters) { top: 0; max-height: 100dvh; } }
+/* The filter column never takes more than 40 % of the two-pane width. Its 22rem track is measured in root font
+   sizes, so at 200 % text zoom it claimed 704 px of a 926 px pane and left the results 174 px, in which the NCT
+   registry links overran their own boxes and gave the screener a horizontal scrollbar over empty space. At the
+   default text size 40 % is wider than 22rem at every width the two-pane layout applies to, so nothing moves. */
+.trial-screening-workspace { grid-template-columns: minmax(0, min(22rem, 40%)) minmax(0, 1fr); }
 /* No one-word last line, and an answer too long for its list ends in an ellipsis. */
 .trials-surface :is(article, li, td) > p { text-wrap: pretty; }
 .trials-surface select:not(:has(> option[value=""]:checked)) { text-overflow: ellipsis; }
@@ -1047,6 +1089,13 @@ html[data-theme="dark"] .workspace-inline-links > button { color: rgb(var(--link
 @media (max-height: 500px) and (min-width: 681px) {
   html:not([data-surface="protocols"]) body { padding-top: var(--space-4); padding-bottom: var(--space-4); }
   html:not([data-surface="protocols"]) .workspace-header { padding-top: var(--space-3); padding-bottom: var(--space-3); }
+}
+/* …but 681–768 px is still inside the docked-nav range (max-width: 768px), where the tab bar is fixed to the bottom
+   of the viewport and the page must keep reserving its height. Trimming the bottom padding there left the last
+   ~61 px of every tab permanently behind the bar — on Trials the "Local imaging studies not screened" disclosure,
+   on Evidence the two guideline directories. 683 × 384 is a 1366 × 768 laptop at 200 % browser zoom. */
+@media (max-height: 500px) and (min-width: 681px) and (max-width: 768px) {
+  html:not([data-surface="protocols"]) body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
 }
 /* Paper and PDF show the page without the app around it (a running clock means nothing on paper), in the light theme
    (app.jsx), with text areas at their full height and the fill that marks a selected value. Protocols prints as before. */

@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## v7.24.1 — 2026-12-27 — Every surface reflows at 200% text zoom
+
+Rendering all 220 views across 67 widths, two themes and two text sizes — 60,112 combinations, each checked for
+overflow, overlap, clipping, touch-target size and a horizontal scrollbar — found eleven faults, ten of them only
+when the text is doubled. A clinician who enlarges the text has to be able to read and press everything.
+
+- **The Encounter's vital-sign labels stay in their own cells.** At 320 px and 200% text, twelve labels painted
+  outside their column and six pairs overlapped each other.
+- **The NIHSS source control, the local-study cards, the Evidence headings, the Calculators index, the search
+  dialog's jump links and the Trials screener** no longer push the page sideways.
+- **The trial-details and Add-to-Home-Screen dialogs keep their close button on screen.**
+- **A short landscape window between 681 and 768 px** no longer hides the end of the page behind the docked tabs.
+
+Each fix was measured at the default text size as well: the design at normal size is unchanged, and several
+suggested fixes were rejected for moving it.
+
 ## v7.24.0 — 2026-12-27 — A kept encounter, and two clocks
 
 A fifth round enumerated every shape a saved encounter can take and every clock the app computes across time zones

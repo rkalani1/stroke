@@ -24,6 +24,13 @@ Kept here so a later pass does not reopen them.
 
 ## Verified by enumeration
 
+- **Every sequence of actions (2026-12-27):** 470 random sequences, 25,177 steps, 35,062 applied actions, plus 3,922
+  mechanically enumerated, each asserting after every step that the case bar and the Encounter agree, that no dose
+  shows while a hold is in force, that every value shown was entered or derived, and that the route, the rendered
+  surface and the address bar agree. A clean sweep: no defect found, in the class that produced the two-tap bug.
+- **Every surface at every width (2026-12-27):** 220 views × 67 widths × 2 themes × 2 text sizes = 60,112 rendered
+  and checked combinations. Eleven faults, all fixed in 7.24.1; ten appeared only at 200% text.
+
 - **Every clock, across zones and daylight-saving transitions (2026-12-27):** every clock surface the app computes,
   driven across a dozen zones including half-hour and 45-minute offsets, both hemispheres' transitions, the hour that
   repeats and the hour that does not exist, midnight, month and year ends and a leap day. Two defects, both fixed in

@@ -25,7 +25,9 @@ export function LocalStudyCard({ study }) {
     <details><summary className="font-semibold"><span>Criteria and visits</span><span className="sr-only"> · {study.name}</span></summary><div className="space-y-2 pb-3">
       {study.fullName && <p>{study.fullName}</p>}
       {lists.map(([label, items]) => <div key={label}><p className="font-semibold">{label}</p><ul className="list-disc pl-5">{items.map(item => <li key={item}>{item}</li>)}</ul></div>)}
-      <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5">{facts.map(([label, value]) => <React.Fragment key={label}><dt className="font-semibold">{label}</dt><dd>{value}</dd></React.Fragment>)}</dl>
+      {/* local-study-facts: shell.css lets the label track shrink below its own content, so the value column
+          stays on screen at enlarged text instead of running the card off the right edge. */}
+      <dl className="local-study-facts grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5">{facts.map(([label, value]) => <React.Fragment key={label}><dt className="font-semibold">{label}</dt><dd>{value}</dd></React.Fragment>)}</dl>
     </div></details>
   </li>;
 }
