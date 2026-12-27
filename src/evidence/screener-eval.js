@@ -14,12 +14,12 @@ import { formatRecordedInstant } from '../clinical/timestamp.js';
 /* ── Constants the UI also needs ───────────────────────────────────── */
 
 export const ONSET_PRESETS = [
-  { name: '< 4.5h', val: 2, unit: 'hours', rangeHours: [0, 4.5], desc: 'Hyperacute' },
-  { name: '4.5 – 24h', val: 12, unit: 'hours', rangeHours: [4.5, 24], desc: 'Acute' },
-  { name: '24h – 7d', val: 3, unit: 'days', rangeHours: [24, 168], desc: 'Early Subacute' },
-  { name: '7 – 30d', val: 15, unit: 'days', rangeHours: [168, 720], desc: 'Subacute' },
-  { name: '30 – 180d', val: 3, unit: 'months', rangeHours: [720, 4320], desc: 'Late Subacute' },
-  { name: '> 6mo', val: 8, unit: 'months', rangeHours: [4320, null], desc: 'Chronic' }
+  { name: '<4.5 h', val: 2, unit: 'hours', rangeHours: [0, 4.5], desc: 'Hyperacute' },
+  { name: '4.5–24 h', val: 12, unit: 'hours', rangeHours: [4.5, 24], desc: 'Acute' },
+  { name: '24 h–7 days', val: 3, unit: 'days', rangeHours: [24, 168], desc: 'Early Subacute' },
+  { name: '7–30 days', val: 15, unit: 'days', rangeHours: [168, 720], desc: 'Subacute' },
+  { name: '30–180 days', val: 3, unit: 'months', rangeHours: [720, 4320], desc: 'Late Subacute' },
+  { name: '>6 months', val: 8, unit: 'months', rangeHours: [4320, null], desc: 'Chronic' }
 ];
 
 // Each item lists only screenable profiles that use it. Items used solely by
@@ -40,7 +40,7 @@ export const EXCLUSION_ITEMS = [
   { id: 'exPriorIch12m', label: 'Earlier ICH within the 12 months before the index ICH', classifications: ['ich'], trials: ['ASPIRE'] },
   { id: 'exClearAnticoagulationIndication', label: 'Separate mandatory anticoagulation indication (e.g., DVT/PE)', classifications: ['ich'], trials: ['ASPIRE'] },
   { id: 'exClearAntiplateletIndication', label: 'Clear baseline indication for antiplatelet therapy', classifications: ['ich'], trials: ['ASPIRE'] },
-  { id: 'exIchScore3', label: 'ICH score > 3 on presentation', classifications: ['ich'], trials: ['SATURN'] },
+  { id: 'exIchScore3', label: 'ICH score >3 on presentation', classifications: ['ich'], trials: ['SATURN'] },
   { id: 'exRecentCoronarySyndrome', label: 'CAD-related MI or unstable angina within the previous 3 months', classifications: ['ich'], trials: ['SATURN'] },
   { id: 'exSpontaneousHemorrhagicStroke', label: 'History of spontaneous hemorrhagic stroke', classifications: ['ischemic'], trials: ['MR-PICS'] },
   { id: 'exIntracranialHemorrhage', label: 'History of intracranial hemorrhage', classifications: ['ischemic', 'tia'], trials: ['INTERCEPT'] },
@@ -49,9 +49,9 @@ export const EXCLUSION_ITEMS = [
   { id: 'exUntreatedStenosisPlaque', label: 'Untreated ≥50% stenosis or investigator-defined high-risk plaque: carotid, subclavian, vertebral or intracranial artery', classifications: ['ischemic', 'tia'], trials: ['INTERCEPT'] },
   { id: 'exPregnancy', label: 'Pregnancy', classifications: ['ischemic', 'ich', 'tia'], trials: ['STEP', 'MINUTE', 'SCOUTS-3', 'MR-PICS', 'TELE-REHAB-2', 'INTERCEPT', 'VERIFY', 'CLARITY', 'ASPIRE', 'SATURN'] },
   { id: 'exIncarcerated', label: 'Patient is incarcerated (prisoner)', classifications: ['ischemic', 'ich', 'tia'], trials: ['STEP', 'SCOUTS-3', 'CLARITY'] },
-  { id: 'exTrach', label: 'Mechanical ventilation, tracheostomy, or oxygen > 4 L/min', classifications: ['ischemic', 'ich'], trials: ['SCOUTS-3'] },
-  { id: 'exCpapUse14d', label: 'Positive airway pressure (e.g., CPAP) use within 14 days before the stroke', classifications: ['ischemic', 'ich'], trials: ['SCOUTS-3'] },
-  { id: 'exSecondaryIchOrSah', label: 'Stroke related to tumor, malformation, or SAH', classifications: ['ischemic', 'ich'], trials: ['SCOUTS-3'] },
+  { id: 'exTrach', label: 'Mechanical ventilation, tracheostomy, or supplemental oxygen >4 L/min', classifications: ['ischemic', 'ich'], trials: ['SCOUTS-3'] },
+  { id: 'exCpapUse14d', label: 'Positive airway pressure use (e.g., CPAP) within 14 days before the stroke', classifications: ['ischemic', 'ich'], trials: ['SCOUTS-3'] },
+  { id: 'exSecondaryIchOrSah', label: 'Stroke related to tumor, vascular malformation, or SAH', classifications: ['ischemic', 'ich'], trials: ['SCOUTS-3'] },
   { id: 'exPriorUeCondition', label: 'Prior paretic-side upper extremity condition limiting use', classifications: ['ischemic'], trials: ['VERIFY'] },
   { id: 'exLegallyBlind', label: 'Legally blind', classifications: ['ischemic'], trials: ['VERIFY'] },
   { id: 'exDenseSensoryLoss', label: 'Dense sensory loss (NIHSS sensory score = 2)', classifications: ['ischemic'], trials: ['VERIFY'] },
@@ -60,11 +60,11 @@ export const EXCLUSION_ITEMS = [
   { id: 'exRecentStroke30d', label: 'Separate stroke within the 30 days before the index stroke', classifications: ['ischemic', 'ich'], trials: ['TELE-REHAB-2'] },
   { id: 'exVerifySeizure', label: 'Seizure after the index stroke, or seizure within 12 months while taking antiseizure medication', classifications: ['ischemic'], trials: ['VERIFY'] },
   { id: 'exSeizures', label: 'History of seizures or epilepsy', classifications: ['ischemic'], trials: ['MR-PICS'] },
-  { id: 'exBotoxVns3m', label: 'Botulinum toxin to paretic arm within past 3 months or expected by 8-month visit', classifications: ['ischemic', 'ich'], trials: ['TELE-REHAB-2'] },
+  { id: 'exBotoxVns3m', label: 'Botulinum toxin to the paretic arm received in the prior 3 months or expected by the 8-month visit', classifications: ['ischemic', 'ich'], trials: ['TELE-REHAB-2'] },
   { id: 'exTherapeuticAnticoagulation', label: 'Currently taking therapeutic anticoagulation', classifications: ['ischemic'], trials: ['MR-PICS'] },
   { id: 'exHistoryDvtPe', label: 'History of unprovoked DVT or any pulmonary embolus', classifications: ['ischemic'], trials: ['MR-PICS'] },
   { id: 'exRecurrentStroke', label: 'New symptomatic stroke since the index stroke', classifications: ['ischemic', 'ich'], trials: ['TELE-REHAB-2'] },
-  { id: 'exLifeExpectancy9m', label: 'Life expectancy < 9 months', classifications: ['ischemic', 'ich'], trials: ['TELE-REHAB-2'] },
+  { id: 'exLifeExpectancy9m', label: 'Life expectancy <9 months', classifications: ['ischemic', 'ich'], trials: ['TELE-REHAB-2'] },
   { id: 'exCongestiveHeartFailure', label: 'Confirmed heart failure with current or prior symptoms or signs', classifications: ['ischemic', 'tia'], trials: ['CLARITY'] },
   { id: 'exMrPicsCommunication', label: 'Aphasia or cognitive deficits prevent communicating pain/discomfort or understanding motor testing/rehabilitation tasks', classifications: ['ischemic'], trials: ['MR-PICS'] }
 ];
@@ -210,7 +210,9 @@ export function pendingText(c) {
   if (typeof c.value === 'boolean') return `Confirm ${label}${c.value ? '' : ' is absent'}`;
   if (c.operator === 'between') return `Confirm ${label} ${c.value[0]}–${c.value[1]}`;
   if (c.operator === 'in') return `Confirm ${label} is ${c.value.map(valueText).join(' or ')}`;
-  return `Confirm ${label} ${OP_TEXT[c.operator] || c.operator} ${valueText(c.value)}`;
+  const op = OP_TEXT[c.operator] || c.operator;
+  // House style: an inequality runs into its number ("≥18"); "=" and "≠" keep their spaces ("= basal ganglia").
+  return `Confirm ${label} ${op}${'≥≤<>'.includes(op) ? '' : ' '}${valueText(c.value)}`;
 }
 
 function getActiveBranch(c, p) {
@@ -556,9 +558,8 @@ export const CLASSIFICATION_NOTE_LABELS = {
   ich: 'Hemorrhage (ICH)'
 };
 
-// The preset band that holds onsetHours, spelled out ("24h – 7d" → "24 h – 7 d from LKW").
-const onsetNoteLabel = onsetHours => ONSET_PRESETS.find(b => b.rangeHours[1] === null || onsetHours <= b.rangeHours[1]).name
-  .replace(/(\d)([hd])\b/g, '$1 $2').replace('6mo', '6 months') + ' from LKW';
+// The preset band that holds onsetHours, in the band's own words ("24 h–7 days" → "24 h–7 days from LKW").
+const onsetNoteLabel = onsetHours => ONSET_PRESETS.find(b => b.rangeHours[1] === null || onsetHours <= b.rangeHours[1]).name + ' from LKW';
 
 // Local wall time as the notes print it ("YYYY-MM-DD HH:MM"); a UTC offset is
 // added when that local time repeats, or when its offset differs from the one
@@ -595,7 +596,7 @@ export const YES_NO = [['true', 'Yes'], ['false', 'No']];
 const STUDY_FACT_FIELDS = [
   ['minutePresentationNihss', 'NIHSS at presentation', 42],
   ['minutePresentationGcs', 'GCS at presentation', 15],
-  ['presentedWithin24h', 'Presented to the study hospital ≤ 24 h from LKW'],
+  ['presentedWithin24h', 'Presented to the study hospital ≤24 h from LKW'],
   // Documented AF also establishes it when this is left unanswered.
   ['afOrFlutterHistory', 'Non-valvular AF or atrial flutter'],
   ['unilateralSymptomatic', 'Unilateral symptoms'],
@@ -604,7 +605,7 @@ const STUDY_FACT_FIELDS = [
   ['language', 'Fluent language', [['english', 'English'], ['spanish', 'Spanish'], ['other', 'Neither']]],
   ['currentMrs', 'Current mRS', 6],
   ['availability_54w', 'Available for the 54-week study'],
-  ['rehab', 'Inpatient rehab, stay ≥ 5 nights expected', [['yes', 'Yes'], ['none', 'No']]],
+  ['rehab', 'Inpatient rehab, stay ≥5 nights expected', [['yes', 'Yes'], ['none', 'No']]],
   ['abcd2', 'ABCD2 score', 7],
   ['antithromboticSoc', 'Guideline antithrombotic therapy (aspirin, clopidogrel and/or ticagrelor)']
 ];

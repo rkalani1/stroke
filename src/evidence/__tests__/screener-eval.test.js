@@ -167,7 +167,7 @@ describe('evaluateAll — bucketing on representative patients', () => {
     const excludedAcr = res.excluded.map((i) => i.trial.acronym);
     expect(excludedAcr).toContain('SCOUTS-3');
     const scouts = res.excluded.find((i) => i.trial.acronym === 'SCOUTS-3');
-    expect(scouts.exclusionReasons.join(' ')).toMatch(/> 30 days ago/);
+    expect(scouts.exclusionReasons.join(' ')).toMatch(/>30 days ago/);
     // And it is NOT eligible.
     expect(res.eligible.map((i) => i.trial.acronym)).not.toContain('SCOUTS-3');
   });
@@ -186,9 +186,9 @@ describe('evaluateAll — bucketing on representative patients', () => {
     const pendingAcr = res.pending.map((i) => i.trial.acronym);
     expect(pendingAcr).toContain('SCOUTS-3');
     const scouts = res.pending.find((i) => i.trial.acronym === 'SCOUTS-3');
-    // The unanswered age (≥ 18) and rehab-placement criteria are listed to confirm.
+    // The unanswered age (≥18) and rehab-placement criteria are listed to confirm.
     expect(scouts.pendingCriteria).toEqual(
-      expect.arrayContaining(['Confirm age ≥ 18', 'Confirm inpatient rehabilitation placement and anticipated length of stay at least 5 nights'])
+      expect.arrayContaining(['Confirm age ≥18', 'Confirm inpatient rehabilitation placement and anticipated length of stay ≥5 nights'])
     );
     // Not double-counted.
     expect(res.eligible.map((i) => i.trial.acronym)).not.toContain('SCOUTS-3');
@@ -278,7 +278,7 @@ describe('screening summary generation', () => {
     expect(res.pending.every(item => item.completeness === 'insufficient-information')).toBe(true);
     expect(text).toContain('POTENTIAL MATCH (0) — every modeled criterion met; not a definitive match\n- None under the entered facts.');
     expect(text).toMatch(new RegExp(`INSUFFICIENT INFORMATION \\(${res.pending.length}\\) — at least one modeled fact unknown`));
-    expect(text).toMatch(/- STEP \(NCT06289985\) · Recruiting \(registry\) · Phase N\/A · window Presentation ≤ 24 hours \(app screens ≤ 30 h\) · \d+ modeled facts? unknown/);
+    expect(text).toMatch(/- STEP \(NCT06289985\) · Recruiting \(registry\) · Phase N\/A · window Presentation ≤24 h \(app screens ≤30 h\) · \d+ modeled facts? unknown/);
     expect(text).toContain('Pathway: Consult Stroke Research Coordinator');
     // Studies for another stroke type are omitted; only informative misses remain.
     expect(text).toContain('DOES NOT MEET DOCUMENTED CRITERIA (1)\n- TESTED: Pre-stroke mRS must be exactly 3 or 4');
@@ -302,7 +302,7 @@ describe('screening summary generation', () => {
     expect(res.briefingNote).toContain('INSUFFICIENT INFORMATION (0) — at least one modeled fact unknown\n- None under the entered facts.');
     expect(res.briefingNote).toContain('LATER (1) — before window or not yet open\n- INTERCEPT (NCT05723926) · Not yet open locally (registry: recruiting)');
     expect(res.briefingNote.split('\n')[1]).toBe('Statuses are overall registry statuses at that check, except where marked "locally" (dated local study-team check); local site activation is otherwise not confirmed.');
-    expect(res.briefingNote).toContain('DOES NOT MEET DOCUMENTED CRITERIA (1)\n- CLARITY: Stroke/TIA occurred > 180 days ago');
+    expect(res.briefingNote).toContain('DOES NOT MEET DOCUMENTED CRITERIA (1)\n- CLARITY: Stroke/TIA occurred >180 days ago');
   });
 });
 

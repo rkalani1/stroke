@@ -373,7 +373,7 @@ describe('study prompt (19, 38)', () => {
     try {
       const html = renderToStaticMarkup(<AcuteTrialPrompt state={ich()} now={NOW} />);
       expect(html).toContain('Not ruled out so far (enrollment window): ');
-      expect(html).toMatch(/SCOUTS-3 \(≤ 30 days\)/);
+      expect(html).toMatch(/SCOUTS-3 \(≤30 days\)/);
       expect(html).not.toMatch(/time-critical/i);
     } finally { useState.mockRestore(); }
   });

@@ -22,20 +22,20 @@ const groupOf = (state, acronym) => {
 
 describe('preset onset bands that only touch a study limit at an endpoint (H3)', () => {
   it.each([
-    // STEP reads presentation to the enrolling hospital ≤ 24 h (NCT06289985), so the band alone leaves it
+    // STEP reads presentation to the study hospital ≤24 h (NCT06289985: "enrolling hospital"), so the band alone leaves it
     // unknown; with presentation after 24 h recorded it is not met (r3-trials, 2026-10-22).
-    ['ischemic', '24h – 7d', 'STEP', /Did not present to the enrolling hospital within 24 h of LKW/, { presentedWithin24h: false }],
-    ['ich', '24h – 7d', 'MINUTE', /16 hours/],
-    ['ich', '7 – 30d', 'SATURN', /> 7 days/],
-    ['ich', '> 6mo', 'ASPIRE', /14–180 days/],
-    // TESTED's window narrowed to 6 days from LKW on 2026-12-11 (presentation ≤ 24 h, then ≤ 5 days to enroll).
-    ['ischemic', '30 – 180d', 'TESTED', /enrollment window/],
-    ['ischemic', '30 – 180d', 'SCOUTS-3', /> 30 days ago/],
-    ['ich', '30 – 180d', 'SCOUTS-3', /> 30 days ago/],
-    ['ischemic', '> 6mo', 'CLARITY', /> 180 days ago/],
+    ['ischemic', '24 h–7 days', 'STEP', /Did not present to the study hospital within 24 h of LKW/, { presentedWithin24h: false }],
+    ['ich', '24 h–7 days', 'MINUTE', /16 hours/],
+    ['ich', '7–30 days', 'SATURN', />7 days/],
+    ['ich', '>6 months', 'ASPIRE', /14–180 days/],
+    // TESTED's window narrowed to 6 days from LKW on 2026-12-11 (presentation ≤24 h, then ≤5 days to enroll).
+    ['ischemic', '30–180 days', 'TESTED', /enrollment window/],
+    ['ischemic', '30–180 days', 'SCOUTS-3', />30 days ago/],
+    ['ich', '30–180 days', 'SCOUTS-3', />30 days ago/],
+    ['ischemic', '>6 months', 'CLARITY', />180 days ago/],
     // TELE-REHAB-2 left this list on 2026-10-31: its registry window widened to 90-270 days (NCT06682429
-    // inclusion 2), which the open-ended '> 6mo' band now overlaps (see the overlapping-band list below).
-    ['ischemic', '7 – 30d', 'VERIFY', /24–96h/]
+    // inclusion 2), which the open-ended '>6 months' band now overlaps (see the overlapping-band list below).
+    ['ischemic', '7–30 days', 'VERIFY', /24–96 h/]
   ])('%s %s resolves %s as not met', (classification, band, acronym, reason, extra = {}) => {
     const r = evaluateAll(withPreset(classification, band, extra));
     const item = r.excluded.find(i => i.trial.acronym === acronym);
@@ -44,31 +44,31 @@ describe('preset onset bands that only touch a study limit at an endpoint (H3)',
   });
 
   it('treats a band that ends where a window starts as before the window, not as a candidate', () => {
-    expect(groupOf(withPreset('ischemic', '30 – 180d'), 'MR-PICS')).toBe('soon');
-    expect(evaluate('MR-PICS', withPreset('ischemic', '30 – 180d')).beforeWindow).toBe(true);
-    expect(groupOf(withPreset('ischemic', '4.5 – 24h'), 'VERIFY')).toBe('soon');
-    expect(evaluate('VERIFY', withPreset('ischemic', '4.5 – 24h')).beforeWindow).toBe(true);
+    expect(groupOf(withPreset('ischemic', '30–180 days'), 'MR-PICS')).toBe('soon');
+    expect(evaluate('MR-PICS', withPreset('ischemic', '30–180 days')).beforeWindow).toBe(true);
+    expect(groupOf(withPreset('ischemic', '4.5–24 h'), 'VERIFY')).toBe('soon');
+    expect(evaluate('VERIFY', withPreset('ischemic', '4.5–24 h')).beforeWindow).toBe(true);
   });
 
   it('keeps genuinely overlapping bands unknown instead of resolving them', () => {
     for (const [classification, band, acronym] of [
-      ['ich', '7 – 30d', 'ASPIRE'], ['ich', '4.5 – 24h', 'MINUTE'], ['ischemic', '30 – 180d', 'TELE-REHAB-2'],
-      ['ischemic', '> 6mo', 'TELE-REHAB-2'], ['ich', '> 6mo', 'TELE-REHAB-2'],
-      ['ischemic', '30 – 180d', 'INTERCEPT'], ['ischemic', '> 6mo', 'INTERCEPT'], ['tia', '30 – 180d', 'CLARITY']
+      ['ich', '7–30 days', 'ASPIRE'], ['ich', '4.5–24 h', 'MINUTE'], ['ischemic', '30–180 days', 'TELE-REHAB-2'],
+      ['ischemic', '>6 months', 'TELE-REHAB-2'], ['ich', '>6 months', 'TELE-REHAB-2'],
+      ['ischemic', '30–180 days', 'INTERCEPT'], ['ischemic', '>6 months', 'INTERCEPT'], ['tia', '30–180 days', 'CLARITY']
     ]) {
       const r = evaluate(acronym, withPreset(classification, band));
       expect(r.status, `${acronym} ${band}`).not.toBe('excluded');
     }
-    expect(evaluate('ASPIRE', withPreset('ich', '7 – 30d')).pendingCriteria.join(' ')).toMatch(/days from LKW 14–180/);
-    const tr2 = evaluate('TELE-REHAB-2', withPreset('ischemic', '> 6mo'));
+    expect(evaluate('ASPIRE', withPreset('ich', '7–30 days')).pendingCriteria.join(' ')).toMatch(/days from LKW 14–180/);
+    const tr2 = evaluate('TELE-REHAB-2', withPreset('ischemic', '>6 months'));
     expect(tr2.pendingCriteria.join(' ')).toMatch(/days from LKW 90–270/);
     expect(tr2.matchedCriteria).not.toContain('Onset within the 90–270-day window');
   });
 
   it('resolves bands fully inside a window as met', () => {
-    expect(evaluate('STEP', withPreset('ischemic', '4.5 – 24h')).matchedCriteria).toContain('Within 24 h of LKW at screening (so presented ≤ 24 h)');
+    expect(evaluate('STEP', withPreset('ischemic', '4.5–24 h')).matchedCriteria).toContain('Within 24 h of LKW at screening (so presented ≤24 h)');
     // Label wording updated 2026-11-14 (copy-04): "Onset within 7 days window" → "Onset within the 7-day window".
-    expect(evaluate('SATURN', withPreset('ich', '24h – 7d')).matchedCriteria).toContain('Onset within the 7-day window');
+    expect(evaluate('SATURN', withPreset('ich', '24 h–7 days')).matchedCriteria).toContain('Onset within the 7-day window');
   });
 
   it('applies the endpoint rule to every operator on a synthetic profile', () => {
@@ -99,7 +99,7 @@ describe('pending criteria read as questions, never as raw templates (H4)', () =
   });
 
   it('phrases criteria without a stored pending label from the operator and value', () => {
-    expect(pendingText({ field: 'age', operator: '>=', value: 18, matchedLabel: 'Age is {value} (meets ≥ 18)' })).toBe('Confirm age ≥ 18');
+    expect(pendingText({ field: 'age', operator: '>=', value: 18, matchedLabel: 'Age is {value} (meets ≥18)' })).toBe('Confirm age ≥18');
     expect(pendingText({ field: 'age', operator: 'between', value: [18, 80] })).toBe('Confirm age 18–80');
     expect(pendingText({ field: 'vessel', operator: 'in', value: ['ica_m1', 'dominant_m2'] })).toBe('Confirm occlusion site is intracranial ICA/M1 or dominant M2');
     expect(pendingText({ field: 'preMrs', operator: 'in', value: [3, 4] })).toBe('Confirm pre-stroke mRS is 3 or 4');
@@ -215,8 +215,8 @@ describe('exact onset, answered exclusions and numeric floors on acute profiles'
   it('screens MINUTE on time, GCS and a present exclusion', () => {
     const base = { classification: 'ich', onsetVal: 1.5, onsetUnit: 'hours', age: 60, gcs: 13, minutePresentationGcs: 13, preMrs: 0, ichVolume: 25, ichLocation: 'bg', nihss: 10, minutePresentationNihss: 10 };
     expect(evaluate('MINUTE', base).status).toBe('pending');
-    expect(evaluate('MINUTE', { ...base, onsetVal: 17 }).exclusionReasons).toEqual(['More than 16 hours from LKW at screening (registry: randomization ≤ 16 hours from LKW)']);
-    expect(evaluate('MINUTE', { ...base, minutePresentationGcs: 6 }).exclusionReasons).toEqual(['GCS < 7 at presentation']);
+    expect(evaluate('MINUTE', { ...base, onsetVal: 17 }).exclusionReasons).toEqual(['More than 16 hours from LKW at screening (registry: randomization ≤16 hours from LKW)']);
+    expect(evaluate('MINUTE', { ...base, minutePresentationGcs: 6 }).exclusionReasons).toEqual(['GCS <7 at presentation']);
     expect(evaluate('MINUTE', { ...base, exclusions: { exSecondaryIch: true } }).exclusionReasons).toEqual(['Excludes suspected secondary cause']);
   });
   it('holds VERIFY before its 24–96 h window on an exact onset, and screens it once the window opens', () => {
@@ -225,7 +225,7 @@ describe('exact onset, answered exclusions and numeric floors on acute profiles'
     const early = evaluate('VERIFY', { ...base, onsetVal: 10 });
     expect(early.beforeWindow).toBe(true);
     expect(early.status).toBe('soon');
-    expect(evaluate('VERIFY', { ...base, onsetVal: 97 }).exclusionReasons).toEqual(['LKW-to-consent window not 24–96h']);
+    expect(evaluate('VERIFY', { ...base, onsetVal: 97 }).exclusionReasons).toEqual(['LKW-to-consent window not 24–96 h']);
   });
 });
 

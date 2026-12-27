@@ -19,7 +19,7 @@ describe('STEP retains verified imaging checks and defers unresolved thresholds'
     expect(confirm).toContain('infarct core <50% of the occluded territory');
     expect(confirm).toContain('confirm the diffusion-MRI threshold with the current approved domain protocol');
     expect(confirm).toContain('>120 minutes');
-    expect(confirm).toContain('NIHSS 0-5, repeat only with significant NIHSS improvement');
+    expect(confirm).toContain('NIHSS 0–5, repeat only with significant NIHSS improvement');
     expect(result.briefingNote).toContain('Tmax >4 seconds');
     const publicText = [trial('STEP').conciseBedsideSummary, ...trial('STEP').exactInclusionCriteria, ...trial('STEP').sourceGaps, confirm].join('\n');
     expect(publicText).not.toMatch(/620|2026-08-11|screening (?:summary|reminder) dated|[<≤]\s*50% of (?:the )?(?:entire|overall) MCA territory/);

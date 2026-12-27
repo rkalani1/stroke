@@ -25,18 +25,18 @@ const fresh = () => createInitialScreenerState();
 describe('Encounter onset is anchored to the LKW instant (TA-F1)', () => {
   const ich = encounter({ diagnosisCategory: 'ich', age: '60', lkwDate: '2026-10-17', lkwTime: '11:00' });
 
-  // FASTEST-2 (≤ 120 min) and SISTER (4.5–24 h) carried these two checks until they left the catalog
-  // on 2026-11-01; MINUTE (≤ 16 h, NCT07260916) and VERIFY (24–96 h, NCT05338697) keep them.
+  // FASTEST-2 (≤120 min) and SISTER (4.5–24 h) carried these two checks until they left the catalog
+  // on 2026-11-01; MINUTE (≤16 h, NCT07260916) and VERIFY (24–96 h, NCT05338697) keep them.
   it('re-evaluates MINUTE (≤16 h from LKW) as time passes instead of freezing the import', () => {
     const early = encounter({ diagnosisCategory: 'ich', age: '60', lkwDate: '2026-10-17', lkwTime: '00:30' });
     const state = applyEncounterPrefill(fresh(), screenerPrefillFromEncounter(early, NOW), fresh());
     expect(state.onsetAnchorMs).toBe(new Date('2026-10-17T00:30:00').getTime());
     const [atImport] = find(evaluateAll(state, screenerTrials, NOW), 'MINUTE');
-    expect(atImport).toBe('pending'); // 11.5 h ≤ 16 h
+    expect(atImport).toBe('pending'); // 11.5 h ≤16 h
     const later = evaluateAll(state, screenerTrials, NOW + 5 * HOUR); // 16.5 h from LKW
     const [group, item] = find(later, 'MINUTE');
     expect(group).toBe('excluded');
-    expect(item.exclusionReasons).toContain('More than 16 hours from LKW at screening (registry: randomization ≤ 16 hours from LKW)');
+    expect(item.exclusionReasons).toContain('More than 16 hours from LKW at screening (registry: randomization ≤16 hours from LKW)');
     expect(later.briefingNote).toContain('Inputs: Hemorrhage (ICH) · LKW 16.5 h (Encounter LKW 00:30, as of 17:00)');
   });
 
@@ -245,7 +245,7 @@ describe('registry wording restored in to-confirm prompts', () => {
   });
 
   it('implausible age or volume stays unknown and matched labels show readable values (TA-F12)', () => {
-    expect(toConfirm(evaluate('STEP', { classification: 'ischemic', age: 200 }))).toContain('Confirm age ≥ 18');
+    expect(toConfirm(evaluate('STEP', { classification: 'ischemic', age: 200 }))).toContain('Confirm age ≥18');
     expect(toConfirm(evaluate('MINUTE', { classification: 'ich', ichVolume: '1e3' }))).toContain('Confirm hematoma volume ≥20 mL by ABC/2');
     expect(evaluate('MINUTE', { classification: 'ich', ichVolume: '24.0' }).matchedCriteria).toContain('Volume 24 mL (meets ≥20 mL by ABC/2)');
     expect(evaluate('TESTED', { classification: 'ischemic', vessel: 'ica_m1' }).matchedCriteria).toContain('Vessel is intracranial ICA/M1');
@@ -299,7 +299,7 @@ describe('registry wording restored in to-confirm prompts', () => {
     expect(at179.status).toBe('soon');
     expect(at179.beforeWindow).toBe(true);
     expect(evaluate('MR-PICS', { classification: 'ischemic', onsetVal: 181, onsetUnit: 'days', age: 60 }).beforeWindow).not.toBe(true);
-    expect(evaluate('MR-PICS', { classification: 'ischemic', onsetVal: 180, onsetUnit: 'days', age: 60 }).matchedCriteria).toContain('At least 6 months (≥ 180 days) since the index ischemic stroke');
+    expect(evaluate('MR-PICS', { classification: 'ischemic', onsetVal: 180, onsetUnit: 'days', age: 60 }).matchedCriteria).toContain('≥6 months (≥180 days) since the index ischemic stroke');
     // A range that starts before the window still asks for the exact date; one that starts at or after
     // 6 months no longer does, because the criterion is then met whatever the exact day.
     expect(toConfirm(evaluate('MR-PICS', { classification: 'ischemic', onsetVal: 5, onsetUnit: 'months', onsetRangeHours: [2880, 5760] })).join(' ')).toMatch(/6 calendar months/);
@@ -329,8 +329,8 @@ describe('CLARITY follows the 2026-10-15 registry version (TO-1)', () => {
     expect(find(evaluateAll(S({ ...base, afibHistory: false })), 'CLARITY')[0]).toBe('pending');
     expect(evaluate('CLARITY', base).pendingCriteria).toContain('Confirm no atrial fibrillation, mechanical heart valve or left ventricular assist device');
   });
-  it('asks for ABCD2 ≥ 6 only for TIA', () => {
-    expect(evaluate('CLARITY', { ...base, classification: 'tia' }).pendingCriteria.join(' ')).toMatch(/ABCD2 score ≥ 6/);
+  it('asks for ABCD2 ≥6 only for TIA', () => {
+    expect(evaluate('CLARITY', { ...base, classification: 'tia' }).pendingCriteria.join(' ')).toMatch(/ABCD2 score ≥6/);
     expect(evaluate('CLARITY', base).pendingCriteria.join(' ')).not.toMatch(/ABCD2/);
   });
   it('allows single or dual antithrombotic therapy including ticagrelor and drops the inverted rule', () => {
@@ -349,7 +349,7 @@ describe('CLARITY follows the 2026-10-15 registry version (TO-1)', () => {
     expect(EXCLUSION_ITEMS.find(i => i.id === 'exBrainBleed2y').label).toMatch(/symptomatic non-traumatic/i);
   });
   it('still reports the 180-day window and never lists CLARITY for ICH', () => {
-    expect(evaluateAll(S({ classification: 'tia', onsetVal: 200, onsetUnit: 'days' })).briefingNote).toContain('- CLARITY: Stroke/TIA occurred > 180 days ago');
+    expect(evaluateAll(S({ classification: 'tia', onsetVal: 200, onsetUnit: 'days' })).briefingNote).toContain('- CLARITY: Stroke/TIA occurred >180 days ago');
     const ich = evaluateAll(S({ classification: 'ich', onsetVal: 30, onsetUnit: 'days', afibHistory: true }));
     expect(relevantNotMet(ich.excluded).map(i => i.trial.acronym)).not.toContain('CLARITY');
   });
