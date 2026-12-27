@@ -287,7 +287,12 @@ export async function copySummary(stateRef, text, writeText) {
 }
 // Documentation is generated only from the current canonical sources. The
 // templates format recorded facts and clinician text; they never attest care.
-const hasValue = value => value !== '' && value !== null && value !== undefined && String(value).trim() !== '';
+// A value is documented when something readable was entered. A structure is not a value this app can document: a
+// stored copy that holds one where a field belongs (encounter-persistence.js discards those it is given the chance to
+// check) would otherwise be coerced by String() and reach the chart note as "Medications: [object Object]", which the
+// next clinician reads as a field reviewed and empty rather than as a field the app could not read. The numeric fields
+// already refuse one (documentedMeasurement); here it reads as nothing documented, which is what it is.
+const hasValue = value => value !== '' && value !== null && value !== undefined && typeof value !== 'object' && String(value).trim() !== '';
 // The free-text pre-IVT BP reader now lives with the BP cues that use it (clinical/bp-cues.js).
 export { parsePreIvtBp };
 // The recorded IV thrombolytic administration (checkbox, agent and a valid past timestamp), as the case bar, the
