@@ -15,7 +15,7 @@ import { NIHSS_ITEMS } from '../src/clinical/nihss-items.js';
 import { safetyChecklistSignals } from '../src/encounter-clinical-review.js';
 import { TIA_RISK_FIELDS } from '../src/encounter-details.js';
 import { encounterHoldCue, encounterOverview } from '../src/encounter-overview.js';
-import { hasEntries, KEEP_KEY, SAVED_KEY, KEEP_TTL_MS } from '../src/encounter-persistence.js';
+import { hasEntries, KEEP_KEY, SAVED_KEY, TAB_KEY, CLAIM_KEY, KEEP_TTL_MS } from '../src/encounter-persistence.js';
 import { DOCUMENT_FORMATS } from '../src/documentation-output.js';
 import { buildSummary, newEncounter, setEncounterContext, updateEncounter } from '../src/workspace-state.js';
 import { withShippedFonts, fontsApplied, RENDER_ARGS } from './shipped-fonts.mjs';
@@ -337,6 +337,10 @@ const backdate = ms => page.evaluate(([key, ms]) => { const copy = JSON.parse(se
 const newPatient = async () => { page.once('dialog', dialog => dialog.accept()); await page.getByRole('button', { name: 'New encounter', exact: true }).click(); await poll(() => page.inputValue('#input-age')).toBe(''); };
 
 const KEEP = `localStorage.setItem('${KEEP_KEY}', '1')`;
+// A copy put in front of the page the way the app leaves one, whose window name and unspent claim say it is this
+// window's to adopt (encounter-persistence.js, TAB-01); without them it is another window's and is discarded.
+const SEEDED_TAB = 'guidance-window';
+const seeded = copy => `${KEEP}; localStorage.setItem('${CLAIM_KEY}.${SEEDED_TAB}', JSON.stringify({ claim: 'guidance-claim', at: Date.now() })); sessionStorage.setItem('${TAB_KEY}', '${SEEDED_TAB}'); sessionStorage.setItem('${SAVED_KEY}', ${JSON.stringify(copy)})`;
 
 describe('keeping the Encounter (06, 07)', { timeout: 60000 }, () => {
   it('says that entries are not saved, and one tap keeps them through a reload', async () => {
@@ -358,7 +362,7 @@ describe('keeping the Encounter (06, 07)', { timeout: 60000 }, () => {
     expect(await page.locator('.utility-check input').isChecked()).toBe(true);
     await reload();
     expect(await page.inputValue('#input-age')).toBe('71');
-    expect(await restored()).toMatch(/^Encounter restored from this tab as of \d{1,2}:\d{2} [AP]M\. Use New encounter for a different patient\.$/);
+    expect(await restored()).toMatch(/^Encounter restored from entries kept in this browser as of \d{1,2}:\d{2} [AP]M, not necessarily in this window\. Check this is the patient in front of you; use New encounter for a different patient\.$/);
     // Turned off again in More: the copy goes at once and the line is back.
     await page.locator('.workspace-utilities > summary').click(); await page.locator('.utility-check input').uncheck();
     expect([await notSaved(), await restored(), await saved()]).toEqual([1, '', null]);
@@ -390,14 +394,14 @@ describe('keeping the Encounter (06, 07)', { timeout: 60000 }, () => {
       const time = saved.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
       return today ? time : `${saved.toLocaleDateString([], { month: 'short', day: 'numeric' })}, ${time}`;
     }, at);
-    expect(await restored()).toContain(`as of ${clock}.`);
+    expect(await restored()).toContain(`as of ${clock}, not necessarily in this window.`);
     await page.locator('.case-bar__copy').click(); await poll(() => page.locator('.case-bar__copy').innerText()).toBe('Copied ✓');
     expect((await saved()).savedAt).toBe(at);
     await page.fill('#input-weight', '82');
     await poll(async () => (await saved()).savedAt > at + 10 * 3600000).toBe(true);
     expect((await saved()).state.note).toMatchObject({ age: '71', weight: '82' });
     // The banner keeps naming what was restored, not the edit.
-    expect(await restored()).toContain(`as of ${clock}.`);
+    expect(await restored()).toContain(`as of ${clock}, not necessarily in this window.`);
     await reload();
     expect([await page.inputValue('#input-age'), await page.inputValue('#input-weight')]).toEqual(['71', '82']);
     await backdate(KEEP_TTL_MS); await reload();
@@ -554,8 +558,8 @@ describe('the way out works by tap (05, 08, 10, 12, 23)', { timeout: 60000 }, ()
     ['ABCD²', 'tia', 'acute', 'input-abcd2'], ['TIA risk features', 'tia', 'acute', 'encounter-detail-tiaDwiPositive'], ['Current mRS', 'tia', 'follow-up', 'encounter-detail-followupMrs']
   ])('the cue for %s opens its group and lands on the field', async (label, dx, visit, id) => {
     const { state } = follow(dx, { ...newEncounter(), context: visit, revision: 1 }, label);
-    const copy = JSON.stringify({ version: JSON.parse(read('package.json')).version, savedAt: NOW - 60000, state });
-    await open('#/encounter', { init: `${KEEP}; sessionStorage.setItem('${SAVED_KEY}', ${JSON.stringify(copy)})`, now: NOW });
+    const copy = JSON.stringify({ version: JSON.parse(read('package.json')).version, savedAt: NOW - 60000, tab: SEEDED_TAB, claim: 'guidance-claim', state });
+    await open('#/encounter', { init: seeded(copy), now: NOW });
     await page.locator('.encounter-next-entry button', { hasText: `Next: ${label}` }).click();
     await landed(id);
   });

@@ -5,7 +5,7 @@
 // below it hold for every key a saved copy has, so a field added to the Encounter later is covered without being named.
 // Synthetic data only.
 import { describe, it, expect, beforeEach } from 'vitest';
-import { restoreEncounter, saveEncounter, KEEP_KEY, SAVED_KEY, KEEP_TTL_MS } from '../src/encounter-persistence.js';
+import { restoreEncounter, saveEncounter, KEEP_KEY, SAVED_KEY, TAB_KEY, CLAIM_KEY, KEEP_TTL_MS } from '../src/encounter-persistence.js';
 import { newEncounter, updateEncounter, setEncounterContext, setNihssItem, buildSummary } from '../src/workspace-state.js';
 import { updateSupplementaryField, applySupplementaryScore } from '../src/supplementary-calculators.js';
 import { NIHSS_ITEMS } from '../src/clinical/nihss-items.js';
@@ -20,7 +20,11 @@ const memoryStorage = () => { const map = new Map(); return { getItem: k => map.
 const store = () => globalThis.window.sessionStorage;
 // One entry of the patient in front of the clinician, in a copy this version wrote.
 const withEntries = () => { const base = newEncounter(); return { ...base, note: { ...base.note, age: '71', diagnosisCategory: 'ischemic', medications: 'apixaban 5 mg b.i.d.' } }; };
-const copyOf = (state = withEntries(), savedAt = HOUR_OLD) => JSON.parse(JSON.stringify({ version: VERSION, savedAt, state }));
+// Whose copy it is, as the app writes it: the window name it is held under and the claim localStorage still has
+// unspent (TAB-01). That a copy must present both is a separate rule from the shape checked here, and the window and
+// claim seeded below are this test's, so every row reads as the copy of a window that kept it.
+const TAB = 'saved-shapes-window', CLAIM = 'saved-shapes-claim';
+const copyOf = (state = withEntries(), savedAt = HOUR_OLD) => JSON.parse(JSON.stringify({ version: VERSION, savedAt, tab: TAB, claim: CLAIM, state }));
 // The copy as the browser holds it: a record this module wrote, or any raw string someone or something else left there.
 const stored = raw => { store().setItem(SAVED_KEY, typeof raw === 'string' ? raw : JSON.stringify(raw)); return restoreEncounter(VERSION, NOW); };
 const edit = (copy, change) => { const next = copyOf(); change(next); return next; };
@@ -28,6 +32,8 @@ const edit = (copy, change) => { const next = copyOf(); change(next); return nex
 beforeEach(() => {
   globalThis.window = { localStorage: memoryStorage(), sessionStorage: memoryStorage() };
   globalThis.window.localStorage.setItem(KEEP_KEY, '1');
+  globalThis.window.localStorage.setItem(`${CLAIM_KEY}.${TAB}`, JSON.stringify({ claim: CLAIM, at: Date.now() }));
+  globalThis.window.sessionStorage.setItem(TAB_KEY, TAB);
 });
 
 // Each row: what is in sessionStorage, and what the clinician gets back. 'restored' means the entries come back;

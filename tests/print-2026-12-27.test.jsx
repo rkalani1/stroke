@@ -54,9 +54,16 @@ const settle = () => page.evaluate(() => new Promise(done => requestAnimationFra
 // entries is put in front of the page without typing into 35 fields.
 async function open(hash, { viewport = { width: 1280, height: 1000 }, kept } = {}) {
   context = await browser.newContext({ serviceWorkers: 'block', viewport, reducedMotion: 'reduce', locale: 'en-US' });
+  // The window name and the unspent claim go with the copy: a copy that cannot present both is another window's to
+  // take and is discarded (encounter-persistence.js, TAB-01).
   if (kept) await context.addInitScript(payload => {
-    try { localStorage.setItem('stroke.v7.keepEncounter', '1'); sessionStorage.setItem('stroke.v7.encounter', payload); } catch { /* storage unavailable */ }
-  }, JSON.stringify({ version: VERSION, savedAt: Date.now(), state: kept }));
+    try {
+      localStorage.setItem('stroke.v7.keepEncounter', '1');
+      localStorage.setItem('stroke.v7.encounterClaim.print-window', JSON.stringify({ claim: 'print-claim', at: Date.now() }));
+      sessionStorage.setItem('stroke.v7.tab', 'print-window');
+      sessionStorage.setItem('stroke.v7.encounter', payload);
+    } catch { /* storage unavailable */ }
+  }, JSON.stringify({ version: VERSION, savedAt: Date.now(), tab: 'print-window', claim: 'print-claim', state: kept }));
   page = await context.newPage();
   page.setDefaultTimeout(30000);
   await page.route(`${ORIGIN}**`, route => {
