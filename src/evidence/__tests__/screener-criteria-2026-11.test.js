@@ -93,8 +93,8 @@ describe('November 2026 study criteria in screening results', () => {
   });
 
   it.each([
-    [{ minutePresentationNihss: 5, nihss: 20 }, /NIHSS < 6 at presentation/],
-    [{ minutePresentationGcs: 6, gcs: 15 }, /GCS < 7 at presentation/]
+    [{ minutePresentationNihss: 5, nihss: 20 }, /NIHSS <6 at presentation/],
+    [{ minutePresentationGcs: 6, gcs: 15 }, /GCS <7 at presentation/]
   ])('uses the presentation threshold to exclude MINUTE even when the current score passes (%o)', (patch, reason) => {
     const results = evaluateAll(minuteState(patch));
     expect(candidate(results, 'MINUTE')).toBeUndefined();

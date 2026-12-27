@@ -173,7 +173,7 @@ describe('choosing a classification ends the import and keeps only the user\'s o
     expect([state.afibHistory, state.imported.conflicts, conflictNote(state, now)]).toEqual(['unselected', { afibHistory: true }, AF_NOTE]);
     state = withClassification(state, to);
     expect([state.afibHistory, conflictNote(state, null)]).toEqual(['unselected', AF_NOTE]);
-    // The user re-enters the facts the click restarted: age 70, onset "24h – 7d", every refiner item Absent.
+    // The user re-enters the facts the click restarted: age 70, onset "24 h–7 days", every refiner item Absent.
     state = answerFacts(state, { age: '70' });
     state = answerFacts(state, { onsetVal: 3, onsetUnit: 'days', onsetRangeHours: [24, 168], onsetAnchorMs: null });
     state = answerFacts(state, { exclusions: Object.fromEntries(refinerItems(state, null).map(item => [item.id, false])) });
@@ -393,7 +393,7 @@ describe('the same reproductions on the real controls in a browser', () => {
       }
       await page.getByRole('button', { name: 'TIA', exact: true }).click();
       await page.getByLabel('Age (y)', { exact: true }).fill('70');
-      await page.getByRole('button', { name: /^24h – 7d/ }).click();
+      await page.getByRole('button', { name: /^24 h–7 days/ }).click();
       if (!(await page.locator('details:has(summary:has-text("Optional exclusion review"))').evaluate(d => d.open))) await open$('Optional exclusion review');
       await allAbsent();
       expect([await value('Atrial fibrillation documented'), await status(), await card('INTERCEPT').getAttribute('data-completeness')]).toEqual(['', AF_NOTE, null]);

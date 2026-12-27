@@ -11,7 +11,7 @@
       "Vessel-dominance definitions and the diffusion-MRI threshold require confirmation from the current approved STEP domain protocol; these details are not modeled in this screen."
     ],
     "timeCategory": "hyperacute",
-    "enrollmentWindowText": "Presentation ≤ 24 hours (app screens ≤ 30 h)",
+    "enrollmentWindowText": "Presentation ≤24 h (app screens ≤30 h)",
     "externalMetadata": {
       "nct": "NCT06289985",
       "registryUrl": "https://clinicaltrials.gov/study/NCT06289985",
@@ -26,11 +26,11 @@
     "pathway": "Consult Stroke Research Coordinator / On-Call Stroke Fellow or Endovascular Coordinator",
     "noContactInfo": true,
     "exactInclusionCriteria": [
-      "Age 18 years or older and pre-stroke mRS 0-2",
-      "Presentation to enrolling hospital within 24 hours and arterial puncture within 2 hours of qualifying CTA/MRA or CTP/MRP imaging",
-      "Repeat CT/MR and qualifying imaging if >120 minutes have elapsed since qualifying imaging and randomization has not yet occurred; in the NIHSS 0-5 cohort, repeat imaging is required only with significant NIHSS improvement",
-      "Branch 1: LVO patients with mild deficits/low NIHSS; NIHSS 0-5 and complete occlusion of the intracranial ICA or M1 MCA; NIHSS 0 requires an attributable focal deficit",
-      "Branch 2: visualized complete occlusion or perfusion deficit (Tmax >4 seconds) supportive of a cortical branch occlusion in non-dominant/co-dominant M2 or M3; NIHSS ≥ 8",
+      "Age 18 years or older and pre-stroke mRS 0–2",
+      "Presentation to study hospital within 24 hours and arterial puncture within 2 hours of qualifying CTA/MRA or CTP/MRP imaging",
+      "Repeat CT/MR and qualifying imaging if >120 minutes have elapsed since qualifying imaging and randomization has not yet occurred; in the NIHSS 0–5 cohort, repeat imaging is required only with significant NIHSS improvement",
+      "Branch 1: LVO patients with mild deficits/low NIHSS; NIHSS 0–5 and complete occlusion of the intracranial ICA or M1 MCA; NIHSS 0 requires an attributable focal deficit",
+      "Branch 2: visualized complete occlusion or perfusion deficit (Tmax >4 seconds) supportive of a cortical branch occlusion in non-dominant/co-dominant M2 or M3; NIHSS ≥8",
       "MVO beyond 6 hours: infarct core <50% of the occluded vessel territory; confirm on protocol-specified imaging"
     ],
     "exactExclusionCriteria": [
@@ -51,8 +51,8 @@
           "field": "age",
           "operator": ">=",
           "value": 18,
-          "error": "Age < 18 years",
-          "matchedLabel": "Age is {value} (meets ≥ 18)"
+          "error": "Age <18 years",
+          "matchedLabel": "Age is {value} (meets ≥18)"
         },
         {
           "field": "classification",
@@ -63,11 +63,11 @@
         },
         {
           "operator": "or",
-          "error": "Did not present to the enrolling hospital within 24 h of LKW",
-          "pendingLabel": "Confirm presentation to the enrolling hospital ≤ 24 h from LKW",
+          "error": "Did not present to the study hospital within 24 h of LKW",
+          "pendingLabel": "Confirm presentation to the study hospital ≤24 h from LKW",
           "branches": [
             {
-              "label": "Within 24 h of LKW at screening (so presented ≤ 24 h)",
+              "label": "Within 24 h of LKW at screening (so presented ≤24 h)",
               "inferred": true,
               "criteria": [
                 {
@@ -78,7 +78,7 @@
               ]
             },
             {
-              "label": "Presented to the enrolling hospital ≤ 24 h from LKW",
+              "label": "Presented to the study hospital ≤24 h from LKW",
               "criteria": [
                 {
                   "field": "presentedWithin24h",
@@ -93,29 +93,29 @@
           "field": "onsetHours",
           "operator": "<=",
           "value": 30,
-          "error": "Beyond the app's 30-h acute screening limit (not registry text; registry: presentation ≤ 24 h, puncture ≤ 2 h from qualifying imaging)",
+          "error": "Beyond the app's 30-h acute screening limit (not registry text; registry: presentation ≤24 h, puncture ≤2 h from qualifying imaging)",
           "pendingLabel": "Confirm LKW is within the app's 30-h acute screening limit"
         },
         {
           "field": "aspects",
           "operator": ">=",
           "value": 6,
-          "error": "CT ASPECTS < 6 / MRI ASPECTS < 7",
-          "matchedLabel": "ASPECTS is {value} (meets CT ≥ 6 threshold)"
+          "error": "CT ASPECTS <6 / MRI ASPECTS <7",
+          "matchedLabel": "ASPECTS is {value} (meets CT ≥6 threshold)"
         },
         {
           "field": "preMrs",
           "operator": "<=",
           "value": 2,
-          "error": "Pre-stroke mRS > 2",
-          "matchedLabel": "Pre-stroke mRS is {value} (meets ≤ 2)"
+          "error": "Pre-stroke mRS >2",
+          "matchedLabel": "Pre-stroke mRS is {value} (meets ≤2)"
         },
         {
           "operator": "or",
-          "error": "Does not meet Branch 1 (NIHSS 0–5 + intracranial ICA/M1) or Branch 2 (NIHSS ≥ 8 + non-dominant/co-dominant M2 or M3)",
+          "error": "Does not meet Branch 1 (NIHSS 0–5 + intracranial ICA/M1) or Branch 2 (NIHSS ≥8 + non-dominant/co-dominant M2 or M3)",
           "branches": [
             {
-              "label": "Meets Branch 1 (Low NIHSS LVO: NIHSS 0-5 + intracranial ICA/M1)",
+              "label": "Meets Branch 1 (Low NIHSS LVO: NIHSS 0–5 + intracranial ICA/M1)",
               "criteria": [
                 {
                   "field": "vessel",
@@ -130,7 +130,7 @@
               ]
             },
             {
-              "label": "Meets Branch 2 (Medium/distal vessel occlusion: NIHSS ≥ 8 + non-dominant/co-dominant M2 or M3)",
+              "label": "Meets Branch 2 (Medium/distal vessel occlusion: NIHSS ≥8 + non-dominant/co-dominant M2 or M3)",
               "criteria": [
                 {
                   "field": "vessel",
@@ -209,8 +209,8 @@
         "For the low-NIHSS branch, confirm a complete intracranial ICA or M1 occlusion; the selected vessel group alone does not establish complete occlusion",
         "Confirm visualized complete occlusion or perfusion deficit (Tmax >4 seconds) supportive of a cortical branch occlusion for either M2 or M3; confirm vessel-dominance definitions with the current approved domain protocol",
         "If onset is >6 hours, confirm infarct core <50% of the occluded territory on protocol-specified imaging; confirm the diffusion-MRI threshold with the current approved domain protocol",
-        "If >120 minutes elapse since qualifying imaging and randomization has not yet occurred, confirm repeat CT/MR and qualifying imaging; for NIHSS 0-5, repeat only with significant NIHSS improvement",
-        "Confirm arterial puncture can start ≤ 2 h from qualifying CTA/MRA or CTP/MRP imaging and the occlusion is not suspected to be chronic",
+        "If >120 minutes elapse since qualifying imaging and randomization has not yet occurred, confirm repeat CT/MR and qualifying imaging; for NIHSS 0–5, repeat only with significant NIHSS improvement",
+        "Confirm arterial puncture can start ≤2 h from qualifying CTA/MRA or CTP/MRP imaging and the occlusion is not suspected to be chronic",
         "Confirm CT versus MRI ASPECTS threshold, focal deficit when NIHSS is 0, and the remaining domain exclusions (dissection, vasculitis, septic embolus, platelets, mass effect, tumor, hemorrhage)",
         "Confirm no contrast anaphylaxis precluding EVT, unfavorable vascular access, serious/advanced/terminal illness or life expectancy <6 months, or pre-existing medical, neurological or psychiatric disease that confounds assessments",
         "Confirm no proven contraindication to endovascular thrombectomy"
@@ -229,7 +229,7 @@
       "The registry (read 2026-12-25) randomizes 1:1 to a non-stenting approach (MT+CAT with oral antiplatelet) or acute stenting (MT+CAS). Within the stenting arm, oral or IV antiplatelet therapy follows the site's standard of care."
     ],
     "timeCategory": "hyperacute",
-    "enrollmentWindowText": "≤ 16 hours",
+    "enrollmentWindowText": "≤16 h",
     "externalMetadata": {
       "nct": "NCT05611242",
       "registryUrl": "https://clinicaltrials.gov/study/NCT05611242",
@@ -245,17 +245,17 @@
     "pathway": "Consult Stroke Research Coordinator / On-Call Endovascular Team",
     "noContactInfo": true,
     "exactInclusionCriteria": [
-      "Age 18–79 years; AIS with NIHSS ≥ 4; pre-stroke mRS 0–2",
-      "Extracranial proximal ICA atherosclerotic occlusion/stenosis ≥ 70% (NASCET); registry conflicts on whether intracranial ICA-T/M1/proximal M2 occlusion is required",
+      "Age 18–79 years; AIS with NIHSS ≥4; pre-stroke mRS 0–2",
+      "Extracranial proximal ICA atherosclerotic occlusion/stenosis ≥70% (NASCET); registry conflicts on whether intracranial ICA-T/M1/proximal M2 occlusion is required",
       "Randomize and start EVT within 16 h of onset",
-      "ASPECTS ≥ 7; if EVT starts >6–16 h, also CTP core < 50 mL (rCBF < 30%) or DWI core < 25 mL",
+      "ASPECTS ≥7; if EVT starts >6–16 h, also CTP core <50 mL (rCBF <30%) or DWI core <25 mL",
       "Ineligible for IV thrombolysis or failed IV thrombolysis"
     ],
     "exactExclusionCriteria": [
-      "Contraindication to antiplatelets, thrombolytics or contrast; refractory BP > 185/110 mmHg despite medication",
-      "Known hemorrhagic diathesis or coagulation factor deficiency; on anticoagulants with INR > 1.7 or PTT > 3× normal; platelets < 100,000/µL",
+      "Contraindication to antiplatelets, thrombolytics or contrast; refractory BP >185/110 mmHg despite medication",
+      "Known hemorrhagic diathesis or coagulation factor deficiency; on anticoagulants with INR >1.7 or PTT >3× normal; platelets <100,000/µL",
       "Intracranial hemorrhage, midline shift or mass effect on CT; acute bilateral strokes; intracranial tumor other than small meningioma",
-      "Carotid stenosis from dissection or vasculitis; life expectancy < 1 year; pregnancy",
+      "Carotid stenosis from dissection or vasculitis; life expectancy <1 year; pregnancy",
       "Another randomized trial that could confound outcomes; any other condition that precludes an endovascular procedure or makes it a significant hazard"
     ],
     "eligibility": {
@@ -275,7 +275,7 @@
   {
     "acronym": "TESTED",
     "exactFullStudyName": "Treatment with Endovascular Intervention for Stroke Patients with Existing Disability",
-    "sourceHypothesisText": "A prospective, observational study for persons with a pre-stroke mRS 3-4 experiencing an LVO-AIS, comparing the effectiveness of EVT to MMM.",
+    "sourceHypothesisText": "A prospective, observational study for persons with a pre-stroke mRS 3–4 experiencing an LVO-AIS, comparing the effectiveness of EVT to MMM.",
     "status": "enrolling",
     "sourceCompletenessStatus": "first_pass",
     "sourceGaps": [
@@ -285,7 +285,7 @@
       "Local study-team note 2026-05-26: presentation must be within 24 h of onset, but enrollment can occur up to 5 days after presentation (not an acute-only study). The screen allows up to 6 days from LKW; confirm exact enrollment timing with the study team."
     ],
     "timeCategory": "acute_subacute",
-    "enrollmentWindowText": "Presentation ≤ 24 hours; enroll ≤ 5 days after presentation",
+    "enrollmentWindowText": "Presentation ≤24 h; enroll ≤5 days after presentation",
     "externalMetadata": {
       "nct": "NCT05911568",
       "registryUrl": "https://clinicaltrials.gov/study/NCT05911568",
@@ -300,12 +300,12 @@
     "pathway": "Consult Stroke Research Coordinator / Stroke Neurology",
     "noContactInfo": true,
     "exactInclusionCriteria": [
-      "Age ≥ 18 years",
+      "Age ≥18 years",
       "Acute ischemic stroke presenting to the study hospital within 24 hours of last known well",
       "Caused by intracranial occlusion of the ICA, M1, or dominant M2",
-      "mRS 3-4 for at least 3 months prior to stroke onset",
-      "Presenting CT ASPECTS ≥ 3 or MRI ASPECTS ≥ 4",
-      "Presenting NIHSS ≥ 6",
+      "mRS 3–4 for at least 3 months prior to stroke onset",
+      "Presenting CT ASPECTS ≥3 or MRI ASPECTS ≥4",
+      "Presenting NIHSS ≥6",
       "Informed consent from the patient if competent, or from a legally authorized representative"
     ],
     "exactExclusionCriteria": [
@@ -319,8 +319,8 @@
           "field": "age",
           "operator": ">=",
           "value": 18,
-          "error": "Age < 18 years",
-          "matchedLabel": "Age is {value} (meets ≥ 18)"
+          "error": "Age <18 years",
+          "matchedLabel": "Age is {value} (meets ≥18)"
         },
         {
           "field": "classification",
@@ -353,31 +353,31 @@
           "field": "minutePresentationNihss",
           "operator": ">=",
           "value": 6,
-          "error": "NIHSS < 6 at presentation",
-          "matchedLabel": "NIHSS at presentation is {value} (meets ≥ 6)",
-          "pendingLabel": "Confirm NIHSS ≥ 6 at presentation"
+          "error": "NIHSS <6 at presentation",
+          "matchedLabel": "NIHSS at presentation is {value} (meets ≥6)",
+          "pendingLabel": "Confirm NIHSS ≥6 at presentation"
         },
         {
           "field": "aspects",
           "operator": ">=",
           "value": 3,
-          "error": "CT ASPECTS < 3 / MRI ASPECTS < 4",
-          "matchedLabel": "ASPECTS is {value} (meets CT ≥ 3 threshold)"
+          "error": "CT ASPECTS <3 / MRI ASPECTS <4",
+          "matchedLabel": "ASPECTS is {value} (meets CT ≥3 threshold)"
         },
         {
           "field": "onsetDays",
           "operator": "<=",
           "value": 6,
           "error": "Beyond the enrollment window: presentation within 24 h of LKW, then enrollment within 5 days of presentation (local study team)",
-          "matchedLabel": "Within the enrollment window (presentation ≤ 24 h of LKW, then ≤ 5 days to enroll); presentation timing is checked separately"
+          "matchedLabel": "Within the enrollment window (presentation ≤24 h of LKW, then ≤5 days to enroll); presentation timing is checked separately"
         },
         {
           "operator": "or",
           "error": "Did not present to the study hospital within 24 h of LKW",
-          "pendingLabel": "Confirm presentation to the study hospital ≤ 24 h from LKW",
+          "pendingLabel": "Confirm presentation to the study hospital ≤24 h from LKW",
           "branches": [
             {
-              "label": "Within 24 h of LKW at screening (so presented ≤ 24 h)",
+              "label": "Within 24 h of LKW at screening (so presented ≤24 h)",
               "inferred": true,
               "criteria": [
                 {
@@ -388,7 +388,7 @@
               ]
             },
             {
-              "label": "Presented to the study hospital within 24 h of LKW",
+              "label": "Presented to the study hospital ≤24 h from LKW",
               "criteria": [
                 {
                   "field": "presentedWithin24h",
@@ -412,7 +412,7 @@
       "manualPending": [
         "Confirm pre-stroke disability has been stable for at least 3 months",
         "Confirm pre-stroke functional status can be assessed during hospitalization and is not temporary",
-        "If ASPECTS was scored on MRI (DWI), confirm MRI ASPECTS ≥ 4"
+        "If ASPECTS was scored on MRI (DWI), confirm MRI ASPECTS ≥4"
       ]
     }
   },
@@ -424,11 +424,11 @@
     "sourceCompletenessStatus": "first_pass",
     "sourceGaps": [
       "The full stored lists include all 8 inclusion and 17 exclusion items from the public registry record. The platelet-count item retains the source notation with an explicit protocol-confirmation note. The modeled first-pass screen encodes only a subset; review every criterion and the current approved protocol before enrollment.",
-      "Formal source: ClinicalTrials.gov NCT07260916, https://clinicaltrials.gov/study/NCT07260916 (reviewed 2026-11-04; re-read 2026-12-25, unchanged). Protocol training v1.1, current May 15, 2026 deck: https://dcu.musc.edu/campus/ProjectTraining/MINUTE_Protocol_Training_v1.1_Short_05_15_2026.pptx ; corroborating April 23, 2026 PDF, pages 8-10: https://dcu.musc.edu/campus/ProjectTraining/MINUTE_Protocol_Training_v1.1_Short_04_23_2026.pdf (reviewed 2026-11-04). The inclusion/exclusion lists agree; flattened platelet-count notation is not silently reinterpreted.",
+      "Formal source: ClinicalTrials.gov NCT07260916, https://clinicaltrials.gov/study/NCT07260916 (reviewed 2026-11-04; re-read 2026-12-25, unchanged). Protocol training v1.1, current May 15, 2026 deck: https://dcu.musc.edu/campus/ProjectTraining/MINUTE_Protocol_Training_v1.1_Short_05_15_2026.pptx ; corroborating April 23, 2026 PDF, pages 8–10: https://dcu.musc.edu/campus/ProjectTraining/MINUTE_Protocol_Training_v1.1_Short_04_23_2026.pdf (reviewed 2026-11-04). The inclusion/exclusion lists agree; flattened platelet-count notation is not silently reinterpreted.",
       "Registry status rechecked 2026-12-25: RECRUITING; last update posted 2026-12-15 (recorded 2026-12-25). This is the overall study status; local site activation, recruitment availability, and consent requirements have not been verified."
     ],
     "timeCategory": "hyperacute",
-    "enrollmentWindowText": "≤ 16 hours; randomize ≤ 2 hours from arrival",
+    "enrollmentWindowText": "≤16 h; randomize ≤2 h from arrival",
     "externalMetadata": {
       "nct": "NCT07260916",
       "registryUrl": "https://clinicaltrials.gov/study/NCT07260916",
@@ -443,11 +443,11 @@
     "pathway": "Consult Stroke Research Coordinator / On-Call Neurosurgery Service",
     "noContactInfo": true,
     "exactInclusionCriteria": [
-      "Age ≥ 18 and ≤ 80 years",
-      "Non-traumatic, spontaneous, supratentorial, non-thalamic, BGH of volume ≥ 20 mL, as determined by the treating physician using ABC/2 method",
-      "NIHSS ≥ 6 at presentation",
+      "Age ≥18 and ≤80 years",
+      "Non-traumatic, spontaneous, supratentorial, non-thalamic, BGH of volume ≥20 mL, as determined by the treating physician using ABC/2 method",
+      "NIHSS ≥6 at presentation",
       "CTA or MRA is performed and does not show an underlying vascular lesion",
-      "Pre-ICH mRS 0-2",
+      "Pre-ICH mRS 0–2",
       "Informed consent from patient or LAR to participate in the trial, wherein patient/LAR's stated wishes are to pursue lifesaving therapies as opposed to early withdrawal of care (explicitly explained as <7 days following ictus)",
       "The treating physician anticipates that surgery can be initiated <120 min from randomization",
       "Randomization within 16 hours from LKW and within 2 hours of arrival to the randomizing center."
@@ -456,15 +456,15 @@
       "Suspected secondary cause for the ICH, such as an underlying vascular malformation (cavernous malformation, arteriovenous malformation, etc.), aneurysm, neoplasm, hemorrhagic transformation of an underlying ischemic infarct; or venous infarct",
       "Infratentorial or thalamic hemorrhage",
       "Midbrain extension/involvement",
-      "Coagulopathy defined as international normalized ratio (INR) > 1.4",
-      "Elevated activated Partial Thromboplastin Time (aPTT) > 40 s",
+      "Coagulopathy defined as international normalized ratio (INR) >1.4",
+      "Elevated activated Partial Thromboplastin Time (aPTT) >40 s",
       "Concurrent use of direct oral anticoagulants or low molecular weight heparin at ICH onset",
       "Known hereditary or acquired hemorrhagic diathesis or coagulation factor deficiency",
       "Platelet count <100 x 103 cells/mm3, or known platelet dysfunction (reversal of coagulopathy is not allowed). The registry and training use this platelet-count notation; confirm its magnitude and units in the approved protocol.",
       "GCS score <7 at presentation",
       "Evidence of active infection indicated by fever ≥100.7 °F and/or open draining wound at the time of enrollment",
       "Any comorbid disease or condition expected to compromise survival or ability to complete follow-up assessments through 365 days",
-      "Intraventricular extension of the hemorrhage is visually estimated to involve > 50% of either of the lateral ventricles",
+      "Intraventricular extension of the hemorrhage is visually estimated to involve >50% of either of the lateral ventricles",
       "Pregnancy (women of childbearing potential must have a negative pregnancy test to participate)",
       "Based on investigator's judgment, the patient does not have the necessary mental capacity to participate or is unwilling to comply with the protocol follow-up schedule",
       "Current participation in another interventional (drug or device) trial",
@@ -499,16 +499,16 @@
           "field": "onsetHours",
           "operator": "<=",
           "value": 16,
-          "error": "More than 16 hours from LKW at screening (registry: randomization ≤ 16 hours from LKW)",
-          "matchedLabel": "Within 16 h of LKW at screening (registry: randomization ≤ 16 h from LKW and ≤ 2 h of arrival)"
+          "error": "More than 16 hours from LKW at screening (registry: randomization ≤16 hours from LKW)",
+          "matchedLabel": "Within 16 h of LKW at screening (registry: randomization ≤16 h from LKW and ≤2 h of arrival)"
         },
         {
           "field": "minutePresentationNihss",
           "operator": ">=",
           "value": 6,
-          "error": "NIHSS < 6 at presentation",
-          "matchedLabel": "NIHSS at presentation is {value} (meets ≥ 6)",
-          "pendingLabel": "Confirm NIHSS ≥ 6 at presentation"
+          "error": "NIHSS <6 at presentation",
+          "matchedLabel": "NIHSS at presentation is {value} (meets ≥6)",
+          "pendingLabel": "Confirm NIHSS ≥6 at presentation"
         },
         {
           "field": "age",
@@ -524,16 +524,16 @@
           "field": "preMrs",
           "operator": "<=",
           "value": 2,
-          "error": "Pre-ICH mRS > 2",
-          "matchedLabel": "Pre-ICH mRS is {value} (meets ≤ 2)"
+          "error": "Pre-ICH mRS >2",
+          "matchedLabel": "Pre-ICH mRS is {value} (meets ≤2)"
         },
         {
           "field": "minutePresentationGcs",
           "operator": ">=",
           "value": 7,
-          "error": "GCS < 7 at presentation",
-          "matchedLabel": "GCS at presentation is {value} (meets ≥ 7)",
-          "pendingLabel": "Confirm GCS ≥ 7 at presentation"
+          "error": "GCS <7 at presentation",
+          "matchedLabel": "GCS at presentation is {value} (meets ≥7)",
+          "pendingLabel": "Confirm GCS ≥7 at presentation"
         }
       ],
       "exclusions": [
@@ -587,16 +587,16 @@
   {
     "acronym": "CLARITY",
     "exactFullStudyName": "Cilostazol for Prevention of Recurrent Stroke Trial",
-    "sourceHypothesisText": "A Phase 3 randomized, placebo-controlled trial testing whether cilostazol 100 mg (once daily for 2 weeks, then twice daily) added to usual antithrombotic therapy lowers the risk of ischemic stroke, acute myocardial infarction or ischemic vascular death (time to first event, up to 5 years of follow-up) in patients randomized within 180 days after ischemic stroke or high-risk TIA (ABCD2 score ≥ 6).",
+    "sourceHypothesisText": "A Phase 3 randomized, placebo-controlled trial testing whether cilostazol 100 mg (once daily for 2 weeks, then twice daily) added to usual antithrombotic therapy lowers the risk of ischemic stroke, acute myocardial infarction or ischemic vascular death (time to first event, up to 5 years of follow-up) in patients randomized within 180 days after ischemic stroke or high-risk TIA (ABCD2 score ≥6).",
     "status": "enrolling",
     "sourceCompletenessStatus": "first_pass",
     "sourceGaps": [
-      "CT.gov eligibility (re-read 2026-12-25; last update posted 2026-11-18; criteria still match the stored wording) requires high-risk TIA (ABCD2 score ≥ 6) and ≥ 2 listed vascular risk factors; ABCD2 is asked as a confirmation question and the risk factors are listed for confirmation, not modeled.",
+      "CT.gov eligibility (re-read 2026-12-25; last update posted 2026-11-18; criteria still match the stored wording) requires high-risk TIA (ABCD2 score ≥6) and ≥2 listed vascular risk factors; ABCD2 is asked as a confirmation question and the risk factors are listed for confirmation, not modeled.",
       "Registry status rechecked 2026-12-25: RECRUITING; last update posted 2026-11-18 (recorded 2026-12-25). This is the overall study status; local site activation, recruitment availability, and consent requirements have not been verified.",
       "Before this update the profile recorded the registry version first posted 2025-09-16 (aspirin or clopidogrel, not both; no atrial fibrillation exclusion). Version history was not accessible, so when the eligibility text changed is unverified. Confirm current antithrombotic eligibility with the study team."
     ],
     "timeCategory": "subacute_chronic",
-    "enrollmentWindowText": "≤ 180 days",
+    "enrollmentWindowText": "≤180 days",
     "externalMetadata": {
       "nct": "NCT07174414",
       "registryUrl": "https://clinicaltrials.gov/study/NCT07174414",
@@ -611,11 +611,11 @@
     "pathway": "Consult Stroke Research Coordinator / Stroke Neurology",
     "noContactInfo": true,
     "exactInclusionCriteria": [
-      "Age ≥ 40 years",
-      "Ischemic stroke or high-risk TIA (ABCD2 score ≥ 6)",
+      "Age ≥40 years",
+      "Ischemic stroke or high-risk TIA (ABCD2 score ≥6)",
       "Can be randomized within 180 days after the ischemic stroke or high-risk TIA",
       "Single or dual antithrombotic therapy with aspirin, clopidogrel and/or ticagrelor per international and/or national guidelines",
-      "Two or more risk factors: age ≥ 65, hypertension, diabetes mellitus, ischemic stroke other than the qualifying event, current smoking, peripheral arterial disease, coronary artery disease including prior MI, aortic atherosclerotic plaque ≥ 4 mm, or ≥ 50% stenosis or occlusion of a major intracranial (ICA, M1, M2, A1, P1, vertebral, basilar) or extracranial (ICA, vertebral) artery",
+      "Two or more risk factors: age ≥65, hypertension, diabetes mellitus, ischemic stroke other than the qualifying event, current smoking, peripheral arterial disease, coronary artery disease including prior MI, aortic atherosclerotic plaque ≥4 mm, or ≥50% stenosis or occlusion of a major intracranial (ICA, M1, M2, A1, P1, vertebral, basilar) or extracranial (ICA, vertebral) artery",
       "In the site investigator's opinion, medically stable, capable of participating, and willing and able to attend follow-up",
       "Able to receive study drug by mail and to begin taking it promptly after receipt",
       "Signed and dated informed consent by the patient or legally authorized representative"
@@ -626,13 +626,13 @@
       "Modified Rankin Scale 5",
       "Planned cardiac surgery, percutaneous coronary intervention, carotid endarterectomy or stenting (eligible post-procedure)",
       "History of symptomatic non-traumatic intracerebral hemorrhage within the last 2 years",
-      "Known thrombocytopenia (platelets ≤ 100,000/µL)",
+      "Known thrombocytopenia (platelets ≤100,000/µL)",
       "Severe liver dysfunction (active hepatitis or Child-Pugh B or C)",
       "Pregnant, breastfeeding, or of child-bearing potential and not on birth control",
       "Confirmed diagnosis of heart failure with current or prior symptoms or signs (e.g., paroxysmal nocturnal dyspnea, reduced exercise tolerance, ankle swelling, elevated jugular venous pressure)",
       "Hypersensitivity to cilostazol or any component of the formulation",
       "Currently enrolled in an investigational intervention study",
-      "Life expectancy < 6 months",
+      "Life expectancy <6 months",
       "Does not allow contact with a surrogate or health care practitioner for follow-up information",
       "Incarcerated or compulsorily detained for psychiatric treatment"
     ],
@@ -651,8 +651,8 @@
         },
         {
           "operator": "or",
-          "error": "Requires ischemic stroke or high-risk TIA (ABCD2 score ≥ 6)",
-          "pendingLabel": "Confirm high-risk TIA: ABCD2 score ≥ 6 (registry inclusion)",
+          "error": "Requires ischemic stroke or high-risk TIA (ABCD2 score ≥6)",
+          "pendingLabel": "Confirm high-risk TIA: ABCD2 score ≥6 (registry inclusion)",
           "branches": [
             {
               "label": "Ischemic stroke (qualifying event)",
@@ -665,7 +665,7 @@
               ]
             },
             {
-              "label": "High-risk TIA (ABCD2 score ≥ 6)",
+              "label": "High-risk TIA (ABCD2 score ≥6)",
               "criteria": [
                 {
                   "field": "classification",
@@ -685,15 +685,15 @@
           "field": "onsetDays",
           "operator": "<=",
           "value": 180,
-          "error": "Stroke/TIA occurred > 180 days ago",
+          "error": "Stroke/TIA occurred >180 days ago",
           "matchedLabel": "Within the registry's 180-day randomization window after ischemic stroke or high-risk TIA"
         },
         {
           "field": "age",
           "operator": ">=",
           "value": 40,
-          "error": "Age < 40",
-          "matchedLabel": "Age is {value} (meets ≥ 40)"
+          "error": "Age <40",
+          "matchedLabel": "Age is {value} (meets ≥40)"
         },
         {
           "field": "antithromboticSoc",
@@ -750,7 +750,7 @@
         }
       ],
       "manualPending": [
-        "Confirm ≥ 2 listed risk factors: age ≥ 65, hypertension, diabetes, ischemic stroke other than the qualifying event, current smoking, peripheral arterial disease, coronary artery disease including prior MI, aortic plaque ≥ 4 mm, or ≥ 50% stenosis/occlusion of a major intracranial (ICA, M1, M2, A1, P1, vertebral, basilar) or extracranial (ICA, vertebral) artery",
+        "Confirm ≥2 listed risk factors: age ≥65, hypertension, diabetes, ischemic stroke other than the qualifying event, current smoking, peripheral arterial disease, coronary artery disease including prior MI, aortic plaque ≥4 mm, or ≥50% stenosis/occlusion of a major intracranial (ICA, M1, M2, A1, P1, vertebral, basilar) or extracranial (ICA, vertebral) artery",
         "Confirm actual randomization can occur within 180 days after the qualifying ischemic stroke or high-risk TIA; time at screening alone does not establish this deadline",
         "Confirm the site investigator judges the patient medically stable, capable of participating, and willing and able to attend follow-up",
         "Confirm the patient can receive study drug by mail and begin taking it promptly after receipt",
@@ -776,7 +776,7 @@
       "Local study-team check 2026-12-11: not yet open at this site (activation in progress), although the registry lists the study as recruiting. Shown as not yet open until the local team confirms activation."
     ],
     "timeCategory": "subacute_chronic",
-    "enrollmentWindowText": "< 6 weeks (any OAC status) or 6–52 weeks if on OAC at index stroke",
+    "enrollmentWindowText": "<6 weeks (any OAC status) or 6–52 weeks if on OAC at index stroke",
     "externalMetadata": {
       "nct": "NCT05723926",
       "registryUrl": "https://clinicaltrials.gov/study/NCT05723926",
@@ -792,13 +792,13 @@
     "pathway": "Consult Stroke Research Coordinator / Stroke Neurology",
     "noContactInfo": true,
     "exactInclusionCriteria": [
-      "Age ≥ 18 years",
+      "Age ≥18 years",
       "Documented history of clinical atrial fibrillation",
       "Ischemic (non-hemorrhagic) stroke, including symptoms resolving within 24 hours with positive neuroimaging",
       "Timing group: index stroke <6 weeks before enrollment (on or off OAC at the index stroke), or 6–52 weeks before enrollment if on OAC at the index stroke",
       "Planned VKA or DOAC use for the duration of the trial",
       "Able to tolerate single antiplatelet therapy plus OAC for 6 months",
-      "Bilateral ultrasound or angiogram showing: common carotid inner diameter 5.3–8.8 mm; ≤ 40 mm from skin to artery center; implantation segment free of atherosclerosis; no carotid dissection or existing common carotid stent; no ≥50% internal carotid stenosis"
+      "Bilateral ultrasound or angiogram showing: common carotid inner diameter 5.3–8.8 mm; ≤40 mm from skin to artery center; implantation segment free of atherosclerosis; no carotid dissection or existing common carotid stent; no ≥50% internal carotid stenosis"
     ],
     "exactExclusionCriteria": [
       "History of intracranial hemorrhage or another contraindication to oral anticoagulation",
@@ -820,8 +820,8 @@
           "field": "age",
           "operator": ">=",
           "value": 18,
-          "error": "Age < 18 years",
-          "matchedLabel": "Age is {value} (meets ≥ 18)"
+          "error": "Age <18 years",
+          "matchedLabel": "Age is {value} (meets ≥18)"
         },
         {
           "field": "classification",
@@ -959,7 +959,7 @@
     "pathway": "Consult Stroke Research Coordinator / Stroke Neurology Service",
     "noContactInfo": true,
     "exactInclusionCriteria": [
-      "Age ≥ 18 years",
+      "Age ≥18 years",
       "Intracerebral hemorrhage (ICH), including primary intraventricular hemorrhage, confirmed by brain CT or MRI",
       "Non-valvular atrial fibrillation or atrial flutter, documented by ECG or a physician-confirmed history",
       "Can be randomized within 14–180 days after ICH onset",
@@ -970,9 +970,9 @@
       "Earlier ICH within the 12 months before the index ICH",
       "A separate mandatory indication for anticoagulation (e.g., DVT/PE) or antiplatelet therapy (e.g., recent coronary stent)",
       "Previous or planned left atrial appendage closure; active infective endocarditis",
-      "Clinically significant bleeding diathesis; chronic anemia (hemoglobin < 8 g/dL) or thrombocytopenia (< 100 × 10⁹/L)",
-      "Serum creatinine ≥ 2.5 mg/dL; active hepatitis or Child-Pugh B or C",
-      "Persistent, uncontrolled systolic BP ≥ 180 mmHg",
+      "Clinically significant bleeding diathesis; chronic anemia (hemoglobin <8 g/dL) or thrombocytopenia (<100 × 10⁹/L)",
+      "Serum creatinine ≥2.5 mg/dL; active hepatitis or Child-Pugh B or C",
+      "Persistent, uncontrolled systolic BP ≥180 mmHg",
       "Pregnant or breastfeeding; known allergy to aspirin or apixaban",
       "Participation in a competing trial, or a condition that precludes safe or active participation"
     ],
@@ -982,8 +982,8 @@
           "field": "age",
           "operator": ">=",
           "value": 18,
-          "error": "Age < 18 years",
-          "matchedLabel": "Age is {value} (meets ≥ 18)"
+          "error": "Age <18 years",
+          "matchedLabel": "Age is {value} (meets ≥18)"
         },
         {
           "field": "classification",
@@ -1044,7 +1044,7 @@
       "manualPending": [
         "Confirm no hemorrhagic transformation, hemorrhage into tumor, or unsecured AVM; a generic secondary-ICH flag is not equivalent to these registry exclusions",
         "Confirm non-valvular AF/flutter, no previous/planned left atrial appendage closure and no active infective endocarditis",
-        "Confirm none of: creatinine ≥ 2.5 mg/dL, active hepatitis or Child-Pugh B/C, chronic hemoglobin < 8 g/dL or platelets < 100 × 10⁹/L, persistent uncontrolled systolic BP ≥ 180 mmHg, aspirin or apixaban allergy",
+        "Confirm none of: creatinine ≥2.5 mg/dL, active hepatitis or Child-Pugh B/C, chronic hemoglobin <8 g/dL or platelets <100 × 10⁹/L, persistent uncontrolled systolic BP ≥180 mmHg, aspirin or apixaban allergy",
         "Confirm not pregnant or breastfeeding, no competing trial, no condition that precludes safe or active participation, and signed consent from the patient or legally authorized representative",
         "Confirm highly effective contraception if of reproductive potential and no clinically significant bleeding diathesis"
       ]
@@ -1061,7 +1061,7 @@
       "Registry status rechecked 2026-12-25: RECRUITING; last update posted 2026-04-21 (recorded 2026-12-25). This is the overall study status; local site activation, recruitment availability, and consent requirements have not been verified."
     ],
     "timeCategory": "acute_subacute",
-    "enrollmentWindowText": "≤ 7 days",
+    "enrollmentWindowText": "≤7 days",
     "externalMetadata": {
       "nct": "NCT03936361",
       "registryUrl": "https://clinicaltrials.gov/study/NCT03936361",
@@ -1078,16 +1078,16 @@
     "exactInclusionCriteria": [
       "Spontaneous lobar ICH confirmed by CT or MRI",
       "Can be randomized within 7 days of stroke onset",
-      "Age ≥ 50",
+      "Age ≥50",
       "Taking a statin drug at onset",
       "Patient or LAR agrees to randomization after consultation with the statin prescriber"
     ],
     "exactExclusionCriteria": [
       "Suspected secondary cause for the ICH (vascular abnormality, tumor, trauma, venous infarction, hemorrhagic transformation)",
-      "ICH score > 3 on presentation",
+      "ICH score >3 on presentation",
       "CAD-related MI or unstable angina within the previous 3 months",
       "Diabetes with history of MI or coronary revascularization",
-      "Pre-stroke mRS > 3",
+      "Pre-stroke mRS >3",
       "Life expectancy <24 months due to comorbid terminal conditions",
       "Woman of childbearing potential",
       "Known diagnosis of severe dementia",
@@ -1117,15 +1117,15 @@
           "field": "onsetDays",
           "operator": "<=",
           "value": 7,
-          "error": "LKW-to-randomization > 7 days",
+          "error": "LKW-to-randomization >7 days",
           "matchedLabel": "Onset within the 7-day window"
         },
         {
           "field": "age",
           "operator": ">=",
           "value": 50,
-          "error": "Age < 50",
-          "matchedLabel": "Age is {value} (meets ≥ 50)"
+          "error": "Age <50",
+          "matchedLabel": "Age is {value} (meets ≥50)"
         },
         {
           "field": "statin",
@@ -1138,8 +1138,8 @@
           "field": "preMrs",
           "operator": "<=",
           "value": 3,
-          "error": "Pre-stroke mRS > 3",
-          "matchedLabel": "Pre-stroke mRS is {value} (meets ≤ 3)"
+          "error": "Pre-stroke mRS >3",
+          "matchedLabel": "Pre-stroke mRS is {value} (meets ≤3)"
         }
       ],
       "exclusions": [
@@ -1154,8 +1154,8 @@
           "field": "exIchScore3",
           "operator": "==",
           "value": true,
-          "error": "Excludes ICH score > 3 on presentation",
-          "pendingLabel": "Confirm the ICH score on presentation was ≤ 3"
+          "error": "Excludes ICH score >3 on presentation",
+          "pendingLabel": "Confirm the ICH score on presentation was ≤3"
         },
         {
           "field": "exRecentCoronarySyndrome",
@@ -1168,8 +1168,8 @@
           "field": "exTerminalComorbidity2y",
           "operator": "==",
           "value": true,
-          "error": "Life expectancy under 24 months due to comorbid terminal conditions",
-          "pendingLabel": "Assess whether comorbid terminal conditions limit life expectancy to under 24 months"
+          "error": "Life expectancy <24 months due to comorbid terminal conditions",
+          "pendingLabel": "Assess whether comorbid terminal conditions limit life expectancy to <24 months"
         },
         {
           "field": "exPregnancy",
@@ -1194,11 +1194,11 @@
     "status": "enrolling",
     "sourceCompletenessStatus": "first_pass",
     "sourceGaps": [
-      "CT.gov requires CT/MRI proof of acute ischemic infarction or intraparenchymal hemorrhage within 30 days. The rehab fact follows the description (recruitment on inpatient rehabilitation admission) and exclusion 9 (anticipated stay < 5 nights). Aspiration, sedative, surgery and co-morbidity exclusions are listed for confirmation, not modeled.",
+      "CT.gov requires CT/MRI proof of acute ischemic infarction or intraparenchymal hemorrhage within 30 days. The rehab fact follows the description (recruitment on inpatient rehabilitation admission) and exclusion 9 (anticipated stay <5 nights). Aspiration, sedative, surgery and co-morbidity exclusions are listed for confirmation, not modeled.",
       "Registry status rechecked 2026-12-25: RECRUITING; last update posted 2026-08-13 (recorded 2026-12-25). This is the overall study status; local site activation, recruitment availability, and consent requirements have not been verified."
     ],
     "timeCategory": "acute_subacute",
-    "enrollmentWindowText": "≤ 30 days",
+    "enrollmentWindowText": "≤30 days",
     "externalMetadata": {
       "nct": "NCT06722755",
       "registryUrl": "https://clinicaltrials.gov/study/NCT06722755",
@@ -1214,7 +1214,7 @@
     "pathway": "Consult Stroke Research Coordinator / Inpatient Rehab Team",
     "noContactInfo": true,
     "exactInclusionCriteria": [
-      "Age ≥ 18 years",
+      "Age ≥18 years",
       "Acute ischemic stroke or ICH within past 30 days",
       "Head CT or brain MRI demonstrating acute ischemic infarction or intraparenchymal hemorrhage within 30 days",
       "Recruited on admission to inpatient rehabilitation (registry description)",
@@ -1223,10 +1223,10 @@
     "exactExclusionCriteria": [
       "Incarcerated",
       "Pregnant",
-      "Mechanical ventilation, tracheostomy, or supplemental oxygen > 4 L/min",
+      "Mechanical ventilation, tracheostomy, or supplemental oxygen >4 L/min",
       "Positive airway pressure use (e.g., CPAP) within 14 days before the stroke",
       "Stroke related to tumor, vascular malformation, or SAH",
-      "Anticipated inpatient rehabilitation length of stay < 5 nights",
+      "Anticipated inpatient rehabilitation length of stay <5 nights",
       "History of pneumothorax or bullous emphysema, or another condition that limits CPAP use or OSA testing",
       "Benzodiazepine, barbiturate, general anesthesia or conscious sedation within 48 h before the sleep study",
       "Cranial or spinal surgery with known or possible CSF leak or pneumocephalus within 3 months; significant aspiration risk"
@@ -1247,23 +1247,23 @@
           "field": "age",
           "operator": ">=",
           "value": 18,
-          "error": "Age < 18",
-          "matchedLabel": "Age is {value} (meets ≥ 18)"
+          "error": "Age <18",
+          "matchedLabel": "Age is {value} (meets ≥18)"
         },
         {
           "field": "onsetDays",
           "operator": "<=",
           "value": 30,
-          "error": "Stroke occurred > 30 days ago",
+          "error": "Stroke occurred >30 days ago",
           "matchedLabel": "Onset within the 30-day window"
         },
         {
           "field": "rehab",
           "operator": "==",
           "value": "yes",
-          "error": "Must have inpatient rehabilitation placement and expected length of stay ≥ 5 nights",
-          "matchedLabel": "Inpatient rehabilitation admission with anticipated stay ≥ 5 nights",
-          "pendingLabel": "Confirm inpatient rehabilitation placement and anticipated length of stay at least 5 nights"
+          "error": "Must have inpatient rehabilitation placement and expected length of stay ≥5 nights",
+          "matchedLabel": "Inpatient rehabilitation admission with anticipated stay ≥5 nights",
+          "pendingLabel": "Confirm inpatient rehabilitation placement and anticipated length of stay ≥5 nights"
         }
       ],
       "exclusions": [
@@ -1285,8 +1285,8 @@
           "field": "exTrach",
           "operator": "==",
           "value": true,
-          "error": "Excludes mechanical ventilation, tracheostomy, or supplemental oxygen > 4 L/min",
-          "pendingLabel": "Confirm no mechanical ventilation, tracheostomy, or supplemental oxygen > 4 L/min"
+          "error": "Excludes mechanical ventilation, tracheostomy, or supplemental oxygen >4 L/min",
+          "pendingLabel": "Confirm no mechanical ventilation, tracheostomy, or supplemental oxygen >4 L/min"
         },
         {
           "field": "exCpapUse14d",
@@ -1316,13 +1316,13 @@
     "status": "enrolling",
     "sourceCompletenessStatus": "first_pass",
     "sourceGaps": [
-      "CT.gov requires SAFE score <=8 within 48-96 hours, Day 90 in-person availability, and MRI/TMS contraindication screening not fully encoded here. The co-enrollment, major-comorbidity and 90-day-survival exclusions are listed for confirmation, not modeled.",
+      "CT.gov requires SAFE score <=8 within 48–96 hours, Day 90 in-person availability, and MRI/TMS contraindication screening not fully encoded here. The co-enrollment, major-comorbidity and 90-day-survival exclusions are listed for confirmation, not modeled.",
       "Registry status rechecked 2026-12-25: RECRUITING; last update posted 2026-08-20 (recorded 2026-12-25). This is the overall study status; local site activation, recruitment availability, and consent requirements have not been verified.",
       "The registry summary and cohort label also mention acute intracerebral hemorrhage (exploratory), but inclusion 2 requires stroke due to ischemia. The screen follows inclusion 2; confirm with the study team whether patients with ICH are enrolled.",
       "Local study-team note 2025-12-22: not recruited at every local campus because of equipment and timing; confirm the campus with the study team."
     ],
     "timeCategory": "acute_subacute",
-    "enrollmentWindowText": "24–96 hours",
+    "enrollmentWindowText": "24–96 h",
     "externalMetadata": {
       "nct": "NCT05338697",
       "registryUrl": "https://clinicaltrials.gov/study/NCT05338697",
@@ -1337,11 +1337,11 @@
     "pathway": "Consult Rehab Research Coordinator / Inpatient Rehab Team",
     "noContactInfo": true,
     "exactInclusionCriteria": [
-      "Age ≥ 18 years",
+      "Age ≥18 years",
       "Unilaterally symptomatic acute ischemic stroke (bilateral acute stroke is allowed if the other side is asymptomatic)",
-      "Motor deficits in the affected upper extremity with SAFE score ≤ 8 within 48-96 hours",
+      "Motor deficits in the affected upper extremity with SAFE score ≤8 within 48–96 hours",
       "Able to consent for themselves",
-      "Able to consent within 24-96 hours of stroke onset or last known well",
+      "Able to consent within 24–96 hours of stroke onset or last known well",
       "English or Spanish speaking",
       "Willing and available for all study procedures, including an in-person Day 90 visit"
     ],
@@ -1367,8 +1367,8 @@
           "field": "age",
           "operator": ">=",
           "value": 18,
-          "error": "Age < 18 years",
-          "matchedLabel": "Age is {value} (meets ≥ 18)"
+          "error": "Age <18 years",
+          "matchedLabel": "Age is {value} (meets ≥18)"
         },
         {
           "field": "classification",
@@ -1407,7 +1407,7 @@
             24,
             96
           ],
-          "error": "LKW-to-consent window not 24–96h",
+          "error": "LKW-to-consent window not 24–96 h",
           "matchedLabel": "LKW-to-consent within the 24–96 h window"
         },
         {
@@ -1442,7 +1442,7 @@
           "operator": "==",
           "value": true,
           "error": "Excludes dense sensory loss (NIHSS sensory=2)",
-          "pendingLabel": "Confirm NIHSS sensory score is < 2 (not dense sensory loss)"
+          "pendingLabel": "Confirm NIHSS sensory score is <2 (not dense sensory loss)"
         },
         {
           "field": "exVerifyStroke30d",
@@ -1480,11 +1480,11 @@
     "status": "enrolling",
     "sourceCompletenessStatus": "first_pass",
     "sourceGaps": [
-      "CT.gov requires UEFM 25-45, at least 30% corticospinal pathway preservation on MRI, observable motor output to TMS, and additional surgical/device safety screening not fully encoded here.",
+      "CT.gov requires UEFM 25–45, at least 30% corticospinal pathway preservation on MRI, observable motor output to TMS, and additional surgical/device safety screening not fully encoded here.",
       "Registry status rechecked 2026-12-25: RECRUITING; last update posted 2026-04-13 (recorded 2026-12-25). This is the overall study status; local site activation, recruitment availability, and consent requirements have not been verified."
     ],
     "timeCategory": "subacute_chronic",
-    "enrollmentWindowText": "≥ 6 months",
+    "enrollmentWindowText": "≥6 months",
     "externalMetadata": {
       "nct": "NCT06506279",
       "registryUrl": "https://clinicaltrials.gov/study/NCT06506279",
@@ -1500,10 +1500,10 @@
     "pathway": "Consult Rehab Research Coordinator",
     "noContactInfo": true,
     "exactInclusionCriteria": [
-      "History of ischemic cortical stroke at least 6 months prior",
-      "Ages 22-75",
-      "Post-stroke mRS 3-4",
-      "UEFM score 25-45 with upper limb impairment",
+      "History of ischemic cortical stroke ≥6 months prior",
+      "Ages 22–75",
+      "Post-stroke mRS 3–4",
+      "UEFM score 25–45 with upper limb impairment",
       "Minimum 30% corticospinal pathway preservation on MRI and observable upper-limb motor output to TMS",
       "Available for the duration of the study: 54 weeks of multiple visits (38 weeks implanted, 16 weeks post-explant follow-up)"
     ],
@@ -1515,7 +1515,7 @@
       "Aphasia or cognitive deficits preventing communication of pain/discomfort or understanding motor testing and rehabilitation tasks",
       "Pregnancy",
       "Unable to stop antiplatelets for 7 days before and 3 days after surgery; bleeding disorder; other history of increased thrombosis risk",
-      "GDS > 10, MoCA < 22 (aphasia exception with PI approval), Columbia suicide-scale ideation > 1, or severe neglect (NIHSS item 11 = 2)",
+      "GDS >10, MoCA <22 (aphasia exception with PI approval), Columbia suicide-scale ideation >1, or severe neglect (NIHSS item 11 = 2)",
       "Cardiac morbidity judged an increased safety risk; major active neurological, psychiatric or medical comorbidity; active infection requiring antimicrobial therapy",
       "Other implanted devices (e.g., cochlear implant, pacemaker)",
       "Inability to take part in the study rehabilitation, or need for occupational, physical or speech therapy outside the protocol"
@@ -1533,9 +1533,9 @@
           "field": "onsetDays",
           "operator": ">=",
           "value": 180,
-          "error": "Requires at least 6 months after ischemic cortical stroke",
-          "matchedLabel": "At least 6 months (≥ 180 days) since the index ischemic stroke",
-          "pendingLabel": "Confirm at least 6 calendar months since the index ischemic cortical stroke"
+          "error": "Requires ≥6 months after ischemic cortical stroke",
+          "matchedLabel": "≥6 months (≥180 days) since the index ischemic stroke",
+          "pendingLabel": "Confirm ≥6 calendar months since the index ischemic cortical stroke"
         },
         {
           "field": "age",
@@ -1619,10 +1619,10 @@
       ],
       "manualPending": [
         "Confirm the index ischemic stroke involved the cortex (registry: ischemic cortical stroke)",
-        "Confirm UEFM 25-45, corticospinal pathway preservation, and TMS motor output requirements",
+        "Confirm UEFM 25–45, corticospinal pathway preservation, and TMS motor output requirements",
         "Confirm current post-stroke mRS 3–4 separately from pre-stroke function; consent and surgical/device suitability require study-team review",
         "Shoulder subluxation, adhesive capsulitis or contracture requires pain/range-of-motion screening and enrolling-clinician approval, not automatic exclusion",
-        "Review: unable to stop antiplatelets 7 days before to 3 days after surgery; bleeding disorder; other history of increased thrombosis risk; GDS > 10; Columbia suicide-scale ideation > 1; MoCA < 22 (aphasia exception with PI approval); severe neglect (NIHSS item 11 = 2); cardiac morbidity judged an increased safety risk; major active neurological, psychiatric or medical comorbidity; active infection requiring antimicrobial therapy; other implanted devices; inability to take part in the study rehabilitation; occupational, physical or speech therapy outside the protocol. All are assessed within 90 days before implantation"
+        "Review: unable to stop antiplatelets 7 days before to 3 days after surgery; bleeding disorder; other history of increased thrombosis risk; GDS >10; Columbia suicide-scale ideation >1; MoCA <22 (aphasia exception with PI approval); severe neglect (NIHSS item 11 = 2); cardiac morbidity judged an increased safety risk; major active neurological, psychiatric or medical comorbidity; active infection requiring antimicrobial therapy; other implanted devices; inability to take part in the study rehabilitation; occupational, physical or speech therapy outside the protocol. All are assessed within 90 days before implantation"
       ]
     }
   },
@@ -1633,9 +1633,9 @@
     "status": "soon",
     "sourceCompletenessStatus": "first_pass",
     "sourceGaps": [
-      "CT.gov requires ARAT 14-44, Box & Block affected arm >=1 block/60 seconds, ability to perform 3 exercise examples, and self-signed consent/behavioral contract, and lists depression, cognition, communication, spasticity, vision, language, travel-distance, MRI and isolation exclusions; these are listed for confirmation, not modeled.",
+      "CT.gov requires ARAT 14–44, Box & Block affected arm >=1 block/60 seconds, ability to perform 3 exercise examples, and self-signed consent/behavioral contract, and lists depression, cognition, communication, spasticity, vision, language, travel-distance, MRI and isolation exclusions; these are listed for confirmation, not modeled.",
       "Registry status rechecked 2026-12-25: RECRUITING; last update posted 2026-12-09 (recorded 2026-12-25). Eligibility re-read 2026-12-25, unchanged. This is the overall study status, not local availability.",
-      "The registry record read 2026-10-31 (last update posted 2026-10-26) lists wider eligibility than the version recorded at the 2026-10-21 check (last update posted 2026-10-09: age 18-80, onset 120±30 days prior to randomization, ARAT 18-44): age 18-85, onset 90-270 days prior to randomization and ARAT 14-44. The detailed description gives 6-8 weeks of therapy in one sentence and 6 weeks elsewhere. Version history was not accessible, so when each field changed is unverified; confirm the active protocol version with the study team.",
+      "The registry record read 2026-10-31 (last update posted 2026-10-26) lists wider eligibility than the version recorded at the 2026-10-21 check (last update posted 2026-10-09: age 18–80, onset 120±30 days prior to randomization, ARAT 18–44): age 18–85, onset 90–270 days prior to randomization and ARAT 14–44. The detailed description gives 6–8 weeks of therapy in one sentence and 6 weeks elsewhere. Version history was not accessible, so when each field changed is unverified; confirm the active protocol version with the study team.",
       "Local study-team check 2026-12-11: not yet open at this site (activation in progress), although the registry lists the study as recruiting. Shown as not yet open until the local team confirms activation."
     ],
     "timeCategory": "subacute_chronic",
@@ -1656,9 +1656,9 @@
     "pathway": "Consult Rehab Research Coordinator",
     "noContactInfo": true,
     "exactInclusionCriteria": [
-      "Radiologically verified ischemic stroke or ICH with onset 90-270 days prior to randomization",
-      "Age 18-85 years at the time of randomization",
-      "Action Research Arm Test score 14-44 (out of 57) at Baseline Visit 1",
+      "Radiologically verified ischemic stroke or ICH with onset 90–270 days prior to randomization",
+      "Age 18–85 years at the time of randomization",
+      "Action Research Arm Test score 14–44 (out of 57) at Baseline Visit 1",
       "Box & Block Test affected arm score ≥1 block in 60 seconds",
       "Able to perform all 3 rehabilitation exercise test examples",
       "Informed consent and behavioral contract signed by the subject; no surrogate consent"
@@ -1667,10 +1667,10 @@
       "mRS prior to stroke of >2",
       "A new symptomatic stroke has occurred since the index stroke",
       "A separate stroke occurred within 30 days prior to index stroke",
-      "Life expectancy < 9 months",
+      "Life expectancy <9 months",
       "Botulinum toxin to the paretic arm received in the prior 3 months or expected by the 8-month visit",
       "Pregnant (negative pregnancy test required if of child-bearing potential)",
-      "GDS > 10/15, MoCA < 22 (aphasia exception with site PI approval), or a communication deficit that interferes with participation",
+      "GDS >10/15, MoCA <22 (aphasia exception with site PI approval), or a communication deficit that interferes with participation",
       "Severe arm spasticity (contracture, or modified Ashworth 4 in biceps or pectoralis), or another diagnosis that substantially affects paretic-arm function",
       "Visual acuity worse than 20/50 in both eyes; insufficient English or Spanish; MRI contraindication; isolation precautions",
       "No single home address within a 1.5-hour drive of the central site during therapy (site PI may waive); concurrent therapy-based investigational study",
@@ -1727,8 +1727,8 @@
           "field": "preMrs",
           "operator": "<=",
           "value": 2,
-          "error": "Pre-stroke mRS > 2",
-          "matchedLabel": "Pre-stroke mRS is {value} (meets ≤ 2)"
+          "error": "Pre-stroke mRS >2",
+          "matchedLabel": "Pre-stroke mRS is {value} (meets ≤2)"
         }
       ],
       "exclusions": [
@@ -1750,8 +1750,8 @@
           "field": "exLifeExpectancy9m",
           "operator": "==",
           "value": true,
-          "error": "Excludes life expectancy < 9 months",
-          "pendingLabel": "Confirm life expectancy is ≥ 9 months"
+          "error": "Excludes life expectancy <9 months",
+          "pendingLabel": "Confirm life expectancy is ≥9 months"
         },
         {
           "field": "exBotoxVns3m",
@@ -1770,8 +1770,8 @@
         }
       ],
       "manualPending": [
-        "Confirm at baseline: ARAT 14–44 and Box & Block ≥ 1 block in 60 s with the affected arm, all 3 rehabilitation exercise examples performed, and consent and behavioral contract signed by the patient (no surrogate consent)",
-        "Confirm no severe depression (GDS > 10/15), MoCA < 22 (unless due to aphasia and allowed by the site PI), communication deficit interfering with participation, severe arm spasticity (contracture or modified Ashworth 4 in biceps or pectoralis), other diagnosis affecting paretic-arm function, or visual acuity worse than 20/50 in both eyes",
+        "Confirm at baseline: ARAT 14–44 and Box & Block ≥1 block in 60 s with the affected arm, all 3 rehabilitation exercise examples performed, and consent and behavioral contract signed by the patient (no surrogate consent)",
+        "Confirm no severe depression (GDS >10/15), MoCA <22 (unless due to aphasia and allowed by the site PI), communication deficit interfering with participation, severe arm spasticity (contracture or modified Ashworth 4 in biceps or pectoralis), other diagnosis affecting paretic-arm function, or visual acuity worse than 20/50 in both eyes",
         "Confirm sufficient English or Spanish, one home address within a 1.5-hour drive of the central site during therapy (site PI may waive), no MRI contraindication, no isolation precautions and no concurrent therapy-based investigational study",
         "Confirm no major, active, coexistent neurological, psychiatric or medical disease and no expected inability or unwillingness to perform the study procedures or therapy"
       ]
@@ -1856,7 +1856,7 @@
       "Registry status rechecked 2026-12-25: NOT_YET_RECRUITING; last update posted 2026-06-02 (recorded 2026-12-25). This is the overall study status; local site activation and recruitment availability have not been verified."
     ],
     "timeCategory": "hyperacute",
-    "enrollmentWindowText": "≤ 4.5 hours from last known well",
+    "enrollmentWindowText": "≤4.5 h from last known well",
     "externalMetadata": {
       "nct": "NCT07621796",
       "registryUrl": "https://clinicaltrials.gov/study/NCT07621796",
@@ -1912,7 +1912,7 @@
       "Registry status rechecked 2026-12-25: RECRUITING; last update posted 2026-05-22 (recorded 2026-12-25). This is the overall study status; local site activation and recruitment availability have not been verified."
     ],
     "timeCategory": "hyperacute",
-    "enrollmentWindowText": "≤ 24 hours",
+    "enrollmentWindowText": "≤24 h",
     "externalMetadata": {
       "nct": "NCT07356284",
       "registryUrl": "https://clinicaltrials.gov/study/NCT07356284",
@@ -2012,7 +2012,7 @@
       "Registry status rechecked 2026-12-25: RECRUITING; last update posted 2026-09-21 (recorded 2026-12-25). This is the overall study status; local site activation and recruitment availability have not been verified."
     ],
     "timeCategory": "hyperacute",
-    "enrollmentWindowText": "4.5–24 hours",
+    "enrollmentWindowText": "4.5–24 h",
     "externalMetadata": {
       "nct": "NCT06990867",
       "registryUrl": "https://clinicaltrials.gov/study/NCT06990867",
@@ -2066,7 +2066,7 @@
       "Registry status rechecked 2026-12-25: RECRUITING; last update posted 2026-12-16 (recorded 2026-12-25). This is the overall study status; local site activation and recruitment availability have not been verified."
     ],
     "timeCategory": "hyperacute",
-    "enrollmentWindowText": "≤ 24 hours from last known normal",
+    "enrollmentWindowText": "≤24 h from last known normal",
     "externalMetadata": {
       "nct": "NCT05065216",
       "registryUrl": "https://clinicaltrials.gov/study/NCT05065216",
@@ -2084,7 +2084,7 @@
     "exactInclusionCriteria": [
       "Age 18–90; weight 40–166 kg; randomized and treated within 24 h of last known normal",
       "NIHSS 5–15 near randomization (including later worsening into this range); pre-morbid mRS 0–1",
-      "After thrombolysis: NIHSS ≤15 before it and a persistent NIHSS 5–15 with <4-point improvement at least 6 h after it, with repeat imaging excluding hemorrhage"
+      "After thrombolysis: NIHSS ≤15 before it and a persistent NIHSS 5–15 with <4-point improvement ≥6 h after it, with repeat imaging excluding hemorrhage"
     ],
     "exactExclusionCriteria": [
       "Hemorrhage on imaging; symptomatic intracranial carotid (I/T/L), M1, vertebral or basilar occlusion; ASPECTS 0–5; thrombectomy received or planned",
@@ -2120,7 +2120,7 @@
       "Registry status rechecked 2026-12-25: RECRUITING; last update posted 2026-11-30 (recorded 2026-12-25). This is the overall study status; local site activation and recruitment availability have not been verified."
     ],
     "timeCategory": "acute_subacute",
-    "enrollmentWindowText": "Admitted ≤ 72 hours after ictus; first injection ≤ 96 hours",
+    "enrollmentWindowText": "Admitted ≤72 h after ictus; first injection ≤96 h",
     "externalMetadata": {
       "nct": "NCT06008795",
       "registryUrl": "https://clinicaltrials.gov/study/NCT06008795",
@@ -2167,7 +2167,7 @@
       "Registry status rechecked 2026-12-25: RECRUITING; last update posted 2026-11-04 (recorded 2026-12-25). This is the overall study status; local site activation and recruitment availability have not been verified."
     ],
     "timeCategory": "subacute_chronic",
-    "enrollmentWindowText": "≥ 6 months",
+    "enrollmentWindowText": "≥6 months",
     "externalMetadata": {
       "nct": "NCT05591196",
       "registryUrl": "https://clinicaltrials.gov/study/NCT05591196",
@@ -2183,7 +2183,7 @@
     "pathway": "Consult Rehab Research Coordinator",
     "noContactInfo": true,
     "exactInclusionCriteria": [
-      "Age 21–80; single radiologically documented ischemic stroke causing hemiparesis, at least 6 months earlier",
+      "Age 21–80; single radiologically documented ischemic stroke causing hemiparesis, ≥6 months earlier",
       "Upper-extremity Fugl-Meyer 29–53 of 66; medically and neurologically stable",
       "Able to attend three sessions a week with adequate support over eight months; reads, understands and speaks English"
     ],
@@ -2271,7 +2271,7 @@
       "The registry lists key criteria only; other protocol-defined criteria apply."
     ],
     "timeCategory": "subacute_chronic",
-    "enrollmentWindowText": "Ischemic stroke > 2 days before randomization if present",
+    "enrollmentWindowText": "Ischemic stroke >2 days before randomization if present",
     "externalMetadata": {
       "nct": "NCT07430956",
       "registryUrl": "https://clinicaltrials.gov/study/NCT07430956",

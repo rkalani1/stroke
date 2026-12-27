@@ -78,11 +78,11 @@ describe('restored independent Trials workspace', { timeout: 20000 }, () => {
     expect(await page.getByRole('button', { name: 'Copy screening summary' }).count()).toBe(0);
     await page.getByRole('button', { name: 'Ischemic stroke', exact: true }).click();
     expect(await page.getByText('Onset not recorded; timing remains unknown.', { exact: false }).count()).toBe(1);
-    expect(await page.getByRole('button', { name: '< 4.5h Hyperacute' }).getAttribute('aria-pressed')).toBe('false');
-    await page.getByRole('button', { name: '< 4.5h Hyperacute' }).click();
+    expect(await page.getByRole('button', { name: '<4.5 h Hyperacute' }).getAttribute('aria-pressed')).toBe('false');
+    await page.getByRole('button', { name: '<4.5 h Hyperacute' }).click();
     await page.getByRole('tab', { name: 'Tables', exact: true }).click();
     await page.getByRole('tab', { name: 'Screener', exact: true }).click();
-    expect(await page.getByRole('button', { name: '< 4.5h Hyperacute' }).getAttribute('aria-pressed')).toBe('true');
+    expect(await page.getByRole('button', { name: '<4.5 h Hyperacute' }).getAttribute('aria-pressed')).toBe('true');
     await page.getByRole('button', { name: 'Reset screen', exact: true }).click();
     expect(await page.getByRole('button', { name: 'Copy screening summary' }).count()).toBe(0);
     expect(await page.getByRole('button', { name: 'Ischemic stroke', exact: true }).getAttribute('aria-pressed')).toBe('false');
@@ -175,7 +175,7 @@ describe('restored independent Trials workspace', { timeout: 20000 }, () => {
 
   it('surfaces future windows and not-yet-enrolling studies separately from collapsed exclusions', async () => {
     await page.getByRole('button', { name: 'Ischemic stroke', exact: true }).click();
-    await page.getByRole('button', { name: '< 4.5h Hyperacute' }).click();
+    await page.getByRole('button', { name: '<4.5 h Hyperacute' }).click();
     const later = page.getByRole('region', { name: 'Later', exact: true });
     expect(await later.isVisible()).toBe(true);
     expect(await later.locator('article').count()).toBeGreaterThan(1);
@@ -193,7 +193,7 @@ describe('restored independent Trials workspace', { timeout: 20000 }, () => {
     expect(copied).toContain('CLARITY (NCT07174414) · Recruiting (registry)');
     expect(copied).toBe(await page.locator('[aria-label="Screening summary preview"]').textContent());
     await page.getByRole('button', { name: 'Clear onset to unknown', exact: true }).click();
-    // VERIFY (24–96 h) was before its window at < 4.5 h; with onset unknown it is a candidate again.
+    // VERIFY (24–96 h) was before its window at <4.5 h; with onset unknown it is a candidate again.
     expect(await page.locator('#trials-screener-panel article[data-trial="VERIFY"]').innerText()).toContain('Recruiting');
     expect(await page.locator('[aria-label="Screening summary preview"]').textContent()).toContain('LKW unknown');
   });
@@ -236,7 +236,7 @@ describe('restored independent Trials workspace', { timeout: 20000 }, () => {
     // A study has the chips and the window it has in Screener and Database. The page line gives the registry check and asks for local activation.
     const picasso = table.getByRole('row').filter({ hasText: 'NCT05611242' });
     expect((await picasso.getByRole('cell').first().innerText()).split(/\n+/)).toEqual(['PICASSO', 'NCT05611242', 'Recruiting (registry)', 'Phase 3', 'Not screened']);
-    expect(await picasso.getByRole('cell').nth(1).innerText()).toMatch(/^Window: ≤ 16 hours\n/);
+    expect(await picasso.getByRole('cell').nth(1).innerText()).toMatch(/^Window: ≤16 h\n/);
     expect(await table.innerText()).not.toMatch(/Phase N\/A|\d{4}-\d\d-\d\d/);
     await page.setViewportSize({ width: 390, height: 844 });
     const cards = page.locator(`[aria-label="${title} study cards"]`);
@@ -451,14 +451,14 @@ describe('restored independent Trials workspace', { timeout: 20000 }, () => {
     expect(text).toContain('NCT06289985');
     expect(text).toContain('Recruiting');
     expect(text).not.toContain('Phase N/A');
-    expect(text).toContain('Window: Presentation ≤ 24 hours');
+    expect(text).toContain('Window: Presentation ≤24 h');
     expect(text).not.toMatch(/Local activation|Registry status at recorded check/);
     const summary = step.locator('summary');
     expect(await summary.innerText()).toMatch(/^\d+ to confirm · \d+ met( · \d+ modeled facts? unknown)?$/);
     await summary.click();
     const list = await step.locator('details').innerText();
     expect(list).toContain('Meets Branch 1');
-    expect(list).toContain('Confirm pre-stroke mRS ≤ 2');
+    expect(list).toContain('Confirm pre-stroke mRS ≤2');
     expect(list).not.toMatch(/\{value\}/);
     expect(list).not.toContain('Full registry/protocol, local activation and consent confirmation required');
   });
@@ -661,7 +661,7 @@ describe('restored independent Trials workspace', { timeout: 20000 }, () => {
     for (const theme of ['light', 'dark']) {
       await page.evaluate(t => document.documentElement.setAttribute('data-theme', t), theme);
       await page.getByRole('button', { name: 'Hemorrhage (ICH)', exact: true }).click();
-      await page.getByRole('button', { name: '< 4.5h Hyperacute' }).click();
+      await page.getByRole('button', { name: '<4.5 h Hyperacute' }).click();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), theme).toBe(true);
       const small = await page.locator('#trials-screener-panel').evaluate(panel => [...panel.querySelectorAll('button, select, input, summary, a[href]')].filter(el => el.offsetParent !== null).filter(el => el.getBoundingClientRect().height < 44).map(el => el.outerHTML.slice(0, 80)));
       expect(small, theme).toEqual([]);

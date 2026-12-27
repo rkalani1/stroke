@@ -43,26 +43,26 @@ describe('STEP: the presentation pathway ends at the app\'s 30-h acute screening
   const facts = { classification: 'ischemic', age: 66, nihss: 2, vessel: 'ica_m1', aspects: 9, preMrs: 0,
     exclusions: { exMultipleTerritories: false, exTandem: false, exSeizureAtOnset: false, exSuspectedIcad: false, exPregnancy: false, exIncarcerated: false } };
   const at = (timing, presentedWithin24h) => S({ ...facts, ...timing, presentedWithin24h });
-  const LIMIT = /^Beyond the app's 30-h acute screening limit \(not registry text; registry: presentation ≤ 24 h, puncture ≤ 2 h from qualifying imaging\)$/;
+  const LIMIT = /^Beyond the app's 30-h acute screening limit \(not registry text; registry: presentation ≤24 h, puncture ≤2 h from qualifying imaging\)$/;
   const LIMIT_PENDING = 'Confirm LKW is within the app\'s 30-h acute screening limit';
 
-  it('30 h with presentation ≤ 24 h recorded is a potential match that still asks puncture timing and a chronic occlusion', () => {
+  it('30 h with presentation ≤24 h recorded is a potential match that still asks puncture timing and a chronic occlusion', () => {
     const r = evaluateAll(at({ onsetVal: 30 }, true));
     const step = find(r, 'STEP');
     expect([step.status, step.completeness]).toEqual(['pending', 'potential-match']);
-    expect(step.matchedCriteria).toContain('Presented to the enrolling hospital ≤ 24 h from LKW');
-    expect(toConfirm(step)).toContain('Confirm arterial puncture can start ≤ 2 h from qualifying CTA/MRA or CTP/MRP imaging and the occlusion is not suspected to be chronic');
-    expect(r.briefingNote).toContain('window Presentation ≤ 24 hours (app screens ≤ 30 h)');
+    expect(step.matchedCriteria).toContain('Presented to the study hospital ≤24 h from LKW');
+    expect(toConfirm(step)).toContain('Confirm arterial puncture can start ≤2 h from qualifying CTA/MRA or CTP/MRP imaging and the occlusion is not suspected to be chronic');
+    expect(r.briefingNote).toContain('window Presentation ≤24 h (app screens ≤30 h)');
   });
 
   it.each([
-    ['30.5 h, presented ≤ 24 h', { onsetVal: 30.5 }, true],
-    ['72 h, presented ≤ 24 h', { onsetVal: 72 }, true],
+    ['30.5 h, presented ≤24 h', { onsetVal: 30.5 }, true],
+    ['72 h, presented ≤24 h', { onsetVal: 72 }, true],
     ['72 h, presentation unknown', { onsetVal: 72 }, 'unselected'],
-    ['20 days, presented ≤ 24 h', { onsetVal: 20, onsetUnit: 'days' }, true],
-    ['"30 – 180d" preset, presented ≤ 24 h', preset('30 – 180d'), true],
-    ['"30 – 180d" preset, presentation unknown', preset('30 – 180d'), 'unselected'],
-    ['"> 6mo" preset, presented ≤ 24 h', preset('> 6mo'), true]
+    ['20 days, presented ≤24 h', { onsetVal: 20, onsetUnit: 'days' }, true],
+    ['"30–180 days" preset, presented ≤24 h', preset('30–180 days'), true],
+    ['"30–180 days" preset, presentation unknown', preset('30–180 days'), 'unselected'],
+    ['">6 months" preset, presented ≤24 h', preset('>6 months'), true]
   ])('%s: not met for the app limit, never a candidate, and STEP\'s acute questions are no longer asked', (label, timing, presented) => {
     const state = at(timing, presented);
     const r = evaluateAll(state);
@@ -76,13 +76,13 @@ describe('STEP: the presentation pathway ends at the app\'s 30-h acute screening
     expect(r.briefingNote.split('DOES NOT MEET')[0]).not.toContain('STEP (NCT06289985)');
   });
 
-  it('the "24h – 7d" preset may still be within 30 h: unknown with presentation recorded (never a potential match), not met with "No"', () => {
-    const step = find(evaluateAll(at(preset('24h – 7d'), true)), 'STEP');
+  it('the "24 h–7 days" preset may still be within 30 h: unknown with presentation recorded (never a potential match), not met with "No"', () => {
+    const step = find(evaluateAll(at(preset('24 h–7 days'), true)), 'STEP');
     expect([step.status, step.completeness]).toEqual(['pending', 'insufficient-information']);
     expect(toConfirm(step)).toContain(LIMIT_PENDING);
-    const no = find(evaluateAll(at(preset('24h – 7d'), false)), 'STEP');
+    const no = find(evaluateAll(at(preset('24 h–7 days'), false)), 'STEP');
     expect(no.status).toBe('excluded');
-    expect(no.exclusionReasons).toEqual(['Did not present to the enrolling hospital within 24 h of LKW']);
+    expect(no.exclusionReasons).toEqual(['Did not present to the study hospital within 24 h of LKW']);
   });
 
   it('an unknown LKW leaves the limit to confirm even when presentation is recorded', () => {
@@ -225,7 +225,7 @@ describe('choosing a classification ends the Encounter import (rv-behavior#2)', 
 
 describe('the conflict note lists only what the screen shows (rv-behavior#5)', () => {
   // MINUTE (NCT07260916) exclusion 6: "Concurrent use of direct oral anticoagulants or low molecular weight heparin
-  // at ICH onset"; randomization ≤ 16 h from LKW. The item serves MINUTE only. (Checked on SISTER's Xa/DTI item,
+  // at ICH onset"; randomization ≤16 h from LKW. The item serves MINUTE only. (Checked on SISTER's Xa/DTI item,
   // 4.5–24 h, until SISTER left the catalog on 2026-11-01.) The dose is 2 h (30-h LKW) or 22 h (10-h LKW) before LKW.
   const manual = S({ classification: 'ich', exclusions: { exDoacLmwhAtOnset: false } });
   const importAt = lkwHours => applyEncounterPrefill(manual, screenerPrefillFromEncounter(encounter({ diagnosisCategory: 'ich', ...lkwAt(now - lkwHours * HOUR), lastDOACType: 'apixaban', lastDOACDose: localIso(now - 32 * HOUR) }), now), fresh());

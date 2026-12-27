@@ -21,16 +21,16 @@ describe('MINUTE uses presentation scores rather than the current Encounter asse
     expect(result.status).toBe('pending');
     expect(result.completeness).toBe('insufficient-information');
     expect(result.unknownModeledCount).toBe(2);
-    expect(result.pendingCriteria).toContain('Confirm NIHSS ≥ 6 at presentation');
-    expect(result.pendingCriteria).toContain('Confirm GCS ≥ 7 at presentation');
+    expect(result.pendingCriteria).toContain('Confirm NIHSS ≥6 at presentation');
+    expect(result.pendingCriteria).toContain('Confirm GCS ≥7 at presentation');
   });
 
   it('allows a modeled match with qualifying presentation scores despite lower current scores', () => {
     const result = evaluate({ nihss: 1, gcs: 3, minutePresentationNihss: 6, minutePresentationGcs: 7 });
     expect(result.status).toBe('pending');
     expect(result.completeness).toBe('potential-match');
-    expect(result.matchedCriteria).toContain('NIHSS at presentation is 6 (meets ≥ 6)');
-    expect(result.matchedCriteria).toContain('GCS at presentation is 7 (meets ≥ 7)');
+    expect(result.matchedCriteria).toContain('NIHSS at presentation is 6 (meets ≥6)');
+    expect(result.matchedCriteria).toContain('GCS at presentation is 7 (meets ≥7)');
     // A modeled match still carries the complete manual protocol review.
     expect(result.pendingCriteria.length).toBeGreaterThan(0);
   });
@@ -38,8 +38,8 @@ describe('MINUTE uses presentation scores rather than the current Encounter asse
   it('fails the presentation criterion despite reassuring current scores', () => {
     const result = evaluate({ nihss: 10, gcs: 15, minutePresentationNihss: 5, minutePresentationGcs: 6 });
     expect(result.status).toBe('excluded');
-    expect(result.exclusionReasons).toContain('NIHSS < 6 at presentation');
-    expect(result.exclusionReasons).toContain('GCS < 7 at presentation');
+    expect(result.exclusionReasons).toContain('NIHSS <6 at presentation');
+    expect(result.exclusionReasons).toContain('GCS <7 at presentation');
   });
 
   it('keeps missing, malformed, fractional and out-of-range presentation scores unknown', () => {

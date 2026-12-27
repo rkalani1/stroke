@@ -52,8 +52,8 @@ describe('the copied summary carries what a Later card shows (T2)', () => {
   it('writes the Later group with the same shape as the groups above it', () => {
     const note = results.briefingNote;
     expect(note).toContain('LATER (1) — before window or not yet open');
-    expect(note).toContain('- INTERCEPT (NCT05723926) · Not yet open locally (registry: recruiting) · Phase N/A · window < 6 weeks (any OAC status) or 6–52 weeks if on OAC at index stroke');
-    expect(note).toContain('  To confirm (14): Confirm age ≥ 18; Confirm timing group:');
+    expect(note).toContain('- INTERCEPT (NCT05723926) · Not yet open locally (registry: recruiting) · Phase N/A · window <6 weeks (any OAC status) or 6–52 weeks if on OAC at index stroke');
+    expect(note).toContain('  To confirm (14): Confirm age ≥18; Confirm timing group:');
     // Only a candidate carries its registry link into the note: the groups a coordinator is not acting on
     // today stay short enough to read (tests/trials-2026-10-21.test.jsx pins the count).
     expect(note).not.toContain('  Registry record: https://clinicaltrials.gov/study/NCT05723926');
