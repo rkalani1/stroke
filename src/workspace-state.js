@@ -1,4 +1,5 @@
 import { formatEncounterDetails, encounterDetailWarnings, TIA_RISK_FIELDS, treatmentGaps } from './encounter-details.js';
+import { tiaReadinessEntries } from './clinical/tia-readiness-documentation.js';
 import { formatTimeline, encounterClockTimestamp, evtReperfusionIssue, treatmentRecorded, reversalIssue } from './encounter-timeline.js';
 import { formatDocumentation } from './documentation-output.js';
 import { reconcileSupplementaryAppliedScores, supplementaryResult } from './supplementary-calculators.js';
@@ -720,6 +721,9 @@ function buildConsultationSummary(state, nowMs = Date.now()) {
     const abcd2 = numericInput(state.dapt?.abcd2, { min: 0, max: 7, integer: true });
     entry('ABCD²', abcd2 !== null ? `${abcd2}/7 (reviewed)` : hasValue(state.dapt?.abcd2) ? `[ABCD² ${String(state.dapt.abcd2).trim()} invalid; correct before interpretation]` : 'not documented');
   }
+  // The TIA disposition review decides admission against discharge, and reached no note: it is printed here,
+  // beside the score it reads. encounterTiaReadiness is null outside an acute TIA encounter, and tiaReadinessEntries(null) is [].
+  for (const [label, value] of tiaReadinessEntries(encounterTiaReadiness(state))) entry(label, value);
   entry('Discussion details', markUnfilledPrompts(state.actions.discussionDetails));
   entry('Clinician rationale / recommendations', state.rationale);
   entry('Monitoring actions documented', markUnfilledPrompts(state.actions.monitoring));
@@ -739,7 +743,7 @@ function buildConsultationSummary(state, nowMs = Date.now()) {
     // recorded administration or puncture carries the app's own "[... recorded; reconcile]" flag — the kind of
     // contradiction an oncoming team is handed over to resolve. Only the free-text 'Discussion details' stays out,
     // with the other narrative history this form leaves behind.
-    const labels = new Set(['Times', 'ABCD²', 'ICH score', 'Hunt–Hess grade', 'WFNS grade', 'Modified Fisher grade', 'Clinical grade (Hunt–Hess / WFNS)', 'UFH dose intent', 'Anticoagulant exposure', 'Last anticoagulant dose', 'LMWH dose intent', 'Anticoagulant reversal status', 'Recorded safety concerns', 'Recorded factors where IVT benefit generally outweighs risk', 'Entered values conflicting with a "No" answer', 'Checklist answer to confirm', 'IVT safety review', 'Significant mass effect on imaging', 'IVT clinician decision', 'EVT clinician decision', 'Recorded reperfusion treatment', 'IVT administration', 'EVT puncture', 'EVT reperfusion', 'Recorded mTICI grade', 'IVT discussion', 'IVT consent status', 'IVT consent time', 'EVT discussion', 'EVT consent status', 'EVT consent time', 'ABC/2 volume', 'Intraventricular hemorrhage', 'Infratentorial origin', 'Clinician rationale / recommendations', 'Monitoring actions documented', 'Disposition', 'Handoff']);
+    const labels = new Set(['Times', 'ABCD²', 'TIA disposition review', 'High-risk features reviewed', 'TIA workup / follow-up gaps', 'ICH score', 'Hunt–Hess grade', 'WFNS grade', 'Modified Fisher grade', 'Clinical grade (Hunt–Hess / WFNS)', 'UFH dose intent', 'Anticoagulant exposure', 'Last anticoagulant dose', 'LMWH dose intent', 'Anticoagulant reversal status', 'Recorded safety concerns', 'Recorded factors where IVT benefit generally outweighs risk', 'Entered values conflicting with a "No" answer', 'Checklist answer to confirm', 'IVT safety review', 'Significant mass effect on imaging', 'IVT clinician decision', 'EVT clinician decision', 'Recorded reperfusion treatment', 'IVT administration', 'EVT puncture', 'EVT reperfusion', 'Recorded mTICI grade', 'IVT discussion', 'IVT consent status', 'IVT consent time', 'EVT discussion', 'EVT consent status', 'EVT consent time', 'ABC/2 volume', 'Intraventricular hemorrhage', 'Infratentorial origin', 'Clinician rationale / recommendations', 'Monitoring actions documented', 'Disposition', 'Handoff']);
     const handoffLine = line => labels.has(line.slice(0, line.indexOf(':'))) || line.startsWith('Wake-up / unknown-onset imaging screen');
     const weight = weightEntry ? ` · Wt ${weightEntry}` : weightRequired ? ' · Wt not documented' : '';
     const labItem = (label, text, required) => hasValue(text) ? `${label} ${text}` : required ? `${label} not documented` : '';
