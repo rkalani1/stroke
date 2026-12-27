@@ -466,6 +466,10 @@ html[data-surface="encounter"] [data-view] .workspace-field > :is(input, select,
 .workspace-primary:hover:not(:disabled) { background: rgb(var(--cobalt-700)); box-shadow: var(--elev-2); }
 .generated-summary { margin-top: var(--space-8); padding: var(--space-8); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface-2); }
 .generated-summary textarea { font-family: var(--mono-font); font-size: var(--text-sm); line-height: var(--leading-loose); display: block; margin-bottom: var(--space-6); resize: vertical; }
+/* Copies of what a text area holds, and the sheet the generated note prints on: laid out for paper only (@media print
+   below). Each is display:none here, so no screen layout depends on them. */
+.print-copy, .print-only, .encounter-print-sheet { display: none; }
+.encounter-print-sheet pre { margin: 0; font-family: var(--mono-font); font-size: var(--text-sm); line-height: var(--leading-loose); white-space: pre-wrap; overflow-wrap: break-word; }
 /* The update notice floats above the content so it never pushes the form while someone is tapping. */
 .workspace-update { position: fixed; z-index: 55; right: 16px; bottom: 16px; max-width: 420px; padding: var(--space-8); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); box-shadow: var(--elev-2, var(--elev-1)); font-size: var(--text-md); }
 @media (max-width: 768px) { .workspace-update { left: 12px; right: 12px; margin: 0 auto; bottom: calc(76px + env(safe-area-inset-bottom)); } }
@@ -1106,7 +1110,55 @@ html[data-theme="dark"] .workspace-inline-links > button { color: rgb(var(--link
   /* .workspace-secondary is named in its own right: docked below the content (768 px and below) the nav is rendered
      after <main>, not inside the header, so hiding the header no longer takes it off the paper with it. */
   html:not([data-surface="protocols"]) :is(.workspace-skip, .workspace-header, .workspace-secondary, .workspace-external, .workspace-offline, .case-bar, .workspace-update, .encounter-section-nav, .reference-index, .reading-index, .calc-index) { display: none; }
+  /* The banners about the kept copy are instructions for the screen — "Use New encounter for a different patient",
+     a Dismiss button — and carry a wall clock that means nothing once the page is on paper. */
+  html:not([data-surface="protocols"]) :is([data-restored-encounter], [data-discarded-encounter]) { display: none; }
   html:not([data-surface="protocols"]) :is(body, .workspace-shell) { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
-  html:not([data-surface="protocols"]) textarea { height: auto !important; max-height: none !important; field-sizing: content; }
+  /* The search dialog is painted in the top layer, so it reprints over every page of whatever is underneath, its
+     result list cut off at its own height cap and its query missing from page two on. Printing with it open is a
+     request for the page behind it. */
+  html:not([data-surface="protocols"]) .quick-search { display: none; }
+  html:not([data-surface="protocols"]) .quick-search::backdrop { display: none; }
+  /* Paper has no disclosure to click, so a collapsed section that holds entries prints them. A reload closes every
+     Encounter section again (the values are still in state and still reach the note), and printing then gave the
+     heading with nothing under it — the same page a blank encounter prints. Only a section holding an entry opens
+     (components/Field.jsx marks each filled control with data-filled), so the paper grows by what was entered and
+     not by every empty field: a section with nothing in it, and a reference block such as Source / limits, stays
+     closed and keeps its chevron, which says on paper that there is more behind it. A section opened here loses the
+     chevron, because a closed-looking marker above content that is printed reads as a contradiction.
+     Every rule below that uses :has() names the surfaces it applies to rather than html:not([data-surface=...]):
+     a :has() whose subject is the root restyles the whole document on each keystroke, which design-2026-10-21 locks
+     out. PRINT is the same set of surfaces, minus .quick-reference, which belongs to the protected Protocols tab. */
+  :is(.encounter-workflow, .reference-surface, .trials-surface, .tools-surface) details:not([open]):has([data-filled])::details-content { content-visibility: visible; display: block; }
+  :is(.encounter-workflow, .reference-surface, .trials-surface, .tools-surface) details:not([open]):has([data-filled]) > summary::after { display: none; }
+  /* Trials -> Tables renders the studies twice: a card list below 1024 px, whose criteria sit in a closed disclosure
+     per study, and the four-column table at or above it. Chrome lays print out at the paper width — 698 px A4
+     portrait, 720 px US Letter portrait, 960 px Letter landscape — so every paper size but A4 landscape printed the
+     card list, and the inclusion and exclusion criteria the clinician is reading reached the paper as a bare count
+     ("Criteria: 6 inclusion · 10 exclusion") with nothing to say they had been dropped. Paper has one width and no
+     disclosure, so it takes the table. */
+  html:not([data-surface="protocols"]) .trials-surface .phase-cards { display: none; }
+  html:not([data-surface="protocols"]) .trials-surface .phase-table { display: table; }
+  /* A heading alone at the foot of a page sends the reader to the next one to find out what it introduces. */
+  html:not([data-surface="protocols"]) :is(h1, h2, h3, h4, summary, legend) { break-after: avoid; }
   html:not([data-surface="protocols"]) :is(tr, li, .workspace-result) { break-inside: avoid; }
+  /* Chrome fragments a form control's inner box without honouring its line boxes: a text area that crosses a page
+     break prints a band of cut glyph tops at the foot of the page and draws the same line again, in full, above the
+     next page's top margin. Every field that carries narrative — the history, the imaging findings, the monitoring
+     record, the handoff — is a text area, so each prints from a copy of its own text instead (Field.jsx), which
+     fragments between lines like any other block. A one-line text field prints from a copy for the same reason: it
+     clips at its own box, so a chief complaint longer than the box reached the paper cut off mid-word. A text area
+     with no copy beside it (a clipboard fallback) keeps the full-height rule it had. */
+  :is(.encounter-workflow, .reference-surface, .trials-surface, .tools-surface) textarea:not(:has(+ .print-copy)) { height: auto !important; max-height: none !important; field-sizing: content; }
+  :is(.encounter-workflow, .reference-surface, .trials-surface, .tools-surface) :is(input, textarea):has(+ .print-copy) { display: none; }
+  /* The same four surfaces, so a copy is never laid out beside the control it stands in for. */
+  :is(.encounter-workflow, .reference-surface, .trials-surface, .tools-surface) .print-copy { display: block; white-space: pre-wrap; overflow-wrap: break-word; padding: var(--space-5) var(--space-6); border: 1px solid rgb(var(--c-line-control)); border-radius: var(--radius-md); }
+  html:not([data-surface="protocols"]) .print-only { display: revert; }
+  html:not([data-surface="protocols"]) .screen-only { display: none; }
+  /* A generated note is the document; the form it was generated from is the data entry behind it. With a note on the
+     page the paper carries the note, headed by the case it belongs to, instead of ending on page 18 of 18 after the
+     select boxes, the Yes/No pairs, the empty fields and the NIHSS item list. A stale note is not rendered at all
+     (Encounter.jsx), so this never prints a note that no longer matches the entries. */
+  .encounter-workflow:has(> .encounter-print-sheet) > :not(.encounter-print-sheet) { display: none; }
+  html:not([data-surface="protocols"]) .encounter-print-sheet { display: block; }
 }

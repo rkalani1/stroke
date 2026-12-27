@@ -32,6 +32,20 @@ function useWideReadingPane() {
 export default function Reference({ version, focusId, active = true }) {
   const { data, failed, retry } = useReferenceData(version);
   const [query, setQuery] = useState(''), [setting, setSetting] = useState('all'), [category, setCategory] = useState('all'), [opened, setOpened] = useState({});
+  // Which sources and provenance lists are open, held here rather than in the <details> elements themselves. They are
+  // rendered inside the pane branch below, and that branch is chosen by viewport width: Chrome lays print out at the
+  // paper width, which crosses the 1100 px pane breakpoint, so every print — and every ordinary resize across it —
+  // swapped the branch, remounted the cards and closed what the clinician had opened. The sections lost were exactly
+  // the provenance ones: what a recommendation rests on. Keyed by record id, so a card keeps its own answer.
+  const [openSources, setOpenSources] = useState({});
+  const keepOpen = key => ({
+    open: Boolean(openSources[key]),
+    onToggle: event => {
+      if (event.target !== event.currentTarget) return;
+      const open = event.currentTarget.open;
+      setOpenSources(previous => previous[key] === open ? previous : { ...previous, [key]: open });
+    }
+  });
   const [pickedId, setPickedId] = useState(null);
   const seenFocus = useRef(focusId);
   if (seenFocus.current !== focusId) { seenFocus.current = focusId; if (pickedId !== null) setPickedId(null); }
@@ -104,9 +118,9 @@ export default function Reference({ version, focusId, active = true }) {
     const label = recommendationLabels(rec);
     return <li key={rec.id}><span className="reference-chips"><span className={`reference-chip ${label.tone}`}>{label.cor}</span>{label.loe && <span className="reference-chip reference-chip-loe">{label.loe}</span>}</span><p className="reference-rec-text">{rec.text}</p><p className="reference-rec-source">{displaySource(rec.source)}</p></li>;
   })}</ul></section>;
-  const renderSources = record => <details className="reference-sources"><summary>Sources ({record.sources.length})</summary><ul>{record.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a><span>{source.year} · {source.type}</span></li>)}</ul>
+  const renderSources = record => <details className="reference-sources" {...keepOpen(record.id)}><summary>Sources ({record.sources.length})</summary><ul>{record.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a><span>{source.year} · {source.type}</span></li>)}</ul>
     {/* The published title keeps its own wording, including any date in it; the app's own words carry long dates. */}
-    <details className="reference-provenance"><summary>Source provenance</summary><ul>{record.sources.map(source => <li key={source.url}><span>{source.title}</span> — checked <CheckedDate date={source.checkedAt} />. {longDates(source.access)}</li>)}</ul></details></details>;
+    <details className="reference-provenance" {...keepOpen(`${record.id}/provenance`)}><summary>Source provenance</summary><ul>{record.sources.map(source => <li key={source.url}><span>{source.title}</span> — checked <CheckedDate date={source.checkedAt} />. {longDates(source.access)}</li>)}</ul></details></details>;
   // Keyboard focus centres a collapsed row taller than the space between the case bar and the bottom
   // chrome, which can leave its title under the case bar; such a row starts below the case bar instead.
   const revealSummary = event => {
