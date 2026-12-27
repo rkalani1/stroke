@@ -119,7 +119,11 @@ function App() {
   const [trialsVisited, setTrialsVisited] = useState(route.surface === 'trials');
   const [epoch, setEpoch] = useState(0);
   const hasTimestamp = Boolean(Object.values(state.timeline || {}).some(Boolean) || state.note.lkwDate && state.note.lkwTime || state.note.discoveryDate && state.note.discoveryTime || state.note.lastDOACDose || state.note.wakeUpStrokeWorkflow.sleepMidpoint || state.actions.consentTime || state.actions.evtConsentTime || state.actions.administrationTime || state.actions.punctureTime || state.actions.reperfusionTime);
-  const [now, refreshNow] = useCurrentTime(hasTimestamp && ['encounter', 'protocols'].includes(route.surface));
+  // A restored encounter needs the clock too, even with no time recorded in it: the banner below dates its clock
+  // face against `now` (dayClock), and with the clock stopped it kept the calendar day the page loaded on and so
+  // never gained the date of a restore the open page had since crossed midnight on — exactly the question that
+  // banner exists to answer. The surfaces are unchanged: both the banner and the recorded times live on them.
+  const [now, refreshNow] = useCurrentTime((hasTimestamp || Boolean(restored)) && ['encounter', 'protocols'].includes(route.surface));
   const [theme, setTheme] = useState(getThemePref);
   const [copyStatus, setCopyStatus] = useState('');
   const [updateReady, setUpdateReady] = useState(null);
