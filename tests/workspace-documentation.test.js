@@ -122,7 +122,12 @@ describe('restored telephone Pulsara and video Epic documentation', () => {
     // A recorded administration is a fact, not an ischemic-only output: a post-lytic ICH keeps it, flagged.
     expect(text).toContain('Recorded reperfusion treatment: [working diagnosis Intracerebral hemorrhage, not acute ischemic stroke; reconcile]');
     expect(text).toContain('IVT administration: TNK at 2026-10-01 11:00');
-    expect(text).not.toContain('Recorded safety concerns');
+    // So is the safety record of that administration (2026-12-26d, SWEEP-03): the Encounter goes on listing the
+    // recorded concern and the attestation as open items beside it, so every note carries them, after the
+    // working-diagnosis flag above. Only the ischemic-only screens stay out.
+    expect(text).toContain('Recorded safety concerns: Prior intracranial hemorrhage');
+    expect(text).toContain('IVT safety review: not documented');
+    expect(text.indexOf('Recorded reperfusion treatment')).toBeLessThan(text.indexOf('Recorded safety concerns'));
     expect(text).not.toContain('Vessel imaging: M1');
     expect(text).not.toContain('Core: 20 mL');
     const followUp = { ...state, context: 'follow-up', note: { ...state.note, diagnosisCategory: 'ischemic' } };
