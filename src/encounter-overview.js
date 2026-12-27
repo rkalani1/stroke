@@ -69,9 +69,11 @@ export function encounterOverview(state, now) {
   const hold = ivtHold(state, now), held = encounterHoldCue(state, now), [first] = missing;
   const correction = hold?.contradicted ? HOLD_CUES.contradicted : (hold?.cause === 'ct-present' || first?.target === 'input-ivt-decision' && held !== HOLD_CUES.review) && held;
   // The case bar holds the thrombolytic dose for more than a safety review: an implausible weight, an age under 18, an
-  // unusable time or a closed window (doseHold in components/CaseBar.jsx). Report that hold too, so this bar never reads
-  // as recorded-and-nothing-held while the bar beside it shows the dose held.
-  const doseHeld = ['Held', 'Check weight', 'Not shown'].includes(caseSummary(state, now).dose?.value);
+  // unusable time or a closed window (doseHold in components/CaseBar.jsx), and an administration record it cannot read
+  // as given ("Check entry"). Report every one of them, so this bar never reads as recorded-and-nothing-held while the
+  // bar beside it withholds the dose. A dose shown as given is not a hold, whatever is flagged on it.
+  const summary = caseSummary(state, now);
+  const doseHeld = summary.administrationIncomplete || ['Held', 'Check weight', 'Not shown'].includes(summary.dose?.value);
   return { missing, hold, doseHeld, next: correction || first || held };
 }
 
