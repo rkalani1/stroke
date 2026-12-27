@@ -312,7 +312,13 @@ export default function CaseBar({ state, documentLabel, blocked, onCopy, copySta
     <div className="case-bar__links">{cards.map(([label, path]) => <a key={label} className="case-bar__link" {...cardLink(path)}>{label}</a>)}</div>
     {/* No-break space: on a two-line phone button the count stays with "flags". */}
     <button type="button" className="case-bar__copy" onClick={onCopy}>{blocked ? `Review ${blocked} flag${blocked === 1 ? '' : 's'}` : /copied\.$/.test(copyStatus || '') ? 'Copied ✓' : <>Copy note<span className="sr-only"> ({documentLabel})</span><span className="sr-only"> (case bar)</span></>}</button>
-    {announceCopy && <span className="sr-only" role="status">{copyStatus}</span>}
+    {/* Mounted on every surface, holding the same text everywhere, and live only where it has to announce. Rendered
+        only off the Encounter, it was CREATED carrying the previous result each time the clinician left the Encounter,
+        and a role="status" node inserted with text is announced: one copy was read out again on every move away from
+        the Encounter, as if the note had just been copied again. An aria-live added to or taken from a node already in
+        the DOM, with its content unchanged, announces nothing, so crossing surfaces is silent and only a new copy
+        result is announced. On the Encounter the copy is announced by the Documentation section's own region. */}
+    <span className="sr-only" role="status" aria-live={announceCopy ? 'polite' : 'off'}>{copyStatus}</span>
   </div>;
   return <HoldPositionOnMount shown><section ref={bar} className="case-bar" aria-label="Current encounter">
     <div className="case-bar__head">

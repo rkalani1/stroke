@@ -308,7 +308,10 @@ export function TrialScreener({ copyToClipboard, copied, initialState, onStateCh
     && trialClassifications(trial).includes(state.classification));
   // An in-page jump below 1024 px: a "#trial-results" href would be read as a route by the hash router.
   const showResults = () => { document.getElementById('trial-results')?.scrollIntoView({ block: 'start' }); document.getElementById('trial-results-status')?.focus({ preventScroll: true }); };
-  const jump = style => results.ready && <button type="button" className={`${style} lg:!hidden`} onClick={showResults}>View {candidates.length} possible candidate{candidates.length === 1 ? '' : 's'} ↓</button>;
+  // With every study ruled out the jump read "View 0 possible candidates ↓" and still offered to show them: a live,
+  // enabled call to action that scrolls to a results area holding no study card at all. The screen result is still
+  // worth reaching on a phone — it says what was not met — so the jump names that instead of candidates it has none of.
+  const jump = style => results.ready && <button type="button" className={`${style} lg:!hidden`} onClick={showResults}>{candidates.length > 0 ? `View ${candidates.length} possible candidate${candidates.length === 1 ? '' : 's'} ↓` : 'View the screen result ↓'}</button>;
   return <div className="space-y-4">
     <EncounterBanner bannerRef={bannerRef} prefill={prefill} onUse={importEncounter} applied={applied} stale={stale} conflict={conflictNote(state, evalNow)}>
       {applied ? jump('workspace-primary') : encounter?.note?.diagnosisCategory === 'sah' && <a className="text-sm font-semibold text-link-600 underline" href="#/trials/database?q=SAH">SAH studies in Database</a>}
