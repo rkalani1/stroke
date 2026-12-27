@@ -8,6 +8,7 @@ import { SAFETY_ITEMS, BENEFIT_ITEM_IDS } from './clinical/safety-items.js';
 import { calculateNIHSS, calculateICHVolumeReviewed, calculateICHScore, calculateTNKDoseReviewed, calculateAlteplaseDoseReviewed, abc2ThicknessCaution } from './calculators.js';
 import { formatPerfusionForExport } from './clinical/perfusion-documentation.js';
 import { reviewAdministeredDose } from './clinical/administered-dose.js';
+import { reviewBpCues, parsePreIvtBp } from './clinical/bp-cues.js';
 import { formatWakeUpScreenForExport } from './clinical/wake-up-documentation.js';
 import { numericInput, reviewedGcs, gcsDocumentation, evaluateVideoTreatment, evaluateWakeUpScreen, reviewedTiaDisposition, documentedIvtContext, uncoveredAnticoagulant, sleepMidpointIssue, assessAnticoagulantExposure, safetyChecklistSignals, postpartumCue } from './encounter-clinical-review.js';
 import { computeLKWCountdown, computeNeurocheckSchedule } from './calculators-extended.js';
@@ -287,66 +288,35 @@ export async function copySummary(stateRef, text, writeText) {
 // Documentation is generated only from the current canonical sources. The
 // templates format recorded facts and clinician text; they never attest care.
 const hasValue = value => value !== '' && value !== null && value !== undefined && String(value).trim() !== '';
-// Last plausible "SBP/DBP" pair in the free-text pre-IVT BP field (a trajectory such as
-// "200/110 then 175/95" ends on the pre-treatment value; dates such as 10/03 are skipped), or null.
-export function parsePreIvtBp(value) {
-  const pairs = [...String(value ?? '').matchAll(/(\d{2,3})\s*\/\s*(\d{2,3})/g)]
-    .map(match => ({ sbp: Number(match[1]), dbp: Number(match[2]) }))
-    .filter(({ sbp, dbp }) => sbp >= 50 && sbp <= 300 && dbp >= 20 && dbp <= 200 && sbp > dbp);
-  const last = pairs[pairs.length - 1];
-  return last ? { ...last, text: `${last.sbp}/${last.dbp}` } : null;
-}
+// The free-text pre-IVT BP reader now lives with the BP cues that use it (clinical/bp-cues.js).
+export { parsePreIvtBp };
 // The recorded IV thrombolytic administration (checkbox, agent and a valid past timestamp), as the case bar, the
 // Encounter open items and the note all read it.
 const recordedAdministration = (state, nowMs) => Boolean(state.actions?.administered && state.drug && validTimestamp(state.actions.administrationTime, nowMs));
-// The upper BP limit in force at the recorded phase of care, and the case bar's own sentence for a reading above it
-// ('' when the entered pair is at goal or cannot be read as a pair). Same thresholds, same order and same words as
-// components/CaseBar.jsx caseSummary, so a reading flagged on the case bar is a reading the generated note carries:
-// AHA/ASA 2026 AIS guideline table 16 — below 185/110 before IVT (ais-2026-72, COR 1), below 180/105 for 24 h after
-// IVT (-74, COR 1), at or below 180/105 during and 24 h after EVT (-76, COR 2a), at or below 185/110 before EVT
-// without IVT (-73, COR 2a), and the 220/120 statements for an untreated patient (-70/-71) and beyond 24 h after EVT.
-// Two case-bar cues are deliberately not modelled here, so the note never contradicts the screen: the acute-ICH
-// SBP-above-140 target (CaseBar ichBpFlag, which takes precedence for a post-lytic ICH) and the low-side cues, which
-// warn against lowering rather than reporting a value above a limit. The rest is pinned to the bar by
-// tests/note-cautions-2026-12-26d.test.jsx.
-export function bpPhaseLimitReview(state, nowMs = Date.now()) {
-  const n = state.note || {};
-  const [sbp, dbp = null] = String(n.presentingBP || '').split('/').map(value => numericInput(value, { min: 1, max: 400 }));
-  if (sbp === null || dbp === null) return '';
-  const acuteIschemic = state.context === 'acute' && n.diagnosisCategory === 'ischemic';
-  // Acute ICH above 140 systolic has its own target on the case bar; defer to it rather than state a laxer limit.
-  if (state.context === 'acute' && n.diagnosisCategory === 'ich' && sbp > 140) return '';
-  const administered = recordedAdministration(state, nowMs);
-  // Whether a 24 h check is still to come, read only outside acute care (where the limit holds regardless): the
-  // schedule's last check is at 24 h, so this is the bar's `nextCheck` without building all 36 of them per note.
-  const checksStillDue = () => nowMs < validTimestamp(state.actions.administrationTime, nowMs).getTime() + 24 * 3600000;
-  if (administered && (state.context === 'acute' || checksStillDue())) {
-    const preIvt = parsePreIvtBp(state.details?.preIvtBP);
-    return sbp >= 180 || dbp >= 105 ? `Not below the post-IVT limit of 180/105${preIvt ? `; documented pre-IVT BP ${preIvt.text}. Update the entered BP with the current reading` : ''}` : '';
-  }
-  const evtAnchor = state.actions?.punctureTime || state.actions?.reperfusionTime;
-  const puncture = acuteIschemic && evtAnchor ? validTimestamp(evtAnchor, nowMs) : null;
-  const evtHours = puncture ? (nowMs - puncture.getTime()) / 3600000 : null;
-  if (evtHours > 24) return sbp >= 220 || dbp >= 120 ? 'At or above 220/120 more than 24 h after EVT: AHA/ASA 2026 gives no upper BP limit beyond 24 h; confirm the current BP goal' : '';
-  if (acuteIschemic && Boolean(evtAnchor || n.ticiScore)) return sbp > 180 || dbp > 105 ? 'Above 180/105 (during and 24 h after EVT)' : '';
-  if (!acuteIschemic) return '';
-  // Whether thrombolysis is still open: a decision of Not recommended closes it, and so does the clock once the
-  // imaging-selected windows have closed with no decision recorded. Read last, because it is the costly part.
-  const { ivt, evt } = state.decisions || {};
-  const ivtClosed = () => {
-    if (ivt === 'Not recommended') return true;
-    if (ivt || !(encounterTiming(n, nowMs).hours > 24)) return false;
-    const late = evaluateWakeUpScreen(n, new Date(nowMs)), { dwi, flair } = n.wakeUpStrokeWorkflow || {};
-    const imagingOpen = (late.discoveryHours === null ? dwi?.positiveForLesion === true && flair?.noMarkedHyperintensity === true : late.discoveryHours <= 4.5)
-      || late.midpointHours !== null && late.midpointHours <= 9;
-    return !imagingOpen;
-  };
-  if (!ivtClosed()) return sbp >= 185 || dbp >= 110 ? 'Not below 185/110 (pre-IVT)' : '';
-  const proximal = n.vesselOcclusion?.some(vessel => ['ICA', 'M1', 'M2', 'Basilar'].includes(vessel));
-  const noReperfusion = evt === 'Not recommended'
-    || !evt && (encounterTiming(n, nowMs).hours > 24 && !proximal || n.vesselOcclusion?.length === 1 && n.vesselOcclusion[0] === 'None');
-  if (noReperfusion) return sbp >= 220 || dbp >= 120 ? 'At or above 220/120 without IVT or EVT: the benefit of starting treatment in the first 48–72 h is uncertain (AHA/ASA 2026, COR 2b)' : '';
-  return sbp > 185 || dbp > 110 ? 'Above 185/110 (before EVT without IVT)' : '';
+// The BP cues the case bar shows beside the entered reading, for the note to carry: one rule for both surfaces, so a
+// cue the clinician saw on screen is a cue the receiving or ICU team reads. The rules, their sources and their
+// precedence live in clinical/bp-cues.js; this supplies the encounter readings they need. Maintaining BP below 180/105
+// for the first 24 h after IVT is AHA/ASA 2026 COR 1.
+export const bpCueReview = (state, nowMs = Date.now()) => reviewBpCues(state, nowMs, {
+  timing: encounterTiming(state.note || {}, nowMs),
+  nihss: encounterNihss(state).total,
+  volume: encounterVolume(state.volume || {})
+});
+// The upper phase limit alone ('' while the acute-ICH target above 140 systolic applies, and for a reading at goal or
+// one that cannot be read as a pair). Pinned to the case bar over a grid by tests/note-cautions-2026-12-26d.test.jsx;
+// the note prints the whole cue (bpCueReview), low side included.
+export const bpPhaseLimitReview = (state, nowMs = Date.now()) => bpCueReview(state, nowMs).phase;
+// Whether an imaging-selected pathway is recorded for a thrombolysis given at `at`: a DWI-FLAIR mismatch, or a
+// perfusion mismatch inside the ischemic-core limit the perfusion screen itself reads (EXTEND, core <70 mL) — a ratio
+// and a mismatch volume over a large core are not an imaging selection. One home for the check the note
+// (ivtImagingSelectionGap) and the Encounter's open items (Encounter.jsx ivtOpenItems) both make; read at the recorded
+// administration, so an exam that has changed since does not alter the conclusion. False with no usable `at`.
+export function ivtImagingSelectionRecorded(note = {}, at) {
+  const { dwi, flair } = note.wakeUpStrokeWorkflow || {};
+  if (dwi?.positiveForLesion === true && flair?.noMarkedHyperintensity === true) return true;
+  if (!at) return false;
+  const screen = evaluateWakeUpScreen(note, at);
+  return Boolean(screen.perfusionCoreOk && screen.perfusionRatioOk && screen.perfusionMismatchVolOk);
 }
 // Past 4.5 h from a known LKW, or with the LKW unknown, IV thrombolysis needs imaging selection: a recorded DWI-FLAIR
 // mismatch, or a perfusion mismatch inside the ischemic-core limit the perfusion screen itself reads (EXTEND, core
@@ -363,10 +333,7 @@ export function ivtImagingSelectionGap(state, nowMs = Date.now()) {
   const lkwAt = n.lkwUnknown ? null : validTimestamp(encounterClockTimestamp(n, 'lkw'), nowMs);
   const elapsedMs = lkwAt ? administration.getTime() - lkwAt.getTime() : null;
   if (!(n.lkwUnknown || elapsedMs > 4.5 * 3600000)) return '';
-  const { dwi, flair } = n.wakeUpStrokeWorkflow || {}, screen = evaluateWakeUpScreen(n, administration);
-  const mismatchRecorded = dwi?.positiveForLesion === true && flair?.noMarkedHyperintensity === true
-    || screen.perfusionCoreOk && screen.perfusionRatioOk && screen.perfusionMismatchVolOk;
-  if (mismatchRecorded) return '';
+  if (ivtImagingSelectionRecorded(n, administration)) return '';
   return `given ${n.lkwUnknown ? 'with LKW unknown' : `${(elapsedMs / 3600000).toFixed(1)} h after LKW`} and no MRI or perfusion mismatch recorded`;
 }
 const documented = (value, fallback = 'not documented') => hasValue(value) ? String(value).trim() : fallback;
@@ -474,10 +441,10 @@ function buildConsultationSummary(state, nowMs = Date.now()) {
   const anticoagulatedIch = n.diagnosisCategory === 'ich' && (n.lastDOACType && n.lastDOACType !== 'none' || medicationAnticoagulant);
   // Acute ischemic stroke: an unanswered disabling-deficit question is stated, never omitted.
   const disabling = !acuteIschemic ? '' : `Disabling deficit: ${typeof n.disablingDeficit === 'boolean' ? n.disablingDeficit ? 'yes' : 'no' : 'not assessed'}`;
-  // The phase limit the case bar flags beside this same value (bpPhaseLimitReview): a reading the app holds against the
-  // pre-IVT, post-IVT or EVT limit carries that limit into every note, so the receiving or ICU team reads the flag the
-  // clinician saw on screen. Maintaining BP below 180/105 for the first 24 h after IVT is AHA/ASA 2026 COR 1.
-  const bpPhaseFlag = bpPhaseLimitReview(state, nowMs), bpAnnotation = bpPhaseFlag ? ` [${bpPhaseFlag}]` : '';
+  // Every BP cue the case bar flags beside this same value (bpCueReview): the upper limit in force at the recorded
+  // phase, the acute-ICH target above 140 systolic, or a low-side warning against lowering too far. The reading the
+  // clinician saw flagged on screen carries that flag into every note, for the receiving or ICU team.
+  const bpCueFlag = bpCueReview(state, nowMs).text, bpAnnotation = bpCueFlag ? ` [${bpCueFlag}]` : '';
   const bpValue = documentedBp(n.presentingBP);
   const bpText = bpValue ? `${bpValue}${bpAnnotation}` : '', glucoseText = documentedMeasurement('glucose', n.glucose);
   const chiefComplaint = documented(n.chiefComplaint);
