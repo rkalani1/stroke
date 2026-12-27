@@ -18,7 +18,8 @@ const APP_VERSION = read('src/app.jsx').match(/const APP_VERSION = '([^']+)'/)[1
 const CLEARED = {
   version: 'The kept entries from this tab were cleared: the app has been updated since they were saved.',
   unreadable: "The kept entries from this tab were cleared: the time they were saved at could not be read, or this device's clock has moved backwards since. Check the device clock — event times and treatment windows are read from it.",
-  expired: 'The kept entries from this tab were cleared: they were more than 12 hours old.'
+  expired: 'The kept entries from this tab were cleared: they reached the 12-hour limit.',
+  damaged: 'The kept entries from this tab were cleared: the saved copy could not be read. Nothing from it was restored — re-enter what this encounter needs.'
 };
 
 describe('restoreEncounter reports a saved time it cannot trust (sweep-03)', () => {
@@ -84,6 +85,10 @@ const reload = async () => { await page.reload(); await page.locator('#input-age
 const banner = async selector => (await page.locator(`${selector} span`).count()) ? page.locator(`${selector} span`).first().innerText() : '';
 const restoredBanner = () => banner('[data-restored-encounter]');
 const clearedBanner = () => banner('[data-discarded-encounter]');
+// Replace the stored copy outright: the payload the app wrote, changed here and written back whole, so a shape the
+// app never writes can be put in front of it exactly as a hand edit or a truncated write would leave one.
+const replace = value => page.evaluate(([key, written]) => sessionStorage.setItem(key, written), [SAVED_KEY, typeof value === 'string' ? value : JSON.stringify(value)]);
+const damage = async change => { const copy = structuredClone(await saved()); change(copy.state); await replace(copy); };
 // An encounter the app itself saved, holding one entry of the patient in front of the clinician.
 async function kept(now) {
   await open(now);
@@ -128,5 +133,50 @@ describe('the banners for a kept encounter (sweep-02, sweep-03)', { timeout: 900
     await rewrite({ version: '0.0.0-test' });
     await reload();
     expect(await clearedBanner()).toBe(CLEARED.version);
+  });
+});
+
+describe('a kept copy this version cannot read (saved-01 … saved-07)', { timeout: 180000 }, () => {
+  // One entry per shape: what the stored copy is changed to, and what is then true of it. Every one of these restored
+  // before this release — the first four by replacing the whole workspace or the Encounter form with an error page
+  // that said a download had failed and that the entries were still in this session, the last three by restoring
+  // under a banner that announced the encounter as restored.
+  const SHAPES = [
+    ['a blood pressure that is not text', state => { delete state.note.presentingBP; }],
+    ['a note reduced to nothing', state => { state.note = {}; }],
+    ['a wake-up screen holding null', state => { state.note.wakeUpStrokeWorkflow = null; }],
+    ['details holding null', state => { state.details = null; }],
+    ['occlusions that are not a list', state => { state.note.vesselOcclusion = 'M1'; }],
+    ['an edit count that was removed', state => { delete state.revision; }],
+    ['a past history holding a structure', state => { state.note.pmh = { a: 1 }; }]
+  ];
+  it('clears it, says which cause it was, and leaves the workspace and the form standing', async () => {
+    for (const [name, change] of SHAPES) {
+      await kept(new Date('2026-12-27T10:00:00'));
+      await damage(change);
+      await reload();
+      // reload() waits for the Encounter form: a workspace or a form the copy took down never arrives.
+      expect(await restoredBanner(), name).toBe('');
+      expect(await clearedBanner(), name).toBe(CLEARED.damaged);
+      expect(await page.locator('h1', { hasText: 'unavailable' }).count(), name).toBe(0);
+      expect(await page.inputValue('#input-age'), name).toBe('');
+      // And the copy is gone, so the next reload meets an empty tab rather than the same unreadable copy.
+      expect(await saved(), name).toBeNull();
+      await reload();
+      expect(await clearedBanner(), name).toBe('');
+      expect(await page.locator('h1', { hasText: 'unavailable' }).count(), name).toBe(0);
+    }
+  });
+  it('reports a copy it cannot read rather than an age it cannot vouch for', async () => {
+    // saved-05, saved-07: an hour-old copy that cannot be read was never "more than 12 hours old".
+    await kept(new Date('2026-12-27T10:00:00'));
+    const copy = await saved();
+    for (const written of [JSON.stringify(copy).slice(0, -2), JSON.stringify(copy).slice(0, 600), '', '{', 'undefined']) {
+      await replace(written);
+      await reload();
+      expect(await clearedBanner(), JSON.stringify(written).slice(0, 40)).toBe(CLEARED.damaged);
+      expect(await restoredBanner(), JSON.stringify(written).slice(0, 40)).toBe('');
+      await kept(new Date('2026-12-27T10:00:00'));
+    }
   });
 });
