@@ -95,11 +95,11 @@ describe('the hint appears exactly when the note does not use the entry', () => 
 describe('Encounter fields name the entry the note does not use', () => {
   it('shows the range under the field, linked and marked invalid, and marks a used entry valid', () => {
     const html = render(make({ note: { ...acute, age: '250', glucose: '0', heartRate: '0', presentingBP: '500/90' } }));
-    expect(hintFor(html, 'Age (years)')).toBe('Out of range: enter 0 to 120.');
+    expect(hintFor(html, 'Age (years)')).toBe('Out of range: enter 0–120.');
     expect(attr(inputTag(html, 'Age (years)'), 'aria-invalid')).toBe('true');
     expect(hintFor(html, 'Glucose (mg/dL)')).toBe('Out of range: enter above 0, up to 2000.');
     expect(hintFor(html, 'Heart rate (beats/min)')).toBe('Out of range: enter above 0, up to 300.');
-    expect(hintFor(html, 'Systolic BP (mmHg)')).toBe('Out of range: enter 1 to 400.');
+    expect(hintFor(html, 'Systolic BP (mmHg)')).toBe('Out of range: enter 1–400.');
     expect(attr(inputTag(html, 'Diastolic BP (mmHg)'), 'aria-invalid')).toBe('false');
     // A pediatric age is used by the note although adult screens reject it; glucose 0.5 is used although the
     // input's min is 1 (Chromium would otherwise report it invalid).
@@ -179,7 +179,7 @@ describe('worksheet number fields name the entry the score does not use', () => 
   });
   it('shows the hint in the label block, linked and marked invalid', () => {
     const html = renderToStaticMarkup(<SupplementaryCalculators state={fill(S(), 'abcd2', { initialSystolic: '4001', initialDiastolic: '90' })} update={() => {}} tool="abcd2" definitions={calculatorDefinitions} />);
-    expect(hintFor(html, 'First BP after TIA: systolic (mmHg)')).toBe('Out of range: enter 1 to 400.');
+    expect(hintFor(html, 'First BP after TIA: systolic (mmHg)')).toBe('Out of range: enter 1–400.');
     expect(attr(inputTag(html, 'First BP after TIA: systolic (mmHg)'), 'aria-invalid')).toBe('true');
     expect(html).toMatch(/<span>First BP after TIA: systolic \(mmHg\)<small id="[^"]+" class="field-error">/);
     expect(attr(inputTag(html, 'First BP after TIA: diastolic (mmHg)'), 'aria-invalid')).toBeUndefined();
@@ -248,8 +248,8 @@ describe('number entries in the running Encounter', { timeout: 60000 }, () => {
     await open();
     await page.locator('#input-age').waitFor();
     await page.fill('#input-age', '250');
-    expect(await accessible('#input-age')).toEqual({ invalid: true, description: 'Out of range: enter 0 to 120.' });
-    expect(await page.locator('#context .field-error').innerText()).toBe('Out of range: enter 0 to 120.');
+    expect(await accessible('#input-age')).toEqual({ invalid: true, description: 'Out of range: enter 0–120.' });
+    expect(await page.locator('#context .field-error').innerText()).toBe('Out of range: enter 0–120.');
     await page.fill('#input-age', '25');
     expect(await accessible('#input-age')).toEqual({ invalid: false, description: '' });
     expect(await page.locator('#context .field-error').count()).toBe(0);
@@ -303,7 +303,7 @@ describe('number entries in the running Encounter', { timeout: 60000 }, () => {
     await open('#/tools/abcd2');
     const systolic = page.getByLabel('First BP after TIA: systolic (mmHg)', { exact: true });
     await systolic.fill('4001');
-    expect(await accessible('#calc-abcd2 input[aria-label="First BP after TIA: systolic (mmHg)"]')).toEqual({ invalid: true, description: 'Out of range: enter 1 to 400.' });
+    expect(await accessible('#calc-abcd2 input[aria-label="First BP after TIA: systolic (mmHg)"]')).toEqual({ invalid: true, description: 'Out of range: enter 1–400.' });
     // Age is one of the six: the worksheet asks for it while the Encounter has none.
     expect(await page.locator('#calc-abcd2').getByRole('status').innerText()).toContain('First BP after TIA: systolic (mmHg) out of range · 6 items unanswered');
     await systolic.fill('140');

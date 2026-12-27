@@ -29,7 +29,7 @@ describe('Encounter shows the STOP-BANG unit caution the note carries (calculato
 });
 
 describe('Baseline mRS offers 0–5 only (e2e:trials-calculators-search#8)', () => {
-  it('has no "6 · Death" choice', () => {
+  it('has no "6 — Death" choice', () => {
     const html = renderToStaticMarkup(<Encounter state={newEncounter()} update={() => {}} now={Date.parse('2026-10-22T12:00:00Z')} onGenerate={() => {}} onCopy={() => {}} copyStatus="" />);
     const select = html.match(/<select[^>]*id="calc-mrs"[^>]*>(.*?)<\/select>/)?.[1] || '';
     expect([...select.matchAll(/value="([^"]*)"/g)].map(match => match[1])).toEqual(['', '0', '1', '2', '3', '4', '5']);
@@ -38,7 +38,7 @@ describe('Baseline mRS offers 0–5 only (e2e:trials-calculators-search#8)', () 
     const base = newEncounter();
     const html = renderToStaticMarkup(<Encounter state={{ ...base, note: { ...base.note, premorbidMRS: '6' } }} update={() => {}} now={Date.parse('2026-10-22T12:00:00Z')} onGenerate={() => {}} onCopy={() => {}} copyStatus="" />);
     const select = html.match(/<select[^>]*id="calc-mrs"[^>]*>(.*?)<\/select>/)?.[1] || '';
-    expect(select).toContain('<option value="6" selected="">6 · Death</option>');
+    expect(select).toContain('<option value="6" selected="">6 — Death</option>');
   });
 });
 

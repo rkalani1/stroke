@@ -177,8 +177,8 @@ export const recommendAcuteDAPT = ({ age, anticoagulationExcluded, nihss, abcd2,
     const thales = {
       regimen: 'ticagrelor+ASA',
       duration: '30 days',
-      dosing: 'Ticagrelor 180 mg load, then 90 mg BID + ASA 300-325 mg load then 75-100 mg daily',
-      rationale: `Minor-to-moderate noncardioembolic stroke (NIHSS ${n}) within 24h: THALES (NIHSS ≤5 or high-risk TIA; patients treated with thrombolysis or thrombectomy excluded) reported stroke or death at 30 d in 5.5% vs 6.6% (HR 0.83) with more severe bleeding (0.5% vs 0.1%).`,
+      dosing: 'Ticagrelor 180 mg load, then 90 mg BID + ASA 300–325 mg load then 75–100 mg daily',
+      rationale: `Minor-to-moderate noncardioembolic stroke (NIHSS ${n}) within 24 h: THALES (NIHSS ≤5 or high-risk TIA; patients treated with thrombolysis or thrombectomy excluded) reported stroke or death at 30 d in 5.5% vs 6.6% (HR 0.83) with more severe bleeding (0.5% vs 0.1%).`,
       source: 'Johnston NEJM 2020;383:207-17 (THALES); AHA/ASA 2026 AIS §4.8; INSPIRES NEJM 2023;389:2413-24 alternative for atherosclerotic LVD',
       class: 'COR 2b, LOE B-R (AHA/ASA 2026 AIS) for selected ticagrelor-aspirin patients; discuss bleeding risk and alternatives'
     };
@@ -207,26 +207,26 @@ export const recommendAcuteDAPT = ({ age, anticoagulationExcluded, nihss, abcd2,
       duration: '21 days',
       dosing: useTicagrelor
         ? 'Ticagrelor 180 mg load, then 90 mg BID through day 90 + ASA 75-100 mg daily for the first 21 days only (CHANCE-2: ASA 75-300 mg on day 1, then 75 mg daily on days 2-21)'
-        : 'Clopidogrel load (300 mg in CHANCE; 600 mg in POINT) then 75 mg daily + aspirin (CHANCE 75-300 mg on day 1, then 75 mg daily; POINT 50-325 mg daily, with 162 mg daily for 5 days then 81 mg daily recommended)',
+        : 'Clopidogrel load (300 mg in CHANCE; 600 mg in POINT) then 75 mg daily + aspirin (CHANCE 75–300 mg on day 1, then 75 mg daily; POINT 50–325 mg daily, with 162 mg daily for 5 days then 81 mg daily recommended)',
       rationale: useTicagrelor
         ? 'Known CYP2C19 LOF carrier — CHANCE-2 showed ticagrelor+ASA superior to clopidogrel+ASA.'
-        : `${isTIA ? `High-risk TIA (ABCD² ${ab} ≥4)` : `Minor stroke (NIHSS ${n} ≤3)`} within ${elapsed}: ${a < 40 ? 'POINT enrolled adults ≥18 within 12h; CHANCE enrolled age ≥40 within 24h.' : 'CHANCE/POINT showed reduced 90-d stroke risk.'} Short-course guidance favors 21 d of DAPT to limit bleeding; confirm the full applicable source.`,
+        : `${isTIA ? `High-risk TIA (ABCD² ${ab} ≥4)` : `Minor stroke (NIHSS ${n} ≤3)`} within ${elapsed}: ${a < 40 ? 'POINT enrolled adults ≥18 within 12 h; CHANCE enrolled age ≥40 within 24 h.' : 'CHANCE/POINT showed reduced 90-d stroke risk.'} Short-course guidance favors 21 d of DAPT to limit bleeding; confirm the full applicable source.`,
       source: useTicagrelor ? 'Wang NEJM 2021;385:2520-30 (CHANCE-2); AHA/ASA 2026 AIS §4.8' : 'Wang NEJM 2013;369:11-19 (CHANCE); Johnston NEJM 2018;379:215-25 (POINT); AHA/ASA 2026 AIS §4.8',
       class: useTicagrelor ? 'COR 2b, LOE B-R (AHA/ASA 2026 AIS): aspirin for 21 days, then ticagrelor alone' : 'COR 1, LOE A (AHA/ASA 2026 AIS): DAPT with loading dose within 24 h for 21 days, then single antiplatelet therapy'
     };
     if (useTicagrelor && a < 40) return guidelineTier(classic, 'CHANCE-2', 'patients age ≥40', 'COR 2b, LOE B-R (AHA/ASA 2026 AIS)');
-    if (!useTicagrelor && a < 40 && tH > 12) return guidelineTier(classic, 'CHANCE / POINT', 'patients age ≥40 within 24h (CHANCE), or age ≥18 within 12h (POINT)', 'COR 1, LOE A (AHA/ASA 2026 AIS)');
+    if (!useTicagrelor && a < 40 && tH > 12) return guidelineTier(classic, 'CHANCE / POINT', 'patients age ≥40 within 24 h (CHANCE), or age ≥18 within 12 h (POINT)', 'COR 1, LOE A (AHA/ASA 2026 AIS)');
     return classic;
   }
 
-  // AHA/ASA 2026 ais-2026-148 counts symptomatic intracranial/extracranial stenosis >=50%
+  // AHA/ASA 2026 ais-2026-148 counts symptomatic intracranial/extracranial stenosis ≥50%
   // as high-risk TIA for ticagrelor + aspirin within 24 h, whatever the ABCD2 score.
   if (isTIA && !highRisk && lvdSymptomatic === true && inLegacyWindow) {
     const stenosisTia = {
       regimen: 'ticagrelor+ASA',
       duration: '30 days',
-      dosing: 'Ticagrelor 180 mg load, then 90 mg BID + ASA 300-325 mg load then 75-100 mg daily',
-      rationale: `TIA with symptomatic stenosis >=50% within ${elapsed} (ABCD² ${ab}): AHA/ASA 2026 treats this as high-risk TIA for ticagrelor plus aspirin for 30 days (THALES enrolled TIA with symptomatic >=50% stenosis regardless of ABCD²; more severe bleeding). Discuss carotid revascularization timing separately.`,
+      dosing: 'Ticagrelor 180 mg load, then 90 mg BID + ASA 300–325 mg load then 75–100 mg daily',
+      rationale: `TIA with symptomatic stenosis ≥50% within ${elapsed} (ABCD² ${ab}): AHA/ASA 2026 treats this as high-risk TIA for ticagrelor plus aspirin for 30 days (THALES enrolled TIA with symptomatic ≥50% stenosis regardless of ABCD²; more severe bleeding). Discuss carotid revascularization timing separately.`,
       source: 'Johnston NEJM 2020;383:207-17 (THALES); AHA/ASA 2026 AIS §4.8, Table 29, recommendation 13',
       class: 'COR 2b, LOE B-R (AHA/ASA 2026 AIS)'
     };
@@ -249,7 +249,7 @@ export const recommendAcuteDAPT = ({ age, anticoagulationExcluded, nihss, abcd2,
     regimen: 'individualized-review',
     duration: null,
     dosing: null,
-    rationale: `No DAPT trial branch modeled here is met (${isTIA ? `TIA ABCD² ${ab}` : `NIHSS ${n}`}, ${tH > 24 ? elapsedBeyond : elapsed}). Review the complete mechanism-specific guidance, timing and bleeding risk; failure to match these branches does not select single antiplatelet therapy or establish a DAPT contraindication.${((isTIA && highRisk) || isMinor) && tH <= 168 ? ' The 2021 secondary-prevention guideline recommends starting aspirin plus clopidogrel early for minor stroke or high-risk TIA, ideally within 12-24 h and at least within 7 days (COR 1, LOE A).' : ''}${!isTIA && tH <= 48 ? ' Aspirin within 48 h of onset is recommended for ischemic stroke unless contraindicated (AHA/ASA 2026, COR 1).' : ''}`,
+    rationale: `No DAPT trial branch modeled here is met (${isTIA ? `TIA ABCD² ${ab}` : `NIHSS ${n}`}, ${tH > 24 ? elapsedBeyond : elapsed}). Review the complete mechanism-specific guidance, timing and bleeding risk; failure to match these branches does not select single antiplatelet therapy or establish a DAPT contraindication.${((isTIA && highRisk) || isMinor) && tH <= 168 ? ' The 2021 secondary-prevention guideline recommends starting aspirin plus clopidogrel early for minor stroke or high-risk TIA, ideally within 12–24 h and at least within 7 days (COR 1, LOE A).' : ''}${!isTIA && tH <= 48 ? ' Aspirin within 48 h of onset is recommended for ischemic stroke unless contraindicated (AHA/ASA 2026, COR 1).' : ''}`,
     source: 'Kleindorfer AHA/ASA Stroke 2021',
     class: 'Modeled screen not met; individualized clinical review'
   };
@@ -366,7 +366,7 @@ export const evaluateLargeCoreEVT = (input = {}) => {
     eligible,
     bestMatch,
     matchingTrials: trial,
-    modeledSubsets: { LASTE: 'Only the age <80, ASPECTS 0–2, ≤6.5h subset is modeled here. Other LASTE age/imaging profiles and MRI-selected unknown onset are not evaluated; a missing match is not a trial exclusion.', 'RESCUE-Japan LIMIT': limitSubset },
+    modeledSubsets: { LASTE: 'Only the age <80, ASPECTS 0–2, ≤6.5 h subset is modeled here. Other LASTE age/imaging profiles and MRI-selected unknown onset are not evaluated; a missing match is not a trial exclusion.', 'RESCUE-Japan LIMIT': limitSubset },
     nihssSourceNote: 'NIHSS ≥6 follows the final LASTE/TESLA publications; registry >6 wording was adjudicated separately.',
     beyondTrialRange,
     aspects: Number.isFinite(asp) ? asp : null,
