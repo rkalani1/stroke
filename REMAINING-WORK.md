@@ -22,6 +22,16 @@ Kept here so a later pass does not reopen them.
 - **Dose beside a value that needs correction — settled on December 26, 2026, leave as released:** the case bar holds the IVT dose for a BP of 185/110 or more, a glucose outside 50–400 mg/dL or a non-disabling deficit only once the other IVT entries are complete, as in earlier releases. Until then the dose stands beside the value; BP and glucose are flagged there, a non-disabling deficit is not. The safety reviewer had recommended holding it at once; the owner kept the released behaviour. Do not change this without asking the owner again.
 - **BP after the reperfusion window:** when no reperfusion treatment is open any more, only 220/120 or above is flagged, as in AHA/ASA 2026; earlier releases also flagged 185/110.
 
+## Verified by enumeration
+
+- **Every scoring function (2026-12-27):** 53 of them, each compared with an implementation written from its published
+  definition alone, over 6,076,300 inputs — the whole space where it is finite, a dense grid where it is not. One
+  disagreement was reported (modified Fisher for no visible subarachnoid blood with IVH) and refuted against Frontera
+  2006 and Claassen 2001: the scale is built from two findings, not five named pictures, so the app's grade 2 is right.
+- **Every claim that cites a source (2026-12-27):** 2,484 citation-bearing statements outside Protocols, each checked
+  against the paper or registry record it names. One finding, refuted. The 11 evidence items below remain unverifiable
+  for want of a reachable full text, not because a check failed.
+
 ## Evidence
 
 - **2026 ICH guideline (PMID 43202381):** only the abstract and two AHA slide sets were readable. With the full text, check the paraphrased recommendations, the levels of evidence that the slides omit (14 items on reversal, seizures, surgery and prognosis), any harm class for SBP below 130, the footnote on aPCC in the reversal figure, and the points still marked 2022 on six cards.
