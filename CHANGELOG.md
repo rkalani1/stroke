@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## v7.25.1 — 2026-12-27 — What is on the screen is what comes out of the printer
+
+A clinical note goes into a chart and a card gets carried, so every surface was printed at A4 and US Letter,
+portrait and landscape, in both themes, and the text of each page extracted. Eight faults.
+
+- **The Trials eligibility table printed no criteria at all.** Paper took the card list, whose criteria sit in a
+  closed disclosure, instead of the table.
+- **A note long enough to cross a page break printed garbled**, because a textarea does not fragment between
+  pages. Every text field now prints a copy of its text that does.
+- **An encounter restored after a reload printed without the entries it had restored**, because the sections
+  holding them were collapsed. A collapsed section that holds an entry now opens for print; one that holds
+  nothing, and a reference block, stays shut.
+- **Printing no longer closes the disclosures the clinician had opened** — nor does resizing across the pane
+  breakpoint, which closed them too.
+- **The printed Encounter carries the window verdict** instead of telling the reader to look at a case bar that
+  does not print. **The generated note prints on its own pages.** The search dialog no longer stamps itself on
+  every page, and a heading is no longer stranded at the foot of one.
+
+Each fix was checked the other way too: the screen is unmoved at the default text size.
+
 ## v7.25.0 — 2026-12-27 — Every number is read the way it was typed
 
 Driving all 44 numeric fields under ten locales with comma decimals, grouped thousands, other numeral systems,

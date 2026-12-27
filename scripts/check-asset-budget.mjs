@@ -215,6 +215,13 @@ const precache = corePrecacheBytes();
 // all JS 306.2 KB gzip / 992.6 KB raw; tailwind.css 125.9 KB. Reviewed ceilings keep ~2% headroom again:
 // initial 152 KB gzip, all JS 312 KB gzip and all JS 1008 KB raw; the initial-raw and CSS ceilings are unchanged,
 // with 1.0% and 1.6% left.
+// 2026-12-27 v7.25.1 (reviewed raise): every surface was printed at A4 and US Letter, both orientations and
+// themes, and the extracted text checked — the Trials eligibility table printed no criteria at all, a note
+// crossing a page break printed garbled, and a restored encounter printed without its entries. The fixes add
+// print-only copies of text fields and a note sheet (markup, so the initial raw graph) and the print rules that
+// place them (tailwind.css). Measured at the release build: initial 437.8 KB raw; tailwind.css 127.6 KB.
+// Ceilings raised to 448 KB and 132 KB, keeping ~2.3% and ~3.3% headroom. A chart copy that loses the note is
+// not a trade worth 10 KB of transfer; the gzip ceilings are unchanged and still have room.
 // 2026-12-27 v7.25.0 (reviewed raise): driving all 44 numeric fields under ten locales found that a comma
 // decimal was recorded as a ten-times-larger number everywhere — a weight typed 7,5 became 75 kg and the
 // tenecteplase dose 18.75 mg instead of 1.88 — and that digits from other keypads were dropped silently. The fix
@@ -241,7 +248,7 @@ const checks = [
     id: 'app-js-raw',
     label: 'Initial module graph (raw)',
     actual: sumSizes(manifest.initial, sizeOf),
-    budget: 444 * KB, // 7.16.0 (measured 424.8 KB); before 7.16.0 400 KB: 7.15.0 (measured 393.5 KB); 7.12.0 was 390 KB: 7.12.0 (measured 381.7 KB); 7.9.0 was 380 KB: 7.9.0 (measured 376.9 KB; 377.4 KB at the final build); 7.8.0 was 376 KB (measured 366.5 KB)
+    budget: 448 * KB, // 7.16.0 (measured 424.8 KB); before 7.16.0 400 KB: 7.15.0 (measured 393.5 KB); 7.12.0 was 390 KB: 7.12.0 (measured 381.7 KB); 7.9.0 was 380 KB: 7.9.0 (measured 376.9 KB; 377.4 KB at the final build); 7.8.0 was 376 KB (measured 366.5 KB)
     unit: MB,
     unitLabel: 'MB',
     note: 'parse/execute cost scales with this, not the gzip figure',
@@ -260,7 +267,7 @@ const checks = [
     id: 'tailwind-css',
     label: 'tailwind.css',
     actual: sizeOf('tailwind.css'),
-    budget: 128 * KB, // 7.16.0 (measured 125.6 KB); before 7.16.0 120 KB: 7.8.0: design tokens, accessibility states (measured 116.9 KB)
+    budget: 132 * KB, // 7.16.0 (measured 125.6 KB); before 7.16.0 120 KB: 7.8.0: design tokens, accessibility states (measured 116.9 KB)
     unit: KB,
     unitLabel: 'KB',
     note: '',
