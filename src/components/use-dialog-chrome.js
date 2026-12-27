@@ -23,9 +23,15 @@ import { useEffect, useRef } from 'react';
 const FOCUSABLE =
   'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
-// The dialog's own scroll container opts in with tabindex="0" so that a sheet
-// whose only control is Close (ESUS/MOCHA have no registry link) can still be
-// scrolled from the keyboard while body scroll is locked.
+// The ring below is built from the dialog's DESCENDANTS, so the dialog node itself
+// is never in it: tabIndex={0} on a dialog (InstallAppButton's sheet carries one) is
+// not a focus stop, here or in the browser's own order, because the node precedes
+// every control it holds. Nothing needs it to be. A locked sheet still scrolls from
+// the keyboard, since the browser scrolls the focused control's scrollable ancestor,
+// and both sheets always render a Close control to focus. An earlier note here
+// described the container as a keyboard scroll stop for a sheet whose only control is
+// Close; the Tab walk never reached it, and no such sheet exists (every trial profile
+// carries a registry link). tests/use-dialog-chrome.test.jsx pins both halves.
 
 /**
  * @param {object}  opts
