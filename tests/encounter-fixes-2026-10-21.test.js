@@ -214,10 +214,15 @@ describe('ICH reversal status against a recorded administration time (finding 4)
     expect(buildSummary({ ...state, documentFormat: 'handoff' }, at)).toContain(`ICH reversal administration: 2026-10-21 14:20${flag ? ` ${flag}` : ''}`);
     expect(render(state, at).includes('ICH reversal administration time recorded;')).toBe(Boolean(flag));
   });
-  it('needs a recorded time and an ICH encounter', () => {
+  it('needs a recorded time, and the status flag needs an ICH encounter', () => {
     expect(buildSummary(ich('Planned', ''), at)).not.toContain('reconcile]');
     expect(render(ich('Planned', ''), at)).not.toContain('ICH reversal administration time recorded');
-    expect(buildSummary(ich('Planned', '2026-10-21T14:20', 'sah'), at)).not.toContain('ICH reversal administration');
+    // The SAH encounter asks for the same reversal record, so the recorded administration time travels with its note
+    // (2026-12-27, note-01); only the status flag, which exists because IVT is against an ICH reversal, stays ICH-only.
+    const sah = buildSummary(ich('Planned', '2026-10-21T14:20', 'sah'), at);
+    expect(sah).toContain('ICH reversal administration: 2026-10-21 14:20');
+    expect(sah).not.toContain('reversal status is');
+    expect(sah).not.toContain('retained from an earlier');
   });
 });
 

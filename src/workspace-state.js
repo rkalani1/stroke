@@ -358,7 +358,7 @@ const timestampReview = value => timestampCandidates(value).length > 1 ? 'ambigu
 const recordedTime = (value, nowMs) => validTimestamp(value, nowMs) ? formatRecordedInstant(value, nowMs) : `${enteredTime(value, nowMs)} (${timestampReview(value)})`;
 function documentedDateTime(date, time, nowMs, recordedTimestamp) {
   if (!hasValue(date) && !hasValue(time)) return 'not documented';
-  if (!hasValue(date) || !hasValue(time)) return `${documented(date, '[date not documented]')} ${documented(time, '[time not documented]')} (incomplete date/time; correct before interpretation)`;
+  if (!hasValue(date) || !hasValue(time)) return documentedPartialDateTime(date, time);
   const local = `${date}T${time}`, timestamp = recordedTimestamp === undefined ? local : recordedTimestamp;
   // A UTC offset is added for a repeated local hour or a daylight-saving change before the note (formatRecordedInstant).
   const shown = timestamp ? formatRecordedInstant(timestamp, nowMs) || '' : '', offset = / \(UTC[^)]*\)$/.exec(shown)?.[0] || '';
@@ -367,11 +367,16 @@ function documentedDateTime(date, time, nowMs, recordedTimestamp) {
   const moved = timestamp !== local && validTimestamp(timestamp, nowMs) && !shown.startsWith(`${date} ${time}`) ? ` [recorded instant is ${shown} on this device; review]` : '';
   return `${date} ${time}${moved || `${instant}${validTimestamp(timestamp, nowMs) ? '' : ` (${timestampReview(timestamp)})`}`}`;
 }
-function documentedCtTime(value) {
-  if (!hasValue(value)) return 'not documented';
-  return /^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/.test(String(value))
-    ? `${value}; date not documented`
-    : `${value} (invalid time; correct before interpretation)`;
+// One rendering for a study or event time entered without its date (and for a date entered without its time), wherever
+// it appears: the entry, then the missing half named in prose, then one correction prompt. The head CT, the CTA, the
+// last known well and the symptom discovery now read alike — the identical omission was described two ways, and the
+// gentler wording sat on the head CT, the study behind door-to-CT, CT-to-IVT and the pre-IVT ordering check. A
+// bracketed "[date not documented]" also read as an unfilled template slot rather than as a statement.
+function documentedPartialDateTime(date, time) {
+  const dateText = documented(date, ''), timeText = documented(time, '');
+  // A lone entry that is not a clock time is named as malformed rather than as half-entered.
+  if (timeText && !/^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/.test(timeText)) return `${timeText} (invalid time; correct before interpretation)`;
+  return `${dateText || timeText}; ${dateText ? 'time' : 'date'} not documented (incomplete date/time; correct before interpretation)`;
 }
 // A plain decimal prints as entered (INR 1.0 keeps its written precision); any other accepted form
 // (1e3, +5, 0120) prints as the parsed number, so BP and measurements read alike.
@@ -403,6 +408,10 @@ export function documentedMeasurement(key, value, unit = '') {
   if (key === 'creatinine' && number > 20) return `${enteredNumber(raw, number)}${unit} [above 20 mg/dL; confirm the unit — if the laboratory reports µmol/L, divide by 88.4 and re-enter]`;
   return `${enteredNumber(raw, number)}${unit}`;
 }
+// One terminal-punctuation test for the whole note: entered text that already ends a sentence or a clause takes no
+// second separator from the template. Shared by `joined` and `clause` in the consultation block, by the attribution
+// line below, and by `end` in documentation-output.js, so no line reads "text;;", "text:;" or "text..".
+const TERMINAL_PUNCTUATION = /[.;:,!?]$|[\u2014/-]\s*$/;
 const unfilledPromptPattern = /:[ \t]*\[ \][ \t]*$/gm;
 // Inserted documentation prompts leave "Label: [ ]" blanks; an unfilled blank is never copied as documentation.
 export const unfilledPromptCount = state => ['discussionDetails', 'monitoring', 'handoff'].reduce((count, key) => count + (String(state.actions?.[key] || '').match(unfilledPromptPattern) || []).length, 0);
@@ -415,7 +424,7 @@ export function buildSummary(state, nowMs = Date.now()) {
   const administrationLine = state.actions?.administered && state.drug && validTimestamp(state.actions.administrationTime, nowMs);
   // The 24 h schedule belongs to the acute encounter; a follow-up note carries it only while checks are still due.
   const checksDue = administrationLine && (state.context === 'acute' || nowMs - administrationLine.getTime() <= 24 * 3600000);
-  return formatDocumentation(state, consultation, formatEncounterDetails(state, nowMs, { omit: administrationLine ? ['preIvtBP', 'preIvtBPTime'] : [] }), formatTimeline(state, nowMs), checksDue ? neurocheckScheduleLine(state.actions.administrationTime, nowMs) : '');
+  return formatDocumentation(state, consultation, formatEncounterDetails(state, nowMs, { omit: administrationLine ? ['preIvtBP', 'preIvtBPTime'] : [] }), formatTimeline(state, nowMs), checksDue ? neurocheckScheduleLine(state.actions.administrationTime, nowMs) : '', documentAttribution(state));
 }
 // The post-thrombolysis neuro-check schedule (q15 min for 2 h, q30 min for 6 h, hourly to 24 h) as clock times,
 // for the receiving team. Uses the recorded administration time; the schedule is not a monitoring order.
@@ -468,7 +477,7 @@ function buildConsultationSummary(state, nowMs = Date.now()) {
   // semicolon goes (an abbreviation such as "b.i.d." keeps its period), and "None" reads as a phrase.
   const abbreviation = /(?:^|[^\w.])(?:\w\.){2,}$/;
   const paragraph = state.consultationType === 'phone';
-  const clause = text => !paragraph || abbreviation.test(text) ? text : text.replace(/[\s.,;]+$/, '') || text;
+  const clause = text => !paragraph || abbreviation.test(text) ? text : text.replace(/[\s.,;:]+$/, '') || text;
   const symptoms = clause(documented(n.symptoms, '[symptoms not documented]')), history = clause(documented(n.pmh, '[PMH not documented]'));
   const pmh = paragraph && /^none( known)?$/i.test(history) ? `no ${/known/i.test(history) ? 'known ' : ''}past medical history` : history;
   const discovery = documentedDateTime(n.discoveryDate, n.discoveryTime, nowMs, encounterClockTimestamp(n, 'discovery'));
@@ -500,9 +509,11 @@ function buildConsultationSummary(state, nowMs = Date.now()) {
   else if (acuteIschemic) extraExam.push('Pre-mRS: not documented');
   if (['eye', 'verbal', 'motor'].some(key => hasValue(state.gcs[key]))) extraExam.push(gcsDocumentation(state.gcs));
   else if (state.context === 'acute' && n.diagnosisCategory === 'ich') extraExam.push('GCS: not documented');
-  // After entered text that ends a sentence, the template's own "; " drops its ";" (an abbreviation such as "b.i.d." keeps
-  // it); entered text itself is never rewritten.
-  const joined = (text, rest) => text + (/\.$/.test(text) && !abbreviation.test(text) ? rest.slice(1) : rest);
+  // After entered text that ends a sentence or a clause, the template's own "; " drops its ";" (an abbreviation such as
+  // "b.i.d." keeps it); entered text itself is never rewritten. A radiology impression closed with a semicolon, a line
+  // ending in a colon before a list, or a trailing comma, hyphen, em dash or slash ends the entry as a period does —
+  // the same terminal test as `clause` above and `end` in documentation-output.js, so no line reads "text;;" or "text:;".
+  const joined = (text, rest) => text + (TERMINAL_PUNCTUATION.test(text) && !abbreviation.test(text) ? rest.slice(1) : rest);
   const examLine = joined(`${examTextWithItems}${examDetails}`, `${disabling ? `; ${disabling}` : ''}${extraExam.length ? `; ${extraExam.join('; ')}` : ''}`);
   const aspects = acuteIschemic ? numericInput(state.aspects, { min: 0, max: 10, integer: true }) : null;
   const pcAspects = acuteIschemic ? numericInput(state.pcAspects, { min: 0, max: 10, integer: true }) : null;
@@ -517,7 +528,7 @@ function buildConsultationSummary(state, nowMs = Date.now()) {
   // at follow-up the recorded study may be the post-treatment scan, which belongs after the administration.
   const ctAfterIvt = state.context === 'acute' && administration && validTimestamp(encounterClockTimestamp(n, 'ct'), nowMs) > administration
     ? ' [head CT recorded after the IVT time; confirm the pre-IVT CT time]' : '';
-  const ctTimestamp = studyTime(hasValue(n.ctDate) ? documentedDateTime(n.ctDate, n.ctTime, nowMs, encounterClockTimestamp(n, 'ct')) : documentedCtTime(n.ctTime)) + studyOrder('ct') + ctAfterIvt;
+  const ctTimestamp = studyTime(documentedDateTime(n.ctDate, n.ctTime, nowMs, encounterClockTimestamp(n, 'ct'))) + studyOrder('ct') + ctAfterIvt;
   const ctaTimestamp = studyTime(documentedDateTime(n.ctaDate, n.ctaTime, nowMs, encounterClockTimestamp(n, 'cta'))) + studyOrder('cta');
   // Later in the course the hemorrhage may have resolved, so only the acute review can contradict the ICH diagnosis.
   const ctReviewIssue = state.context === 'acute' && n.diagnosisCategory === 'ich' && n.ctHemorrhageStatus === 'absent' ? ' [conflicts with the ICH diagnosis; reconcile]' : '';
@@ -734,6 +745,9 @@ function buildConsultationSummary(state, nowMs = Date.now()) {
     // it drives DOAC dose review and contrast decisions for the receiving team, and it is the entry whose unit caution
     // would otherwise reach no handoff at all.
     const labs = [labItem('Glucose', documentedMeasurement('glucose', n.glucose, ' mg/dL'), acute), labItem('Platelets', plateletText, acuteIschemic), labItem('INR', documentedMeasurement('inr', n.inr), inrRequired), labItem('aPTT', documentedMeasurement('ptt', n.ptt, ' s'), pttRequired), labItem('Cr', documentedMeasurement('creatinine', n.creatinine, ' mg/dL'), false)].filter(Boolean).join('; ');
+    const vitals = [bpValue ? `BP ${documentedBp(n.presentingBP, ' mmHg')}${bpAnnotation}` : acute ? 'BP not documented' : '',
+      labItem('HR', documentedMeasurement('heartRate', n.heartRate), false), labItem('SpO2', documentedMeasurement('spO2', n.spO2, '%'), false),
+      labItem('Temp', documentedMeasurement('temperature', n.temperature, '°F'), false)].filter(Boolean).join('; ');
     // The deficit to re-examine against is the first thing the receiving team needs, and this form may carry no NIHSS
     // items at all (ICH and SAH are scored by GCS) and no Assessment. The history travels beside the medications it
     // bears on, where one was entered: a comorbidity such as CKD changes contrast and dosing decisions.
@@ -741,7 +755,13 @@ function buildConsultationSummary(state, nowMs = Date.now()) {
     return ['Team handoff', `${demographics}${weight} · ${diagnosis}${state.context === 'follow-up' ? ' · follow-up' : ''}`,
       `Deficit: ${deficit}`, lkw, `NIHSS: ${examLine}`,
       `CT (${ctTimestamp}): ${ct}`, `CTA: ${cta}`, hasValue(perfusion) ? `CTP: ${perfusion}` : '',
-      bpValue ? `BP: ${documentedBp(n.presentingBP, ' mmHg')}${bpAnnotation}` : acute ? 'BP: not documented' : '',
+      // New atrial fibrillation on the monitor changes the receiving team's anticoagulation question; the structured
+      // "Atrial fibrillation documented" answer alone does not carry what the rhythm strip was read as.
+      hasValue(n.ekgResults) ? `Telemetry/EKG: ${String(n.ekgResults).trim()}` : '',
+      // Fever, tachycardia and desaturation are among the first things an oncoming team acts on, and this was the one
+      // format that carried none of them. The pressure keeps every cue the case bar flagged beside it, and a measured
+      // vital is no longer dropped because no pressure was entered.
+      vitals ? `Vitals: ${vitals}` : '',
       // The receiving team needs the coagulation values behind any reversal or IVT decision.
       labs ? `Labs: ${labs}` : '',
       pastHistory ? `PMH: ${pastHistory}` : '',
@@ -761,12 +781,17 @@ function buildConsultationSummary(state, nowMs = Date.now()) {
     const fact = (entries, text) => acute || entries.some(hasValue) ? ` ${text}.` : '';
     // One paragraph: a line break inside entered text becomes "; " unless the line already ends a clause
     // (a sentence period; an abbreviation such as "p.o." or "b.i.d." still gets the separator).
-    return `${demographics}${weight} with ${pmh} ${state.context === 'follow-up' ? 'seen in follow-up for' : 'who presents with'} ${symptoms}.${hasValue(n.chiefComplaint) ? ` Chief complaint: ${chiefComplaint}.` : ''}${fact([n.lkwUnknown || '', n.lkwDate, n.lkwTime, n.discoveryDate, n.discoveryTime], lkw)}${extraExam.length ? ` ${extraExam.join('. ')}.` : ''}${fact([exam.source === 'reported' ? state.reportedNihss : exam.count || '', n.nihssDetails], `NIHSS score: ${examTextWithItems}${examDetails}`)}${disabling ? ` ${disabling}.` : ''} Working diagnosis: ${diagnosis}.${fact([n.ctDate, n.ctTime, n.ctResults, n.ctHemorrhageStatus], `Head CT (${ctTimestamp}): ${ct}`)}${fact([n.ctaDate, n.ctaTime, n.ctaResults], `CTA Head/Neck (${ctaTimestamp}): ${cta}`)}${fact([perfusion], `CTP: ${documented(perfusion)}`)}${hasValue(n.ekgResults) ? ` Telemetry/EKG: ${String(n.ekgResults).trim()}.` : ''}${vitals ? ` ${vitals}.` : ''}${medications ? ` Medications: ${medications}.` : ''}${assessment ? ` Assessment: ${assessment}.` : ''} ${recommendations.join('. ')}.${hasValue(n.clinicianName) ? ` Clinician: ${String(n.clinicianName).trim()}.` : ''}`.replace(/(\.[a-z]\.|[^\s.;:!?,])[ \t]*\n\s*/gi, '$1; ').replace(/\s*\n\s*/g, ' ').replace(/([^.])\.\.(?=\s|$)/g, '$1.');
+    return `${demographics}${weight} with ${pmh} ${state.context === 'follow-up' ? 'seen in follow-up for' : 'who presents with'} ${symptoms}.${hasValue(n.chiefComplaint) ? ` Chief complaint: ${chiefComplaint}.` : ''}${fact([n.lkwUnknown || '', n.lkwDate, n.lkwTime, n.discoveryDate, n.discoveryTime], lkw)}${extraExam.length ? ` ${extraExam.join('. ')}.` : ''}${fact([exam.source === 'reported' ? state.reportedNihss : exam.count || '', n.nihssDetails], `NIHSS score: ${examTextWithItems}${examDetails}`)}${disabling ? ` ${disabling}.` : ''} Working diagnosis: ${diagnosis}.${fact([n.ctDate, n.ctTime, n.ctResults, n.ctHemorrhageStatus], `Head CT (${ctTimestamp}): ${ct}`)}${fact([n.ctaDate, n.ctaTime, n.ctaResults], `CTA Head/Neck (${ctaTimestamp}): ${cta}`)}${fact([perfusion], `CTP: ${documented(perfusion)}`)}${hasValue(n.ekgResults) ? ` Telemetry/EKG: ${String(n.ekgResults).trim()}.` : ''}${vitals ? ` ${vitals}.` : ''}${medications ? ` Medications: ${medications}.` : ''}${assessment ? ` Assessment: ${assessment}.` : ''} ${recommendations.join('. ')}.`.replace(/(\.[a-z]\.|[^\s.;:!?,])[ \t]*\n\s*/gi, '$1; ').replace(/\s*\n\s*/g, ' ').replace(/([^.])\.\.(?=\s|$)/g, '$1.')
+      // The template's own sentence period after entered text that already ends in a separator: "Assessment: plan;."
+      // and "Disposition: see neurology -." read as two endings, so the template's period gives way to the entry's.
+      .replace(/([;:,\u2014/-])[ \t]*\.(?=\s|$)/g, '$1');
   }
   // Optional measurements appear only when entered; core fields keep an explicit "not documented".
   const optional = (label, text, required = false) => hasValue(text) ? `, ${label} ${text}` : required ? `, ${label} not documented` : '';
   const visit = state.context === 'acute' ? 'Acute stroke evaluation' : 'Stroke follow-up';
-  return `Reason for Consultation: ${visit}${hasValue(n.chiefComplaint) && chiefComplaint.replace(/\.$/, '').toLowerCase() !== visit.toLowerCase() ? ` — ${chiefComplaint}` : ''}
+  // The header names the visit; the chief complaint has its own line directly below it. Appending it to the header too
+  // printed the same entry twice on adjacent lines of every Epic-format note.
+  return `Reason for Consultation: ${visit}
 
 Chief complaint: ${chiefComplaint}
 ${lkw}
@@ -790,7 +815,17 @@ Suspected Diagnosis: ${diagnosis}${assessment ? `
 ${assessment}` : ''}
 
 Recommendations:
-${recommendations.join('\n')}
-
-Clinician Name: ${documented(n.clinicianName)}`;
+${recommendations.join('\n')}`;
+}
+// The documenting clinician closes the document, after the detail groups, the timeline and the neuro-check schedule
+// (documentation-output.js formatDocumentation), so a reader who meets the attribution has reached the end of the note
+// rather than a signature followed by ten more sections. The Epic forms state it even when unentered, as they do for
+// every other core field; the one-line Pulsara summary and the Team handoff — the form handed to another team, which
+// carried no attribution at all — print it as a line of their own once a name is entered.
+function documentAttribution(state) {
+  const name = state.note?.clinicianName, entered = hasValue(name) ? String(name).trim() : '';
+  if (state.documentFormat === 'handoff') return entered ? `Documenting clinician: ${entered}` : '';
+  // The paragraph's own sentence period, unless the entered name already ends one.
+  if (state.consultationType === 'phone') return entered ? `Clinician: ${entered}${TERMINAL_PUNCTUATION.test(entered) ? '' : '.'}` : '';
+  return `Clinician Name: ${documented(name)}`;
 }

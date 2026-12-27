@@ -239,13 +239,13 @@ describe('a clinic note without acute gaps (08)', () => {
     ].join('\n'));
   });
   it.each([
-    [{ note: { lkwTime: '08:00' } }, 'Last known well (date/time): [date not documented] 08:00 (incomplete date/time; correct before interpretation).'],
+    [{ note: { lkwTime: '08:00' } }, 'Last known well (date/time): 08:00; date not documented (incomplete date/time; correct before interpretation).'],
     [{ note: { lkwUnknown: true } }, 'Last known well: UNKNOWN. Discovery: not documented; discovery does not establish onset.'],
     [{ note: { discoveryDate: '2026-12-04', discoveryTime: '07:00' } }, 'Last known well (date/time): not documented; symptom discovery: 2026-12-04 07:00.'],
     [{ nihss: { consciousness: 'Alert (0)' } }, 'NIHSS score: incomplete: 1/15 items; partial sum 0; no completed score.'],
     [{ nihssSource: 'reported', reportedNihss: '2' }, 'NIHSS score: 2/42 (reported total).'],
     [{ note: { nihssDetails: 'Mild pronator drift' } }, 'NIHSS score: incomplete: 0/15 items scored; no completed score — Mild pronator drift.'],
-    [{ note: { ctTime: '09:30' } }, 'Head CT (09:30; date not documented): not documented; CT hemorrhage review: not documented.'],
+    [{ note: { ctTime: '09:30' } }, 'Head CT (09:30; date not documented (incomplete date/time; correct before interpretation)): not documented; CT hemorrhage review: not documented.'],
     [{ note: { ctHemorrhageStatus: 'absent' } }, 'Head CT (time not documented): not documented; CT hemorrhage review: absent.'],
     [{ note: { ctaResults: 'No stenosis' } }, 'CTA Head/Neck (time not documented): No stenosis.'],
     [{ note: { ctaDate: '2026-12-04', ctaTime: '10:00' } }, 'CTA Head/Neck (2026-12-04 10:00): not documented.'],
