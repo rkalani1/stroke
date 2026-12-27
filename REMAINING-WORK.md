@@ -63,14 +63,17 @@ says "not enrolling locally".
 
 ## Engineering
 
-- **The scroll-restore test under a full parallel suite:** `tests/encounter-guidance-2026-12-25.test.jsx` ("a tap on the
-  open tab returns to the top") has failed intermittently with the page left at the top — once on a build runner at
-  7.20.0, and once here while the whole suite ran at vitest's own concurrency. It passes alone, and under 6 CPU hogs,
-  and at 20x CPU throttling. One mechanism was found and fixed in 7.22.0: the retry that carries the position to a
-  surface still growing ran only on animation frames, which a loaded or non-visible page can starve entirely; a timer
-  now runs beside them. Four of the five full-suite runs after that fix passed, the last three consecutively, so the
-  fix is an improvement but not proven to be the whole cause. The test now asserts that the tab actually opened before
-  it reads the position, which will say which half fails if it recurs.
+- **The scroll-restore test on build runners:** `tests/encounter-guidance-2026-12-25.test.jsx` ("a tap on the open tab
+  returns to the top") has failed on GitHub's runners four times today with the page left at the top, roughly one run
+  in three, and has never been reproduced here: 25 navigations under five CPU hogs, a 20x CPU throttle, a deliberate
+  twelve-second delay on every chunk, and six full suites at vitest's own concurrency all passed. Two real causes were
+  found by reading the code and fixed: the retry ran only on animation frames, which a loaded or hidden page can
+  starve (7.22.0), and it had a ten-second budget whenever nothing was being observed, which is the case while
+  Calculators comes back through Suspense (7.22.1). The test now waits for the route and for the surface before it
+  reads the position, and on failure reports the scroll height, the viewport, the hash and whether the surface is
+  there — so the next occurrence will say which of the two remaining possibilities it is: a restore that never ran, or
+  one that ran against a page with nothing to scroll. Until then the diagnosis rests on the code paths, not on a
+  reproduction, and the test is not disabled.
 
 - **Size budgets:** 7.20.0 raised the ceilings again (initial 148 to 152 KB gzip, all JavaScript 306 to 312 KB gzip and 996 to 1008 KB raw) for the thirteen fixes of the December 26 review; `scripts/check-asset-budget.mjs` records the reason. Before the next raise, two parts could load later, neither for free: the note builder (6.7 KB less at first load, 2 KB more offline, and Copy waits for a second file) and the Encounter worksheets (up to 6.8 KB, but the identifier check before Copy reads them).
 - **Latency limits (engineering-19):** the browser smoke test allows 40–46 s per run and 15–22 s per section; measured times are under 8 s and 4 s. Left loose on purpose: on December 26, 2026 a cold browser cache added twelve minutes to a build-runner job, and a tight limit would have turned that into a failed release rather than a slow one.

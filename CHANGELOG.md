@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## v7.22.1 — 2026-12-27 — The retry waits as long as the surface takes
+
+- **A restored scroll position no longer gives up early.** The retry that carries the position to a surface still
+  arriving had two budgets: thirty seconds while something was being observed, ten otherwise. Calculators unmounts
+  when it is left, so it comes back through Suspense, and while its fallback is on screen the element being observed
+  is not in the document — so the shorter budget applied exactly where the wait is longest. There is one budget now,
+  and the body is watched when the workspace is not there.
+- The test that reads the position now waits for the surface to exist first, since a page that has not been built
+  yet has no position to restore. It had been reading one that did not exist, which is what made it intermittent.
+
 ## v7.22.0 — 2026-12-27 — What the screen says, the note says
 
 Two sampling reviews had found 28 defects, so this round stopped sampling. Five mechanical sweeps enumerated whole

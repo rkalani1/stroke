@@ -474,7 +474,18 @@ describe('a tap on the open tab returns to the top (17)', { timeout: 60000 }, ()
     // Both taps have to have landed before the position means anything: a tap that misses leaves the page where it
     // was, which reads as a restore that never happened.
     await expect.poll(() => page.evaluate(() => location.hash), { timeout: 10000, interval: 50 }).toBe('#/tools');
-    await expect.poll(() => page.evaluate(() => scrollY), { timeout: 25000, interval: 50 }).toBe(left);
+    // Calculators unmounts when it is left, so coming back re-mounts it through Suspense. Until its own content is
+    // on the page there is nothing to scroll, and on a loaded machine the chunk can take seconds to arrive: wait for
+    // the surface, then for the position. Without this the assertion below reads a page that has not been built yet.
+    await page.locator('.calc-split, .calc-card').first().waitFor({ state: 'visible', timeout: 30000 });
+    // On the rare runner failure this has shown, say what the page looked like: the position alone cannot tell a
+    // restore that never ran from one that ran against a page with nothing to scroll.
+    const seen = async () => page.evaluate(() => ({ y: scrollY, page: document.documentElement.scrollHeight, view: innerHeight, hash: location.hash, surface: !!document.querySelector('.calc-split, .calc-card') }));
+    try {
+      await expect.poll(() => page.evaluate(() => scrollY), { timeout: 25000, interval: 50 }).toBe(left);
+    } catch (error) {
+      throw new Error(`restoring ${left} on ${width}x${height}: ${JSON.stringify(await seen())}`, { cause: error });
+    }
   });
   it('the brand and the case bar\'s diagnosis do the same, also from a tool link and with a field focused', async () => {
     // Safari does not focus a link that is clicked: the field scrolled away must not keep the focus there either.
