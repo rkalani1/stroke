@@ -79,6 +79,34 @@ describe('a failed lazy download keeps the encounter', { timeout: 30000 }, () =>
     await page.locator('#qr-sah').waitFor({ state: 'attached' }); // inside the closed quick reference since 7.8.1
     expect(await page.locator('[role="alert"]').count()).toBe(0);
   });
+  // The acute trial prompt is not inside a SurfaceBoundary of its own (one would
+  // take the whole Encounter down with it), so it reports its own failure in
+  // place. RULE: when the screener chunk cannot be downloaded the Trials row
+  // still appears and says the screen did not run. An absent row means "nothing
+  // matched", which is a claim the app has not earned when the screen never ran.
+  const acuteCase = async () => {
+    await page.fill('#input-age', '70');
+    await page.selectOption('#input-diagnosis', 'ischemic');
+  };
+  it('says so when the acute trial screen cannot be downloaded, instead of showing nothing', async () => {
+    await open('#/encounter', { failing: ['screener-eval'] });
+    await acuteCase();
+    const row = page.locator('[data-acute-trials]');
+    await expect.poll(() => row.count()).toBe(1);
+    const text = await row.innerText();
+    expect(text).toMatch(/Screen unavailable/);
+    expect(text).not.toMatch(/Not ruled out so far/);
+    await stillThere();
+  });
+  it('names the studies and claims no failure when the screener chunk loads', async () => {
+    await open('#/encounter');
+    await acuteCase();
+    const row = page.locator('[data-acute-trials]');
+    await expect.poll(() => row.count()).toBe(1);
+    const text = await row.innerText();
+    expect(text).toMatch(/Not ruled out so far/);
+    expect(text).not.toMatch(/unavailable/i);
+  });
 });
 
 describe('protocol tab for the working diagnosis', { timeout: 30000 }, () => {

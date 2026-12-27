@@ -21,23 +21,34 @@ export function acuteTrialMatches({ evaluateAll, createInitialScreenerState, scr
 export default function AcuteTrialPrompt({ state, now, compact }) {
   const relevant = state.context === 'acute' && ['ischemic', 'ich'].includes(state.note.diagnosisCategory);
   const [modules, setModules] = React.useState(null);
+  // A download that never arrives is reported, not swallowed. An absent row reads as
+  // "no study matched", which this component cannot claim when the screen never ran:
+  // a tab holding an older index.html than the deployed chunks, or an incomplete
+  // precache, 404s the screener modules. The notice stays inside the row rather than
+  // throwing to the Encounter's SurfaceBoundary, which would replace the whole
+  // Encounter over an adjunct screen.
+  const [loadFailed, setLoadFailed] = React.useState(false);
   React.useEffect(() => {
     if (!relevant || modules) return undefined;
     let live = true;
     Promise.all([import('../evidence/screener-eval.js'), import('../evidence/screener-prefill.js')])
       .then(([evaluation, prefill]) => { if (live) setModules({ ...evaluation, ...prefill }); })
-      .catch(() => {});
+      .catch(() => { if (live) setLoadFailed(true); });
     return () => { live = false; };
   }, [relevant, modules]);
   const minute = Math.floor(now / 60000);
-  const trials = React.useMemo(() => {
-    if (!relevant || !modules) return [];
-    try { return acuteTrialMatches(modules, state, now); } catch { return []; }
+  const screen = React.useMemo(() => {
+    if (!relevant || !modules) return { trials: [], threw: false };
+    try { return { trials: acuteTrialMatches(modules, state, now), threw: false }; } catch { return { trials: [], threw: true }; }
     // Re-run on any entry and once a minute (windows close with time), not on every clock tick.
   }, [relevant, modules, state, minute]); // eslint-disable-line react-hooks/exhaustive-deps
+  const trials = screen.trials;
+  // A failure recorded before a later retry succeeded is not reported.
+  const screenUnavailable = (loadFailed && !modules) || screen.threw;
   const icaLesion = state.note.diagnosisCategory === 'ischemic' && (state.note.vesselOcclusion || []).includes('ICA');
-  if (!relevant || (!trials.length && !icaLesion)) return null;
+  if (!relevant || (!trials.length && !icaLesion && !screenUnavailable)) return null;
   return <li data-tone="neutral" data-acute-trials><div role="status"><b>Trials</b><div>
+    {screenUnavailable && <p>Screen unavailable in this tab: no study was ruled in or out. <a href="#/trials/screener">Open the screener</a>, or reload when connected.</p>}
     {trials.length > 0 && <p>Not ruled out so far{compact ? '' : ' (enrollment window)'}: {trials.map(trial => compact ? trial.acronym : `${trial.acronym} (${trial.enrollmentWindowText})`).join(compact ? ', ' : '; ')}. First-pass registry screen, not eligibility; call the study team early.{compact && <> <a href="#/trials/screener">Open the screener</a></>}</p>}
     {icaLesion && <p>ICA occlusion recorded: PICASSO (tandem or proximal ICA lesions during EVT) is a criteria reference, not screened. See <a href="#/trials/tables">Trials tables</a>.</p>}
   </div></div></li>;
