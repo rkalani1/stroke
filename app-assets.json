@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "appVersion": "7.24.0",
+  "appVersion": "7.24.1",
   "buildTarget": "public",
   "entry": "app.js",
   "initial": [
@@ -24,7 +24,7 @@
       "path": "app.js",
       "bytes": 121618,
       "gzipBytes": 38505,
-      "sha256": "1a2d71fa9283a46b592257588b9397d1d12402cb407dc7aea0419e8375362c0a"
+      "sha256": "0d327cbed4d4be3675871684144c1284674fc9f8d469717d567b8a59433d3263"
     },
     {
       "path": "chunks/chunk-7U5L6FQY.js",
@@ -141,10 +141,10 @@
       "sha256": "83acf61badc026b2197d5069c98e3a03cb3f053ec4fd91d550865830d0263567"
     },
     {
-      "path": "chunks/InstallAppButton-4ENA5QSI.js",
-      "bytes": 5422,
-      "gzipBytes": 1860,
-      "sha256": "45d802c94f997e5f4f05ccde3861a80a7f9c8c739fbf0a36f75cd6c89a68e70c"
+      "path": "chunks/InstallAppButton-TY2GNAJC.js",
+      "bytes": 5442,
+      "gzipBytes": 1871,
+      "sha256": "f5108fee7241e909ac4e57bff69013233b5af350e15dc928e9b0730c691fa493"
     },
     {
       "path": "chunks/ProtectedProtocols-EMGNAY6K.js",
@@ -189,10 +189,10 @@
       "sha256": "0e6d9f4d32f7e86dc010b9294f9f85414fac8f42bd89a99d6dc0ab884ca6f7a1"
     },
     {
-      "path": "chunks/Trials-XGAV6LNS.js",
-      "bytes": 54687,
-      "gzipBytes": 16301,
-      "sha256": "548c2936415c57e4f5d4af791006a97ec1f8adc8374f4cf4dc4595589c8539b3"
+      "path": "chunks/Trials-DRHSD5ZG.js",
+      "bytes": 54705,
+      "gzipBytes": 16306,
+      "sha256": "055ba163bbef30db4951c12ec6b9f40db39f165fea5895e68bfbf2f6c69c92aa"
     }
   ]
 }
