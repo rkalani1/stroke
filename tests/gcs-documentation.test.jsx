@@ -11,7 +11,7 @@ const render = state => renderToStaticMarkup(<Encounter state={state} update={()
 describe('GCS assessment and documentation', () => {
   it('presents response descriptions with no default score', () => {
     const html = render(newEncounter());
-    for (const label of ['4 — Spontaneous', '3 — To sound', '2 — To pressure', '5 — Oriented', '4 — Confused', '6 — Obeys commands', '5 — Localising', '4 — Normal flexion', '3 — Abnormal flexion', '2 — Extension']) expect(html).toContain(label);
+    for (const label of ['4 — Spontaneous', '3 — To sound', '2 — To pressure', '5 — Oriented', '4 — Confused', '6 — Obeys commands', '5 — Localizing', '4 — Normal flexion', '3 — Abnormal flexion', '2 — Extension']) expect(html).toContain(label);
     expect(html).toContain('No total: incomplete / not testable');
     expect(html).not.toContain('GCS assessment limitation (optional)');
   });

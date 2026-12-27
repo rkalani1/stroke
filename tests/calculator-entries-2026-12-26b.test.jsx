@@ -124,10 +124,10 @@ describe('a worksheet count the engine reads as a whole number says so', () => {
     expect(flagged(calculatorEntryIssue(field, FRACTION[key])), `${key} ${FRACTION[key]}`).toBe(scored === null);
   });
   it('names the whole-number rule and the range in one message', () => {
-    expect(calculatorEntryIssue(definition('boston-v2').fields.find(field => field.key === 'lobarLesions'), '1.5')).toBe('Out of range: enter a whole number from 0 to 999.');
+    expect(calculatorEntryIssue(definition('boston-v2').fields.find(field => field.key === 'lobarLesions'), '1.5')).toBe('Out of range: enter a whole number 0–999.');
     const evt = definition('evt-2026').fields;
-    expect(calculatorEntryIssue(evt.find(field => field.key === 'evtNihss'), '10.5')).toBe('Out of range: enter a whole number from 0 to 42.');
-    expect(calculatorEntryIssue(evt.find(field => field.key === 'evtAspects'), '8.5')).toBe('Out of range: enter a whole number from 0 to 10.');
+    expect(calculatorEntryIssue(evt.find(field => field.key === 'evtNihss'), '10.5')).toBe('Out of range: enter a whole number 0–42.');
+    expect(calculatorEntryIssue(evt.find(field => field.key === 'evtAspects'), '8.5')).toBe('Out of range: enter a whole number 0–10.');
     // A whole entry inside the range is still used, and nothing entered is still nothing entered.
     for (const value of ['0', '10', '42']) expect(calculatorEntryIssue(evt.find(field => field.key === 'evtNihss'), value)).toBe(false);
     expect(calculatorEntryIssue(evt.find(field => field.key === 'evtNihss'), '')).toBeUndefined();
@@ -142,9 +142,9 @@ describe('a worksheet count the engine reads as a whole number says so', () => {
     const value = { ...state(), note: { ...state().note, diagnosisCategory: 'ich', age: '72' } };
     const html = renderToStaticMarkup(<SupplementaryCalculators state={fill(value, 'boston-v2', { ...complete['boston-v2'], lobarLesions: '1.5' })} update={() => {}} tool="boston-v2" definitions={calculatorDefinitions} />);
     const label = 'Strictly lobar hemorrhagic lesions on T2* (ICH + microbleeds + cSS/cSAH foci)';
-    expect(hintFor(html, label)).toBe('Out of range: enter a whole number from 0 to 999.');
+    expect(hintFor(html, label)).toBe('Out of range: enter a whole number 0–999.');
     expect(attr(inputTag(html, label), 'aria-invalid')).toBe('true');
-    const message = html.match(/<small id="[^"]+" class="field-error">Out of range: enter a whole number from 0 to 999\.<\/small>/)?.[0];
+    const message = html.match(/<small id="[^"]+" class="field-error">Out of range: enter a whole number 0–999\.<\/small>/)?.[0];
     expect(attr(inputTag(html, label), 'aria-describedby')).toBe(attr(message || '', 'id'));
   });
 });
@@ -243,7 +243,7 @@ describe('a worksheet number the control could not read names itself', { timeout
     await page.keyboard.type('5');
     await page.keyboard.press('Tab');
     const error = page.locator('#calc-stop-bang .field-error');
-    expect(await error.textContent()).toBe('Out of range: enter 10 to 100.');
+    expect(await error.textContent()).toBe('Out of range: enter 10–100.');
     expect(await error.getAttribute('role')).toBeNull();
   });
 });
