@@ -383,7 +383,13 @@ describe('keeping the Encounter (06, 07)', { timeout: 60000 }, () => {
     expect((await saved()).savedAt).toBe(at);
     // 2026-12-27 (sweep-02): the banner names the date as well as the time, so a copy kept overnight cannot be
     // read as this morning's.
-    const clock = await page.evaluate(at => new Date(at).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }), at);
+    // The banner reads the same clock the case bar does: the date only when the save is not today, so the
+    // expectation follows that rule rather than always asking for a date (which held only before midnight).
+    const clock = await page.evaluate(at => {
+      const saved = new Date(at), today = saved.toDateString() === new Date().toDateString();
+      const time = saved.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      return today ? time : `${saved.toLocaleDateString([], { month: 'short', day: 'numeric' })}, ${time}`;
+    }, at);
     expect(await restored()).toContain(`as of ${clock}.`);
     await page.locator('.case-bar__copy').click(); await poll(() => page.locator('.case-bar__copy').innerText()).toBe('Copied ✓');
     expect((await saved()).savedAt).toBe(at);

@@ -1,5 +1,6 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import { activeNote, encounterTiming, encounterNihss, encounterVolume, validTimestamp } from '../workspace-state.js';
+import { timestampCandidates } from '../clinical/timestamp.js';
 import { numericInput, reviewedGcs, evaluateWakeUpScreen, wakeUpPopulationGap, wakeUpPremorbidGap, sleepMidpointIssue, ACE_INHIBITOR } from '../encounter-clinical-review.js';
 import { ivtHold } from '../ivt-hold.js';
 import { encounterHoldCue } from '../encounter-overview.js';
@@ -18,7 +19,18 @@ const pad = value => String(value).padStart(2, '0');
 const clockTime = at => new Date(at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 // A time on another day carries its date: "Dec 25, 5:00 AM". The one convention for a recorded instant shown as a clock
 // time anywhere in the shell (src/app.jsx uses it for the restored-encounter banner, whose 12 h window spans midnight).
-export const dayClock = (at, nowMs) => `${new Date(at).toDateString() === new Date(nowMs).toDateString() ? '' : `${new Date(at).toLocaleDateString([], { month: 'short', day: 'numeric' })}, `}${clockTime(at)}`;
+// The offset travels with a clock face the way the note's own printed times carry it (formatRecordedInstant): in the
+// hour a clock repeats, two instants an hour apart read identically without it, and the faces beside them then imply
+// an elapsed time an hour shorter than the truth. Only where it is needed, so an ordinary day reads as a bare time.
+const pad2 = value => String(value).padStart(2, '0');
+const offsetSuffix = (at, nowMs) => {
+  const date = new Date(at), local = `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}T${pad2(date.getHours())}:${pad2(date.getMinutes())}`;
+  const shifted = Number.isFinite(nowMs) && new Date(nowMs).getTimezoneOffset() !== date.getTimezoneOffset();
+  if (!shifted && timestampCandidates(local).length < 2) return '';
+  const offset = -date.getTimezoneOffset(), absolute = Math.abs(offset);
+  return ` (UTC${offset < 0 ? '\u2212' : '+'}${pad2(Math.floor(absolute / 60))}:${pad2(absolute % 60)})`;
+};
+export const dayClock = (at, nowMs) => `${new Date(at).toDateString() === new Date(nowMs).toDateString() ? '' : `${new Date(at).toLocaleDateString([], { month: 'short', day: 'numeric' })}, `}${clockTime(at)}${offsetSuffix(at, nowMs)}`;
 // Phone pill: checks are at most an hour apart, so h:mm without AM/PM is unambiguous there.
 const shortClock = at => { const d = new Date(at); return `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}`; };
 export const hoursMinutes = ms => { const minutes = Math.max(0, Math.floor(ms / 60000)); return `${Math.floor(minutes / 60)}:${pad(minutes % 60)}`; };

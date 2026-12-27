@@ -24,6 +24,14 @@ Kept here so a later pass does not reopen them.
 
 ## Verified by enumeration
 
+- **Every clock, across zones and daylight-saving transitions (2026-12-27):** every clock surface the app computes,
+  driven across a dozen zones including half-hour and 45-minute offsets, both hemispheres' transitions, the hour that
+  repeats and the hour that does not exist, midnight, month and year ends and a leap day. Two defects, both fixed in
+  7.24.0; every other elapsed time, window verdict and printed timestamp was right.
+- **Every shape a saved encounter can take (2026-12-27):** every top-level and note key missing in turn and holding
+  the wrong kind of value, malformed nested structures, a future and a boundary saved time, unparseable JSON. Eight
+  defects, all fixed in 7.24.0.
+
 - **Every scoring function (2026-12-27):** 53 of them, each compared with an implementation written from its published
   definition alone, over 6,076,300 inputs — the whole space where it is finite, a dense grid where it is not. One
   disagreement was reported (modified Fisher for no visible subarachnoid blood with IVH) and refuted against Frontera

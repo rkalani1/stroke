@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## v7.24.0 — 2026-12-27 — A kept encounter, and two clocks
+
+A fifth round enumerated every shape a saved encounter can take and every clock the app computes across time zones
+and daylight-saving transitions. Ten defects, each reproduced by a verifier.
+
+- **A kept encounter is restored only when its shape is one this version writes.** Any stored copy whose note was
+  merely truthy was adopted, so a copy written by an older version, truncated or hand-edited could put values the
+  app cannot stand behind in front of a clinician — and a copy with no edit count had its saved time re-stamped on
+  every restore, so the twelve-hour limit never arrived. A copy that fails the check is cleared and the person is
+  told which reason applies, including the one that had no notice at all.
+- **A free-text field holding a structure can no longer print as "[object Object]"** in a note.
+- **The interval the reversal card reads uses the same validation every other surface uses.** A last-dose time in
+  an hour the clock repeats or skips was resolved silently by a raw parse, and could be an hour out.
+- **A clock face carries its offset where the wall time repeats**, so two instants an hour apart no longer read
+  identically on the case bar.
+
 ## v7.23.0 — 2026-12-27 — One name, one unit, one form
 
 A fourth round enumerated four more classes: every scoring function against an implementation written from its
