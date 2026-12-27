@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { evaluateWakeUpScreen, evaluateVideoTreatment, assessAnticoagulantExposure, documentedIvtContext, numericInput, documentedExamScore, buildEvtConsentText, calculatorField, reviewedGcs, gcsDocumentation, reviewedPhq2, reviewedStopBang, reviewedTiaDisposition } from '../src/encounter-clinical-review.js';
+import { evaluateWakeUpScreen, evaluateVideoTreatment, assessAnticoagulantExposure, documentedIvtContext, numericInput, documentedExamScore, calculatorField, reviewedGcs, gcsDocumentation, reviewedPhq2, reviewedStopBang, reviewedTiaDisposition } from '../src/encounter-clinical-review.js';
 
 describe('reviewed Encounter decision boundaries', () => {
   const note = { diagnosisCategory: 'ischemic', presentingBP: '140/80', glucose: '100', age: '60', nihss: '10', disablingDeficit: true, premorbidMRS: '0', lastDOACType: 'none', ctHemorrhageStatus: 'absent', ivtContraindicationsReviewed: true };
@@ -66,12 +66,9 @@ describe('reviewed Encounter decision boundaries', () => {
     for (const x of ['', null, undefined, 'Infinity', Infinity, NaN, '-1', '12abc']) expect(numericInput(x, { min: 0 })).toBe(null);
     expect(numericInput('0', { min: 0 })).toBe(0);
   });
-  it('copies only attested consent discussion', () => {
-    const text = buildEvtConsentText({ evtRecommended: true, consentKit: {} });
-    expect(text).not.toMatch(/Risks discussed|Benefits discussed|Alternatives discussed|consent obtained/i);
-    expect(text).toContain('not documented');
-    expect(buildEvtConsentText({ consentKit: { evtConsentDiscussed: true } })).toContain('Risks, benefits and alternatives discussed');
-  });
+  // The EVT consent record this used to cover (buildEvtConsentText, removed 2026-12-26) was never reachable from any
+  // surface. Its live replacement - the "EVT discussion" and "EVT consent status" note entries, including the presumed-
+  // basis qualifier it alone used to hold - is covered in tests/note-cautions-2026-12-26d.test.js.
   it('respects explicit blank calculator values and disabled synchronization', () => {
     expect(calculatorField({ age: '' }, 'age', '60', true)).toBe('');
     expect(calculatorField({}, 'age', '60', false)).toBe('');

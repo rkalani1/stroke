@@ -361,16 +361,12 @@ export function evaluateVideoTreatment({ note = {}, clock, aspects, pcAspects, m
   return { tnk, evt };
 }
 
-export function buildEvtConsentText(note = {}) {
-  const kit = note.consentKit || {};
-  const lines = ['EVT COMMUNICATION RECORD'];
-  if (kit.evtConsentDiscussed === true) {
-    lines.push('Risks, benefits and alternatives discussed' + (kit.evtConsentWith ? ` with ${kit.evtConsentWith}` : '') + (kit.evtConsentTime ? ` at ${kit.evtConsentTime}` : '') + '.');
-  } else lines.push('Risk, benefit and alternative discussion not documented.');
-  const labels = { 'informed-consent': 'Informed consent obtained (explicitly recorded)', surrogate: 'Surrogate consent obtained (explicitly recorded)', presumed: 'Presumed consent basis recorded; verify circumstances', declined: 'EVT declined (explicitly recorded)' };
-  lines.push('Consent status: ' + (kit.evtConsentDiscussed === true && labels[kit.evtConsentType] ? labels[kit.evtConsentType] : 'not documented'));
-  return lines.join('\n');
-}
+// buildEvtConsentText (an "EVT COMMUNICATION RECORD" built from a note.consentKit) was removed on 2026-12-26: no
+// surface ever called it and nothing in the app ever wrote consentKit, so its qualifiers reached neither the screen nor
+// any note. The live EVT consent record is state.actions.evtDiscussion / evtConsent / evtConsentTime, printed by
+// workspace-state.js as "EVT discussion" and "EVT consent status". Wiring the builder up would have meant adding a
+// second place to document the same consent, which in a clinical record is worse than having none; its one unique
+// clinical qualifier — verify the circumstances behind a presumed consent basis — now lives on that live entry instead.
 
 // GCS owner structured assessment aid, checked 2026-10-01:
 // https://www.glasgowcomascale.org/download-aid/

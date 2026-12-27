@@ -134,7 +134,10 @@ describe('impossible ordering is flagged, never repaired', () => {
     const text = buildSummary({ ...state, consultationType: 'video' }, now);
     expect(line(text, 'IVT administration')).toBe('IVT administration: not documented as given (entered time 2026-10-21 13:30 is invalid or future; correct before interpretation)');
     expect(text).not.toContain('TNK at');
-    expect(line(text, 'EVT puncture')).toBe('EVT puncture: 2026-02-30 11:00 (invalid or future; correct before interpretation)');
+    // The time is named as unusable and is never read as a performed procedure, but the reconciliation flag the entry
+    // itself triggers stays (2026-12-26d, SWEEP-05): correcting a timestamp is not what makes a
+    // procedure-versus-decision contradiction appear.
+    expect(line(text, 'EVT puncture')).toBe("EVT puncture: 2026-02-30 11:00 (invalid or future; correct before interpretation) [EVT clinician decision is 'not documented'; reconcile]");
     expect(line(text, 'EVT reperfusion')).toBe('EVT reperfusion: 2026-11-01 01:30 (ambiguous local time; choose the recorded clock occurrence before interpretation)');
     // A consent time without a status is kept and named as incomplete, never dropped.
     expect(line(text, 'IVT consent time')).toBe('IVT consent time: 2026-10-21 12:30 (invalid or future; correct before interpretation) [consent status not documented]');
