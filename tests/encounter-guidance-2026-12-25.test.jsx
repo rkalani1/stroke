@@ -489,6 +489,26 @@ describe('a tap on the open tab returns to the top (17)', { timeout: 60000 }, ()
       throw new Error(`restoring ${left} on ${width}x${height}: ${JSON.stringify(await seen())}`, { cause: error });
     }
   });
+  it('two taps in one task open the second tab and keep its place, rather than reading as a tap on the open one', async () => {
+    await open('#/encounter', { viewport: { width: 1280, height: 800 } });
+    await press(tab('tools'));
+    // Calculators arrives through Suspense, so wait for it before measuring: a page that is not there yet cannot
+    // be scrolled, and this setup is not what the test is about.
+    await page.locator('.calc-split, .calc-card').first().waitFor({ state: 'visible', timeout: 30000 });
+    const left = await down();
+    expect(left).toBeGreaterThan(300);
+    // Both taps in a single task, so no render happens between them: this is what a loaded machine produces, and
+    // what made the second tap scroll to the top of a surface it was opening (the rendered route still held the
+    // surface the first tap left). The page is answered from the address bar now, so the second tap is a move.
+    await page.evaluate(() => {
+      document.querySelector('.workspace-secondary a[href^="#/encounter"]').click();
+      document.querySelector('.workspace-secondary a[href^="#/tools"]').click();
+    });
+    await expect.poll(() => page.evaluate(() => location.hash), { timeout: 10000, interval: 50 }).toBe('#/tools');
+    await page.locator('.calc-split, .calc-card').first().waitFor({ state: 'visible', timeout: 30000 });
+    await expect.poll(() => page.evaluate(() => scrollY), { timeout: 25000, interval: 50 }).toBe(left);
+  });
+
   it('the brand and the case bar\'s diagnosis do the same, also from a tool link and with a field focused', async () => {
     // Safari does not focus a link that is clicked: the field scrolled away must not keep the focus there either.
     await open('#/encounter/gcs', { init: `addEventListener('mousedown', event => event.preventDefault())` });

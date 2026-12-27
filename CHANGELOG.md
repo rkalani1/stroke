@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## v7.22.2 — 2026-12-27 — A second tap opens the tab, it does not scroll to the top
+
+- **Two taps in quick succession no longer throw away where you were.** Tapping the tab you are already on returns
+  to the top of that surface; the check for "already on" read the rendered route, which lags the address bar,
+  because a tap is answered before the next render. So the second of two quick taps — Encounter, then Calculators —
+  could be read as a tap on the tab already open, scrolling to the top of a surface it was in fact opening, over
+  the position being restored. The check now reads the address bar, which is where the browser already is.
+- This is the cause of the scroll-restore test that had failed on build runners about one run in three since
+  yesterday. It reproduced on the second attempt once the suite was pinned to two cores, as those runners have, and
+  the recorded scrolls ended in a scroll to the top that nothing in the restore had asked for. Two earlier fixes
+  (7.22.0, 7.22.1) addressed real weaknesses in the retry but not this.
+
 ## v7.22.1 — 2026-12-27 — The retry waits as long as the surface takes
 
 - **A restored scroll position no longer gives up early.** The retry that carries the position to a surface still
