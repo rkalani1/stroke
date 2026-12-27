@@ -21,6 +21,11 @@ findings, 22 confirmed by a verifier, all 22 fixed here.
   longer vanishes from the note, and an invalid or future puncture or reperfusion time is flagged rather than printed.
 - **The safety-checklist aneurysm rows** no longer partition unruptured intracranial aneurysms in a way that left a
   size band belonging to neither row.
+- **A restored scroll position no longer depends on animation frames.** A loaded machine, or a page the browser does
+  not consider visible, can starve `requestAnimationFrame` entirely, and the retry that carries the position to a
+  surface still growing was driven by nothing else — so the page stayed at the top with the saved offset never
+  applied. A timer now runs beside the frames. This was visible as an intermittent failure on a build runner,
+  reproduced here under a full parallel suite, and had been mistaken for flakiness.
 - **Four accessibility fixes.** The docked navigation sits in the focus order where it sits on screen. Seventeen
   disclosure controls that shared a name are distinguishable. The search dialog has one cursor, not two. The case
   bar's short wording is part of the accessible name.

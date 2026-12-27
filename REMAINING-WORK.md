@@ -63,6 +63,15 @@ says "not enrolling locally".
 
 ## Engineering
 
+- **The scroll-restore test under a full parallel suite:** `tests/encounter-guidance-2026-12-25.test.jsx` ("a tap on the
+  open tab returns to the top") has failed intermittently with the page left at the top — once on a build runner at
+  7.20.0, and once here while the whole suite ran at vitest's own concurrency. It passes alone, and under 6 CPU hogs,
+  and at 20x CPU throttling. One mechanism was found and fixed in 7.22.0: the retry that carries the position to a
+  surface still growing ran only on animation frames, which a loaded or non-visible page can starve entirely; a timer
+  now runs beside them. Four of the five full-suite runs after that fix passed, the last three consecutively, so the
+  fix is an improvement but not proven to be the whole cause. The test now asserts that the tab actually opened before
+  it reads the position, which will say which half fails if it recurs.
+
 - **Size budgets:** 7.20.0 raised the ceilings again (initial 148 to 152 KB gzip, all JavaScript 306 to 312 KB gzip and 996 to 1008 KB raw) for the thirteen fixes of the December 26 review; `scripts/check-asset-budget.mjs` records the reason. Before the next raise, two parts could load later, neither for free: the note builder (6.7 KB less at first load, 2 KB more offline, and Copy waits for a second file) and the Encounter worksheets (up to 6.8 KB, but the identifier check before Copy reads them).
 - **Latency limits (engineering-19):** the browser smoke test allows 40–46 s per run and 15–22 s per section; measured times are under 8 s and 4 s. Left loose on purpose: on December 26, 2026 a cold browser cache added twelve minutes to a build-runner job, and a tight limit would have turned that into a failed release rather than a slow one.
 - **Real devices:** the recorded checks of install, launch and offline use ran in headless Chromium, not on a phone.

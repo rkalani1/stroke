@@ -289,6 +289,10 @@ describe('documentation fuzz (fixed seed)', () => {
   const balanced = text => text.split('\n').every(entry => (entry.match(/\(/g) || []).length === (entry.match(/\)/g) || []).length && (entry.match(/\[/g) || []).length === (entry.match(/\]/g) || []).length);
   const now = Date.parse('2026-10-21T10:00:00-07:00');
 
+  // 5,600 notes (400 encounters x 7 formats x 2 consultation types). Each takes about a quarter of a millisecond,
+  // and 7.22.0's cautions added 17% to that, which put the run past vitest's 5 s default on a shared runner.
+  // The budget below is for the volume this fuzz does, not a latency limit: the per-note cost is checked by
+  // the size and latency budgets, not here.
   it('generates clean, explicit text for 400 random encounters in every format and both consultation types', () => {
     const problems = [];
     let notes = 0;
@@ -319,5 +323,5 @@ describe('documentation fuzz (fixed seed)', () => {
     }
     expect(notes).toBe(400 * 2 * DOCUMENT_FORMATS.length);
     expect(problems.slice(0, 10)).toEqual([]);
-  });
+  }, 30000);
 });

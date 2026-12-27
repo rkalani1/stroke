@@ -246,14 +246,20 @@ function App() {
     // leaves the page at the top. Reaching the offset, the user scrolling or typing, and the route changing all
     // end it, so nothing pulls a settled page away.
     const started = performance.now();
-    let frame = 0, observer = null;
-    const stop = () => { cancelAnimationFrame(frame); observer?.disconnect(); observer = null; };
+    let frame = 0, timer = 0, observer = null;
+    const stop = () => { cancelAnimationFrame(frame); clearInterval(timer); observer?.disconnect(); observer = null; };
     const attempt = () => {
       const page = document.documentElement.scrollHeight;
       window.scrollTo(0, Math.min(y, Math.max(0, page - window.innerHeight)));
       if (Math.abs(window.scrollY - y) <= 2) stop();
     };
-    const tick = () => { attempt(); if (observer !== null || performance.now() - started < 10000) frame = requestAnimationFrame(tick); };
+    const running = () => observer !== null || performance.now() - started < 10000;
+    const tick = () => { attempt(); if (running()) frame = requestAnimationFrame(tick); };
+    // A timer as well as frames: a loaded machine, or a page the browser does not consider visible, can starve
+    // requestAnimationFrame entirely, and the retry above is the only thing that carries the position to a surface
+    // that is still growing. Seen on a build runner under a full parallel suite, where the page stayed at the top
+    // with the saved offset never applied. The timer costs one call every 120 ms for as long as the retry lasts.
+    const beat = () => { if (!running()) { stop(); return; } attempt(); };
     const events = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
     events.forEach(type => window.addEventListener(type, stop, { passive: true }));
     const workspace = document.getElementById('workspace-main');
@@ -262,7 +268,7 @@ function App() {
       observer.observe(workspace);
     }
     attempt();
-    if (Math.abs(window.scrollY - y) > 2) frame = requestAnimationFrame(tick);
+    if (Math.abs(window.scrollY - y) > 2) { frame = requestAnimationFrame(tick); timer = setInterval(beat, 120); }
     return () => { stop(); events.forEach(type => window.removeEventListener(type, stop)); };
   }, [route]);
   useEffect(() => {
