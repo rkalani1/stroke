@@ -1054,7 +1054,9 @@ html[data-theme="dark"] .workspace-inline-links > button { color: rgb(var(--link
   html:not([data-surface="protocols"]) { print-color-adjust: exact; background: none; }
   /* The list beside the open topic or worksheet is not printed, so its column goes too. */
   html:not([data-surface="protocols"]) :is(.reading-split, .calc-split) { display: block; }
-  html:not([data-surface="protocols"]) :is(.workspace-skip, .workspace-header, .workspace-external, .workspace-offline, .case-bar, .workspace-update, .encounter-section-nav, .reference-index, .reading-index, .calc-index) { display: none; }
+  /* .workspace-secondary is named in its own right: docked below the content (768 px and below) the nav is rendered
+     after <main>, not inside the header, so hiding the header no longer takes it off the paper with it. */
+  html:not([data-surface="protocols"]) :is(.workspace-skip, .workspace-header, .workspace-secondary, .workspace-external, .workspace-offline, .case-bar, .workspace-update, .encounter-section-nav, .reference-index, .reading-index, .calc-index) { display: none; }
   html:not([data-surface="protocols"]) :is(body, .workspace-shell) { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
   html:not([data-surface="protocols"]) textarea { height: auto !important; max-height: none !important; field-sizing: content; }
   html:not([data-surface="protocols"]) :is(tr, li, .workspace-result) { break-inside: avoid; }
