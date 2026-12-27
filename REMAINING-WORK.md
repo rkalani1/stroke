@@ -59,6 +59,8 @@ says "not enrolling locally".
 
 - **A second independent review of 7.20.0** (five reviewers, fresh angles: the written note, state and routing, cross-surface agreement, assistive-technology semantics, the offline and update path) found 15 defects, every one reproduced by a verifier and fixed in 7.21.0. The offline and update dimension returned none. Three were safety: cautions the screen showed that no note carried, and a frozen door clock. Closed with 20 new tests.
 
+- **Five exhaustive sweeps of 7.21.0** replaced sampling with enumeration: every caution-shaped message against every note variant (134 enumerated, 129 triggered), 21,811 generated encounters against cross-surface invariants, every interactive control's semantics, 4,232 quantity statements, and every clipboard and URL path. 29 findings, 22 confirmed, all fixed in 7.22.0 with 60 new tests. The three blood-pressure cue families now live in one module both surfaces read, which closes the shape the sweeps kept finding rather than its instances.
+
 ## Engineering
 
 - **Size budgets:** 7.20.0 raised the ceilings again (initial 148 to 152 KB gzip, all JavaScript 306 to 312 KB gzip and 996 to 1008 KB raw) for the thirteen fixes of the December 26 review; `scripts/check-asset-budget.mjs` records the reason. Before the next raise, two parts could load later, neither for free: the note builder (6.7 KB less at first load, 2 KB more offline, and Copy waits for a second file) and the Encounter worksheets (up to 6.8 KB, but the identifier check before Copy reads them).

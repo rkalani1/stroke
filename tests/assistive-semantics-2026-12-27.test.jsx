@@ -272,3 +272,15 @@ describe('the search results keep one cursor (a11y-quick-search-two-cursors)', {
     await expect.poll(() => page.evaluate(() => document.querySelector('.quick-search')?.open === true)).toBe(false);
   });
 });
+
+// F2: the case bar shows a short wording at narrow and middle widths while the accessible name carried only the
+// long one, so the visible label was absent from the name (WCAG 2.5.3).
+describe('the case bar names what it shows (F2)', () => {
+  it('keeps both wordings in the accessible name', () => {
+    const source = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '../src/components/CaseBar.jsx'), 'utf8');
+    const wording = source.slice(source.indexOf('const Wording ='), source.indexOf('const Wording =') + 400);
+    expect(wording).toContain('case-bar__short');
+    // A short form the long one already contains stays hidden; one it does not ("Wt", "Glu") is exposed.
+    expect(wording).toContain("aria-hidden={String(long).includes(short) || undefined}");
+  });
+});

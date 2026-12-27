@@ -1,5 +1,30 @@
 # CHANGELOG
 
+## v7.22.0 — 2026-12-27 — What the screen says, the note says
+
+Two sampling reviews had found 28 defects, so this round stopped sampling. Five mechanical sweeps enumerated whole
+spaces and checked every member: all 134 caution-shaped messages the Encounter and case bar can produce against
+every note variant; 21,811 generated encounters against cross-surface invariants; every interactive control's
+accessibility semantics; 4,232 quantity statements for disagreement; and every clipboard and URL path. Twenty-nine
+findings, 22 confirmed by a verifier, all 22 fixed here.
+
+- **Eighteen cautions the screen showed reached no note.** Among them: a hematoma volume whose slice-thickness
+  warning was dropped, so 150 mL could read as 15 mL; a blood pressure above the phase limit printed bare; an
+  implausible weight and the dose calculated from it printed as if correct; thrombolysis given beyond 4.5 h with no
+  imaging selection recorded; an anticoagulant exposure whose dose intent and last dose were simply omitted; a
+  retained post-thrombolysis hemorrhage grade; a creatinine that needed its unit confirmed; and the whole TIA
+  disposition review, which decides admission against discharge.
+- **One home for each blood-pressure rule.** The acute-ICH target and the two low-side cues lived only in the case
+  bar and reached no note. All three rules now live in one module both surfaces read, so a cue cannot exist on one
+  surface and not the other — the shape of nearly every defect this release fixes.
+- **A recorded treatment is no longer silent outside acute ischemic stroke**, an administered dose in milligrams no
+  longer vanishes from the note, and an invalid or future puncture or reperfusion time is flagged rather than printed.
+- **The safety-checklist aneurysm rows** no longer partition unruptured intracranial aneurysms in a way that left a
+  size band belonging to neither row.
+- **Four accessibility fixes:** the docked navigation now sits in the focus order where it sits on screen; seventeen
+  disclosure controls that shared a name are distinguishable; the search dialog has one cursor, not two; and the case
+  bar's short wording ("Wt", "Glu") is part of the accessible name, as what is on screen must be.
+
 ## v7.21.0 — 2026-12-26 — Fifteen more an independent review found
 
 A second review of the live 7.20.0, again by reviewers who knew nothing of the rounds before it, on angles the

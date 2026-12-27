@@ -175,7 +175,9 @@ describe('case bar layout', { timeout: 60000 }, () => {
     await page.evaluate(() => { location.hash = '#/trials'; });
     await page.locator('.trials-surface').first().waitFor();
     const held = page.locator('.case-bar').getByRole('link', { name: /IVT dose/ });
-    await page.locator('.case-bar').getByRole('link', { name: /Weight\s*not entered\W+Open in Encounter/ }).waitFor();
+    // 2026-12-27 (F2): the name carries the short wording too where the long one does not contain it, so that
+    // what is on screen at narrow widths ("Wt") is part of the name (WCAG 2.5.3).
+    await page.locator('.case-bar').getByRole('link', { name: /Weight\s*Wt\s*not entered\W+Open in Encounter/ }).waitFor();
     expect(await held.locator('small').innerText()).toBe('anticoagulant not assessed');
     await held.click();
     await expect.poll(focused).toBe('input-anticoagulant');

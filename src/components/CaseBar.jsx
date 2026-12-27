@@ -198,7 +198,14 @@ function doseHold(state, nowMs, timing, weight, age) {
 }
 
 // The long wording always reaches screen readers; shell.css shows the short one where a row is tight.
-const Wording = ({ long, short }) => short ? <><span className="case-bar__long">{long}</span><span className="case-bar__short" aria-hidden="true">{short}</span></> : long;
+// The stylesheet shows one wording or the other by width, and both are in the DOM. A short form the long one does
+// not already contain ("Wt", "Glu") was left out of the accessible name, so where it is what is on screen the
+// visible label was absent from the name (WCAG 2.5.3 Label in Name). Such a short form is exposed; one the long
+// form already contains ("Dose" in "IVT dose", "Alteplase" in "Alteplase given") stays hidden, since the name
+// carries it already and repeating it would only be read twice.
+const Wording = ({ long, short }) => short
+  ? <><span className="case-bar__long">{long}</span><span className="case-bar__short" aria-hidden={String(long).includes(short) || undefined}>{short}</span></>
+  : long;
 // With an href the whole cell is the link, and `action` says in its name what it opens.
 function Item({ label, short, value, detail, flag, title, pill, held, quiet, action, ...link }) {
   const Cell = link.href ? 'a' : 'div';

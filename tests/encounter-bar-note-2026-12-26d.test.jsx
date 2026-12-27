@@ -82,7 +82,10 @@ describe('an IV thrombolytic the note cannot read as given is never shown as a d
     // A recorded dose alone is not an administration record either: the note gives no reason for it ("not documented as
     // given"), and the Encounter only offers the dose field under a ticked checkbox.
     const doseOnly = ischemic({ actions: { administeredDose: '25' } });
-    expect(noteAdministration(doseOnly)).toBe('IVT administration: not documented as given');
+    // 2026-12-27: the note also carries the recorded dose and its discrepancy, so a dose entered without an
+    // administration is visible as the inconsistency it is. What this test pins is that it is never offered
+    // as a dose still to give.
+    expect(noteAdministration(doseOnly)).toBe('IVT administration: not documented as given; administered dose recorded as 25 mg [differs from the calculated dose by more than 10%; confirm dose and weight], retained for review');
     expect(caseSummary(doseOnly, NOW).administrationIncomplete).toBe(false);
   });
 });

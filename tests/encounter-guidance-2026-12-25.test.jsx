@@ -263,7 +263,7 @@ describe('a clinic note without acute gaps (08)', () => {
     }
   });
   it('an acute note still states every gap, word for word', () => {
-    expect(note(make({ note: { diagnosisCategory: 'tia', age: '68', sex: 'M' } }))).toBe('68 year old male with [PMH not documented] who presents with [symptoms not documented]. Last known well (date/time): not documented. NIHSS score: incomplete: 0/15 items scored; no completed score. Working diagnosis: TIA. Head CT (time not documented): not documented; CT hemorrhage review: not documented. CTA Head/Neck (time not documented): not documented. CTP: not documented. BP (mmHg): not documented; Glucose (mg/dL): not documented. ABCD²: not documented. Disposition: not documented. Times: local.');
+    expect(note(make({ note: { diagnosisCategory: 'tia', age: '68', sex: 'M' } }))).toBe('68 year old male with [PMH not documented] who presents with [symptoms not documented]. Last known well (date/time): not documented. NIHSS score: incomplete: 0/15 items scored; no completed score. Working diagnosis: TIA. Head CT (time not documented): not documented; CT hemorrhage review: not documented. CTA Head/Neck (time not documented): not documented. CTP: not documented. BP (mmHg): not documented; Glucose (mg/dL): not documented. ABCD²: not documented. TIA disposition review: Disposition assessment incomplete. Unchecked criteria do not establish low risk; no outpatient clearance is generated. High-risk features reviewed: 0/5 explicitly reviewed; not yet reviewed: TIA presentation with DWI lesion; Crescendo or recurrent episodes; Persistent deficit at reassessment; Presumed symptomatic extracranial or intracranial stenosis >50%; Suspected cardioembolic source. TIA workup / follow-up gaps: MRI / DWI: completion or a clinician-reviewed alternative remains to be documented. Head / neck vascular imaging: completion or a clinician-reviewed alternative remains to be documented. ECG / rhythm workup: completion or a clinician-reviewed alternative remains to be documented. Same-day workup: confirmation not documented. Rapid follow-up (ideally ≤48 h): confirmation not documented. Disposition: not documented. Times: local.');
   });
   it('one choice of context sets the default format; a format picked for another purpose stays', () => {
     const format = (documentFormat, context) => setEncounterContext({ ...newEncounter(), documentFormat }, context);
@@ -379,7 +379,9 @@ describe('keeping the Encounter (06, 07)', { timeout: 60000 }, () => {
     const at = await backdate(11 * 3600000);
     await reload(); await reload();
     expect((await saved()).savedAt).toBe(at);
-    const clock = await page.evaluate(at => new Date(at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }), at);
+    // 2026-12-27 (sweep-02): the banner names the date as well as the time, so a copy kept overnight cannot be
+    // read as this morning's.
+    const clock = await page.evaluate(at => new Date(at).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }), at);
     expect(await restored()).toContain(`as of ${clock}.`);
     await page.locator('.case-bar__copy').click(); await poll(() => page.locator('.case-bar__copy').innerText()).toBe('Copied ✓');
     expect((await saved()).savedAt).toBe(at);
