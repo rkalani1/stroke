@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useRef } from 'react';
-import { activeNote, encounterTiming, encounterNihss, encounterVolume, validTimestamp, parsePreIvtBp } from '../workspace-state.js';
+import { activeNote, encounterTiming, encounterNihss, encounterVolume, validTimestamp } from '../workspace-state.js';
 import { numericInput, reviewedGcs, evaluateWakeUpScreen, wakeUpPopulationGap, wakeUpPremorbidGap, sleepMidpointIssue, ACE_INHIBITOR } from '../encounter-clinical-review.js';
 import { ivtHold } from '../ivt-hold.js';
 import { encounterHoldCue } from '../encounter-overview.js';
@@ -10,6 +10,7 @@ import { revealProtocolTarget } from '../protocol-navigation.js';
 import { formatElapsed } from '../clinical/encounter-time.js';
 import { timelineIntervals } from '../encounter-timeline.js';
 import { reviewAdministeredDose } from '../clinical/administered-dose.js';
+import { reviewBpCues } from '../clinical/bp-cues.js';
 
 const SHORT_DX = { ischemic: 'Ischemic', ich: 'ICH', sah: 'SAH', tia: 'TIA', cvt: 'CVT', mimic: 'Mimic', other: 'Other' };
 export const ANTICOAGULANT_LABELS = { apixaban: 'Apixaban', rivaroxaban: 'Rivaroxaban', dabigatran: 'Dabigatran', edoxaban: 'Edoxaban', warfarin: 'Warfarin', heparin: 'Heparin', lmwh: 'LMWH', other: 'Anticoagulant' };
@@ -88,65 +89,12 @@ export function caseSummary(state, nowMs) {
   const hold = acuteIschemic && !administered && state.decisions?.ivt !== 'Not recommended' ? doseHold(state, nowMs, timing, weight, age) : null;
   const dose = acuteIschemic && !hold && weight !== null && ['TNK', 'Alteplase'].includes(state.drug) && state.decisions?.ivt !== 'Not recommended' ? (state.drug === 'Alteplase' ? calculateAlteplaseDoseReviewed(n.weight) : calculateTNKDoseReviewed(n.weight, state.doseAuthority)) : null;
   const gcs = ['ich', 'sah', 'cvt'].includes(n.diagnosisCategory) ? reviewedGcs(state.gcs) : null;
-  // BP flags by phase, AHA/ASA 2026 AIS guideline table 16 (ais-2026-72/74/76 in src/reference/expanded-vascular.json
-  // acute-bp; -70, -71 and -73 in the full transcription at archive/pre-encounter-first-20261001-4f8e99d):
-  // - ais-2026-72 (COR 1): SBP "lowered below 185 mmHg and DBP below 110 mmHg before initiating IVT therapy".
-  // - ais-2026-74 (COR 1): "After IVT treatment, BP is recommended to be maintained below 180/105 mmHg for at least the
-  //   first 24 hours"; kept in acute care when the working diagnosis changes after a recorded IVT, and in a follow-up while
-  //   those 24 h of checks still run.
-  // - ais-2026-76 (COR 2a): "In patients who undergo EVT, it is reasonable to maintain BP at or below 180/105 mmHg during
-  //   and for 24 hours after the procedure": a recorded puncture, until 24 h after a valid puncture time (an unusable
-  //   time, flagged in Encounter, does not end it). The guideline gives no upper limit after that, so from 220/120 a cue
-  //   asks for the current goal and names no target.
-  // - ais-2026-77 (COR 3: Harm): "In AIS patients with anterior circulation LVO who have been successfully recanalized by
-  //   EVT (mTICI 2b, 2c, or 3) without other indications for specific BP targets, intensive SBP reduction to below 140
-  //   mmHg for the first 72 hours is harmful": the cue is about lowering, not about a low reading.
-  // - ais-2026-73 (COR 2a): "In patients for whom EVT is planned and who have not received IVT, it is reasonable to
-  //   maintain BP at or below 185/110 mmHg before the procedure": no IVT given and none to come, whether it was declined
-  //   or its windows closed on the clock (ivtClosed), with EVT not Not recommended. "At or below" leaves 185/110 itself
-  //   at goal, which the pre-IVT limit (-72, "below 185 ... and below 110") does not: the same reading as the acute-bp
-  //   card ("EVT without IVT: ≤185/110 before the procedure"), so how IVT became unavailable never moves the target.
-  // - ais-2026-71 (COR 3: No Benefit) / -70 (COR 2b), patients "who did not receive IVT or EVT": "BP below 220/120 mmHg
-  //   ... initiating or reinitiating hypertension treatment within the first 48-72 hours is not effective"; "BP at or
-  //   above 220/120 mmHg ... the benefit of initiating or reinitiating hypertension treatment ... is uncertain".
-  //   The acute-bp summary states -73 and -70/-71 as "EVT without IVT: ≤185/110 before the procedure (AHA 2026, 2a)"
-  //   and "No reperfusion and <220/120: ... does not help; ≥220/120: benefit uncertain (AHA 2026, 2b)".
-  //   It applies when each treatment is Not recommended, or has no decision and is no longer open. EVT: no occlusion on
-  //   vessel imaging, or more than 24 h after LKW without an ICA, M1, M2 or basilar occlusion. IVT: more than 24 h after
-  //   LKW, unless symptoms were recognized 4.5 h ago or less (ais-2026-100), a DWI-FLAIR mismatch still lacks that time,
-  //   or the sleep midpoint was 9 h ago or less (-101). Recommended or Specialist review keeps the pre-treatment limit, which
-  //   is EVT's once the IVT windows have closed.
-  // Acute ICH with SBP above 140 has its own rule (ichBpFlag), which takes precedence for a post-lytic ICH. It reads
-  // the systolic value alone, so a missing diastolic does not hide it; every other upper limit needs both values.
+  // Every BP cue beside the entered reading — the upper limit in force at the recorded phase of care, the acute-ICH
+  // target above 140 systolic, and the two low-side warnings against lowering too far — comes from one shared rule
+  // (clinical/bp-cues.js), which the generated note reads through workspace-state.js bpCueReview. The sources, the
+  // thresholds and the precedence between the three are documented there.
   const bpKnown = sbp !== null && dbp !== null;
-  const ich = state.context === 'acute' && n.diagnosisCategory === 'ich';
-  // After IVT the entered BP may still be the presenting value; a documented pre-IVT BP shows that.
-  const preIvt = parsePreIvtBp(state.details?.preIvtBP);
-  // A procedure is recorded by its puncture time, or by a reperfusion time or mTICI grade entered without one
-  // (Encounter flags the missing puncture); the 24 h window runs from the puncture, else from reperfusion.
-  const evtAnchor = state.actions?.punctureTime || state.actions?.reperfusionTime;
-  const puncture = acuteIschemic && evtAnchor ? validTimestamp(evtAnchor, nowMs) : null;
-  const evtRecorded = acuteIschemic && Boolean(evtAnchor || n.ticiScore), evtHours = puncture ? (nowMs - puncture.getTime()) / 3600000 : null;
-  const { ivt, evt } = state.decisions || {}, ivtDeclined = ivt === 'Not recommended', past24 = timing.hours > 24;
-  const late = evaluateWakeUpScreen(n, new Date(nowMs)), { dwi, flair } = n.wakeUpStrokeWorkflow || {};
-  const imagingOpen = (late.discoveryHours === null ? dwi?.positiveForLesion === true && flair?.noMarkedHyperintensity === true : late.discoveryHours <= 4.5) || late.midpointHours !== null && late.midpointHours <= 9;
-  const proximal = n.vesselOcclusion?.some(vessel => ['ICA', 'M1', 'M2', 'Basilar'].includes(vessel));
-  const ivtClosed = ivtDeclined || !ivt && past24 && !imagingOpen, noReperfusion = ivtClosed && (evt === 'Not recommended' || !evt && (past24 && !proximal || n.vesselOcclusion?.length === 1 && n.vesselOcclusion[0] === 'None'));
-  const upperBpFlag = ich && sbp > 140 ? ichBpFlag(state, sbp, timing, exam.total)
-    : !bpKnown ? null
-    : administered && (state.context === 'acute' || nextCheck) ? sbp >= 180 || dbp >= 105 ? `Not below the post-IVT limit of 180/105${preIvt ? `; documented pre-IVT BP ${preIvt.text}. Update the entered BP with the current reading` : ''}` : null
-    : evtHours > 24 ? sbp >= 220 || dbp >= 120 ? 'At or above 220/120 more than 24 h after EVT: AHA/ASA 2026 gives no upper BP limit beyond 24 h; confirm the current BP goal' : null
-    : evtRecorded ? sbp > 180 || dbp > 105 ? 'Above 180/105 (during and 24 h after EVT)' : null
-    : acuteIschemic && noReperfusion ? sbp >= 220 || dbp >= 120 ? 'At or above 220/120 without IVT or EVT: the benefit of starting treatment in the first 48–72 h is uncertain (AHA/ASA 2026, COR 2b)' : null
-    : acuteIschemic && ivtClosed ? sbp > 185 || dbp > 110 ? 'Above 185/110 (before EVT without IVT)' : null
-    : acuteIschemic && (sbp >= 185 || dbp >= 110) ? 'Not below 185/110 (pre-IVT)' : null;
-  // Low side: guards against lowering too far, read from the systolic value alone and shown only where no upper limit is
-  // flagged. A value under 50 is an entry still being typed. After EVT a missing time does not end the 72 h, as above.
-  const recanalized = evtRecorded && !(evtHours > 72) && ['2b', '2c', '3'].includes(n.ticiScore) && n.vesselOcclusion?.some(vessel => ['ICA', 'M1'].includes(vessel));
-  const lowerBpFlag = !(sbp >= 50) ? null
-    : ich && sbp < 130 ? 'ICH: SBP <130 → stop active lowering; 130 is the stop-treatment threshold in spontaneous ICH (AHA/ASA 2026)'
-    : recanalized && sbp < 140 ? 'SBP <140 within 72 h of successful EVT (anterior LVO, mTICI 2b–3): avoid active BP lowering unless another condition requires it (AHA/ASA 2026, COR 3: Harm)' : null;
-  const bpFlag = upperBpFlag || lowerBpFlag;
+  const bpFlag = reviewBpCues(state, nowMs, { timing, nihss: exam.total, volume: encounterVolume(state.volume || {}) }).text || null;
   // Door clock (acute care): a completed door-to-puncture or door-to-needle interval once that treatment is recorded,
   // else door-in to door-out, else minutes running since a recorded ED arrival. Same intervals as the event timeline.
   const intervals = state.context === 'acute' ? timelineIntervals(state, nowMs) : [];
@@ -212,35 +160,6 @@ export function caseSummary(state, nowMs) {
     // it is stale. False while nothing is on screen, so no interval runs behind a bar that is not there.
     clockRuns: hasData && timeEntries
   };
-}
-
-// Acute ICH with SBP above 140 (140 is already inside the target range). AHA/ASA 2026 ICH guideline section 4.1, doi
-// 10.1161/STR.0000000000000541, paraphrased from the two AHA slide sets read December 25, 2026 (full text not read):
-// - SBP 140–220: 130–140 within 30–60 min of starting treatment (COR 1, A). At volume ≥30 mL or NIHSS ≥20 the same
-//   target can be reasonable (COR 2a, C-LD; no time given), so that class is shown instead, on the target alone.
-// - SBP >220, mild–moderate ICH: slower titration to 130–140, or a first drop of <30%, about 160–180 (COR 2a, B-NR).
-// - Figure 2 (no class): SBP >220, onset >6 h, volume >30 mL or chronic kidney disease each call for more than 1 h. The
-//   Encounter has no CKD field, so the text names it.
-// - Slide notes (no class): 130 is the stop-treatment threshold. The slides do not repeat the 2022 "COR 3: Harm" for
-//   acute lowering below 130, so no class is stated for it.
-// The recommendations are for spontaneous ICH: after a recorded IVT the text says so, and the LKW, which then dates the
-// ischemic stroke rather than the hemorrhage, is not a reason to go slower. The text ends with what the example
-// protocol still says: its 2022 range (below 150 it does not lower SBP), or from SBP 220 its local branch.
-function ichBpFlag(state, sbp, timing, nihss) {
-  const entered = encounterVolume(state.volume || {}), volume = entered && !entered.unitWarning ? entered : null;
-  const postLytic = Boolean(state.actions?.administered);
-  const slower = [!postLytic && timing.clock?.elapsedMinutes > 360 && `${state.note.lkwUnknown ? 'discovery' : 'LKW'} >6 h ago`, volume?.rawVolume > 30 && 'volume >30 mL'].filter(Boolean);
-  const severe = volume?.isLarge || nihss >= 20;
-  const grade = `(AHA/ASA 2026, COR ${severe ? '2a at volume ≥30 mL or NIHSS ≥20' : '1'})`, soon = 'within 30–60 min of starting treatment';
-  const plan = slower.length ? `${grade}, over more than 1 h (${slower.join(', ')})`
-    : `${severe ? `${grade}, ${soon}` : `${soon} ${grade}`}, or over more than 1 h with CKD`;
-  return [
-    sbp > 220 ? 'ICH: SBP >220 → lower more slowly: titrate to 130–140, or keep the first drop <30%, to about 160–180 (AHA/ASA 2026, COR 2a for mild–moderate ICH), over more than 1 h'
-      : `ICH: SBP 140–220 → target 130–140 ${plan}; stop lowering at 130`,
-    postLytic && 'These classes are for spontaneous, not post-lytic, ICH',
-    sbp >= 220 ? 'Local protocol (SBP ≥220): reduce about 20% (never more than 25%) in the first hour, then gradually to 140–160'
-      : `The example protocol still shows the 2022 range (SBP 150–220: keep 130–150${sbp < 150 ? '; SBP <150: no active lowering' : ''})`
-  ].filter(Boolean).join('. ');
 }
 
 // Why the case bar withholds dose arithmetic. The reason is the Encounter's reading of the answers (a contradicted "No"

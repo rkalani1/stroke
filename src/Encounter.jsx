@@ -24,7 +24,7 @@ import { MTICI_DESCRIPTORS } from './supplementary-calculators.js';
 import { calculateTNKDoseReviewed, calculateAlteplaseDoseReviewed, calculateCrClReviewed, calculateICHVolumeReviewed, calculateICHScore, abc2ThicknessCaution } from './calculators.js';
 import { evaluateVideoTreatment, evaluateWakeUpScreen, assessAnticoagulantExposure, documentedIvtContext, uncoveredAnticoagulant, sleepMidpointIssue, safetyChecklistSignals, postpartumCue, contradictedAsYes, numericInput, reviewedGcs, GCS_RESPONSES, wakeUpPopulationGap, wakeUpPremorbidGap } from './encounter-clinical-review.js';
 import { evaluateDAWN, evaluateDEFUSE3, evaluateLargeCoreEVT, recommendAcuteDAPT, computeNeurocheckSchedule, daptReviewComplete } from './calculators-extended.js';
-import { setEncounterContext, setEncounterReviewedScore, activeNote, DIAGNOSES, encounterVolume, encounterTiming, encounterNihss, validTimestamp, outputWarnings, buildSummary, daptReperfusionReview, daptAnticoagulationReview, parsePreIvtBp, nihssUnenteredItems, nihssBulkZeroItems, nihssWithBulkZero, setNihssItem, unfilledPromptCount, treatmentContext } from './workspace-state.js';
+import { setEncounterContext, setEncounterReviewedScore, activeNote, DIAGNOSES, encounterVolume, encounterTiming, encounterNihss, validTimestamp, outputWarnings, buildSummary, daptReperfusionReview, daptAnticoagulationReview, parsePreIvtBp, nihssUnenteredItems, nihssBulkZeroItems, nihssWithBulkZero, setNihssItem, unfilledPromptCount, treatmentContext, ivtImagingSelectionRecorded } from './workspace-state.js';
 import { encounterDetailWarningSources, treatmentGaps } from './encounter-details.js';
 import { getPublicDemoPhiWarnings } from './public-demo-guardrails.js';
 
@@ -283,12 +283,12 @@ export default function Encounter({ state: s, update, now, onGenerate, onCopy, o
   // Its time is checked against the LKW, the discovery and the recorded head CT, and its dose against the calculated one.
   const clockAt = prefix => validTimestamp(encounterClockTimestamp(n, prefix), now);
   const lkwAt = n.lkwUnknown ? null : clockAt('lkw'), discoveryAt = clockAt('discovery'), ctAt = s.context === 'acute' ? clockAt('ct') : null;
-  // Past 4.5 h, or with LKW unknown, IVT needs imaging selection: a recorded DWI-FLAIR or perfusion mismatch. A recorded
-  // perfusion mismatch counts only inside the ischemic-core limit the perfusion screen itself reads (EXTEND, core <70 mL):
-  // a ratio and a mismatch volume over a large core are not an imaging selection. The rest of each screen is not repeated
-  // here, because the exam may have changed since the treatment.
-  const { dwi, flair } = n.wakeUpStrokeWorkflow || {}, perfusion = administration && evaluateWakeUpScreen(n, administration);
-  const mismatchRecorded = dwi?.positiveForLesion === true && flair?.noMarkedHyperintensity === true || perfusion?.perfusionCoreOk && perfusion.perfusionRatioOk && perfusion.perfusionMismatchVolOk;
+  // Past 4.5 h, or with LKW unknown, IVT needs imaging selection: a recorded DWI-FLAIR or perfusion mismatch, read by the
+  // same rule the note uses (workspace-state.js ivtImagingSelectionRecorded). The rest of each screen is not repeated
+  // here, because the exam may have changed since the treatment. This open item is listed for any recorded
+  // administration, including one outside acute ischemic stroke (a post-lytic ICH, a follow-up encounter), which the
+  // note's own gap line (ivtImagingSelectionGap) does not cover.
+  const mismatchRecorded = ivtImagingSelectionRecorded(n, administration);
   const ivtOpenItems = administration ? [
     lkwAt && administration < lkwAt ? 'IVT time precedes LKW' : discoveryAt && administration < discoveryAt && 'IVT time precedes symptom discovery',
     ctAt && administration < ctAt && 'head CT recorded after the IVT time (confirm the pre-IVT CT time)',
