@@ -24,7 +24,7 @@ const Reference = lazy(() => import('./Reference.jsx').then(module => ({ default
 const Tools = lazy(() => import('./Tools.jsx'));
 const QuickSearch = lazy(() => import('./components/QuickSearch.jsx'));
 const QuickReference = lazy(() => import('./components/QuickReference.jsx'));
-const APP_VERSION = '7.22.0';
+const APP_VERSION = '7.22.1';
 const getPublicDemoMode = () => {
   if (BUILD_PUBLIC_DEMO) return true;
   return /(^|\.)github\.io$/i.test(window.location.hostname || '');
@@ -253,7 +253,11 @@ function App() {
       window.scrollTo(0, Math.min(y, Math.max(0, page - window.innerHeight)));
       if (Math.abs(window.scrollY - y) <= 2) stop();
     };
-    const running = () => observer !== null || performance.now() - started < 10000;
+    // One budget, not two: the retry runs for thirty seconds whether or not anything is observing. The ten-second
+    // frame budget assumed an observer was always attached, but a surface that unmounts on leave (Calculators)
+    // comes back through Suspense, and while its fallback is on screen #workspace-main is not in the document, so
+    // nothing was observed and the retry stopped at ten seconds — on a loaded machine, before the surface arrived.
+    const running = () => performance.now() - started < 30000;
     const tick = () => { attempt(); if (running()) frame = requestAnimationFrame(tick); };
     // A timer as well as frames: a loaded machine, or a page the browser does not consider visible, can starve
     // requestAnimationFrame entirely, and the retry above is the only thing that carries the position to a surface
@@ -262,10 +266,12 @@ function App() {
     const beat = () => { if (!running()) { stop(); return; } attempt(); };
     const events = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
     events.forEach(type => window.addEventListener(type, stop, { passive: true }));
-    const workspace = document.getElementById('workspace-main');
-    if (workspace && typeof ResizeObserver === 'function') {
-      observer = new ResizeObserver(() => { if (performance.now() - started < 30000) attempt(); else stop(); });
-      observer.observe(workspace);
+    // The workspace when it is there, the body otherwise: the body is always in the document, and growing is what
+    // the restore is waiting for wherever it happens.
+    const watched = document.getElementById('workspace-main') || document.body;
+    if (watched && typeof ResizeObserver === 'function') {
+      observer = new ResizeObserver(() => { if (running()) attempt(); else stop(); });
+      observer.observe(watched);
     }
     attempt();
     if (Math.abs(window.scrollY - y) > 2) { frame = requestAnimationFrame(tick); timer = setInterval(beat, 120); }

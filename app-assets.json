@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "appVersion": "7.22.0",
+  "appVersion": "7.22.1",
   "buildTarget": "public",
   "entry": "app.js",
   "initial": [
@@ -22,9 +22,9 @@
   "files": [
     {
       "path": "app.js",
-      "bytes": 118086,
-      "gzipBytes": 37373,
-      "sha256": "541b0374386b8948d9e70b6cf7cb6beed58fc6cde41bb153d32d56057fcccd24"
+      "bytes": 118071,
+      "gzipBytes": 37371,
+      "sha256": "c127c07854bd063ac2f2edf239fee92bb21ef34233b805aef364708d1ff2db0e"
     },
     {
       "path": "chunks/chunk-35TJM3QW.js",

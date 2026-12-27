@@ -474,6 +474,10 @@ describe('a tap on the open tab returns to the top (17)', { timeout: 60000 }, ()
     // Both taps have to have landed before the position means anything: a tap that misses leaves the page where it
     // was, which reads as a restore that never happened.
     await expect.poll(() => page.evaluate(() => location.hash), { timeout: 10000, interval: 50 }).toBe('#/tools');
+    // Calculators unmounts when it is left, so coming back re-mounts it through Suspense. Until its own content is
+    // on the page there is nothing to scroll, and on a loaded machine the chunk can take seconds to arrive: wait for
+    // the surface, then for the position. Without this the assertion below reads a page that has not been built yet.
+    await page.locator('.calc-split, .calc-card').first().waitFor({ state: 'visible', timeout: 30000 });
     await expect.poll(() => page.evaluate(() => scrollY), { timeout: 25000, interval: 50 }).toBe(left);
   });
   it('the brand and the case bar\'s diagnosis do the same, also from a tool link and with a field focused', async () => {
