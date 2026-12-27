@@ -9,6 +9,9 @@ import { SAFETY_ITEMS, BENEFIT_ITEM_IDS } from '../src/clinical/safety-items.js'
 const now = new Date('2026-10-01T12:00:00').getTime();
 const make = (patch = {}) => { const s = newEncounter(); return { ...s, ...patch, note: { ...s.note, ...patch.note }, actions: { ...s.actions, ...patch.actions }, details: { ...s.details, ...patch.details }, decisions: { ...s.decisions, ...patch.decisions }, timeline: { ...s.timeline, ...patch.timeline } }; };
 const render = state => renderToStaticMarkup(<Encounter state={state} update={() => {}} now={now} onGenerate={() => {}} onCopy={() => {}} copyStatus="" />);
+// The case bar does not print, so the elapsed-time line carries the bar's own pill for paper beside the sentence
+// that points at the bar (PRINT-05). On screen the wording is unchanged: this is the markup the clinician reads.
+const onScreen = state => render(state).replace(/<!-- -->/g, '').replace(/<span class="print-only">[^<]*<\/span>/g, '').replace(/<span class="screen-only">([^<]*)<\/span>/g, '$1');
 const allNo = Object.fromEntries(SAFETY_ITEMS.map(item => [item.id, false]));
 
 describe('round 9 remaining fixes', () => {
@@ -26,7 +29,7 @@ describe('round 9 remaining fixes', () => {
   it('counts down the 4.5 h-from-discovery limit for unknown-onset ischemic stroke', () => {
     const wake = make({ note: { diagnosisCategory: 'ischemic', lkwUnknown: true, discoveryDate: '2026-10-01', discoveryTime: '11:00' } });
     expect(caseSummary(wake, now).window).toMatchObject({ text: '4.5 h from discovery in 3:30', short: 'Disc 3:30' });
-    expect(render(wake)).toContain('Discovery: 1 h 00 min elapsed. Remaining time is on the case bar.');
+    expect(onScreen(wake)).toContain('Discovery: 1 h 00 min elapsed. Remaining time is on the case bar.');
     expect(render(wake)).not.toContain('WAKE-UP MRI limit');
     expect(caseSummary({ ...wake, note: { ...wake.note, diagnosisCategory: 'ich' } }, now).window.text).toBe('since discovery');
   });
