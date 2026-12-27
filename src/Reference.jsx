@@ -2,6 +2,19 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { CARE_SETTINGS, searchReference, namesStudy, namesTopic, alternativeQueries, referenceText, unbroken, displaySource, recommendationLabels, recommendationGroups, bottomLine, summarySentences, sectionId } from './reference-search.js';
 import { useReferenceData } from './reference-resource.js';
 
+// A checked date reads as prose here exactly as it does on Trials, with the stored ISO value left in the time
+// element for machines; the copied note, the table exports and the data keep the ISO form (reference-search.js).
+// This is the rule longDates applies in components/trial-display.js. Importing that module instead would hoist it
+// into a chunk both routes share and pull the whole trials registry (~137 kB) into Evidence, so the rule is
+// written out here; tests/evidence-consistency-2026-12-27.test.jsx pins this output to that module's.
+const checkedDateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+// A date that is not on the calendar (a typing error in the data) stays as written instead of throwing or shifting.
+const longDate = iso => { const date = new Date(iso); return date.toJSON()?.startsWith(iso) ? checkedDateFormat.format(date) : iso; };
+const longDates = text => String(text).replace(/\b\d{4}-\d{2}-\d{2}\b/g, longDate);
+const CheckedDate = ({ date }) => <time dateTime={date}>{longDates(date)}</time>;
+// Three record titles already end in the word "evidence"; the Copy button names its record once, not twice.
+const copyName = title => (/\bevidence$/i.test(title) ? title : `${title} evidence`);
+
 function useWideReadingPane() {
   const query = '(min-width: 1100px)';
   const [wide, setWide] = useState(() => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia(query).matches);
@@ -92,7 +105,8 @@ export default function Reference({ version, focusId, active = true }) {
     return <li key={rec.id}><span className="reference-chips"><span className={`reference-chip ${label.tone}`}>{label.cor}</span>{label.loe && <span className="reference-chip reference-chip-loe">{label.loe}</span>}</span><p className="reference-rec-text">{rec.text}</p><p className="reference-rec-source">{displaySource(rec.source)}</p></li>;
   })}</ul></section>;
   const renderSources = record => <details className="reference-sources"><summary>Sources ({record.sources.length})</summary><ul>{record.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a><span>{source.year} · {source.type}</span></li>)}</ul>
-    <details className="reference-provenance"><summary>Source provenance</summary><ul>{record.sources.map(source => <li key={source.url}><span>{source.title}</span> — checked {source.checkedAt}. {source.access}</li>)}</ul></details></details>;
+    {/* The published title keeps its own wording, including any date in it; the app's own words carry long dates. */}
+    <details className="reference-provenance"><summary>Source provenance</summary><ul>{record.sources.map(source => <li key={source.url}><span>{source.title}</span> — checked <CheckedDate date={source.checkedAt} />. {longDates(source.access)}</li>)}</ul></details></details>;
   // Keyboard focus centres a collapsed row taller than the space between the case bar and the bottom
   // chrome, which can leave its title under the case bar; such a row starts below the case bar instead.
   const revealSummary = event => {
@@ -139,8 +153,8 @@ export default function Reference({ version, focusId, active = true }) {
         {(record.related || []).length > 0 && <div className="reference-links"><strong>Related</strong><span>{record.related.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</span></div>}
         {relatedStudies.length > 0 && <section className="reference-studies" aria-label={`Study summaries for ${record.title}`}><h3 aria-level={sectionLevel} tabIndex={-1}>Study summaries</h3>{relatedStudies.map(renderCard)}</section>}
         {renderSources(record)}
-        <button className="workspace-secondary-action" onClick={() => copyRecord(record)}>Copy<span className="sr-only"> {record.title} evidence</span></button>
-        <p className="workspace-help reference-checked">Sources checked through {lastChecked(record)}</p>
+        <button className="workspace-secondary-action" onClick={() => copyRecord(record)}>Copy<span className="sr-only"> {copyName(record.title)}</span></button>
+        <p className="workspace-help reference-checked">Sources checked through <CheckedDate date={lastChecked(record)} /></p>
         {/* Always rendered while the card is open, so the copy outcome is announced (a live region inserted with its text often is not). */}
         <div role="status">{copy?.id === record.id && (copy.failed ? <><p>Clipboard unavailable. Select and copy the text below.</p><textarea ref={fallback} aria-label="Evidence copy fallback" readOnly rows={8} value={copy.text} /></> : 'Copied with sources and limits.')}</div>
       </div>}

@@ -31,7 +31,7 @@ describe('Evidence prose style (copy-11)', () => {
 
   it('writes "mmHg" in authored prose and keeps "mm Hg" only in verbatim guideline text', () => {
     expect(offending(/mm Hg/)).toEqual([]);
-    expect(topic('caa-ich-recurrence').recommendations.map(rec => rec.text).join(' ')).toContain('long-term target of <=130/80 mm Hg');
+    expect(topic('caa-ich-recurrence').recommendations.map(rec => rec.text).join(' ')).toContain('long-term target of ≤130/80 mm Hg');
     expect(topic('bp-prevention').summary).toContain('43% with both drugs (BP −12/5 mmHg) and no clear reduction with perindopril alone (−5/3 mmHg)');
   });
 
