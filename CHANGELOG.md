@@ -21,9 +21,9 @@ findings, 22 confirmed by a verifier, all 22 fixed here.
   longer vanishes from the note, and an invalid or future puncture or reperfusion time is flagged rather than printed.
 - **The safety-checklist aneurysm rows** no longer partition unruptured intracranial aneurysms in a way that left a
   size band belonging to neither row.
-- **Four accessibility fixes:** the docked navigation now sits in the focus order where it sits on screen; seventeen
-  disclosure controls that shared a name are distinguishable; the search dialog has one cursor, not two; and the case
-  bar's short wording ("Wt", "Glu") is part of the accessible name, as what is on screen must be.
+- **Four accessibility fixes.** The docked navigation sits in the focus order where it sits on screen. Seventeen
+  disclosure controls that shared a name are distinguishable. The search dialog has one cursor, not two. The case
+  bar's short wording is part of the accessible name.
 
 ## v7.21.0 — 2026-12-26 — Fifteen more an independent review found
 
