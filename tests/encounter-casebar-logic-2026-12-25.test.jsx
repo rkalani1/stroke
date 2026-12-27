@@ -313,9 +313,12 @@ describe('hypoglycemia below 60 mg/dL (28)', () => {
 
 describe('the LKW result and its announcement (34, 37, 46)', () => {
   const SENTENCE = 'Remaining time is on the case bar.';
+  // The case bar does not print, so the same line carries the bar's own pill for paper instead (PRINT-05,
+  // tests/print-2026-12-27.test.jsx). What the clinician reads on screen is the markup without that copy.
+  const onScreen = state => render(state).replace(/<!-- -->/g, '').replace(/<span class="print-only">[^<]*<\/span>/g, '').replace(/<span class="screen-only">([^<]*)<\/span>/g, '$1');
   const announced = (state, now) => render(state, now).match(/<span class="sr-only" role="status">([^<]*)<\/span><p class="workspace-result" data-tone="value" role="timer">/)?.[1];
   it('points to the case bar only while the bar counts down', () => {
-    for (const note of [{}, lkw('2026-12-25', '02:00'), discovered('2026-12-25', '10:00')]) expect(render(ischemic({ note })), JSON.stringify(note)).toContain(`elapsed. ${SENTENCE}`);
+    for (const note of [{}, lkw('2026-12-25', '02:00'), discovered('2026-12-25', '10:00')]) expect(onScreen(ischemic({ note })), JSON.stringify(note)).toContain(`elapsed. ${SENTENCE}`);
     const silent = [...['ich', 'sah', 'tia', 'cvt', 'mimic', 'other', ''].map(diagnosisCategory => ischemic({ note: { diagnosisCategory } })), ischemic({ context: 'follow-up' }), given(), ischemic({ note: lkw('2026-12-23', '10:00') }), ischemic({ note: discovered('2026-12-25', '07:00') })];
     for (const state of silent) {
       expect(summary(state).window?.text ?? '').not.toMatch(/ in \d/);

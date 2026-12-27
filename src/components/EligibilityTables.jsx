@@ -56,13 +56,17 @@ const PHASE_DISPLAY = { acute: 'Acute (onset ≤ 24 hours)', inpatient: 'Inpatie
 
 // Each phase is an h2 (visually hidden: the summary already shows it), so the study h3s
 // sit one level below the page h1. As a sibling between space-y items it takes no space.
+// The two branches carry a name of their own as well as their width utilities, because print has to choose between
+// them explicitly: Chrome lays print out at the paper width, which is below the lg breakpoint on every paper size but
+// A4 landscape, and the card branch keeps each study's criteria in a closed disclosure that paper cannot open. The
+// print block in design/shell.css takes .phase-table and drops .phase-cards; on screen nothing changes.
 function PhaseTable({ table, copyToClipboard, copied }) {
   const phase = PHASE_DISPLAY[table.phase] || PHASE_LABELS[table.phase];
   return <><h2 className="sr-only">{phase}</h2><details open={table.phase === 'acute'} className="overflow-clip rounded-lg border border-line bg-card shadow-card">
     <summary className="px-3 text-base font-bold">{phase} · {table.trials.length} studies</summary>
     <div className="border-t border-line">
-      <div className="divide-y divide-line lg:hidden" role="group" aria-label={`${table.title} study cards`}>{table.trials.map(trial => <StudyCard key={trial.acronym} trial={trial} />)}</div>
-      <table className="hidden w-full table-fixed border-collapse text-left text-sm lg:table" aria-label={table.title}>
+      <div className="phase-cards divide-y divide-line lg:hidden" role="group" aria-label={`${table.title} study cards`}>{table.trials.map(trial => <StudyCard key={trial.acronym} trial={trial} />)}</div>
+      <table className="phase-table hidden w-full table-fixed border-collapse text-left text-sm lg:table" aria-label={table.title}>
         <colgroup><col className="w-1/5" /><col className="w-[22%]" /><col className="w-[29%]" /><col className="w-[29%]" /></colgroup>
         <thead className="text-ink-2"><tr>{HEADINGS.map(heading => <th key={heading} scope="col" className="px-3 py-2 font-semibold">{heading}</th>)}</tr></thead>
         <tbody>{table.trials.map(trial => <tr key={trial.acronym} className="border-t border-line align-top"><td className={cellClass}><StudyIdentity trial={trial} /></td><td className={cellClass}><StudySummary trial={trial} /><SourceGaps trial={trial} /></td><td className={cellClass}><CriteriaList lines={trial.eligibility} /></td><td className={cellClass}><CriteriaList lines={trial.exclusions} /></td></tr>)}</tbody>

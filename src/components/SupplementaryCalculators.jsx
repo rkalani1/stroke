@@ -102,7 +102,7 @@ function EncounterUse({ state, definition, complete, edit, update }) {
   </div>;
 }
 
-function Card({ state, update, definition, selected, pinned, visible, copyContext }) {
+function Card({ state, update, definition, selected, pinned, visible, copyContext, keepOpen }) {
   // Asked for here only when the Encounter had none on opening: a value documented there is shown, not edited, so
   // a worksheet used for someone else cannot overwrite the current patient's.
   const shared = definition.shared || [], [asked] = useState(() => shared.filter(key => SHARED_FIELDS[key] && !String(state.note?.[noteKey(key)] ?? '').trim()));
@@ -178,13 +178,25 @@ function Card({ state, update, definition, selected, pinned, visible, copyContex
         {encounterUse && <EncounterUse state={state} definition={definition} complete={progress.complete} edit={edit} update={update} />}
       </div>
     </div>
-    <details className="source-limits"><summary>Source / limits</summary><p>{definition.limits}</p><p>{definition.reviewScope}{definition.reviewedAt ? ` Scoring/descriptor check: ${definition.reviewedAt}.` : ''}</p><a href={definition.sourceUrl} target="_blank" rel="noopener noreferrer">{definition.sourceLabel}</a>{definition.verificationUrl && <p><a href={definition.verificationUrl} target="_blank" rel="noopener noreferrer">Verification source</a></p>}</details>
+    <details className="source-limits" {...keepOpen(definition.id)}><summary>Source / limits</summary><p>{definition.limits}</p><p>{definition.reviewScope}{definition.reviewedAt ? ` Scoring/descriptor check: ${definition.reviewedAt}.` : ''}</p><a href={definition.sourceUrl} target="_blank" rel="noopener noreferrer">{definition.sourceLabel}</a>{definition.verificationUrl && <p><a href={definition.verificationUrl} target="_blank" rel="noopener noreferrer">Verification source</a></p>}</details>
   </details>;
 }
 
 export default function SupplementaryCalculators({ state, update, tool, query = '', definitions: calculatorDefinitions }) {
   const root = useRef(null);
   const wide = useWideReadingPane();
+  // Which worksheets have "Source / limits" open, held here and not in the <details> itself: the two-pane branch below
+  // is chosen by viewport width, Chrome lays print out at the paper width, and that crosses the breakpoint — so every
+  // print, and every ordinary resize across it, remounted the cards and closed where a worksheet does not apply.
+  const [openLimits, setOpenLimits] = useState({});
+  const keepOpen = id => ({
+    open: Boolean(openLimits[id]),
+    onToggle: event => {
+      if (event.target !== event.currentTarget) return;
+      const open = event.currentTarget.open;
+      setOpenLimits(previous => previous[id] === open ? previous : { ...previous, [id]: open });
+    }
+  });
   const [picked, setPicked] = useState({ tool });
   // A worksheet picked in the index stays until the next link.
   if (picked.tool !== tool) setPicked({ tool });
@@ -216,6 +228,6 @@ export default function SupplementaryCalculators({ state, update, tool, query = 
   return <div ref={root} className="supplementary-calculators" role="group" aria-label="Worksheets">
     {tool && !query.trim() && !calculatorDefinitions.some(item => item.id === tool) && <p role="status">Calculator unavailable.</p>}
     <h2 hidden={!calculatorDefinitions.some(visible) && !pane}>Scores and grading scales</h2>
-    {pane ? <div className="calc-split"><nav className="calc-index" aria-label="Calculators">{[...new Set(listed.map(item => item.category))].map(category => <div key={category}><h3>{category}</h3><ul>{listed.filter(item => item.category === category).map(definition => <li key={definition.id}><button type="button" aria-current={definition.id === activeId ? 'true' : undefined} onClick={() => setPicked({ tool, id:definition.id })}>{definition.name}</button></li>)}</ul></div>)}</nav><div>{listed.filter(definition => definition.id === activeId).map(definition => <Card key={definition.id} state={state} update={update} definition={definition} selected pinned visible copyContext={`${tool || ''}\n${query}`} />)}</div></div> : [...new Set(calculatorDefinitions.map(item => item.category))].map(category => <section key={category} aria-label={category} hidden={!calculatorDefinitions.some(item => item.category === category && visible(item))}><h3>{category}</h3>{calculatorDefinitions.filter(item => item.category === category).map(definition => <Card key={definition.id} state={state} update={update} definition={definition} selected={current === definition.id} visible={visible(definition)} copyContext={`${tool || ''}\n${query}`} />)}</section>)}
+    {pane ? <div className="calc-split"><nav className="calc-index" aria-label="Calculators">{[...new Set(listed.map(item => item.category))].map(category => <div key={category}><h3>{category}</h3><ul>{listed.filter(item => item.category === category).map(definition => <li key={definition.id}><button type="button" aria-current={definition.id === activeId ? 'true' : undefined} onClick={() => setPicked({ tool, id:definition.id })}>{definition.name}</button></li>)}</ul></div>)}</nav><div>{listed.filter(definition => definition.id === activeId).map(definition => <Card key={definition.id} state={state} update={update} definition={definition} selected pinned visible copyContext={`${tool || ''}\n${query}`} keepOpen={keepOpen} />)}</div></div> : [...new Set(calculatorDefinitions.map(item => item.category))].map(category => <section key={category} aria-label={category} hidden={!calculatorDefinitions.some(item => item.category === category && visible(item))}><h3>{category}</h3>{calculatorDefinitions.filter(item => item.category === category).map(definition => <Card key={definition.id} state={state} update={update} definition={definition} selected={current === definition.id} visible={visible(definition)} copyContext={`${tool || ''}\n${query}`} keepOpen={keepOpen} />)}</section>)}
   </div>;
 }

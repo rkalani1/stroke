@@ -24,6 +24,11 @@ Kept here so a later pass does not reopen them.
 
 ## Verified by enumeration
 
+- **What comes out of the printer (2026-12-27):** every surface outside Protocols printed at A4 and US Letter,
+  portrait and landscape, in both themes, with the text of each page extracted and checked for content lost,
+  clipped, garbled, duplicated at a page join or printed as a meaningless control. Eight faults, all fixed in
+  7.25.1.
+
 - **Every way a number reaches the app (2026-12-27):** all 44 numeric fields outside Protocols × 10 locales
   (en-US, en-GB, de-DE, fr-FR, es-ES, pt-BR, ru-RU, pl-PL, hi-IN, ar-EG) × comma and point decimals, grouped
   thousands, signs, spaces, Arabic-Indic, Devanagari and fullwidth digits, paste, autofill and trailing units —

@@ -426,12 +426,20 @@ describe('print and display settings', { timeout: 60000 }, () => {
     expect(await theme()).toBe('dark');
     await page.emulateMedia({ media: 'print' });
     await page.evaluate(() => dispatchEvent(new Event('beforeprint')));
-    expect(await shown()).toEqual(['#encounter-title']);
+    // With a note generated the paper carries the note on its own pages, not the form it came from, so the
+    // Encounter's own title goes with the form (PRINT-06, tests/print-2026-12-27.test.jsx).
+    expect(await shown()).toEqual([]);
+    expect(await page.locator('.encounter-print-sheet').isVisible()).toBe(true);
     expect(await theme()).toBe('light');
     // White paper: fills are printed, so a page background would be too.
     expect(await page.evaluate(() => ['html', 'body', '.workspace-shell'].map(selector => getComputedStyle(document.querySelector(selector)).backgroundColor))).toEqual(Array(3).fill('rgba(0, 0, 0, 0)'));
-    expect(await note.evaluate(node => node.scrollHeight - node.clientHeight)).toBeLessThanOrEqual(1);
-    expect(contrast(await style('#tabpanel-encounter h2', 'color'), 'rgb(255, 255, 255)')).toBeGreaterThanOrEqual(4.5);
+    // The whole note, printed from a block of its own rather than the text area: Chrome fragments a form control's
+    // inner box without honouring its line boxes, and a text area taller than the page was cut and repeated.
+    expect(await note.isVisible()).toBe(false);
+    const sheet = page.locator('.encounter-print-sheet pre');
+    expect(await sheet.evaluate(node => node.scrollHeight - node.clientHeight)).toBeLessThanOrEqual(1);
+    expect(await sheet.evaluate(node => node.textContent)).toBe(await note.inputValue());
+    expect(contrast(await style('.encounter-print-sheet h2', 'color'), 'rgb(255, 255, 255)')).toBeGreaterThanOrEqual(4.5);
     await page.evaluate(() => dispatchEvent(new Event('afterprint')));
     expect(await theme()).toBe('dark');
     // Protocols prints as it is on screen.
