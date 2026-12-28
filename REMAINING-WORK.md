@@ -4,17 +4,32 @@ Open items only, checked against the code on December 26, 2026. Finished work is
 
 ## Owner decisions
 
+Each item below carries a recommendation from the review of December 2026. They are recommendations, not
+decisions: every one of these is the owner’s call, and four of them concern the Protocols tab, which this
+review did not change.
+
+
 - **Protocols and the 2026 ICH guideline:** the tab, the evidence records locked with it (`src/evidence/`) and `src/guidelines/ich-2022.json` still follow the 2022 AHA/ASA edition, replaced on December 17, 2026. The [December notes](docs/protocols-review-notes-2026-12.md) list the differences found and a few ischemic stroke points.
+  Recommendation (2026-12-28): the most clinically significant open item in this repository. Authorise a scoped update to the ICH content alone, reviewed before it ships; the December notes list every difference found.
 - **Protocols, earlier observations:** the [October notes](docs/protocols-review-notes-2026-10.md) list content and behavior points that still need a decision.
+  Recommendation (2026-12-28): work the October notes as one pass once the ICH decision above is made, so the tab is opened once rather than twice.
 - **Protocols and the new Encounter checks:** some checks added in 7.16.0 show only in the case bar, the Encounter and its notes: the dose hold by time since LKW, the BP cues for low values and beyond 24 h, glucose below 60 mg/dL, more anticoagulant names and the check of the recorded dose.
+  Recommendation (2026-12-28): mirror them on the tab. A check that fires in the case bar and the note but not on the tab a clinician is reading is a disagreement between two screens about the same patient.
 - **Calculated dose in the copied note (task-flow-13):** before treatment the note says "Recommended" without agent or dose, so that a calculated dose cannot read as given. The owner can decide otherwise.
+  Recommendation (2026-12-28): keep as released. A calculated dose that reads as an administered one is the more dangerous error, and that is the reasoning already applied to the dose hold.
 - **Two Encounter rules (encounter-07, -08):** a head CT timed before the LKW shows a caution but does not hold the IVT screen. The words "DOAC", "NOAC", "LMWH" and "blood thinner" in the medication list hold nothing, because "no DOAC" would then hold the dose.
+  Recommendation (2026-12-28): keep both as they are. A mistyped date is far commoner than a genuinely impossible scan, and a hold that fires on a typo teaches people to override holds; "no DOAC" in a medication list would hold the dose for a patient who is not anticoagulated.
 - **Protocols copy buttons (ENG-10):** a blocked clipboard fails without a message for the extended-window script and the safety pause (`src/pocket-cards.jsx`, locked).
+  Recommendation (2026-12-28): give them the same clipboard fallback the Encounter has. A copy that fails silently is worse on a card meant to be carried than anywhere else in the app.
 - **Content-Security-Policy (PWA-04):** none is set, because a page-wide policy would also govern Protocols.
+  Recommendation (2026-12-28): add one. It constrains where scripts may load from, not what the page says, so the tab’s content and behaviour are unaffected — but it is a Protocols-touching change, so it needs the owner’s word.
 - **Shared origin (PWA-03):** other pages on `rkalani1.github.io` can write to this site's caches; only a separate domain would prevent that.
+  Recommendation (2026-12-28): only worth a separate domain if anything else will be hosted on this GitHub Pages account. If this stays the only site there, the risk is theoretical.
 - **mRS wording (copy-05, copy-07):** Encounter, notes, Trials and Calculators use five names and three sets of descriptors. One agreed wording is needed first, because it changes note output.
+  Recommendation (2026-12-28): standardise on the modified Rankin 0–6 descriptors as the AHA publishes them, propagated to the Encounter, the notes, Trials and Calculators together. It changes note output, which is why one agreed wording is needed before any of it.
 - **Old GitHub items:** issues #28, #30, #32, #109, #114, #215, #263, #271, #282 and #285 and pull requests #26, #113, #137, #141, #191, #194, #196, #214, #270 and #284 are already covered or were written for the app before the 7.0.0 redesign. The owner can close them.
 
+  Recommendation (2026-12-28): close them with a one-line note naming what superseded each. They predate the 7.0.0 redesign and describe an app that no longer exists.
 ## Decisions already made
 
 Kept here so a later pass does not reopen them.
