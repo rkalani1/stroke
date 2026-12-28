@@ -24,6 +24,21 @@ Kept here so a later pass does not reopen them.
 
 ## Verified by enumeration
 
+- **What two windows of the app do to each other (2026-12-27):** all five storage keys in both storage areas, two
+  tabs in one context and in two, a window opened from a link, a duplicated tab with its original open and closed,
+  both windows keeping at once, one discarding while the other holds, the twelve-hour limit expiring in one, a
+  storage event mid-edit, a version change between them, private browsing where storage throws, and storage full.
+  Three defects, all fixed in 7.26.0; the first was the most serious of the whole review.
+- **What a screen reader announces, step by step (2026-12-27):** the announcement stream through a full encounter —
+  diagnosis, demographics, times, the NIHSS item by item, the safety checklist, a dose appearing, changing and held,
+  a caution, an applied score, the note, a surface change — read from accessibility snapshots after each action.
+  Seven defects fixed in 7.26.0; two claims were refuted on the evidence that the dose figure is announced correctly.
+- **The generated note as a document (2026-12-27):** all 224 diagnosis × context × format combinations, twice each
+  (fully and minimally populated), each note checked against the state that produced it. Nine defects, all fixed in
+  7.26.0.
+- **Every empty, no-result and failed state (2026-12-27):** about 700 reached, including 146 zero-result screener
+  combinations. Six defects, all fixed in 7.26.0.
+
 - **What comes out of the printer (2026-12-27):** every surface outside Protocols printed at A4 and US Letter,
   portrait and landscape, in both themes, with the text of each page extracted and checked for content lost,
   clipped, garbled, duplicated at a page join or printed as a meaningless control. Eight faults, all fixed in

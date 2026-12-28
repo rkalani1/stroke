@@ -215,6 +215,14 @@ const precache = corePrecacheBytes();
 // all JS 306.2 KB gzip / 992.6 KB raw; tailwind.css 125.9 KB. Reviewed ceilings keep ~2% headroom again:
 // initial 152 KB gzip, all JS 312 KB gzip and all JS 1008 KB raw; the initial-raw and CSS ceilings are unchanged,
 // with 1.0% and 1.6% left.
+// 2026-12-28 v7.26.0 (reviewed raise): a seventh round enumerated what two windows of the app do to each
+// other and found the worst defect of the review — a duplicated tab inherited the whole kept encounter and
+// dosed thrombolysis on the previous patient's weight. The fix makes a kept copy prove it belongs to the
+// window reading it (a single-use claim plus a BroadcastChannel liveness check in src/encounter-persistence.js
+// and src/app.jsx), and the round's other fixes add a live-region helper and honest empty-state wording, all
+// in the page's first download. Measured at the release build: initial 441.5 KB raw. Ceiling raised to 456 KB,
+// keeping ~3.2% headroom; every other ceiling is unchanged and inside its own. One patient's weight reaching
+// another patient's dose is not a trade worth 4 KB of transfer.
 // 2026-12-27 v7.25.1 (reviewed raise): every surface was printed at A4 and US Letter, both orientations and
 // themes, and the extracted text checked — the Trials eligibility table printed no criteria at all, a note
 // crossing a page break printed garbled, and a restored encounter printed without its entries. The fixes add
@@ -248,7 +256,7 @@ const checks = [
     id: 'app-js-raw',
     label: 'Initial module graph (raw)',
     actual: sumSizes(manifest.initial, sizeOf),
-    budget: 448 * KB, // 7.16.0 (measured 424.8 KB); before 7.16.0 400 KB: 7.15.0 (measured 393.5 KB); 7.12.0 was 390 KB: 7.12.0 (measured 381.7 KB); 7.9.0 was 380 KB: 7.9.0 (measured 376.9 KB; 377.4 KB at the final build); 7.8.0 was 376 KB (measured 366.5 KB)
+    budget: 456 * KB, // 7.16.0 (measured 424.8 KB); before 7.16.0 400 KB: 7.15.0 (measured 393.5 KB); 7.12.0 was 390 KB: 7.12.0 (measured 381.7 KB); 7.9.0 was 380 KB: 7.9.0 (measured 376.9 KB; 377.4 KB at the final build); 7.8.0 was 376 KB (measured 366.5 KB)
     unit: MB,
     unitLabel: 'MB',
     note: 'parse/execute cost scales with this, not the gzip figure',

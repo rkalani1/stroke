@@ -1,5 +1,27 @@
 # CHANGELOG
 
+## v7.26.0 — 2026-12-28 — A kept encounter belongs to one window
+
+A seventh round enumerated four things nothing had looked at: what two windows of the app do to each other, what
+a screen reader actually announces step by step, the generated note across all 224 diagnosis × context × format
+combinations, and some 700 empty, no-result and failed states. Twenty-five defects.
+
+- **A duplicated tab inherited the whole kept encounter.** Chromium clones a tab's storage into "Duplicate tab",
+  "Reopen closed tab" and session restore, so a second window mounted with the previous patient's weight, blood
+  pressure, glucose, last known well, CT review and history — announced as "restored from this tab", where nothing
+  had been entered — and the tenecteplase dose was then computed on that weight. A kept copy must now prove it
+  belongs to the window reading it: a single-use claim, checked between live windows, and a copy that cannot prove
+  it is cleared and the reason given. Where nothing can settle it, the banner no longer claims provenance it does
+  not have.
+- **A copy confirmation no longer outlives the clipboard.** "Copied ✓" stood in one window while another window's
+  note sat in the clipboard, so patient B's note could be pasted into patient A's chart.
+- **A refused number keeps the value already recorded.** Typing something unreadable over a recorded blood
+  pressure blanked it, leaving the pre-thrombolysis check with nothing to check.
+- **A recorded anticoagulant reversal reaches the note**, and the team handoff carries the pre-thrombolysis blood
+  pressure and the documenting clinician it was dropping.
+- **Nine quieter announcements**, including a silent score withdrawal and an eight-message burst on choosing the
+  diagnosis, and six empty or failed states that said nothing or named the wrong remedy.
+
 ## v7.25.1 — 2026-12-27 — What is on the screen is what comes out of the printer
 
 A clinical note goes into a chart and a card gets carried, so every surface was printed at A4 and US Letter,
