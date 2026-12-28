@@ -419,11 +419,16 @@ describe('notes: times and order (07, 21, 51)', () => {
       expect(note(given(), format, 'video', later), format).toContain(SCHEDULE);
     }
   });
-  it('does not repeat the visit type as the complaint', () => {
-    const first = (context, chiefComplaint) => note(ischemic({ context, note: { chiefComplaint } })).split('\n')[0];
+  it('prints the chief complaint once, on its own line, and never in place of the visit type', () => {
+    const text = (context, chiefComplaint) => note(ischemic({ context, note: { chiefComplaint } }));
+    const first = (context, chiefComplaint) => text(context, chiefComplaint).split('\n')[0];
     expect(first('follow-up', 'Stroke follow-up')).toBe('Reason for Consultation: Stroke follow-up');
     expect(first('acute', 'acute stroke evaluation.')).toBe('Reason for Consultation: Acute stroke evaluation');
-    expect(first('follow-up', 'Left facial droop')).toBe('Reason for Consultation: Stroke follow-up — Left facial droop');
+    // The header names the visit; the complaint has its own line below it, and is not appended to the header as well.
+    expect(first('follow-up', 'Left facial droop')).toBe('Reason for Consultation: Stroke follow-up');
+    const droop = text('follow-up', 'Left facial droop');
+    expect(droop).toContain('\nChief complaint: Left facial droop\n');
+    expect(droop.match(/Left facial droop/g)).toHaveLength(1);
   });
 });
 

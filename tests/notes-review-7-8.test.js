@@ -111,7 +111,7 @@ describe('EN-03 BP text', () => {
     const phone = buildSummary(missing, NOW);
     expect(phone).toContain('BP (mmHg): not documented; Glucose (mg/dL): not documented');
     const handoff = buildSummary({ ...missing, documentFormat: 'handoff' }, NOW);
-    expect(handoff).toContain('\nBP: not documented\n');
+    expect(handoff).toContain('\nVitals: BP not documented\n');
     expect(handoff).toContain('Labs: Glucose not documented; Platelets not documented; INR not documented');
     for (const text of allOutputs(make({ note: { diagnosisCategory: 'ischemic', presentingBP: '180/' } }))) {
       expect(text).toContain('[BP incomplete: systolic 180, diastolic not documented; correct before interpretation]');

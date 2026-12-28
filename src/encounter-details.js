@@ -2,7 +2,7 @@
 // These fields record clinician observations and plans; none determine care.
 import { supplementaryResult, supplementaryReviewed } from './supplementary-calculators.js';
 import { numericInput } from './encounter-clinical-review.js';
-import { treatmentRecorded } from './encounter-timeline.js';
+import { treatmentRecorded, reversalRecorded, RETAINED_REVERSAL_NOTE } from './encounter-timeline.js';
 
 const choice = (key, label, options, extra = {}) => ({ key, label, type: 'select', options: options.map(option => Array.isArray(option) ? option : [option, option]), ...extra });
 const text = (key, label, extra = {}) => ({ key, label, type: 'textarea', ...extra });
@@ -300,34 +300,43 @@ function formatField(field, value, values, now) {
   return source;
 }
 
-// Entries the Encounter keeps acting on whatever the "Post-treatment review" select now says: with an administration
-// recorded it raises its critical alert on a recorded hemorrhage grade or angioedema unconditionally (Encounter.jsx
-// postLyticComplication), while both fields are shown only for an IV-thrombolysis review. Clearing or switching that
-// select therefore left the note silent about a complication the screen was still acting on, so a retained entry
-// travels with the note, marked as retained, rather than disappearing from it.
-const RETAINED_POST_LYTIC_FIELDS = ['hemorrhagicTransformation', 'postTreatmentAngioedema'];
+// Entries the app keeps acting on after the field that shows them has gone. Clearing or switching the select that
+// governs them left the note silent about something the screen or the clinician was still acting on, so a retained
+// entry travels with the note, marked as retained, rather than disappearing from it:
+//  - a post-lytic hemorrhage grade or angioedema, which the Encounter alerts on unconditionally once an administration
+//    is recorded (Encounter.jsx postLyticComplication) although both fields are shown only for an IV-thrombolysis review;
+//  - a recorded anticoagulant reversal, which is a drug given: it survives a change of working diagnosis the way a
+//    recorded reperfusion treatment does (encounter-timeline.js reversalRecorded).
+const RETAINED_ENTRY_SETS = [
+  { keys: ['hemorrhagicTransformation', 'postTreatmentAngioedema'], when: state => administrationRecorded(state),
+    note: 'retained from an earlier post-treatment review; the Encounter still acts on it' },
+  { keys: ['ichReversalStatus', 'ichReversalDetails'], when: reversalRecorded, note: RETAINED_REVERSAL_NOTE }
+];
 // Field definitions by key, built once: the group listing filters them per state, and a retained entry is one the
 // filtered listing dropped, so it has to come from the unfiltered definitions.
 const DETAIL_FIELDS_BY_KEY = new Map(ENCOUNTER_DETAIL_GROUPS.flatMap(group => group.fields.map(field => [field.key, { group: group.id, field }])));
 const administrationRecorded = state => Boolean(state.actions?.administered && state.drug && state.actions?.administrationTime);
 export function formatEncounterDetails(state, now = Date.now(), { omit = [] } = {}) {
   const values = state.details || {};
-  const visible = getEncounterDetailGroups(state);
-  // With neither field recorded — the ordinary case — the retained-entry lookup is skipped entirely. A recorded
-  // administration keeps the Post-reperfusion group visible, so a retained line always has its group to sit in.
-  const candidates = administrationRecorded(state) ? RETAINED_POST_LYTIC_FIELDS.filter(key => !omit.includes(key) && hasValue(values[key])) : [];
-  const shown = candidates.length ? new Set(visible.flatMap(group => group.fields.map(field => field.key))) : null;
-  const retained = shown ? candidates.filter(key => !shown.has(key)).map(key => DETAIL_FIELDS_BY_KEY.get(key)) : [];
-  return visible.map(group => ({
-    id: group.id,
-    title: group.title,
-    lines: [...group.fields.filter(field => !omit.includes(field.key)).flatMap(field => {
-      if (field.type === 'worksheet') return field.result ? [`${field.label}: ${field.result.score}/${field.result.max}${worksheetCautions(field.result).map(text => ` [${text}]`).join('')}`] : [];
-      return hasValue(values[field.key]) ? [`${field.label}: ${formatField(field, values[field.key], values, now)}${field.flag?.(state) || ''}`] : [];
-    }),
-    ...retained.filter(entry => entry.group === group.id)
-      .map(({ field }) => `${field.label}: ${formatField(field, values[field.key], values, now)} [retained from an earlier post-treatment review; the Encounter still acts on it]`)]
-  })).filter(group => group.lines.length);
+  const visible = new Map(getEncounterDetailGroups(state).map(group => [group.id, group]));
+  // With none of these entries recorded — the ordinary case — the retained-entry lookup is skipped entirely.
+  const candidates = RETAINED_ENTRY_SETS.filter(set => set.when(state))
+    .flatMap(set => set.keys.filter(key => !omit.includes(key) && hasValue(values[key])).map(key => ({ key, note: set.note })));
+  const shown = candidates.length ? new Set([...visible.values()].flatMap(group => group.fields.map(field => field.key))) : null;
+  const retained = shown ? candidates.filter(({ key }) => !shown.has(key)).map(entry => ({ ...entry, ...DETAIL_FIELDS_BY_KEY.get(entry.key) })) : [];
+  const retainedLine = ({ field, note }) => `${field.label}: ${formatField(field, values[field.key], values, now)} [${note}]`;
+  // Walked in canonical order, not in the order of the visible groups, so a retained entry whose own group is hidden
+  // for the current diagnosis (an ICH reversal in an ischemic encounter) still reaches the note, in its usual place.
+  return ENCOUNTER_DETAIL_GROUPS.map(({ id, title }) => {
+    const group = visible.get(id);
+    return { id, title, lines: [
+      ...(group ? group.fields.filter(field => !omit.includes(field.key)).flatMap(field => {
+        if (field.type === 'worksheet') return field.result ? [`${field.label}: ${field.result.score}/${field.result.max}${worksheetCautions(field.result).map(text => ` [${text}]`).join('')}`] : [];
+        return hasValue(values[field.key]) ? [`${field.label}: ${formatField(field, values[field.key], values, now)}${field.flag?.(state) || ''}`] : [];
+      }) : []),
+      ...retained.filter(entry => entry.group === id).map(retainedLine)
+    ] };
+  }).filter(group => group.lines.length);
 }
 
 // Scan retained hidden entries too, including fields not recognized by the UI.
