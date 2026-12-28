@@ -107,7 +107,8 @@ describe('a contradicted checklist "No" holds the Encounter screen and the case-
   const at = Date.parse('2026-10-21T14:00:00-07:00');
   const candidate = (patch = {}) => merge({ drug: 'TNK', nihssSource: 'reported', reportedNihss: '4', ...patch,
     note: { diagnosisCategory: 'ischemic', age: '58', sex: 'M', weight: '84', premorbidMRS: '0', lkwDate: '2026-10-21', lkwTime: '12:30', presentingBP: '162/88', glucose: '104', ctHemorrhageStatus: 'absent', disablingDeficit: true, plateletCount: '240', inr: '1.0', lastDOACType: 'none', tnkContraindicationChecklist: allNo, ivtContraindicationsReviewed: true, ...patch.note } });
-  const ivtScreen = html => html.match(/<p role="status"><b>IVT<\/b> <span>([^<]*)/)?.[1];
+  // aria-live="off" on the first render of the row (src/components/live-region.js) sits between <p and role here.
+  const ivtScreen = html => html.match(/<p[^>]*role="status"><b>IVT<\/b> <span>([^<]*)/)?.[1];
   const endocarditis = { details: { specialContext: 'Infective endocarditis' } };
   const answeredYes = { ...endocarditis, note: { tnkContraindicationChecklist: { ...allNo, infectiveEndocarditis: true } } };
 

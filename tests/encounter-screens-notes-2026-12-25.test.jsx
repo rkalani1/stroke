@@ -48,7 +48,9 @@ const decode = html => html.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replac
 const render = (state, now = NOW) => decode(renderToStaticMarkup(<Encounter state={state} update={() => {}} now={now} onGenerate={() => {}} onCopy={() => {}} copyStatus="" />));
 const codeView = state => { globalThis.sessionStorage = { getItem: () => 'code', setItem() {} }; try { return render(state).split('data-code-strip')[1].split('id="context"')[0]; } finally { delete globalThis.sessionStorage; } };
 // The screen line as "tone: text".
-const screen = (kind, state, now) => { const [, tone, text] = new RegExp(`data-tone="(\\w+)"><p role="status"><b>${kind}</b> <span>([^<]*(?:<(?!/span)[^<]*)*)</span>`).exec(render(state, now)); return `${tone}: ${text}`; };
+// The row's <p> carries aria-live="off" on its first render, so that a section opening does not read its screens out
+// as if they had just changed (src/components/live-region.js); a static render never reaches the render that drops it.
+const screen = (kind, state, now) => { const [, tone, text] = new RegExp(`data-tone="(\\w+)"><p[^>]*role="status"><b>${kind}</b> <span>([^<]*(?:<(?!/span)[^<]*)*)</span>`).exec(render(state, now)); return `${tone}: ${text}`; };
 const ivt = (state, now) => screen('IVT', state, now), evt = state => screen('EVT', state);
 const note = (state, documentFormat = 'consultation', consultationType = 'video', now = NOW) => buildSummary({ ...state, documentFormat, consultationType }, now);
 const line = (text, label) => text.split('\n').find(entry => entry.startsWith(`${label}: `))?.slice(label.length + 2);
@@ -462,7 +464,7 @@ describe('notes: treatment (09, 15, 30, 36)', () => {
     const HISTORY = 'from the index stroke (follow-up encounter); confirm against the acute record', later = NOW + 90 * 86400000;
     const visit = given({ context: 'follow-up' });
     for (const format of FORMATS) expect(line(note(visit, format, 'video', later), 'Recorded reperfusion treatment'), format).toBe(HISTORY);
-    expect(render(visit, later)).toContain('data-tone="neutral" role="status">Recorded reperfusion treatment: from the index stroke (follow-up encounter). It stays in every note and the case bar; confirm it against the acute record.<');
+    expect(render(visit, later)).toMatch(/data-tone="neutral"[^>]*role="status">Recorded reperfusion treatment: from the index stroke \(follow-up encounter\)\. It stays in every note and the case bar; confirm it against the acute record\.</);
     const mimic = given({ context: 'follow-up', note: { diagnosisCategory: 'mimic' } });
     expect(line(note(mimic, 'consultation', 'video', later), 'Recorded reperfusion treatment')).toBe('[follow-up / review context, not acute ischemic stroke; reconcile]');
     expect(render(mimic, later)).toContain('not acute ischemic stroke. It stays in every note and the case bar; reconcile.');

@@ -166,7 +166,8 @@ describe('an entry the app cannot read as written is refused, never reshaped', {
     expect(await weight.inputValue()).toBe('');
     expect(await messageUnder(weight)).toBe(UNREADABLE);
     expect(await weight.getAttribute('aria-invalid')).toBe('true');
-    expect(await page.locator('#calc-alteplase .workspace-result').innerText()).toContain('Select a drug and enter weight.');
+    // TNK is selected, so the panel asks for the weight alone (tests/live-announcements-2026-12-27.test.jsx).
+    expect(await page.locator('#calc-alteplase .workspace-result').innerText()).toContain('Enter the weight.');
   });
 
   it('refuses a comma entry that reads two ways, and says which two', async () => {

@@ -52,6 +52,8 @@ export function entrySource({ base, typed, stale }, control) {
  */
 export function useNumericEntry({ value, onChange, range }) {
   const typed = React.useRef(FRESH);
+  // The control itself, so the value a refusal keeps can be written back over the characters it could not read.
+  const field = React.useRef(null);
   const [entry, setEntry] = React.useState({ issue: undefined, value });
   // A value the surface replaced by itself (a new encounter, a unit switch, an imported fact) is a new
   // entry: nothing typed before it still describes the field, and no refusal of it still stands.
@@ -60,13 +62,24 @@ export function useNumericEntry({ value, onChange, range }) {
     setEntry({ issue: undefined, value });
   }
   const resolve = control => {
-    // Leaving the field after a refusal finds it empty, because the refusal emptied it. That is not an entry
-    // cleared on purpose: the message stands until something is typed into the field again.
-    if (entry.issue !== undefined && typed.current.stale && control === '' && String(value ?? '') === '') return;
+    // Leaving the field after a refusal, or returning to it and leaving again, reports the value the refusal
+    // kept. That is not an entry made or cleared on purpose: the message, and the value under it, stand until
+    // something is typed into the field again.
+    if (entry.issue !== undefined && typed.current.stale && control === String(entry.value ?? '')) return;
     const reading = readNumericEntry(entrySource(typed.current, control), { range });
-    const next = reading.status === 'ok' ? reading.text : '';
-    // A refused entry records nothing and leaves the field empty, as the app already does for an entry no
-    // control could read: the next character typed starts a fresh reading rather than extending a refusal.
+    const refusal = reading.status !== 'ok' && reading.status !== 'empty';
+    // RECORDING NOTHING IS NOT RECORDING AN EMPTY FIELD. A refused entry used to write '' over whatever the
+    // field already held, so "16e" typed over a recorded 150 left the systolic blank, the pre-IVT 185/110
+    // check with no value to check and the case bar reading "BP - not entered". A type="number" control
+    // reports an entry it could not read as an empty value, which is exactly the entry this reader exists to
+    // refuse, so the field goes back to what it held when this entry began and the message says the new entry
+    // was not taken. An entry genuinely cleared (Delete over the value) reads as 'empty', not as a refusal.
+    const held = String((typed.current.stale ? value : typed.current.recorded) ?? '');
+    const next = reading.status === 'ok' ? reading.text : refusal ? held : '';
+    // The control is left holding the characters it could not read, and reports them as '' (badInput): the kept
+    // value is written back, so the screen, the control and the record all say the same thing.
+    if (refusal && field.current && field.current.value !== next) field.current.value = next;
+    // The next character typed starts a fresh reading rather than extending a refusal.
     typed.current = reading.status === 'ok' ? typed.current : FRESH;
     if (entry.issue !== reading.message || entry.value !== next) setEntry({ issue: reading.message, value: next });
     if (next !== value) onChange(next);
@@ -75,14 +88,16 @@ export function useNumericEntry({ value, onChange, range }) {
     issue: entry.issue,
     onChange: resolve,
     handlers: {
-      onFocus: () => { typed.current = FRESH; },
-      onPointerDown: () => { typed.current = FRESH; },
+      onFocus: event => { field.current = event.target; typed.current = FRESH; },
+      onPointerDown: event => { field.current = event.target; typed.current = FRESH; },
       onKeyDown: event => { if (RESTART_KEY.test(event.key) || event.ctrlKey || event.metaKey) typed.current = FRESH; },
       onBeforeInput: event => {
-        if (typed.current.stale) typed.current = { base: event.target.value ?? '', typed: '', stale: false };
+        field.current = event.target;
+        // `recorded` is what the field held when this entry began: what a refusal of it leaves standing.
+        if (typed.current.stale) typed.current = { base: event.target.value ?? '', typed: '', stale: false, recorded: value };
         typed.current = { ...typed.current, typed: typed.current.typed + (event.data ?? '') };
       },
-      onBlurCapture: event => resolve(event.target.value)
+      onBlurCapture: event => { field.current = event.target; resolve(event.target.value); }
     }
   };
 }
