@@ -16,10 +16,10 @@ const root = fileURLToPath(new URL('../', import.meta.url)), ORIGIN = 'http://st
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const APP_VERSION = read('src/app.jsx').match(/const APP_VERSION = '([^']+)'/)[1];
 const CLEARED = {
-  version: 'The kept entries from this tab were cleared: the app has been updated since they were saved.',
-  unreadable: "The kept entries from this tab were cleared: the time they were saved at could not be read, or this device's clock has moved backwards since. Check the device clock — event times and treatment windows are read from it.",
-  expired: 'The kept entries from this tab were cleared: they reached the 12-hour limit.',
-  damaged: 'The kept entries from this tab were cleared: the saved copy could not be read. Nothing from it was restored — re-enter what this encounter needs.'
+  version: 'The kept entries were cleared: the app has been updated since they were saved.',
+  unreadable: "The kept entries were cleared: the time they were saved at could not be read, or this device's clock has moved backwards since. Check the device clock — event times and treatment windows are read from it.",
+  expired: 'The kept entries were cleared: they reached the 12-hour limit.',
+  damaged: 'The kept entries were cleared: the saved copy could not be read. Nothing from them was restored — re-enter what this encounter needs.'
 };
 
 describe('restoreEncounter reports a saved time it cannot trust (sweep-03)', () => {
@@ -104,11 +104,11 @@ describe('the banners for a kept encounter (sweep-02, sweep-03)', { timeout: 900
     await rewrite({ savedAt: Date.parse('2026-12-26T23:30:00') });
     await reload();
     expect(await page.inputValue('#input-age')).toBe('71');
-    expect(await restoredBanner()).toBe('Encounter restored from this tab as of Dec 26, 11:30 PM. Use New encounter for a different patient.');
+    expect(await restoredBanner()).toBe('Encounter restored from entries kept in this browser as of Dec 26, 11:30 PM, not necessarily in this window. Check this is the patient in front of you; use New encounter for a different patient.');
     // Saved earlier the same day: the date would be noise, so the banner stays as it was.
     await rewrite({ savedAt: Date.parse('2026-12-27T08:15:00') });
     await reload();
-    expect(await restoredBanner()).toBe('Encounter restored from this tab as of 8:15 AM. Use New encounter for a different patient.');
+    expect(await restoredBanner()).toBe('Encounter restored from entries kept in this browser as of 8:15 AM, not necessarily in this window. Check this is the patient in front of you; use New encounter for a different patient.');
   });
 
   it('says a saved time could not be read rather than calling current entries 12 hours old', async () => {

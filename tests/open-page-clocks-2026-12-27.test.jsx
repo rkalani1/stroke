@@ -2,7 +2,7 @@
 // across a night shift crosses midnight without a single interaction, and two lines that answer "is this still
 // current?" were read from a clock that had stopped:
 //
-//  * shift-01  On a kept encounter with no recorded time, "Encounter restored from this tab as of 11:46 PM."
+//  * shift-01  On a kept encounter with no recorded time, "Encounter restored from entries kept in this browser as of 11:46 PM."
 //              never gained its calendar date. src/app.jsx runs the shell clock only when a timestamp has been
 //              recorded, so `now` stayed at the value captured when the page loaded and the banner — the app's
 //              own "only cue that says whether the restored case is still the patient in front of the
@@ -101,16 +101,16 @@ describe('a restored encounter with no recorded time, held across midnight (shif
     await settle();
     await page.locator('#input-age').waitFor();
     expect(await page.inputValue('#input-glucose')).toBe('104');
-    expect(await banner()).toBe('Encounter restored from this tab as of 11:46 PM. Use New encounter for a different patient.');
+    expect(await banner()).toBe('Encounter restored from entries kept in this browser as of 11:46 PM, not necessarily in this window. Check this is the patient in front of you; use New encounter for a different patient.');
     // Now nothing is touched but the clock. Half an hour later the page is on the next calendar day, so the
     // restore's own date is the whole point of the banner.
     await waitOut(0.5);
     expect(await localClock()).toBe('2027-01-15T00:22');
-    await poll(banner).toBe('Encounter restored from this tab as of Jan 14, 11:46 PM. Use New encounter for a different patient.');
+    await poll(banner).toBe('Encounter restored from entries kept in this browser as of Jan 14, 11:46 PM, not necessarily in this window. Check this is the patient in front of you; use New encounter for a different patient.');
     // And it stays dated twelve hours further on, still untouched.
     await waitOut(12);
     expect(await localClock()).toBe('2027-01-15T12:22');
-    expect(await banner()).toBe('Encounter restored from this tab as of Jan 14, 11:46 PM. Use New encounter for a different patient.');
+    expect(await banner()).toBe('Encounter restored from entries kept in this browser as of Jan 14, 11:46 PM, not necessarily in this window. Check this is the patient in front of you; use New encounter for a different patient.');
   });
 
   it('still leaves a restore from the same day bare', async () => {
@@ -122,11 +122,11 @@ describe('a restored encounter with no recorded time, held across midnight (shif
     await page.reload();
     await settle();
     await page.locator('#input-age').waitFor();
-    expect(await banner()).toBe('Encounter restored from this tab as of 8:15 AM. Use New encounter for a different patient.');
+    expect(await banner()).toBe('Encounter restored from entries kept in this browser as of 8:15 AM, not necessarily in this window. Check this is the patient in front of you; use New encounter for a different patient.');
     // Four hours of the same day add no date.
     await waitOut(4);
     expect(await localClock()).toBe('2027-01-14T12:19');
-    expect(await banner()).toBe('Encounter restored from this tab as of 8:15 AM. Use New encounter for a different patient.');
+    expect(await banner()).toBe('Encounter restored from entries kept in this browser as of 8:15 AM, not necessarily in this window. Check this is the patient in front of you; use New encounter for a different patient.');
   });
 });
 
