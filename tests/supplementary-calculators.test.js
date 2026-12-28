@@ -224,8 +224,12 @@ describe('mounted calculator controls', { timeout: 30000 }, () => {
     expect(await page.evaluate(()=>window.model.supplementary.abcd2.reviewed)).toBe(false);
     expect(await apply.isDisabled()).toBe(true);await attest.check();expect(await apply.isEnabled()).toBe(true);
     await apply.click();expect(await page.evaluate(()=>window.model.dapt.abcd2)).toBe(0);expect(await page.locator('#calc-abcd2').getByText('In Encounter: 0').count()).toBe(1);
-    await page.evaluate(()=>window.editShared('age',''));expect(await page.getByRole('status').textContent()).toBe('ABCD²: Pending — Encounter age missing');expect(await page.evaluate(()=>window.model.dapt.abcd2)).toBe('');expect(await attest.isChecked()).toBe(false);expect(await apply.isDisabled()).toBe(true);
-    await page.evaluate(()=>window.editShared('age','59'));expect(await page.getByRole('status').textContent()).toContain('ABCD²: 0/7');expect(await attest.isChecked()).toBe(false);expect(await apply.isDisabled()).toBe(true);
+    // Withdrawing the applied score keeps its region and states the withdrawal, so there are now two status regions in
+    // the sheet: the result and the badge. The result is read by its own class.
+    const result=page.locator('#calc-abcd2 .calc-result');
+    await page.evaluate(()=>window.editShared('age',''));expect(await result.textContent()).toBe('ABCD²: Pending — Encounter age missing');expect(await page.evaluate(()=>window.model.dapt.abcd2)).toBe('');expect(await attest.isChecked()).toBe(false);expect(await apply.isDisabled()).toBe(true);
+    expect(await page.locator('#calc-abcd2 .calc-applied').textContent()).toBe('ABCD² no longer applied to the Encounter.');
+    await page.evaluate(()=>window.editShared('age','59'));expect(await result.textContent()).toContain('ABCD²: 0/7');expect(await attest.isChecked()).toBe(false);expect(await apply.isDisabled()).toBe(true);
     expect(await page.getByRole('link',{name:'Edit in Encounter'}).getAttribute('href')).toBe('#/encounter');
   });
   it('handles an unknown malformed route safely',async()=>{

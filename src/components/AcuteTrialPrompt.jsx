@@ -1,4 +1,5 @@
 import React from 'react';
+import { liveOnArrival, useLiveAfterMount } from './live-region.js';
 
 // Studies with an acute enrollment window that the facts entered so far do not rule out, shown inside the Encounter
 // during an acute consultation. The Trials screener's own modules run it (loaded on demand, so the Encounter's first load is
@@ -46,8 +47,13 @@ export default function AcuteTrialPrompt({ state, now, compact }) {
   // A failure recorded before a later retry succeeded is not reported.
   const screenUnavailable = (loadFailed && !modules) || screen.threw;
   const icaLesion = state.note.diagnosisCategory === 'ischemic' && (state.note.vesselOcclusion || []).includes('ICA');
-  if (!relevant || (!trials.length && !icaLesion && !screenUnavailable)) return null;
-  return <li data-tone="neutral" data-acute-trials><div role="status"><b>Trials</b><div>
+  // The row arrives once the screener modules have downloaded, long after this component first rendered, so its
+  // status region is told when it is on screen: a region inserted already holding this list was read out in full
+  // the moment a working diagnosis was chosen (src/components/live-region.js).
+  const shown = Boolean(relevant && (trials.length || icaLesion || screenUnavailable));
+  const live = useLiveAfterMount(shown);
+  if (!shown) return null;
+  return <li data-tone="neutral" data-acute-trials><div aria-live={liveOnArrival(live, 'status')} role="status"><b>Trials</b><div>
     {screenUnavailable && <p>Screen unavailable in this tab: no study was ruled in or out. <a href="#/trials/screener">Open the screener</a>, or reload when connected.</p>}
     {trials.length > 0 && <p>Not ruled out so far{compact ? '' : ' (enrollment window)'}: {trials.map(trial => compact ? trial.acronym : `${trial.acronym} (${trial.enrollmentWindowText})`).join(compact ? ', ' : '; ')}. First-pass registry screen, not eligibility; call the study team early.{compact && <> <a href="#/trials/screener">Open the screener</a></>}</p>}
     {icaLesion && <p>ICA occlusion recorded: PICASSO (tandem or proximal ICA lesions during EVT) is a criteria reference, not screened. See <a href="#/trials/tables">Trials tables</a>.</p>}

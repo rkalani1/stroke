@@ -107,7 +107,8 @@ describe('a contradicted checklist "No" holds the Encounter screen and the case-
   const at = Date.parse('2026-10-21T14:00:00-07:00');
   const candidate = (patch = {}) => merge({ drug: 'TNK', nihssSource: 'reported', reportedNihss: '4', ...patch,
     note: { diagnosisCategory: 'ischemic', age: '58', sex: 'M', weight: '84', premorbidMRS: '0', lkwDate: '2026-10-21', lkwTime: '12:30', presentingBP: '162/88', glucose: '104', ctHemorrhageStatus: 'absent', disablingDeficit: true, plateletCount: '240', inr: '1.0', lastDOACType: 'none', tnkContraindicationChecklist: allNo, ivtContraindicationsReviewed: true, ...patch.note } });
-  const ivtScreen = html => html.match(/<p role="status"><b>IVT<\/b> <span>([^<]*)/)?.[1];
+  // aria-live="off" on the first render of the row (src/components/live-region.js) sits between <p and role here.
+  const ivtScreen = html => html.match(/<p[^>]*role="status"><b>IVT<\/b> <span>([^<]*)/)?.[1];
   const endocarditis = { details: { specialContext: 'Infective endocarditis' } };
   const answeredYes = { ...endocarditis, note: { tnkContraindicationChecklist: { ...allNo, infectiveEndocarditis: true } } };
 
@@ -214,10 +215,15 @@ describe('ICH reversal status against a recorded administration time (finding 4)
     expect(buildSummary({ ...state, documentFormat: 'handoff' }, at)).toContain(`ICH reversal administration: 2026-10-21 14:20${flag ? ` ${flag}` : ''}`);
     expect(render(state, at).includes('ICH reversal administration time recorded;')).toBe(Boolean(flag));
   });
-  it('needs a recorded time and an ICH encounter', () => {
+  it('needs a recorded time, and the status flag needs an ICH encounter', () => {
     expect(buildSummary(ich('Planned', ''), at)).not.toContain('reconcile]');
     expect(render(ich('Planned', ''), at)).not.toContain('ICH reversal administration time recorded');
-    expect(buildSummary(ich('Planned', '2026-10-21T14:20', 'sah'), at)).not.toContain('ICH reversal administration');
+    // The SAH encounter asks for the same reversal record, so the recorded administration time travels with its note
+    // (2026-12-27, note-01); only the status flag, which exists because IVT is against an ICH reversal, stays ICH-only.
+    const sah = buildSummary(ich('Planned', '2026-10-21T14:20', 'sah'), at);
+    expect(sah).toContain('ICH reversal administration: 2026-10-21 14:20');
+    expect(sah).not.toContain('reversal status is');
+    expect(sah).not.toContain('retained from an earlier');
   });
 });
 

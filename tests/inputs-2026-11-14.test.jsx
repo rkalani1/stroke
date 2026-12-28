@@ -30,7 +30,11 @@ const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const inputTag = (html, label) => html.match(new RegExp(`<input[^>]*aria-label="${escape(label)}"[^>]*>`))?.[0] || '';
 const attr = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
 // The hint a field's aria-describedby points to, or null.
-const hintFor = (html, label) => { const id = attr(inputTag(html, label), 'aria-describedby'); return id ? html.match(new RegExp(`<small id="${escape(id)}" class="field-error">([^<]*)</small>`))?.[1] ?? null : null; };
+// An Encounter field error carries role="alert" from its first render, so that a rejected entry is announced when it
+// is rejected and not only when the field is returned to (src/components/Field.jsx). A worksheet's own range message
+// keeps the plain markup round 6 gave it (tests/calculator-entries-2026-12-26b.test.jsx), so the role is optional
+// here and each surface's own test says which it is.
+const hintFor = (html, label) => { const id = attr(inputTag(html, label), 'aria-describedby'); return id ? html.match(new RegExp(`<small id="${escape(id)}"(?: role="alert")? class="field-error">([^<]*)</small>`))?.[1] ?? null : null; };
 const acute = { diagnosisCategory: 'ischemic' };
 
 describe('the hint appears exactly when the note does not use the entry', () => {
@@ -116,7 +120,7 @@ describe('Encounter fields name the entry the note does not use', () => {
     const kg = render(make({ note: { ...acute, weight: '900' }, drug: 'TNK' }));
     expect(attr(inputTag(kg, 'Weight (kg)'), 'aria-describedby')).toBe('input-weight-error');
     expect(attr(inputTag(kg, 'Weight (kg)'), 'aria-invalid')).toBe('true');
-    expect(kg).toContain('<small id="input-weight-error" class="field-error">Out of range: enter above 0, up to 350.</small>');
+    expect(kg).toContain('<small id="input-weight-error" role="alert" class="field-error">Out of range: enter above 0, up to 350.</small>');
     expect(kg).toContain('No dose calculated: the weight entered (900 kg) is out of range.');
     // Weight must be above 0 although the input's min is 0.
     expect(render(make({ note: { ...acute, weight: '0' }, drug: 'Alteplase' }))).toContain('No dose calculated: the weight entered (0 kg) is out of range.');

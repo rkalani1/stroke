@@ -16,7 +16,7 @@ describe('restored telephone Pulsara and video Epic documentation', () => {
     expect(text).toMatch(/^65 year old female \(Wt: 80 kg\) with Hypertension who presents with left arm weakness/);
     expect(text).toContain('Last known well (date/time): 2026-10-01 10:00');
     expect(text).toContain('Pre-mRS: 0. NIHSS score: 0/42 (all items documented)');
-    expect(text).toContain('Head CT (10:30; date not documented): No hemorrhage described');
+    expect(text).toContain('Head CT (10:30; date not documented (incomplete date/time; correct before interpretation)): No hemorrhage described');
     expect(text).toContain('CTA Head/Neck (2026-10-01 10:40): Right M1 occlusion described; Vessel imaging: M1');
     expect(text).toContain('Core: 20 mL');
     expect(text).toContain('Calculated mismatch volume: 30 mL');
@@ -31,8 +31,8 @@ describe('restored telephone Pulsara and video Epic documentation', () => {
   it('restores the full video template sections and entered objective data', () => {
     const state = make('video', { assessment: 'Clinician assessment.', rationale: 'Clinician recommendations.', note: { nihssDetails: 'All items explicitly completed.' } });
     const text = buildSummary(state, NOW);
-    expect(text).toMatch(/^Reason for Consultation: Acute stroke evaluation — Left arm weakness\n\nChief complaint:/);
-    for (const section of ['Chief complaint: Left arm weakness', 'Last known well (date/time): 2026-10-01 10:00', 'HPI: 65 year old female p/w left arm weakness', 'Relevant PMH: Hypertension', 'Medications: Amlodipine', 'Objective:', 'Vitals: BP 140/80, HR 72, SpO2 98%, Temp 98.6°F', 'Labs: Glucose 105 mg/dL, Plt 210 K/µL, Cr 1.1 mg/dL, INR 1.0, aPTT 28 s, PT 12 s', 'Exam: NIHSS 0/42 (all items documented)', 'Imaging findings:', 'NCCT Head (10:30; date not documented):', 'CTA Head/Neck (2026-10-01 10:40):', 'CTP:', 'Telemetry/EKG: Sinus rhythm described', 'Assessment and Plan:', 'Suspected Diagnosis: Ischemic stroke', 'Recommendations:', 'Clinician Name: Reviewing clinician']) expect(text).toContain(section);
+    expect(text).toMatch(/^Reason for Consultation: Acute stroke evaluation\n\nChief complaint: Left arm weakness\n/);
+    for (const section of ['Chief complaint: Left arm weakness', 'Last known well (date/time): 2026-10-01 10:00', 'HPI: 65 year old female p/w left arm weakness', 'Relevant PMH: Hypertension', 'Medications: Amlodipine', 'Objective:', 'Vitals: BP 140/80, HR 72, SpO2 98%, Temp 98.6°F', 'Labs: Glucose 105 mg/dL, Plt 210 K/µL, Cr 1.1 mg/dL, INR 1.0, aPTT 28 s, PT 12 s', 'Exam: NIHSS 0/42 (all items documented)', 'Imaging findings:', 'NCCT Head (10:30; date not documented (incomplete date/time; correct before interpretation)):', 'CTA Head/Neck (2026-10-01 10:40):', 'CTP:', 'Telemetry/EKG: Sinus rhythm described', 'Assessment and Plan:', 'Suspected Diagnosis: Ischemic stroke', 'Recommendations:', 'Clinician Name: Reviewing clinician']) expect(text).toContain(section);
     expect(text).toContain('All items explicitly completed.');
     expect(text).toContain('Clinician assessment.');
     expect(text).toContain('Clinician recommendations.');
@@ -185,7 +185,7 @@ describe('restored telephone Pulsara and video Epic documentation', () => {
     const timeOnly = make(format, { note: { ctDate: '', ctTime: '10:30' } });
     expect(buildSummary(timeOnly, NOW)).toContain('10:30; date not documented');
     const dateOnly = make(format, { note: { ctDate: '2026-10-01', ctTime: '' } });
-    expect(buildSummary(dateOnly, NOW)).toContain('2026-10-01 [time not documented] (incomplete date/time; correct before interpretation)');
+    expect(buildSummary(dateOnly, NOW)).toContain('2026-10-01; time not documented (incomplete date/time; correct before interpretation)');
     expect(buildSummary(dateOnly, NOW)).not.toContain('2026-10-01 00:00');
     for (const [ctDate, ctTime] of [['2026-02-30', '10:30'], ['2026-10-01', '13:00']]) {
       expect(buildSummary(make(format, { note: { ctDate, ctTime } }), NOW)).toContain(`${ctDate} ${ctTime} (invalid or future; correct before interpretation)`);

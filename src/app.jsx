@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import Encounter from './Encounter.jsx';
 import { BUILD_PUBLIC_DEMO, BUILD_TARGET_MARKER } from './build-flags.js';
 import { validTimestamp, newEncounter, updateEncounter, setEncounterContext, setEncounterReviewedScore, encounterVolume, protocolVolumeEstimate, protocolEncounter, encounterNihss, encounterTiming, copySummary, buildSummary, outputWarnings } from './workspace-state.js';
-import { restoreEncounter, saveEncounter, clearSavedEncounter, keepEncounterPref, setKeepEncounterPref, hasEntries } from './encounter-persistence.js';
+import { restoreEncounter, saveEncounter, clearSavedEncounter, keepEncounterPref, setKeepEncounterPref, hasEntries, encounterTabName, renameEncounterTab, reclaimEncounter, CLAIM_KEY, TAB_CHANNEL } from './encounter-persistence.js';
 import { documentationLabel, copyStatusMessage } from './documentation-output.js';
 import { focusEncounterTarget } from './encounter-overview.js';
 import CaseBar, { dayClock } from './components/CaseBar.jsx';
@@ -24,7 +24,7 @@ const Reference = lazy(() => import('./Reference.jsx').then(module => ({ default
 const Tools = lazy(() => import('./Tools.jsx'));
 const QuickSearch = lazy(() => import('./components/QuickSearch.jsx'));
 const QuickReference = lazy(() => import('./components/QuickReference.jsx'));
-const APP_VERSION = '7.25.1';
+const APP_VERSION = '7.26.0';
 const getPublicDemoMode = () => {
   if (BUILD_PUBLIC_DEMO) return true;
   return /(^|\.)github\.io$/i.test(window.location.hostname || '');
@@ -32,18 +32,30 @@ const getPublicDemoMode = () => {
 const PUBLIC_DEMO_MODE = getPublicDemoMode();
 const MAP_URL = 'https://rkalani1.github.io/telestroke-expansion-map/';
 const UPDATE_READY_TEXT = 'A new version is ready. Updating reloads this page and clears its session; finish or copy your note first.';
-// Why the kept entries from this tab are gone: one sentence per reason restoreEncounter gives (encounter-persistence.js).
+// Why the kept entries are gone: one sentence per reason restoreEncounter gives (encounter-persistence.js), plus the
+// two this shell settles itself. None of them says the entries were made in the window reading them: a browser hands a
+// duplicated tab a copy of the whole sessionStorage namespace, so that is the one thing the app cannot know.
 // 'unreadable' is a saved time this device's clock cannot be behind — a clock moved backwards, or a stored value that is
 // not a number — so the entries can be seconds old; saying they were half a day old would be false, and would bury the
 // clock that moved, which every LKW interval, treatment window and door clock is read from. 'damaged' is the copy
 // itself rather than its time: it was there, what it held could not be read, and so nothing can be said about its age
 // or its contents — the limit is stated as the test states it (12 h or more), and a reason with no sentence of its own
-// falls back to the copy, never to an age the app cannot vouch for.
+// falls back to the copy, never to an age the app cannot vouch for. 'claimed' and 'cloned' are the two halves of one
+// answer: a copy whose single-use claim another window has already spent, and a copy whose window answered for it on
+// TAB_CHANNEL while this one was reading it. 'inherited' is the same cloned copy, left on screen because entries have
+// been made here since — there is no safe automatic answer once this window's own work is mixed into it, so the
+// clinician is told rather than having the screen taken away. The sentences are built from shared fragments, which is
+// also what holds this shell inside its module-graph budget (scripts/check-asset-budget.mjs).
+const OTHER = 'another window of this app', STILL_OPEN = `${OTHER}, which is still open`;
+const CLEARED = 'The kept entries were cleared: ', REENTER = ' Nothing from them was restored — re-enter what this encounter needs.';
 const DISCARDED_NOTICE = {
-  version: 'The kept entries from this tab were cleared: the app has been updated since they were saved.',
-  unreadable: "The kept entries from this tab were cleared: the time they were saved at could not be read, or this device's clock has moved backwards since. Check the device clock — event times and treatment windows are read from it.",
-  expired: 'The kept entries from this tab were cleared: they reached the 12-hour limit.',
-  damaged: 'The kept entries from this tab were cleared: the saved copy could not be read. Nothing from it was restored — re-enter what this encounter needs.'
+  version: `${CLEARED}the app has been updated since they were saved.`,
+  unreadable: `${CLEARED}the time they were saved at could not be read, or this device's clock has moved backwards since. Check the device clock — event times and treatment windows are read from it.`,
+  expired: `${CLEARED}they reached the 12-hour limit.`,
+  damaged: `${CLEARED}the saved copy could not be read.${REENTER}`,
+  claimed: `${CLEARED}${OTHER} has already taken them.${REENTER}`,
+  cloned: `${CLEARED}they belong to ${STILL_OPEN}, and this window only inherited a copy of them. Nothing from them is on this screen.`,
+  inherited: `Check every entry on this screen against the patient in front of you: this window started from entries that belong to ${STILL_OPEN}. Use New encounter for a different patient.`
 };
 // macOS and iPadOS: Command is the shortcut modifier, and Control+K is the native
 // "delete to end of line" inside text fields.
@@ -66,10 +78,15 @@ function useMediaQuery(query) {
   return matches;
 }
 class SurfaceBoundary extends React.Component {
-  state = { failed: false };
+  state = { failed: false, dismissed: false };
   static getDerivedStateFromError() { return { failed: true }; }
   render() {
     if (!this.state.failed) return this.props.children;
+    // An optional surface (`dismissable`) that failed to download must not hold the screen: the clinical
+    // surfaces are what the clinician came for, and a reload to clear this message can take the encounter
+    // with it. Dismissing stands the surface down for this session; the shell and the clinical surfaces
+    // are not dismissable, because there would be nothing behind them to return to.
+    if (this.state.dismissed) return null;
     const kept = keepEncounterPref();
     // What failed decides what this page may say. A surface fetched on demand can fail because its download never
     // arrived, and a reload with a connection is the way back. The shell, the case bar and the Encounter form
@@ -79,19 +96,21 @@ class SurfaceBoundary extends React.Component {
     // whose kept copy cannot be shown — restoreEncounter discards every copy whose shape it can check, so one that
     // reaches here is one it could not.
     if (this.props.bundled) return <section role="alert" className="retirement-message"><h1>{this.props.label} unavailable</h1><p>The {this.props.label.toLowerCase()} could not be shown. It is part of this page's first download, so there is nothing to retry. Copy anything still on screen that you need; a reload starts a new encounter{kept ? ' and clears the entries this tab kept' : ''}.</p><p className="workspace-inline-links"><a href="#/encounter">Return to Encounter</a></p><button type="button" className="workspace-secondary-action" onClick={() => { if (window.confirm(kept ? 'Reload and start a new encounter? The entries this tab kept are cleared.' : 'Reload and start a new encounter? Current encounter entries are cleared.')) { clearSavedEncounter(); location.reload(); } }}>Reload · start a new encounter</button></section>;
-    if (this.props.styled) return <section role="alert" className="retirement-message"><h1>{this.props.label} unavailable</h1><p>The {this.props.label.toLowerCase()} download failed. Your Encounter entries remain in this session. Return to Encounter, or reload when connected to retry; {kept ? 'this tab keeps your entries unless the reload brings a new version' : 'reloading clears them'}.</p><p className="workspace-inline-links"><a href="#/encounter">Return to Encounter</a></p><button type="button" className="workspace-secondary-action" onClick={() => { if (window.confirm(kept ? 'Reload to retry the download? If the reload brings a new version, the encounter entries are cleared; copy your note first.' : 'Reload to retry the download? Current encounter entries will be cleared.')) location.reload(); }}>Reload to retry</button></section>;
+    if (this.props.styled) return <section role="alert" className="retirement-message">{this.props.dismissable && <button type="button" className="utility-action" onClick={() => this.setState({ dismissed: true })}>Dismiss and return to your work</button>}<h1>{this.props.label} unavailable</h1><p>The {this.props.label.toLowerCase()} download failed. Your Encounter entries remain in this session. Return to Encounter, or reload when connected to retry; {kept ? 'this tab keeps your entries unless the reload brings a new version' : 'reloading clears them'}.</p><p className="workspace-inline-links"><a href="#/encounter">Return to Encounter</a></p><button type="button" className="workspace-secondary-action" onClick={() => { if (window.confirm(kept ? 'Reload to retry the download? If the reload brings a new version, the encounter entries are cleared; copy your note first.' : 'Reload to retry the download? Current encounter entries will be cleared.')) location.reload(); }}>Reload to retry</button></section>;
     return <section role="alert"><h1>{this.props.label || 'Protocols'} unavailable</h1><p>The {(this.props.label || 'Protocols').toLowerCase()} download failed. Your Encounter entries remain in this session. Return to Encounter, or explicitly reload when connected to retry; reloading clears the session.</p><a href="#/encounter">Return to Encounter</a><button type="button" onClick={() => { if (window.confirm('Reload to retry the download? Current encounter entries will be cleared.')) location.reload(); }}>Reload to retry</button></section>;
   }
 }
 
 function App() {
-  // Opt-in (More panel): a saved Encounter from this tab, under 12 h old and from this version, is restored.
+  // Opt-in (More panel): an Encounter kept in this browser, under 12 h old, from this version and holding the unspent
+  // claim to itself, is restored.
   // A stored copy comes back restored, or as a record of why it was discarded (an update to a new version, or the
   // 12-hour limit), so the person is told rather than meeting an empty form where their entries were.
   const [stored, setRestored] = useState(() => restoreEncounter(APP_VERSION));
   const restored = stored && stored.state ? stored : null, discarded = stored && stored.discarded ? stored : null;
   const [state, setState] = useState(() => restored ? { ...newEncounter(), ...restored.state } : newEncounter());
   const [keepEncounter, setKeepEncounter] = useState(keepEncounterPref);
+  const [storageRefused, setStorageRefused] = useState('');
   // Saved on an edit or when the option is turned on. A restored Encounter keeps its saved time until it is edited, so
   // neither a reload nor a generated note extends the 12 h. An option that cannot be stored turns itself off: the
   // Encounter must not read as kept when a reload would clear it.
@@ -100,14 +119,14 @@ function App() {
     // restoreEncounter adopts a copy only when it is shaped the way this version writes one, so a restored revision is
     // always a number: an absent one can no longer read as an edit, re-stamp the saved time, restart the 12 h and date
     // the restored banner from the restore instead of from the last entry.
-    else if (!saveEncounter(state, APP_VERSION, restored?.state.revision === state.revision ? restored.savedAt : undefined)) setKeepEncounter(false);
+    else if (!saveEncounter(state, APP_VERSION, restored?.state.revision === state.revision ? restored.savedAt : undefined)) {
+      // The browser refused to store the copy (a managed browser, or storage full). Resetting the control
+      // alone told the clinician nothing and left the stored preference reading as on, so the next window
+      // offered keeping again and failed again in the same silence.
+      setKeepEncounter(false); setKeepEncounterPref(false);
+      setStorageRefused('This browser will not store a copy of the encounter, so keeping it after a reload is unavailable here.');
+    }
   }, [state.revision, keepEncounter]);
-  // One choice for every tab of this browser: follow a change made in another tab.
-  useEffect(() => {
-    const sync = () => setKeepEncounter(keepEncounterPref());
-    window.addEventListener('storage', sync);
-    return () => window.removeEventListener('storage', sync);
-  }, []);
   const utilitiesRef = useRef(null);
   const [utilitiesVisited, setUtilitiesVisited] = useState(false);
   const stateRef = useRef(state); stateRef.current = state;
@@ -126,6 +145,93 @@ function App() {
   const [now, refreshNow] = useCurrentTime((hasTimestamp || Boolean(restored)) && ['encounter', 'protocols'].includes(route.surface));
   const [theme, setTheme] = useState(getThemePref);
   const [copyStatus, setCopyStatus] = useState('');
+  // Everything this window shares with the other windows of this app, in one place. Three things are shared and each
+  // is shared differently: the two preferences live in localStorage and every window follows them; the kept Encounter
+  // lives in a sessionStorage namespace a browser will clone into a duplicated tab, so a window has to prove a copy is
+  // its own before adopting it; and the clipboard is one resource for the whole machine, so a window stops being able
+  // to vouch for it the moment it loses sight of it.
+  const copyStatusRef = useRef(copyStatus); copyStatusRef.current = copyStatus;
+  const restoredRef = useRef(restored); restoredRef.current = restored;
+  const tabChannel = useRef(null);
+  // A confirmation this window is still entitled to make: the copy wording ends in "copied." (documentation-output.js),
+  // and the case bar reads the same ending for its "Copied ✓".
+  const confirmedCopy = () => /copied\.$/.test(copyStatusRef.current || '');
+  // One choice for every window of this browser: follow a change made in another. The theme is followed as well as the
+  // keep preference — a second window that stayed bright while the room was set to Dark also told the clinician, through
+  // its own Theme control, that the setting was System. The claim keys are skipped because one is rewritten on every edit
+  // in every window, and nothing here reads one.
+  useEffect(() => {
+    const sync = event => {
+      if (event?.key?.startsWith(CLAIM_KEY)) return;
+      setKeepEncounter(keepEncounterPref());
+      setTheme(getThemePref());
+      applyTheme();
+    };
+    window.addEventListener('storage', sync);
+    return () => window.removeEventListener('storage', sync);
+  }, []);
+  // What this window restored was entered in a window that is still open: the browser cloned that window's whole
+  // sessionStorage namespace into this one (Duplicate tab, Reopen closed tab, session restore, window.open without
+  // noopener), so one patient's weight, BP, glucose and CT review arrived in a window that took none of them and the
+  // thrombolytic dose would be drawn on them. The copy goes and the form starts again. An encounter already edited here
+  // is left standing instead — taking the screen away would take this window's own work with it — and the notice then
+  // asks for every entry to be checked. Either way this window stops answering to the cloned name, so its own later
+  // saves are its own.
+  const discardInheritedEncounter = () => {
+    renameEncounterTab();
+    const adopted = restoredRef.current;
+    // Nothing was adopted here, so nothing inherited is on this screen and nothing is taken off it. Under its new name
+    // this window's own copy, if it has one, no longer holds a claim, so its next read reports it rather than adopting
+    // bytes that may have come from the other window — which is the answer this window cannot make on its own.
+    if (!adopted) return;
+    clearSavedEncounter();
+    if (stateRef.current.revision !== adopted.state.revision) { setRestored({ discarded: 'inherited', savedAt: adopted.savedAt }); return; }
+    setRestored({ discarded: 'cloned', savedAt: adopted.savedAt });
+    setState(newEncounter()); setEpoch(value => value + 1); setCopyStatus('');
+  };
+  // The clipboard is one resource and the window that filled it is not told when something else replaces it. "Copied
+  // ✓" standing beside one patient's encounter while the clipboard holds another patient's note is how a note reaches
+  // the wrong chart, so the confirmation goes the moment this window cannot vouch for the clipboard — it has lost sight
+  // of it, or another window of this app has copied since — and the sentence that replaces it says the copy has to be
+  // taken again. Replaced on the way out rather than cleared and restated on the way back, so a window returning from
+  // the background meets that sentence rather than a screen saying nothing at all about a clipboard it filled. Only a
+  // confirmation is replaced: a refusal or a superseded copy already tells the clinician to act, and an edit clears it
+  // on its own, with the stale preview to speak for what changed.
+  const supersedeCopy = away => {
+    if (!confirmedCopy()) return;
+    setCopyStatus(`${documentationLabel(stateRef.current)} was copied here, but ${away ? 'this window has been away' : `${OTHER} has copied`} since, so the clipboard may now hold something else. Copy again before pasting.`);
+  };
+  useEffect(() => {
+    const vouch = () => { if (document.visibilityState === 'hidden') supersedeCopy(true); };
+    document.addEventListener('visibilitychange', vouch);
+    return () => document.removeEventListener('visibilitychange', vouch);
+  }, []);
+  // The channel the windows of this app settle the two shared resources on. A window announces the name its kept copy
+  // is held under; a window that hears its own name answered knows its namespace was cloned and drops what it restored,
+  // and the window that answered takes back the single-use claim the clone spent reading it. A successful copy is
+  // announced to every window, so a confirmation never outlives the clipboard even with both windows on screen at once.
+  // A window with no kept copy has no name to announce and announces none — keeping nothing writes nothing.
+  // Three or more copies of one namespace can leave the last reclaim with the wrong window; the worst that costs is a
+  // copy discarded with one of these notices, never one silently adopted.
+  useEffect(() => {
+    if (typeof BroadcastChannel !== 'function') return undefined;
+    let channel = null;
+    try { channel = new BroadcastChannel(TAB_CHANNEL); } catch { return undefined; }
+    tabChannel.current = channel;
+    channel.onmessage = ({ data }) => {
+      if (!data || typeof data !== 'object') return;
+      if (data.type === 'copied') { supersedeCopy(false); return; }
+      // Read, never remembered: this window has no name until its first save mints one, and gives up the name it was
+      // cloned with the moment it learns of the clone.
+      const name = encounterTabName();
+      if (!name || data.tab !== name) return;
+      if (data.type === 'open') { channel.postMessage({ type: 'held', tab: name }); reclaimEncounter(); return; }
+      if (data.type === 'held') discardInheritedEncounter();
+    };
+    const mounted = encounterTabName();
+    if (mounted) channel.postMessage({ type: 'open', tab: mounted });
+    return () => { tabChannel.current = null; channel.close(); };
+  }, []);
   const [updateReady, setUpdateReady] = useState(null);
   // After Later, More keeps an "Update" marker until the waiting version is accepted, so a
   // deferred update is never forgotten while the old clinical content stays on screen.
@@ -443,6 +549,8 @@ function App() {
   // Every clipboard outcome is reported: a superseded or blocked copy must not look like success.
   const reportCopy = (result, label, onDenied) => {
     setCopyStatus(copyStatusMessage(result, label));
+    // The clipboard is this window's now, so every other window of this app drops the confirmation it was still making.
+    if (result === 'copied') tabChannel.current?.postMessage({ type: 'copied' });
     if (result === 'denied') onDenied();
   };
   const copy = async text => {
@@ -494,7 +602,7 @@ function App() {
   const protocolSub = ['ich', 'sah'].includes(state.note.diagnosisCategory) ? 'ich' : 'ischemic';
   const primaryNav = <nav key="nav" className="workspace-secondary" aria-label="Primary navigation">{[['encounter', '#/encounter', 'Encounter'], ['protocols', `#/protocols/${protocolSub}`, 'Protocols'], ['trials', '#/trials', 'Trials'], ['evidence', '#/evidence', 'Evidence'], ['tools', '#/tools', 'Calculators']].map(([surface, href, label]) => { const Icon = NAV_ICONS[surface]; return <a key={surface} href={href} aria-current={route.surface === surface ? 'page' : undefined}><Icon /><span>{label}</span></a>; })}</nav>;
   const failedUpdate = () => setUpdateReady({ message: 'Update failed. Current encounter remains open; try again when connected.' });
-  const utilities = <details key="more" ref={utilitiesRef} className="workspace-utilities" onToggle={event => { if (event.currentTarget.open) setUtilitiesVisited(true); }}><summary aria-label={updateDeferred ? 'More utilities, update ready' : 'More utilities'}>More{updateDeferred && <span className="workspace-utilities__badge" aria-hidden="true">Update</span>}</summary><div className="utility-panel">{updateDeferred && <button type="button" className="utility-action utility-update" onClick={() => acceptUpdate().catch(failedUpdate)}>Update now · reloads and clears this session</button>}<button type="button" className="utility-action" onClick={() => { if (utilitiesRef.current) utilitiesRef.current.open = false; reset(); }}>New encounter</button><label className="utility-check"><input type="checkbox" checked={keepEncounter} onChange={event => { const on = event.target.checked; setKeepEncounterPref(on); setKeepEncounter(on); if (!on) setRestored(null); }} /> <span>Keep this encounter after a reload<small>This browser tab only, for 12 h; never sent anywhere. New encounter clears it.</small></span></label><label className="workspace-field utility-theme"><span>Theme</span><select aria-label="Theme" value={theme} onChange={e => { setThemePref(e.target.value); setTheme(e.target.value); }}>{[['auto', 'System'], ['light', 'Light'], ['dark', 'Dark']].map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></label>{utilitiesVisited && <SurfaceBoundary label="Install options" styled><Suspense fallback={<p role="status">Loading install options…</p>}><InstallAppButton installPrompt={installPrompt} isInstalled={isInstalled} onInstall={async () => { if (!installPrompt) return; try { await installPrompt.prompt(); const choice = await installPrompt.userChoice; if (choice.outcome === 'accepted') setInstalled(true); setInstallPrompt(null); } catch { setInstallPrompt(null); } }} /></Suspense></SurfaceBoundary>}<div className="utility-about"><p className="utility-shortcuts"><kbd>Ctrl</kbd>/<kbd>⌘</kbd> <kbd>K</kbd> search</p><p>Version {APP_VERSION}</p><p role="status">{offlineStatus}</p></div></div></details>;
+  const utilities = <details key="more" ref={utilitiesRef} className="workspace-utilities" onToggle={event => { if (event.currentTarget.open) setUtilitiesVisited(true); }}><summary aria-label={updateDeferred ? 'More utilities, update ready' : 'More utilities'}>More{updateDeferred && <span className="workspace-utilities__badge" aria-hidden="true">Update</span>}</summary><div className="utility-panel">{updateDeferred && <button type="button" className="utility-action utility-update" onClick={() => acceptUpdate().catch(failedUpdate)}>Update now · reloads and clears this session</button>}<button type="button" className="utility-action" onClick={() => { if (utilitiesRef.current) utilitiesRef.current.open = false; reset(); }}>New encounter</button><label className="utility-check"><input type="checkbox" checked={keepEncounter} disabled={Boolean(storageRefused) || undefined} onChange={event => { const on = event.target.checked; setKeepEncounterPref(on); setKeepEncounter(on); if (!on) setRestored(null); }} /> <span>Keep this encounter after a reload<small>{storageRefused || 'This window only, for 12 h; never sent anywhere. New encounter clears it.'}</small></span></label><label className="workspace-field utility-theme"><span>Theme</span><select aria-label="Theme" value={theme} onChange={e => { setThemePref(e.target.value); setTheme(e.target.value); }}>{[['auto', 'System'], ['light', 'Light'], ['dark', 'Dark']].map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></label>{utilitiesVisited && <SurfaceBoundary label="Install options" styled><Suspense fallback={<p role="status">Loading install options…</p>}><InstallAppButton installPrompt={installPrompt} isInstalled={isInstalled} onInstall={async () => { if (!installPrompt) return; try { await installPrompt.prompt(); const choice = await installPrompt.userChoice; if (choice.outcome === 'accepted') setInstalled(true); setInstallPrompt(null); } catch { setInstallPrompt(null); setOfflineStatus('The browser declined the install prompt; add it from the browser menu instead'); } }} /></Suspense></SurfaceBoundary>}<div className="utility-about"><p className="utility-shortcuts"><kbd>Ctrl</kbd>/<kbd>⌘</kbd> <kbd>K</kbd> search</p><p>Version {APP_VERSION}</p><p role="status">{offlineStatus}</p></div></div></details>;
   const externalReferences = <nav className="workspace-external" aria-label="External references">{[[MAP_URL, 'Telestroke Map'], ['https://ai.uptodate.com/', 'UpToDate Expert AI'], ['https://www.openevidence.com/', 'OpenEvidence']].map(([href, label]) => <a key={label} className="workspace-external__link" href={href} target="_blank" rel="noopener noreferrer">{label}</a>)}</nav>;
   // NIHSS, mRS, renal and GCS tools always render; ICH volume and severity need an ICH encounter, the rest acute ischemic stroke (DAPT also TIA).
   const ichTool = ['ich-volume', 'ich-score'].includes(route.tool);
@@ -520,7 +628,7 @@ function App() {
         no service worker) the banner repeats the More panel's status, which says this tab needs internet. */}
     <p className="workspace-offline" role="status">{online ? '' : `Offline · ${navigator.serviceWorker?.controller ? 'the workspace still works; external and source links need internet' : offlineStatus}`}</p>
     <SurfaceBoundary label="Case bar" bundled><CaseBar state={state} documentLabel={documentationLabel(state)} blocked={outputWarnings(state).length} onCopy={generateAndCopy} copyStatus={copyStatus} announceCopy={route.surface !== 'encounter'} stacked={caseBarStacked} onFocusEncounter={goToEncounter} /></SurfaceBoundary>
-    {searchVisited && <SurfaceBoundary label="Search" styled><Suspense fallback={null}><QuickSearch open={searchOpen} onClose={() => setSearchOpen(false)} onFocusEncounter={goToEncounter} onOpenPage={opener => { searchOpener.current = opener; }} version={APP_VERSION} protocolSub={route.surface === 'protocols' && route.sub ? route.sub : protocolSub} /></Suspense></SurfaceBoundary>}
+    {searchVisited && <SurfaceBoundary label="Search" styled dismissable><Suspense fallback={null}><QuickSearch open={searchOpen} onClose={() => setSearchOpen(false)} onFocusEncounter={goToEncounter} onOpenPage={opener => { searchOpener.current = opener; }} version={APP_VERSION} protocolSub={route.surface === 'protocols' && route.sub ? route.sub : protocolSub} /></Suspense></SurfaceBoundary>}
     {/* Always rendered, so screen readers hear the update notice when it appears; a live region inserted together with its text often is not announced. */}
     <p id="app-update-status" className="sr-only" role="status">{updateReady ? updateReady.message || UPDATE_READY_TEXT : ''}</p>
     {/* Empty until a surface change that moves no focus, and always rendered, for the same reason. */}
@@ -530,11 +638,11 @@ function App() {
       <div hidden={route.surface !== 'encounter'}><SurfaceBoundary label="Encounter" bundled>{/* The notices about the kept copy and this encounter's sections are shown by the surface that holds it: inside the
         boundary, a form that cannot be rendered takes its own account of itself with it, so the banner can never
         announce a restored encounter directly above the error page that replaced the form holding it. */}{discarded && <div role="status" className="workspace-result workspace-inline-action" data-tone="caution" data-discarded-encounter><span>{DISCARDED_NOTICE[discarded.discarded] || DISCARDED_NOTICE.damaged}</span><button type="button" onClick={() => setRestored(null)}>Dismiss</button></div>}{restored && <div role="status" className="workspace-result workspace-inline-action" data-tone="caution" data-restored-encounter><span>{/* The 12 h keep window spans midnight on a night shift, so a time from another calendar day carries its date, as every other recorded instant in the shell does (dayClock). This banner is the only cue that says whether the restored case is still the patient in front of the clinician. */}
-        {`Encounter restored from this tab as of ${dayClock(restored.savedAt, now)}. Use New encounter for a different patient.`}</span></div>}{sectionUnavailable && <div role="status" className="workspace-result workspace-inline-action" data-tone="caution"><span>{sectionGroup.title} is not shown for this encounter's diagnosis or setting.</span></div>}{targetUnavailable && <div role="status" tabIndex={-1} data-tool-gate className="workspace-result workspace-inline-action" data-tone="caution"><span>{ichTool ? 'This calculator needs an ICH encounter.' : 'This tool needs an acute ischemic stroke encounter.'}</span><button type="button" className="workspace-secondary-action" onClick={() => update(prev => ({ ...(ichTool ? prev : setEncounterContext(prev, 'acute')), note: { ...prev.note, diagnosisCategory: gateDx } }))}>{gateAction}</button></div>}<Encounter key={epoch} onReset={reset} kept={keepEncounter} onKeep={() => { setKeepEncounterPref(true); setKeepEncounter(true); document.getElementById('encounter-title')?.focus({ preventScroll: true }); }} state={state} update={update} now={now} copyStatus={copyStatus} onCopy={copy} onGenerateAndCopy={generateAndCopy} onGenerate={text => { setState(prev => ({ ...prev, draft: { text, revision: prev.revision, stale: false } })); setCopyStatus(`${documentationLabel(state)} generated below.`); }} /></SurfaceBoundary></div>
+        {`Encounter restored from entries kept in this browser as of ${dayClock(restored.savedAt, now)}, not necessarily in this window. Check this is the patient in front of you; use New encounter for a different patient.`}</span></div>}{sectionUnavailable && <div role="status" className="workspace-result workspace-inline-action" data-tone="caution"><span>{sectionGroup.title} is not shown for this encounter's diagnosis or setting.</span></div>}{targetUnavailable && <div role="status" tabIndex={-1} data-tool-gate className="workspace-result workspace-inline-action" data-tone="caution"><span>{ichTool ? 'This calculator needs an ICH encounter.' : 'This tool needs an acute ischemic stroke encounter.'}</span><button type="button" className="workspace-secondary-action" onClick={() => update(prev => ({ ...(ichTool ? prev : setEncounterContext(prev, 'acute')), note: { ...prev.note, diagnosisCategory: gateDx } }))}>{gateAction}</button></div>}<Encounter key={epoch} onReset={reset} kept={keepEncounter} onKeep={() => { setKeepEncounterPref(true); setKeepEncounter(true); document.getElementById('encounter-title')?.focus({ preventScroll: true }); }} state={state} update={update} now={now} copyStatus={copyStatus} onCopy={copy} onGenerateAndCopy={generateAndCopy} onGenerate={text => { setState(prev => ({ ...prev, draft: { text, revision: prev.revision, stale: false } })); setCopyStatus(`${documentationLabel(state)} generated below.`); }} /></SurfaceBoundary></div>
       {protocolVisited && <div hidden={route.surface !== 'protocols'}>{sharedProtocol.safetyReviewRequired && <p role="status" className="workspace-result workspace-inline-action" data-tone={sharedProtocol.safetyReviewSeverity || 'critical'}><span><strong>IVT card held.</strong> {sharedProtocol.safetyReviewReason || 'Unresolved safety or anticoagulant concern in Encounter.'}</span><a href="#/encounter" onClick={event => { event.preventDefault(); goToEncounter('safety-title'); }}>Review in Encounter</a></p>}<SurfaceBoundary label="Quick reference"><Suspense fallback={null}><QuickReference sub={route.sub || 'ischemic'} weightKg={Number(state.note.weight) > 0 && Number(state.note.weight) <= 350 ? Number(state.note.weight) : undefined} reversal={state.context === 'acute' && ['ich', 'sah'].includes(state.note.diagnosisCategory) ? { agent: state.note.lastDOACType, inr: state.note.inr, lastDoseHours: validTimestamp(state.note.lastDOACDose, now) ? (now - new Date(state.note.lastDOACDose).getTime()) / 3600000 : null } : undefined} /></Suspense></SurfaceBoundary><p className="workspace-linked">Linked to Encounter: NIHSS, elapsed time and shared measurements update these cards.</p><SurfaceBoundary key={epoch}><Suspense fallback={<p role="status">Loading protocols…</p>}><ProtectedProtocols encounter={sharedProtocol} key={epoch} active={route.surface === 'protocols'} telestrokeNote={state.note} setTelestrokeNote={change => update(prev => ({ ...prev, note: typeof change === 'function' ? change(prev.note) : change }))} nihssScore={encounterNihss(state).total ?? 0} consultationType={state.consultationType === 'phone' ? 'telephone' : 'video'} pocketCardsCaseEpoch={epoch} managementSubTab={route.sub || 'ischemic'} setManagementSubTab={sub => { location.hash = `#/protocols/${sub}`; }} navigateTo={tab => { if (tab === 'encounter') goToEncounter('input-diagnosis'); else location.hash = '#/tools'; }} timeFromLKW={timing.clock ? elapsedEncounterTime({ time: new Date(timing.timestamp), label: timing.label }, new Date(now)) : null} ichVolumeParams={state.volume} setIchVolumeParams={change => update(prev => ({ ...prev, volume: typeof change === 'function' ? change(prev.volume) : change }))} ichVolumeEstimate={protocolVolumeEstimate(volume)} /></Suspense></SurfaceBoundary></div>}
       {trialsVisited && <div hidden={route.surface !== 'trials'}><SurfaceBoundary label="Trials" styled key={epoch}><Suspense fallback={<p role="status">Loading trials…</p>}><Trials key={epoch} sub={route.sub || 'screener'} onNavigate={sub => { location.hash = sub === 'screener' ? '#/trials' : `#/trials/${sub}`; }} active={route.surface === 'trials'} encounter={state} now={now} /></Suspense></SurfaceBoundary></div>}
-      {evidenceVisited && <div hidden={route.surface !== 'evidence'}><SurfaceBoundary label="Evidence" styled><Suspense fallback={<p role="status">Loading evidence…</p>}><Reference version={APP_VERSION} focusId={route.focusId} active={route.surface === 'evidence'} /></Suspense></SurfaceBoundary></div>}
-      {route.surface === 'tools' && <SurfaceBoundary label="Calculators" styled><Suspense fallback={<p role="status">Loading calculators…</p>}><Tools state={state} update={update} tool={route.tool} version={APP_VERSION} /></Suspense></SurfaceBoundary>}
+      {evidenceVisited && <div hidden={route.surface !== 'evidence'}><SurfaceBoundary label="Evidence" styled><Suspense fallback={<p>Loading evidence…</p>}><Reference version={APP_VERSION} focusId={route.focusId} active={route.surface === 'evidence'} /></Suspense></SurfaceBoundary></div>}
+      {route.surface === 'tools' && <SurfaceBoundary label="Calculators" styled><Suspense fallback={<p>Loading calculators…</p>}><Tools state={state} update={update} tool={route.tool} version={APP_VERSION} /></Suspense></SurfaceBoundary>}
       {/* One plain name for the heading and the window title; Search opens the global search dialog. */}
       {route.surface === 'retired' && <section className="retirement-message"><h1>Page retired</h1><p>This page is no longer part of Stroke. Search for what you need, or open Encounter or Calculators.</p><p className="workspace-inline-links"><button type="button" onClick={openSearch}>Search</button><a href="#/encounter">Encounter</a><a href="#/tools">Calculators</a></p></section>}
     </main>

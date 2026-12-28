@@ -93,11 +93,18 @@ function Result({ definition, progress, parts }) {
 
 function EncounterUse({ state, definition, complete, edit, update }) {
   const id = definition.id, attested = supplementaryReviewed(state,id), applied = state.supplementary?.applied?.[id];
+  // Applying the score is announced, because the badge is inserted carrying its text. Withdrawing it was not: the
+  // badge was deleted, and a removal is outside the default aria-relevant, so a clinician who had heard the score
+  // placed in the Encounter heard nothing when a later edit took it out again — and the note then carried no score.
+  // The region stays once it has something to say, and says the withdrawal as a state instead of disappearing.
+  const [carried, setCarried] = useState(Boolean(applied));
+  if (applied && !carried) setCarried(true);
+  const appliedStatus = applied ? `In Encounter: ${applied.value}` : carried ? `${definition.name} no longer applied to the Encounter.` : '';
   const attestation = <label className="workspace-check calc-attest"><input type="checkbox" disabled={!complete} checked={attested} onChange={event => edit('reviewed',event.target.checked)} /> Inputs and source limits reviewed</label>;
   if (NOTE_IDS.includes(id)) return <div className="calc-encounter">{attestation}<p className="workspace-help">Adds the score to follow-up notes; later edits clear it.</p></div>;
   return <div className="calc-encounter">{attestation}
     <div className="calc-actions"><button type="button" className="workspace-secondary-action" disabled={!canApplySupplementaryScore(state,id)} onClick={() => update(previous => applySupplementaryScore(previous,id))}>Use in Encounter</button>
-      {applied && <span className="workspace-help calc-applied" role="status">In Encounter: {applied.value}</span>}</div>
+      {appliedStatus && <span className="workspace-help calc-applied" role="status" data-withdrawn={applied ? undefined : true}>{appliedStatus}</span>}</div>
     <p className="workspace-help">Replaces the Encounter score; later edits clear it. {APPLY_SCOPE[id]}</p>
   </div>;
 }

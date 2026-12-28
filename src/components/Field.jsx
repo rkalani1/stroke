@@ -18,15 +18,19 @@ export const Settled = ({ children }) => useSettled(children);
 // checked on leaving it.
 const EXPECTED = { number: 'a number', date: 'month, day and year', time: 'hours, minutes and AM or PM', 'datetime-local': 'the full date, and the time with AM or PM' };
 // Shared with the worksheet fields (SupplementaryCalculators.jsx), so a number no control can read ("2e", "-")
-// names itself there in the same words, rather than being dropped in silence. `partial` drives the live region;
-// `issue` is the message, which an entry that did record a value never shows.
+// names itself there in the same words, rather than being dropped in silence. `issue` is the message, which an
+// entry that did record a value never shows.
 export function usePartialEntry(type) {
   const [partial, setPartial] = React.useState(false);
   return { partial, setPartial, issue: partial ? `Not recorded: enter ${EXPECTED[type]}.` : undefined };
 }
 
 // error (number fields the Encounter range-checks, encounter-inputs.js): undefined when nothing is entered, false
-// for an entry the Encounter uses, else the message shown under the input. aria-invalid is set either way because
+// for an entry the Encounter uses, else the message shown under the input. It is announced because the element
+// carries role="alert" from its FIRST render: a role attached to a node that already holds its text produces no
+// announcement at all, so an entry rejected while the clinician was still typing (the shared reader names a
+// number it cannot read as soon as the control reports it, src/clinical/numeric-entry-control.js) and a number
+// outside the field's range were both refused in complete silence. aria-invalid is set either way because
 // Chromium reports a native min/max as invalid, and some are narrower than the Encounter's own range (glucose min 1).
 // A one-line text field also carries a copy of its value for paper. A text input clips at its own box, so a chief
 // complaint longer than the box reached the printer cut off mid-word, with nothing to say the rest had been dropped —
@@ -40,7 +44,7 @@ export function usePartialEntry(type) {
 // section that holds one of these, and leaves a section that holds nothing collapsed, so the paper grows only by
 // what was actually entered.
 export function Field({ label, value, onChange, options, type = 'text', error, ...props }) {
-  const hint = React.useId(), { partial, setPartial, issue: unreadable } = usePartialEntry(type), typed = React.useRef({ text: '', before: '' });
+  const hint = React.useId(), { setPartial, issue: unreadable } = usePartialEntry(type), typed = React.useRef({ text: '', before: '' });
   const dated = /date|time/.test(type), read = ({ value: now }) => {
     if (!dated) return {};
     const { text, before, unread, next } = typed.current, result = readTyped(type, text, before, next ? '' : now);
@@ -84,7 +88,7 @@ export function Field({ label, value, onChange, options, type = 'text', error, .
   // "0615AM" for seconds, so the time stays incomplete or keeps its PM.
   const shown = type.includes('time') ? String(displayed ?? '').replace(/(\d{2}:\d{2}):\d{2}(?:\.\d+)?$/, '$1') : displayed ?? '';
   const issue = useSettled(unreadable && !value ? unreadable : error);
-  const control = <label className="workspace-field"><span>{label}</span>{options ? <select aria-label={label} data-filled={(value ?? '') !== '' || undefined} value={value ?? ''} onChange={e => onChange(e.target.value)} {...props}>{options.map(([v, text]) => <option key={String(v)} value={v}>{text}</option>)}</select> : <input aria-label={label} aria-invalid={issue === undefined ? undefined : Boolean(issue)} data-filled={shown !== '' || undefined} value={shown} type={type} data-empty={!shown && ['date', 'time', 'datetime-local'].includes(type) || undefined} onChange={({ target }) => { if (target.value && !/\d/.test(typed.current.text)) typed.current.before = target.value; setPartial(false); onChange(target.value); }} onBlur={EXPECTED[type] && leave} {...(dated && { onFocus: ({ target }) => { typed.current = { text: '', before: target.value }; }, onPointerDown: restart, onKeyDown: press })} {...props} aria-describedby={[props['aria-describedby'], issue && hint].filter(Boolean).join(' ') || undefined} />}{!options && type === 'text' && <span className="print-copy" aria-hidden="true">{shown}</span>}{issue && <small id={hint} role={partial ? 'alert' : undefined} className="field-error">{issue}</small>}</label>;
+  const control = <label className="workspace-field"><span>{label}</span>{options ? <select aria-label={label} data-filled={(value ?? '') !== '' || undefined} value={value ?? ''} onChange={e => onChange(e.target.value)} {...props}>{options.map(([v, text]) => <option key={String(v)} value={v}>{text}</option>)}</select> : <input aria-label={label} aria-invalid={issue === undefined ? undefined : Boolean(issue)} data-filled={shown !== '' || undefined} value={shown} type={type} data-empty={!shown && ['date', 'time', 'datetime-local'].includes(type) || undefined} onChange={({ target }) => { if (target.value && !/\d/.test(typed.current.text)) typed.current.before = target.value; setPartial(false); onChange(target.value); }} onBlur={EXPECTED[type] && leave} {...(dated && { onFocus: ({ target }) => { typed.current = { text: '', before: target.value }; }, onPointerDown: restart, onKeyDown: press })} {...props} aria-describedby={[props['aria-describedby'], issue && hint].filter(Boolean).join(' ') || undefined} />}{!options && type === 'text' && <span className="print-copy" aria-hidden="true">{shown}</span>}{issue && <small id={hint} role="alert" className="field-error">{issue}</small>}</label>;
   return type === 'datetime-local' ? <div>{control}<TimestampOccurrence label={label} value={displayed} instant={value} onChange={instant => onChange(instant || displayed)} /></div> : control;
 }
 // A narrative field, and beside it a copy of what it holds for paper alone. Chrome fragments a text area's inner box

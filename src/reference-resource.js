@@ -16,12 +16,19 @@ function loadReference(version) {
     const entry = { version };
     // Versioned URL: without a controlling service worker, a post-deploy reload must not reuse the
     // previous release's HTTP-cached JSON (the service worker maps the query to its precached copy).
-    entry.promise = fetch(`${REFERENCE}?v=${encodeURIComponent(version)}`).then(async response => {
+    // A stall is a failure here: the request was accepted and never answered, so without a deadline the
+    // surface waits for ever and the clinician is offered no way back. Eight seconds is well past any
+    // real download of this file and short enough that the retry arrives while it is still wanted.
+    const deadline = typeof AbortController === 'function' ? new AbortController() : null;
+    const stall = deadline && setTimeout(() => deadline.abort(), 8000);
+    entry.promise = fetch(`${REFERENCE}?v=${encodeURIComponent(version)}`, deadline ? { signal: deadline.signal } : undefined).then(async response => {
+      if (stall) clearTimeout(stall);
       if (!response.ok) throw Error('Reference download unavailable');
       const envelope = await response.json();
       if (!validReferenceData(envelope, version)) throw Error('Reference version or content mismatch');
       return envelope.data;
     }).catch(async error => {
+      if (stall) clearTimeout(stall);
       const data = await precachedReference(version).catch(() => null);
       if (data) return data;
       if (cached === entry) cached = null; throw error;

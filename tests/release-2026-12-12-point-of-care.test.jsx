@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { safetyAnswersFromEntries, pendingEntryAnswers } from '../src/clinical/safety-prefill.js';
-import { KEEP_KEY, SAVED_KEY, KEEP_TTL_MS, keepEncounterPref, setKeepEncounterPref, saveEncounter, restoreEncounter, clearSavedEncounter } from '../src/encounter-persistence.js';
+import { KEEP_KEY, SAVED_KEY, CLAIM_KEY, KEEP_TTL_MS, keepEncounterPref, setKeepEncounterPref, saveEncounter, restoreEncounter, clearSavedEncounter } from '../src/encounter-persistence.js';
 import { caseSummary } from '../src/components/CaseBar.jsx';
 import { newEncounter } from '../src/workspace-state.js';
 import { classifyReviewedHeidelberg, extraSupplementaryResult } from '../src/supplementary-calculators-extra.js';
@@ -62,7 +62,9 @@ describe('opt-in keeping of the Encounter in this tab', () => {
     expect(window.localStorage.getItem(KEEP_KEY)).toBe('1');
     const t = Date.now();
     saveEncounter(state, '7.15.0', t);
-    expect(window.localStorage.keys()).toEqual([KEEP_KEY]);
+    // The choice, and the single-use claim that says whose copy this is (TAB-01), under a key of this window's own
+    // name: window names and minted claims, never a clinical value. The Encounter itself stays in sessionStorage.
+    expect(window.localStorage.keys().sort()).toEqual([KEEP_KEY, `${CLAIM_KEY}.${JSON.parse(window.sessionStorage.getItem(SAVED_KEY)).tab}`].sort());
     expect(restoreEncounter('7.15.0', t + 1000).state.note.age).toBe('70');
   });
   it('discards an older version, an expired save, and everything when turned off', () => {

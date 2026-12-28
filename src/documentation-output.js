@@ -22,13 +22,18 @@ const HANDOFF_LINES = {
   // The antithrombotic plan (regimen, held/deferred, DAPT stop date) travels with the patient.
   // An asundexian plan travels with its label-check status, so an unmet check is never dropped from the handoff.
   prevention: /^(Antithrombotic plan|Antithrombotic regimen|Asundexian label checks|Documented DAPT start date|Planned DAPT stop date)/,
-  // Weight provenance, allergies and contrast reactions bear on dosing, repeat imaging and orders.
-  'context-details': /^(Symptom trajectory|Previously documented onset NIHSS|Weight estimated|Allergy review|Allergies and reported reactions|Prior iodinated contrast reaction|Contrast reaction)/,
-  // Swallow, nutrition route and code status bear on the receiving team's first orders.
-  'supportive-care': /^(Swallow screen|Current nutrition route|Goals-of-care discussion|Documented code status|Goals \/ code status)/,
+  // Weight provenance, allergies and contrast reactions bear on dosing, repeat imaging and orders. The last pressure
+  // measured before thrombolysis is the value the 185/110 limit is judged against, so it travels in the cases where
+  // the IVT administration line does not already carry it (buildSummary omits it from the groups when it does).
+  'context-details': /^(Symptom trajectory|Previously documented onset NIHSS|Weight estimated|Documented pre-IVT blood pressure|Pre-IVT blood pressure measurement time|Allergy review|Allergies and reported reactions|Prior iodinated contrast reaction|Contrast reaction)/,
+  // Swallow, nutrition route and code status bear on the receiving team's first orders, and so do a recorded fever or
+  // cerebral-oedema concern and its plan: they are what an oncoming team acts on in the first minutes.
+  'supportive-care': /^(Swallow screen|Current nutrition route|Fever \/ infection concern|Fever evaluation \/ management|Cerebral edema \/ pressure concern|Pressure \/ osmotic therapy \/ surgical coordination plan|Goals-of-care discussion|Documented code status|Goals \/ code status)/,
   'special-context': /^/
 };
-export function formatDocumentation(state, consultation, groups, timeline, neurochecks = '') {
+// `attribution` is the documenting-clinician line. It closes the document in every format: a reader who meets it has
+// reached the end, rather than a signature followed by ten more sections (workspace-state.js buildSummary builds it).
+export function formatDocumentation(state, consultation, groups, timeline, neurochecks = '', attribution = '') {
   const extras = groups.map(group => `${group.title}:\n${group.lines.join('\n')}`);
   if (timeline) extras.push(timeline);
   const format = DOCUMENT_FORMATS.some(([id]) => id === state.documentFormat) ? state.documentFormat : 'consultation';
@@ -40,24 +45,26 @@ export function formatDocumentation(state, consultation, groups, timeline, neuro
     const reversal = (timeline || '').split('\n').find(line => line.startsWith('ICH reversal administration:'));
     const withReversal = group => group.id === 'diagnosis-details' && reversal ? [...group.lines, reversal] : group.lines;
     const standaloneReversal = handoffGroups.some(group => group.id === 'diagnosis-details') ? null : reversal;
-    return [consultation, ...handoffGroups.map(group => `${group.title}:\n${withReversal(group).join('\n')}`), standaloneReversal, neurochecks].filter(Boolean).join('\n\n');
+    return [consultation, ...handoffGroups.map(group => `${group.title}:\n${withReversal(group).join('\n')}`), standaloneReversal, neurochecks, attribution].filter(Boolean).join('\n\n');
   }
   if (format === 'consultation') {
-    if (!extras.length) return consultation;
     // The one-line Pulsara summary separates detail lines with semicolons so entries never run together;
     // a line break inside one entry becomes "; " as in the consultation paragraph (workspace-state.js).
     if (state.consultationType === 'phone') {
       const inEntry = text => text.replace(/(\.[a-z]\.|[^\s.;:!?,])[ \t]*\n\s*/gi, '$1; ');
-      const end = line => { const text = inEntry(line.trim()); return /[.;:!?]$/.test(text) ? text : `${text};`; };
+      // Entered text that already ends in a separator gets no second one: a radiology impression closed with a
+      // semicolon, a line ending in a colon before a list, a trailing comma, hyphen, em dash or slash all end the
+      // entry, as a period does (the same terminal test as `joined` and `clause` in workspace-state.js).
+      const end = line => { const text = inEntry(line.trim()); return /[.;:!?,]$|[\u2014/-]\s*$/.test(text) ? text : `${text};`; };
       const joined = (title, lines) => `${title}: ${lines.map(end).join(' ').replace(/;$/, '.')}`;
       const phoneExtras = groups.map(group => joined(group.title, group.lines));
       if (timeline) {
         const [title, ...lines] = timeline.split('\n').map(line => line.trim()).filter(Boolean);
         phoneExtras.push(lines.length ? joined(title.replace(/:$/, ''), lines) : title);
       }
-      return [consultation, ...phoneExtras].join(' ').replace(/\s*\n\s*/g, ' ');
+      return [consultation, ...phoneExtras, attribution].filter(Boolean).join(' ').replace(/\s*\n\s*/g, ' ');
     }
-    return [consultation, ...extras].join('\n\n');
+    return [consultation, ...extras, attribution].filter(Boolean).join('\n\n');
   }
   const focus = {
     'follow-up': ['follow-up-review', 'participation', 'etiology', 'prevention'],
@@ -70,5 +77,5 @@ export function formatDocumentation(state, consultation, groups, timeline, neuro
   const focusTitle = { 'follow-up': 'Interval events, function and follow-up', progress: 'Interval course and current plan', discharge: 'Hospital course and discharge arrangements', transfer: 'Transfer arrangements and receiving-team handoff', procedure: 'Procedure observations and recorded outcome' }[format];
   return [documentationLabel(state), `Clinical context:\n${consultation}`,
     ...(!groups.some(group => focus.includes(group.id)) ? [`${focusTitle}: not documented`] : []),
-    ...ordered.map(group => `${group.title}:\n${group.lines.join('\n')}`), timeline, ['progress', 'transfer'].includes(format) ? neurochecks : ''].filter(Boolean).join('\n\n');
+    ...ordered.map(group => `${group.title}:\n${group.lines.join('\n')}`), timeline, ['progress', 'transfer'].includes(format) ? neurochecks : '', attribution].filter(Boolean).join('\n\n');
 }
