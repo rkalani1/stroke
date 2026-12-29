@@ -4,13 +4,13 @@ import { reviewedNumber } from './reviewed-number.js';
 // this public build stays institution-neutral (scripts/check-no-institutional-leak.mjs). `max` is a plausibility limit.
 export const FTE_FIELDS = Object.freeze([
   { id: 'shifts', label: 'Stroke/telestroke shifts, 12-hour (0.5% each)', weight: 0.5, max: 366 },
-  { id: 'clinic', label: 'Clinic half-days per week (10% each)', weight: 10, max: 10 },
+  { id: 'clinic', label: 'Clinic half-day sessions per year (44 = 10%)', weight: 10 / 44, max: 440 },
   { id: 'inpatient3', label: 'Inpatient weeks at 3% each', weight: 3, max: 52 },
   { id: 'inpatient25', label: 'Inpatient weeks at 2.5% each', weight: 2.5, max: 52 },
   { id: 'inpatient4', label: 'Inpatient weeks at 4% each', weight: 4, max: 52 },
   { id: 'consult', label: 'Consult weeks, 5-day (1.5% each)', weight: 1.5, max: 52 },
   { id: 'protected', label: 'Protected or administrative time (%)', weight: 1, max: 100 },
-  { id: 'research', label: 'Research time (%)', weight: 1, max: 100 }
+  { id: 'research', label: 'Research (%)', weight: 1, max: 100 }
 ]);
 
 const blank = value => String(value ?? '').trim() === '';

@@ -39,7 +39,7 @@ const NAVIGATION = [
   { title: 'Trials · database', href: '#/trials/database', keywords: 'registry NCT' },
   { title: 'Evidence', href: '#/evidence', keywords: 'guidelines statements topics studies' },
   { title: 'Calculators', href: '#/tools', keywords: 'calculator score scales tools' },
-  { title: 'FTE calculator', href: '#/fte', keywords: 'faculty effort cFTE staffing shifts consult weeks clinic' }
+  { title: 'FTE calculator', href: '#/fte', keywords: 'faculty effort cFTE staffing shifts consult weeks clinic sessions' }
 ];
 
 const EXTERNAL = [

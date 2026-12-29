@@ -2,8 +2,8 @@
 
 ## v7.27.0 — 2026-12-29 — An FTE calculator tab
 
-- **A sixth tab, FTE, totals faculty effort for one year**: stroke/telestroke shifts, clinic half-days, inpatient
-  weeks at three weights, consult weeks, protected or administrative time and research time. The total updates as
+- **A sixth tab, FTE, totals faculty effort for one year**: stroke/telestroke shifts, clinic half-day sessions
+  (44 a year is 10%), inpatient weeks at three weights, consult weeks, protected or administrative time and research. The total updates as
   entries are typed. An entry out of range is marked and the total withheld, never computed without it.
 - Services are named by their weight, not by site, so the public build stays institution-neutral. The page says it
   uses example weights and is not official staffing or finance guidance.
