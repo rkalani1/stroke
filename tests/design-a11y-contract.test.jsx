@@ -17,7 +17,7 @@ const bar = (state, props = {}) => renderToStaticMarkup(<CaseBar state={state} d
 describe('type scale and weights', () => {
   it('sets every shell font size from the scale (16px phone inputs excepted; docked nav labels also fit their column)', () => {
     const sizes = [...shell.matchAll(/font-size:\s*([^;}]+)/g)].map(match => match[1].trim());
-    expect(sizes.filter(value => !/^(var\(--(text|display)-[a-z0-9]+\)|max\(\.75em, var\(--text-2xs\)\)|min\(var\(--text-xs\), 18\.4cqi\))$/.test(value))).toEqual(['16px !important']);
+    expect(sizes.filter(value => !/^(var\(--(text|display)-[a-z0-9]+\)|max\(\.75em, var\(--text-2xs\)\)|min\(var\(--text-xs\), 3\.49cqi\))$/.test(value))).toEqual(['16px !important']);
     const shorthands = [...shell.matchAll(/\bfont:\s*([^;}]+)/g)].map(match => match[1]);
     expect(shorthands.filter(value => /\d(rem|px)\b/.test(value))).toEqual([]);
   });

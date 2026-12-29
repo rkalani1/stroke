@@ -540,9 +540,11 @@ html[data-theme="dark"] .workspace-field :is(input, select, textarea), html[data
   .case-bar__item small { white-space: normal; text-wrap: balance; }
 }
 @media (max-width: 480px), (max-height: 500px), (max-width: 768px) and (max-height: 520px) { .encounter-section-nav { position: static; border-bottom: 0; } }
-@media (max-width: 900px) and (min-width: 769px) {
+@media (max-width: 980px) and (min-width: 769px) {
   .workspace-header { gap: var(--space-4); }
-  .workspace-secondary > a { padding: var(--space-4); }
+  /* Six tabs share this row with Search and More. */
+  .workspace-secondary { gap: var(--space-1); }
+  .workspace-secondary > a { padding: var(--space-4) var(--space-2); }
   /* No room beside "More" on this row: the marker sits on its corner. */
   .workspace-utilities__badge { position: absolute; top: -6px; right: 0; }
 }
@@ -563,10 +565,10 @@ html[data-theme="dark"] .workspace-field :is(input, select, textarea), html[data
   .workspace-search { margin: 0 0 0 auto; gap: var(--space-3); max-width: 7em; padding-inline: var(--space-5); border: 0; background: none; color: var(--ink-2); font-weight: 600; }
   .workspace-search__text { flex: none; }
   .workspace-search kbd { display: none; }
-  .workspace-secondary { position: fixed; inset: auto 0 0 0; z-index: 60; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-1); padding: var(--space-3) var(--space-3) calc(var(--space-3) + env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--line); border-radius: 0; background: var(--surface); box-shadow: 0 -8px 24px -18px rgba(20, 51, 65, .5); }
-  .workspace-secondary > a { container-type: inline-size; flex-direction: column; gap: 3px; min-width: 0; min-height: 54px; padding: var(--space-3) 0; font-size: var(--text-xs); }
-  /* The longest label fills its fifth of the screen at the 11px floor on a 320px phone; enlarged text stops there too. */
-  .workspace-secondary > a > span { font-size: min(var(--text-xs), 18.4cqi); }
+  .workspace-secondary { position: fixed; inset: auto 0 0 0; z-index: 60; display: grid; container-type: inline-size; grid-template-columns: 55fr 51fr 44fr 49fr 61fr 44fr; gap: var(--space-1); padding: var(--space-3) var(--space-1) calc(var(--space-3) + env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--line); border-radius: 0; background: var(--surface); box-shadow: 0 -8px 24px -18px rgba(20, 51, 65, .5); }
+  .workspace-secondary > a { flex-direction: column; gap: 3px; min-width: 0; min-height: 54px; padding: var(--space-3) 0; font-size: var(--text-xs); }
+  /* Each column is as wide as its label needs (44px at least), so all six fit at the 11px floor on a 320px phone; enlarged text stops there too. */
+  .workspace-secondary > a > span { font-size: min(var(--text-xs), 3.49cqi); }
   .workspace-secondary > a .nav-ico { display: block; width: 22px; height: 22px; }
   .workspace-secondary > a[aria-current="page"], html[data-theme="dark"] .workspace-secondary > a[aria-current="page"] { background: var(--accent-soft); color: var(--accent-ink); box-shadow: inset 0 0 0 1px rgb(var(--cobalt-500)); }
   .workspace-utilities > summary { margin-right: -7px; padding: var(--space-4) var(--space-5); }

@@ -354,7 +354,7 @@ describe('200% text zoom: the page shell', () => {
 // short-landscape rule trimmed away the reservation the bottom-docked tab bar needs, parking the last ~61 px of every
 // tab behind it for good.
 describe('short landscape windows keep the docked tab bar out of the content', () => {
-  const SURFACES = [['Calculators', '#/tools'], ['Trials screener', '#/trials'], ['Trials tables', '#/trials/tables'],
+  const SURFACES = [['Calculators', '#/tools'], ['FTE', '#/fte'], ['Trials screener', '#/trials'], ['Trials tables', '#/trials/tables'],
     ['Trials database', '#/trials/database'], ['Evidence', '#/evidence']];
   // 681-768 x <=500 is the overlap of the short-landscape rule and the docked-nav range; the four corners around it
   // are where the dock either un-docks or was already reserved for.
@@ -458,7 +458,7 @@ describe('the default text size is unchanged', () => {
   }, 300000);
 
   it('offers no horizontal scrollbar on any surface at a phone, tablet and desktop width', async () => {
-    for (const [name, hash] of [['Encounter', '#/encounter'], ['Calculators', '#/tools'], ['Trials', '#/trials'],
+    for (const [name, hash] of [['Encounter', '#/encounter'], ['Calculators', '#/tools'], ['FTE', '#/fte'], ['Trials', '#/trials'],
       ['Trials database', '#/trials/database'], ['Evidence', '#/evidence']]) {
       for (const width of [320, 768, 1024, 1440]) {
         await open(hash, { width, height: 900 });
