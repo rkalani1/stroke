@@ -83,7 +83,7 @@ const PRECACHE_SHA256 = {
   "./icon-192.png": "9cd667cf2a5e3c84b0e656417a59b4aac9f0453fea57c8a893e72de2b536553a",
   "./icon-512.png": "4fb24ddf6e0f1fc890c58da553079281d381d725100cfe997f5b5526f5b3c9b6",
   "./app.js": "0f4a5d9d04bf9ad11e26772ed2a3fe88f1506c1ca9937695d82c91bae6481048",
-  "./tailwind.css": "c979995d331f3e4ec708777a89ee15287451d5f522524559af5abecb5969e1da",
+  "./tailwind.css": "d5897a6eae6dccbb7ea385f584e8e4f0e12f5ddde227c3cb2e67578afa5b758d",
   "./offline.html": "e23856b461fb319dbee1532f240f388e5c378279b326b74df84fb6da2c911d08",
   "./data/clinical-reference.json": "0555c9a7e95e1c69f6094d6284c8123806e0152a79220e09e6ddbb6de642351d",
   "./assets/fonts/bricolage-700.woff2": "251998bb1e7eb46e1292f9120b948e8d805eb8a135044af005ec9762f4f25402",

@@ -379,7 +379,7 @@ html[data-theme="dark"] .workspace-field :is(input, select, textarea) { backgrou
 /* One question per row: the label, then a control column as wide as the worksheet's widest short answer.
    With text too large for that (WCAG 1.4.4), the control goes under its label. */
 .calc-body > :first-child { container-type: inline-size; }
-.calc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(6.5rem, auto); column-gap: var(--space-6); }
+.calc-grid { display: grid; grid-template-columns: minmax(50%, 1fr) minmax(6.5rem, auto); column-gap: var(--space-6); }
 .calc-item { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; margin: 0; padding-block: 3px; }
 .calc-item + .calc-item { border-top: 1px solid var(--line); }
 .calc-item > span { color: var(--ink); font-weight: 500; line-height: var(--leading-snug); text-wrap: pretty; }
