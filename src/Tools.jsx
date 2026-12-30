@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import SupplementaryCalculators, { useWideReadingPane } from './components/SupplementaryCalculators.jsx';
 import { useReferenceData } from './reference-resource.js';
 import { ENCOUNTER_TOOLS, matchesCalculatorSearch } from './calculator-utilities.js';
+export { default as Fte } from './Fte.jsx';
 
 export default function Tools(props) {
   const { data, failed, retry } = useReferenceData(props.version);

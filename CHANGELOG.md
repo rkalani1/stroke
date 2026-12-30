@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## v7.27.0 — 2026-12-29 — An FTE calculator tab
+
+- **A sixth tab, FTE, totals faculty effort for one year**: stroke/telestroke shifts, clinic half-day sessions
+  (44 a year is 10%), inpatient weeks at three weights, consult weeks, protected or administrative time and research. The total updates as
+  entries are typed. An entry out of range is marked and the total withheld, never computed without it.
+- Services are named by their weight, not by site, so the public build stays institution-neutral. The page says it
+  uses example weights and is not official staffing or finance guidance.
+- It is a planning tool, separate from the Encounter: it reads and writes no encounter data. Entries stay in memory
+  and are cleared by a reload. No clinical content changed.
+
 ## v7.26.0 — 2026-12-28 — A kept encounter belongs to one window
 
 A seventh round enumerated four things nothing had looked at: what two windows of the app do to each other, what

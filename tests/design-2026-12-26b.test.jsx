@@ -70,7 +70,7 @@ const rect = selector => page.locator(selector).first().evaluate(node => {
 const PHONE = { width: 360, height: 640 }, TABLET = { width: 768, height: 1024 }, DESKTOP = { width: 1024, height: 768 };
 
 describe('the runtime-error notice leaves the docked nav usable', { timeout: 120000 }, () => {
-  // The notice is fixed over the lower edge with z-index 10000. Below 769 px the five primary tabs are
+  // The notice is fixed over the lower edge with z-index 10000. Below 769 px the six primary tabs are
   // docked to that same edge, so the notice has to sit above them the way the update notice does.
   const showNotice = () => page.evaluate(() => {
     window.onerror('synthetic test failure', 'app.js', 1, 1, new Error('synthetic test failure'));
@@ -85,7 +85,7 @@ describe('the runtime-error notice leaves the docked nav usable', { timeout: 120
 
   for (const [name, viewport] of [['360x640', PHONE], ['768x1024', TABLET]]) {
     for (const scheme of ['light', 'dark']) {
-      it(`keeps all five tabs tappable at ${name} in ${scheme}`, async () => {
+      it(`keeps all six tabs tappable at ${name} in ${scheme}`, async () => {
         await open('#/encounter', viewport, scheme);
         await page.evaluate(name => { document.documentElement.dataset.theme = name; }, scheme);
         expect(await page.locator('.workspace-secondary').evaluate(node => getComputedStyle(node).position)).toBe('fixed');
@@ -94,7 +94,7 @@ describe('the runtime-error notice leaves the docked nav usable', { timeout: 120
         const notice = await rect('#runtime-error-notice'), nav = await rect('.workspace-secondary');
         expect(notice.bottom).toBeLessThanOrEqual(nav.top);
         const tabs = await tabsReached();
-        expect(tabs).toHaveLength(5);
+        expect(tabs).toHaveLength(6);
         expect(tabs.filter(tab => !tab.reached)).toEqual([]);
         // The notice's own control stays reachable as well.
         const reload = await page.evaluate(() => {

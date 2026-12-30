@@ -31,6 +31,7 @@ export function parseWorkspaceRoute(hash = '') {
   }
   if (first === 'evidence' && parts.length <= 2 && (!sub || /^[a-z0-9-]+$/i.test(sub))) return { surface: 'evidence', ...(sub ? { focusId: sub.toLowerCase() } : {}) };
   if (['guidelines', 'references'].includes(first) && !sub || first === 'research' && ['guidelines', 'references'].includes(sub) && !tool) return { surface: 'evidence' };
+  if (first === 'fte' && !sub) return { surface: 'fte' };
   if (first === 'tools') return sub ? toolRoute(ALIASES[sub] || sub, path) : { surface: 'tools' };
   if (['protocols', 'management'].includes(first) && (!sub || ['ich', 'ischemic', 'tia'].includes(sub))) {
     const protocol = sub === 'ich' ? 'ich' : 'ischemic';

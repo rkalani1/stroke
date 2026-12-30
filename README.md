@@ -1,6 +1,6 @@
 # Stroke Encounter workspace
 
-Stroke is a lean, deterministic browser workspace. Encounter opens immediately; the secondary tabs are **Protocols**, **Trials**, **Evidence** and **Calculators**.
+Stroke is a lean, deterministic browser workspace. Encounter opens immediately; the secondary tabs are **Protocols**, **Trials**, **Evidence**, **Calculators** and **FTE** (a faculty effort planner, not a clinical tool).
 
 **The public build is a synthetic demo. Do not enter PHI, identifiers, real encounter details or confidential information. It is not an approved clinical tool, medical advice, or an institutional system.**
 
@@ -71,10 +71,11 @@ Required guards cover clinical-source tracing, bounded schemas/citations, leak p
 
 Open the site, then **More → Install app**, or use the browser's installation menu. Shortcuts open Encounter, Protocols, Trials or Calculators. Offline core use requires a successful complete online cache installation, which checks every precached file against the build's SHA-256 table before it replaces the previous version; an update downloads only the files that changed, and an uncached first visit requires network. Updates never automatically reload an active session. See [PWA behavior](docs/pwa-and-app.md). Existing optional Capacitor distributions remain in the repository; native builds were not changed or certified by this redesign.
 
-The immediate rollback point is 7.16.1, commit `d4744ac8cb7275018911aa098fae519daf3bd8dc` on `main`. Earlier versions:
+The immediate rollback point is 7.26.0, commit `2d84882063e0792777f639cb39962b96e1c00cc6` on `main`. Earlier versions:
 
 | Version | Last commit on `main` |
 |---|---|
+| 7.16.1 | `d4744ac8cb7275018911aa098fae519daf3bd8dc` |
 | 7.16.0 | `ade90c3c718e8b50a2677a4a820773367ed0fd11` |
 | 7.15.4 | `d7ae8dced52db5b516d124e140d870fed88435b0` |
 | 7.15.3 | `7ba855252c9efddafd178955fec0edb025193b08` |

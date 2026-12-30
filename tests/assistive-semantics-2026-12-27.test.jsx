@@ -97,13 +97,13 @@ const bandOrder = stops => { const seen = [...new Set(stops.map(stop => stop.reg
 
 describe('the docked nav is reached where it is seen (a11y-focus-order-docked-nav)', { timeout: 180000 }, () => {
   for (const [hash, ready] of [['#/encounter', '#tabpanel-encounter'], ['#/evidence', '.reference-surface']]) {
-    it(`puts the five tabs last in the focus order at 390x844 on ${hash}`, async () => {
+    it(`puts the six tabs last in the focus order at 390x844 on ${hash}`, async () => {
       await open(hash, PHONE, ready);
       expect(await page.locator('.workspace-secondary').evaluate(node => getComputedStyle(node).position)).toBe('fixed');
       const all = await tabbables();
       expect(all.filter(item => item.positive)).toEqual([]);
       const navIndexes = all.flatMap((item, index) => item.nav ? [index] : []);
-      expect(navIndexes).toHaveLength(5);
+      expect(navIndexes).toHaveLength(6);
       const lastBefore = Math.max(...all.flatMap((item, index) => item.main || item.chrome ? [index] : []));
       expect(Math.min(...navIndexes)).toBeGreaterThan(lastBefore);
       // The walk from the top of the page never reaches the bar early, and the bands it does reach come in order.
@@ -130,7 +130,7 @@ describe('the docked nav is reached where it is seen (a11y-focus-order-docked-na
   it('keeps the tabs between Search and More in the header where they are not docked', async () => {
     await open('#/encounter', DESKTOP);
     expect(await page.locator('.workspace-header .workspace-secondary').count()).toBe(1);
-    expect((await walk(9)).map(stop => stop.region)).toEqual(['skip', 'header', 'header', 'nav', 'nav', 'nav', 'nav', 'nav', 'header']);
+    expect((await walk(10)).map(stop => stop.region)).toEqual(['skip', 'header', 'header', 'nav', 'nav', 'nav', 'nav', 'nav', 'nav', 'header']);
   });
 
   it('moves the bar across the breakpoint without remounting the More panel beside it', async () => {

@@ -335,7 +335,7 @@ describe('header and external links', { timeout: 60000 }, () => {
     }
   });
 
-  it('keeps every docked tab label inside its fifth of the screen at 320 px and at 200% text', async () => {
+  it('keeps every docked tab label inside its column at 320 px and at 200% text', async () => {
     await open('#/encounter', { width: 320, height: 640 });
     const spill = () => page.locator('.workspace-secondary > a').evaluateAll(tabs => tabs.filter(tab => { const label = tab.querySelector('span').getBoundingClientRect(), cell = tab.getBoundingClientRect(); return label.left < cell.left || label.right > cell.right; }).map(tab => tab.textContent));
     expect(await spill()).toEqual([]);

@@ -63,7 +63,9 @@ async function open(hash, { viewport = { width: 1280, height: 1000 }, kept } = {
       sessionStorage.setItem('stroke.v7.tab', 'print-window');
       sessionStorage.setItem('stroke.v7.encounter', payload);
     } catch { /* storage unavailable */ }
-  }, JSON.stringify({ version: VERSION, savedAt: Date.now(), tab: 'print-window', claim: 'print-claim', state: kept }));
+  }, JSON.stringify({ version: VERSION, savedAt: NOW, tab: 'print-window', claim: 'print-claim', state: kept }));
+  // The encounter is dated on the test day, so the page's clock stays there: on any later day its window has closed.
+  await context.clock.setFixedTime(NOW);
   page = await context.newPage();
   page.setDefaultTimeout(30000);
   await page.route(`${ORIGIN}**`, route => {
