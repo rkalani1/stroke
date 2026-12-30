@@ -1,9 +1,8 @@
-import { numericInput, reviewedGcs, reviewedPhq2, reviewedStopBang } from './encounter-clinical-review.js';
+import { numericInput, reviewedPhq2, reviewedStopBang } from './calculator-inputs.js';
 
 const ageValue = value => numericInput(value, { min: 18, max: 120, integer: true });
 const inputObject = input => input && typeof input === 'object' && !Array.isArray(input) ? input : {};
-// Scores are live once every item has an explicit answer. The separate
-// attestation (`reviewed`) gates only writes into the Encounter.
+// Scores are live once every item has an explicit answer.
 const complete = (input, keys) => keys.every(key => typeof input[key] === 'boolean');
 const sum = (input, keys) => keys.reduce((total, key) => total + Number(input[key]), 0);
 const result = (score, max) => ({ score, max });
@@ -76,9 +75,8 @@ export const MRS_DESCRIPTORS = [
   'Severe disability; bedridden and requiring continual care.',
   'Death (recorded outcome; do not infer from disability).'
 ];
-// Describes the baseline (pre-stroke) mRS, so grade 6 (death) is not a valid entry; the list above keeps the full scale.
-export function describeReviewedMRS(value) {
-  const score = numericInput(value, { min: 0, max: 5, integer: true });
+export function describeReviewedMRS(input = {}) {
+  const score = numericInput(inputObject(input).grade, { min: 0, max: 6, integer: true });
   return score === null ? null : { score, description: MRS_DESCRIPTORS[score] };
 }
 export const HUNT_HESS_DESCRIPTORS = [
@@ -95,7 +93,7 @@ export function describeReviewedHuntHess(input = {}) {
 }
 export function calculateReviewedWFNS(input = {}) {
   input = inputObject(input);
-  const gcs = reviewedGcs(inputObject(input.gcs));
+  const gcs = numericInput(input.gcsTotal, { min: 3, max: 15, integer: true });
   if (gcs === null || input.sahConfirmed !== true || !complete(input, ['motorDeficit'])) return null;
   // The original table does not supply a category for GCS 15 with motor deficit.
   if (gcs === 15 && input.motorDeficit) return null;
@@ -122,7 +120,7 @@ export const MTICI_DESCRIPTORS = {
 };
 export function describeReviewedMTICI(input = {}) {
   input = inputObject(input);
-  return input.ischemic === true && typeof input.grade === 'string' && Object.hasOwn(MTICI_DESCRIPTORS,input.grade)
+  return typeof input.grade === 'string' && Object.hasOwn(MTICI_DESCRIPTORS,input.grade)
     ? { grade:input.grade, description:MTICI_DESCRIPTORS[input.grade] } : null;
 }
 
@@ -176,86 +174,19 @@ export function calculateReviewedSTOPBANG(input = {}) {
 
 const engines = { abcd2:calculateReviewedABCD2, chadsvasc:calculateReviewedCHADS2VASc, 'has-bled':calculateReviewedHASBLED, rope:calculateReviewedRoPE, pascal:classifyReviewedPASCAL, phases:calculateReviewedPHASES, 'mrs-descriptors':describeReviewedMRS, 'hunt-hess':describeReviewedHuntHess, wfns:calculateReviewedWFNS, 'modified-fisher':calculateReviewedModifiedFisher, mtici:describeReviewedMTICI, nascet:calculateReviewedNASCET, 'aspects-regions':calculateReviewedRegionalASPECTS, 'pc-aspects-regions':calculateReviewedRegionalPCASPECTS, phq2:calculateReviewedPHQ2, 'stop-bang':calculateReviewedSTOPBANG };
 export const SUPPLEMENTARY_IDS = Object.keys(engines);
-// Keep the canonical scoring dependency map independent of presentation/source
-// prose so opening Encounter does not eagerly load the calculator directory.
-const sharedInputs = { abcd2:['age'], chadsvasc:['age','sex'], 'has-bled':['age'], rope:['age'], pascal:['age'], phases:['age'], 'mrs-descriptors':['mrs'], wfns:['gcs'], 'modified-fisher':['sahCause'], mtici:['mtici'], 'stop-bang':['age','sex','weight','height'] };
-const canonicalValue = value => value === undefined ? null : value;
-// The documented imaging each worksheet's own read depends on, so a change there withdraws the attestation and
-// discards the score it was applied from. The two ASPECTS worksheets score early ischemic change on the
-// non-contrast head CT alone: a study timestamp and every CTA entry are outside that read, and recording one
-// must not erase a score already in the Encounter (review 2026-12-26). The SAH and carotid worksheets, whose
-// reads are not applied to an Encounter score, still key on every documented study.
-const ALL_STUDIES = ['ctDate','ctTime','ctResults','ctaDate','ctaTime','ctaResults'];
-const WORKSHEET_IMAGING = { 'aspects-regions':['ctResults'], 'pc-aspects-regions':['ctResults'], 'modified-fisher':ALL_STUDIES, nascet:ALL_STUDIES };
-export function supplementarySourceKey(state, id) {
-  const n = state.note || {};
-  const values = { context: state.context ?? null, diagnosis: n.diagnosisCategory ?? null };
-  for (const key of sharedInputs[id] || []) values[key] = canonicalValue(({age:n.age,sex:n.sex,bp:n.presentingBP,mrs:n.premorbidMRS,gcs:state.gcs,weight:n.weight,height:n.heightCm,sahCause:state.details?.sahCause,mtici:n.ticiScore})[key]);
-  if (WORKSHEET_IMAGING[id]) values.imaging = WORKSHEET_IMAGING[id].map(key => canonicalValue(n[key]));
-  if (id === 'pascal') values.rope = [supplementarySourceKey(state, 'rope'), state.supplementary?.rope || {}];
-  return JSON.stringify(values);
-}
-function attestedGroup(state, id) {
-  const group = state.supplementary?.[id] || {};
-  return { ...group, reviewed: group.reviewed === true && group.reviewSourceKey === supplementarySourceKey(state, id) };
-}
-// Live result from explicit worksheet answers and current shared Encounter
-// inputs. Unknown or unanswered items keep it null; no attestation is needed.
+// Live result from the worksheet's own answers and the age, sex, weight and height all worksheets share
+// (state.note). Unknown or unanswered items keep it null.
 export function supplementaryResult(state, id) {
   const n = state.note || {}, data = state.supplementary?.[id] || {};
   if (!Object.hasOwn(engines, id)) return null;
-  if (id === 'mrs-descriptors') return describeReviewedMRS(n.premorbidMRS);
   if (id === 'pascal') {
     const rope = supplementaryResult(state, 'rope');
     return classifyReviewedPASCAL({ ...data, age:n.age, ropeScore:rope?.score, cryptogenicStrokeWithPfo:state.supplementary?.rope?.cryptogenicStrokeWithPfo });
   }
-  if (id === 'mtici') return describeReviewedMTICI({ ...data, grade:n.ticiScore, ischemic:state.context === 'acute' && n.diagnosisCategory === 'ischemic' });
-  if (id === 'modified-fisher') return calculateReviewedModifiedFisher({ ...data, aneurysmalSah:n.diagnosisCategory === 'sah' && state.details?.sahCause === 'Aneurysmal' });
   // ABCD² uses the first measurement after the TIA, not a later treatment BP.
   if (id === 'abcd2') return calculateReviewedABCD2({ ...data, age:n.age, bp:`${data.initialSystolic ?? ''}/${data.initialDiastolic ?? ''}` });
-  return engines[id]({ ...data, age:n.age, sex:n.sex, bp:n.presentingBP, gcs:state.gcs, weight:n.weight, heightCm:n.heightCm });
-}
-// Attestation for Encounter writes only (apply buttons, follow-up screening
-// projection). Any worksheet or shared-source edit withdraws it.
-export function supplementaryReviewed(state, id) { return attestedGroup(state, id).reviewed; }
-
-const applications = { abcd2: ['dapt','abcd2'], 'aspects-regions': [null,'aspects'], 'pc-aspects-regions': [null,'pcAspects'] };
-function applicationKey(state, id) {
-  // Include local worksheet and shared data. PASCAL is not an applied Encounter scalar.
-  return JSON.stringify([supplementarySourceKey(state,id), state.supplementary?.[id] || {}]);
-}
-const sameScore = (value, applied) => numericInput(value, { min:0, integer:true }) === applied;
-export function reconcileSupplementaryAppliedScores(previous, next) {
-  let output = next;
-  for (const id of SUPPLEMENTARY_IDS) {
-    const data = output.supplementary?.[id];
-    if (data?.reviewed === true && data.reviewSourceKey !== supplementarySourceKey(output, id)) {
-      output = { ...output, supplementary: { ...output.supplementary, [id]: { ...data, reviewed: false, reviewSourceKey: null } } };
-    }
-  }
-  for (const [id, stamp] of Object.entries(output.supplementary?.applied || {})) {
-    const destination = applications[id];
-    if (!destination || !stamp || stamp.sourceKey === applicationKey(output,id)) continue;
-    const [group,key] = destination, current = group ? output[group]?.[key] : output[key];
-    output = { ...output, supplementary: { ...output.supplementary, applied: { ...output.supplementary.applied } } };
-    delete output.supplementary.applied[id];
-    if (sameScore(current,stamp.value)) output = group ? { ...output, [group]: { ...output[group], [key]: '' } } : { ...output, [key]: '' };
-  }
-  return output;
+  return engines[id]({ ...data, age:n.age, sex:n.sex, weight:n.weight, heightCm:n.heightCm });
 }
 export function updateSupplementaryField(state, id, key, value) {
-  const group = state.supplementary?.[id] || {};
-  const edited = key === 'reviewed' ? { ...group, reviewed:value === true, reviewSourceKey:value === true ? supplementarySourceKey(state,id) : null } : { ...group, [key]:value, reviewed:false, reviewSourceKey:null };
-  return reconcileSupplementaryAppliedScores(state, { ...state, supplementary:{ ...state.supplementary, [id]:edited } });
-}
-export const SUPPLEMENTARY_APPLY_IDS = Object.keys(applications);
-export function canApplySupplementaryScore(state, id) {
-  return Object.hasOwn(applications,id) && state.context === 'acute' &&
-    state.note?.diagnosisCategory === (id === 'abcd2' ? 'tia' : 'ischemic') && supplementaryReviewed(state,id) && supplementaryResult(state,id) !== null;
-}
-export function applySupplementaryScore(state, id) {
-  if (!canApplySupplementaryScore(state,id)) return state;
-  const value = supplementaryResult(state,id).score, [group,key] = applications[id];
-  const next = group ? { ...state, [group]: { ...state[group], [key]:value } } : { ...state, [key]:value };
-  return { ...next, supplementary:{ ...next.supplementary, applied:{ ...next.supplementary?.applied, [id]:{ value, sourceKey:applicationKey(next,id) } } } };
+  return { ...state, supplementary:{ ...state.supplementary, [id]:{ ...state.supplementary?.[id], [key]:value } } };
 }

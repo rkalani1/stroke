@@ -19,7 +19,7 @@ beforeAll(async () => {
       import Trials from './src/Trials.jsx';
       function Harness() {
         const [sub, setSub] = useState('screener');
-        return <Trials sub={sub} onNavigate={setSub} active encounter={null} now={Date.now()} />;
+        return <Trials sub={sub} onNavigate={setSub} active />;
       }
       createRoot(document.getElementById('root')).render(<Harness />);
     `

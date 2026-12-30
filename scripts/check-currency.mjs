@@ -2,8 +2,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { claims } from '../src/evidence/claims.js';
-import { recommendations } from '../src/evidence/recommendations.js';
 import { readClinicalReference } from './reference-data.mjs';
 import { supersedingId } from './validate-reference.mjs';
 
@@ -27,7 +25,7 @@ export function supersededQuotes(coverage, quotes) {
 }
 
 // These name an edition in free text, so a reviewer has to search them.
-const NOT_SEARCHED = 'Card prose, claims and Protocols text are not searched.';
+const NOT_SEARCHED = 'Card prose and clinical claims are not searched.';
 
 function main() {
   const args = process.argv.slice(2), value = (flag, fallback) => args.includes(flag) ? args[args.indexOf(flag) + 1] : fallback;
@@ -35,7 +33,7 @@ function main() {
   if (!Number.isFinite(months) || months <= 0 || Number.isNaN(now.getTime())) throw new Error('Invalid currency date/threshold');
   const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
   const projections = fs.readdirSync('src/guidelines').filter(name => name.endsWith('.json')).map(name => ({ file: `src/guidelines/${name}`, ...read(`src/guidelines/${name}`) }));
-  const records = [...claims, ...recommendations, ...read('src/clinical/claims.json'), ...read('src/clinical/workspace-sources.json'), ...projections.map(g => ({ id: g.id, lastReviewed: g.sourceReview?.reviewedAt, reviewScope: g.sourceReview?.scope }))];
+  const records = [...read('src/clinical/claims.json'), ...read('src/clinical/workspace-sources.json'), ...projections.map(g => ({ id: g.id, lastReviewed: g.sourceReview?.reviewedAt, reviewScope: g.sourceReview?.scope }))];
   const missing = [], stale = [];
   for (const r of records) {
     const date = r.lastReviewed || r.reviewedAt;
@@ -46,7 +44,7 @@ function main() {
   }
   const coverage = read('src/reference/coverage.json');
   const superseded = supersededQuotes(coverage, guidelineQuotes(coverage, readClinicalReference().topics, projections));
-  const result = { scope: `Review dates: maintained Encounter/protocol source closure only. Superseded guidelines: topic recommendations and src/guidelines only. ${NOT_SEARCHED}`, asOf: now.toISOString().slice(0, 10), thresholdMonths: months, records: records.length, stale, missingReviewDates: missing, superseded };
+  const result = { scope: `Review dates: maintained calculator sources, clinical claims and guideline projections only. Superseded guidelines: topic recommendations and src/guidelines only. ${NOT_SEARCHED}`, asOf: now.toISOString().slice(0, 10), thresholdMonths: months, records: records.length, stale, missingReviewDates: missing, superseded };
   if (args.includes('--json')) console.log(JSON.stringify(result, null, 2));
   else {
     console.log(`Maintained currency: ${stale.length} stale, ${missing.length} without a recorded clinical review date. No build date counts as review.`);

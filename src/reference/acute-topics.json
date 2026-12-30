@@ -20,7 +20,17 @@
       "disabling deficit",
       "PRISMS",
       "NINDS",
-      "ECASS III"
+      "ECASS III",
+      "IVT contraindications",
+      "IVT eligibility",
+      "thrombolysis on anticoagulation",
+      "DOAC within 48 h",
+      "apixaban",
+      "Eliquis",
+      "rivaroxaban",
+      "dabigatran",
+      "edoxaban",
+      "IVT on warfarin"
     ],
     "summary": "Disabling deficit within 4.5 h of onset or last known well in an otherwise IVT-eligible adult: give IVT as fast as possible — tenecteplase 0.25 mg/kg (max 25 mg) or alteplase 0.9 mg/kg (max 90 mg) (AHA 2026, COR 1); tenecteplase was noninferior in AcT, ATTEST-2, TRACE-2 and ORIGINAL. Do not give IVT for mild non-disabling deficits: PRISMS (stopped early) found no benefit (sICH 3.2 vs 0%) and ARAMIS found DAPT noninferior. LVO: give IVT if eligible and start EVT without waiting for a response. EVT is recommended for ICA/M1 occlusion with NIHSS ≥6 and prestroke mRS 0–1 within 6 h if ASPECTS 3–10, and at 6–24 h if ASPECTS ≥6 or ASPECTS 3–5 with age <80 and no significant mass effect (COR 1), and within 24 h for basilar occlusion with NIHSS ≥10, prestroke mRS 0–1 and pc-ASPECTS ≥6 (COR 1); ASPECTS 0–2 within 6 h (age <80, no significant mass effect) is 2a.",
     "atAGlance": [
@@ -86,7 +96,7 @@
       "Minor stroke with a visible occlusion: TEMPO-2 found no benefit from tenecteplase and more deaths (5 vs 1%). Two meta-analyses of minor stroke (NIHSS ≤5), both published after the AHA 2026 literature cutoff, agree. IVT vs no thrombolysis (2025; 4 RCTs, mostly non-disabling): mRS 0–1 OR 0.85 (95% CI 0.70–1.03), with higher odds of sICH and death. IVT vs DAPT (2026; network meta-analysis of 20 trials): mRS 0–1 OR 0.89 (95% CrI 0.75–1.04), sICH OR 5.48 (1.93–13.38), death OR 1.74 (1.08–2.68). For disabling deficits the 2025 estimate is imprecise (OR 0.84, 0.38–1.88), and AHA 2026 recommends IVT at any NIHSS (COR 1).",
       "Wake-up stroke, large core, basilar, MeVO and the late window have dedicated cards."
     ],
-    "caution": "Use the ischemic protocol for contraindications and dosing; this overview is not an eligibility checklist. DOAC intake within 48 h is a relative contraindication to IVT in AHA 2026, and safety data are observational; the local rule in the Encounter checklist is stricter.",
+    "caution": "Use your local protocol for contraindications and dosing; this overview is not an eligibility checklist. DOAC intake within 48 h is a relative contraindication to IVT in AHA 2026, and safety data are observational; local rules may be stricter.",
     "sources": [
       {
         "title": "AHA/ASA 2026 acute ischemic stroke guideline — official summary",
@@ -131,16 +141,12 @@
     ],
     "related": [
       {
-        "label": "Ischemic stroke protocol",
-        "href": "#/protocols/ischemic"
-      },
-      {
         "label": "TNK / alteplase dose",
-        "href": "#/encounter/tnk"
+        "href": "#/tools/tnk"
       },
       {
         "label": "NIHSS",
-        "href": "#/encounter/nihss"
+        "href": "#/tools/nihss"
       },
       {
         "label": "Thrombectomy selection",
@@ -265,7 +271,7 @@
     "related": [
       {
         "label": "NIHSS",
-        "href": "#/encounter/nihss"
+        "href": "#/tools/nihss"
       },
       {
         "label": "RACE scale",
@@ -282,10 +288,6 @@
       {
         "label": "Stroke mimics",
         "href": "#/evidence/stroke-mimics-ivt"
-      },
-      {
-        "label": "Ischemic stroke protocol",
-        "href": "#/protocols/ischemic"
       }
     ]
   },
@@ -349,10 +351,6 @@
       {
         "label": "Stroke chameleons",
         "href": "#/evidence/stroke-chameleons"
-      },
-      {
-        "label": "Ischemic stroke protocol",
-        "href": "#/protocols/ischemic"
       }
     ]
   },
@@ -425,9 +423,16 @@
       "Heidelberg",
       "HI1",
       "PH2",
-      "sICH definition"
+      "sICH definition",
+      "thrombolysis reversal",
+      "tPA reversal",
+      "tenecteplase reversal",
+      "tranexamic acid",
+      "aminocaproic acid",
+      "tongue swelling",
+      "airway"
     ],
-    "summary": "Neurological worsening during or after IVT: stop any running thrombolytic and get an emergent CT. If hemorrhage is suspected or seen, follow the post-lytic ICH protocol: send urgent labs including fibrinogen, and correct the fibrinolytic coagulopathy early — the mainstay of treatment, though based on expert opinion (AHA 2017). Angioedema occurred in about 1% (6 patients per arm) with tenecteplase or alteplase in ATTEST-2; assess the airway first. Teams must be ready to treat bleeding and angioedema (AHA 2026, COR 1).",
+    "summary": "Neurological worsening during or after IVT: stop any running thrombolytic and get an emergent CT. If hemorrhage is suspected or seen, follow your local post-lytic ICH protocol: send urgent labs including fibrinogen, and correct the fibrinolytic coagulopathy early — the mainstay of treatment, though based on expert opinion (AHA 2017). Angioedema occurred in about 1% (6 patients per arm) with tenecteplase or alteplase in ATTEST-2; assess the airway first. Teams must be ready to treat bleeding and angioedema (AHA 2026, COR 1).",
     "atAGlance": [
       {
         "situation": "Worsening during or after IVT",
@@ -465,8 +470,8 @@
       }
     ],
     "consider": [
-      "Take cryoprecipitate, antifibrinolytic and angioedema drug doses from the protected protocol; this card adds no doses.",
-      "Angioedema: protect the airway early, hold ACE inhibitors and follow the angioedema protocol.",
+      "Take cryoprecipitate, antifibrinolytic and angioedema drug doses from your local protocol; this card adds no doses.",
+      "Angioedema: protect the airway early, hold ACE inhibitors and follow your local angioedema protocol.",
       "Involve neurosurgery and hematology early. Manage BP, glucose and temperature as for ICH; the targets on the ICH card were set for spontaneous ICH, not for bleeding after thrombolysis."
     ],
     "caution": "No randomized evidence supports a specific sICH reversal regimen.",
@@ -497,14 +502,6 @@
       }
     ],
     "related": [
-      {
-        "label": "Post-lytic ICH protocol",
-        "href": "#/protocols/ischemic/post-lytic"
-      },
-      {
-        "label": "Angioedema protocol",
-        "href": "#/protocols/ischemic/angioedema"
-      },
       {
         "label": "Reversal",
         "href": "#/evidence/antithrombotic-reversal"
@@ -626,12 +623,12 @@
     ],
     "related": [
       {
-        "label": "DAWN screen",
-        "href": "#/encounter/dawn"
+        "label": "DAWN criteria",
+        "href": "#/tools/dawn"
       },
       {
-        "label": "DEFUSE 3 screen",
-        "href": "#/encounter/defuse3"
+        "label": "DEFUSE 3 criteria",
+        "href": "#/tools/defuse3"
       },
       {
         "label": "Thrombectomy selection",
@@ -702,8 +699,8 @@
     ],
     "related": [
       {
-        "label": "Acute DAPT source screen",
-        "href": "#/encounter/dapt"
+        "label": "Acute DAPT screen",
+        "href": "#/tools/dapt"
       },
       {
         "label": "ABCD²",
@@ -720,10 +717,6 @@
       {
         "label": "Minor stroke DAPT",
         "href": "#/evidence/minor-stroke-antiplatelets"
-      },
-      {
-        "label": "Ischemic stroke protocol",
-        "href": "#/protocols/ischemic"
       }
     ]
   },
@@ -905,7 +898,7 @@
       "Treat seizures (AHA/ASA ICH 2026, COR 1). No prophylaxis without seizures or a high-risk EEG (COR 3: No Benefit); it may be considered with a high-risk EEG or a medium to high risk on a standard seizure score (2b). Continuous EEG for unexplained abnormal or fluctuating mental status, or suspected seizures (2a).",
       "Why early: in INTERACT1–4 pooled (11,312 patients, most from the INTERACT3 bundle trial), intensive lowering reduced mRS 3–6 (OR 0.85, 95% CI 0.78–0.91). In the CT substudy (2,921 patients), the effect on function and hematoma growth shrank as time from onset increased, to no effect at 3 h. Deep or lobar: the 2026 slides give no separate target by hematoma location. An individual-patient pool of five trials found a clear benefit only in deep ICH (aOR 0.81, 0.74–0.89; interaction P=0.033), but a smaller study-level meta-analysis found no significant benefit in deep or lobar ICH. Neither tested location-specific targets."
     ],
-    "caution": "The 2026 statements are paraphrased from AHA slide sets, not the full guideline. The slides give 130 as the point to stop treatment but do not repeat the 2022 recommendation that called lowering below 130 harmful. ESO/EANS sets wider limits: avoid SBP drops >70 mmHg or below 110 (ESO 2025 consensus); 110 is a safety limit, not a target. The example ICH protocol on this site still shows the 2022 range (target 140, keeping 130–150). Points marked 2022 come from the edition replaced on December 17, 2026; we have not yet compared them with the 2026 full text.",
+    "caution": "The 2026 statements are paraphrased from AHA slide sets, not the full guideline. The slides give 130 as the point to stop treatment but do not repeat the 2022 recommendation that called lowering below 130 harmful. ESO/EANS sets wider limits: avoid SBP drops >70 mmHg or below 110 (ESO 2025 consensus); 110 is a safety limit, not a target. Points marked 2022 come from the edition replaced on December 17, 2026; we have not yet compared them with the 2026 full text.",
     "sources": [
       {
         "title": "2026 AHA/ASA ICH guideline: Key Nursing Updates and Review (AHA nursing slide set)",
@@ -934,10 +927,6 @@
     ],
     "related": [
       {
-        "label": "ICH protocol",
-        "href": "#/protocols/ich"
-      },
-      {
         "label": "Reversal",
         "href": "#/evidence/antithrombotic-reversal"
       },
@@ -950,12 +939,12 @@
         "href": "#/evidence/ich-expansion-ivh"
       },
       {
-        "label": "ICH volume",
-        "href": "#/encounter/ich-volume"
+        "label": "ICH volume (ABC/2)",
+        "href": "#/tools/ich-volume"
       },
       {
         "label": "GCS",
-        "href": "#/encounter/gcs"
+        "href": "#/tools/gcs"
       }
     ]
   },
@@ -1138,10 +1127,6 @@
     ],
     "related": [
       {
-        "label": "ICH protocol",
-        "href": "#/protocols/ich"
-      },
-      {
         "label": "ICH first-hour targets",
         "href": "#/evidence/ich-management"
       },
@@ -1150,8 +1135,8 @@
         "href": "#/evidence/ich-expansion-ivh"
       },
       {
-        "label": "ICH volume",
-        "href": "#/encounter/ich-volume"
+        "label": "ICH volume (ABC/2)",
+        "href": "#/tools/ich-volume"
       }
     ]
   },
@@ -1282,7 +1267,7 @@
     "related": [
       {
         "label": "GCS",
-        "href": "#/encounter/gcs"
+        "href": "#/tools/gcs"
       },
       {
         "label": "Hunt–Hess grade",
@@ -1496,10 +1481,6 @@
       {
         "label": "Basilar occlusion",
         "href": "#/evidence/basilar-occlusion"
-      },
-      {
-        "label": "Ischemic stroke protocol",
-        "href": "#/protocols/ischemic"
       }
     ]
   },
@@ -1673,14 +1654,6 @@
     ],
     "related": [
       {
-        "label": "Ischemic stroke protocol",
-        "href": "#/protocols/ischemic"
-      },
-      {
-        "label": "ICH protocol",
-        "href": "#/protocols/ich"
-      },
-      {
         "label": "Minor stroke DAPT",
         "href": "#/evidence/minor-stroke-antiplatelets"
       },
@@ -1823,7 +1796,7 @@
       "Have P-gp/CYP interactions, other antithrombotics and nonprescription products been checked?",
       "Do food, swallowing or feeding-tube requirements affect reliable administration?"
     ],
-    "caution": "Creatinine clearance alone does not select a dose; check the full label with a pharmacist and use the ICH protocol for urgent reversal.",
+    "caution": "Creatinine clearance alone does not select a dose; check the full label with a pharmacist and use your local protocol for urgent reversal (see Reversal).",
     "sources": [
       {
         "title": "Eliquis (apixaban) U.S. prescribing information",
@@ -1869,15 +1842,11 @@
     "related": [
       {
         "label": "Creatinine clearance (Cockcroft–Gault)",
-        "href": "#/encounter/crcl"
+        "href": "#/tools/crcl"
       },
       {
         "label": "Reversal",
         "href": "#/evidence/antithrombotic-reversal"
-      },
-      {
-        "label": "ICH protocol",
-        "href": "#/protocols/ich"
       },
       {
         "label": "DOAC label dose check (AF)",

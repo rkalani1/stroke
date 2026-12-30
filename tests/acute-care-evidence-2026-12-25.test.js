@@ -30,7 +30,7 @@ describe('early aspirin (AHA/ASA 2026)', () => {
     expect(searchReference(data.topics, 'aspirin').slice(0, 2).map(topic => topic.id)).toContain('inpatient-care');
   });
 
-  it('agrees with the DAPT, secondary-prevention and Encounter wording', () => {
+  it('agrees with the DAPT, secondary-prevention and DAPT-screen wording', () => {
     // ais-2026-147: aspirin is part of DAPT within 24 h; ais-2026-137 (IIb): antiplatelets in the first 24 h after IVT stay a case-by-case decision.
     expect(topic('minor-stroke-antiplatelets').summary).toMatch(/within 24 h without IVT: aspirin plus clopidogrel/);
     expect(topic('inpatient-care').consider[0]).toContain('Noncardioembolic minor stroke or high-risk TIA without IVT: short-course DAPT instead.');

@@ -49,7 +49,7 @@ const watch = (env = {}) => {
 const section = (report, heading) => report.split(`## ${heading}\n`)[1].split('\n\n')[0].split('\n');
 const flags = report => section(report, 'Retraction or expression-of-concern flags on cited PMIDs');
 const gone = report => section(report, 'Linked pages that no longer exist (HTTP 404 or 410)');
-// Everything the site shows: the sources of the app (Encounter and Protocols name sources too) and the published data.
+// Everything the site shows: the sources of the app (Calculators and Trials name sources too) and the published data.
 const appFiles = readdirSync(path.join(root, 'src'), { recursive: true }).filter(file => /\.(jsx?|json)$/.test(file) && !file.includes('__tests__')).map(file => path.join('src', file));
 const publishedText = [...appFiles, 'data/clinical-reference.json', 'data/sources.json', 'data/trials.json'].map(file => readFileSync(path.join(root, file), 'utf8')).join('\n');
 const publishedPmids = [...new Set([...publishedText.matchAll(/(?:pubmed\.ncbi\.nlm\.nih\.gov\/|"pmid":\s*")(\d{6,9})/g)].map(match => match[1]))];
@@ -70,10 +70,10 @@ describe('monthly citation watch', { timeout: 60000 }, () => {
     expect(publishedPmids.filter(id => !reported.includes(id))).toEqual([]);
   });
 
-  it('covers the sources that only Encounter names, such as the tenecteplase label behind its dose table', () => {
-    const encounter = readFileSync(path.join(root, 'src/Encounter.jsx'), 'utf8');
-    const labels = [...new Set([...encounter.matchAll(/drugInfo\.cfm\?setid=([0-9a-f-]{36})/g)].map(match => match[1]))];
-    const papers = [...new Set([...encounter.matchAll(/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)/g)].map(match => match[1]))];
+  it('covers the sources that Calculators names, such as the tenecteplase label behind its dose', () => {
+    const calculators = readFileSync(path.join(root, 'src/supplementary-calculator-definitions.js'), 'utf8');
+    const labels = [...new Set([...calculators.matchAll(/drugInfo\.cfm\?setid=([0-9a-f-]{36})/g)].map(match => match[1]))];
+    const papers = [...new Set([...calculators.matchAll(/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)/g)].map(match => match[1]))];
     expect([labels.length > 0, papers.length > 0]).toEqual([true, true]);
     const { report } = watch({ LINKED: papers.join(',') });
     expect(flags(report).map(line => line.match(/PMID (\d+)/)[1]).sort()).toEqual(papers.sort());

@@ -95,10 +95,6 @@
     ],
     "related": [
       {
-        "label": "Ischemic stroke protocol",
-        "href": "#/protocols/ischemic"
-      },
-      {
         "label": "RCVS and PRES",
         "href": "#/evidence/rcvs-pres"
       },
@@ -132,7 +128,7 @@
       "Cancer as the probable cause: nonbacterial thrombotic endocarditis, overt DIC, or tumor invading the left heart or a supplying artery. Possible cause: cryptogenic stroke with metastatic or progressing cancer plus, for example, infarcts in several territories or D-dimer >2,500 ng/mL FEU without acute VTE (AHA 2026 statement).",
       "Recurrent stroke reaches 14–29% at 1 year, mostly within 3 months, and major bleeding about 24%: choose antithrombotics with oncology, check interactions (especially with DOACs), and do not postpone cancer treatment if performance status is reasonable (AHA 2026 statement)."
     ],
-    "caution": "A cancer diagnosis does not establish the mechanism or an automatic anticoagulant indication. The Encounter IVT checklist lists GI malignancy and intra-axial brain tumor as generally contraindicated.",
+    "caution": "A cancer diagnosis does not establish the mechanism or an automatic anticoagulant indication. Intra-axial brain tumor and GI malignancy are generally listed as contraindications to thrombolysis; confirm in your local protocol.",
     "sources": [
       {
         "title": "AHA Scientific Statement 2026: Classification and Management of Ischemic Stroke in Patients With Active Cancer",
@@ -144,10 +140,6 @@
       }
     ],
     "related": [
-      {
-        "label": "Encounter IVT checklist",
-        "href": "#/encounter"
-      },
       {
         "label": "Stroke mechanism and workup",
         "href": "#/evidence/stroke-workup"
@@ -273,10 +265,6 @@
       }
     ],
     "related": [
-      {
-        "label": "Ischemic protocol",
-        "href": "#/protocols/ischemic"
-      },
       {
         "label": "In-hospital stroke",
         "href": "#/evidence/in-hospital-stroke"
@@ -537,10 +525,6 @@
       {
         "label": "Stroke in children",
         "href": "#/evidence/pediatric-stroke"
-      },
-      {
-        "label": "Ischemic stroke protocol",
-        "href": "#/protocols/ischemic"
       }
     ]
   },
@@ -598,10 +582,6 @@
       }
     ],
     "related": [
-      {
-        "label": "Swallow screen protocol",
-        "href": "#/protocols/ischemic/swallow"
-      },
       {
         "label": "Stroke-associated pneumonia",
         "href": "#/evidence/stroke-pneumonia"
@@ -672,7 +652,7 @@
       "access site checks",
       "vital signs after alteplase or tenecteplase"
     ],
-    "summary": "After IVT, check neurological status and vital signs every 15 min for 2 h, every 30 min for 6 h, then every hour for 16 h, and keep BP below 180/105 mmHg for at least the first 24 h (AHA 2021 nursing statement; BP target AHA 2026, COR 1). New headache, vomiting, an acute BP rise or any neurological worsening: stop the thrombolytic if it is still running, call the stroke team and get a CT at once (see the post-lytic ICH protocol). Nurse-initiated fever, glucose and swallowing protocols reduced death or dependency (QASC: 42 vs 58%). Care for all ages in an organized stroke unit with a trained interdisciplinary team and standardized orders (AHA 2026, COR 1). Fewer checks (every 15 min for 2 h, every 2 h for 8 h, then every 4 h to 24 h) in patients stable with NIHSS <10 within 2 h of starting IVT: 90-day mRS 2–6 was 31.7 vs 30.9% with the standard schedule (RR 1.03, 95% CI 0.92–1.15; noninferiority margin 1.15, P=0.057; OPTIMISTmain, 4,922 patients), which the investigators call weak evidence of noninferiority; the trial postdates the AHA 2026 evidence review.",
+    "summary": "After IVT, check neurological status and vital signs every 15 min for 2 h, every 30 min for 6 h, then every hour for 16 h, and keep BP below 180/105 mmHg for at least the first 24 h (AHA 2021 nursing statement; BP target AHA 2026, COR 1). New headache, vomiting, an acute BP rise or any neurological worsening: stop the thrombolytic if it is still running, call the stroke team and get a CT at once (see Post-thrombolysis hemorrhage and angioedema). Nurse-initiated fever, glucose and swallowing protocols reduced death or dependency (QASC: 42 vs 58%). Care for all ages in an organized stroke unit with a trained interdisciplinary team and standardized orders (AHA 2026, COR 1). Fewer checks (every 15 min for 2 h, every 2 h for 8 h, then every 4 h to 24 h) in patients stable with NIHSS <10 within 2 h of starting IVT: 90-day mRS 2–6 was 31.7 vs 30.9% with the standard schedule (RR 1.03, 95% CI 0.92–1.15; noninferiority margin 1.15, P=0.057; OPTIMISTmain, 4,922 patients), which the investigators call weak evidence of noninferiority; the trial postdates the AHA 2026 evidence review.",
     "atAGlance": [
       {
         "situation": "After IVT, first 24 h",
@@ -734,18 +714,6 @@
       }
     ],
     "related": [
-      {
-        "label": "Ischemic BP protocol",
-        "href": "#/protocols/ischemic/bp"
-      },
-      {
-        "label": "Post-lytic ICH protocol",
-        "href": "#/protocols/ischemic/post-lytic"
-      },
-      {
-        "label": "Post-EVT care protocol",
-        "href": "#/protocols/ischemic/post-evt"
-      },
       {
         "label": "Dysphagia, nutrition and oral care",
         "href": "#/evidence/poststroke-dysphagia"
@@ -1657,7 +1625,7 @@
       "During thrombectomy, keep antithrombotics to a minimum (ARIA Summit 2026).",
       "Later antiplatelets: standard-dose antiplatelet monotherapy is allowed, but the donanemab AUR makes no recommendation on dual antiplatelet therapy (insufficient safety data), and the ARIA Summit advises caution with DAPT or non-aspirin agents such as ticagrelor."
     ],
-    "caution": "These are consensus recommendations, not trial evidence. The Encounter IVT checklist lists antiamyloid therapy as generally contraindicated. The ARIA Summit calls it a relative contraindication.",
+    "caution": "These are consensus recommendations, not trial evidence. The ARIA Summit calls antiamyloid therapy a relative contraindication to thrombolysis.",
     "sources": [
       {
         "title": "Vascular Neurology Considerations for Antiamyloid Immunotherapy: A Science Advisory From the American Heart Association",
@@ -1694,10 +1662,6 @@
     ],
     "related": [
       {
-        "label": "Encounter IVT checklist",
-        "href": "#/encounter"
-      },
-      {
         "label": "Thrombectomy selection",
         "href": "#/evidence/evt-selection"
       },
@@ -1724,7 +1688,7 @@
     ],
     "summary": "Suspected stroke in an inpatient: activate the stroke alert at once, establish last known well, get CT and CTA, and decide IVT and EVT by the current guidelines, as for community-onset stroke; benefit appears similar (AHA 2022 statement). Unclear onset, as after sedation or anesthesia: MRI DWI–FLAIR mismatch or perfusion imaging (out to 9 h) may select patients for IVT. About half of in-hospital alerts are mimics, most often toxic-metabolic encephalopathy, sedatives, seizure, syncope or sepsis. Train all staff to activate the in-hospital stroke alert and give responders immediate neurological expertise (AHA 2022 statement); use an organized protocol for emergent evaluation of acute deficits at any age (AHA 2026, COR 1).",
     "consider": [
-      "Run the IVT checklist with the admission in mind: treatment-dose heparin or LMWH in the last 24 h, recent surgery or arterial puncture, endocarditis, low platelets or coagulopathy.",
+      "Run your local IVT checklist with the admission in mind: treatment-dose heparin or LMWH in the last 24 h, recent surgery or arterial puncture, endocarditis, low platelets or coagulopathy.",
       "Almost half of in-hospital strokes occur within 24 h of a cardiac or neurovascular procedure: bring that team in early (AHA 2022 statement).",
       "No thrombectomy on site: start the transfer pathway early, and hand over last known well, examination, images and recent procedures."
     ],
@@ -1740,10 +1704,6 @@
       }
     ],
     "related": [
-      {
-        "label": "Encounter",
-        "href": "#/encounter"
-      },
       {
         "label": "Wake-up and late-window IVT",
         "href": "#/evidence/extended-window-ivt"
@@ -1840,10 +1800,6 @@
       {
         "label": "Thrombectomy selection",
         "href": "#/evidence/evt-selection"
-      },
-      {
-        "label": "Encounter IVT checklist",
-        "href": "#/encounter"
       }
     ]
   },

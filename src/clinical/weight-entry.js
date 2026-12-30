@@ -1,4 +1,4 @@
-import { weightInKg } from '../encounter-inputs.js';
+import { weightInKg } from '../calculator-inputs.js';
 
 // The kilogram value every surface records, whichever unit the clinician selected.
 //

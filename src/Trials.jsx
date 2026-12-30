@@ -18,14 +18,8 @@ const pageCaveat = now => {
   return `First-pass screen${CHECK_LABEL && `, ${longDates(CHECK_LABEL)}${age && ` (${age})`}`}: confirm full criteria, local activation and consent.`;
 };
 
-// The shell runs its clock only on Encounter and Protocols (src/app.jsx), so the `now` this surface is handed is
-// frozen for as long as the clinician stays on Trials — and the registry-check age (pageCaveat above, and the same
-// figure on every Database profile) is the one line that says how old the trial snapshot is before they counsel a
-// patient about a study. Read from a stopped clock it reported the data as fresher than it is, by a day for every
-// midnight a shift or a workstation tab left open crossed. This is deliberately not the shell's one-second clock,
-// which this surface is meant to be free of: the figure counts whole days, so once a minute is already finer than
-// it needs. It re-reads wall time whenever the tab comes back, which is also when a sleeping laptop wakes, as the
-// one-second clock in src/use-current-time.js does.
+// The registry-check age (pageCaveat above, and the same figure on every profile) counts whole days, so it is
+// re-read once a minute, and whenever the tab comes back into view.
 function useCheckClock(active) {
   const [at, setAt] = useState(Date.now);
   useEffect(() => {
@@ -47,11 +41,9 @@ function useCheckClock(active) {
   return at;
 }
 
-export default function Trials({ sub = 'screener', onNavigate, active = true, encounter = null, now = null }) {
+export default function Trials({ sub = 'screener', onNavigate, active = true }) {
   const [localView, setLocalView] = useState('screener');
-  // Never behind the shell's clock, which does run while the clinician is on Encounter, and still moving here.
-  const checkClock = useCheckClock(active);
-  const checkedAt = Math.max(typeof now === 'number' ? now : 0, checkClock);
+  const checkedAt = useCheckClock(active);
   const view = VIEWS.some(([id]) => id === (onNavigate ? sub : localView)) ? (onNavigate ? sub : localView) : 'screener';
   const [copyState, setCopyState] = useState(null);
   const copyEpoch = useRef(0), fallback = useRef(null);
@@ -85,10 +77,7 @@ export default function Trials({ sub = 'screener', onNavigate, active = true, en
     <div role="tablist" aria-label="Trials sub-view" onKeyDown={moveTab} className="flex flex-wrap gap-1 rounded-lg border border-line bg-paper-2 p-1 sm:max-w-md">
       {VIEWS.map(([id, label]) => <button key={id} type="button" id={`trials-${id}-tab`} role="tab" tabIndex={view === id ? 0 : -1} aria-selected={view === id} aria-controls={`trials-${id}-panel`} className={`min-h-[44px] !min-w-max flex-1 basis-0 rounded-md px-2 text-sm font-semibold ${view === id ? 'bg-card text-ink shadow-card' : 'text-mute hover:text-ink-2'}`} onClick={() => navigate(id)}>{label}</button>)}
     </div>
-    {/* The screener is handed the shell clock unchanged: it already takes the later of that and its own 30-second
-        tick (TrialScreener), so the ages in its profiles move while the page sits here, and its eligibility timing
-        keeps the cadence it was given. */}
-    <div id="trials-screener-panel" role="tabpanel" aria-labelledby="trials-screener-tab" hidden={view !== 'screener'}><TrialScreener copyToClipboard={copyToClipboard} copied={copied} onStateChange={clearCopy} active={active && view === 'screener'} encounter={encounter} now={now} /></div>
+    <div id="trials-screener-panel" role="tabpanel" aria-labelledby="trials-screener-tab" hidden={view !== 'screener'}><TrialScreener copyToClipboard={copyToClipboard} copied={copied} onStateChange={clearCopy} active={active && view === 'screener'} now={checkedAt} /></div>
     <div id="trials-tables-panel" role="tabpanel" aria-labelledby="trials-tables-tab" hidden={view !== 'tables'}><EligibilityTables copyToClipboard={copyToClipboard} copied={copied} onStateChange={clearCopy} /></div>
     {/* The panel's h2 keeps the study cards (h3) one level below the page h1. */}
     <div id="trials-database-panel" role="tabpanel" aria-labelledby="trials-database-tab" hidden={view !== 'database'}><h2 className="sr-only">Study database</h2><StudyDatabase active={active && view === 'database'} now={checkedAt} /></div>

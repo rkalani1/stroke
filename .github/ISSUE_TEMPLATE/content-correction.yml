@@ -5,7 +5,7 @@ labels: [content-correction]
 body:
   - type: markdown
     attributes:
-      value: Do not include patient information. Protocols-tab content follows its own review process.
+      value: Do not include patient information.
   - type: input
     id: location
     attributes:

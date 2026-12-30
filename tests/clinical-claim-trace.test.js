@@ -2,7 +2,6 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import { checkClinicalClaims, collectClinicalOccurrences, runClinicalClaimCheck, sha256, sourceSection } from '../scripts/check-clinical-claims.mjs';
 import { CLINICAL_CLAIMS, getClinicalClaim } from '../src/clinical/claim-registry.js';
-import { recommendations } from '../src/evidence/recommendations.js';
 
 function fixture() {
   const files = { 'screen.jsx': "getClinicalClaim('test-dose').text", 'source.json': 'source', 'export.pdf': 'reviewed PDF' };
@@ -32,15 +31,6 @@ describe('bounded clinical claim trace', () => {
       }
     }
     expect(getClinicalClaim('prognostic-score-limits').sources.map(source => source.url)).toContain('https://doi.org/10.1007/s12028-026-02486-3');
-  });
-  it('keeps eligibility and evidence caveats around the shared doses in the evidence/search record', () => {
-    const recommendation = recommendations.find(item => item.id === 'rec-tnk-first-line');
-    expect(recommendation.text).toContain(getClinicalClaim('tnk-stroke-dose').dose);
-    expect(recommendation.text).toContain(getClinicalClaim('alteplase-stroke-dose').dose);
-    expect(recommendation.text).toContain('eligible AIS within 4.5 h');
-    expect(recommendation.text).toContain('either agent is first-line');
-    expect(recommendation.caveats.join(' ')).toContain('0.40 mg/kg');
-    expect(recommendation.lastReviewed).toBe('2026-09-26');
   });
   it('retains explicit archival fingerprints for retired occurrences', () => {
     const f = fixture();

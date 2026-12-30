@@ -123,11 +123,6 @@ describe('acute ICH cards: what still comes from the replaced 2022 edition', () 
     for (const id of ACUTE_CARDS) expect(topic(id).caution.split(REPLACED).length - 1, id).toBe(cardText(topic(id)).includes('AHA/ASA 2022') ? 1 : 0);
   });
 
-  it('says only on the first-hour card that the example protocol still shows the 2022 range', () => {
-    const sentence = 'The example ICH protocol on this site still shows the 2022 range (target 140, keeping 130–150).';
-    expect(data.topics.filter(card => cardText(card).includes(sentence)).map(card => card.id)).toEqual(['ich-management']);
-  });
-
   it('files each edition under the cards that use it and says how each was read', () => {
     const uses = pattern => data.topics.filter(card => pattern.test(`${cardText(card)}\n${(card.recommendations || []).map(rec => `${rec.id} ${rec.source}`).join('\n')}`)).map(card => card.id).sort();
     // "AHA 2022 statement" (in-hospital stroke) and "AHA 2022, 2026" (LV thrombus) are other AHA documents.

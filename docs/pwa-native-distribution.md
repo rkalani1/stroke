@@ -139,8 +139,7 @@ bash scripts/sync-dist.sh && npx cap copy
 ## What also applies to native builds
 
 The native wrapper hosts the same web app, so the
-[PWA behavior](./pwa-and-app.md), the Protocols locks and the synthetic-only
-boundary apply unchanged.
+[PWA behavior](./pwa-and-app.md) and the synthetic-only boundary apply unchanged.
 
 Native distribution for any real clinical workflow requires organizational review
 for hosting, storage, access control, support, medical-app classification, and

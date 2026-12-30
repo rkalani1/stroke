@@ -2,7 +2,7 @@
   "_meta": {
     "endpoint": "data/guidelines/eso-cvt-2017.json",
     "schemaVersion": "2.0.0",
-    "appVersion": "7.27.0",
+    "appVersion": "8.0.0",
     "checksum": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
     "count": 0,
     "source": "Retired historical portal endpoint",
@@ -13,7 +13,7 @@
   "data": null,
   "retirement": {
     "status": "retired",
-    "reason": "The broad reference, trial and teaching portal is retired from the maintained product.",
+    "reason": "This reference, protocol or teaching collection is retired from the maintained product.",
     "replacement": "https://rkalani1.github.io/stroke/data/sources.json",
     "archiveRef": "archive/pre-encounter-first-20261001-4f8e99d",
     "archiveUrl": "https://github.com/rkalani1/stroke/tree/archive/pre-encounter-first-20261001-4f8e99d",

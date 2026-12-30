@@ -1,5 +1,28 @@
 # CHANGELOG
 
+## v8.0.0 — 2026-12-30 — The Encounter and Protocols tabs are removed
+
+- **The Encounter and Protocols tabs are gone.** The Protocols tab still showed 2022 ICH guidance, and the Encounter
+  tab cost more upkeep than its use justified. The site is now Calculators, Trials, Evidence and FTE.
+- **The calculators that lived only in Encounter moved to Calculators**: NIHSS, GCS, ICH volume, ICH score, creatinine
+  clearance, tenecteplase and alteplase dose, the DAWN and DEFUSE 3 criteria, the large-core trial criteria and the
+  acute DAPT screen. Their arithmetic and thresholds are unchanged except for the fixes below.
+- **Age, sex, weight and height are entered once** and shared by every calculator that asks for them. A reload clears all
+  entries. Nothing is stored or sent.
+- **Old entries carry a caution.** Two hours after the first entry the Calculators page asks whether this is a different
+  patient, at the top and beside each open result. New entries do not dismiss it. New patient also clears the trial screener.
+- **A dose names its weight**, on screen and in the copied text. No dose shows while a number is still being typed.
+- **Removed with the tabs, and not replaced**: note generation, the case bar and time clocks, blood pressure targets,
+  reversal dosing, the thrombolysis checklist, the wake-up stroke screen and the quick-reference cards.
+- **The trial screener takes its own entries.** It no longer imports facts from Encounter.
+- **Evidence cards no longer point to the removed pages.** They name the local protocol for contraindications and drug
+  doses. Searches for thrombolysis contraindications open the reperfusion overview.
+- **Fixes to the moved calculators**: a BMI of exactly 30 no longer adds an adjusted-weight estimate, the trial screens
+  refuse a volume or age outside its field's range, and 350 kg shown in pounds is no longer marked invalid. Scrolling over
+  a number field no longer changes the number.
+- **Old links still work where they can.** Links to an Encounter calculator open it in Calculators. Links to a protocol
+  open a page that says it was removed. An encounter that an earlier version kept in the browser is deleted.
+
 ## v7.27.0 — 2026-12-29 — An FTE calculator tab
 
 - **A sixth tab, FTE, totals faculty effort for one year**: stroke/telestroke shifts, clinic half-day sessions

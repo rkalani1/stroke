@@ -6,7 +6,7 @@ This repository is aligned with institutional compliance standards governing the
 This codebase and its clinical tools were developed and are maintained with the assistance of generative Artificial Intelligence (AI) technologies.
 
 ## Human Oversight & Professional Responsibility
-The materials, calculators, and protocols contained herein are intended solely for educational, teaching, and reference purposes. They do NOT constitute professional medical advice, clinical guidelines, or official institutional policy, and must NOT replace the independent clinical judgment of a licensed healthcare professional. 
+The materials and calculators contained herein are intended solely for educational, teaching, and reference purposes. They do NOT constitute professional medical advice, clinical guidelines, or official institutional policy, and must NOT replace the independent clinical judgment of a licensed healthcare professional. 
 
 ## No Institutional Endorsement
 This application is not officially reviewed, approved, or endorsed by any university or health system, and does not represent official institutional guidelines.

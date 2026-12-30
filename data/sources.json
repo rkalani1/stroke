@@ -2,8 +2,8 @@
   "_meta": {
     "endpoint": "sources",
     "schemaVersion": "2.0.0",
-    "appVersion": "7.27.0",
-    "checksum": "sha256:bde73d9522e91ceb5e6f8762525bc66c17384bdced8ec9ea83fe43f082e4cdd9",
+    "appVersion": "8.0.0",
+    "checksum": "sha256:e12ff4b00ac36a963d0b88e6461a1a32bf56f42095feb556a15cb279618aac5f",
     "count": 34,
     "source": "Canonical clinical claims, source identities and retained primary-source projections",
     "license": "Synthetic educational reference content for qualified review. No warranty.",
@@ -11,7 +11,7 @@
     "status": "maintained",
     "sourceCount": 34,
     "claimCount": 3,
-    "guidelineCount": 6
+    "guidelineCount": 5
   },
   "data": {
     "sources": [
@@ -39,7 +39,6 @@
         "id": "ich-score",
         "label": "ICH Score original report",
         "url": "https://pubmed.ncbi.nlm.nih.gov/11283388/",
-        "citationId": "cit-education-pmid-11283388",
         "sourceIdentity": "Hemphill et al., Stroke 2001;32:891-897",
         "reviewedAt": null,
         "reviewScope": "Existing PubMed identity/title/year/DOI metadata verification retained; no full-text clinical-claim review was recorded in the citation.",
@@ -70,7 +69,6 @@
         "id": "dawn",
         "label": "DAWN historical partial screen",
         "url": "https://pubmed.ncbi.nlm.nih.gov/29129157/",
-        "citationId": "cit-dawn-2018",
         "reviewedAt": "2026-09-26",
         "reviewScope": "Existing late-window evidence-claim review date retained; original citation verification limits remain applicable.",
         "population": "Original DAWN age/severity/core-volume strata, 6-24 hours from last known well.",
@@ -80,7 +78,6 @@
         "id": "defuse3",
         "label": "DEFUSE-3 historical partial screen",
         "url": "https://pubmed.ncbi.nlm.nih.gov/29364767/",
-        "citationId": "cit-defuse3-2018",
         "reviewedAt": "2026-09-26",
         "reviewScope": "Existing late-window evidence-claim review date retained; original citation verification limits remain applicable.",
         "population": "Original DEFUSE-3 age/severity/perfusion screen, 6-16 hours from last known well.",
@@ -90,7 +87,6 @@
         "id": "large-core",
         "label": "Retained large-core EVT source context",
         "url": "https://doi.org/10.1161/STR.0000000000000513",
-        "claimId": "cl-evt-large-core",
         "reviewedAt": "2026-09-26",
         "reviewScope": "Existing evidence-claim date retained. AIS source has separate 2026-09-30 review scope and partially applied correction warnings.",
         "population": "Source-specific anterior-circulation proximal LVO populations.",
@@ -100,7 +96,6 @@
         "id": "acute-dapt",
         "label": "Acute DAPT source context",
         "url": "https://doi.org/10.1161/STR.0000000000000513",
-        "claimId": "cl-dapt-minor-stroke",
         "reviewedAt": "2026-10-01",
         "reviewScope": "Scoped review of adult and trial-specific age/time bounds, explicit current anticoagulation/indication reconciliation, unknown/conflict handling and neutral unmatched results. POINT registry eligibility and primary trial methods/protocols reviewed; AHA secondary-prevention summary accessible, while direct AIS publisher full text was blocked. Existing DAPT evidence-claim review remains dated 2026-09-26; protected AIS recommendation transcription retains its separate review/correction limitations.",
         "population": "Noncardioembolic minor stroke or high-risk TIA: POINT age ≥18 within 12h; CHANCE age ≥40 within 24h; THALES and CHANCE-2 age ≥40; INSPIRES age 35–80, each with separate source criteria.",
@@ -198,8 +193,8 @@
         "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/3363593/",
         "sourceLabel": "van Swieten et al., Stroke 1988",
         "url": "https://pubmed.ncbi.nlm.nih.gov/3363593/",
-        "population": "Describes the existing baseline mRS entry; does not assign a grade from an interview or forecast recovery. Original descriptor wording retained in paraphrase; primary full-text review remains limited. Grade 6 (death) is the outcome-reporting convention added to the original 0–5 scale.",
-        "limits": "Describes the existing baseline mRS entry; does not assign a grade from an interview or forecast recovery. Original descriptor wording retained in paraphrase; primary full-text review remains limited. Grade 6 (death) is the outcome-reporting convention added to the original 0–5 scale.",
+        "population": "Describes a clinician-assigned grade; does not assign a grade from an interview or forecast recovery. Original descriptor wording retained in paraphrase; primary full-text review remains limited. Grade 6 (death) is the outcome-reporting convention added to the original 0–5 scale.",
+        "limits": "Describes a clinician-assigned grade; does not assign a grade from an interview or forecast recovery. Original descriptor wording retained in paraphrase; primary full-text review remains limited. Grade 6 (death) is the outcome-reporting convention added to the original 0–5 scale.",
         "reviewedAt": null,
         "reviewScope": "Existing descriptor aid retained; no new questionnaire or prognostic validation."
       },
@@ -225,8 +220,8 @@
         "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/3131498/",
         "sourceLabel": "WFNS Committee, J Neurosurg 1988",
         "url": "https://pubmed.ncbi.nlm.nih.gov/3131498/",
-        "population": "SAH grade from complete Encounter GCS and reviewed motor deficit. The original table leaves GCS 15 with motor deficit unclassified here. No mortality or recovery prediction.",
-        "limits": "SAH grade from complete Encounter GCS and reviewed motor deficit. The original table leaves GCS 15 with motor deficit unclassified here. No mortality or recovery prediction.",
+        "population": "SAH grade from a complete GCS and reviewed motor deficit. The original table leaves GCS 15 with motor deficit unclassified here. No mortality or recovery prediction.",
+        "limits": "SAH grade from a complete GCS and reviewed motor deficit. The original table leaves GCS 15 with motor deficit unclassified here. No mortality or recovery prediction.",
         "reviewedAt": "2026-10-01",
         "reviewScope": "Grade bands cross-checked in a primary 2008 validation study; original committee full text was unavailable.",
         "verificationUrl": "https://doi.org/10.1161/STROKEAHA.107.498345"
@@ -239,8 +234,8 @@
         "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/16823296/",
         "sourceLabel": "Frontera et al., Neurosurgery 2006, Table 1",
         "url": "https://pubmed.ncbi.nlm.nih.gov/16823296/",
-        "population": "For aneurysmal SAH: select SAH and its aneurysmal cause in Encounter. Grade the admission CT using clinician-reviewed blood thickness and IVH. Some reports count IVH only when both lateral ventricles hold blood. No numerical thickness cutoff, vasospasm probability or prognosis is assigned.",
-        "limits": "For aneurysmal SAH: select SAH and its aneurysmal cause in Encounter. Grade the admission CT using clinician-reviewed blood thickness and IVH. Some reports count IVH only when both lateral ventricles hold blood. No numerical thickness cutoff, vasospasm probability or prognosis is assigned.",
+        "population": "For aneurysmal SAH. Grade the admission CT using clinician-reviewed blood thickness and IVH. Some reports count IVH only when both lateral ventricles hold blood. No numerical thickness cutoff, vasospasm probability or prognosis is assigned.",
+        "limits": "For aneurysmal SAH. Grade the admission CT using clinician-reviewed blood thickness and IVH. Some reports count IVH only when both lateral ventricles hold blood. No numerical thickness cutoff, vasospasm probability or prognosis is assigned.",
         "reviewedAt": "2026-10-01",
         "reviewScope": "Original report Table 1 and grading methods checked in an accessible primary-paper copy; grade mapping only.",
         "verificationUrl": "https://cmp-manual.wbs.cz/skaly/prediction_of_symptomatic_vasospasm_after_subarachnoid_hemorrhage_-_the_modified_fisher_scale.pdf"
@@ -253,8 +248,8 @@
         "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/23390038/",
         "sourceLabel": "Goyal et al., J Neurointerv Surg 2014, Table 3 (2b as ≥50% of the territory; Zaidat et al., Stroke 2013 words it as more than half)",
         "url": "https://pubmed.ncbi.nlm.nih.gov/23390038/",
-        "population": "Describes the recorded mTICI grade in an acute ischemic Encounter. Uses the revision including 2c; this is not eTICI. Confirm the angiographic report and grading system. No grade is inferred from imaging text or used to predict recovery.",
-        "limits": "Describes the recorded mTICI grade in an acute ischemic Encounter. Uses the revision including 2c; this is not eTICI. Confirm the angiographic report and grading system. No grade is inferred from imaging text or used to predict recovery.",
+        "population": "Describes a recorded mTICI grade after thrombectomy. Uses the revision including 2c; this is not eTICI. Confirm the angiographic report and grading system. No grade is inferred from imaging text or used to predict recovery.",
+        "limits": "Describes a recorded mTICI grade after thrombectomy. Uses the revision including 2c; this is not eTICI. Confirm the angiographic report and grading system. No grade is inferred from imaging text or used to predict recovery.",
         "reviewedAt": "2026-10-01",
         "reviewScope": "Descriptors checked against the indexed primary manuscript and revised grading table; no outcome or procedural recommendation review.",
         "verificationUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4156591/"
@@ -322,8 +317,8 @@
         "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/18431116/",
         "sourceLabel": "Chung et al., Anesthesiology 2008",
         "url": "https://pubmed.ncbi.nlm.nih.gov/18431116/",
-        "population": "Original eight-item sleep-apnea screening instrument, initially studied in surgical patients. Age, sex and BMI use Encounter values. Screening score only; no diagnosis, severity prediction or management plan.",
-        "limits": "Original eight-item sleep-apnea screening instrument, initially studied in surgical patients. Age, sex and BMI use Encounter values. Screening score only; no diagnosis, severity prediction or management plan.",
+        "population": "Original eight-item sleep-apnea screening instrument, initially studied in surgical patients. Screening score only; no diagnosis, severity prediction or management plan.",
+        "limits": "Original eight-item sleep-apnea screening instrument, initially studied in surgical patients. Screening score only; no diagnosis, severity prediction or management plan.",
         "reviewedAt": "2026-10-01",
         "reviewScope": "Point assignments and score completeness only; no absolute risk, outcome prediction or treatment-selection review.",
         "verificationUrl": "https://journal.chestnet.org/article/S0012-3692(15)00018-5/fulltext"
@@ -430,8 +425,8 @@
         "sourceUrl": "https://packageinserts.bms.com/pi/pi_eliquis.pdf",
         "sourceLabel": "U.S. labels: Eliquis 08/2026, Xarelto 03/2026, Pradaxa 06/2025, Savaysa 10/2023",
         "url": "https://packageinserts.bms.com/pi/pi_eliquis.pdf",
-        "population": "Nonvalvular AF stroke-prevention dose tables only (not VTE, pediatric or perioperative dosing). Enter the Encounter's Cockcroft–Gault CrCl (actual weight, not adjusted) and serum creatinine. Interaction field: apixaban — combined P-gp and strong CYP3A4 inhibitor, e.g. itraconazole, ketoconazole or ritonavir (not clarithromycin: no dose change); dabigatran — dronedarone or systemic ketoconazole (CrCl 30–50), or any P-gp inhibitor (CrCl <30); rivaroxaban — not applied to the dose: avoid with combined P-gp and strong CYP3A4 inhibitors; edoxaban — no AF dose change. Not checked: enzyme inducers (avoid rifampin with all four; avoid carbamazepine, phenytoin and St. John's wort with apixaban, dabigatran and rivaroxaban) and liver disease (avoid all four in Child-Pugh C; in Child-Pugh B avoid rivaroxaban and, per its U.S. label, edoxaban). Confirm with the full label and a pharmacist.",
-        "limits": "Nonvalvular AF stroke-prevention dose tables only (not VTE, pediatric or perioperative dosing). Enter the Encounter's Cockcroft–Gault CrCl (actual weight, not adjusted) and serum creatinine. Interaction field: apixaban — combined P-gp and strong CYP3A4 inhibitor, e.g. itraconazole, ketoconazole or ritonavir (not clarithromycin: no dose change); dabigatran — dronedarone or systemic ketoconazole (CrCl 30–50), or any P-gp inhibitor (CrCl <30); rivaroxaban — not applied to the dose: avoid with combined P-gp and strong CYP3A4 inhibitors; edoxaban — no AF dose change. Not checked: enzyme inducers (avoid rifampin with all four; avoid carbamazepine, phenytoin and St. John's wort with apixaban, dabigatran and rivaroxaban) and liver disease (avoid all four in Child-Pugh C; in Child-Pugh B avoid rivaroxaban and, per its U.S. label, edoxaban). Confirm with the full label and a pharmacist.",
+        "population": "Nonvalvular AF stroke-prevention dose tables only (not VTE, pediatric or perioperative dosing). Enter the Cockcroft–Gault CrCl from the creatinine clearance worksheet (actual weight, not adjusted) and serum creatinine. Interaction field: apixaban — combined P-gp and strong CYP3A4 inhibitor, e.g. itraconazole, ketoconazole or ritonavir (not clarithromycin: no dose change); dabigatran — dronedarone or systemic ketoconazole (CrCl 30–50), or any P-gp inhibitor (CrCl <30); rivaroxaban — not applied to the dose: avoid with combined P-gp and strong CYP3A4 inhibitors; edoxaban — no AF dose change. Not checked: enzyme inducers (avoid rifampin with all four; avoid carbamazepine, phenytoin and St. John's wort with apixaban, dabigatran and rivaroxaban) and liver disease (avoid all four in Child-Pugh C; in Child-Pugh B avoid rivaroxaban and, per its U.S. label, edoxaban). Confirm with the full label and a pharmacist.",
+        "limits": "Nonvalvular AF stroke-prevention dose tables only (not VTE, pediatric or perioperative dosing). Enter the Cockcroft–Gault CrCl from the creatinine clearance worksheet (actual weight, not adjusted) and serum creatinine. Interaction field: apixaban — combined P-gp and strong CYP3A4 inhibitor, e.g. itraconazole, ketoconazole or ritonavir (not clarithromycin: no dose change); dabigatran — dronedarone or systemic ketoconazole (CrCl 30–50), or any P-gp inhibitor (CrCl <30); rivaroxaban — not applied to the dose: avoid with combined P-gp and strong CYP3A4 inhibitors; edoxaban — no AF dose change. Not checked: enzyme inducers (avoid rifampin with all four; avoid carbamazepine, phenytoin and St. John's wort with apixaban, dabigatran and rivaroxaban) and liver disease (avoid all four in Child-Pugh C; in Child-Pugh B avoid rivaroxaban and, per its U.S. label, edoxaban). Confirm with the full label and a pharmacist.",
         "reviewedAt": "2026-12-10",
         "reviewScope": "AF dose tables checked against the current U.S. labels (Eliquis 2.1/2.6, Xarelto Table 1/8.6, Pradaxa 2/7, Savaysa 1.1/2.1/8.6); not a complete label review. Interaction, inducer, liver and weight notes: 2023 ACC/AHA/ACCP/HRS AF guideline, Table 13; clarithromycin with apixaban: Garonzik et al., Am J Cardiovasc Drugs 2019.",
         "verificationUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e77d3400-56ad-11e3-949a-0800200c9a66"
@@ -1308,7 +1303,7 @@
           "implementationUpdatedAt": "2026-09-30"
         },
         "maintainedProjection": {
-          "scope": "Only recommendations needed by the maintained Encounter workflow, source limits and protected protocol context. Full historical source transcription is at the archival Git ref.",
+          "scope": "Only recommendations needed by the maintained calculators and Evidence cards. Full historical source transcription is at the archival Git ref.",
           "archiveRef": "archive/pre-encounter-first-20261001-4f8e99d",
           "originalRecommendationCount": 202,
           "retainedRecommendationIds": [
@@ -2132,1018 +2127,6 @@
         }
       },
       {
-        "id": "ich-2022",
-        "title": "AHA/ASA Spontaneous ICH Guideline 2022",
-        "shortTitle": "ICH 2022",
-        "doi": "10.1161/STR.0000000000000407",
-        "publisherUrl": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000407",
-        "pdfUrl": "https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000407",
-        "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/35579034/",
-        "pmid": "35579034",
-        "recommendations": [
-          {
-            "section": "Physical Examination and Laboratory Assessment",
-            "classOfRec": "I",
-            "classNote": null,
-            "levelOfEvidence": "C-LD",
-            "text": "A focused history, physical examination, and baseline laboratory workup (including CBC, PT/INR/PTT, creatinine/eGFR, glucose, troponin, ECG, toxicology screen, and inflammatory markers) are recommended on admission to characterize the hemorrhage type, identify active medical issues, and assess prognosis.",
-            "page": 10,
-            "id": "ich-2022-8",
-            "sourceSection": "table-02",
-            "sourceRecommendationNumber": 1,
-            "pdfPage": 10,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Neuroimaging for ICH Diagnosis and Acute Course",
-            "classOfRec": "I",
-            "classNote": null,
-            "levelOfEvidence": "B-NR",
-            "text": "Rapid neuroimaging with CT or MRI is recommended for patients presenting with stroke-like symptoms to confirm the diagnosis of spontaneous ICH.",
-            "page": 12,
-            "id": "ich-2022-9",
-            "sourceSection": "table-03",
-            "sourceRecommendationNumber": 1,
-            "pdfPage": 12,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Neuroimaging for ICH Diagnosis and Acute Course",
-            "classOfRec": "IIa",
-            "classNote": null,
-            "levelOfEvidence": "B-NR",
-            "text": "Serial head CT within the first 24 hours of symptom onset can be useful for patients with spontaneous ICH and/or IVH to evaluate for hemorrhage expansion.",
-            "page": 12,
-            "id": "ich-2022-10",
-            "sourceSection": "table-03",
-            "sourceRecommendationNumber": 2,
-            "pdfPage": 12,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Neuroimaging for ICH Diagnosis and Acute Course",
-            "classOfRec": "IIa",
-            "classNote": null,
-            "levelOfEvidence": "C-LD",
-            "text": "Serial head CT can be useful for patients with spontaneous ICH and/or IVH who have a low GCS score or neurological deterioration, to evaluate for hemorrhage expansion, hydrocephalus, brain swelling, or herniation.",
-            "page": 12,
-            "id": "ich-2022-11",
-            "sourceSection": "table-03",
-            "sourceRecommendationNumber": 3,
-            "pdfPage": 12,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Neuroimaging for ICH Diagnosis and Acute Course",
-            "classOfRec": "IIb",
-            "classNote": null,
-            "levelOfEvidence": "B-NR",
-            "text": "CTA within the first few hours of ICH onset may be reasonable to identify patients at risk for subsequent hemorrhage expansion.",
-            "page": 13,
-            "id": "ich-2022-12",
-            "sourceSection": "table-03",
-            "sourceRecommendationNumber": 4,
-            "pdfPage": 13,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Diagnostic Assessment for ICH Pathogenesis",
-            "classOfRec": "IIa",
-            "classNote": null,
-            "levelOfEvidence": "B-NR",
-            "text": "When CTA/venography is negative in patients with spontaneous ICH, MRI and MRA are reasonable to identify a nonmacrovascular cause such as CAA, deep perforating vasculopathy, cavernous malformation, or malignancy.",
-            "page": 14,
-            "id": "ich-2022-18",
-            "sourceSection": "table-04",
-            "sourceRecommendationNumber": 5,
-            "pdfPage": 14,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Diagnostic Assessment for ICH Pathogenesis",
-            "classOfRec": "IIa",
-            "classNote": null,
-            "levelOfEvidence": "C-LD",
-            "text": "Acute CTA or MRA with consideration of venography can be useful for patients with spontaneous ICH who undergo initial CT or MRI, to exclude macrovascular causes or cerebral venous thrombosis.",
-            "page": 14,
-            "id": "ich-2022-19",
-            "sourceSection": "table-04",
-            "sourceRecommendationNumber": 6,
-            "pdfPage": 14,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Diagnostic Assessment for ICH Pathogenesis",
-            "classOfRec": "IIb",
-            "classNote": null,
-            "levelOfEvidence": "C-LD",
-            "text": "When initial catheter-based DSA is negative and no clear microvascular diagnosis or structural lesion is identified, a repeat DSA 3 to 6 months after ICH onset may be reasonable to detect a previously obscured vascular lesion.",
-            "page": 14,
-            "id": "ich-2022-20",
-            "sourceSection": "table-04",
-            "sourceRecommendationNumber": 7,
-            "pdfPage": 14,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Acute BP Lowering",
-            "classOfRec": "IIa",
-            "classNote": null,
-            "levelOfEvidence": "B-NR",
-            "text": "For patients with spontaneous ICH requiring acute BP lowering, careful titration to achieve continuous, smooth, and sustained BP control while avoiding SBP peaks and large variability can be beneficial for functional outcomes.",
-            "page": 16,
-            "id": "ich-2022-21",
-            "sourceSection": "table-05",
-            "sourceRecommendationNumber": 1,
-            "pdfPage": 16,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Acute BP Lowering",
-            "classOfRec": "IIa",
-            "classNote": null,
-            "levelOfEvidence": "C-LD",
-            "text": "Initiating acute BP treatment within 2 hours of ICH onset and reaching the target within 1 hour can be beneficial to reduce hemorrhage expansion risk and improve functional outcome.",
-            "page": 16,
-            "id": "ich-2022-22",
-            "sourceSection": "table-05",
-            "sourceRecommendationNumber": 2,
-            "pdfPage": 16,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Acute BP Lowering",
-            "classOfRec": "IIb",
-            "classNote": null,
-            "levelOfEvidence": "B-R",
-            "text": "For patients with mild to moderate spontaneous ICH presenting with SBP 150-220 mm Hg, acutely lowering SBP to a target of 140 mm Hg (maintaining 130-150 mm Hg range) is safe and may be reasonable for improving functional outcomes.",
-            "page": 17,
-            "id": "ich-2022-23",
-            "sourceSection": "table-05",
-            "sourceRecommendationNumber": 3,
-            "pdfPage": 17,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Acute BP Lowering",
-            "classOfRec": "IIb",
-            "classNote": null,
-            "levelOfEvidence": "C-LD",
-            "text": "The safety and efficacy of intensive BP lowering are not well established for patients with large or severe spontaneous ICH or those requiring surgical decompression.",
-            "page": 17,
-            "id": "ich-2022-24",
-            "sourceSection": "table-05",
-            "sourceRecommendationNumber": 4,
-            "pdfPage": 17,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Acute BP Lowering",
-            "classOfRec": "III",
-            "classNote": "Harm",
-            "levelOfEvidence": "B-R",
-            "text": "Acute lowering of SBP to <130 mm Hg is potentially harmful in patients with mild to moderate spontaneous ICH presenting with SBP >150 mm Hg.",
-            "page": 17,
-            "id": "ich-2022-25",
-            "sourceSection": "table-05",
-            "sourceRecommendationNumber": 5,
-            "pdfPage": 17,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Anticoagulant-Related Hemorrhage",
-            "classOfRec": "I",
-            "classNote": null,
-            "levelOfEvidence": "C-LD",
-            "text": "Immediate discontinuation of anticoagulation and rapid reversal are recommended as soon as possible after diagnosis of anticoagulant-associated spontaneous ICH to improve survival.",
-            "page": 19,
-            "id": "ich-2022-26",
-            "sourceSection": "table-06",
-            "sourceRecommendationNumber": 1,
-            "pdfPage": 19,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Anticoagulant-Related Hemorrhage",
-            "classOfRec": "I",
-            "classNote": null,
-            "levelOfEvidence": "B-R",
-            "text": "4-factor PCC is recommended over FFP for patients with VKA-associated spontaneous ICH and INR >= 2.0 to achieve rapid INR correction and limit hemorrhage expansion.",
-            "page": 19,
-            "id": "ich-2022-27",
-            "sourceSection": "table-06",
-            "sourceRecommendationNumber": 2,
-            "pdfPage": 19,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Anticoagulant-Related Hemorrhage",
-            "classOfRec": "I",
-            "classNote": null,
-            "levelOfEvidence": "C-LD",
-            "text": "Intravenous vitamin K is recommended immediately after coagulation factor replacement (PCC or other) for VKA-associated spontaneous ICH to prevent subsequent INR elevation and hemorrhage expansion.",
-            "page": 19,
-            "id": "ich-2022-28",
-            "sourceSection": "table-06",
-            "sourceRecommendationNumber": 3,
-            "pdfPage": 19,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Anticoagulant-Related Hemorrhage",
-            "classOfRec": "IIb",
-            "classNote": null,
-            "levelOfEvidence": "C-LD",
-            "text": "PCC may be reasonable for patients with VKA-associated spontaneous ICH and INR 1.3-1.9 to achieve rapid INR correction and limit hemorrhage expansion.",
-            "page": 19,
-            "id": "ich-2022-29",
-            "sourceSection": "table-06",
-            "sourceRecommendationNumber": 4,
-            "pdfPage": 19,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Anticoagulant-Related Hemorrhage",
-            "classOfRec": "IIa",
-            "classNote": null,
-            "levelOfEvidence": "B-NR",
-            "text": "Andexanet alfa is reasonable for patients with direct factor Xa inhibitor-associated spontaneous ICH to reverse the anticoagulant effect.",
-            "currentEvidenceNote": "US safety and availability update reviewed 2026-09-26 (not part of the 2022 guideline): FDA concluded that the serious risks of Andexxa outweigh its benefits; US commercial sales ended on 22 December 2025. In ANNEXA-I (2024), andexanet improved hemostatic efficacy versus usual care (67.0% vs 53.1%) but increased thrombotic events (10.3% vs 5.6%), including ischemic stroke (6.5% vs 1.5%), with no appreciable difference in mRS or 30-day death. The 2026 NCS/SCCM focused update conditionally recommends 4F-PCC over andexanet; in the US, 4F-PCC or aPCC (off-label for this indication) is now the principal reversal option for factor Xa inhibitor-associated ICH. This 2022 statement keeps its original grading and is not a current US endorsement or evidence of andexanet availability.",
-            "currentEvidenceCheckedAt": "2026-09-26",
-            "currentEvidenceSources": [
-              {
-                "title": "FDA update on the safety of Andexxa",
-                "url": "https://www.fda.gov/vaccines-blood-biologics/safety-availability-biologics/update-safety-andexxa"
-              },
-              {
-                "title": "Connolly et al., N Engl J Med 2024 (ANNEXA-I)",
-                "url": "https://pubmed.ncbi.nlm.nih.gov/38749032/",
-                "pmid": "38749032",
-                "doi": "10.1056/NEJMoa2313040"
-              },
-              {
-                "title": "NCS/SCCM focused guideline update, Neurocrit Care 2026 (4F-PCC rather than andexanet alfa)",
-                "url": "https://pubmed.ncbi.nlm.nih.gov/42786382/",
-                "pmid": "42786382",
-                "doi": "10.1007/s12028-026-02601-4"
-              }
-            ],
-            "page": 19,
-            "id": "ich-2022-30",
-            "sourceSection": "table-06",
-            "sourceRecommendationNumber": 5,
-            "pdfPage": 19,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Anticoagulant-Related Hemorrhage",
-            "classOfRec": "IIa",
-            "classNote": null,
-            "levelOfEvidence": "B-NR",
-            "text": "Idarucizumab is reasonable for patients with dabigatran-associated spontaneous ICH to reverse the anticoagulant effect.",
-            "page": 19,
-            "id": "ich-2022-31",
-            "sourceSection": "table-06",
-            "sourceRecommendationNumber": 6,
-            "pdfPage": 19,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Anticoagulant-Related Hemorrhage",
-            "classOfRec": "IIb",
-            "classNote": null,
-            "levelOfEvidence": "B-NR",
-            "text": "4-factor PCC or activated PCC (aPCC) may be considered for patients with direct factor Xa inhibitor-associated spontaneous ICH to improve hemostasis.",
-            "page": 19,
-            "id": "ich-2022-32",
-            "sourceSection": "table-06",
-            "sourceRecommendationNumber": 7,
-            "pdfPage": 19,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Anticoagulant-Related Hemorrhage",
-            "classOfRec": "IIb",
-            "classNote": null,
-            "levelOfEvidence": "C-LD",
-            "text": "Activated charcoal may be reasonable for patients with dabigatran- or factor Xa inhibitor-associated spontaneous ICH when the DOAC was ingested within the previous few hours, to prevent further drug absorption.",
-            "page": 19,
-            "id": "ich-2022-33",
-            "sourceSection": "table-06",
-            "sourceRecommendationNumber": 8,
-            "pdfPage": 19,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Anticoagulant-Related Hemorrhage",
-            "classOfRec": "IIb",
-            "classNote": null,
-            "levelOfEvidence": "C-LD",
-            "text": "When idarucizumab is unavailable, aPCC or PCCs may be considered for patients with dabigatran-associated spontaneous ICH to improve hemostasis.",
-            "page": 19,
-            "id": "ich-2022-34",
-            "sourceSection": "table-06",
-            "sourceRecommendationNumber": 9,
-            "pdfPage": 19,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Anticoagulant-Related Hemorrhage",
-            "classOfRec": "IIb",
-            "classNote": null,
-            "levelOfEvidence": "C-LD",
-            "text": "When idarucizumab is unavailable, renal replacement therapy may be considered for patients with dabigatran-associated spontaneous ICH to reduce circulating dabigatran concentration.",
-            "page": 19,
-            "id": "ich-2022-35",
-            "sourceSection": "table-06",
-            "sourceRecommendationNumber": 10,
-            "pdfPage": 19,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Anticoagulant-Related Hemorrhage",
-            "classOfRec": "IIa",
-            "classNote": null,
-            "levelOfEvidence": "C-LD",
-            "text": "Intravenous protamine is reasonable for patients with UFH-associated spontaneous ICH to reverse the anticoagulant effect of heparin.",
-            "page": 19,
-            "id": "ich-2022-36",
-            "sourceSection": "table-06",
-            "sourceRecommendationNumber": 11,
-            "pdfPage": 19,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Anticoagulant-Related Hemorrhage",
-            "classOfRec": "IIb",
-            "classNote": null,
-            "levelOfEvidence": "C-LD",
-            "text": "Intravenous protamine may be considered for patients with LMWH-associated spontaneous ICH to partially reverse the anticoagulant effect.",
-            "page": 19,
-            "id": "ich-2022-37",
-            "sourceSection": "table-06",
-            "sourceRecommendationNumber": 12,
-            "pdfPage": 19,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Antiplatelet-Related Hemorrhage",
-            "classOfRec": "IIb",
-            "classNote": null,
-            "levelOfEvidence": "C-LD",
-            "text": "Platelet transfusion might be considered for patients with aspirin-associated spontaneous ICH who require emergency neurosurgery, to reduce postoperative bleeding and mortality.",
-            "page": 23,
-            "id": "ich-2022-38",
-            "sourceSection": "table-07",
-            "sourceRecommendationNumber": 1,
-            "pdfPage": 23,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Antiplatelet-Related Hemorrhage",
-            "classOfRec": "IIb",
-            "classNote": null,
-            "levelOfEvidence": "C-LD",
-            "text": "The effectiveness of desmopressin, with or without platelet transfusions, to reduce hematoma expansion in patients with antiplatelet-associated spontaneous ICH is uncertain.",
-            "page": 23,
-            "id": "ich-2022-39",
-            "sourceSection": "table-07",
-            "sourceRecommendationNumber": 2,
-            "pdfPage": 23,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Nursing Care",
-            "classOfRec": "I",
-            "classNote": null,
-            "levelOfEvidence": "C-LD",
-            "text": "Frequent neurological assessments (including GCS) by ED nurses are recommended during the early hyperacute phase of spontaneous ICH to detect changes in neurological status or level of consciousness.",
-            "page": 31,
-            "id": "ich-2022-62",
-            "sourceSection": "table-12",
-            "sourceRecommendationNumber": 1,
-            "pdfPage": 31,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Craniotomy for Posterior Fossa Hemorrhage",
-            "classOfRec": "I",
-            "classNote": null,
-            "levelOfEvidence": "B-NR",
-            "text": "For patients with cerebellar ICH who are deteriorating neurologically, have brainstem compression and/or hydrocephalus from ventricular obstruction, or have cerebellar ICH volume >=15 mL, immediate surgical removal of the hemorrhage with or without EVD is recommended in preference to medical management alone to reduce mortality.",
-            "localNote": "Local operational note (June 2026 institutional overlay — NOT AHA/ASA guideline content): the local June 2026 initial-evaluation algorithm does not use cerebellar hematoma volume alone as an operative trigger.",
-            "page": 42,
-            "id": "ich-2022-89",
-            "sourceSection": "table-20",
-            "sourceRecommendationNumber": 1,
-            "pdfPage": 42,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Outcome Prediction",
-            "classOfRec": "I",
-            "classNote": null,
-            "levelOfEvidence": "B-NR",
-            "text": "A baseline hemorrhage severity score is recommended as part of the initial evaluation for patients with spontaneous ICH to provide an overall measure of clinical severity.",
-            "page": 44,
-            "id": "ich-2022-92",
-            "sourceSection": "table-22",
-            "sourceRecommendationNumber": 1,
-            "pdfPage": 44,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Outcome Prediction",
-            "classOfRec": "IIb",
-            "classNote": null,
-            "levelOfEvidence": "B-NR",
-            "text": "A baseline severity score might be reasonable as a general framework for communication with patients and their caregivers about prognosis.",
-            "page": 44,
-            "id": "ich-2022-93",
-            "sourceSection": "table-22",
-            "sourceRecommendationNumber": 2,
-            "pdfPage": 44,
-            "sourceStatementType": "recommendation"
-          },
-          {
-            "section": "Outcome Prediction",
-            "classOfRec": "III",
-            "classNote": "No Benefit",
-            "levelOfEvidence": "B-NR",
-            "text": "A baseline severity score alone is not recommended as the sole basis for forecasting individual prognosis or deciding to limit life-sustaining treatment in patients with spontaneous ICH.",
-            "page": 44,
-            "id": "ich-2022-94",
-            "sourceSection": "table-22",
-            "sourceRecommendationNumber": 3,
-            "pdfPage": 44,
-            "sourceStatementType": "recommendation"
-          }
-        ],
-        "documentType": "guideline",
-        "gradingSystem": "ACC/AHA",
-        "sourceReview": {
-          "reviewedAt": "2026-09-30",
-          "scope": "Source wording, grading and publication updates were compared at the available source depth. This is not certification of comprehensive current clinical guidance.",
-          "sourceAccess": "Primary recommendation text retrieved and compared; exact edition, source locators and unresolved correction/current-context limits in unit ledger.",
-          "currencyNote": "Identified extraction defects have been repaired. Selected later evidence is labeled separately in dated current-evidence notes; absence of an update note does not establish comprehensive clinical currency.",
-          "sourceEditionNote": "Attributions retain the original publication identity. The source-access description and individual correction notices define the edition limits.",
-          "implementationUpdatedAt": "2026-09-30"
-        },
-        "maintainedProjection": {
-          "scope": "Only recommendations needed by the maintained Encounter workflow, source limits and protected protocol context. Full historical source transcription is at the archival Git ref.",
-          "archiveRef": "archive/pre-encounter-first-20261001-4f8e99d",
-          "originalRecommendationCount": 124,
-          "retainedRecommendationIds": [
-            "ich-2022-8",
-            "ich-2022-9",
-            "ich-2022-10",
-            "ich-2022-11",
-            "ich-2022-12",
-            "ich-2022-18",
-            "ich-2022-19",
-            "ich-2022-20",
-            "ich-2022-21",
-            "ich-2022-22",
-            "ich-2022-23",
-            "ich-2022-24",
-            "ich-2022-25",
-            "ich-2022-26",
-            "ich-2022-27",
-            "ich-2022-28",
-            "ich-2022-29",
-            "ich-2022-30",
-            "ich-2022-31",
-            "ich-2022-32",
-            "ich-2022-33",
-            "ich-2022-34",
-            "ich-2022-35",
-            "ich-2022-36",
-            "ich-2022-37",
-            "ich-2022-38",
-            "ich-2022-39",
-            "ich-2022-62",
-            "ich-2022-89",
-            "ich-2022-92",
-            "ich-2022-93",
-            "ich-2022-94"
-          ],
-          "clinicalReviewUnchanged": true
-        },
-        "archivedTranscriptionCoverage": {
-          "status": "complete",
-          "scope": "All formal recommendations and good-practice/consensus statements",
-          "checkedAt": "2026-09-06",
-          "sourceRecommendationCount": 124,
-          "sourceConsensusCount": 0,
-          "sourceSections": [
-            {
-              "id": "table-01",
-              "title": "Organization of Prehospital and Initial Systems of Care",
-              "sourceTable": "Recommendations for Organization of Prehospital and Initial Systems of Care",
-              "rowCount": 7,
-              "pageRange": [
-                8,
-                8
-              ],
-              "recommendationNumbers": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6,
-                7
-              ]
-            },
-            {
-              "id": "table-02",
-              "title": "Physical Examination and Laboratory Assessment",
-              "sourceTable": "Recommendations for Physical Examination and Laboratory Assessment",
-              "rowCount": 1,
-              "pageRange": [
-                10,
-                10
-              ],
-              "recommendationNumbers": [
-                1
-              ]
-            },
-            {
-              "id": "table-03",
-              "title": "Neuroimaging for ICH Diagnosis and Acute Course",
-              "sourceTable": "Recommendations for Neuroimaging for ICH Diagnosis and Acute Course",
-              "rowCount": 5,
-              "pageRange": [
-                12,
-                13
-              ],
-              "recommendationNumbers": [
-                1,
-                2,
-                3,
-                4,
-                5
-              ]
-            },
-            {
-              "id": "table-04",
-              "title": "Diagnostic Assessment for ICH Pathogenesis",
-              "sourceTable": "Recommendations for Diagnostic Assessment for ICH Pathogenesis",
-              "rowCount": 7,
-              "pageRange": [
-                14,
-                14
-              ],
-              "recommendationNumbers": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6,
-                7
-              ]
-            },
-            {
-              "id": "table-05",
-              "title": "Acute BP Lowering",
-              "sourceTable": "Recommendations for Acute BP Lowering",
-              "rowCount": 5,
-              "pageRange": [
-                16,
-                17
-              ],
-              "recommendationNumbers": [
-                1,
-                2,
-                3,
-                4,
-                5
-              ]
-            },
-            {
-              "id": "table-06",
-              "title": "Anticoagulant-Related Hemorrhage",
-              "sourceTable": "Recommendations for Anticoagulant-Related Hemorrhage",
-              "rowCount": 12,
-              "pageRange": [
-                19,
-                19
-              ],
-              "recommendationNumbers": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6,
-                7,
-                8,
-                9,
-                10,
-                11,
-                12
-              ]
-            },
-            {
-              "id": "table-07",
-              "title": "Antiplatelet-Related Hemorrhage",
-              "sourceTable": "Recommendations for Antiplatelet-Related Hemorrhage",
-              "rowCount": 3,
-              "pageRange": [
-                23,
-                23
-              ],
-              "recommendationNumbers": [
-                1,
-                2,
-                3
-              ]
-            },
-            {
-              "id": "table-08",
-              "title": "General Hemostatic Treatments",
-              "sourceTable": "Recommendations for General Hemostatic Treatments",
-              "rowCount": 2,
-              "pageRange": [
-                24,
-                24
-              ],
-              "recommendationNumbers": [
-                1,
-                2
-              ]
-            },
-            {
-              "id": "table-09",
-              "title": "Inpatient Care Setting",
-              "sourceTable": "Recommendations for Inpatient Care Setting",
-              "rowCount": 9,
-              "pageRange": [
-                25,
-                25
-              ],
-              "recommendationNumbers": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6,
-                7,
-                8,
-                9
-              ]
-            },
-            {
-              "id": "table-10",
-              "title": "Prevention and Management of Acute Medical Complications",
-              "sourceTable": "Recommendations for Prevention and Management of Acute Medical Complications",
-              "rowCount": 4,
-              "pageRange": [
-                27,
-                27
-              ],
-              "recommendationNumbers": [
-                1,
-                2,
-                3,
-                4
-              ]
-            },
-            {
-              "id": "table-11",
-              "title": "Thromboprophylaxis and Treatment of Thrombosis",
-              "sourceTable": "Recommendations for Thromboprophylaxis and Treatment of Thrombosis",
-              "rowCount": 6,
-              "pageRange": [
-                29,
-                29
-              ],
-              "recommendationNumbers": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6
-              ]
-            },
-            {
-              "id": "table-12",
-              "title": "Nursing Care",
-              "sourceTable": "Recommendations for Nursing Care",
-              "rowCount": 3,
-              "pageRange": [
-                31,
-                31
-              ],
-              "recommendationNumbers": [
-                1,
-                2,
-                3
-              ]
-            },
-            {
-              "id": "table-13",
-              "title": "Glucose Management",
-              "sourceTable": "Recommendations for Glucose Management",
-              "rowCount": 3,
-              "pageRange": [
-                32,
-                32
-              ],
-              "recommendationNumbers": [
-                1,
-                2,
-                3
-              ]
-            },
-            {
-              "id": "table-14",
-              "title": "Temperature Management",
-              "sourceTable": "Recommendations for Temperature Management",
-              "rowCount": 2,
-              "pageRange": [
-                33,
-                33
-              ],
-              "recommendationNumbers": [
-                1,
-                2
-              ]
-            },
-            {
-              "id": "table-15",
-              "title": "Seizures and Antiseizure Drugs",
-              "sourceTable": "Recommendations for Seizures and Antiseizure Drugs",
-              "rowCount": 4,
-              "pageRange": [
-                34,
-                34
-              ],
-              "recommendationNumbers": [
-                1,
-                2,
-                3,
-                4
-              ]
-            },
-            {
-              "id": "table-16",
-              "title": "Neuroinvasive Monitoring, ICP, and Edema",
-              "sourceTable": "Recommendations for Neuroinvasive Monitoring, ICP, and Edema Treatment",
-              "rowCount": 5,
-              "pageRange": [
-                35,
-                35
-              ],
-              "recommendationNumbers": [
-                1,
-                2,
-                3,
-                4,
-                5
-              ]
-            },
-            {
-              "id": "table-17",
-              "title": "MIS Evacuation of ICH",
-              "sourceTable": "Recommendations for MIS Evacuation of ICH",
-              "rowCount": 3,
-              "pageRange": [
-                37,
-                37
-              ],
-              "recommendationNumbers": [
-                1,
-                2,
-                3
-              ]
-            },
-            {
-              "id": "table-18",
-              "title": "MIS Evacuation of IVH",
-              "sourceTable": "Recommendations for MIS Evacuation of IVH",
-              "rowCount": 5,
-              "pageRange": [
-                39,
-                39
-              ],
-              "recommendationNumbers": [
-                1,
-                2,
-                3,
-                4,
-                5
-              ]
-            },
-            {
-              "id": "table-19",
-              "title": "Craniotomy for Supratentorial Hemorrhage",
-              "sourceTable": "Recommendations for Craniotomy for Supratentorial Hemorrhage",
-              "rowCount": 2,
-              "pageRange": [
-                41,
-                41
-              ],
-              "recommendationNumbers": [
-                1,
-                2
-              ]
-            },
-            {
-              "id": "table-20",
-              "title": "Craniotomy for Posterior Fossa Hemorrhage",
-              "sourceTable": "Recommendations for Craniotomy for Posterior Fossa Hemorrhage",
-              "rowCount": 1,
-              "pageRange": [
-                42,
-                42
-              ],
-              "recommendationNumbers": [
-                1
-              ]
-            },
-            {
-              "id": "table-21",
-              "title": "Craniectomy for ICH",
-              "sourceTable": "Recommendations for Craniectomy for ICH",
-              "rowCount": 2,
-              "pageRange": [
-                43,
-                43
-              ],
-              "recommendationNumbers": [
-                1,
-                2
-              ]
-            },
-            {
-              "id": "table-22",
-              "title": "Outcome Prediction",
-              "sourceTable": "Recommendations for Outcome Prediction",
-              "rowCount": 3,
-              "pageRange": [
-                44,
-                44
-              ],
-              "recommendationNumbers": [
-                1,
-                2,
-                3
-              ]
-            },
-            {
-              "id": "table-23",
-              "title": "Decisions to Limit Life-Sustaining Treatment",
-              "sourceTable": "Recommendations for Decisions to Limit Life-Sustaining Treatment",
-              "rowCount": 3,
-              "pageRange": [
-                45,
-                45
-              ],
-              "recommendationNumbers": [
-                1,
-                2,
-                3
-              ]
-            },
-            {
-              "id": "table-24",
-              "title": "Rehabilitation and Recovery",
-              "sourceTable": "Recommendations for Rehabilitation and Recovery",
-              "rowCount": 5,
-              "pageRange": [
-                47,
-                47
-              ],
-              "recommendationNumbers": [
-                1,
-                2,
-                3,
-                4,
-                5
-              ]
-            },
-            {
-              "id": "table-25",
-              "title": "Neurobehavioral Complications",
-              "sourceTable": "Recommendations for Neurobehavioral Complications",
-              "rowCount": 6,
-              "pageRange": [
-                48,
-                48
-              ],
-              "recommendationNumbers": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6
-              ]
-            },
-            {
-              "id": "table-26",
-              "title": "Prognostication of Future ICH Risk",
-              "sourceTable": "Recommendations for Prognostication of Future ICH Risk",
-              "rowCount": 1,
-              "pageRange": [
-                50,
-                50
-              ],
-              "recommendationNumbers": [
-                1
-              ]
-            },
-            {
-              "id": "table-27",
-              "title": "BP Management",
-              "sourceTable": "Recommendations for BP Management",
-              "rowCount": 2,
-              "pageRange": [
-                51,
-                51
-              ],
-              "recommendationNumbers": [
-                1,
-                2
-              ]
-            },
-            {
-              "id": "table-28",
-              "title": "Management of Antithrombotic Agents",
-              "sourceTable": "Recommendations for Management of Antithrombotic Agents",
-              "rowCount": 5,
-              "pageRange": [
-                52,
-                52
-              ],
-              "recommendationNumbers": [
-                1,
-                2,
-                3,
-                4,
-                5
-              ]
-            },
-            {
-              "id": "table-29",
-              "title": "Management of Other Medications",
-              "sourceTable": "Recommendations for Management of Other Medications",
-              "rowCount": 2,
-              "pageRange": [
-                54,
-                54
-              ],
-              "recommendationNumbers": [
-                1,
-                2
-              ]
-            },
-            {
-              "id": "table-30",
-              "title": "Lifestyle Modifications/Patient and Caregiver Education",
-              "sourceTable": "Recommendations for Lifestyle Modifications/Patient and Caregiver Education",
-              "rowCount": 5,
-              "pageRange": [
-                55,
-                55
-              ],
-              "recommendationNumbers": [
-                1,
-                2,
-                3,
-                4,
-                5
-              ]
-            },
-            {
-              "id": "table-31",
-              "title": "Primary ICH Prevention in Individuals With High-Risk Imaging Findings",
-              "sourceTable": "Recommendations for Primary ICH Prevention in Individuals With High- Risk Imaging Findings",
-              "rowCount": 1,
-              "pageRange": [
-                56,
-                56
-              ],
-              "recommendationNumbers": [
-                1
-              ]
-            }
-          ],
-          "sourceDocument": {
-            "doi": "10.1161/STR.0000000000000407",
-            "edition": "Complete publisher PDF; physical PDF pagination.",
-            "pdfUrl": "https://www.mcgill.ca/anesthesia/files/anesthesia/mx_spontaneous_intracer._hemorrhage_-_aha-_2022_1.pdf",
-            "pageCount": 80,
-            "sha256": "e9e60ea55197db85c041b6830543fa5f5c77bb0b27c86a2ef12fc0a4dfa58f68"
-          },
-          "note": "All formal recommendation tables and numbered rows reconciled against the complete source document. This is a source-inventory review, not a new clinical validation of every existing summary or supporting narrative. Existing publication-correction statuses remain separate. No separately designated ungraded consensus or good-practice recommendation set is present."
-        }
-      },
-      {
         "id": "ncs-neuroprognostication-ais-2026",
         "title": "Guidelines for Neuroprognostication in Critically ill Adults with Acute Ischemic Stroke",
         "shortTitle": "NCS Neuroprognostication AIS 2026",
@@ -3210,7 +2193,7 @@
           "implementationUpdatedAt": "2026-09-30"
         },
         "maintainedProjection": {
-          "scope": "Only recommendations needed by the maintained Encounter workflow, source limits and protected protocol context. Full historical source transcription is at the archival Git ref.",
+          "scope": "Only recommendations needed by the maintained calculators and Evidence cards. Full historical source transcription is at the archival Git ref.",
           "archiveRef": "archive/pre-encounter-first-20261001-4f8e99d",
           "originalRecommendationCount": 32,
           "retainedRecommendationIds": [
@@ -3349,7 +2332,7 @@
           "sourceAccess": "Full primary publisher HTML, including recommendations, native GRADE strength/certainty and remarks; retrieved September 30, 2026. No later indexed notice identified at the review cutoff."
         },
         "maintainedProjection": {
-          "scope": "Only recommendations needed by the maintained Encounter workflow, source limits and protected protocol context. Full historical source transcription is at the archival Git ref.",
+          "scope": "Only recommendations needed by the maintained calculators and Evidence cards. Full historical source transcription is at the archival Git ref.",
           "archiveRef": "archive/pre-encounter-first-20261001-4f8e99d",
           "originalRecommendationCount": 8,
           "retainedRecommendationIds": [
@@ -4219,7 +3202,7 @@
           "implementationUpdatedAt": "2026-09-30"
         },
         "maintainedProjection": {
-          "scope": "Only recommendations needed by the maintained Encounter workflow, source limits and protected protocol context. Full historical source transcription is at the archival Git ref.",
+          "scope": "Only recommendations needed by the maintained calculators and Evidence cards. Full historical source transcription is at the archival Git ref.",
           "archiveRef": "archive/pre-encounter-first-20261001-4f8e99d",
           "originalRecommendationCount": 4,
           "retainedRecommendationIds": [

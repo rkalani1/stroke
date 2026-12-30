@@ -18,12 +18,10 @@ beforeAll(async () => {
       import React, { useState } from 'react';
       import { createRoot } from 'react-dom/client';
       import Trials from './src/Trials.jsx';
-      import { newEncounter } from './src/workspace-state.js';
-      window.newEncounter = newEncounter;
       function Harness() {
-        const [sub,setSub] = useState('screener'), [active,setActive] = useState(true), [encounter,setEncounter] = useState(null);
-        window.setTrialsActive = setActive; window.setTrialsView = setSub; window.setEncounter = setEncounter;
-        return <Trials sub={sub} onNavigate={setSub} active={active} encounter={encounter} now={Date.now()} />;
+        const [sub,setSub] = useState('screener'), [active,setActive] = useState(true);
+        window.setTrialsActive = setActive; window.setTrialsView = setSub;
+        return <Trials sub={sub} onNavigate={setSub} active={active} />;
       }
       createRoot(document.getElementById('root')).render(<Harness />);
     `,
@@ -32,7 +30,7 @@ beforeAll(async () => {
   browser = await chromium.launch({ args: RENDER_ARGS });
 });
 beforeEach(async () => {
-  page = await browser.newPage({ timezoneId: 'UTC' }); // as on CI: the LKW below is built from the real clock
+  page = await browser.newPage();
   page.setDefaultTimeout(10000);
   await page.setContent('<div id="root"></div>');
   await page.addStyleTag({ content: withShippedFonts(css) });
@@ -273,38 +271,14 @@ describe('restored independent Trials workspace', { timeout: 20000 }, () => {
     expect(await page.getByRole('dialog').innerText()).toContain('Minimally Invasive Neuroendoscopic Ultra-Early Targeted ICH Evacuation');
   });
 
-  it('imports Encounter facts only on request and still allows every field to be changed', async () => {
-    expect(await page.getByRole('region', { name: 'Encounter facts' }).count()).toBe(0);
-    await page.evaluate(() => {
-      const s = window.newEncounter();
-      const lkw = new Date(Date.now() - 1.5 * 3600000);
-      const pad = n => String(n).padStart(2, '0');
-      Object.assign(s.note, { diagnosisCategory: 'ich', age: '60', premorbidMRS: '0', lastDOACType: 'apixaban', lkwDate: `${lkw.getFullYear()}-${pad(lkw.getMonth() + 1)}-${pad(lkw.getDate())}`, lkwTime: `${pad(lkw.getHours())}:${pad(lkw.getMinutes())}` });
-      s.gcs = { eye: '4', verbal: '4', motor: '6' };
-      s.volume = { a: '4', b: '3', thicknessMm: '5', numSlices: '8' };
-      window.setEncounter(s);
-    });
-    const banner = page.getByRole('region', { name: 'Encounter facts' });
-    await banner.waitFor();
-    expect(await banner.innerText()).toMatch(/From Encounter: ICH · LKW 1 h \d{2} min · 60 y · Current GCS 14 · 24\.0 mL · pre-mRS 0 · on DOAC/);
-    // Nothing is applied automatically.
-    expect(await page.getByRole('button', { name: 'Hemorrhage (ICH)', exact: true }).getAttribute('aria-pressed')).toBe('false');
-    await banner.getByRole('button', { name: 'Use these facts', exact: true }).click();
-    expect(await page.getByRole('button', { name: 'Hemorrhage (ICH)', exact: true }).getAttribute('aria-pressed')).toBe('true');
-    expect(await page.getByLabel('GCS', { exact: true }).count()).toBe(0);
-    const studyFacts = page.locator('#trials-screener-panel details').filter({ has: page.locator('summary', { hasText: /^Study-specific facts/ }) });
-    await studyFacts.locator('summary').click();
-    expect(await page.getByLabel('GCS at presentation', { exact: true }).inputValue()).toBe('');
-    expect(await page.getByLabel('NIHSS at presentation', { exact: true }).inputValue()).toBe('');
-    await page.getByLabel('GCS at presentation', { exact: true }).fill('14');
-    await page.getByLabel('NIHSS at presentation', { exact: true }).fill('8');
-    expect(await page.getByLabel('Volume (mL)').inputValue()).toBe('24');
-    expect(await page.getByLabel('Anticoagulant at onset').inputValue()).toBe('doac');
-    expect(Number(await page.getByLabel('Exact hours from LKW').inputValue())).toBeCloseTo(1.5, 1);
+  it('excludes MINUTE for a DOAC at onset and lets the answer be changed or returned to unknown', async () => {
+    await page.getByRole('button', { name: 'Hemorrhage (ICH)', exact: true }).click();
+    await page.getByLabel('Exact hours from LKW').fill('1.5');
+    await page.getByLabel('Anticoagulant at onset').selectOption('doac');
     const notMet = page.locator('#trials-screener-panel details').filter({ has: page.locator('summary', { hasText: /^Does not meet documented criteria/ }) });
     await notMet.locator('summary').click();
     expect(await notMet.innerText()).toContain('Concurrent DOAC or LMWH at ICH onset');
-    // Override: no anticoagulant and a basal ganglia location make MINUTE possible again.
+    // No anticoagulant and a basal ganglia location make MINUTE possible again.
     await page.getByLabel('Anticoagulant at onset').selectOption('none');
     await page.getByLabel('ICH location').selectOption('bg');
     const candidates = page.getByRole('region', { name: 'Possible candidates', exact: true });
@@ -313,104 +287,15 @@ describe('restored independent Trials workspace', { timeout: 20000 }, () => {
     expect(await page.getByLabel('DOAC or LMWH at ICH onset').inputValue()).toBe('');
   });
 
-  it('returns to the place last read, or to the caution when the Encounter has changed since the import', async () => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    const encounter = age => page.evaluate(value => { const s = window.newEncounter(); Object.assign(s.note, { diagnosisCategory: 'ischemic', age: value }); window.setEncounter(s); }, age);
-    await encounter('71');
-    const banner = page.getByRole('region', { name: 'Encounter facts' });
-    const primary = () => banner.getByRole('button').first().evaluate(el => [el.textContent, el.classList.contains('workspace-primary')]);
-    expect(await primary()).toEqual(['Use these facts', true]);
-    await banner.getByRole('button').click();
-    expect(await primary()).toEqual(['Applied ✓ · reapply', false]);
-    const leaveAndReturn = async change => {
-      await page.evaluate(() => scrollTo(0, 1500));
-      await page.evaluate(() => window.setTrialsActive(false));
-      await change();
-      await page.evaluate(() => window.setTrialsActive(true));
-      await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
-      return page.evaluate(() => scrollY);
-    };
-    expect(await leaveAndReturn(async () => {})).toBe(1500);
-    expect(await leaveAndReturn(() => encounter('17'))).toBeLessThan(500);
-    expect(await banner.innerText()).toContain('Caution: the Encounter facts changed after import');
-    expect((await banner.boundingBox()).y).toBeGreaterThanOrEqual(0);
-    expect(await primary()).toEqual(['Reapply Encounter facts', true]);
-  });
-
-  it('keeps an import shown as applied, in the same place, while single facts are edited', async () => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.evaluate(() => {
-      const s = window.newEncounter(), lkw = new Date(Date.now() - 6000000).toISOString();
-      Object.assign(s.note, { diagnosisCategory: 'ischemic', age: '71', lkwDate: lkw.slice(0, 10), lkwTime: lkw.slice(11, 16) });
-      window.setEncounter(s);
-    });
-    const banner = page.getByRole('region', { name: 'Encounter facts' }), nihss = page.getByLabel('NIHSS', { exact: true });
-    const state = async () => [await banner.getByRole('button').first().innerText(), await banner.getByRole('status').innerText()];
-    await banner.getByRole('button', { name: 'Use these facts', exact: true }).click();
-    const live = ['Applied ✓ · reapply', 'Encounter facts applied (timing live from the Encounter LKW). Every field can still be changed; anything not recorded stays unknown.'];
-    expect(await state()).toEqual(live);
-    const place = await nihss.evaluate(el => el.getBoundingClientRect().top + scrollY);
-    await nihss.fill('4');
-    expect(await state()).toEqual(live);
-    expect(await nihss.evaluate(el => el.getBoundingClientRect().top + scrollY)).toBe(place);
-    // A typed interval replaces the live timing, so the banner no longer calls it live.
-    await page.getByLabel('Exact hours from LKW').fill('3');
-    expect(await state()).toEqual([live[0], 'Encounter facts applied. Every field can still be changed; anything not recorded stays unknown.']);
-    // Choosing a classification starts a new screen and ends the import.
-    await page.getByRole('button', { name: 'TIA', exact: true }).click();
-    expect(await state()).toEqual(['Use these facts', '']);
-  });
-
-  it('shows every imported fact in full on phones and puts the next step on the first screen', async () => {
-    await page.evaluate(() => {
-      const s = window.newEncounter();
-      Object.assign(s.note, { diagnosisCategory: 'ischemic', age: '71', vesselOcclusion: ['ICA'], lastDOACType: 'none', antithromboticMedications: 'apixaban' });
-      window.setEncounter(s);
-    });
-    const banner = page.getByRole('region', { name: 'Encounter facts' }), facts = banner.locator('p').first();
-    expect(await facts.innerText()).toContain('ICA (intracranial vs cervical not recorded; not imported)');
-    // Each word is on top (no button lies over it) and inside the box; no line starts with a separator.
-    const hidden = () => facts.evaluate(p => {
-      const box = p.closest('section').getBoundingClientRect(), walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), range = document.createRange(), bad = [];
-      while (walker.nextNode()) for (const word of walker.currentNode.data.matchAll(/\S+/g)) {
-        range.setStart(walker.currentNode, word.index); range.setEnd(walker.currentNode, word.index + word[0].length);
-        const at = range.getBoundingClientRect();
-        if (at.right > box.right || !p.contains(document.elementFromPoint(at.left + at.width / 2, at.top + at.height / 2)) || word[0] === '·' && at.left - box.left < 20) bad.push(word[0]);
-      }
-      return bad;
-    });
-    for (const [width, height, text] of [[320, 568, '100%'], [360, 740, '100%'], [390, 844, '100%'], [390, 844, '200%'], [820, 1180, '100%']]) {
-      await page.setViewportSize({ width, height });
-      await page.evaluate(size => { document.documentElement.style.fontSize = size; scrollTo(0, 0); }, text);
-      expect(await hidden(), `${width} px, text ${text}`).toEqual([]);
-    }
-    await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
+  it('offers a jump to the results on phones, where they lie below the facts, and none beside them', async () => {
     await page.setViewportSize({ width: 375, height: 667 });
-    // Applied: the next step is the filled button in the same card, once, and no longer a link under step 1.
-    await banner.getByRole('button', { name: 'Use these facts', exact: true }).click();
+    await page.getByRole('button', { name: 'Ischemic stroke', exact: true }).click();
     const jump = page.getByRole('button', { name: /^View \d+ possible candidates? ↓$/ });
-    expect([await jump.count(), await banner.locator(jump).count(), await jump.evaluate(el => el.classList.contains('workspace-primary'))]).toEqual([1, 1, true]);
-    const [applied, next] = await Promise.all([banner.getByRole('button').first().boundingBox(), jump.boundingBox()]);
-    expect(next.y - applied.y - applied.height).toBeLessThanOrEqual(12);
+    expect(await jump.count()).toBe(1);
     await jump.click();
     expect(await page.evaluate(() => document.activeElement.id)).toBe('trial-results-status');
-    // An outdated import offers Reapply first; its results stay reachable from step 1.
-    await page.evaluate(() => { const s = window.newEncounter(); Object.assign(s.note, { diagnosisCategory: 'ischemic', age: '72' }); window.setEncounter(s); });
-    await banner.getByRole('button', { name: 'Reapply Encounter facts', exact: true }).waitFor();
-    expect([await jump.count(), await banner.locator(jump).count()]).toEqual([1, 0]);
-    // On wide screens the results stand beside the facts, so there is nothing to jump to.
     await page.setViewportSize({ width: 1440, height: 900 });
     expect(await jump.isVisible()).toBe(false);
-  });
-
-  it('leads a subarachnoid hemorrhage, which the screener does not model, to its studies in Database', async () => {
-    await page.evaluate(() => { const s = window.newEncounter(); s.note.diagnosisCategory = 'sah'; window.setEncounter(s); });
-    const banner = page.getByRole('region', { name: 'Encounter facts' });
-    expect(await banner.innerText()).toContain('From Encounter: SAH — No modeled studies for this diagnosis');
-    const href = await banner.getByRole('link', { name: 'SAH studies in Database', exact: true }).getAttribute('href');
-    await page.evaluate(to => { window.setTrialsView('database'); location.hash = to; }, href);
-    await page.waitForFunction(() => document.activeElement.textContent.startsWith('3 of '));
-    expect(await page.locator('#trials-database-panel article').evaluateAll(cards => cards.map(card => card.dataset.trial).sort())).toEqual(['Autologous mitochondria', 'BLOCK-SAH', 'DISCOVERY']);
   });
 
   it('breaks no word of the views, the time ranges or the filters when the text is twice as large', async () => {
@@ -430,14 +315,6 @@ describe('restored independent Trials workspace', { timeout: 20000 }, () => {
     expect(await page.locator('.trial-mark').first().evaluate(el => el.getBoundingClientRect().width)).toBe(40);
     await page.getByRole('tab', { name: 'Database', exact: true }).click();
     expect(await broken('#trials-database-panel label > span')).toEqual([]);
-  });
-
-  it('reports unmodeled Encounter diagnoses without offering an import', async () => {
-    await page.evaluate(() => { const s = window.newEncounter(); s.note.diagnosisCategory = 'cvt'; window.setEncounter(s); });
-    const banner = page.getByRole('region', { name: 'Encounter facts' });
-    await banner.waitFor();
-    expect(await banner.innerText()).toContain('From Encounter: CVT — No modeled studies for this diagnosis');
-    expect(await banner.getByRole('button').count()).toBe(0);
   });
 
   it('shows compact candidate cards with chips and an expandable confirmation list', async () => {

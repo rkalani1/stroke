@@ -6,7 +6,7 @@
 //  3. Labels: DailyMed versions of the cited drug labels (compared with the previous report).
 //  4. Links: guideline, label and other linked pages that answer 404 or 410. PubMed records are covered by 2,
 //     ClinicalTrials.gov by the weekly registry check.
-// It reads every source file of the app, so sources named in Encounter and Protocols are watched like those in Evidence.
+// It reads every source file of the app, so sources named in Calculators and Trials are watched like those in Evidence.
 import fs from 'node:fs';
 const root = new URL('../../', import.meta.url);
 const out = process.argv[2] || 'citation-watch.md';

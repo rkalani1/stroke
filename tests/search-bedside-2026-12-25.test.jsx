@@ -10,7 +10,7 @@ import { build } from 'esbuild';
 import { chromium } from 'playwright';
 import { NAMES, normalizeSearch, searchReference } from '../src/reference-search.js';
 import { buildSearchIndex, searchIndex, groupResults } from '../src/quick-search-index.js';
-import { ENCOUNTER_TOOLS, matchesCalculatorSearch } from '../src/calculator-utilities.js';
+import { matchesCalculatorSearch } from '../src/calculator-utilities.js';
 import { SEARCH_TRIALS } from '../src/components/QuickSearch.jsx';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -21,31 +21,20 @@ const find = query => searchIndex(index, query, Infinity);
 const lead = query => groupResults(find(query))[0]?.[1][0].id;
 const closest = query => find(query)[0]?.closest;
 const evidence = query => ['topics', 'studies'].flatMap(set => searchReference(data[set], query).map(record => record.id));
-const calculators = query => [...ENCOUNTER_TOOLS, ...data.calculators].filter(item => matchesCalculatorSearch(item, query)).map(item => item.id);
-const CARD = ['protocol:contraindications'], DOSE = ['tool:tnk', 'protocol:qr-dose'], REVERSAL = ['protocol:qr-reversal', 'protocol:reversal'], BP = ['protocol:bp', 'protocol:qr-bp'];
+const calculators = query => data.calculators.filter(item => matchesCalculatorSearch(item, query)).map(item => item.id);
+const DOSE = ['calc:tnk'], REVERSAL = ['topic:antithrombotic-reversal'];
 
 describe('brand names, shorthand and spellings', () => {
   it.each([
-    ['Activase', DOSE], ['Metalyse', DOSE], ['clot buster', DOSE], ['lytic', DOSE], ['lytic dose', DOSE], ['dose table', ['protocol:qr-dose']], ['cardene', BP], ['Cleviprex', BP],
-    ['reverse eliquis', REVERSAL], ['reversing xarelto', REVERSAL], ['Kcentra dose', REVERSAL], ['four factor PCC', REVERSAL], ['FFP', REVERSAL], ['phytonadione', REVERSAL], ['plavix ich', REVERSAL], ['warfarin 4F-PCC', REVERSAL], ['Fragmin', REVERSAL], ['Arixtra', REVERSAL], ['Angiomax reversal', REVERSAL],
-    ['tpa on eliquis', CARD], ['tpa on coumadin', CARD], ['lytics on eliquis', CARD], ['lytic pregnancy', CARD], ['aptt tpa', CARD], ['aPTT', CARD], ['can I thrombolyse on apixaban', CARD],
-    ['restart ac', ['topic:af-timing']], ['restart eliquis after stroke', ['topic:af-timing']], ['restart coumadin', ['topic:af-timing']], ['resume warfarin after ICH', ['topic:caa-ich-recurrence']], ['restart eliquis after ich', ['topic:caa-ich-recurrence']], ['resume eliquis after hemorrhage', ['topic:caa-ich-recurrence']], ['restart DOAC after ICH', ['topic:caa-ich-recurrence']], ['how long dapt', ['topic:minor-stroke-antiplatelets']], ['dapt duration', ['topic:minor-stroke-antiplatelets']], ['evt recommendations', ['calc:evt-2026']], ['tnk sickle cell', ['topic:sickle-cell-stroke']], ['lovenox prophylaxis', ['topic:vte-prevention']], ['1-3-6-12', ['topic:af-timing']], ['aspirin plavix', ['tool:dapt']], ['asa plavix', ['tool:dapt']],
+    ['Activase', DOSE], ['Metalyse', DOSE], ['clot buster', DOSE], ['lytic', DOSE], ['lytic dose', DOSE],
+    ['reverse eliquis', REVERSAL], ['reversing xarelto', [...REVERSAL, 'topic:anticoagulant-labels']], ['four factor PCC', REVERSAL], ['FFP', REVERSAL], ['phytonadione', REVERSAL], ['warfarin 4F-PCC', REVERSAL], ['Fragmin', REVERSAL],
+    ['lytic pregnancy', ['topic:maternal-stroke']],
+    ['restart ac', ['topic:af-timing']], ['restart eliquis after stroke', ['topic:af-timing']], ['restart coumadin', ['topic:af-timing']], ['resume warfarin after ICH', ['topic:caa-ich-recurrence']], ['restart eliquis after ich', ['topic:caa-ich-recurrence']], ['resume eliquis after hemorrhage', ['topic:caa-ich-recurrence']], ['restart DOAC after ICH', ['topic:caa-ich-recurrence']], ['how long dapt', ['topic:minor-stroke-antiplatelets']], ['dapt duration', ['topic:minor-stroke-antiplatelets']], ['evt recommendations', ['calc:evt-2026']], ['tnk sickle cell', ['topic:sickle-cell-stroke']], ['lovenox prophylaxis', ['topic:vte-prevention']], ['1-3-6-12', ['topic:af-timing']], ['aspirin plavix', ['calc:dapt']], ['asa plavix', ['calc:dapt']],
     ['keppra', ['topic:poststroke-seizures']], ['DVST', ['topic:cvt']], ['leqembi', ['topic:antiamyloid-vascular-risk']], ['peds stroke', ['topic:pediatric-stroke']], ['dizzy', ['topic:dizziness']],
-    ['hypertonic saline', ['protocol:qr-edema']], ['mannitol', ['protocol:qr-edema']], ['tongue swelling', ['protocol:qr-angioedema']], ['nih stroke scale', ['tool:nihss']], ['glucose target', ['protocol:qr-supportive']]
+    ['hypertonic saline', ['topic:malignant-edema']], ['mannitol', ['topic:malignant-edema']], ['nih stroke scale', ['calc:nihss']]
   ])('"%s" leads with %j, without a "closest match" note', (query, expected) => {
     expect(expected).toContain(lead(query));
     expect(closest(query)).toBeUndefined();
-  });
-  it('answers "can this patient have tPA?" with the IVT contraindications card, for what the card lists', () => {
-    for (const reason of ['prior ICH', 'aortic dissection', 'pregnancy', 'postpartum', 'brain tumor', 'thrombocytopenia', 'GI malignancy', 'internal bleeding', 'spinal cord injury', 'recent MI', 'pericarditis', 'LV thrombus', 'unruptured aneurysm', 'neurosurgery', 'head trauma', 'moyamoya', 'cocaine', 'Fragmin', 'argatroban', 'direct thrombin inhibitor', 'unknown anticoagulant']) for (const drug of ['tpa', 'TNK']) {
-      expect(CARD, `${reason} ${drug}`).toContain(lead(`${reason} ${drug}`));
-      expect(closest(`${reason} ${drug}`), `${reason} ${drug}`).toBeUndefined();
-    }
-    // The card's words alone lead to it only when nothing else answers.
-    expect(CARD).toContain(lead('pericarditis'));
-    expect(searchIndex(buildSearchIndex({ trials: SEARCH_TRIALS }), 'pregnancy'), 'Evidence not loaded yet').toEqual([]);
-    expect(lead('warfarin')).toMatch(/reversal$/);
-    expect(lead('cocaine')).toBe('topic:young-stroke-testing');
   });
   it.each([
     ['haemorrhage', 'hemorrhage'], ['hemmorhage', 'hemorrhage'], ['ischaemic stroke', 'ischemic stroke'], ['anaesthesia', 'anesthesia'], ['cerebral oedema', 'cerebral edema'], ['angio-oedema', 'angio edema'], ['paediatric', 'pediatric'],
@@ -72,14 +61,14 @@ describe('brand names, shorthand and spellings', () => {
 
 describe('numbers, comparisons and study names', () => {
   it.each([
-    ['tnk 82 kg', 'tool:tnk', 'tenecteplase dose'], ['TNK 82kg', 'tool:tnk', 'tenecteplase dose'], ['tnk 180 lbs', 'tool:tnk', 'tenecteplase dose'], ['nih 4', 'tool:nihss', 'nihss'], ['mRS 2', 'nav:Context, baseline & timing', 'mrs'], ['ich score 3', 'tool:ich-score', 'ich score'],
-    ['plt 90', 'protocol:contraindications', 'platelets'], ['inr 1.8 tpa', 'protocol:contraindications', 'inr alteplase'], ['glucose 45 mg/dL', 'protocol:qr-supportive', 'glucose'], ['cryo 10 units', 'protocol:post-lytic', 'cryoprecipitate']
+    ['tnk 82 kg', 'calc:tnk', 'tenecteplase dose'], ['TNK 82kg', 'calc:tnk', 'tenecteplase dose'], ['tnk 180 lbs', 'calc:tnk', 'tenecteplase dose'], ['nih 4', 'calc:nihss', 'nihss'], ['mRS 2', 'calc:mrs-descriptors', 'mrs'], ['ich score 3', 'calc:ich-score', 'ich score'],
+    ['plt 90', 'topic:antithrombotic-reversal', 'platelets'], ['cryo 10 units', 'topic:post-ivt-complications', 'cryoprecipitate']
   ])('"%s" leads with %s and names the words used: %s', (query, id, words) => {
     expect(lead(query)).toBe(id);
     expect(closest(query)).toBe(words);
   });
   it('keeps a number that belongs to a name, a dose or a limit, and names however they are spaced', () => {
-    for (const [query, expected] of [['open evidence', ['ext:OpenEvidence']], ['CHANCE 2', ['study:chance-2']], ['trace 3', ['study:trace-iii']], ['destiny 2', ['study:destiny-ii']], ['0.25 mg/kg', ['protocol:qr-dose']], ['185/110', BP], ['185/1', BP]]) {
+    for (const [query, expected] of [['open evidence', ['ext:OpenEvidence']], ['CHANCE 2', ['study:chance-2']], ['trace 3', ['study:trace-iii']], ['destiny 2', ['study:destiny-ii']], ['0.25 mg/kg', ['topic:acute-reperfusion', 'topic:thrombolytic-choice']], ['185/110', ['topic:acute-bp']], ['185/1', ['topic:acute-bp']]]) {
       expect(expected, query).toContain(lead(query));
       expect(closest(query), query).toBeUndefined();
     }
@@ -88,18 +77,13 @@ describe('numbers, comparisons and study names', () => {
     expect(searchIndex(range, 'alpha 24 h').filter(record => !record.closest)).toEqual([]);
     expect(searchIndex(range, 'alpha 2-4 hours')).toHaveLength(1);
   });
-  it('answers a comparison with evidence, not with a tool or card that names both', () => {
+  it('answers a comparison with evidence, not with a calculator that names both', () => {
     for (const query of ['tnk vs tpa', 'alteplase v tenecteplase', 'aspirin versus clopidogrel', 'cea vs stent']) expect(lead(query), query).toMatch(/^(?:study|topic):/);
-    // Whatever the tools are called.
+    // Whatever the calculators are called.
     const renamed = buildSearchIndex({ calculators: [{ id: 'dose', name: 'Tenecteplase / alteplase dose', category: 'Synthetic' }], studies: [{ id: 'xyz', title: 'XYZ trial of tenecteplase versus alteplase', keywords: [] }] });
     expect(groupResults(searchIndex(renamed, 'tnk vs tpa'))[0][1][0].id).toBe('study:xyz');
     // Only the pair given together is DAPT.
-    expect(lead('aspirin and clopidogrel')).toBe('tool:dapt');
-  });
-  it('opens the card, not an Evidence topic that uses the same words', () => {
-    // "Enter" on "bp target" must not open the ICH topic for a patient with an ischemic stroke.
-    const topics = [{ id: 'ich', title: 'ICH: first-hour targets', keywords: ['ICH BP target', 'blood pressure goals', 'contraindication'] }], synthetic = buildSearchIndex({ topics });
-    for (const [query, card] of [['bp target', BP], ['ICH BP target', BP], ['blood pressure goals', BP], ['contraindication', CARD]]) expect(card, query).toContain(groupResults(searchIndex(synthetic, query))[0][1][0].id);
+    expect(lead('aspirin and clopidogrel')).toBe('calc:dapt');
   });
   it('finds a study called "the … trial", and the Trials pages for the word alone', () => {
     for (const id of ['act', 'point', 'restart', 'dawn', 'wake-up', 'enrich']) expect(lead(`${id} trial`), id).toBe(`study:${id}`);
@@ -117,9 +101,8 @@ describe('numbers, comparisons and study names', () => {
 
 describe('the closest match', () => {
   it.each([
-    ['tenectaplase', 'tenecteplase', DOSE], ['altepase', 'alteplase', DOSE], ['rivaroxiban reversal', 'rivaroxaban reversal', REVERSAL], ['labetolol', 'labetalol', BP], ['nimodapine', 'nimodipine', ['protocol:qr-sah']], ['eliq', 'apixaban', REVERSAL],
-    ['spot sign', 'hematoma expansion', ['topic:ich-expansion-ivh']], ['groin puncture bp', 'thrombectomy bp', ['protocol:qr-bp', 'protocol:post-evt']],
-    ['evd indications', 'evd', ['protocol:ivh', 'protocol:qr-ich-surgery']], ['ich surgery criteria', 'ich surgery', ['protocol:qr-ich-surgery']], ['evt 85 year old', 'thrombectomy', ['protocol:evt']], ['sbp 220', 'sbp', BP],
+    ['tenectaplase', 'tenecteplase', DOSE], ['altepase', 'alteplase', DOSE], ['rivaroxiban reversal', 'rivaroxaban reversal', REVERSAL], ['nimodapine', 'nimodipine', ['topic:sah']], ['eliq', 'apixaban', ['calc:doac-label']], ['Kcentra dose', 'pcc', REVERSAL],
+    ['spot sign', 'hematoma expansion', ['topic:ich-expansion-ivh']], ['ich surgery criteria', 'ich surgery', ['topic:ich-surgery']], ['evt 85 year old', 'thrombectomy', ['calc:evt-2026']],
     ['apixaban dose reduction', 'apixaban dose', ['calc:doac-label']], ['tnk mixing', 'tenecteplase', DOSE]
   ])('"%s" shows results for "%s"', (query, words, expected) => {
     expect(closest(query)).toBe(words);
@@ -128,12 +111,11 @@ describe('the closest match', () => {
     expect(find(query).every(record => record.closest === words)).toBe(true);
     expect(find(query).map(record => record.id)).toEqual(find(words).map(record => record.id));
   });
-  it('leads with the contraindications, not the dose, when an unknown word stands beside a thrombolytic', () => {
+  it('names the thrombolytic when an unknown word stands beside it', () => {
     // "Dialysis" is on the AF prevention card and "carotid web" has a card, but neither speaks of thrombolysis.
     for (const query of ['glioma tpa', 'dialysis tnk', 'tPA with hemophilia', 'tnk carotid web', 'dialysis tenectaplase']) {
-      expect(CARD, query).toContain(lead(query));
       expect(closest(query), query).toMatch(/^(?:alteplase|tenecteplase)$/);
-      expect(find(query).map(record => record.id), query).toEqual(expect.arrayContaining(DOSE));
+      expect(find(query).map(record => record.id), query).toEqual(expect.arrayContaining(['topic:acute-reperfusion', ...DOSE]));
     }
   });
   it('reads the first 200 characters, so a pasted chart or a very long word neither breaks nor delays the search', () => {
@@ -202,7 +184,7 @@ const focused = () => page.evaluate(() => document.activeElement?.matches('dialo
 
 describe('in the app', { timeout: 90000 }, () => {
   it('says above the results, and to screen readers, that a match is not exact', async () => {
-    await open('#/encounter');
+    await open('#/tools');
     await search('tnk 82 kg');
     await expect.poll(status, { timeout: 15000 }).toMatch(/^No exact match\. Showing results for “tenecteplase dose”: \d+ results$/);
     const note = page.locator('.quick-search__hint');
@@ -213,8 +195,8 @@ describe('in the app', { timeout: 90000 }, () => {
     expect(await note.count()).toBe(0);
   });
 
-  it('offers the last search first, in memory only, until New encounter', async () => {
-    await open('#/encounter');
+  it('offers the last search first, in memory only', async () => {
+    await open('#/tools');
     await search('moyamoya age 33');
     await expect.poll(async () => (await options()).length, { timeout: 15000 }).toBeGreaterThan(0);
     const found = await options();
@@ -237,11 +219,6 @@ describe('in the app', { timeout: 90000 }, () => {
     await page.keyboard.press('Escape');
     // Nothing is written to storage, the address or the history state.
     expect(await page.evaluate(() => JSON.stringify([{ ...localStorage }, { ...sessionStorage }, location.href, history.state]))).not.toMatch(/moyamoya/i);
-    page.on('dialog', dialog => dialog.accept());
-    await page.getByRole('button', { name: 'New encounter' }).first().click();
-    await page.locator('.workspace-search').click();
-    await field().waitFor();
-    expect(await chip.textContent()).toBe('Dose by weight');
   });
 
   it.each([

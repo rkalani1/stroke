@@ -5,7 +5,7 @@
 //   • the primary nav docks to the bottom at 768 px and below (shell.css ".workspace-secondary"), and the
 //     update notice clears it with "bottom: calc(76px + env(safe-area-inset-bottom))" — a second notice
 //     pinned over the same edge must clear it too (WCAG 2.5.8 / 2.4.11: no control may be covered).
-//   • the wide index is "sticky, top: header + case bar + 12px" (shell.css ".reading-index, .calc-index"),
+//   • the wide index is "sticky, top: header + 12px" (shell.css ".reading-index, .calc-index"),
 //     so its first group heading must never pass under that chrome at any scroll position.
 //   • a dialog that locks body scroll must fit the viewport and scroll inside it (WCAG 1.4.10 reflow at
 //     320 px of height, i.e. 400% zoom on a 1280x800 screen).
@@ -58,7 +58,7 @@ async function open(hash, viewport, colorScheme = 'light') {
     return route.fulfill({ status: 404, body: 'Not found' });
   });
   await page.goto(`${ORIGIN}${hash}`);
-  await page.locator('#tabpanel-encounter').waitFor({ state: 'attached' });
+  await page.locator('#workspace-main').waitFor({ state: 'attached' });
   await fontsApplied(page);
   return page;
 }
@@ -70,7 +70,7 @@ const rect = selector => page.locator(selector).first().evaluate(node => {
 const PHONE = { width: 360, height: 640 }, TABLET = { width: 768, height: 1024 }, DESKTOP = { width: 1024, height: 768 };
 
 describe('the runtime-error notice leaves the docked nav usable', { timeout: 120000 }, () => {
-  // The notice is fixed over the lower edge with z-index 10000. Below 769 px the six primary tabs are
+  // The notice is fixed over the lower edge with z-index 10000. Below 769 px the four primary tabs are
   // docked to that same edge, so the notice has to sit above them the way the update notice does.
   const showNotice = () => page.evaluate(() => {
     window.onerror('synthetic test failure', 'app.js', 1, 1, new Error('synthetic test failure'));
@@ -85,8 +85,8 @@ describe('the runtime-error notice leaves the docked nav usable', { timeout: 120
 
   for (const [name, viewport] of [['360x640', PHONE], ['768x1024', TABLET]]) {
     for (const scheme of ['light', 'dark']) {
-      it(`keeps all six tabs tappable at ${name} in ${scheme}`, async () => {
-        await open('#/encounter', viewport, scheme);
+      it(`keeps all four tabs tappable at ${name} in ${scheme}`, async () => {
+        await open('#/tools', viewport, scheme);
         await page.evaluate(name => { document.documentElement.dataset.theme = name; }, scheme);
         expect(await page.locator('.workspace-secondary').evaluate(node => getComputedStyle(node).position)).toBe('fixed');
         await showNotice();
@@ -94,7 +94,7 @@ describe('the runtime-error notice leaves the docked nav usable', { timeout: 120
         const notice = await rect('#runtime-error-notice'), nav = await rect('.workspace-secondary');
         expect(notice.bottom).toBeLessThanOrEqual(nav.top);
         const tabs = await tabsReached();
-        expect(tabs).toHaveLength(6);
+        expect(tabs).toHaveLength(4);
         expect(tabs.filter(tab => !tab.reached)).toEqual([]);
         // The notice's own control stays reachable as well.
         const reload = await page.evaluate(() => {
@@ -109,7 +109,7 @@ describe('the runtime-error notice leaves the docked nav usable', { timeout: 120
   }
 
   it('keeps its 12 px offset where the nav is not docked', async () => {
-    await open('#/encounter', DESKTOP);
+    await open('#/tools', DESKTOP);
     expect(await page.locator('.workspace-secondary').evaluate(node => getComputedStyle(node).position)).not.toBe('fixed');
     await showNotice();
     const notice = await rect('#runtime-error-notice');
@@ -118,22 +118,16 @@ describe('the runtime-error notice leaves the docked nav usable', { timeout: 120
 });
 
 describe('the Calculators index stays below the header at every scroll position', { timeout: 120000 }, () => {
-  // An encounter is open, so the case bar is on the page and the index's offset includes it.
   async function surface(hash, pane, viewport) {
-    await open('#/encounter', viewport);
-    await page.selectOption('#input-diagnosis', 'ischemic');
-    await page.getByLabel('Age (years)', { exact: true }).first().fill('71');
-    await page.evaluate(value => { location.hash = value; }, hash);
+    await open(hash, viewport);
     await page.locator(pane).waitFor({ state: 'attached' });
-    await page.locator('.case-bar').waitFor({ state: 'visible' });
     await page.waitForTimeout(250);
   }
   const tools = viewport => surface('#/tools', '.calc-split', viewport);
   // Where the sticky chrome ends: the index may never rise above its own sticky offset.
   const chrome = (index = '.calc-index') => page.evaluate(selector => {
     const style = getComputedStyle(document.querySelector(selector));
-    const read = name => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)) || 0;
-    return { offset: parseFloat(style.top), header: read('--header-h'), caseBar: read('--case-bar-h') };
+    return { offset: parseFloat(style.top), header: document.querySelector('.workspace-header').getBoundingClientRect().height };
   }, index);
   const indexAt = () => page.evaluate(() => {
     const index = document.querySelector('.calc-index');
@@ -148,8 +142,8 @@ describe('the Calculators index stays below the header at every scroll position'
   for (const width of [1100, 1280, 1440]) {
     it(`holds the first group heading clear of the chrome at ${width} px`, async () => {
       await tools({ width, height: 900 });
-      const { offset, header, caseBar } = await chrome();
-      expect(offset).toBeGreaterThanOrEqual(header + caseBar);
+      const { offset, header } = await chrome();
+      expect(offset).toBeGreaterThanOrEqual(header);
       const start = await indexAt();
       expect(start.scrolls).toBe(true);
       // Every stop on the way down, including the very bottom of the page.
@@ -164,8 +158,7 @@ describe('the Calculators index stays below the header at every scroll position'
         }
         return seen;
       });
-      const chromeBottom = header + caseBar;
-      expect(stops.filter(stop => stop.heading < chromeBottom)).toEqual([]);
+      expect(stops.filter(stop => stop.heading < header)).toEqual([]);
       // No sideways overflow at any of the three widths, and the two panes keep their columns.
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow).toBeLessThanOrEqual(0);
@@ -180,7 +173,7 @@ describe('the Calculators index stays below the header at every scroll position'
   // that row at the page's very last scroll position, as any sticky box does; everywhere else it stays pinned.
   it('keeps the Evidence index pinned below the chrome while the page scrolls', async () => {
     await surface('#/evidence', '.reading-split', { width: 1440, height: 900 });
-    const { offset, header, caseBar } = await chrome('.reading-index');
+    const { offset, header } = await chrome('.reading-index');
     const stops = await page.evaluate(async () => {
       const index = document.querySelector('.reading-index');
       const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -192,7 +185,7 @@ describe('the Calculators index stays below the header at every scroll position'
       }
       return seen;
     });
-    expect(stops.slice(0, -1).filter(stop => stop.heading < header + caseBar)).toEqual([]);
+    expect(stops.slice(0, -1).filter(stop => stop.heading < header)).toEqual([]);
     // Pinned, not merely carried along: the middle stops sit exactly at the sticky offset.
     expect(stops.slice(1, -1).map(stop => stop.heading)).toEqual([offset, offset, offset]);
   });
@@ -200,7 +193,7 @@ describe('the Calculators index stays below the header at every scroll position'
 
 describe('the Add to Home Screen sheet fits a short viewport', { timeout: 120000 }, () => {
   async function openSheet(viewport) {
-    await open('#/encounter', viewport);
+    await open('#/tools', viewport);
     await page.locator('.workspace-utilities > summary').click();
     await page.getByRole('button', { name: 'Install app' }).click();
     await page.locator('[role="dialog"][aria-labelledby="install-sheet-title"]').waitFor({ state: 'visible' });

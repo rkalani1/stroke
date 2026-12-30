@@ -4,8 +4,6 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { TrialScreener } from '../src/components/TrialScreener.jsx';
 import { screenerTrials } from '../src/evidence/screenerTrials.js';
 import { buildScreenerParams, createInitialScreenerState, evaluateTrialEligibility, numericFact, STUDY_FACTS, VISIBLE_FACTS, withClassification, evaluateAll } from '../src/evidence/screener-eval.js';
-import { answerFacts, applyEncounterPrefill, screenerPrefillFromEncounter } from '../src/evidence/screener-prefill.js';
-import { newEncounter } from '../src/workspace-state.js';
 
 const minute = screenerTrials.find(trial => trial.acronym === 'MINUTE');
 const initial = createInitialScreenerState;
@@ -14,7 +12,7 @@ const base = { age: 60, onsetVal: 3, onsetUnit: 'hours', ichLocation: 'bg', ichV
   exclusions: { exSecondaryIch: false, exMidbrain: false, exDoacLmwhAtOnset: false, exPregnancy: false } };
 const evaluate = patch => evaluateTrialEligibility(minute, buildScreenerParams(S({ ...base, ...patch })));
 
-describe('MINUTE uses presentation scores rather than the current Encounter assessment', () => {
+describe('MINUTE uses presentation scores rather than the current assessment', () => {
   it('leaves both presentation assessments unknown until entered explicitly', () => {
     expect(initial()).toMatchObject({ minutePresentationNihss: 'unselected', minutePresentationGcs: 'unselected' });
     const result = evaluate({ nihss: 30, gcs: 15 });
@@ -58,25 +56,6 @@ describe('MINUTE uses presentation scores rather than the current Encounter asse
     expect(numericFact('minutePresentationGcs', 15)).toBe(15);
   });
 
-  it('imports current scores without attesting to presentation and preserves explicitly entered history on reapply', () => {
-    const encounter = newEncounter();
-    encounter.note.diagnosisCategory = 'ich';
-    encounter.nihssSource = 'reported';
-    encounter.reportedNihss = '12';
-    encounter.gcs = { eye: '4', verbal: '5', motor: '6' };
-    const prefill = screenerPrefillFromEncounter(encounter);
-    expect(prefill.patch).toMatchObject({ nihss: 12, gcs: 15 });
-    expect(prefill.patch).not.toHaveProperty('minutePresentationNihss');
-    expect(prefill.patch).not.toHaveProperty('minutePresentationGcs');
-    const imported = applyEncounterPrefill(initial(), prefill, initial());
-    expect(imported).toMatchObject({ nihss: 12, gcs: 15, minutePresentationNihss: 'unselected', minutePresentationGcs: 'unselected' });
-    const entered = answerFacts(imported, { minutePresentationNihss: '8', minutePresentationGcs: '10' });
-    encounter.reportedNihss = '2';
-    encounter.gcs = { eye: '4', verbal: '4', motor: '6' };
-    const reapplied = applyEncounterPrefill(entered, screenerPrefillFromEncounter(encounter), initial());
-    expect(reapplied).toMatchObject({ nihss: 2, gcs: 14, minutePresentationNihss: '8', minutePresentationGcs: '10' });
-  });
-
   it('keeps a presentation score only on a screen that shows it, and clears both on reset', () => {
     const answered = S({ minutePresentationNihss: 8, minutePresentationGcs: 10 });
     // The ischemic screen shows the NIHSS at presentation (TESTED) but not the GCS; the TIA screen shows neither.
@@ -99,7 +78,7 @@ describe('MINUTE uses presentation scores rather than the current Encounter asse
     expect(html).toMatch(/aria-label="NIHSS at presentation"[^>]*min="0" max="42"/);
     expect(html).toMatch(/aria-label="GCS at presentation"[^>]*min="3" max="15"/);
     expect(html).not.toContain('aria-label="GCS"');
-    expect(html).toContain('current Encounter scores do not supply these assessments');
+    expect(html).toContain('MINUTE needs NIHSS and GCS at presentation');
     const note = evaluateAll(state).briefingNote;
     expect(note).toContain('NIHSS at presentation: 8');
     expect(note).toContain('GCS at presentation: 14');

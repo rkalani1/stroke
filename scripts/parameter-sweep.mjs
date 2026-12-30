@@ -139,9 +139,10 @@ const DOMAINS = {
       timeFromLKWh: [4, 6, 9, 12, 18, 24],
       nihss: [6, 10, 16, 22],
       age: [55, 70, 80, 85],
-      premorbidMRS: [0, 1, 2]
+      premorbidMRS: [0, 1, 2],
+      lvoLocation: ['M1']
     },
-    columns: ['aspects', 'timeFromLKWh', 'nihss', 'age', 'premorbidMRS', 'eligible', 'bestMatch', 'matchingTrials', 'beyondTrialRange'],
+    columns: ['aspects', 'timeFromLKWh', 'nihss', 'age', 'premorbidMRS', 'lvoLocation', 'status', 'eligible', 'bestMatch', 'matchingTrials', 'beyondTrialRange'],
     run: (calc, p) => {
       const r = calc.evaluateLargeCoreEVT({ ...p, coreMl: null });
       return r ? { ...p, ...r, matchingTrials: (r.matchingTrials || []).join(',') } : null;

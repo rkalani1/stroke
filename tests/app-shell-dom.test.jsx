@@ -1,7 +1,6 @@
 // The app shell in Chromium, built from source with the production split (lazy chunks) and
 // served from a synthetic origin. Covers: a failed lazy download stays contained (SPS-01),
-// SAH opens the ICH protocol tab (SPS-06), re-selecting the current tool route reveals it
-// (SPS-15), gated section deep links explain themselves (SPS-13), and theme-color follows
+// re-selecting the current tool route reveals it (SPS-15), each tab keeps its scroll position, and theme-color follows
 // the OS scheme in System mode (SPS-12).
 import { beforeAll, afterAll, afterEach, describe, it, expect } from 'vitest';
 import { build } from 'esbuild';
@@ -30,7 +29,7 @@ afterEach(async () => { await context?.close(); context = null; });
 afterAll(async () => { await browser?.close(); });
 
 // `failing` names lazy chunks (by base name) that answer 404, as after a deploy removed them.
-async function open(hash = '#/encounter', { failing = [], colorScheme = 'light' } = {}) {
+async function open(hash = '#/tools/crcl', { failing = [], colorScheme = 'light' } = {}) {
   context = await browser.newContext({ serviceWorkers: 'block', colorScheme, viewport: { width: 1280, height: 900 } });
   page = await context.newPage();
   page.setDefaultTimeout(15000);
@@ -44,97 +43,61 @@ async function open(hash = '#/encounter', { failing = [], colorScheme = 'light' 
     return route.fulfill({ status: 404, body: 'Not found' });
   });
   await page.goto(`${ORIGIN}${hash}`);
-  await page.locator('#input-age').waitFor({ state: 'attached' });
+  await page.locator('#workspace-main .calc-card').first().waitFor({ state: 'attached' });
 }
+// One entry, kept in memory by the Calculators surface.
+const age = () => page.locator('#calc-crcl').getByLabel('Age (years)', { exact: true });
+const nav = name => page.locator('nav[aria-label="Primary navigation"] a', { hasText: name });
 const stillThere = async () => {
   expect(await page.locator('.workspace-header').count()).toBe(1);
-  expect(await page.locator('#input-age').inputValue()).toBe('70');
+  expect(await age().inputValue()).toBe('70');
 };
 
-describe('a failed lazy download keeps the encounter', { timeout: 30000 }, () => {
+describe('a failed lazy download keeps the calculator entries', { timeout: 30000 }, () => {
   it('search', async () => {
-    await open('#/encounter', { failing: ['QuickSearch'] });
-    await page.fill('#input-age', '70');
+    await open('#/tools/crcl', { failing: ['QuickSearch'] });
+    await age().fill('70');
     await page.locator('.workspace-search').click();
     await expect.poll(() => page.locator('[role="alert"] h1').allTextContents()).toEqual(['Search unavailable']);
     await stillThere();
   });
-  it('protocol quick reference', async () => {
-    await open('#/encounter', { failing: ['QuickReference'] });
-    await page.fill('#input-age', '70');
-    await page.locator('nav[aria-label="Primary navigation"] a', { hasText: 'Protocols' }).click();
-    await expect.poll(() => page.locator('[role="alert"] h1').allTextContents()).toEqual(['Quick reference unavailable']);
-    await page.locator('nav[aria-label="Primary navigation"] a', { hasText: 'Encounter' }).click();
+  it('another tab', async () => {
+    await open('#/tools/crcl', { failing: ['Reference'] });
+    await age().fill('70');
+    await nav('Evidence').click();
+    await expect.poll(() => page.locator('[role="alert"] h1').allTextContents()).toEqual(['Evidence unavailable']);
+    await page.goBack();
+    await age().waitFor();
     await stillThere();
   });
   it('install options', async () => {
-    await open('#/encounter', { failing: ['InstallAppButton'] });
-    await page.fill('#input-age', '70');
+    await open('#/tools/crcl', { failing: ['InstallAppButton'] });
+    await age().fill('70');
     await page.locator('.workspace-utilities summary').click();
     await expect.poll(() => page.locator('[role="alert"] h1').allTextContents()).toEqual(['Install options unavailable']);
     await stillThere();
   });
-  it('renders the same quick reference when the download succeeds', async () => {
-    await open('#/protocols/ich');
-    await page.locator('#qr-sah').waitFor({ state: 'attached' }); // inside the closed quick reference since 7.8.1
-    expect(await page.locator('[role="alert"]').count()).toBe(0);
-  });
-  // The acute trial prompt is not inside a SurfaceBoundary of its own (one would
-  // take the whole Encounter down with it), so it reports its own failure in
-  // place. RULE: when the screener chunk cannot be downloaded the Trials row
-  // still appears and says the screen did not run. An absent row means "nothing
-  // matched", which is a claim the app has not earned when the screen never ran.
-  const acuteCase = async () => {
-    await page.fill('#input-age', '70');
-    await page.selectOption('#input-diagnosis', 'ischemic');
-  };
-  it('says so when the acute trial screen cannot be downloaded, instead of showing nothing', async () => {
-    await open('#/encounter', { failing: ['screener-eval'] });
-    await acuteCase();
-    const row = page.locator('[data-acute-trials]');
-    await expect.poll(() => row.count()).toBe(1);
-    const text = await row.innerText();
-    expect(text).toMatch(/Screen unavailable/);
-    expect(text).not.toMatch(/Not ruled out so far/);
-    await stillThere();
-  });
-  it('names the studies and claims no failure when the screener chunk loads', async () => {
-    await open('#/encounter');
-    await acuteCase();
-    const row = page.locator('[data-acute-trials]');
-    await expect.poll(() => row.count()).toBe(1);
-    const text = await row.innerText();
-    expect(text).toMatch(/Not ruled out so far/);
-    expect(text).not.toMatch(/unavailable/i);
-  });
-});
-
-describe('protocol tab for the working diagnosis', { timeout: 30000 }, () => {
-  const navHref = () => page.locator('nav[aria-label="Primary navigation"] a', { hasText: 'Protocols' }).getAttribute('href');
-  it('SAH opens the ICH tab, which carries the SAH first-hour card, like the case bar', async () => {
-    await open();
-    expect(await navHref()).toBe('#/protocols/ischemic');
-    await page.selectOption('#input-diagnosis', 'sah');
-    expect(await navHref()).toBe('#/protocols/ich');
-    expect(await page.locator('.case-bar a', { hasText: 'Reversal' }).getAttribute('href')).toBe('#/protocols/ich/qr-reversal');
-    await page.locator('nav[aria-label="Primary navigation"] a', { hasText: 'Protocols' }).click();
-    await page.locator('#qr-sah').waitFor({ state: 'attached' }); // inside the closed quick reference since 7.8.1
-    expect(await page.title()).toBe('Stroke · ICH protocols');
-    await page.locator('.workspace-search').click();
-    expect(await page.locator('.quick-search__chips a', { hasText: 'Reversal' }).getAttribute('href')).toBe('#/protocols/ich/qr-reversal');
-  });
-  it('ischemic and ICH keep their own tabs', async () => {
-    await open();
-    await page.selectOption('#input-diagnosis', 'ischemic');
-    expect(await navHref()).toBe('#/protocols/ischemic');
-    await page.selectOption('#input-diagnosis', 'ich');
-    expect(await navHref()).toBe('#/protocols/ich');
-  });
 });
 
 describe('navigation feedback', { timeout: 30000 }, () => {
-  it('re-selecting the current Encounter tool from search scrolls to it and focuses it', async () => {
-    await open('#/encounter/nihss');
+  it('each tab keeps its own scroll position, and its name is announced', async () => {
+    await open('#/tools');
+    // As a tap does: focus stays on the pressed link.
+    const go = name => nav(name).evaluate(link => { link.focus({ preventScroll: true }); link.click(); });
+    const scrollY = () => page.evaluate(() => Math.round(window.scrollY));
+    await page.evaluate(() => window.scrollTo(0, 400));
+    await go('Evidence');
+    await page.locator('.reference-card').first().waitFor();
+    expect(await scrollY()).toBe(0);
+    expect(await page.locator('#app-surface-status').textContent()).toBe('Evidence');
+    await page.evaluate(() => window.scrollTo(0, 700));
+    await go('Calculators');
+    await expect.poll(scrollY, { timeout: 10000 }).toBe(400);
+    await go('Evidence');
+    await expect.poll(scrollY, { timeout: 10000 }).toBe(700);
+  });
+  it('re-selecting the current calculator from search scrolls to it and focuses it', async () => {
+    await open('#/tools/nihss');
     await page.locator('#calc-nihss').waitFor();
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.locator('#workspace-main').evaluate(node => node.blur());
@@ -143,19 +106,11 @@ describe('navigation feedback', { timeout: 30000 }, () => {
     await expect.poll(() => page.locator('#calc-nihss').evaluate(node => node.contains(document.activeElement))).toBe(true);
     expect(await page.locator('#calc-nihss').evaluate(node => node.getBoundingClientRect().top)).toBeLessThan(300);
   });
-  it('a gated section deep link says why the section is absent until it applies', async () => {
-    await open('#/encounter/section/etiology');
-    const notice = page.locator('#workspace-main [role="status"]', { hasText: 'Etiology & diagnostic workup is not shown' });
-    await notice.waitFor();
-    await page.selectOption('#input-diagnosis', 'ischemic');
-    await page.locator('#encounter-details-etiology').waitFor();
-    expect(await notice.count()).toBe(0);
-  });
 });
 
 describe('browser chrome colour', { timeout: 30000 }, () => {
   it('follows an OS scheme change in System mode', async () => {
-    await open('#/encounter', { colorScheme: 'light' });
+    await open('#/tools', { colorScheme: 'light' });
     await page.locator('.workspace-utilities summary').click();
     await page.selectOption('select[aria-label="Theme"]', 'auto');
     const surface = () => page.evaluate(() => `rgb(${getComputedStyle(document.documentElement).getPropertyValue('--c-surface').trim().split(/\s+/).join(',')})`);

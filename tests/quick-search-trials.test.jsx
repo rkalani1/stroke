@@ -9,8 +9,9 @@ import { fileURLToPath } from 'node:url';
 import { readFile } from 'node:fs/promises';
 import { screenerTrials } from '../src/evidence/screenerTrials.js';
 import { buildSearchIndex, searchIndex } from '../src/quick-search-index.js';
+import { readClinicalReference } from '../scripts/reference-data.mjs';
 
-const BUILD_SIGNATURE = "export function buildSearchIndex(reference, { protocolSub = 'ischemic' } = {}) {";
+const BUILD_SIGNATURE = "export function buildSearchIndex(reference) {";
 let browser, page, script;
 beforeAll(async () => {
   const result = await build({ bundle: true, write: false, format: 'iife', platform: 'browser',
@@ -105,13 +106,13 @@ describe('global search reaches study profiles', () => {
 });
 
 describe('trial records leave the other search groups alone', () => {
-  it('returns the same Protocols records with and without trials, on both protocol tabs', () => {
+  it('returns the same calculator and evidence records with and without trials', () => {
     const trials = screenerTrials.map(trial => ({ acronym: trial.acronym, nct: trial.externalMetadata?.nct, body: trial.exactFullStudyName }));
-    for (const protocolSub of ['ischemic', 'ich']) {
-      for (const query of ['reversal', 'blood pressure', 'tnk', 'sah', 'thrombectomy', 'angioedema']) {
-        const protocols = index => searchIndex(index, query, Infinity).filter(record => record.group === 'Protocols').map(record => record.href);
-        expect(protocols(buildSearchIndex({ trials }, { protocolSub }))).toEqual(protocols(buildSearchIndex(null, { protocolSub })));
-      }
+    const reference = readClinicalReference();
+    for (const query of ['reversal', 'blood pressure', 'tnk', 'sah', 'thrombectomy', 'angioedema']) {
+      const others = data => searchIndex(buildSearchIndex(data), query, Infinity).filter(record => record.group !== 'Trials').map(record => record.id);
+      expect(others({ ...reference, trials }), query).toEqual(others(reference));
+      expect(others(reference).length, query).toBeGreaterThan(0);
     }
   });
 });

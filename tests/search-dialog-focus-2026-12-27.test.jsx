@@ -49,8 +49,8 @@ async function open(viewport) {
     if (files.has(relative)) return route.fulfill({ contentType: 'text/javascript', body: files.get(relative) });
     return route.fulfill({ status: 404, body: 'Not found' });
   });
-  await page.goto(`${ORIGIN}#/encounter`);
-  await page.locator('#tabpanel-encounter').first().waitFor({ state: 'attached' });
+  await page.goto(`${ORIGIN}#/tools`);
+  await page.locator('#workspace-main').waitFor({ state: 'attached' });
 }
 
 // Where focus sits, and what the dialog is showing while it sits there.

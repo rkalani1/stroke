@@ -11,7 +11,7 @@ import { brotliDecompressSync } from 'node:zlib';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const FONTS = path.join(root, 'assets/fonts');
 const SUBSETS = {
-  'Public Sans': ['publicsans-normal-400', 'publicsans-normal-500', 'publicsans-normal-600', 'publicsans-normal-700', 'publicsans-italic-400'],
+  'Public Sans': ['publicsans-normal-400', 'publicsans-normal-500', 'publicsans-normal-600', 'publicsans-normal-700'],
   'Bricolage Grotesque': ['bricolage-700'],
 };
 const PLEX = {

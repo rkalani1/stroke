@@ -20,7 +20,7 @@ from fontTools import subset
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = '7ba855252c9efddafd178955fec0edb025193b08'  # 7.15.3
-FILES = ['bricolage-700', 'publicsans-italic-400', 'publicsans-normal-400',
+FILES = ['bricolage-700', 'publicsans-normal-400',
          'publicsans-normal-500', 'publicsans-normal-600', 'publicsans-normal-700']
 KEEP = ','.join([
     'U+0000-00FF',  # Basic Latin and Latin-1

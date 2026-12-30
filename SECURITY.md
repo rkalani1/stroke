@@ -41,9 +41,7 @@ The following are in-scope for security reports:
 - The web app served at <https://rkalani1.github.io/stroke/> as a synthetic
   public demo.
 - Public-demo safeguards: no ward census, no patient context in URLs, and no
-  stored clinical data except the opt-in copy of the current Encounter (off by
-  default, this browser tab only, up to 12 hours;
-  `src/encounter-persistence.js`). The public-demo flag is compiled in at build
+  stored clinical data (entries are held in memory only). The public-demo flag is compiled in at build
   time (`src/build-flags.js`, `scripts/build-browser.mjs`): the
   committed/deployed `app.js` is always a public-demo build regardless of the
   serving host.

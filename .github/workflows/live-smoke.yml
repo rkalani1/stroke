@@ -68,9 +68,6 @@ jobs:
           mkdir -p output/diagnostics
           set -o pipefail
           {
-            npm run validate:citations
-            npm run validate:inline-citations
-            npm run evidence:validate
             npm run agent:assets:check
             npm run check:clinical-claims
             npm run content:validate
@@ -108,20 +105,6 @@ jobs:
             --latency-profiles-file docs/qa-latency-profiles.json \
             --enforce-latency-thresholds \
             2>&1 | tee output/diagnostics/qa-latency-threshold-advisory.log
-
-      # Other people's hosts come last, so they cannot skip the checks of this site
-      # above. The script retries and reports an outage as a warning. A broken link,
-      # a wrong identifier or a run that checked too little still fails the job and
-      # opens the alert below. The script stops itself after 3 minutes.
-      - name: Validate citation URL health
-        if: ${{ !cancelled() }}
-        timeout-minutes: 5
-        run: npm run validate:citations:links
-
-      - name: Validate citation identifier endpoints
-        if: ${{ !cancelled() }}
-        timeout-minutes: 5
-        run: npm run validate:citations:ids
 
       - name: Open or update failure alert issue
         if: failure()

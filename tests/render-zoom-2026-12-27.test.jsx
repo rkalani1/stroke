@@ -49,9 +49,9 @@ async function open(hash, viewport, options) {
     return route.fulfill({ status: 404, body: 'Not found' });
   });
   await page.goto(`${ORIGIN}${hash}`);
-  await page.locator('#tabpanel-encounter').waitFor({ state: 'attached' });
-  // Every surface but the Encounter is a lazy chunk: measuring its placeholder measures nothing.
-  await page.waitForFunction(() => !/Loading (trials|evidence|calculators|protocols|encounter|install)/i.test(document.body.innerText));
+  await page.locator('#workspace-main').waitFor({ state: 'attached' });
+  // Every surface is a lazy chunk: measuring its placeholder measures nothing.
+  await page.waitForFunction(() => !/Loading (trials|evidence|calculators|FTE|install)/i.test(document.body.innerText));
   await fontsApplied(page);
   await settle();
 }
@@ -152,13 +152,12 @@ const headShape = selector => page.evaluate(sel => {
 
 const PHONE = { width: 320, height: 900 };
 
-describe('200% text zoom: the Encounter', () => {
-  // R-01 (safety). The vitals and lab grids keep three fixed fractions at every width below 1232 px, so at 200% a
-  // label is wider than its own cell. Overprinted labels left the reader unable to tell the systolic box from the
-  // diastolic one — and presenting blood pressure gates IV thrombolysis.
+describe('200% text zoom: the worksheets', () => {
+  // R-01 (safety). A label wider than its own cell overprints its neighbour, which leaves the reader unable to tell
+  // one box from the next.
   it('keeps every field label inside its own column, with no two labels painted on top of each other', async () => {
     for (const width of [320, 360, 390]) {
-      await open('#/encounter', { width, height: 900 });
+      await open('#/tools', { width, height: 900 });
       await openEveryDisclosure();
       await enlarge(200);
       const labels = await page.evaluate(() => {
@@ -197,28 +196,9 @@ describe('200% text zoom: the Encounter', () => {
     }
   }, 180000);
 
-  // R-03. The NIHSS source control chooses between an itemised score and a reported total — whether the app computes
-  // the score or trusts the number it was given. Its track could not shrink, so it pushed "Reported total" off the
-  // screen and gave the whole Encounter a sideways drag.
-  it('wraps the NIHSS source control inside its column instead of scrolling the page sideways', async () => {
-    await open('#/encounter', PHONE);
-    await enlarge(200);
-    const track = await page.evaluate(() => {
-      const el = document.querySelector('.nihss-head > .segmented'), box = el.getBoundingClientRect();
-      const host = el.parentElement.getBoundingClientRect();
-      const options = [...el.querySelectorAll('label > span')].map(span => ({
-        label: span.textContent.trim(), onScreen: span.getBoundingClientRect().right <= innerWidth + 1
-      }));
-      return { insideHost: box.right <= host.right + 1 && box.left >= host.left - 1, options };
-    });
-    expect(track.insideHost).toBe(true);
-    expect(track.options).toEqual([{ label: 'Itemized', onScreen: true }, { label: 'Reported total', onScreen: true }]);
-    expect(clean(await overflow())).toEqual(NOTHING);
-  }, 120000);
-
-  it('reflows the whole Encounter into a 320 px screen in both themes', async () => {
+  it('reflows every open worksheet into a 320 px screen in both themes', async () => {
     for (const colorScheme of ['light', 'dark']) {
-      await open('#/encounter', PHONE, { colorScheme });
+      await open('#/tools', PHONE, { colorScheme });
       await openEveryDisclosure();
       await enlarge(200);
       expect({ colorScheme, ...clean(await overflow()) }).toEqual({ colorScheme, ...NOTHING });
@@ -227,22 +207,7 @@ describe('200% text zoom: the Encounter', () => {
   }, 180000);
 });
 
-describe('200% text zoom: Calculators, Evidence and search', () => {
-  // R-08. The index is the entry point to every scoring tool; its two fixed columns cut the right-hand names at the
-  // screen edge, so "ICH volume" could not be told from "ICH score" without dragging the page sideways.
-  it('drops the Calculators index to one column rather than cut an entry name', async () => {
-    await open('#/tools', PHONE);
-    await enlarge(200);
-    const links = await page.evaluate(() => {
-      const list = document.querySelector('.tools-surface .tool-links'), box = list.getBoundingClientRect();
-      const host = list.parentElement.getBoundingClientRect();
-      return { columns: getComputedStyle(list).gridTemplateColumns.split(' ').length, insideHost: box.right <= host.right + 1,
-        entries: [...list.children].filter(li => li.getBoundingClientRect().right > innerWidth + 1).map(li => li.textContent.trim()) };
-    });
-    expect(links).toEqual({ columns: 1, insideHost: true, entries: [] });
-    expect(clean(await overflow())).toEqual(NOTHING);
-  }, 120000);
-
+describe('200% text zoom: Evidence and search', () => {
   // R-07. The count is how a clinician knows how many topics sit under each heading before opening a section. It was
   // laid out past the right edge of a 320 px screen. It still shares the title's first line, which is the design.
   it('keeps every Evidence section heading and its topic count on screen, the count beside the title', async () => {
@@ -258,10 +223,9 @@ describe('200% text zoom: Calculators, Evidence and search', () => {
     expect(clean(await overflow())).toEqual(NOTHING);
   }, 120000);
 
-  // R-10. The chip row is the fast path from search to the IVT contraindication list; a chip wider than the dialog was
-  // cut at its border with no ellipsis, during a code stroke.
+  // R-10. A chip wider than the dialog was cut at its border with no ellipsis, during a code stroke.
   it('keeps every search jump chip inside the search dialog', async () => {
-    await open('#/encounter', PHONE);
+    await open('#/tools', PHONE);
     await page.keyboard.press('Control+K');
     await page.locator('.quick-search__chips a[role="option"]').first().waitFor();
     await enlarge(200);
@@ -319,7 +283,7 @@ describe('200% text zoom: the page shell', () => {
   // R-06. This sheet is shown to the iOS users the app most wants to install it, and its top-right dismiss control —
   // the first place a phone user looks — was an empty outline with the ✕ itself off the screen.
   it('keeps the install sheet close button inside the sheet and pressable', async () => {
-    await open('#/encounter', PHONE);
+    await open('#/tools', PHONE);
     await enlarge(200);
     await page.locator('details.workspace-utilities > summary').click();
     await page.getByRole('button', { name: 'Install app' }).click();
@@ -331,19 +295,18 @@ describe('200% text zoom: the page shell', () => {
 
   // R-11. In the 40 px band where the primary nav first un-docks, the track broke out of the header's content column
   // and hung outside the page frame — which reads as a broken render in a tool asking to be trusted with decisions.
-  it('keeps the primary nav inside the header, aligned with the brand, where it first un-docks', async () => {
+  it('keeps the primary nav inside the header where it first un-docks', async () => {
     for (const width of [769, 790, 808]) {
-      await open('#/encounter', { width, height: 900 });
+      await open('#/tools', { width, height: 900 });
       await enlarge(200);
       const header = await page.evaluate(() => {
         const bar = document.querySelector('.workspace-header'), nav = document.querySelector('.workspace-secondary');
         const cs = getComputedStyle(bar), box = bar.getBoundingClientRect();
         const inner = [box.left + (parseFloat(cs.paddingLeft) || 0), box.right - (parseFloat(cs.paddingRight) || 0)];
-        const navBox = nav.getBoundingClientRect(), brand = document.querySelector('.workspace-brand').getBoundingClientRect();
-        return { docked: getComputedStyle(nav).position === 'fixed', insideHeader: navBox.left >= inner[0] - 1 && navBox.right <= inner[1] + 1,
-          startsWithBrand: Math.abs(navBox.left - brand.left) <= 1 };
+        const navBox = nav.getBoundingClientRect();
+        return { docked: getComputedStyle(nav).position === 'fixed', insideHeader: navBox.left >= inner[0] - 1 && navBox.right <= inner[1] + 1 };
       });
-      expect({ width, ...header }).toEqual({ width, docked: false, insideHeader: true, startsWithBrand: true });
+      expect({ width, ...header }).toEqual({ width, docked: false, insideHeader: true });
       expect({ width, ...clean(await overflow()) }).toEqual({ width, ...NOTHING });
       await context.close(); context = null;
     }
@@ -395,23 +358,11 @@ describe('short landscape windows keep the docked tab bar out of the content', (
 // Everything above reflows at 200%. None of it may move at the default text size: these are the places the reflow
 // rules touch, measured at the size the design was drawn for.
 describe('the default text size is unchanged', () => {
-  it('keeps the Calculators index at two columns below 640 px and four above', async () => {
-    for (const [width, columns] of [[320, 2], [390, 2], [480, 2], [639, 2], [640, 4], [900, 4]]) {
-      await open('#/tools', { width, height: 900 });
-      const shape = await page.evaluate(() => {
-        const list = document.querySelector('.tools-surface .tool-links');
-        const tracks = getComputedStyle(list).gridTemplateColumns.split(' ').map(parseFloat);
-        return { columns: tracks.length, even: new Set(tracks.map(w => w.toFixed(1))).size === 1 };
-      });
-      expect({ width, ...shape }).toEqual({ width, columns, even: true });
-      await context.close(); context = null;
-    }
-  }, 180000);
-
-  it('keeps the Encounter toolbar switches on one line at 320 px and the NIHSS source beside its heading', async () => {
-    await open('#/encounter', PHONE);
+  it('keeps every Yes/No and unit switch on one line at 320 px', async () => {
+    await open('#/tools', PHONE);
+    await openEveryDisclosure();
     const rows = await page.evaluate(() => [...document.querySelectorAll('.segmented')].map(el => ({
-      label: (el.querySelector('legend')?.textContent || '').trim(),
+      label: el.getAttribute('aria-label') || el.textContent.trim(),
       lines: new Set([...el.querySelectorAll('label')].map(l => Math.round(l.getBoundingClientRect().top))).size
     })));
     expect(rows.length).toBeGreaterThan(2);
@@ -448,7 +399,7 @@ describe('the default text size is unchanged', () => {
       expect({ width, ...await headShape('.trial-details__head') }).toEqual({ width, beside: true, onOneLine: true });
       await context.close(); context = null;
 
-      await open('#/encounter', { width, height: 900 });
+      await open('#/tools', { width, height: 900 });
       await page.locator('details.workspace-utilities > summary').click();
       await page.getByRole('button', { name: 'Install app' }).click();
       await page.locator('.install-sheet').waitFor();
@@ -458,7 +409,7 @@ describe('the default text size is unchanged', () => {
   }, 300000);
 
   it('offers no horizontal scrollbar on any surface at a phone, tablet and desktop width', async () => {
-    for (const [name, hash] of [['Encounter', '#/encounter'], ['Calculators', '#/tools'], ['FTE', '#/fte'], ['Trials', '#/trials'],
+    for (const [name, hash] of [['Calculators', '#/tools'], ['FTE', '#/fte'], ['Trials', '#/trials'],
       ['Trials database', '#/trials/database'], ['Evidence', '#/evidence']]) {
       for (const width of [320, 768, 1024, 1440]) {
         await open(hash, { width, height: 900 });

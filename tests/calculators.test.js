@@ -1,54 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { calculateNIHSS, calculateGCS, calculateICHScore, calculateICHVolume, calculateCrCl, calculateAlteplaseDose } from '../src/calculators.js';
-
-describe('calculateNIHSS', () => {
-  it('sums embedded (n) scores', () => {
-    const responses = {
-      loc: 'Alert (0)',
-      gaze: 'Partial gaze palsy (1)',
-      motor: 'No movement (4)'
-    };
-    expect(calculateNIHSS(responses)).toBe(5);
-  });
-
-  it('ignores untestable (UN) items', () => {
-    const responses = { loc: 'Alert (0)', motor: 'UN' };
-    expect(calculateNIHSS(responses)).toBe(0);
-  });
-
-  it('caps total at 42', () => {
-    const responses = Object.fromEntries(
-      Array.from({ length: 20 }, (_, i) => [`q${i}`, 'severe (4)'])
-    );
-    expect(calculateNIHSS(responses)).toBe(42);
-  });
-
-  it('handles empty object', () => {
-    expect(calculateNIHSS({})).toBe(0);
-  });
-});
-
-describe('calculateGCS', () => {
-  it('returns 15 for full score', () => {
-    expect(calculateGCS({ eye: '4', verbal: '5', motor: '6' })).toBe(15);
-  });
-
-  it('returns 3 for minimum', () => {
-    expect(calculateGCS({ eye: '1', verbal: '1', motor: '1' })).toBe(3);
-  });
-
-  it('returns null when nothing entered', () => {
-    expect(calculateGCS({})).toBeNull();
-  });
-
-  it('returns null for partial entry', () => {
-    expect(calculateGCS({ eye: '4', verbal: '5' })).toBeNull();
-  });
-
-  it('rejects out-of-range values', () => {
-    expect(calculateGCS({ eye: '9', verbal: '9', motor: '9' })).toBeNull();
-  });
-});
+import { calculateICHScore, calculateICHVolume, calculateCrCl } from '../src/calculators.js';
 
 describe('calculateICHScore', () => {
   // 2026-10-21: every binary criterion is now an explicit boolean (absent = false), so these
@@ -78,35 +29,15 @@ describe('calculateICHVolume (ABC/2)', () => {
   it('computes A*B*C/2', () => {
     const r = calculateICHVolume({ lengthCm: 4, widthCm: 3, slicesCm: 5 });
     expect(r.volume).toBe(30);
-    expect(r.isDualConsult).toBe(true);
-    expect(r.meetsNonTraumaticIphDualConsultVolume).toBe(true);
     expect(r.isLarge).toBe(true);
   });
-  it('separates the >=15 mL early-evaluation trigger from >=30 mL large-hematoma tier', () => {
+  it('keeps 15 mL below the large-hematoma tier', () => {
     const r = calculateICHVolume({ lengthCm: 3, widthCm: 2, slicesCm: 5 });
     expect(r.volume).toBe(15);
-    expect(r.isDualConsult).toBe(true);
-    expect(r.meetsNonTraumaticIphDualConsultVolume).toBe(true);
     expect(r.isLarge).toBe(false);
   });
   it('returns null for zero dimension', () => {
     expect(calculateICHVolume({ lengthCm: 0, widthCm: 3, slicesCm: 5 })).toBeNull();
-  });
-});
-
-describe('calculateAlteplaseDose', () => {
-  it('0.9 mg/kg capped at 90 mg', () => {
-    const r = calculateAlteplaseDose(120);
-    expect(r.totalDose).toBe(90);
-    expect(r.capped).toBe(true);
-    // 10% bolus, 90% infusion
-    expect(r.bolus).toBe(9);
-    expect(r.infusion).toBe(81);
-  });
-  it('70kg → 63 mg total', () => {
-    const r = calculateAlteplaseDose(70);
-    expect(r.totalDose).toBe(63);
-    expect(r.capped).toBe(false);
   });
 });
 

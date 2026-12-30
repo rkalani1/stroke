@@ -1,26 +1,19 @@
-// AHA 2026 EVT map, ICH location import and tool names, 2026-12-25 (task-flow audit 11, 14, 27).
+// AHA 2026 EVT map, ICH location criteria and tool names, 2026-12-25 (task-flow audit 11, 14, 27).
 // The EVT criteria are written out here from the stored recommendation text (ais-2026-114 to -123), not read from
-// the module's table; the ICH location mapping compares the Encounter's list with the Trials screener's.
+// the module's table.
 import React from 'react';
 import fs from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeAll, describe, expect, it } from 'vitest';
-import Encounter from '../src/Encounter.jsx';
 import SupplementaryCalculators from '../src/components/SupplementaryCalculators.jsx';
-import { TrialScreener } from '../src/components/TrialScreener.jsx';
-import { acuteTrialMatches } from '../src/components/AcuteTrialPrompt.jsx';
 import { mapReviewedEVT2026 } from '../src/supplementary-calculators-extra.js';
 import { calculatorDefinitions } from '../src/supplementary-calculator-definitions.js';
-import { ENCOUNTER_TOOLS, calculatorProgress, matchesCalculatorSearch } from '../src/calculator-utilities.js';
+import { calculatorProgress, matchesCalculatorSearch } from '../src/calculator-utilities.js';
 import { buildSearchIndex, groupResults, searchIndex } from '../src/quick-search-index.js';
-import { ENCOUNTER_DETAIL_GROUPS } from '../src/encounter-details.js';
-import { newEncounter } from '../src/workspace-state.js';
-import * as evaluation from '../src/evidence/screener-eval.js';
-import * as prefill from '../src/evidence/screener-prefill.js';
+import { newCalculatorState } from '../src/calculator-state.js';
+import { createInitialScreenerState, evaluateAll } from '../src/evidence/screener-eval.js';
 import { readClinicalReference } from '../scripts/reference-data.mjs';
 
-const { createInitialScreenerState: fresh, evaluateAll } = evaluation;
-const { answerFacts, applyEncounterPrefill, importChanged, screenerPrefillFromEncounter } = prefill;
 const read = file => fs.readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 
 describe('AHA 2026 EVT map over every input', () => {
@@ -116,7 +109,7 @@ describe('AHA 2026 EVT map over every input', () => {
   });
 
   const definition = calculatorDefinitions.find(item => item.id === 'evt-2026');
-  const state = values => ({ ...newEncounter(), supplementary: { 'evt-2026': values } });
+  const state = values => ({ ...newCalculatorState(), supplementary: { 'evt-2026': values } });
   const status = values => calculatorProgress(state(values), definition).status;
   it('counts the two items only once the other five leave the answer open', () => {
     const m1 = { evtSite: 'proximal', evtTime: 'late', evtNihss: '12', evtMrs: '0-1', evtAspects: '4' };
@@ -139,121 +132,41 @@ describe('AHA 2026 EVT map over every input', () => {
   });
 });
 
-describe('ICH location in the Trials import', () => {
-  const NOW = new Date('2026-12-25T12:00:00').getTime();
-  const encounter = (ichLocation, infratentorial, rest = {}) => { const state = newEncounter(); return { ...state, note: { ...state.note, diagnosisCategory: 'ich', ...rest }, details: { ichLocation }, ich: { ...state.ich, infratentorial } }; };
-  const imported = state => applyEncounterPrefill(fresh(), screenerPrefillFromEncounter(state, NOW), fresh());
-  const field = ENCOUNTER_DETAIL_GROUPS.flatMap(group => group.fields).find(item => item.key === 'ichLocation');
-  const screen = (state, encounterState) => renderToStaticMarkup(<TrialScreener initialState={state} encounter={encounterState} now={NOW} />);
-  const locationSelect = html => /<select[^>]*aria-label="ICH location"[^]*?<\/select>/.exec(html)[0];
-  const optionsOf = select => [...select.matchAll(/<option value="([^"]+)"/g)].map(([, value]) => value);
-  const chosen = select => /<option value="([^"]*)" selected=""/.exec(select)?.[1] || '';
-  const factsLine = html => /<section[^>]*aria-label="Encounter facts"[^]*?<\/section>/.exec(html)[0].replace(/<[^>]+>/g, '');
-  const deep = 'deep (basal ganglia/thalamus not recorded)', conflict = 'ICH location conflict (not imported)';
-  // [imported option, wording in the facts line] with the ICH score's "Infratentorial origin" unanswered, Yes and No.
-  const EXPECTED = {
-    '': [['', ''], ['infratentorial', 'infratentorial'], ['', '']],
-    Lobar: [['lobar', 'lobar'], ['', conflict], ['lobar', 'lobar']],
-    Deep: [['', deep], ['', conflict], ['', deep]],
-    Brainstem: [['infratentorial', 'infratentorial'], ['infratentorial', 'infratentorial'], ['', conflict]],
-    Cerebellar: [['infratentorial', 'infratentorial'], ['infratentorial', 'infratentorial'], ['', conflict]],
-    Multiple: [['', ''], ['infratentorial', 'infratentorial'], ['', '']],
-    Uncertain: [['', ''], ['infratentorial', 'infratentorial'], ['', '']]
-  };
-
-  it('decides every location the Encounter offers', () => expect(['', ...field.options.map(([value]) => value)]).toEqual(Object.keys(EXPECTED)));
-  it.each(Object.keys(EXPECTED))('imports "%s" only as an option the screener has, nothing when the ICH score contradicts it, and names what it did', location => {
-    [undefined, true, false].forEach((infratentorial, index) => {
-      const [value, fact] = EXPECTED[location][index], state = encounter(location, infratentorial), result = screenerPrefillFromEncounter(state, NOW), where = `${location} / ${infratentorial}`;
-      expect(result.patch.ichLocation ?? '', where).toBe(value);
-      expect(result.summary, where).toEqual(fact ? ['ICH', fact] : ['ICH']);
-      const html = screen(imported(state), state), select = locationSelect(html);
-      expect(optionsOf(select), where).toEqual(['bg', 'lobar', 'thalamic', 'infratentorial', 'other']);
-      expect(chosen(select), where).toBe(value);
-      expect(factsLine(html), where).toContain(`From Encounter: ${result.summary.join(' · ')}`);
-    });
-  });
-  it('is read only for ICH', () => {
-    const { patch, summary } = screenerPrefillFromEncounter(encounter('Lobar', undefined, { diagnosisCategory: 'ischemic' }), NOW);
-    expect(patch).not.toHaveProperty('ichLocation');
-    expect(summary).toEqual(['Ischemic']);
-  });
+describe('ICH location on the Trials screener', () => {
   it('settles the location criterion of MINUTE (basal ganglia) and SATURN (lobar)', () => {
-    const study = (location, acronym) => Object.values(evaluateAll(imported(encounter(location)), undefined, NOW)).flat().find(item => item?.trial?.acronym === acronym);
-    const open = acronym => study('', acronym).unknownModeledCount;
-    expect(study('Lobar', 'SATURN')).toMatchObject({ failedFields: [], unknownModeledCount: open('SATURN') - 1 });
-    expect(study('Lobar', 'MINUTE').failedFields).toEqual(['ichLocation']);
-    expect(study('Cerebellar', 'SATURN').failedFields).toEqual(['ichLocation']);
-    expect(study('Cerebellar', 'MINUTE').failedFields).toEqual(['ichLocation', 'exMidbrain']);
-    for (const location of ['Deep', 'Multiple', 'Uncertain']) for (const acronym of ['MINUTE', 'SATURN']) expect(study(location, acronym), location).toMatchObject({ failedFields: [], unknownModeledCount: open(acronym) });
-  });
-  it('stops the Encounter prompting a study the recorded location rules out', () => {
-    const lkw = { age: '60', lkwDate: '2026-12-25', lkwTime: '10:00' };
-    const prompted = location => acuteTrialMatches({ ...evaluation, ...prefill }, encounter(location, undefined, lkw), NOW).map(trial => trial.acronym);
-    expect(prompted('Deep')).toContain('MINUTE');
-    for (const location of ['Lobar', 'Brainstem', 'Cerebellar']) expect(prompted(location), location).not.toContain('MINUTE');
-  });
-  it('marks the import stale when the location changes, and keeps a screener answer the Encounter cannot give', () => {
-    const lobar = imported(encounter('Lobar')), nowDeep = screenerPrefillFromEncounter(encounter('Deep'), NOW);
-    expect(importChanged(lobar, nowDeep)).toBe(true);
-    const again = applyEncounterPrefill(lobar, nowDeep, fresh());
-    expect(again.ichLocation).toBe('unselected');
-    const answered = answerFacts(again, { ichLocation: 'bg' });
-    expect(applyEncounterPrefill(answered, nowDeep, fresh()).ichLocation).toBe('bg');
+    const study = (ichLocation, acronym) => Object.values(evaluateAll({ ...createInitialScreenerState(), classification: 'ich', ichLocation })).flat().find(item => item?.trial?.acronym === acronym);
+    const open = acronym => study('unselected', acronym).unknownModeledCount;
+    expect(study('lobar', 'SATURN')).toMatchObject({ failedFields: [], unknownModeledCount: open('SATURN') - 1 });
+    expect(study('lobar', 'MINUTE').failedFields).toEqual(['ichLocation']);
+    expect(study('infratentorial', 'SATURN').failedFields).toEqual(['ichLocation']);
+    expect(study('infratentorial', 'MINUTE').failedFields).toEqual(['ichLocation', 'exMidbrain']);
   });
 });
 
 describe('tool names say what each tool returns', () => {
   const NAMES = { crcl: 'Creatinine clearance (Cockcroft–Gault)', tnk: 'TNK / alteplase dose', 'ich-score': 'ICH score' };
   const reference = readClinicalReference(), index = buildSearchIndex(reference);
-  const filtered = query => [...ENCOUNTER_TOOLS, ...calculatorDefinitions].filter(item => matchesCalculatorSearch(item, query)).map(item => item.id);
+  const filtered = query => calculatorDefinitions.filter(item => matchesCalculatorSearch(item, query)).map(item => item.id);
   const first = query => groupResults(searchIndex(index, query, Infinity))[0][1][0];
 
-  it('renames three tools and keeps every id and its order', () => {
-    expect(ENCOUNTER_TOOLS.map(tool => tool.id)).toEqual(['nihss', 'crcl', 'tnk', 'ich-volume', 'ich-score', 'gcs', 'dawn', 'dapt']);
-    for (const [id, name] of Object.entries(NAMES)) expect(ENCOUNTER_TOOLS.find(tool => tool.id === id).name).toBe(name);
+  it('names three tools by their result', () => {
+    for (const [id, name] of Object.entries(NAMES)) expect(calculatorDefinitions.find(tool => tool.id === id).name).toBe(name);
   });
   it.each([
     ['Renal calculation', 'crcl'], ['CrCl', 'crcl'], ['creatinine clearance', 'crcl'], ['Cockcroft-Gault', 'crcl'], ['renal function', 'crcl'],
     ['Lytic dose', 'tnk'], ['TNK alteplase', 'tnk'], ['ICH severity', 'ich-score'], ['ICH score', 'ich-score'], ['intracerebral hemorrhage score', 'ich-score']
   ])('"%s" opens %s from global search and the Calculators filter', (query, id) => {
-    expect(first(query)).toMatchObject({ id: `tool:${id}`, title: NAMES[id], href: `#/encounter/${id}` });
+    expect(first(query)).toMatchObject({ id: `calc:${id}`, title: NAMES[id], href: `#/tools/${id}` });
     expect(filtered(query)).toContain(id);
-  });
-  it('uses the same names in the Encounter', () => {
-    const state = newEncounter();
-    const html = renderToStaticMarkup(<Encounter state={{ ...state, note: { ...state.note, diagnosisCategory: 'ich' }, details: { ichHydrocephalus: 'yes' } }} update={() => {}} now={Date.now()} onGenerate={() => {}} onCopy={() => {}} copyStatus="" />);
-    expect(html).toContain('<a href="#/encounter/ich-score">ICH score</a>');
-    expect(html).toContain('<a href="#/encounter/crcl">Creatinine clearance</a>');
-    expect(html).toContain('see the Neurosurgery list under ICH score.');
-    for (const former of ['Renal calculation', 'under ICH severity', '>ICH severity<']) expect(html).not.toContain(former);
   });
   it('leaves no former name in a worksheet text or an Evidence link', () => {
     const texts = [...reference.topics.flatMap(topic => (topic.related || []).map(link => link.label)), ...calculatorDefinitions.map(item => item.limits)];
     expect(texts.filter(text => /Renal calculation|Lytic dose|ICH severity/.test(text))).toEqual([]);
   });
-  it('finds the EVT map by ASPECTS without displacing the EVT protocol card', () => {
-    for (const query of ['evt m2 aspects', 'm2 aspects', 'ASPECTS EVT']) {
-      expect(first(query).id, query).toBe('protocol:evt');
+  it('finds the EVT map by ASPECTS', () => {
+    for (const [query, tools] of [['evt m2 aspects', ['evt-2026']], ['m2 aspects', ['evt-2026']], ['ASPECTS EVT', ['large-core', 'evt-2026']]]) {
       expect(searchIndex(index, query, Infinity).map(record => record.id), query).toContain('calc:evt-2026');
-      expect(filtered(query), query).toEqual(['evt-2026']);
+      expect(filtered(query), query).toEqual(tools);
     }
-  });
-});
-
-describe('"None" for anticoagulant exposure against the medication list', () => {
-  const imported = (medications, lastDOACType = 'none') => {
-    const state = newEncounter();
-    return screenerPrefillFromEncounter({ ...state, context: 'acute', note: { ...state.note, diagnosisCategory: 'ischemic', lastDOACType, medications } }, new Date('2026-12-25T10:00:00').getTime());
-  };
-  // Every anticoagulant name that the Encounter itself reads in the medication list.
-  it.each(['apixaban 5 mg', 'warfarin', 'argatroban infusion', 'Angiomax', 'nadroparin', 'phenprocoumon', 'betrixaban'])('%s: nothing about anticoagulation is imported, and the facts line says why', medications => {
-    const { patch, summary } = imported(medications);
-    expect(patch.anticoagulant).toBeUndefined();
-    expect(patch.takingOac).toBeUndefined();
-    expect([summary].flat().join(' · ')).toContain('anticoagulant "none" conflicts with medication list (not imported)');
-  });
-  it('imports "None" when the list names no anticoagulant', () => {
-    expect(imported('lisinopril 10 mg, atorvastatin 80 mg').patch.anticoagulant).toBe('none');
   });
 });

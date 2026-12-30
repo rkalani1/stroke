@@ -8,7 +8,6 @@ import { readClinicalReference } from '../scripts/reference-data.mjs';
 import { validateClinicalReference } from '../scripts/validate-reference.mjs';
 import { bottomLine } from '../src/reference-search.js';
 import { calculatorDefinitions } from '../src/supplementary-calculator-definitions.js';
-import { SAFETY_TIERS } from '../src/clinical/safety-items.js';
 
 const data = readClinicalReference();
 const read = path => JSON.parse(fs.readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
@@ -107,17 +106,11 @@ describe('r3 ev-prevrec: recovery, inpatient and antiamyloid cards', () => {
     expect(card.related).toContainEqual({ label: 'Acute BP context', href: '#/evidence/acute-bp' });
   });
 
-  it('limits the antiplatelet allowance to monotherapy and discloses the checklist tier and the AHA summit guidance', () => {
+  it('limits the antiplatelet allowance to monotherapy and gives the AHA summit guidance', () => {
     const card = topic('antiamyloid-vascular-risk');
     // Donanemab AUR (PMC12180672) 5.2: "standard doses of monotherapy ..."; "insufficient safety data ... dual anti-platelet therapy".
     expect(card.consider[2]).toContain('standard-dose antiplatelet monotherapy is allowed, but the donanemab AUR makes no recommendation on dual antiplatelet therapy (insufficient safety data)');
     expect([...card.consider, card.caution].join(' ')).not.toContain('standard-dose antiplatelets are allowed');
-    // The Encounter statement must stay true of src/clinical/safety-items.js: "Lecanemab or other anti-amyloid therapy"
-    // is displayed in the absolute ("Generally contraindicated") tier.
-    expect(card.caution).toContain('The Encounter IVT checklist lists antiamyloid therapy as generally contraindicated.');
-    const absolute = SAFETY_TIERS.find(([tier]) => tier === 'absolute')[1].map(item => item.id);
-    expect(absolute).toContain('lecanemab');
-    expect(fs.readFileSync(new URL('../src/Encounter.jsx', import.meta.url), 'utf8')).toContain("absolute: 'Generally contraindicated'");
     // Currency 2026-10-31 (secondary-prevention#0): PMID 42622140 full text now read (PMC13695822); the summit's
     // consensus-based, ungraded guidance replaces the abstract-only disclosure.
     expect(card.caution).not.toContain('read at abstract level only');
@@ -127,7 +120,7 @@ describe('r3 ev-prevrec: recovery, inpatient and antiamyloid cards', () => {
     expect(card.atAGlance[1]).toEqual({ situation: 'On antiamyloid therapy, LVO does not fit the deficit', action: 'Consider MRI before thrombectomy, with ARIA in the differential', grade: 'AHA ARIA Summit 2026 · ungraded' });
     expect(card.atAGlance).toContainEqual({ situation: 'On antiamyloid therapy, no LVO', action: 'MRI with GRE or SWI before any IVT; generally no IVT if MRI is unavailable or shows ARIA', grade: 'AHA ARIA Summit 2026 · ungraded' });
     expect(card.caution).toContain('These are consensus recommendations, not trial evidence.');
-    expect(card.caution).toContain('The ARIA Summit calls it a relative contraindication.');
+    expect(card.caution).toContain('The ARIA Summit calls antiamyloid therapy a relative contraindication to thrombolysis.');
     expect(card.atAGlance).toContainEqual({ situation: 'Select cases: MRI unavailable, high NIHSS, clear brainstem syndrome, more than 6–12 months of treatment', action: 'Only in such cases may IVT without MRI be considered, with neurology and radiology; its safety is not established', grade: 'AHA ARIA Summit 2026 · ungraded' });
     expect(source(card, '40155270').access).toContain('no recommendation on dual therapy');
   });

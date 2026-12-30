@@ -111,9 +111,10 @@ describe('CI leak-guard workflow enforcement', () => {
 
   it('keeps live-smoke structural QA hard-gated while latency thresholds are advisory', () => {
     expect(liveSmokeWorkflow).toContain('Run hard structural QA validators');
-    expect(liveSmokeWorkflow).toContain('npm run validate:citations');
-    expect(liveSmokeWorkflow).toContain('npm run validate:inline-citations');
-    expect(liveSmokeWorkflow).toContain('npm run evidence:validate');
+    expect(liveSmokeWorkflow).toContain('npm run content:validate');
+    // Every script a workflow calls exists.
+    const { scripts } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+    for (const [, name] of liveSmokeWorkflow.matchAll(/npm run ([\w:-]+)/g)) expect(scripts, name).toHaveProperty(name);
     expect(liveSmokeWorkflow).toContain('npm run validate:automedbench-lite');
     expect(liveSmokeWorkflow).toContain('Run adaptive QA smoke (local + live)');
     expect(liveSmokeWorkflow).toContain('Verify live Pages artifact parity');

@@ -1,11 +1,9 @@
-// Shell review, 2026-11-14 (unit: shell): eight findings of the 2026-11-07 audit, outside the Protocols tab.
+// Shell review, 2026-11-14 (unit: shell): eight findings of the 2026-11-07 audit, kept here for the surfaces that remain.
 // Filter rows that moved on the first keystroke (ux-08); the wide panes' pinned record and the deep-linked
 // index entry (ux-11); short pages that scrolled by the docked nav (ux-13); the retired page (ux-14); live
 // regions inserted together with their text (a11y-06); the bare "/" shortcut (a11y-07, with
-// tests/design-2026-10-21.test.jsx); the phone "Jump to" select (a11y-09); the search key hints under
-// text spacing (a11y-10). Static checks first, then the shell built from source in Chromium like
-// tests/design-2026-10-21.test.jsx. Expected values come from the stated rules (WCAG 1.4.12, 2.1.4, 3.2.2,
-// 4.1.3; a first keystroke moves nothing; 44 px targets; the dock's 68 px), not from the implementation.
+// tests/design-2026-10-21.test.jsx); the search key hints under text spacing (a11y-10). Static checks first, then the shell built from source in Chromium like
+// tests/design-2026-10-21.test.jsx. Expected values come from the stated rules (WCAG 1.4.12, 2.1.4, 4.1.3; a first keystroke moves nothing; 44 px targets; the dock's 68 px), not from the implementation.
 import React from 'react';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,8 +13,7 @@ import { beforeAll, afterAll, afterEach, describe, expect, it } from 'vitest';
 import { build } from 'esbuild';
 import { chromium } from 'playwright';
 import { CalculatorDirectory } from '../src/Tools.jsx';
-import { EncounterNavigation } from '../src/components/EncounterOverview.jsx';
-import { newEncounter } from '../src/workspace-state.js';
+import { newCalculatorState } from '../src/calculator-state.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
@@ -27,18 +24,15 @@ const { data } = JSON.parse(reference);
 describe('static markup and rules', () => {
   // The count region sits in the title row and holds the inventory before a search, so it never needs a band of its own.
   it('renders the Calculators count region with the inventory hint before any search, with no Clear button yet (a11y-06, ux-08)', () => {
-    const html = renderToStaticMarkup(<CalculatorDirectory state={newEncounter()} update={() => {}} definitions={data.calculators} />);
-    expect(html).toContain(`<header class="workspace-heading"><h1 tabindex="-1">Calculators</h1><p role="status" class="workspace-help">${data.calculators.length} worksheets · 8 Encounter calculators</p></header>`);
+    const html = renderToStaticMarkup(<CalculatorDirectory state={newCalculatorState()} update={() => {}} definitions={data.calculators} />);
+    expect(html).toContain(`<header class="workspace-heading"><h1 tabindex="-1">Calculators</h1><p role="status" class="workspace-help">${data.calculators.length} calculators</p></header>`);
     expect(html).not.toContain('Clear search');
   });
-  it('starts the phone section select at rest on "Sections"', () => {
-    expect(renderToStaticMarkup(<EncounterNavigation />)).toContain('<option value="" disabled="" selected="">Sections</option>');
-  });
-  it('wraps the search key hints and scopes the short-page height away from Protocols', () => {
+  it('wraps the search key hints and holds a short page to the height above the docked nav', () => {
     expect(shell).toMatch(/\.quick-search__footer \{ display: flex; flex-wrap: wrap;/);
     // 68 px is the body padding that reserves the docked nav (shell.css, max-width: 768px).
     expect(shell).toMatch(/body \{ padding: 0 0 calc\(68px \+ env\(safe-area-inset-bottom\)\); \}/);
-    expect(shell).toContain('html:not([data-surface="protocols"]) .workspace-shell { min-height: calc(100dvh - 68px - env(safe-area-inset-bottom)); }');
+    expect(shell).toMatch(/\.workspace-shell \{ min-height: calc\(100dvh - 68px - env\(safe-area-inset-bottom\)\); \}/);
   });
 });
 
@@ -75,7 +69,7 @@ async function open(hash, viewport = { width: 1280, height: 800 }) {
     return route.fulfill({ status: 404, body: 'Not found' });
   });
   await page.goto(`${ORIGIN}${hash}`);
-  await page.locator('#tabpanel-encounter').waitFor({ state: 'attached' });
+  await page.locator('#workspace-main').waitFor({ state: 'attached' });
 }
 const go = hash => page.evaluate(value => { location.hash = value; }, hash);
 // Page-coordinate top of the first matching element that is shown.
@@ -119,7 +113,7 @@ describe('shell fixes in Chromium', { timeout: 60000 }, () => {
   it.each([[360, 800], [1280, 800]])('Calculators at %i px: the first keystroke moves nothing, and the count speaks from a region already there (ux-08, a11y-06)', async (width, height) => {
     await open('#/tools', { width, height });
     await page.getByLabel('Find a calculator').waitFor();
-    // The first heading below the search (Encounter calculators; "n" still matches NIHSS).
+    // The first heading below the search ("n" still matches NIHSS).
     const before = await pageTop('.tools-surface h2');
     await markRegions();
     await page.getByLabel('Find a calculator').click();
@@ -165,20 +159,15 @@ describe('shell fixes in Chromium', { timeout: 60000 }, () => {
     await page.locator('main .retirement-message').waitFor();
     expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBe(0);
   });
-  it('leaves the Protocols surface shell at the full viewport height (ux-13)', async () => {
-    await open('#/protocols/ischemic', { width: 390, height: 844 });
-    await poll(() => page.evaluate(() => document.documentElement.dataset.surface)).toBe('protocols');
-    expect(await page.evaluate(() => getComputedStyle(document.querySelector('.workspace-shell')).minHeight)).toBe('844px');
-  });
 
-  it('names the retired page once, in plain words, with 44 px Search, Encounter and Calculators targets (ux-14)', async () => {
+  it('names the retired page once, in plain words, with 44 px Search, Calculators and Evidence targets (ux-14)', async () => {
     await open('#/education', { width: 390, height: 844 });
     const section = page.locator('main .retirement-message');
     await section.getByRole('heading', { name: 'Page retired', exact: true }).waitFor();
     await poll(() => page.title()).toBe('Stroke · Page retired');
     expect(await section.innerText()).not.toMatch(/\broute\b|\blean\b|workspace|destination/i);
     const targets = await section.locator('.workspace-inline-links > *').evaluateAll(nodes => nodes.map(node => ({ tag: node.tagName, name: node.textContent, href: node.getAttribute('href'), height: node.getBoundingClientRect().height })));
-    expect(targets.map(({ tag, name, href }) => [tag, name, href])).toEqual([['BUTTON', 'Search', null], ['A', 'Encounter', '#/encounter'], ['A', 'Calculators', '#/tools']]);
+    expect(targets.map(({ tag, name, href }) => [tag, name, href])).toEqual([['BUTTON', 'Search', null], ['A', 'Calculators', '#/tools'], ['A', 'Evidence', '#/evidence']]);
     for (const target of targets) expect(target.height, target.name).toBeGreaterThanOrEqual(44);
     await section.getByRole('button', { name: 'Search', exact: true }).click();
     await poll(() => page.evaluate(() => Boolean(document.activeElement?.matches('dialog.quick-search[open] input')))).toBe(true);
@@ -218,50 +207,19 @@ describe('shell fixes in Chromium', { timeout: 60000 }, () => {
     await markRegions();
     await card.getByRole('button', { name: 'Copy result', exact: true }).click();
     await poll(() => regionWith('Hunt–Hess grade copied.')).toBe('yes');
-    // The result line stays the card's one status.
-    expect(await card.getByRole('status').count()).toBe(1);
+    // The result line stays the card's one status that speaks; the caution region beside it is empty.
+    expect((await card.getByRole('status').allTextContents()).filter(Boolean)).toHaveLength(1);
   });
 
   it('advertises only the Ctrl/⌘K shortcut (a11y-07)', async () => {
-    await open('#/encounter', { width: 1280, height: 800 });
+    await open('#/tools', { width: 1280, height: 800 });
     expect(await page.locator('button.workspace-search').getAttribute('aria-keyshortcuts')).toBe('Control+K Meta+K');
     await page.locator('details.workspace-utilities > summary').click();
     expect(await page.locator('.utility-shortcuts kbd').allTextContents()).toEqual(['Ctrl', '⌘', 'K']);
   });
 
-  it('the phone "Jump to" select browses with the keyboard and goes only on Enter or a pick (a11y-09, WCAG 3.2.2)', async () => {
-    await open('#/encounter', { width: 390, height: 844 });
-    const select = page.getByLabel('Jump to encounter section');
-    await select.focus();
-    const state = () => page.evaluate(() => ({ focus: document.activeElement.id || document.activeElement.getAttribute('aria-label'), y: Math.round(scrollY), value: document.querySelector('.encounter-section-select').value }));
-    const start = await state();
-    expect(start).toMatchObject({ focus: 'Jump to encounter section', value: '' });
-    await page.keyboard.press('ArrowDown');
-    expect(await state()).toEqual({ ...start, value: 'context' });
-    await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowDown');
-    expect(await state()).toEqual({ ...start, value: 'safety' });
-    await page.keyboard.press('End');
-    expect(await state()).toEqual({ ...start, value: 'handoff' });
-    await page.keyboard.press('Home'); await page.keyboard.press('ArrowDown');
-    await page.keyboard.press('Enter');
-    await poll(() => page.evaluate(() => document.activeElement.id)).toBe('exam-title');
-    expect(await select.inputValue()).toBe('');
-    // Chromium may hold the last key's zero-delay timer until the next frame. Timers fire in order, so wait for
-    // one more: a person's pick always comes later than that.
-    await page.evaluate(() => new Promise(resolve => setTimeout(resolve)));
-    // A pick from the opened list: Playwright sets the option and fires change with no key, as a click or tap does.
-    await select.selectOption('handoff');
-    await poll(() => page.evaluate(() => document.activeElement.id)).toBe('handoff-title');
-    expect(await select.inputValue()).toBe('');
-    // Browsing, then leaving without Enter, goes nowhere and puts the select back at rest.
-    await select.focus();
-    await page.keyboard.press('ArrowDown'); await page.keyboard.press('Tab');
-    expect(await select.inputValue()).toBe('');
-    expect(await page.evaluate(() => document.activeElement.id)).not.toMatch(/-title$/);
-  });
-
   it('keeps the search key hints whole under the text-spacing override at 320 px (a11y-10, WCAG 1.4.12)', async () => {
-    await open('#/encounter', { width: 320, height: 640 });
+    await open('#/tools', { width: 320, height: 640 });
     await page.addStyleTag({ content: '* { line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important; } p { margin-bottom: 2em !important; }' });
     await page.locator('button.workspace-search').click();
     await poll(() => page.evaluate(() => Boolean(document.activeElement?.matches('dialog.quick-search[open] input')))).toBe(true);

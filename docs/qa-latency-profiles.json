@@ -15,9 +15,9 @@
         "live/mobile": 50000
       },
       "sectionThresholdBySection": {
-        "encounter-workflow": 22000,
-        "library-workflow": 18000,
-        "pediatric-workflow": 20000
+        "calculator-workflow": 22000,
+        "navigation-workflow": 18000,
+        "reference-workflow": 20000
       },
       "sectionThresholdByTargetViewportSection": {}
     }

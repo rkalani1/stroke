@@ -13,7 +13,6 @@ const read = path => JSON.parse(fs.readFileSync(new URL(`../${path}`, import.met
 const topic = id => data.topics.find(record => record.id === id);
 const study = id => data.studies.find(record => record.id === id);
 const urls = record => record.sources.map(source => source.url);
-const ich2022 = read('src/guidelines/ich-2022.json').recommendations;
 
 describe('ICH evidence cards (2026-10-17 review)', () => {
   it('still validates against the reference contract at the review date', () => {
@@ -41,9 +40,7 @@ describe('ICH evidence cards (2026-10-17 review)', () => {
     expect(card.sources.find(source => source.url.includes('41942818')).access).toContain('PMC13249629');
   });
 
-  it('keeps UFH (2a) and LMWH (2b) protamine recommendations distinct (AHA/ASA ICH 2026 Figure 3; ich-2022-36/37)', () => {
-    expect(ich2022.find(rec => rec.id === 'ich-2022-36')).toMatchObject({ classOfRec: 'IIa', levelOfEvidence: 'C-LD' });
-    expect(ich2022.find(rec => rec.id === 'ich-2022-37')).toMatchObject({ classOfRec: 'IIb', levelOfEvidence: 'C-LD' });
+  it('keeps UFH (2a) and LMWH (2b) protamine recommendations distinct (AHA/ASA ICH 2026 Figure 3)', () => {
     const summary = topic('antithrombotic-reversal').summary;
     // The 2026 figure gives the same classes; "partially" is still the 2022 wording.
     expect(summary).toContain('Unfractionated heparin: protamine (AHA/ASA ICH 2026, 2a); LMWH: protamine may be considered (2b) but reverses it only partially (AHA/ASA 2022).');

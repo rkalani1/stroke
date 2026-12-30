@@ -85,10 +85,10 @@ describe('the Trials rows of global search are a projection, not the registry (E
 });
 
 describe('the precache row reports what a first visit transfers (ENGQ-8)', () => {
-  it('prints a gzip figure beside the raw install size and keeps the 2.3 MB ceiling', () => {
+  it('prints a gzip figure beside the raw install size and keeps the 1.77 MB ceiling', () => {
     const report = JSON.parse(execFileSync(process.execPath, ['scripts/check-asset-budget.mjs', '--json'], { cwd: root, encoding: 'utf8' }));
     const precache = report.checks.find(check => check.id === 'sw-precache');
-    expect(precache.budget).toBe(2.3 * MB);
+    expect(precache.budget).toBe(1.77 * MB);
     expect(precache.actual).toBeLessThanOrEqual(precache.budget);
 
     // Recomputed here from the worker itself: the install transfers about a third of its raw bytes,

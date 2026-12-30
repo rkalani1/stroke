@@ -1,5 +1,7 @@
 # Protocols tab: statements to review after the December 2026 guideline change
 
+> **Historical.** The Protocols tab was removed on 2026-12-30 (8.0.0). These notes describe content that is no longer on the site and need no decision.
+
 The Protocols tab is frozen. Nothing below was changed. Each item needs a decision by the protocol owner.
 
 On December 17, 2026 the AHA/ASA published a new guideline for spontaneous intracerebral hemorrhage (Ziai et al., Stroke, PMID 43202381, https://doi.org/10.1161/STR.0000000000000541). It replaces the 2022 edition that the ICH protocol cites. The rest of the site now follows the 2026 edition, so the two disagree on the points marked "differs".

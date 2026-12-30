@@ -1,12 +1,10 @@
-// What assistive technology is told, 2026-12-26 (round c). Five semantic defects, each checked against what a
+// What assistive technology is told, 2026-12-26 (round c). Four semantic defects, each checked against what a
 // screen reader actually receives (the accessibility tree: names, levels and descriptions), not against markup:
 //
 //  * a11y-trial-heading-names   every study heading in the Screener and Database announced "Full criteria for X",
 //                               because the heading's only child is the opener and its aria-label overrode the text.
 //  * a11y-trial-heading-levels  "Insufficient information" (h3) and "Later" (h2) carry one .trial-group treatment
 //                               and two levels, so the Later group's studies read as peers of a group name.
-//  * a11y-nihss-bulk-marker-hidden  the per-item "set by bulk entry" marker sat in an aria-hidden paragraph, so the
-//                               clinician heard how many items were filled by bulk entry but never which.
 //  * a11y-collapsed-worksheet-score-hidden  a finished worksheet's score renders only while its card is collapsed,
 //                               and was aria-hidden there, while the body's role=status Result is out of the tree.
 //  * a11y-route-change-silent   a surface change from the primary nav moved no focus and announced nothing; a hash
@@ -59,7 +57,7 @@ describe('every study heading names its study (a11y-trial-heading-names, a11y-tr
       function Harness() {
         const [sub, setSub] = useState('screener');
         window.setTrialsView = setSub;
-        return <Trials sub={sub} onNavigate={setSub} active={true} encounter={null} now={Date.now()} />;
+        return <Trials sub={sub} onNavigate={setSub} />;
       }
       createRoot(document.getElementById('root')).render(<Harness />);
     `);
@@ -143,77 +141,9 @@ describe('every study heading names its study (a11y-trial-heading-names, a11y-tr
   });
 });
 
-describe('a bulk-filled NIHSS item says so per item (a11y-nihss-bulk-marker-hidden)', { timeout: 60000 }, () => {
-  let page, script;
-  const BULK_NOTE = 'Set to 0 by bulk entry; not individually scored.';
-  beforeAll(async () => {
-    script = await bundle(`
-      import React from 'react';
-      import { createRoot } from 'react-dom/client';
-      import { flushSync } from 'react-dom';
-      import Encounter from './src/Encounter.jsx';
-      import { newEncounter, updateEncounter } from './src/workspace-state.js';
-      const root = createRoot(document.getElementById('root'));
-      const now = new Date('2026-10-01T12:00:00').getTime();
-      window.state = newEncounter();
-      window.state.note.diagnosisCategory = 'ischemic';
-      const update = patch => { window.state = updateEncounter(window.state, patch); render(); };
-      function render() { flushSync(() => root.render(<Encounter state={window.state} update={update} now={now} onGenerate={() => {}} onCopy={() => {}} onGenerateAndCopy={() => {}} copyStatus="" onReset={() => {}} />)); }
-      render();
-    `);
-  }, 120000);
-  beforeEach(async () => {
-    page = await browser.newPage({ timezoneId: 'UTC', viewport: { width: 1280, height: 900 } });
-    page.setDefaultTimeout(10000);
-    await page.setContent('<div id="root"></div>');
-    await page.addScriptTag({ content: script });
-    await page.evaluate(() => { for (const node of document.querySelectorAll('details')) node.open = true; });
-  });
-  afterEach(async () => { await page?.close(); });
-
-  it('describes the item bulk entry filled, and leaves an examined item undescribed', async () => {
-    await page.getByRole('radiogroup', { name: '1a. Level of Consciousness', exact: true }).getByRole('radio', { name: /Alert/ }).check();
-    page.once('dialog', dialog => dialog.accept());
-    await page.getByRole('button', { name: 'Set unentered items to 0', exact: true }).click();
-    await page.locator('#nihss-loc_questions input:checked').waitFor({ state: 'attached' });
-    // The aggregate says how many; the row has to say which.
-    expect(await page.locator('#calc-nihss .workspace-result').first().innerText()).toBe('Complete NIHSS: 0/42 · 14 items set to 0 by bulk entry');
-    const examined = await accessible(page, '#nihss-consciousness input:checked');
-    const filled = await accessible(page, '#nihss-loc_questions input:checked');
-    expect(examined.description).toBe('');
-    expect(filled.description).toBe(BULK_NOTE);
-    // Both still carry their visible choice as their name (WCAG 2.5.3): only the description differs.
-    // (Spacing between the score and the label is the stylesheet's, which this harness does not load.)
-    expect(filled.name.replace(/\s+/g, '')).toBe('0Bothcorrect');
-    expect(examined.name.replace(/\s+/g, '')).toBe('0Alert');
-    // Every row bulk entry filled says so, and no other row does.
-    const described = await page.locator('.nihss-row').evaluateAll((rows, note) => rows.map(row => [
-      row.id,
-      (row.querySelector('input:checked')?.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean)
-        .map(id => row.querySelector(`#${CSS.escape(id)}`)?.textContent).join(' '),
-      Boolean(row.querySelector('.nihss-choice')?.textContent.includes('set by bulk entry')),
-    ]).filter(([, text, marked]) => text === note || marked), BULK_NOTE);
-    expect(described.length).toBe(14);
-    expect(described.every(([, text, marked]) => text === BULK_NOTE && marked)).toBe(true);
-    expect(described.some(([id]) => id === 'nihss-consciousness')).toBe(false);
-  });
-
-  it('drops the description once the item is scored by hand', async () => {
-    page.once('dialog', dialog => dialog.accept());
-    await page.getByRole('button', { name: 'Set unentered items to 0', exact: true }).click();
-    await page.locator('#nihss-consciousness input:checked').waitFor({ state: 'attached' });
-    expect((await accessible(page, '#nihss-consciousness input:checked')).description).toBe(BULK_NOTE);
-    // Tapping the already-checked 0 confirms the item as individually scored.
-    await page.locator('#nihss-consciousness input:checked').click({ force: true });
-    await expect.poll(() => page.locator('#nihss-consciousness .nihss-choice').innerText()).toBe('0 · Alert');
-    expect((await accessible(page, '#nihss-consciousness input:checked')).description).toBe('');
-    expect(await page.locator('#nihss-consciousness .sr-only').count()).toBe(0);
-  });
-});
-
 describe('a finished worksheet carries its score while collapsed (a11y-collapsed-worksheet-score-hidden)', { timeout: 60000 }, () => {
   let page, script;
-  const caseState = () => ({ context: 'acute', note: { diagnosisCategory: 'tia', age: '70', sex: 'M', presentingBP: '150/95', premorbidMRS: '0' }, gcs: {}, dapt: {}, aspects: '', pcAspects: '', supplementary: {} });
+  const caseState = () => ({ note: { age: '70', sex: 'M' }, supplementary: {} });
   const completedAbcd2 = () => Object.entries({ tiaConfirmed: true, initialSystolic: '150', initialDiastolic: '95', clinicalFeatures: 'speech', duration: '10to59', diabetes: true })
     .reduce((state, [key, value]) => updateSupplementaryField(state, 'abcd2', key, value), caseState());
   beforeAll(async () => {
@@ -285,7 +215,7 @@ describe('a surface change announces the surface (a11y-route-change-silent)', { 
 
   const nav = label => page.locator('nav[aria-label="Primary navigation"] a', { hasText: label });
   const announced = () => page.locator('#app-surface-status').textContent();
-  async function open(hash = '#/encounter') {
+  async function open(hash = '#/tools') {
     context = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1280, height: 900 } });
     page = await context.newPage();
     page.setDefaultTimeout(15000);
@@ -298,11 +228,11 @@ describe('a surface change announces the surface (a11y-route-change-silent)', { 
       return route.fulfill({ status: 404, body: 'Not found' });
     });
     await page.goto(`${ORIGIN}${hash}`);
-    await page.locator('#input-age').waitFor({ state: 'attached' });
+    await page.getByRole('heading', { level: 1 }).waitFor();
   }
 
   it('writes the new page name to a polite region the page carried from the start', async () => {
-    await open('#/encounter');
+    await open();
     // Registered before it has anything to say: a region inserted with its text often is not announced.
     expect(await page.locator('#app-surface-status').evaluate(node => [node.getAttribute('role'), node.className, node.textContent])).toEqual(['status', 'sr-only', '']);
     await nav('Trials').click();
@@ -310,15 +240,15 @@ describe('a surface change announces the surface (a11y-route-change-silent)', { 
     // The nav keeps focus, which is why the announcement is the only confirmation there is.
     expect(await page.evaluate(() => [document.activeElement.tagName, document.activeElement.textContent])).toEqual(['A', 'Trials']);
     expect(await page.evaluate(() => document.title)).toBe('Stroke · Trials');
+    await nav('Evidence').click();
+    await expect.poll(announced).toBe('Evidence');
     await nav('Calculators').click();
     await expect.poll(announced).toBe('Calculators');
-    await nav('Encounter').click();
-    await expect.poll(announced).toBe('Encounter workspace');
   });
 
   it('stays silent when the main landmark takes focus and names the surface itself', async () => {
-    await open('#/encounter');
-    await page.locator('#input-age').focus();
+    await open('#/tools/abcd2');
+    await page.locator('#calc-abcd2').getByLabel('Age (years)').focus();
     await page.evaluate(() => { location.hash = '#/trials'; });
     await expect.poll(() => page.evaluate(() => document.activeElement.id)).toBe('workspace-main');
     expect(await page.locator('#workspace-main').getAttribute('aria-label')).toBe('Trials');
@@ -326,7 +256,7 @@ describe('a surface change announces the surface (a11y-route-change-silent)', { 
   });
 
   it('says nothing on a route that only moves within the surface', async () => {
-    await open('#/encounter');
+    await open();
     await nav('Trials').click();
     await expect.poll(announced).toBe('Trials');
     await page.evaluate(() => { location.hash = '#/trials/database'; });

@@ -84,7 +84,7 @@ export default function Reference({ version, focusId, active = true }) {
     try { await navigator.clipboard.writeText(text); if (epoch.current === request) setCopy({ id: record.id, failed: false }); }
     catch { if (epoch.current === request) setCopy({ id: record.id, text, failed: true }); }
   };
-  if (failed) return <section className="reference-surface retirement-message" role="alert"><h1>Evidence unavailable</h1><p>The reference download failed or is out of date, and this browser has no offline copy of this version. If offline, reconnect, then retry; Encounter entries stay in this session.</p><button className="workspace-secondary-action" onClick={retry}>Retry reference download</button></section>;
+  if (failed) return <section className="reference-surface retirement-message" role="alert"><h1>Evidence unavailable</h1><p>The reference download failed or is out of date, and this browser has no offline copy of this version. If offline, reconnect, then retry.</p><button className="workspace-secondary-action" onClick={retry}>Retry reference download</button></section>;
   if (!data) return <p role="status">Loading evidence…</p>;
   const categories = [...new Set(data.topics.map(record => record.category))];
   const searching = Boolean(query.trim()), filtered = searching || setting !== 'all' || category !== 'all';

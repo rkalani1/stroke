@@ -12,7 +12,7 @@ import { build } from 'esbuild';
 import { chromium } from 'playwright';
 import { normalizeSearch, searchReference, bottomLine, recommendationGroups, recommendationLabels, referenceText } from '../src/reference-search.js';
 import { buildSearchIndex, searchIndex, groupResults } from '../src/quick-search-index.js';
-import { ENCOUNTER_TOOLS, matchesCalculatorSearch } from '../src/calculator-utilities.js';
+import { matchesCalculatorSearch } from '../src/calculator-utilities.js';
 import { SEARCH_TRIALS } from '../src/components/QuickSearch.jsx';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -22,8 +22,7 @@ const data = envelope.data;
 const index = buildSearchIndex({ ...data, trials: [] });
 const ids = query => searchIndex(index, query, Infinity).map(record => record.id);
 const evidenceIds = (records, query) => searchReference(records, query).map(record => record.id);
-const calculators = [...ENCOUNTER_TOOLS, ...data.calculators];
-const calculatorIds = query => calculators.filter(item => matchesCalculatorSearch(item, query)).map(item => item.id);
+const calculatorIds = query => data.calculators.filter(item => matchesCalculatorSearch(item, query)).map(item => item.id);
 
 describe('one search normalizer and alias table', () => {
   it.each([
@@ -54,18 +53,18 @@ describe('global search uses the Evidence aliases', () => {
     expect(results).toEqual(ids(spelled));
   });
   it('finds the relevant tools for the spelled-out forms', () => {
-    expect(ids('rt-PA dose')).toEqual(expect.arrayContaining(['tool:tnk', 'protocol:qr-dose']));
+    expect(ids('rt-PA dose')).toEqual(expect.arrayContaining(['calc:tnk']));
     expect(ids('rt-PA dose')).not.toContain('study:trident');
-    expect(ids('direct oral anticoagulant reversal')).toContain('protocol:qr-reversal');
-    expect(ids('large vessel occlusion')).toContain('protocol:evt');
+    expect(ids('direct oral anticoagulant reversal')).toContain('topic:antithrombotic-reversal');
+    expect(ids('large vessel occlusion')).toContain('calc:fast-ed');
     expect(ids('obstructive sleep apnea')).toContain('calc:stop-bang');
   });
   it('ranks the exact ABC/2 alias above the ABCD² title prefix, so Enter opens ICH volume', () => {
     for (const query of ['ABC/2', 'abc 2', 'abc2']) {
       const results = searchIndex(index, query, Infinity);
-      expect(results[0].id, query).toBe('tool:ich-volume');
+      expect(results[0].id, query).toBe('calc:ich-volume');
       const [, lead] = groupResults(results)[0];
-      expect(lead[0].href).toBe('#/encounter/ich-volume');
+      expect(lead[0].href).toBe('#/tools/ich-volume');
     }
     expect(ids('ABCD2')[0]).toBe('calc:abcd2');
   });
@@ -85,31 +84,25 @@ describe('global search uses the Evidence aliases', () => {
   });
   it('keeps navigation first for exact matches, but never over a better match', () => {
     const lead = query => groupResults(searchIndex(index, query, Infinity))[0][1][0].id;
-    // Navigation records that hold the query as whole words still lead (the protocol-first design).
-    expect(lead('large vessel occlusion')).toBe('protocol:evt');
-    expect(lead('LVO')).toBe('protocol:evt');
-    expect(lead('intracerebral hemorrhage')).toBe('nav:Protocols · Intracerebral hemorrhage');
-    expect(lead('ICH score')).toBe('tool:ich-score');
-    expect(lead('NIHSS')).toBe('tool:nihss');
-    // A navigation record matched only inside words ("tension" in hypertension, "extend" in
-    // extended) or by scattered words ("direct" from DOAC, "thrombectomy" from EVT) does not.
-    expect(lead('TENSION')).not.toBe('protocol:bp');
+    // Calculators that hold the query as whole words still lead.
+    expect(lead('intracerebral hemorrhage')).toBe('calc:ich-score');
+    expect(lead('ICH score')).toBe('calc:ich-score');
+    expect(lead('NIHSS')).toBe('calc:nihss');
+    // A calculator matched only inside words or by scattered words does not.
     expect(lead('EXTEND')).toBe('study:extend');
     expect(lead('DIRECT-MT')).toBe('study:direct-mt');
     expect(lead('TRACE-2')).toBe('study:trace-2');
   });
-  it('Calculators and Evidence give the same honest message when the reference cannot load (lead follow-up)', () => {
-    for (const file of ['src/Tools.jsx', 'src/Reference.jsx']) expect(read(file)).toContain('this browser has no offline copy of this version. If offline, reconnect, then retry; Encounter entries stay in this session.');
+  it('Evidence gives an honest message when the reference cannot load (lead follow-up)', () => {
+    expect(read('src/Reference.jsx')).toContain('this browser has no offline copy of this version. If offline, reconnect, then retry');
   });
-  it('opens the post-treatment card for "after" phrases and keeps in-word abbreviations findable (lead follow-up)', () => {
+  it('opens the post-treatment record for "after" phrases and keeps in-word abbreviations findable (lead follow-up)', () => {
     const lead = query => groupResults(searchIndex(index, query, Infinity))[0][1][0].id;
-    // 'after' is a filler word, so "after thrombolysis" tied the contraindications card on 'thrombolysis' alone.
+    // 'after' is a filler word, so "after thrombolysis" tied every card that holds 'thrombolysis' alone.
     expect(normalizeSearch('after tPA')).toBe('post alteplase');
-    expect(lead('after thrombolysis')).toBe('protocol:qr-sich');
-    expect(lead('after EVT')).toBe('protocol:post-evt');
-    // Protocol keywords carry the abbreviations clinicians type.
-    expect(lead('BAO')).toBe('protocol:posterior');
-    expect(['protocol:bp', 'protocol:qr-bp']).toContain(lead('SBP'));
+    expect(lead('after thrombolysis')).toBe('topic:post-ivt-complications');
+    expect(['study:hope-post-evt-bp', 'topic:acute-bp']).toContain(lead('after EVT'));
+    expect(lead('BAO')).toBe('topic:basilar-occlusion');
     // Word-start matching would miss NT-proBNP (ARCADIA), HMCAS and tDCS; the prefixed aliases keep them.
     expect(evidenceIds([...data.topics, ...data.studies], 'BNP')).toContain('arcadia');
     expect(evidenceIds([...data.topics, ...data.studies], 'MCA')).toEqual(expect.arrayContaining(['acute-reperfusion', 'large-core-evt']));
@@ -117,30 +110,14 @@ describe('global search uses the Evidence aliases', () => {
     // Basilar artery occlusion is a large vessel occlusion; an "LVO" search lists its card.
     expect(evidenceIds(data.topics, 'LVO')).toContain('basilar-occlusion');
   });
-  it('keeps the protocol first when a study or topic only holds the query among its words, not as its name', () => {
-    // Shipped data plus the Trials database records, as the search dialog builds them. Each protocol
-    // matches every word whole; INTERACT2, ENCHANTED2/MT, HOPE, RESCUE-Japan LIMIT and the reversal
-    // topic hold the words as a phrase and rank first, but none is named by the query.
+  it('leads with a record whose title is the query, or begins with it', () => {
+    // Shipped data plus the Trials database records, as the search dialog builds them.
     const screened = buildSearchIndex({ ...data, trials: SEARCH_TRIALS });
     const lead = query => groupResults(searchIndex(screened, query, Infinity))[0][1][0].id;
-    expect(searchIndex(screened, 'ICH blood pressure', 1)[0].id).toBe('study:interact2');
     for (const [query, expected] of [
-      ['ICH blood pressure', 'protocol:qr-bp'], ['ICH reversal', 'protocol:qr-reversal'], ['post EVT BP', 'protocol:qr-bp'],
-      ['EVT BP', 'protocol:qr-bp'], ['blood pressure post EVT', 'protocol:post-evt'], ['ASPECTS EVT', 'protocol:evt'],
-      ['IVT hemorrhage', 'protocol:post-lytic'], ['extended window IVT', 'protocol:ivt-card'],
-      // Filler words aside, the MeVO protocol holds the topic's whole name among its keywords.
-      ['Medium and distal vessel occlusion', 'protocol:mevo']
+      ['DIRECT-MT', 'study:direct-mt'], ['CT perfusion', 'topic:ct-perfusion'], ['EXTEND', 'study:extend'],
+      ['Medium and distal vessel occlusion', 'topic:medium-distal-evt'], ['extended window IVT', 'topic:extended-window-ivt'], ['ICH reversal', 'topic:antithrombotic-reversal']
     ]) expect(lead(query), query).toBe(expected);
-    // A record whose title is the query, or begins with it, still leads.
-    expect(lead('DIRECT-MT')).toBe('study:direct-mt');
-    expect(lead('CT perfusion')).toBe('topic:ct-perfusion');
-    expect(lead('EXTEND')).toBe('study:extend');
-  });
-  it('lets a named record lead over a protocol, but not a record that holds the query elsewhere in its title or keywords', () => {
-    // Both synthetic studies outrank the BP card, which holds ICH and blood pressure apart.
-    const lead = study => groupResults(searchIndex(buildSearchIndex({ studies: [study] }), 'ICH blood pressure', Infinity))[0][1][0].id;
-    expect(lead({ id: 'keyword-phrase', title: 'ZETA-1 — acute ICH blood pressure lowering', keywords: ['ICH blood pressure'] })).toBe('protocol:qr-bp');
-    expect(lead({ id: 'named', title: 'ICH blood pressure registry', keywords: [] })).toBe('study:named');
   });
   it('matches short letter-only terms at word starts, so TIA skips "initiation" and AF skips "after"', () => {
     const synthetic = buildSearchIndex({ topics: [
@@ -202,7 +179,7 @@ describe('Calculators filter shares the normalizer', () => {
   });
   it('keeps partial abbreviations and the empty query working', () => {
     expect(calculatorIds('tn')).toEqual(['tnk']);
-    expect(calculatorIds('')).toHaveLength(calculators.length);
+    expect(calculatorIds('')).toHaveLength(data.calculators.length);
     expect(calculatorIds('unmatched tool')).toEqual([]);
   });
 });
@@ -262,7 +239,7 @@ afterAll(async () => { await browser?.close(); });
 
 const poll = check => expect.poll(check, { timeout: 10000, interval: 50 });
 // reference: 'ok' | 'fail' (connection refused) | 'error' (HTTP 503) | a function returning a promise of either.
-async function open(hash = '#/encounter', { viewport = { width: 1280, height: 900 }, reference = 'ok', init } = {}) {
+async function open(hash = '#/tools', { viewport = { width: 1280, height: 900 }, reference = 'ok', init } = {}) {
   context = await browser.newContext({ serviceWorkers: 'block', viewport });
   page = await context.newPage();
   page.setDefaultTimeout(15000);
@@ -282,10 +259,9 @@ async function open(hash = '#/encounter', { viewport = { width: 1280, height: 90
     return route.fulfill({ status: 404, body: 'Not found' });
   });
   await page.goto(`${ORIGIN}${hash}`);
-  await page.locator('#tabpanel-encounter').waitFor({ state: 'attached' });
+  await page.locator('#workspace-main').waitFor({ state: 'attached' });
   return state;
 }
-const showCaseBar = async () => { await page.fill('#input-weight', '70'); await page.locator('.case-bar').waitFor(); };
 const go = hash => page.evaluate(value => { location.hash = value; }, hash);
 
 describe('shell fixes in Chromium', { timeout: 90000 }, () => {
@@ -309,7 +285,7 @@ describe('shell fixes in Chromium', { timeout: 90000 }, () => {
 
   it('says "the workspace still works" offline only in a tab the service worker controls', async () => {
     // Uncontrolled (service workers blocked: the same state as a first visit or a hard reload).
-    await open('#/encounter');
+    await open('#/tools');
     const banner = page.locator('.workspace-offline');
     expect(await banner.textContent()).toBe('');
     const more = page.locator('.utility-panel p[role="status"]');
@@ -320,34 +296,33 @@ describe('shell fixes in Chromium', { timeout: 90000 }, () => {
     await poll(() => banner.textContent()).toBe('');
     await context.close();
     // Controlled: the precached screens are available, so the workspace does still work.
-    await open('#/encounter', { init: () => { if (navigator.serviceWorker) Object.defineProperty(navigator.serviceWorker, 'controller', { get: () => ({ state: 'activated' }) }); } });
+    await open('#/tools', { init: () => { if (navigator.serviceWorker) Object.defineProperty(navigator.serviceWorker, 'controller', { get: () => ({ state: 'activated' }) }); } });
     await context.setOffline(true);
     await poll(() => page.locator('.workspace-offline').textContent()).toBe('Offline · the workspace still works; external and source links need internet');
   });
 
   it('uses the precached reference when the first-visit tab is offline, and says so when there is none', async () => {
-    await open('#/encounter', { reference: 'fail', viewport: { width: 1024, height: 900 } });
+    await open('#/fte', { reference: 'fail', viewport: { width: 1024, height: 900 } });
     await page.evaluate(async body => { const cache = await caches.open('stroke-cache-v-test'); await cache.put('./data/clinical-reference.json', new Response(body, { headers: { 'Content-Type': 'application/json' } })); }, JSON.stringify(envelope));
     await go('#/evidence');
     await page.locator('[data-reference-id="tia-evaluation"]').waitFor();
     expect(await page.locator('.reference-card').count()).toBeGreaterThanOrEqual(data.topics.length);
-    await go('#/tools');
-    await page.getByRole('heading', { level: 1, name: 'Calculators', exact: true }).waitFor();
-    await page.getByText('STOP-BANG').first().waitFor();
-    expect(await page.getByText('Calculators unavailable').count()).toBe(0);
     await context.close();
     // A cached copy of another version is never used.
-    await open('#/encounter', { reference: 'fail', viewport: { width: 1024, height: 900 } });
+    await open('#/fte', { reference: 'fail', viewport: { width: 1024, height: 900 } });
     await page.evaluate(async body => { const cache = await caches.open('stroke-cache-v-old'); await cache.put('./data/clinical-reference.json', new Response(body)); }, JSON.stringify({ ...envelope, _meta: { ...envelope._meta, appVersion: '0.0.1' } }));
     await go('#/evidence');
     const alert = page.locator('.reference-surface[role="alert"]');
     await alert.waitFor();
-    expect(await alert.textContent()).toMatch(/no offline copy of this version.+If offline, reconnect, then retry; Encounter entries stay in this session/);
+    expect(await alert.textContent()).toMatch(/no offline copy of this version.+If offline, reconnect, then retry/);
     expect(await page.locator('.reference-card').count()).toBe(0);
+    // The calculators do not depend on that download.
+    await go('#/tools/tnk');
+    await page.locator('#calc-tnk').getByLabel('Drug and dosing').waitFor();
   });
 
   it('never reports an unavailable or loading Evidence index as "No matches"', async () => {
-    const state = await open('#/encounter', { reference: 'error' });
+    const state = await open('#/tools', { reference: 'error' });
     await page.keyboard.press('Control+k');
     const input = page.locator('dialog.quick-search input');
     await input.waitFor();
@@ -358,7 +333,7 @@ describe('shell fixes in Chromium', { timeout: 90000 }, () => {
     await input.fill('moyamoya');
     await poll(() => hint.textContent()).toMatch(/^No matches\. Evidence index unavailable: evidence, studies and calculator worksheets were not searched\./);
     expect(await status.textContent()).toBe('No matches; Evidence index unavailable: evidence, studies and calculator worksheets were not searched');
-    await input.fill('NIHSS');
+    await input.fill('trials');
     await poll(() => status.textContent()).toMatch(/^\d+ results?; Evidence index unavailable/);
     expect(await hint.textContent()).not.toMatch(/No matches/);
     // Retry recovers without a reload and returns focus to the field.
@@ -373,7 +348,7 @@ describe('shell fixes in Chromium', { timeout: 90000 }, () => {
     // Still loading: say so instead of "No matches".
     let release;
     const pending = new Promise(resolve => { release = resolve; });
-    await open('#/encounter', { reference: () => pending.then(() => 'ok') });
+    await open('#/tools', { reference: () => pending.then(() => 'ok') });
     await page.keyboard.press('Control+k');
     await page.locator('dialog.quick-search input').fill('moyamoya');
     await poll(() => page.locator('.quick-search__hint').textContent()).toBe('No matches. Evidence index still loading.');
@@ -382,103 +357,67 @@ describe('shell fixes in Chromium', { timeout: 90000 }, () => {
     await poll(() => page.locator('.quick-search p.sr-only[role="status"]').textContent()).toMatch(/^\d+ results?$/);
   });
 
-  it('keeps the whole focus outline of the external links clear of the case bar', async () => {
-    for (const viewport of [{ width: 390, height: 844 }, { width: 820, height: 1180 }, { width: 1440, height: 900 }]) {
-      await open('#/encounter', { viewport });
-      await showCaseBar();
-      for (const name of ['Telestroke Map', 'UpToDate', 'OpenEvidence']) {
-        await page.getByRole('link', { name }).focus();
-        const geometry = await page.evaluate(() => {
-          const link = document.activeElement, box = link.getBoundingClientRect(), style = getComputedStyle(link);
-          return { outlineBottom: box.bottom + parseFloat(style.outlineOffset) + parseFloat(style.outlineWidth), outlineWidth: parseFloat(style.outlineWidth), bar: document.querySelector('.case-bar').getBoundingClientRect().top };
-        });
-        expect(geometry.outlineWidth, `${name} ${viewport.width}`).toBeGreaterThan(0);
-        expect(geometry.outlineBottom, `${name} ${viewport.width}`).toBeLessThanOrEqual(geometry.bar);
-      }
-      await context.close();
-    }
-  });
-
-  it('brings a Tab-focused Encounter text area fully above the docked nav and the update notice', async () => {
+  it('brings a Tab-focused worksheet field fully above the docked nav and the update notice', async () => {
     const check = async (bottomEdge, label) => {
-      await page.evaluate(() => { for (const details of document.querySelectorAll('#tabpanel-encounter details:not([open])')) details.open = true; window.scrollTo(0, 0); document.getElementById('input-weight').focus(); });
+      await page.evaluate(() => { window.scrollTo(0, 0); document.querySelector('#calc-canadian-tia > summary').focus(); });
       let seen = 0;
       const hidden = [];
-      for (let i = 0; i < 400 && seen < 12; i += 1) {
+      for (let i = 0; i < 60 && seen < 12; i += 1) {
         await page.keyboard.press('Tab');
         const stop = await page.evaluate(edge => {
           const el = document.activeElement;
-          if (el.tagName !== 'TEXTAREA') return null;
-          const box = el.getBoundingClientRect(), limit = edge === 'notice' ? document.querySelector('aside.workspace-update').getBoundingClientRect().top : document.querySelector('.workspace-secondary').getBoundingClientRect().top;
-          return { label: el.getAttribute('aria-label'), bottom: box.bottom, top: box.top, limit, bar: document.querySelector('.case-bar').getBoundingClientRect().bottom };
+          if (!el.closest('.calc-item')) return null;
+          // A Yes/No answer is seen as its whole label.
+          const box = (el.type === 'radio' ? el.closest('label') : el).getBoundingClientRect();
+          return { label: el.closest('.calc-item').textContent, bottom: box.bottom, top: box.top, limit: document.querySelector(edge).getBoundingClientRect().top, bar: document.querySelector('.workspace-header').getBoundingClientRect().bottom };
         }, bottomEdge);
         if (!stop) continue;
         seen += 1;
-        // The 2 px focus outline sits 3 px outside the field, so 5 px must stay clear.
-        if (stop.bottom + 5 > stop.limit || stop.top < stop.bar) hidden.push(stop);
+        if (stop.bottom > stop.limit || stop.top < stop.bar) hidden.push(stop);
       }
       expect(seen, label).toBeGreaterThanOrEqual(8);
       expect(hidden, label).toEqual([]);
     };
     for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 568 }]) {
-      await open('#/encounter', { viewport });
-      await showCaseBar();
-      await check('nav', `nav ${viewport.width}`);
+      await open('#/tools/canadian-tia', { viewport });
+      await page.locator('#calc-canadian-tia .calc-item').first().waitFor();
+      await check('.workspace-secondary', `nav ${viewport.width}`);
+      await page.evaluate(() => navigator.serviceWorker.dispatchEvent(new MessageEvent('message', { data: { type: 'sw-update-ready' } })));
+      await page.locator('aside.workspace-update').waitFor();
+      await check('aside.workspace-update', `update notice ${viewport.width}`);
       await context.close();
     }
-    await open('#/encounter', { viewport: { width: 390, height: 844 } });
-    await showCaseBar();
-    await page.evaluate(() => navigator.serviceWorker.dispatchEvent(new MessageEvent('message', { data: { type: 'sw-update-ready' } })));
-    await page.locator('aside.workspace-update').waitFor();
-    await check('notice', 'update notice');
-    // The frozen Protocols tab keeps its own behaviour: a Tab keyup on its text area scrolls nothing.
-    await go('#/protocols/ischemic');
-    const field = page.locator('#tabpanel-protocols textarea').first();
-    await field.waitFor({ state: 'attached' });
-    const moved = await field.evaluate(el => {
-      el.closest('details')?.setAttribute('open', '');
-      window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - innerHeight + 40));
-      const before = window.scrollY;
-      el.focus({ preventScroll: true });
-      el.dispatchEvent(new KeyboardEvent('keyup', { key: 'Tab', bubbles: true }));
-      return window.scrollY - before;
-    });
-    expect(moved).toBe(0);
   });
 
-  it('keeps a Tab-focused tall Evidence row title below the case bar on a short screen', async () => {
+  it('keeps a Tab-focused Evidence row title below the header on a short screen', async () => {
     for (const viewport of [{ width: 568, height: 320 }, { width: 667, height: 375 }]) {
-      await open('#/encounter', { viewport });
-      await showCaseBar();
-      await go('#/evidence');
+      await open('#/evidence', { viewport });
       await page.locator('.reference-card > summary').first().waitFor();
       await page.locator('.reference-filters input[type="search"]').focus();
       const hidden = [];
-      let rows = 0, tall = 0;
+      let rows = 0;
       for (let i = 0; i < 160 && rows < 40; i += 1) {
         await page.keyboard.press('Tab');
         const row = await page.evaluate(() => {
           const el = document.activeElement;
           if (!el.matches('.reference-card > summary')) return null;
-          const title = el.firstElementChild.getBoundingClientRect(), root = getComputedStyle(document.documentElement);
-          return { title: el.firstElementChild.textContent, top: title.top, bar: document.querySelector('.case-bar').getBoundingClientRect().bottom, tall: el.offsetHeight > innerHeight - parseFloat(root.scrollPaddingTop) - (parseFloat(root.scrollPaddingBottom) || 0) };
+          const title = el.firstElementChild.getBoundingClientRect();
+          return { title: el.firstElementChild.textContent, top: title.top, bar: document.querySelector('.workspace-header').getBoundingClientRect().bottom };
         });
         if (!row) continue;
-        rows += 1; tall += row.tall;
+        rows += 1;
         if (row.top < row.bar - 0.5) hidden.push(row);
       }
       expect(rows).toBe(40);
-      // 7.11.0: at 440 px tall or less the header and case bar scroll with the page, so the visible band is no
-      // longer shorter than an Evidence row (on 7.10 the 320 px screen had such rows); focus still never lands under the bar.
-      expect(await page.evaluate(() => getComputedStyle(document.querySelector('.case-bar')).position)).toBe('static');
-      expect(tall).toBe(0);
+      // 7.11.0: at 440 px tall or less the header scrolls with the page.
+      expect(await page.evaluate(() => getComputedStyle(document.querySelector('.workspace-header')).position)).toBe('static');
       expect(hidden, `${viewport.width}x${viewport.height}`).toEqual([]);
       await context.close();
     }
   });
 
   it('moves focus to More, which now holds the update, when the notice is dismissed with Later', async () => {
-    await open('#/encounter', { viewport: { width: 390, height: 844 } });
+    await open('#/tools', { viewport: { width: 390, height: 844 } });
     await page.evaluate(() => navigator.serviceWorker.dispatchEvent(new MessageEvent('message', { data: { type: 'sw-update-ready' } })));
     const later = page.locator('aside.workspace-update').getByRole('button', { name: 'Later' });
     await later.focus();

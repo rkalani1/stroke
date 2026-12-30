@@ -1,6 +1,6 @@
 import { completeCases } from './fixtures/clinical-complete-cases.js';
 import { describe, it, expect } from 'vitest';
-import { evaluateDAWN, evaluateDEFUSE3, recommendAcuteDAPT, computeNeurocheckSchedule, computeLKWCountdown } from '../src/calculators-extended.js';
+import { evaluateDAWN, evaluateDEFUSE3, recommendAcuteDAPT, } from '../src/calculators-extended.js';
 
 describe('evaluateDAWN', () => {
   it('meets Group A (>=80, NIHSS>=10, core<21)', () => {
@@ -73,37 +73,6 @@ describe('recommendAcuteDAPT', () => {
   it('NIHSS >5 leaves treatment selection to individualized review', () => {
     const r = recommendAcuteDAPT({ ...completeCases.recommendAcuteDAPT, nihss: 10, strokeType: 'ischemic', timeFromOnsetH: 12 });
     expect(r.regimen).toBe('individualized-review');
-  });
-});
-
-describe('computeNeurocheckSchedule', () => {
-  it('produces 36 checks (8+12+16)', () => {
-    const s = computeNeurocheckSchedule(new Date().toISOString());
-    expect(s.checks.length).toBe(36);
-  });
-  it('returns null for invalid time', () => {
-    expect(computeNeurocheckSchedule(null)).toBeNull();
-    expect(computeNeurocheckSchedule('not-a-date')).toBeNull();
-  });
-});
-
-describe('computeLKWCountdown', () => {
-  it('open at 2h elapsed', () => {
-    const now = Date.now();
-    const lkw = new Date(now - 2 * 3600 * 1000).toISOString();
-    const cd = computeLKWCountdown(lkw, now);
-    expect(cd.toLyticClosed).toBe(false);
-    expect(cd.toLateEvtClosed).toBe(false);
-  });
-  it('lytic closed at 5h elapsed', () => {
-    const now = Date.now();
-    const lkw = new Date(now - 5 * 3600 * 1000).toISOString();
-    expect(computeLKWCountdown(lkw, now).toLyticClosed).toBe(true);
-  });
-  it('EVT closed at 25h elapsed', () => {
-    const now = Date.now();
-    const lkw = new Date(now - 25 * 3600 * 1000).toISOString();
-    expect(computeLKWCountdown(lkw, now).toLateEvtClosed).toBe(true);
   });
 });
 

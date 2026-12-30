@@ -1,12 +1,10 @@
 // Reperfusion, thrombectomy, DAPT and edema Evidence cards, 2026-12-25. The bedside tables must state the doses, windows,
-// thresholds and classes that the Encounter screens and the worksheets use; new figures are quoted from the PubMed abstracts
+// thresholds and classes that the worksheets use; new figures are quoted from the PubMed abstracts
 // or PMC full texts read that day.
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import { readClinicalReference } from '../scripts/reference-data.mjs';
 import { evaluateDAWN, evaluateDEFUSE3, recommendAcuteDAPT } from '../src/calculators-extended.js';
-import { EXTEND_PERFUSION_SOURCE } from '../src/encounter-clinical-review.js';
-import { INSTITUTIONAL_CTP_THRESHOLD_TEXT } from '../src/institutional-protocols.js';
 import { EVT_2026_RECOMMENDATIONS } from '../src/supplementary-calculators-extra.js';
 import { calculatorDefinitions } from '../src/supplementary-calculator-definitions.js';
 
@@ -27,13 +25,13 @@ describe('minor-stroke antiplatelet table', () => {
     ['NIHSS ≤5, or TIA', { nihss: 5, timeFromOnsetH: 20 }, 'Ticagrelor + aspirin', 'ticagrelor+ASA', '2b'],
     ['NIHSS ≤5, or TIA', { strokeType: 'tia', abcd2: 3, lvdSymptomatic: true, timeFromOnsetH: 20 }, 'Ticagrelor + aspirin', 'ticagrelor+ASA', '2b'],
     ['Known CYP2C19', { nihss: 2, timeFromOnsetH: 6, cyp2c19LOF: true }, 'Ticagrelor + aspirin', 'ticagrelor+ASA (CHANCE-2)', '2b']
-  ])('%s: pair, duration, class and every dose agree with the Encounter screen', (situation, patient, pair, regimen, cor) => {
+  ])('%s: pair, duration, class and every dose agree with the acute DAPT screen', (situation, patient, pair, regimen, cor) => {
     const row = glance('minor-stroke-antiplatelets', situation), screen = recommendAcuteDAPT({ ...reviewed, ...patient });
     expect(screen.regimen).toBe(regimen);
     expect(row.action).toMatch(new RegExp(`^${pair.replace('+', '\\+')} for ${screen.duration}`));
     expect(row.grade).toContain(`COR ${cor} ·`);
     expect(screen.class).toMatch(new RegExp(`(?:COR|Class) ${cor}\\b`));
-    // The Encounter writes ranges with a hyphen or an en dash; compare the milligram figures only.
+    // The screen writes ranges with a hyphen or an en dash; compare the milligram figures only.
     const doses = [...row.action.matchAll(/(\d+(?:–\d+)?) mg/g)].map(match => match[1]);
     expect(doses.length).toBeGreaterThan(1);
     for (const dose of doses) expect(screen.dosing.replace(/-(?=\d)/g, '–')).toContain(`${dose} mg`);
@@ -54,7 +52,7 @@ describe('minor-stroke antiplatelet table', () => {
     expect(card.caution).toContain('CHANCE, POINT and THALES excluded patients with an indication for anticoagulation, a recognized increased bleeding risk or planned carotid revascularization (ESO 2021).');
   });
 
-  it('gives each trial its own first-day aspirin dose, as the Encounter does', () => {
+  it('gives each trial its own first-day aspirin dose, as the DAPT screen does', () => {
     // CHANCE "75 to 300 mg on day 1"; INSPIRES "100 to 300 mg on day 1 and 100 mg daily on days 2 to 21"; THALES "300 to 325 mg on the first day".
     expect(topic('minor-stroke-antiplatelets').consider[1]).toMatch(/^Aspirin on day 1: 75–300 mg with clopidogrel \(CHANCE; INSPIRES 100–300 mg\) or 300–325 mg with ticagrelor \(THALES\), then 75–100 mg daily\./);
     expect(recommendAcuteDAPT({ ...reviewed, nihss: 2, timeFromOnsetH: 6 }).dosing).toContain('CHANCE 75–300 mg on day 1');
@@ -62,7 +60,7 @@ describe('minor-stroke antiplatelet table', () => {
     expect(recommendAcuteDAPT({ ...reviewed, nihss: 5, timeFromOnsetH: 20 }).dosing).toContain('ASA 300–325 mg load then 75–100 mg daily');
   });
 
-  it('gives the wider AHA 2021 start window that the Encounter mentions, with its source', () => {
+  it('gives the wider AHA 2021 start window that the DAPT screen mentions, with its source', () => {
     // secondary-prevention-2021-146 (1, A): "ideally within 12-24 hours, at least within 7 days of onset".
     expect(topic('minor-stroke-antiplatelets').consider[3]).toContain('AHA 2021 recommends starting clopidogrel plus aspirin within 7 days of onset, ideally within 12–24 h (COR 1, LOE A)');
     expect(source(topic('minor-stroke-antiplatelets'), '34024117')).toBeTruthy();
@@ -99,7 +97,7 @@ describe('thrombectomy tables and the EVT recommendation map', () => {
 });
 
 describe('perfusion criteria', () => {
-  it('lists the DEFUSE 3 and DAWN limits that the Encounter screens apply', () => {
+  it('lists the DEFUSE 3 and DAWN limits that the worksheets apply', () => {
     expect(glance('ct-perfusion', 'DEFUSE 3').action).toBe('Core <70 mL, ratio ≥1.8 and mismatch volume ≥15 mL');
     const defuse = (coreMl, hypoperfusedMl) => evaluateDEFUSE3({ coreMl, hypoperfusedMl, timeFromLKWh: 8, nihss: 10, age: 70 });
     expect([defuse(69, 124.2).eligible, defuse(70, 140).eligible, defuse(50, 89.5).eligible, defuse(10, 24.9).eligible]).toEqual([true, false, false, false]);
@@ -114,13 +112,10 @@ describe('perfusion criteria', () => {
     expect(glance('ct-perfusion', 'Wake-up or unknown onset')).toMatchObject({ action: expect.stringContaining('this grades the imaging, not IVT'), grade: 'AHA 2026 · COR 2a · ais-2026-53' });
   });
 
-  it('gives the EXTEND thresholds of the Encounter screen on the late-window card', () => {
+  it('gives the EXTEND and TRACE-III thresholds on the late-window card', () => {
     // PMC8673699: "an ischemic core volume of <70 ml, penumbral volume >10 ml and a mismatch (perfusion lesion/core) ratio of >1.2".
     // TRACE-III design (PMC10956103): "ischaemic core volume <70 mL, mismatch ratio ≥1.8 and mismatch volume ≥15 mL".
-    expect(EXTEND_PERFUSION_SOURCE).toContain('core <70 mL, mismatch ratio >1.2, mismatch volume >10 mL');
     const card = topic('extended-window-ivt');
-    expect(card.consider[2]).toContain('The example ischemic protocol on this site requires core <50 mL, stricter than the <70 mL of EXTEND and TRACE-III.');
-    expect(INSTITUTIONAL_CTP_THRESHOLD_TEXT).toContain('core <50 mL');
     expect(glance('extended-window-ivt', '4.5–9 h from LKW').action).toContain('(EXTEND: core <70 mL, ratio >1.2, mismatch >10 mL)');
     expect(glance('extended-window-ivt', 'LVO 4.5–24 h').action).toContain('(TRACE-III: core <70 mL, ratio ≥1.8, mismatch ≥15 mL)');
     for (const pmid of ['34786868', '37247876']) expect(source(card, pmid), pmid).toBeTruthy();

@@ -1,27 +1,7 @@
-// Maintained Encounter arithmetic/source screens only. Full historical helpers are at the archival Git ref.
+// Bedside arithmetic behind the Calculators worksheets (bedside-calculators.js) and the MCP tools.
+// Full historical helpers are at the archival Git ref.
 // Reviewed helpers accept complete finite numbers, never partial strings or booleans.
 import { reviewedNumber } from './reviewed-number.js';
-
-
-
-export const calculateNIHSS = (responses) => {
-  if (!responses || typeof responses !== 'object') return 0;
-  const total = Object.values(responses).reduce((sum, response) => {
-    if (typeof response !== 'string') return sum;
-    if (response.includes('UN')) return sum; // Untestable items do not contribute to total
-    const match = response.match(/\((\d+)\)/);
-    const score = match ? parseInt(match[1], 10) : 0;
-    return sum + (isNaN(score) ? 0 : score);
-  }, 0);
-  return Math.min(total, 42);
-};
-
-export const calculateGCS = (items) => {
-  if (!items || typeof items !== 'object' || Array.isArray(items)) return null;
-  const values = ['eye', 'verbal', 'motor'].map(key => reviewedNumber(items[key]));
-  if (values.some((value, index) => !Number.isInteger(value) || value < 1 || value > [4, 5, 6][index])) return null;
-  return values.reduce((total, value) => total + value, 0);
-};
 
 // Hemphill 2001: GCS 3–4 = 2, 5–12 = 1, 13–15 = 0; age ≥80, volume ≥30 cm³, IVH and
 // infratentorial origin = 1 each. Each binary criterion must be an explicit boolean:
@@ -55,16 +35,10 @@ export const calculateICHVolume = (items) => {
     : null;
   return {
     volume: Math.round(volume * 10) / 10,
-    isDualConsult: volume >= 15,
-    meetsNonTraumaticIphDualConsultVolume: volume >= 15,
     isLarge: volume >= 30,
-    isExpanding: false,
     unitWarning
   };
 };
-
-const JUNE_2026_MIE_LOBAR_PATTERN = /\b(lobar|frontal|temporal|parietal|occipital|cortical)\b/;
-const JUNE_2026_MIE_DEEP_LOCATION_PATTERN = /\b(subcortical|deep|basal[-\s]?ganglia|thalamic|thalamus|brainstem|pons|midbrain|cerebellar|cerebellum|caudate|putamen|globus\s+pallidus|internal\s+capsule)\b/;
 
 export const calculateCrCl = (age, weight, sex, creatinine, heightCm) => {
   const a = parseFloat(age);
@@ -77,7 +51,8 @@ export const calculateCrCl = (age, weight, sex, creatinine, heightCm) => {
   const crcl = ((140 - a) * w * sexFactor) / (72 * cr);
   const h = parseFloat(heightCm);
   const bmi = (h && h > 0) ? w / ((h / 100) ** 2) : null;
-  const isObese = bmi && bmi > 30;
+  // Rounded past floating-point noise: 86.7 kg at 170 cm is a BMI of exactly 30.
+  const isObese = bmi && Math.round(bmi * 1e9) / 1e9 > 30;
   let adjBwCrCl = null;
   if (isObese && h > 0) {
     const heightIn = h / 2.54;
@@ -96,15 +71,6 @@ export const calculateCrCl = (age, weight, sex, creatinine, heightCm) => {
     label: crcl < 15 ? 'Severe (consider dialysis)' : crcl < 30 ? 'Severe (<30)' : crcl < 50 ? 'Moderate (30-49)' : crcl < 90 ? 'Mild (50-89)' : 'Normal (≥90)',
     obesityWarning: isObese ? `BMI >30 — CrCl may be overestimated. Adjusted body weight CrCl: ${adjBwCrCl} mL/min. DOAC renal dosing (e.g., rivaroxaban FDA labeling) uses Cockcroft-Gault CrCl with actual body weight; do not use AdjBW CrCl alone to reduce DOAC doses (confirm with pharmacy).` : null
   };
-};
-
-export const calculateAlteplaseDose = (weightKg) => {
-  const weight = parseFloat(weightKg);
-  if (isNaN(weight) || weight <= 0 || weight > 350) return null;
-  const totalDose = Math.min(+(weight * 0.9).toFixed(1), 90);
-  const bolus = +(totalDose * 0.1).toFixed(1);
-  const infusion = +(totalDose * 0.9).toFixed(1);
-  return { totalDose, bolus, infusion, weightKg: weight, capped: weight * 0.9 > 90 };
 };
 
 // Display values are rounded to 0.1 mg; the infusion is derived from the rounded
@@ -156,8 +122,7 @@ export const calculateICHVolumeReviewed = (items) => {
   if (!Number.isFinite(volume)) return null;
   const result = calculateICHVolume({ lengthCm: dimensions[0], widthCm: dimensions[1], slicesCm: dimensions[2] });
   if (!result || !Number.isFinite(result.volume)) return null;
-  // The displayed value never rounds up across a threshold the app applies (2, 15, 20, 30, 60 mL),
-  // so the shown volume always agrees with the unrounded threshold flags.
+  // The displayed value never rounds up across a volume threshold in common use (2, 15, 20, 30, 60 mL).
   const crosses = [2, 15, 20, 30, 60].some(t => result.volume >= t && volume < t);
   return { ...result, rawVolume: volume, volume: crosses ? Math.floor(volume * 10) / 10 : result.volume, unitWarning: dimensions.some(x => x > 15) || volume > 500
     ? 'Confirm all three dimensions are in centimeters. Entering millimeters for one dimension inflates ABC/2 tenfold; doing so for all three inflates it 1000-fold.' : null };
@@ -192,8 +157,7 @@ export const calculateTNKDoseReviewed = (weightKg, authority = 'guideline') => {
   };
 };
 
-// ABC/2 slice-thickness unit check, shown only as a separate Encounter calculator line (calculateICHVolumeReviewed,
-// the Protocols projection, the consultation note and the Trials screener prefill do not use it yet). Kothari 1996: C = number of slices with hemorrhage × slice thickness. A thickness of
+// ABC/2 slice-thickness unit check. Kothari 1996: C = number of slices with hemorrhage × slice thickness. A thickness of
 // 1 mm or less with C under half the smaller axial diameter most often means centimeters were typed into the
 // millimeter field (a tenfold underestimate). Thin-slice series pass when the slice count makes C plausible, and
 // also when the count is too large for centimeters to have been meant: read as centimeters, those slices would
@@ -208,5 +172,5 @@ export const abc2ThicknessCaution = (inputs = {}) => {
   const cCm = t * n / 10;
   if (!(t <= 1 && cCm < 0.5 * Math.min(a, b) && t * n <= 15)) return null;
   const c = Math.round(cCm * 100) / 100;
-  return { cCm: c, text: `C (slices × thickness) = ${c} cm, less than half the smaller axial diameter (${Math.min(a, b)} cm). Confirm slice thickness is entered in millimeters (for example 5, not 0.5); if centimeters were entered, the volume, ICH score and volume-based prompts are underestimated tenfold.` };
+  return { cCm: c, text: `C (slices × thickness) = ${c} cm, less than half the smaller axial diameter (${Math.min(a, b)} cm). Confirm slice thickness is entered in millimeters (for example 5, not 0.5); if centimeters were entered, the volume and any ICH score taken from it are underestimated tenfold.` };
 };

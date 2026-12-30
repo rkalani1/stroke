@@ -93,7 +93,7 @@ describe('carotid stenosis at a glance', () => {
 describe('links from the clinic cards to the tools that answer the question', () => {
   it('offers the AF, DAPT, PFO and carotid tools, and every link resolves', () => {
     const tools = new Set(data.calculators.map(tool => tool.id));
-    const expected = { 'af-timing': ['doac-label', 'chadsvasc', 'has-bled'], 'secondary-prevention': ['abcd2'], pfo: ['rope', 'pascal'], carotid: ['nascet'] };
+    const expected = { 'af-timing': ['crcl', 'doac-label', 'chadsvasc', 'has-bled'], 'secondary-prevention': ['dapt', 'abcd2'], pfo: ['rope', 'pascal'], carotid: ['nascet'] };
     for (const [id, ids] of Object.entries(expected)) {
       const linked = topic(id).related.map(link => parseWorkspaceRoute(link.href)).filter(route => route.surface === 'tools').map(route => route.tool);
       expect(linked, id).toEqual(ids);

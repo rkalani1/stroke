@@ -1,6 +1,6 @@
 # AutoMedBench-Lite Gate for AI-Assisted Stroke Updates
 
-Use this gate before accepting AI-generated changes to evidence, protocol cards, trial matching, calculators, or public-demo clinical text.
+Use this gate before accepting AI-generated changes to evidence, trial matching, calculators, or public-demo clinical text.
 
 This gate evaluates workflow discipline. It does not make the app clinically validated, institutionally approved, or safe for patient care.
 
@@ -45,7 +45,7 @@ Minimum commands for evidence or clinical-content updates:
 
 ```bash
 npm run validate:automedbench-lite
-npm run evidence:refresh
+npm run content:validate
 npm run qa
 ```
 

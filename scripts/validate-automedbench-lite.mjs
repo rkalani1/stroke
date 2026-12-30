@@ -9,7 +9,7 @@ const requiredPhrases = [
   'S3 Validate',
   'S4 Execute',
   'S5 Submit',
-  'npm run evidence:refresh',
+  'npm run content:validate',
   'npm run qa',
   'no PHI',
   'Source fidelity',

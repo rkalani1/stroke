@@ -1,13 +1,11 @@
-// Printing (2026-12-27), synthetic data only. A note goes into a chart and a card is carried, so what reaches the
-// printer is the clinical artefact: these tests drive a real headless Chromium through
+// Printing (2026-12-27), synthetic data only. What reaches the printer is the clinical artefact: these tests drive a real headless Chromium through
 // page.emulateMedia({ media: 'print' }) + page.pdf() and read the text, the page it fell on and where on that page it
-// was drawn back out of the PDF (tests/print-pdf.mjs). Expected values come from the entries made, from the stored
+// was drawn back out of the PDF (tests/print-pdf.mjs). Expected values come from the stored
 // study profiles and from the stated printing rules — "the criteria the clinician is reading are on the paper", "no
 // line is drawn outside the page box", "no line is printed twice" — never from a pinned page count or pixel.
 //
 // Every surface is also checked on screen at the default text size in the same run: a print fix that moves the screen
-// is a defect of its own, so the print-only copies must have no box on screen and no surface may gain a sideways
-// scrollbar. The Protocols surface is not touched here; its print rules are locked and unchanged.
+// is a defect of its own, so no surface may gain a sideways scrollbar.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,17 +14,13 @@ import { build } from 'esbuild';
 import { chromium } from 'playwright';
 import { withShippedFonts, fontsApplied, RENDER_ARGS } from './shipped-fonts.mjs';
 import { readPrintedPages, printedText, printedHas, printedHolds, squash } from './print-pdf.mjs';
-import { newEncounter, buildSummary } from '../src/workspace-state.js';
-import { SAFETY_ITEMS } from '../src/clinical/safety-items.js';
 import { eligibilityTables } from '../src/evidence/eligibilityTables.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const ORIGIN = 'http://stroke.test/';
-const VERSION = /const APP_VERSION = '([^']+)'/.exec(read('src/app.jsx'))[1];
-const DAY = '2026-12-27', NOW = new Date(`${DAY}T11:30:00`).getTime();
-// Half an inch all round, as a browser's own default print margin: the page box is what a line may not be drawn past.
-const MARGIN_PT = 36, MARGIN = { top: '0.5in', right: '0.5in', bottom: '0.5in', left: '0.5in' };
+// Half an inch all round, as a browser's own default print margin.
+const MARGIN = { top: '0.5in', right: '0.5in', bottom: '0.5in', left: '0.5in' };
 const PAPERS = [['US Letter portrait', { format: 'Letter' }], ['US Letter landscape', { format: 'Letter', landscape: true }],
   ['A4 portrait', { format: 'A4' }], ['A4 landscape', { format: 'A4', landscape: true }]];
 
@@ -50,22 +44,8 @@ afterAll(async () => { await browser?.close(); });
 const shell = '<!doctype html><html lang="en"><head><link rel="stylesheet" href="tailwind.css"></head><body><div id="root"></div><script type="module" src="app.js"></script></body></html>';
 const settle = () => page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
 
-// `kept` seeds the opt-in copy this tab restores on load (encounter-persistence.js), which is how an encounter with
-// entries is put in front of the page without typing into 35 fields.
-async function open(hash, { viewport = { width: 1280, height: 1000 }, kept } = {}) {
+async function open(hash, { viewport = { width: 1280, height: 1000 } } = {}) {
   context = await browser.newContext({ serviceWorkers: 'block', viewport, reducedMotion: 'reduce', locale: 'en-US' });
-  // The window name and the unspent claim go with the copy: a copy that cannot present both is another window's to
-  // take and is discarded (encounter-persistence.js, TAB-01).
-  if (kept) await context.addInitScript(payload => {
-    try {
-      localStorage.setItem('stroke.v7.keepEncounter', '1');
-      localStorage.setItem('stroke.v7.encounterClaim.print-window', JSON.stringify({ claim: 'print-claim', at: Date.now() }));
-      sessionStorage.setItem('stroke.v7.tab', 'print-window');
-      sessionStorage.setItem('stroke.v7.encounter', payload);
-    } catch { /* storage unavailable */ }
-  }, JSON.stringify({ version: VERSION, savedAt: NOW, tab: 'print-window', claim: 'print-claim', state: kept }));
-  // The encounter is dated on the test day, so the page's clock stays there: on any later day its window has closed.
-  await context.clock.setFixedTime(NOW);
   page = await context.newPage();
   page.setDefaultTimeout(30000);
   await page.route(`${ORIGIN}**`, route => {
@@ -78,9 +58,9 @@ async function open(hash, { viewport = { width: 1280, height: 1000 }, kept } = {
     return route.fulfill({ status: 404, body: 'Not found' });
   });
   await page.goto(`${ORIGIN}${hash}`);
-  await page.locator('#tabpanel-encounter').waitFor({ state: 'attached' });
-  // Every surface but the Encounter is a lazy chunk: printing its placeholder prints nothing.
-  await page.waitForFunction(() => !/Loading (trials|evidence|calculators|protocols|encounter|install)/i.test(document.body.innerText));
+  await page.getByRole('heading', { level: 1 }).waitFor({ state: 'attached' });
+  // Every surface is a lazy chunk: printing its placeholder prints nothing.
+  await page.waitForFunction(() => !/Loading (trials|evidence|calculators|install)/i.test(document.body.innerText));
   await fontsApplied(page);
   await settle();
 }
@@ -94,63 +74,20 @@ async function printed(options = {}) {
   return readPrintedPages(buffer);
 }
 
-// A line of text drawn past the top or the bottom of the page box. Chrome fragments a form control's inner box without
-// honouring its line boxes, which is how one line came out as cut glyph tops at the foot of a page and again, in full,
-// above the next page's top margin.
-const outsideThePage = pages => pages.flatMap(sheet => sheet.lines
-  .filter(line => line.top > sheet.height - MARGIN_PT + 1 || line.bottom < MARGIN_PT - 1)
-  .map(line => `page ${sheet.number}: "${line.text.slice(0, 48)}" at y ${line.y.toFixed(1)}`));
-
-// A page whose last line is printed again at the top of the next.
-const printedTwice = pages => pages.slice(1).map((sheet, index) => {
-  const before = squash(pages[index].lines.at(-1)?.text || '').replace(/\s/g, '');
-  const after = squash(sheet.lines[0]?.text || '').replace(/\s/g, '');
-  if (!before || !after || before.length < 10) return null;
-  return before === after || after.startsWith(before) || before.startsWith(after) ? `pages ${index + 1}/${index + 2}: "${pages[index].lines.at(-1).text.slice(0, 48)}"` : null;
-}).filter(Boolean);
-
 // A page that ends with a heading and leaves what it introduces to the next page.
 const strandedHeadings = (pages, headings) => pages.slice(0, -1).map(sheet => {
   const last = squash(sheet.lines.at(-1)?.text || '');
   return last && headings.has(last) ? `page ${sheet.number} ends with "${last}"` : null;
 }).filter(Boolean);
-// Every heading whose content the paper carries. A disclosure summary counts only where its content prints — open, or
-// opened for print because it holds an entry; a collapsed section that prints nothing introduces nothing, so its
-// summary at the foot of a page strands no reader.
-const headingsOn = async () => new Set(await page.evaluate(() => [...document.querySelectorAll('h1, h2, h3, h4, legend, details[open] > summary, details:has([data-filled]) > summary')]
+// Every heading whose content the paper carries: a closed disclosure introduces nothing.
+const headingsOn = async () => new Set(await page.evaluate(() => [...document.querySelectorAll('h1, h2, h3, h4, legend, details[open] > summary')]
   .map(node => (node.textContent || '').replace(/[\s\u00a0]+/g, ' ').trim()).filter(Boolean)));
-
-/* ── the encounter put in front of the page ─────────────────────────────────────────────────────────────────────── */
-
-const allNo = Object.fromEntries(SAFETY_ITEMS.map(item => [item.id, false]));
-// Acute ischemic stroke, LKW 08:00 on the test day, every core entry recorded and both decisions Recommended.
-function encounter(patch = {}) {
-  const blank = newEncounter();
-  return {
-    ...blank, nihssSource: 'reported', reportedNihss: '9', aspects: '9', drug: 'TNK', ...patch,
-    note: { ...blank.note, diagnosisCategory: 'ischemic', age: '72', sex: 'F', weight: '80', premorbidMRS: '0',
-      lkwDate: DAY, lkwTime: '08:00', presentingBP: '150/80', glucose: '110', ctHemorrhageStatus: 'absent',
-      disablingDeficit: true, vesselOcclusion: ['M1'], lastDOACType: 'none', tnkContraindicationChecklist: allNo,
-      ivtContraindicationsReviewed: true, ...patch.note },
-    decisions: { ...blank.decisions, ivt: 'Recommended', evt: 'Recommended', ...patch.decisions },
-    actions: { ...blank.actions, disposition: 'Admission', ...patch.actions },
-    details: { ...blank.details, ...patch.details }
-  };
-}
-const withNote = state => ({ ...state, draft: { text: buildSummary(state, NOW), revision: state.revision, stale: false } });
-// A monitoring record long enough to cross page breaks: a routine one runs to several hundred words.
-const longRecord = Array.from({ length: 14 }, (_, index) =>
-  `Interval ${index + 1}: neurological examination unchanged, blood pressure within the documented target, no new headache, no vomiting, no neurological decline, airway patent and no tongue or lip swelling recorded at the bedside by the covering nurse and reviewed by the stroke team.`).join(' ');
 
 /* ── the screen, unmoved ────────────────────────────────────────────────────────────────────────────────────────── */
 
-// Nothing added for paper may have a box on screen, and no surface may gain a sideways scrollbar.
-const screenUntouched = () => page.evaluate(() => {
-  const painted = [...document.querySelectorAll('.print-copy, .print-only, .encounter-print-sheet')]
-    .filter(node => node.getClientRects().length > 0)
-    .map(node => node.className + ' «' + (node.textContent || '').trim().slice(0, 32) + '»');
+const sideways = () => page.evaluate(() => {
   const scroller = document.scrollingElement || document.documentElement;
-  return { painted, sideways: +(scroller.scrollWidth - scroller.clientWidth).toFixed(1) > 1, copies: document.querySelectorAll('.print-copy').length };
+  return scroller.scrollWidth - scroller.clientWidth > 1;
 });
 
 describe('Trials -> Tables: the eligibility criteria reach the paper (PRINT-01)', () => {
@@ -177,60 +114,7 @@ describe('Trials -> Tables: the eligibility criteria reach the paper (PRINT-01)'
       expect(printedText(pages), `${paper}: criteria replaced by a count`)
         .not.toContain(`Criteria: ${study.eligibility.length} inclusion`);
     }
-    expect(await screenUntouched()).toMatchObject({ painted: [], sideways: false });
-  }, 240000);
-});
-
-describe('the Encounter: a note long enough to cross a page break (PRINT-02)', () => {
-  it('prints every narrative field between its lines, with nothing drawn outside the page', async () => {
-    // No generated note here, so the form itself prints: the monitoring record is a text area, and a text area that
-    // crosses a page break used to print a band of cut glyph tops and then the same line again above the next page.
-    const kept = encounter({ actions: { disposition: 'Admission', monitoring: longRecord } });
-    for (const [paper, options] of [['US Letter portrait', { format: 'Letter' }], ['A4 portrait', { format: 'A4' }]]) {
-      await open('#/encounter', { kept });
-      const pages = await printed(options);
-      expect(pages.length, `${paper}: nothing printed`).toBeGreaterThan(1);
-      expect(outsideThePage(pages), `${paper}: text drawn outside the page box`).toEqual([]);
-      expect(printedTwice(pages), `${paper}: a line printed on two pages`).toEqual([]);
-      // The record itself is on the paper, whole.
-      expect(printedHas(pages, 'Interval 1: neurological examination unchanged'), `${paper}: record missing`).toBe(true);
-      expect(printedHas(pages, 'Interval 14: neurological examination unchanged'), `${paper}: record truncated`).toBe(true);
-      await context.close(); context = null;
-    }
-  }, 240000);
-
-  it('shows the clinician the text area, not the copy printing uses', async () => {
-    await open('#/encounter', { kept: encounter({ actions: { disposition: 'Admission', monitoring: longRecord } }) });
-    const state = await screenUntouched();
-    expect(state).toMatchObject({ painted: [], sideways: false });
-    expect(state.copies, 'no print copies rendered').toBeGreaterThan(0);
-    // The record is announced once: the copy is aria-hidden and the text area carries the label.
-    expect(await page.evaluate(() => [...document.querySelectorAll('.print-copy')].every(node => node.getAttribute('aria-hidden') === 'true'))).toBe(true);
-  }, 240000);
-});
-
-describe('an encounter restored after a reload (PRINT-03)', () => {
-  const marker = 'RESTOREMARKER 8812 hypertension, prior TIA 2024';
-  it('prints what a collapsed section holds instead of its heading alone', async () => {
-    await open('#/encounter', { kept: encounter({ note: { chiefComplaint: marker } }) });
-    // The restore closes every section again while the values stay in state, which is the state this tests.
-    expect(await page.evaluate(() => !!document.querySelector('[data-restored-encounter]')), 'not restored').toBe(true);
-    expect(await page.evaluate(text => [...document.querySelectorAll('input')].some(field => field.value.includes(text)), '8812'), 'value lost on restore').toBe(true);
-    // The section holding it is closed, which is the state printing used to lose.
-    expect(await page.evaluate(text => [...document.querySelectorAll('details')].some(node => !node.open
-      && [...node.querySelectorAll('input, textarea')].some(field => field.value.includes(text))), '8812'), 'the entry is not inside a collapsed section').toBe(true);
-    const pages = await printed({ format: 'Letter' });
-    expect(printedHas(pages, marker), 'the entry is nowhere in the printout').toBe(true);
-    expect(printedHas(pages, 'Chief complaint'), 'the entry prints without its label').toBe(true);
-    // The heading no longer runs straight into the next section with nothing under it.
-    expect(printedText(pages)).not.toMatch(/History & note details\s*\n\s*Consultation & symptom course/);
-  }, 240000);
-
-  it('leaves a section that holds nothing collapsed, with its chevron', async () => {
-    await open('#/encounter', { kept: encounter({ note: { chiefComplaint: marker } }) });
-    const pages = await printed({ format: 'Letter' });
-    // Source / limits is reference text, not an entry: opening it on paper would add pages and no record.
-    expect(printedHas(pages, 'Cockcroft & Gault'), 'a reference block was opened for print').toBe(false);
+    expect(await sideways()).toBe(false);
   }, 240000);
 });
 
@@ -278,52 +162,9 @@ describe('Evidence and Calculators: printing does not close what the clinician o
   }, 240000);
 });
 
-describe('the printed Encounter does not point at the case bar (PRINT-05)', () => {
-  it('prints the window verdict and the time left where the screen points at the bar', async () => {
-    const kept = encounter({ note: { lkwDate: DAY, lkwTime: '08:00' } });
-    await open('#/encounter', { kept });
-    const pill = await page.evaluate(() => document.querySelector('.case-bar__window')?.textContent?.replace(/[\s\u00a0]+/g, ' ').trim() || '');
-    expect(pill, 'no window pill on the case bar').toMatch(/ in \d/);
-    // On screen the sentence still sends the reader to the bar beside it.
-    expect(await page.evaluate(() => document.body.innerText)).toContain('Remaining time is on the case bar');
-    const pages = await printed({ format: 'Letter' });
-    // The print block hides the case bar, so on paper the sentence has to carry the verdict itself.
-    expect(printedText(pages), 'the paper still points at a bar that is not on it').not.toContain('Remaining time is on the case bar');
-    expect(printedHas(pages, pill.split(/\s+/).slice(0, 3).join(' ')), `the window verdict "${pill}" is not on the paper`).toBe(true);
-  }, 240000);
-});
-
-describe('a generated note prints on its own pages (PRINT-06)', () => {
-  it('prints the note, with the case it belongs to, and not the form it came from', async () => {
-    const state = withNote(encounter());
-    await open('#/encounter', { kept: state });
-    expect(await page.evaluate(() => !!document.querySelector('textarea[data-generated-note]')), 'no note on the page').toBe(true);
-    for (const [paper, options] of PAPERS) {
-      const pages = await printed(options);
-      const first = pages[0].text;
-      // The note used to start on page 18 of 18, after the select boxes, the Yes/No pairs and the NIHSS item list.
-      expect(squash(first), `${paper}: the note does not start on page 1`).toContain(squash(state.draft.text.slice(0, 60)));
-      expect(squash(printedText(pages)), `${paper}: the note is cut short`).toContain(squash(state.draft.text.slice(-60)));
-      // The identifying line the case bar carries, since the case bar does not print.
-      expect(printedHas(pages, 'Ischemic'), `${paper}: the sheet does not say which case`).toBe(true);
-      // None of the form.
-      expect(printedText(pages), `${paper}: the form printed too`).not.toContain('Review contraindications & concerns');
-      expect(printedText(pages), `${paper}: the form printed too`).not.toContain('Documentation format');
-    }
-  }, 240000);
-
-  it('prints the form, not a note, while the preview is stale', async () => {
-    const state = withNote(encounter());
-    await open('#/encounter', { kept: { ...state, draft: { ...state.draft, stale: true } } });
-    const pages = await printed({ format: 'Letter' });
-    expect(printedHas(pages, 'Review contraindications & concerns'), 'the form was hidden with no note to show').toBe(true);
-    expect(await screenUntouched()).toMatchObject({ painted: [], sideways: false });
-  }, 240000);
-});
-
 describe('printing with the search dialog open (PRINT-07)', () => {
   it('prints the page behind the dialog, not the dialog on every page', async () => {
-    await open('#/encounter', { kept: encounter() });
+    await open('#/tools');
     await page.keyboard.press('Control+k');
     await settle();
     await page.keyboard.type('thrombolysis');
@@ -338,22 +179,20 @@ describe('printing with the search dialog open (PRINT-07)', () => {
         expect(sheet.text, `${paper} page ${sheet.number}: the dialog printed`).not.toMatch(/move · Enter open · Esc close/);
         expect(sheet.text, `${paper} page ${sheet.number}: the dialog printed`).not.toContain('Close search');
       }
-      expect(printedHas(pages, 'Encounter'), `${paper}: the page behind the dialog did not print`).toBe(true);
+      expect(printedHas(pages, 'Calculators'), `${paper}: the page behind the dialog did not print`).toBe(true);
     }
     // Closing the dialog leaves the screen as it was.
     await page.keyboard.press('Escape');
     await settle();
-    expect(await screenUntouched()).toMatchObject({ painted: [], sideways: false });
+    expect(await sideways()).toBe(false);
   }, 240000);
 });
 
 describe('a heading is not left at the foot of a page (PRINT-08)', () => {
-  it('keeps every heading with what it introduces, on the Encounter, Evidence and Trials', async () => {
-    const surfaces = [['the Encounter', '#/encounter', encounter({ actions: { disposition: 'Admission', monitoring: longRecord } })],
-      ['an Evidence topic', '#/evidence/acute-reperfusion', undefined],
-      ['Trials -> Database', '#/trials/database', undefined]];
-    for (const [name, hash, kept] of surfaces) {
-      await open(hash, { kept });
+  it('keeps every heading with what it introduces, on Evidence, Trials and Calculators', async () => {
+    const surfaces = [['an Evidence topic', '#/evidence/acute-reperfusion'], ['Trials -> Database', '#/trials/database'], ['Calculators', '#/tools']];
+    for (const [name, hash] of surfaces) {
+      await open(hash);
       const headings = await headingsOn();
       const pages = await printed({ format: 'Letter' });
       expect(pages.length, `${name}: nothing printed`).toBeGreaterThan(1);

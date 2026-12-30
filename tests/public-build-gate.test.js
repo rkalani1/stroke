@@ -7,7 +7,6 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { PUBLIC_DEMO_SYNTHETIC_NOTE_PREFIX } from '../src/public-demo-guardrails.js';
 
 const ROOT = path.resolve(__dirname, '..');
 const browserAssets = JSON.parse(fs.readFileSync(path.join(ROOT, 'app-assets.json'), 'utf8'));
@@ -29,12 +28,6 @@ describe('on-page notice and footer (removed by owner decision)', () => {
   it('the app shell no longer renders the notice or footer components', () => {
     expect(appSource).not.toMatch(/<PHIBanner\b/);
     expect(appSource).not.toMatch(/<SiteFooter\b/);
-  });
-
-  it('keeps the owner-requested note labels while preserving the separate build gate', () => {
-    expect(bundle).not.toContain(PUBLIC_DEMO_SYNTHETIC_NOTE_PREFIX);
-    expect(bundle).toContain('Pulsara summary');
-    expect(bundle).toContain('Epic note');
   });
 });
 

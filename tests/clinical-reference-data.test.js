@@ -20,7 +20,8 @@ describe('bounded clinical-reference data', () => {
     expect(canonical.topics).toHaveLength(97);
     expect(new Set(canonical.topics.map(topic => topic.category)).size).toBe(9);
     // 7.14.0: + CHA₂DS₂-VA, Canadian TIA, RACE, LAMS, FAST-ED, Boston v2.0, the AHA 2026 EVT map and the DOAC label check.
-    expect(canonical.calculators).toHaveLength(25);
+    // 8.0.0: + the ten calculators moved from the retired Encounter tab.
+    expect(canonical.calculators).toHaveLength(35);
     // Currency 2026-10-31 (evt-acute-bp): + MILD-MT and LATE-MT study cards.
     // 7.14.0: + 18 study cards (see docs/evidence-ledger-2026-12-10.md).
     expect(canonical.studies).toHaveLength(111);
@@ -177,15 +178,14 @@ describe('bounded clinical-reference data', () => {
   it.each([
     'https://example.com/', 'javascript:alert(1)', '#/education', '#/tools/not-a-tool',
     '#/encounter/nihss/ignored', '#/encounter?patient=anything', '#/evidence/not-a-topic',
-    '#/trials/completed/not-a-study', '#/evidence/not-a-study', '#/protocols/ich/angioedema',
+    '#/trials/completed/not-a-study', '#/evidence/not-a-study', '#/protocols/ich/reversal',
   ])('rejects unsafe or unavailable related route %s', href => {
     expect(validate(changed(data => { data.topics[0].related = [{ label: 'Open', href }]; })).length).toBeGreaterThan(0);
   });
 
-  it('accepts mounted protocol and reference deep links', () => {
+  it('accepts mounted calculator and reference deep links', () => {
     expect(validate(changed(data => { data.topics[0].related = [
-      { label: 'Reversal', href: '#/protocols/ich/reversal' },
-      { label: 'Angioedema', href: '#/protocols/ischemic/angioedema' },
+      { label: 'NIHSS', href: '#/tools/nihss' },
       { label: 'AF timing', href: '#/evidence/af-timing' },
       { label: 'ELAN', href: '#/evidence/elan' },
       { label: 'Legacy ELAN', href: '#/trials/completed/elan' },

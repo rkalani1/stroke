@@ -7,8 +7,8 @@ import { localStudies } from '../evidence/localStudies.js';
 import { screenerTrials } from '../evidence/screenerTrials.js';
 import { eligibilityTables } from '../evidence/eligibilityTables.js';
 import { useNumericEntry } from '../clinical/numeric-entry-control.js';
-import { evaluateAll, buildScreenerParams, CLASSIFICATION_NOTE_LABELS, createInitialScreenerState, anchoredOnsetHours, onsetToHours, numericFact, ONSET_PRESETS, STUDY_FACTS, VISIBLE_FACTS, YES_NO, withClassification, NOT_MET_TEXT, enrollmentLabel, getTimeSortingScore, toConfirm, relevantNotMet, potentialMatches, insufficientInformation, registryCheckAgeText, refinerItems, conflictNote, STALE_IMPORT_NOTE, STALE_UNMODELED_NOTE } from '../evidence/screener-eval.js';
-import { screenerPrefillFromEncounter, applyEncounterPrefill, applyAnticoagulant, answerFacts, importChanged } from '../evidence/screener-prefill.js';
+import { evaluateAll, buildScreenerParams, CLASSIFICATION_NOTE_LABELS, createInitialScreenerState, onsetToHours, numericFact, ONSET_PRESETS, STUDY_FACTS, VISIBLE_FACTS, YES_NO, withClassification, NOT_MET_TEXT, enrollmentLabel, getTimeSortingScore, toConfirm, relevantNotMet, potentialMatches, insufficientInformation, registryCheckAgeText, refinerItems } from '../evidence/screener-eval.js';
+import { applyAnticoagulant, answerFacts } from '../evidence/screener-answers.js';
 
 const CLASSIFICATIONS = Object.entries(CLASSIFICATION_NOTE_LABELS);
 const CLASS_SHORT = { ischemic: 'Ischemic', tia: 'TIA', ich: 'ICH', sah: 'SAH', af: 'AF (stroke not required)', other: 'Other population' };
@@ -137,26 +137,12 @@ function ResultGroup({ title, mark, note, items, heading: Heading, onDetails }) 
   return <section className="space-y-2" aria-label={title}><div>{items.length > 0 && <Heading className="trial-group flex items-center gap-2"><Mark mark={mark} />{title} ({items.length})</Heading>}<p className="text-sm text-mute">{note}</p></div>{items.map(item => <TrialCard key={item.trial.acronym} trial={item.trial} result={item} mark={mark} heading={Heading === 'h2' ? 'h3' : 'h4'} onDetails={onDetails} />)}</section>;
 }
 
-// A stale import (the Encounter changed after its facts were applied; stale is its caution) is never shown as applied or live.
-// The status line is always rendered, so a screen reader announces each change of its text.
-// On phones the buttons come before it, so the next step (children) stays on the first screen.
-function EncounterBanner({ prefill, onUse, applied, stale, conflict, bannerRef, children }) {
-  if (!prefill?.available && !stale) return null;
-  const caution = [stale, conflict].filter(Boolean).join(' ');
-  return <section ref={bannerRef} aria-label="Encounter facts" className="flex scroll-mt-4 flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-cobalt-300/60 bg-cobalt-50 p-3 dark:bg-cobalt-900">
-    <div className="contents sm:block sm:flex-1 sm:basis-96"><p className="basis-full text-sm"><span className="font-semibold">From Encounter:</span> {prefill.summary.length ? <DotList items={prefill.summary} /> : 'no screening facts recorded'}{!prefill.supported && <> — <span className="font-semibold">{prefill.message}</span></>}</p>
-      <p role="status" className={applied || caution ? 'order-last basis-full text-xs text-ink-2' : 'sr-only'}>{applied}{applied && caution && ' '}{caution && <span className="text-sm font-semibold text-caution">{caution}</span>}</p></div>
-    {(prefill.patch || children) && <div className="flex flex-wrap gap-2">{prefill.patch && <button type="button" className={applied ? buttonClass : 'workspace-primary'} onClick={onUse}>{stale ? 'Reapply Encounter facts' : applied ? 'Applied ✓ · reapply' : 'Use these facts'}</button>}{children}</div>}
-  </section>;
-}
-
 // A study-specific fact names the studies that read it (note); its id joins the control's description.
 const noteId = field => `trial-${field}-note`;
 const Note = ({ field, note }) => note ? <small id={noteId(field)} className="block text-xs font-normal text-mute"><DotList items={note} /></small> : null;
 // An entry the criteria cannot read (out of range, fractional score) stays on screen, flagged as unknown.
-// An entry the control itself could not read is refused by the shared reader before that, in the Encounter's
-// own words: until this the screener had no unreadable-entry guard at all, so "2e" was dropped in silence and
-// a decimal comma became a ten-times-larger fact ("2,5" hours from last known well recorded as 25).
+// An entry the control itself could not read is refused by the shared reader before that, so "2e" is never dropped in
+// silence and a decimal comma never becomes a ten-times-larger fact.
 function NumberFact({ label, field, rule, value, onChange, min, max, step = 1, unit, note, span = '' }) {
   const shown = value === 'unselected' || value === null || value === undefined ? '' : value;
   const { issue: refused, onChange: record, handlers } = useNumericEntry({ value: shown, onChange: next => onChange(next === '' ? 'unselected' : next), range: { min, max, integer: step === 1 } });
@@ -183,7 +169,7 @@ function KeyFacts({ state, change, replace }) {
   const setBoolean = key => v => change({ [key]: asBoolean(v) });
   return <section aria-labelledby="trial-key-facts"><div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-2"><h2 id="trial-key-facts">3. Key facts</h2><p className="text-sm text-mute">Optional. Unknown stays unknown.</p></div><div className="grid grid-cols-6 gap-x-3 gap-y-2">
     <NumberFact span={THIRD} label="Age" unit="y" field="age" rule="0–120" min={0} max={120} value={state.age} onChange={set('age')} />
-    {VISIBLE_FACTS[cls]?.includes('nihss') && <NumberFact span={THIRD} label="NIHSS" field="nihss" rule="a whole number 0–42" min={0} max={42} value={state.nihss} onChange={v => change({ nihss: v, nihssUntestable: 0, nihssBulkZero: 0 })} />}
+    {VISIBLE_FACTS[cls]?.includes('nihss') && <NumberFact span={THIRD} label="NIHSS" field="nihss" rule="a whole number 0–42" min={0} max={42} value={state.nihss} onChange={v => change({ nihss: v })} />}
     {cls !== 'tia' && <SelectFact span={THIRD} label="Pre-stroke mRS" value={state.preMrs} onChange={setNumber('preMrs')} options={range(0, 5)} />}
     {cls === 'ischemic' && <>
       <SelectFact span={THIRD} label="ASPECTS" value={state.aspects} onChange={setNumber('aspects')} options={range(0, 10).reverse()} />
@@ -213,29 +199,26 @@ function StudyFacts({ state, change }) {
   const unknown = value => ['unselected', '', null, undefined].includes(value);
   // Answered means readable: an invalid number is flagged at its field and not counted.
   const answered = facts.filter(([key, , spec]) => !unknown(read(key)) && (typeof spec !== 'number' || numericFact(key, read(key)) !== null)).length;
-  return <details className="rounded-lg border border-line bg-card px-3 open:pb-3"><summary className="text-sm font-semibold"><span>Study-specific facts <span className="font-normal text-mute">({answered} of {facts.length} answered)</span></span></summary><p className="mb-2 text-sm text-mute">Each is read only by the studies named under it. Unknown stays unknown.{state.classification === 'ich' && ' MINUTE needs NIHSS and GCS at presentation; current Encounter scores do not supply these assessments.'}{state.classification === 'ischemic' && ' TESTED needs the NIHSS at presentation; the current Encounter NIHSS does not supply it.'}</p><div className="grid grid-cols-2 gap-x-3 gap-y-2">{facts.map(([key, label, spec, studies]) => typeof spec === 'number'
+  return <details className="rounded-lg border border-line bg-card px-3 open:pb-3"><summary className="text-sm font-semibold"><span>Study-specific facts <span className="font-normal text-mute">({answered} of {facts.length} answered)</span></span></summary><p className="mb-2 text-sm text-mute">Each is read only by the studies named under it. Unknown stays unknown.{state.classification === 'ich' && ' MINUTE needs NIHSS and GCS at presentation, not the current scores.'}{state.classification === 'ischemic' && ' TESTED needs the NIHSS at presentation; the current NIHSS above does not supply it.'}</p><div className="grid grid-cols-2 gap-x-3 gap-y-2">{facts.map(([key, label, spec, studies]) => typeof spec === 'number'
     ? <NumberFact key={key} label={label} field={key} note={studies} rule={`a whole number ${key === 'minutePresentationGcs' ? 3 : 0}–${spec}`} min={key === 'minutePresentationGcs' ? 3 : 0} max={spec} value={read(key)} onChange={v => change({ [key]: v })} />
     : <SelectFact key={key} label={label} field={key} note={studies} options={spec} value={read(key)} hint={read(key) !== state[key] && !unknown(read(key)) ? 'Answered by the key facts above.' : undefined} onChange={v => change({ [key]: spec === YES_NO ? asBoolean(v) : v })} />)}</div></details>;
 }
 
-// Manual timing entries replace an Encounter LKW anchor (onsetAnchorMs: null).
-// An anchor the Encounter no longer holds (lkwChanged) is not described as live.
-const NO_ONSET = { onsetVal: null, onsetRangeHours: null, onsetUnit: 'hours', onsetAnchorMs: null };
-function TimingSection({ state, change, nowMs, lkwChanged }) {
-  const live = anchoredOnsetHours(state, nowMs);
+const NO_ONSET = { onsetVal: null, onsetRangeHours: null, onsetUnit: 'hours' };
+function TimingSection({ state, change }) {
   const exact = state.onsetVal !== null && !Array.isArray(state.onsetRangeHours) && state.onsetUnit === 'hours';
   // A negative or unreadable interval is not used; say so instead of "entered".
-  const invalid = live === null && exact && onsetToHours(state.onsetVal, 'hours') === null;
+  const invalid = exact && onsetToHours(state.onsetVal, 'hours') === null;
   const pressed = preset => Array.isArray(state.onsetRangeHours) && state.onsetRangeHours[0] === preset.rangeHours[0] && state.onsetRangeHours[1] === preset.rangeHours[1];
-  const shown = live !== null ? Math.round(live * 100) / 100 : exact ? state.onsetVal : '';
+  const shown = exact ? state.onsetVal : '';
   // Time from last known well gates every window-based filter here, so this entry goes through the same reader
   // as every other number in the app: "2,5" is two and a half hours, not twenty-five, and an entry it refuses
   // records no onset at all, so the line below never confirms an interval the app could not read as written.
   const onsetEntry = useNumericEntry({ value: String(shown ?? ''), onChange: next => change({ ...NO_ONSET, onsetVal: next || null }), range: { min: 0 } });
-  return <section><h2 className="mb-3">2. Time since last known well</h2><div className="flex flex-wrap gap-2">{ONSET_PRESETS.map(preset => <button key={preset.name} type="button" className={`${buttonClass} !min-w-min flex-1 basis-[30%] !px-1.5 sm:basis-[14%] lg:basis-[30%]`} aria-pressed={pressed(preset)} onClick={() => change({ onsetVal: preset.val, onsetUnit: preset.unit, onsetRangeHours: preset.rangeHours, onsetAnchorMs: null })}>{preset.name}{' '}<span className="block text-xs text-mute">{preset.desc}</span></button>)}</div>
+  return <section><h2 className="mb-3">2. Time since last known well</h2><div className="flex flex-wrap gap-2">{ONSET_PRESETS.map(preset => <button key={preset.name} type="button" className={`${buttonClass} !min-w-min flex-1 basis-[30%] !px-1.5 sm:basis-[14%] lg:basis-[30%]`} aria-pressed={pressed(preset)} onClick={() => change({ onsetVal: preset.val, onsetUnit: preset.unit, onsetRangeHours: preset.rangeHours })}>{preset.name}{' '}<span className="block text-xs text-mute">{preset.desc}</span></button>)}</div>
     <label htmlFor="trial-exact-onset" className="mt-2 block text-sm font-semibold text-ink-2">Exact hours from LKW</label><div className="workspace-field !my-1"><div className="flex flex-wrap items-center gap-2"><input id="trial-exact-onset" className="!w-auto min-w-0 flex-1 basis-24 sm:max-w-44" type="number" inputMode="decimal" aria-label="Exact hours from LKW" aria-describedby={['trial-onset-note', onsetEntry.issue && 'trial-onset-entry'].filter(Boolean).join(' ')} aria-invalid={invalid || Boolean(onsetEntry.issue) || undefined} min={0} step={0.1} placeholder="Optional" value={shown} {...onsetEntry.handlers} onChange={e => onsetEntry.onChange(e.target.value)} /><button type="button" className={buttonClass} onClick={() => change(NO_ONSET)}>Clear onset to unknown</button></div></div>
     {onsetEntry.issue && <p id="trial-onset-entry" role="alert" className="mt-2 text-sm text-crit-700 dark:text-crit-300">{onsetEntry.issue}</p>}
-    <p id="trial-onset-note" className={`mt-2 text-sm ${invalid ? 'text-crit-700 dark:text-crit-300' : 'text-mute'}`}>{live !== null ? (lkwChanged ? 'Counting from the earlier imported LKW; the Encounter LKW has since changed.' : 'Live from the Encounter LKW time; updates as time passes. Editing replaces it.') : state.onsetVal === null ? 'Onset not recorded; timing remains unknown.' : invalid ? 'Not a valid interval; timing remains unknown.' : exact ? 'Exact interval entered.' : 'Selected range only; confirm the exact interval required by each study.'}</p></section>;
+    <p id="trial-onset-note" className={`mt-2 text-sm ${invalid ? 'text-crit-700 dark:text-crit-300' : 'text-mute'}`}>{state.onsetVal === null ? 'Onset not recorded; timing remains unknown.' : invalid ? 'Not a valid interval; timing remains unknown.' : exact ? 'Exact interval entered.' : 'Selected range only; confirm the exact interval required by each study.'}</p></section>;
 }
 
 // Before a classification is chosen, list what the screener covers so the
@@ -256,48 +239,16 @@ function StudyOverview({ onDetails }) {
   </section>;
 }
 
-export function TrialScreener({ copyToClipboard, copied, initialState, onStateChange, active = true, encounter = null, now = null }) {
+export function TrialScreener({ copyToClipboard, copied, initialState, onStateChange, active = true, now = null }) {
   const [state, setState] = useState(() => initialState || createInitialScreenerState());
   const [profile, openProfile, closeProfile] = useProfile(active);
-  const refinerRef = useRef(null), classificationsRef = useRef(null), bannerRef = useRef(null);
+  const refinerRef = useRef(null), classificationsRef = useRef(null);
   // One description for every opener in the "not met" list: each button is named by its study.
   const notMetAction = useId();
-  const [tick, setTick] = useState(() => Date.now());
-  const anchored = typeof state.onsetAnchorMs === 'number';
-  useEffect(() => {
-    if (!active || (!encounter && !anchored)) return undefined;
-    setTick(Date.now());
-    const timer = setInterval(() => setTick(Date.now()), 30000);
-    return () => clearInterval(timer);
-  }, [active, encounter, anchored]);
-  const nowMs = Math.max(typeof now === 'number' ? now : 0, tick);
-  const prefill = useMemo(() => encounter ? screenerPrefillFromEncounter(encounter, nowMs) : null, [encounter, nowMs]);
-  // With no patch (a diagnosis the screener does not model) there is nothing to reapply; the Encounter LKW is still compared.
-  const stale = importChanged(state, prefill) && (prefill.patch ? STALE_IMPORT_NOTE : STALE_UNMODELED_NOTE);
-  const lkwChanged = stale && anchored && prefill.lkwAnchorMs !== state.onsetAnchorMs;
-  // An import stands through edits of single facts; its timing is called live only while it is.
-  const timing = anchored ? ' (timing live from the Encounter LKW)' : typeof prefill?.patch?.onsetAnchorMs === 'number' ? '' : ' (no LKW time recorded in Encounter)';
-  const applied = !stale && state.imported?.source && `Encounter facts applied${timing}. Every field can still be changed; anything not recorded stays unknown.`;
-  // Coming back to an outdated import opens at its caution: the app has just restored the place last read, often far below it.
-  useEffect(() => {
-    if (!active || !stale) return undefined;
-    const frame = requestAnimationFrame(() => bannerRef.current?.scrollIntoView({ block: 'start' }));
-    return () => cancelAnimationFrame(frame);
-  }, [active, stale]);
   const replace = updater => { onStateChange?.(); setState(updater); };
-  // Every edit goes through answerFacts, which records the keys it writes as the user's answers.
   const change = patch => replace(prev => answerFacts(prev, patch));
-  const importEncounter = () => {
-    const at = Date.now();
-    const fresh = screenerPrefillFromEncounter(encounter, at);
-    onStateChange?.();
-    setTick(at);
-    setState(prev => applyEncounterPrefill(prev, fresh, createInitialScreenerState()));
-  };
-  // The clock only matters for an Encounter-anchored onset; otherwise results stay put.
-  const evalNow = anchored ? nowMs : null;
-  const results = useMemo(() => evaluateAll(state, screenerTrials, evalNow, { staleImport: stale }), [state, evalNow, stale]);
-  const exclusions = useMemo(() => refinerItems(state, evalNow), [state, evalNow]);
+  const results = useMemo(() => evaluateAll(state, screenerTrials), [state]);
+  const exclusions = useMemo(() => refinerItems(state), [state]);
   const matches = potentialMatches(results), insufficient = insufficientInformation(results);
   const candidates = [...matches, ...insufficient];
   const later = results.soon;
@@ -313,19 +264,16 @@ export function TrialScreener({ copyToClipboard, copied, initialState, onStateCh
   // worth reaching on a phone — it says what was not met — so the jump names that instead of candidates it has none of.
   const jump = style => results.ready && <button type="button" className={`${style} lg:!hidden`} onClick={showResults}>{candidates.length > 0 ? `View ${candidates.length} possible candidate${candidates.length === 1 ? '' : 's'} ↓` : 'View the screen result ↓'}</button>;
   return <div className="space-y-4">
-    <EncounterBanner bannerRef={bannerRef} prefill={prefill} onUse={importEncounter} applied={applied} stale={stale} conflict={conflictNote(state, evalNow)}>
-      {applied ? jump('workspace-primary') : encounter?.note?.diagnosisCategory === 'sah' && <a className="text-sm font-semibold text-link-600 underline" href="#/trials/database?q=SAH">SAH studies in Database</a>}
-    </EncounterBanner>
     <div className="trial-screening-workspace space-y-6 lg:grid lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:items-start lg:gap-6 lg:space-y-0">
       {/* The padding (taken back by the margins) is room for focus rings, which a scrolling column clips. */}
-      <div className="trial-screening-filters min-w-0 space-y-5 lg:sticky lg:top-[calc(var(--header-h,0px)+var(--case-bar-h,0px))] lg:-mx-2 lg:-my-4 lg:max-h-[calc(100dvh-var(--header-h,0px)-var(--case-bar-h,0px))] lg:overflow-y-auto lg:overscroll-contain lg:px-2 lg:py-4">
+      <div className="trial-screening-filters min-w-0 space-y-5 lg:sticky lg:top-[var(--header-h,0px)] lg:-mx-2 lg:-my-4 lg:max-h-[calc(100dvh-var(--header-h,0px))] lg:overflow-y-auto lg:overscroll-contain lg:px-2 lg:py-4">
         <section><div className="mb-3 flex flex-wrap items-center justify-between gap-x-2"><h2 id="trial-classification">1. Stroke classification</h2>{results.ready && <button type="button" className={linkClass} onClick={() => { replace(createInitialScreenerState); classificationsRef.current.firstChild.focus(); }}>Reset screen</button>}</div>
           <div ref={classificationsRef} role="group" aria-labelledby="trial-classification" className="flex flex-wrap gap-2">{CLASSIFICATIONS.map(([id, label]) => <button key={id} type="button" className={buttonClass} aria-pressed={state.classification === id} onClick={() => replace(prev => withClassification(prev, id))}>{label}</button>)}</div>
-          {!applied && jump('-mb-3 py-3 text-sm font-semibold text-link-600 underline')}</section>
-        {results.ready && <><TimingSection state={state} change={change} nowMs={nowMs} lkwChanged={lkwChanged} /><KeyFacts state={state} change={change} replace={replace} /><div className="space-y-2"><StudyFacts state={state} change={change} /><ExclusionRefiner summaryRef={refinerRef} items={exclusions} checked={state.exclusions} onToggle={(id, value) => change({ exclusions: { [id]: value } })} onClear={() => { replace(prev => answerFacts(prev, { exclusions: Object.fromEntries(Object.keys(prev.exclusions).map(id => [id])) })); requestAnimationFrame(() => refinerRef.current?.focus()); }} /></div></>}
+          {jump('-mb-3 py-3 text-sm font-semibold text-link-600 underline')}</section>
+        {results.ready && <><TimingSection state={state} change={change} /><KeyFacts state={state} change={change} replace={replace} /><div className="space-y-2"><StudyFacts state={state} change={change} /><ExclusionRefiner summaryRef={refinerRef} items={exclusions} checked={state.exclusions} onToggle={(id, value) => change({ exclusions: { [id]: value } })} onClear={() => { replace(prev => answerFacts(prev, { exclusions: Object.fromEntries(Object.keys(prev.exclusions).map(id => [id])) })); requestAnimationFrame(() => refinerRef.current?.focus()); }} /></div></>}
       </div>
       <div id="trial-results" className="min-w-0 scroll-mt-4 space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2"><div className="min-w-0 flex-1 basis-72"><h2>{results.ready ? 'Possible candidates (not definitive)' : `Studies in this screener (${SCREENED.length})`}</h2><p id="trial-results-status" role="status" tabIndex={-1} className="text-sm text-mute">{results.ready ? <DotList items={[`${matches.length} potential match${matches.length === 1 ? '' : 'es'}`, `${insufficient.length} insufficient information`, `${later.length} later`, `${notMet.length} not met`, ...stale ? ['based on an earlier Encounter import'] : []]} /> : 'Choose a classification to see possible study profiles.'}</p></div>{results.ready && <button type="button" className={buttonClass} onClick={() => copyToClipboard?.(results.briefingNote, 'Screening summary')}>{copied ? 'Copied ✓' : 'Copy screening summary'}</button>}</div>
+        <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2"><div className="min-w-0 flex-1 basis-72"><h2>{results.ready ? 'Possible candidates (not definitive)' : `Studies in this screener (${SCREENED.length})`}</h2><p id="trial-results-status" role="status" tabIndex={-1} className="text-sm text-mute">{results.ready ? <DotList items={[`${matches.length} potential match${matches.length === 1 ? '' : 'es'}`, `${insufficient.length} insufficient information`, `${later.length} later`, `${notMet.length} not met`]} /> : 'Choose a classification to see possible study profiles.'}</p></div>{results.ready && <button type="button" className={buttonClass} onClick={() => copyToClipboard?.(results.briefingNote, 'Screening summary')}>{copied ? 'Copied ✓' : 'Copy screening summary'}</button>}</div>
         {!results.ready && <StudyOverview onDetails={openProfile} />}
         {results.ready && <>
           <section aria-label="Possible candidates" className="space-y-4">
@@ -341,7 +289,7 @@ export function TrialScreener({ copyToClipboard, copied, initialState, onStateCh
         <div className="divide-y divide-line border-b border-t border-line"><LocalStudiesNote />{results.ready && <details><summary className="text-sm text-ink-2">Preview screening summary</summary><pre role="region" aria-label="Screening summary preview" tabIndex={0} className="mb-3 max-h-72 overflow-y-auto whitespace-pre-wrap break-words rounded-md bg-paper-2 p-3 font-mono text-xs leading-relaxed">{results.briefingNote}</pre></details>}</div>
       </div>
     </div>
-    {profile && <TrialDetailsModal trial={profile} now={nowMs} onClose={closeProfile} />}
+    {profile && <TrialDetailsModal trial={profile} now={now} onClose={closeProfile} />}
   </div>;
 }
 
