@@ -1,4 +1,4 @@
-// 7.14.0 additions (2026-12-10): calculators, Evidence content, Trials references and Encounter features.
+// 7.14.0 additions (2026-12-10): calculators, Evidence content and Trials references.
 // Each expected value below was checked against the named primary source; see docs/evidence-ledger-2026-12-10.md.
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
@@ -10,9 +10,6 @@ import { calculatorDefinitions } from '../src/supplementary-calculator-definitio
 import { calculatorResultParts } from '../src/calculator-utilities.js';
 import { readClinicalReference } from '../scripts/reference-data.mjs';
 import { recommendationLabels } from '../src/reference-search.js';
-import { getEncounterDetailGroups, formatEncounterDetails } from '../src/encounter-details.js';
-import { neurocheckScheduleLine } from '../src/workspace-state.js';
-import { formatDocumentation } from '../src/documentation-output.js';
 import { screenerTrials } from '../src/evidence/screenerTrials.js';
 
 const data = readClinicalReference();
@@ -205,50 +202,5 @@ describe('Trials registry references added 2026-12-10', () => {
     }
     expect(screenerTrials.find(item => item.acronym === 'ESTER-DOAC').status).toBe('soon');
     expect(screenerTrials.find(item => item.acronym === 'REACT-AF').sourceGaps.join(' ')).toMatch(/Excludes prior stroke or TIA/);
-  });
-});
-
-describe('Encounter additions', () => {
-  const discharge = diagnosisCategory => ({ context: 'acute', note: { diagnosisCategory }, details: { dischargeReview: 'Completed', stkStatin: 'Open', stkVte: 'Met' } });
-  it('offers Joint Commission STK items at discharge by stroke type and flags open items in the note', () => {
-    const keys = state => getEncounterDetailGroups(state, 'handoff').flatMap(group => group.fields.map(field => field.key)).filter(key => key.startsWith('stk'));
-    expect(keys(discharge('ischemic'))).toEqual(['stkVte', 'stkAntithromboticDischarge', 'stkAfAnticoagulation', 'stkAntithromboticDay2', 'stkStatin', 'stkEducation', 'stkRehab']);
-    expect(keys(discharge('ich'))).toEqual(['stkVte', 'stkEducation', 'stkRehab']);
-    expect(keys({ ...discharge('ischemic'), details: {} })).toEqual([]);
-    const lines = formatEncounterDetails(discharge('ischemic'), Date.now()).flatMap(group => group.lines);
-    expect(lines).toContain('Quality measure: STK-6 Discharged on statin medication: Open — not yet met or documented [open quality-measure item]');
-    expect(lines).toContain('Quality measure: STK-1 Venous thromboembolism (VTE) prophylaxis: Met');
-  });
-  it('adds asundexian as a plan with its label checks', () => {
-    const state = { context: 'acute', note: { diagnosisCategory: 'ischemic' }, details: { antithromboticPlanType: 'Asundexian with antiplatelet therapy' } };
-    const fields = getEncounterDetailGroups(state, 'safety').flatMap(group => group.fields);
-    expect(fields.find(field => field.key === 'antithromboticPlanType').options.map(([value]) => value)).toContain('Asundexian with antiplatelet therapy');
-    // The label limits use to noncardioembolic stroke; it states no separate AF restriction (re-read 2026-12-10).
-    const label = fields.find(field => field.key === 'asundexianLabelReview').label;
-    expect(label).toMatch(/with antiplatelet therapy after recent noncardioembolic stroke NIHSS ≤15 or high-risk TIA; withheld ≥24 h after thrombolysis; not Child-Pugh B\/C/);
-    expect(label).not.toMatch(/not for AF/);
-  });
-  it('carries the post-thrombolysis neuro-check schedule into handoff, progress and transfer notes only', () => {
-    const line = neurocheckScheduleLine('2026-12-10T08:00', Date.parse('2026-12-10T09:00'));
-    expect(line).toBe('Post-thrombolysis neuro-check schedule (from recorded administration 2026-12-10 08:00): every 15 min to 2026-12-10 10:00, every 30 min to 2026-12-10 16:00, hourly to 2026-12-11 08:00.');
-    const note = format => formatDocumentation({ documentFormat: format }, 'Context', [], '', line);
-    for (const format of ['handoff', 'progress', 'transfer']) expect(note(format), format).toContain(line);
-    for (const format of ['discharge', 'follow-up', 'consultation']) expect(note(format), format).not.toContain(line);
-  });
-  it('keeps each neuro-check time unambiguous across a daylight-saving fall-back (Copilot, #275)', () => {
-    const prior = process.env.TZ; process.env.TZ = 'America/Los_Angeles';
-    try {
-      // Administration at 00:00 PDT on 2026-11-01: 2 h later is 01:00 PST, the second 01:00 of the night.
-      const line = neurocheckScheduleLine('2026-11-01T00:00', Date.parse('2026-11-01T00:30:00-07:00'));
-      expect(line).toContain('every 15 min to 2026-11-01 01:00 (UTC−08:00)');
-      expect(line).toContain('(from recorded administration 2026-11-01 00:00)');
-      expect(line).toContain('every 30 min to 2026-11-01 07:00 (UTC−08:00)');
-    } finally { if (prior === undefined) delete process.env.TZ; else process.env.TZ = prior; }
-  });
-  it('keeps an unmet asundexian label check in the team handoff (Copilot, #275)', () => {
-    const groups = [{ id: 'prevention', title: 'Secondary prevention & medication review', lines: ['Antithrombotic plan: Asundexian with antiplatelet therapy', 'Asundexian label checks (with antiplatelet therapy after recent noncardioembolic stroke NIHSS ≤15 or high-risk TIA; withheld ≥24 h after thrombolysis; not Child-Pugh B/C; no combined P-gp and strong CYP3A4 inducer): A label check is not met — plan under review', 'Lipid results / clinician target / medication plan: x'] }];
-    const handoff = formatDocumentation({ documentFormat: 'handoff' }, 'Context', groups, '');
-    expect(handoff).toContain('A label check is not met — plan under review');
-    expect(handoff).not.toContain('Lipid results');
   });
 });

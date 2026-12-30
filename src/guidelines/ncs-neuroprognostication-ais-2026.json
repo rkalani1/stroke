@@ -65,7 +65,7 @@
     "implementationUpdatedAt": "2026-09-30"
   },
   "maintainedProjection": {
-    "scope": "Only recommendations needed by the maintained Encounter workflow, source limits and protected protocol context. Full historical source transcription is at the archival Git ref.",
+    "scope": "Only recommendations needed by the maintained calculators and Evidence cards. Full historical source transcription is at the archival Git ref.",
     "archiveRef": "archive/pre-encounter-first-20261001-4f8e99d",
     "originalRecommendationCount": 32,
     "retainedRecommendationIds": [

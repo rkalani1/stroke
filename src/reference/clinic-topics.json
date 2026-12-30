@@ -149,7 +149,7 @@
     "related": [
       {
         "label": "Creatinine clearance (Cockcroft–Gault)",
-        "href": "#/encounter/crcl"
+        "href": "#/tools/crcl"
       },
       {
         "label": "DOAC label dose check (AF)",
@@ -272,10 +272,6 @@
       {
         "label": "PFO",
         "href": "#/evidence/pfo"
-      },
-      {
-        "label": "Encounter",
-        "href": "#/encounter"
       }
     ]
   },
@@ -594,10 +590,6 @@
       {
         "label": "Hyperperfusion after revascularization",
         "href": "#/evidence/hyperperfusion-syndrome"
-      },
-      {
-        "label": "Ischemic stroke protocol",
-        "href": "#/protocols/ischemic"
       }
     ]
   },
@@ -739,8 +731,8 @@
     ],
     "related": [
       {
-        "label": "Acute DAPT source screen",
-        "href": "#/encounter/dapt"
+        "label": "Acute DAPT screen",
+        "href": "#/tools/dapt"
       }
     ]
   },
@@ -852,10 +844,6 @@
       }
     ],
     "related": [
-      {
-        "label": "Ischemic protocol",
-        "href": "#/protocols/ischemic"
-      },
       {
         "label": "Fibromuscular dysplasia",
         "href": "#/evidence/fibromuscular-dysplasia"
@@ -1001,8 +989,8 @@
     ],
     "related": [
       {
-        "label": "Acute DAPT source screen",
-        "href": "#/encounter/dapt"
+        "label": "Acute DAPT screen",
+        "href": "#/tools/dapt"
       },
       {
         "label": "ABCD²",
@@ -1139,10 +1127,6 @@
       {
         "label": "Modified Rankin scale descriptors",
         "href": "#/tools/mrs-descriptors"
-      },
-      {
-        "label": "Encounter",
-        "href": "#/encounter"
       }
     ]
   }

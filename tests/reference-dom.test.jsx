@@ -2,7 +2,6 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { build } from 'esbuild';
 import { chromium } from 'playwright';
 import { fileURLToPath } from 'node:url';
-import { readFileSync } from 'node:fs';
 import { validReferenceData, searchReference, referenceText } from '../src/reference-search.js';
 // On screen a checked date reads as prose, as it does on Trials; the data and the copied note keep the ISO value.
 import { longDates } from '../src/components/trial-display.js';
@@ -12,8 +11,8 @@ const envelope = { _meta: { appVersion: 'test', schemaVersion: '2.0.0' }, data }
 let browser, script;
 beforeAll(async () => {
   script = (await build({bundle:true,write:false,format:'iife',stdin:{resolveDir:fileURLToPath(new URL('../',import.meta.url)),loader:'jsx',contents:`
-    import React from 'react'; import {createRoot} from 'react-dom/client'; import {flushSync} from 'react-dom'; import Reference from './src/Reference.jsx'; import Tools from './src/Tools.jsx'; import {newEncounter} from './src/workspace-state.js';
-    const root=createRoot(document.getElementById('root')); window.renderReference=(props={})=>flushSync(()=>root.render(<Reference version="test" {...props}/>)); window.renderCalculators=()=>flushSync(()=>root.render(<Tools version="test" state={newEncounter()} update={()=>{}}/>)); window.renderReference();
+    import React from 'react'; import {createRoot} from 'react-dom/client'; import {flushSync} from 'react-dom'; import Reference from './src/Reference.jsx'; import Tools from './src/Tools.jsx';
+    const root=createRoot(document.getElementById('root')); window.renderReference=(props={})=>flushSync(()=>root.render(<Reference version="test" {...props}/>)); window.renderCalculators=()=>flushSync(()=>root.render(<Tools version="test"/>)); window.renderReference();
   `}})).outputFiles[0].text;
   browser=await chromium.launch({headless:true});
 },30000);

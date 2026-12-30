@@ -57,7 +57,7 @@ describe('Empirical Adversarial Verification: Milestone 4 (Production Build & De
 
       expect(manifest.name).toBe('Stroke workspace');
       expect(manifest.short_name).toBe('Stroke');
-      expect(manifest.start_url).toBe('./#/encounter');
+      expect(manifest.start_url).toBe('./#/tools');
       expect(manifest.display).toBe('standalone');
       expect(manifest.background_color).toMatch(/^#[0-9A-Fa-f]{6}$/);
       expect(manifest.theme_color).toMatch(/^#[0-9A-Fa-f]{6}$/);

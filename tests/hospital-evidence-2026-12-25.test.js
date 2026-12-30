@@ -4,8 +4,6 @@
 import { describe, expect, it } from 'vitest';
 import { readClinicalReference } from '../scripts/reference-data.mjs';
 import { bottomLine, searchReference } from '../src/reference-search.js';
-import { INSTITUTIONAL_BP_PROTOCOLS } from '../src/institutional-protocols.js';
-import { SAFETY_TIERS } from '../src/clinical/safety-items.js';
 
 const data = readClinicalReference();
 const topic = id => data.topics.find(record => record.id === id);
@@ -24,12 +22,11 @@ describe('on-call and ward cards', () => {
 });
 
 describe('stroke-unit nursing', () => {
-  it('gives the standard schedule after IVT as the guideline sources and the Protocols tab have it', () => {
+  it('gives the standard schedule after IVT as the guideline sources have it', () => {
     // AHA 2021 nursing statement, EVT/ICU (PMID 33691467, archived): "every 15 minutes for 2 hours, every 30 minutes for 6 hours, and every hour for 16 hours".
     // ais-2026-74 (1, B-R): below 180/105 for at least the first 24 h.
     expect(line('stroke-unit-nursing')).toBe('After IVT, check neurological status and vital signs every 15 min for 2 h, every 30 min for 6 h, then every hour for 16 h, and keep BP below 180/105 mmHg for at least the first 24 h (AHA 2021 nursing statement; BP target AHA 2026, COR 1).');
     expect(row('stroke-unit-nursing', 'After IVT, first 24 h').action).toBe('Neurological and vital-sign checks every 15 min for 2 h, every 30 min for 6 h, then every hour for 16 h; BP below 180/105');
-    expect(INSTITUTIONAL_BP_PROTOCOLS.afterIVT24h).toMatchObject({ target: 'BP <180/105', protocol: expect.stringContaining('Monitor q15 min × 2h → q30 min × 6h → q1h × 16h') });
     // Same statement: restart the schedule after thrombectomy even without a thrombolytic; extremity "every 15 minutes for 1 hour, every 30 minutes for 1 hour, and every hour for 4 hours". ais-2026-76 (2a);
     // ais-2026-77 (3: Harm): intensive SBP reduction below 140 for 72 h after successful EVT of an anterior circulation LVO.
     expect(row('stroke-unit-nursing', 'After EVT')).toEqual({ situation: 'After EVT', action: 'Restart the same schedule, even without IVT; BP at or below 180/105. After successful EVT for an anterior LVO, do not lower SBP below 140 in the first 72 h', grade: 'AHA 2021 nursing statement; BP AHA 2026 · COR 2a; COR 3: Harm' });
@@ -74,12 +71,10 @@ describe('acute stroke in specific populations', () => {
     expect(row('maternal-stroke', 'Postpartum with preeclampsia, RCVS, recent SAH or thrombectomy').action).toBe('Avoid sympathomimetics, serotonergic drugs and ergots such as methylergonovine if possible');
     expect(urls('maternal-stroke')).toEqual(expect.arrayContaining(['40811516', '30575639', '41582814'].map(pubmed)));
   });
-  it('cancer and antiamyloid therapy agree with the Encounter IVT checklist', () => {
+  it('cancer: standard IVT criteria, with the laboratory and imaging checks first', () => {
     // AHA 2026 statement (PMID 41623113, archived): standard criteria; blood count and coagulation first; no IVT with brain metastases.
     expect(line('cancer-stroke')).toContain('use the standard IVT criteria, but first check blood count, coagulation and imaging for metastases (generally no IVT with brain metastases)');
-    const contraindicated = SAFETY_TIERS.find(([tier]) => tier === 'absolute')[1].map(item => item.id);
-    expect(contraindicated).toEqual(expect.arrayContaining(['giMalignancy', 'intracranialTumor', 'lecanemab']));
-    expect(topic('cancer-stroke').caution).toContain('lists GI malignancy and intra-axial brain tumor as generally contraindicated');
+    expect(topic('cancer-stroke').caution).toContain('Intra-axial brain tumor and GI malignancy are generally listed as contraindications to thrombolysis');
   });
   it('surgery: response goals after it, and the waiting time before it', () => {
     // AHA 2021 statement (PMID 33827230, archived): CT/MRI <25 min, needle <60 min, puncture <75 min from symptom discovery.

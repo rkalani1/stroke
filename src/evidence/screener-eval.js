@@ -9,7 +9,6 @@
 
 import { screenerTrials } from './screenerTrials.js';
 import { tryInt } from './matcher-helpers.js';
-import { formatRecordedInstant } from '../clinical/timestamp.js';
 
 /* ── Constants the UI also needs ───────────────────────────────────── */
 
@@ -236,18 +235,12 @@ export function createInitialScreenerState() {
     onsetVal: null,
     onsetUnit: 'hours',
     onsetRangeHours: null,
-    // LKW instant (ms) when onset came from the Encounter; elapsed time is then
-    // computed live from it. Any manual timing entry clears it.
-    onsetAnchorMs: null,
     age: 'unselected',
     nihss: 'unselected',
-    // Untestable (UN) and bulk-zeroed items of an imported Encounter NIHSS total; any manual NIHSS entry resets both.
-    nihssUntestable: 0,
-    nihssBulkZero: 0,
     aspects: 'unselected',
     gcs: 'unselected',
     // Scores at presentation (the NIHSS for MINUTE and TESTED, the GCS for MINUTE), never
-    // inferred from current Encounter scores (or from the generic screener NIHSS/GCS).
+    // inferred from the generic screener NIHSS/GCS.
     minutePresentationNihss: 'unselected',
     minutePresentationGcs: 'unselected',
     preMrs: 'unselected',
@@ -274,10 +267,7 @@ export function createInitialScreenerState() {
     takingOac: 'unselected',
     abcd2: 'unselected',
     antithromboticSoc: 'unselected',
-    exclusions: {},
-    // The last Encounter import: its source (none once a classification choice ended it),
-    // the user's latest answers and the standing conflicts (applyEncounterPrefill, answerFacts).
-    imported: null
+    exclusions: {}
   };
 }
 
@@ -290,19 +280,8 @@ export function onsetToHours(onsetVal, onsetUnit) {
   return Number.isFinite(hours) ? hours : null;
 }
 
-// Elapsed hours from an Encounter LKW anchor at nowMs, or null when the state is
-// not anchored or no valid clock is supplied (the stored snapshot is used then).
-export function anchoredOnsetHours(state, nowMs) {
-  const anchor = state?.onsetAnchorMs;
-  // Only instants a Date can represent (±8.64e15 ms); anything else is not an anchor.
-  const instant = ms => typeof ms === 'number' && Number.isFinite(new Date(ms).getTime());
-  if (!instant(anchor) || !instant(nowMs) || nowMs < anchor) return null;
-  return (nowMs - anchor) / 3600000;
-}
-
-export function buildScreenerParams(state, nowMs = null) {
-  const live = anchoredOnsetHours(state, nowMs);
-  const rawHours = live !== null ? live : onsetToHours(state.onsetVal, state.onsetUnit);
+export function buildScreenerParams(state) {
+  const rawHours = onsetToHours(state.onsetVal, state.onsetUnit);
   const rangeValid = state.onsetRangeHours == null || validOnsetRange(state.onsetRangeHours, rawHours);
   const onsetHours = rangeValid ? rawHours : null;
   const onsetDays = onsetHours === null ? null : onsetHours / 24.0;
@@ -338,8 +317,7 @@ export function buildScreenerParams(state, nowMs = null) {
     presentedWithin24h: state.presentedWithin24h,
     afibHistory: state.afibHistory,
     // AF establishes this broader ASPIRE criterion; absent AF does not exclude flutter.
-    // Not while an Encounter import's conflict over it stands: it stays unknown until answered.
-    afOrFlutterHistory: typeof state.afOrFlutterHistory === 'boolean' ? state.afOrFlutterHistory : state.afibHistory === true && !conflictStands(state, 'afOrFlutterHistory') ? true : 'unselected',
+    afOrFlutterHistory: typeof state.afOrFlutterHistory === 'boolean' ? state.afOrFlutterHistory : state.afibHistory === true ? true : 'unselected',
     takingOac: state.takingOac,
     abcd2: state.abcd2,
     antithromboticSoc: state.antithromboticSoc
@@ -408,8 +386,8 @@ export function isTrialPotentiallyActive(trial, p) {
 
 // Exclusion items the refiner asks about: those of screened studies that the
 // other facts leave possible. The copied summary reports answers to these only.
-export function refinerItems(state, nowMs = null) {
-  const p = buildScreenerParams({ ...state, exclusions: {} }, nowMs);
+export function refinerItems(state) {
+  const p = buildScreenerParams({ ...state, exclusions: {} });
   const active = screenerTrials.filter(trial => !trial.referenceOnly && isTrialPotentiallyActive(trial, p)).map(trial => trial.acronym);
   return EXCLUSION_ITEMS.filter(item => item.classifications.includes(state.classification) && item.trials.some(id => active.includes(id)));
 }
@@ -449,11 +427,9 @@ function sortListByTime(list, patientCategory) {
 }
 
 // Reference-only profiles (criteria tables / Database) are never screened.
-// nowMs drives the live elapsed time of an Encounter-anchored onset; staleImport
-// (true, or the caution to print) marks a summary whose imported Encounter facts have since changed.
-export function evaluateAll(state, trials = screenerTrials, nowMs = null, { staleImport = false } = {}) {
+export function evaluateAll(state, trials = screenerTrials) {
   const ready = CLASSIFICATIONS.includes(state.classification);
-  const params = buildScreenerParams(state, nowMs);
+  const params = buildScreenerParams(state);
   const buckets = { eligible: [], pending: [], soon: [], excluded: [], closed: [], incomplete: [] };
 
   if (ready) {
@@ -468,7 +444,7 @@ export function evaluateAll(state, trials = screenerTrials, nowMs = null, { stal
   const timeCategory = patientTimeCategory(params.onsetDays);
   Object.keys(buckets).forEach(k => sortListByTime(buckets[k], timeCategory));
 
-  return { ready, params, timeCategory, ...buckets, briefingNote: ready ? buildBriefingNote(state, buckets, nowMs, { staleImport }) : '' };
+  return { ready, params, timeCategory, ...buckets, briefingNote: ready ? buildBriefingNote(state, buckets) : '' };
 }
 
 // Not-excluded candidates split by completeness. 'eligible' is never produced
@@ -478,10 +454,6 @@ export const insufficientInformation = results => (results?.pending || []).filte
 
 /* ── Display helpers shared by the UI and the copied summary ───────── */
 
-// Shown on the screen and in the copied summary once the imported Encounter facts have changed;
-// the second when the Encounter diagnosis is now one with no screener facts to reapply.
-export const STALE_IMPORT_NOTE = 'Caution: the Encounter facts changed after import; reapply before relying on this screen.';
-export const STALE_UNMODELED_NOTE = 'Caution: the Encounter diagnosis changed after import to one this screener does not model; reset the screen or choose a classification.';
 export const SCREEN_CAVEAT = 'First-pass registry screen — confirm full criteria, local activation and consent.';
 export const NOT_MET_TEXT = 'Does not meet documented criteria';
 
@@ -561,23 +533,11 @@ export const CLASSIFICATION_NOTE_LABELS = {
 // The preset band that holds onsetHours, in the band's own words ("24 h–7 days" → "24 h–7 days from LKW").
 const onsetNoteLabel = onsetHours => ONSET_PRESETS.find(b => b.rangeHours[1] === null || onsetHours <= b.rangeHours[1]).name + ' from LKW';
 
-// Local wall time as the notes print it ("YYYY-MM-DD HH:MM"); a UTC offset is
-// added when that local time repeats, or when its offset differs from the one
-// at `ref`, so times across a daylight-saving change agree with the interval.
-const wallTime = (ms, ref) => formatRecordedInstant(new Date(ms).toISOString().slice(0, 16) + 'Z', ref);
-
-export function onsetSummary(state, nowMs = null, staleImport = false) {
-  const { onsetHours, onsetRangeHours } = buildScreenerParams(state, nowMs);
+export function onsetSummary(state) {
+  const { onsetHours, onsetRangeHours } = buildScreenerParams(state);
   if (onsetHours === null) return 'LKW unknown';
   if (Array.isArray(onsetRangeHours)) return onsetNoteLabel(onsetHours) + ' (selected range)';
-  const exact = onsetHours < 48 ? onsetHours.toFixed(1) + ' h' : onsetHours < 24 * 60 ? (onsetHours / 24).toFixed(1) + ' d' : (onsetHours / 24 / 30).toFixed(1) + ' mo';
-  if (anchoredOnsetHours(state, nowMs) !== null) {
-    // Clock times alone on the same local day; dates as well when midnight lies between them.
-    const [lkw, asOf] = [state.onsetAnchorMs, nowMs].map(ms => wallTime(ms, nowMs));
-    const from = lkw.slice(0, 10) === asOf.slice(0, 10) ? 11 : 0;
-    return `LKW ${exact} (Encounter LKW${staleImport ? ' at import' : ''} ${lkw.slice(from)}, as of ${asOf.slice(from)})`;
-  }
-  return 'LKW ' + exact;
+  return 'LKW ' + (onsetHours < 48 ? onsetHours.toFixed(1) + ' h' : onsetHours < 24 * 60 ? (onsetHours / 24).toFixed(1) + ' d' : (onsetHours / 24 / 30).toFixed(1) + ' mo');
 }
 
 // Screened profiles that test a fact for this classification. A profile or
@@ -620,50 +580,20 @@ const KEY_FACTS = {
 // Facts each classification shows a control for. Facts outside this set are
 // neither shown nor printed, so the copied summary matches the screen.
 export const VISIBLE_FACTS = Object.fromEntries(CLASSIFICATIONS.map(cls => [cls, [...KEY_FACTS[cls], ...STUDY_FACTS[cls].map(([key]) => key)]]));
-// An Encounter import's conflict over a fact (imported.conflicts) stands until the user answers that fact.
-export const conflictStands = (state, key) => key in (state.imported?.conflicts || {});
-// Standing conflicts this screen shows the fact for (an exclusion only while the refiner asks it).
-export function conflictNote(state, nowMs = null) {
-  const cls = state.classification, asked = refinerItems(state, nowMs);
-  const names = Object.keys(state.imported?.conflicts || {}).map(key => {
-    const item = EXCLUSION_ITEMS.find(entry => entry.id === key);
-    return (item ? asked.includes(item) : VISIBLE_FACTS[cls]?.includes(key)) && (item?.label || FIELD_TEXT[key]);
-  }).filter(Boolean);
-  return names.length ? `Encounter and screener entries differed: ${names.join('; ')}. Exclusions are set to present, other answers to unknown; confirm them.` : '';
-}
-
-const RESTARTED = { onsetVal: null, onsetRangeHours: null, onsetUnit: 'hours', onsetAnchorMs: null, anticoagulant: 'unselected', takingOac: 'unselected' };
+const RESTARTED = { onsetVal: null, onsetRangeHours: null, onsetUnit: 'hours', anticoagulant: 'unselected', takingOac: 'unselected' };
 // Choosing a classification restarts timing, exclusions and the anticoagulant
-// answer, and returns every fact the new screen hides to unknown. It also ends
-// the Encounter import (no source, so never stale): every other fact shows the
-// user's own answer (imported.answers), so nothing imported outlives its staleness
-// tracking. The click answers nothing, so a conflict over a fact the new screen
-// still shows stands: unknown and listed, its answer kept for the next import of this
-// classification to weigh (an import of another classification starts a clean screen). NIHSS provenance follows the NIHSS.
+// answer, and returns every fact the new screen hides to unknown.
 export function withClassification(state, classification) {
-  const initial = createInitialScreenerState(), own = state.imported?.answers || state, conflicts = { ...state.imported?.conflicts };
-  const shown = key => VISIBLE_FACTS[classification].includes(key.startsWith('nihss') ? 'nihss' : key) && !(key in RESTARTED);
-  for (const key in conflicts) if (!shown(key)) delete conflicts[key];
-  const next = { ...state, ...Object.fromEntries([...new Set(Object.values(VISIBLE_FACTS).flat()), 'nihssUntestable', 'nihssBulkZero'].map(key => [key, shown(key) && key in own && !(key in conflicts) ? own[key] : initial[key]])),
-    ...RESTARTED, classification, exclusions: {}, imported: null };
-  const { exclusions, imported, ...answers } = next;
-  for (const key in conflicts) answers[key] = own[key];
-  return Object.keys(conflicts).length ? { ...next, imported: { source: null, answers, conflicts } } : next;
+  const initial = createInitialScreenerState(), shown = key => VISIBLE_FACTS[classification].includes(key);
+  return { ...state, ...Object.fromEntries([...new Set(Object.values(VISIBLE_FACTS).flat())].map(key => [key, shown(key) ? state[key] : initial[key]])),
+    ...RESTARTED, classification, exclusions: {} };
 }
-
-// "NIHSS 7 (excludes 2 untestable items; 3 items set to 0 by bulk entry, not individually
-// scored)": the provenance of an Encounter total travels with it.
-const itemCount = (n, kind = '') => `${n} ${kind}item${n === 1 ? '' : 's'}`;
-export const untestableNote = (count, bulk = 0) => {
-  const notes = [count > 0 && `excludes ${itemCount(count, 'untestable ')}`, bulk > 0 && `${itemCount(bulk)} set to 0 by bulk entry, not individually scored`].filter(Boolean);
-  return notes.length ? ` (${notes.join('; ')})` : '';
-};
 
 // Numeric facts (third element) print the value the criteria read; an entry
 // they reject is printed as entered and marked unknown, never as a used fact.
 const INPUT_TEXT = [
   ['age', v => 'age ' + v, 1],
-  ['nihss', (v, s) => 'NIHSS ' + v + untestableNote(s?.nihssUntestable, s?.nihssBulkZero), 1],
+  ['nihss', v => 'NIHSS ' + v, 1],
   ['gcs', v => 'GCS ' + v, 1],
   ['preMrs', v => 'pre-mRS ' + v, 1],
   ['aspects', v => 'ASPECTS ' + v, 1],
@@ -678,15 +608,15 @@ const INPUT_TEXT = [
 
 // Plain-text summary for a note or a research-coordinator message. It carries
 // only what the screener was told plus the resulting groups and reasons.
-export function buildBriefingNote(state, buckets, nowMs = null, { staleImport = false } = {}) {
+export function buildBriefingNote(state, buckets) {
   const { eligible = [], pending = [], soon = [], excluded = [] } = buckets;
   const cls = CLASSIFICATION_NOTE_LABELS[state.classification] || String(state.classification || '').toUpperCase();
   const visible = VISIBLE_FACTS[state.classification] || [];
   // Language and rehab print as the engine reads them (legacy booleans are mapped).
   const { language, rehab } = buildScreenerParams(state), shown = { ...state, language, rehab };
-  const inputs = [cls, onsetSummary(state, nowMs, staleImport), ...INPUT_TEXT.filter(([key]) => visible.includes(key) && !missing(shown[key])).map(([key, text, numeric]) => {
+  const inputs = [cls, onsetSummary(state), ...INPUT_TEXT.filter(([key]) => visible.includes(key) && !missing(shown[key])).map(([key, text, numeric]) => {
     const read = numeric ? numericFact(key, shown[key]) : shown[key];
-    return read === null ? text(shown[key]) + ' (invalid entry; treated as unknown)' : text(read, state);
+    return read === null ? text(shown[key]) + ' (invalid entry; treated as unknown)' : text(read);
   }),
   // Study-specific facts print as "label: the option chosen" (or the number read).
   ...(STUDY_FACTS[state.classification] || []).filter(([key]) => !missing(shown[key])).map(([key, label, spec]) => {
@@ -694,7 +624,7 @@ export function buildBriefingNote(state, buckets, nowMs = null, { staleImport = 
     return `${/^[A-Z][a-z]/.test(label) ? label[0].toLowerCase() + label.slice(1) : label}: ${read ?? v + ' (invalid entry; treated as unknown)'}`;
   })];
   // Only answers the refiner shows (assessments that can still affect a listed study) are reported.
-  const asked = refinerItems(state, nowMs);
+  const asked = refinerItems(state);
   const recorded = asked.filter(item => typeof state.exclusions?.[item.id] === 'boolean').map(item => `${item.label}: ${state.exclusions[item.id] ? 'present' : 'absent'}`);
   const checkLabel = registryCheckLabel([...eligible, ...pending, ...soon].map(item => item.trial.externalMetadata?.verificationDate));
   const head = item => {
@@ -704,7 +634,7 @@ export function buildBriefingNote(state, buckets, nowMs = null, { staleImport = 
     return `- ${item.trial.acronym} (${m.nct || 'no NCT'}) · ${enrollmentLabel(item.trial, item)}${phaseLabel(m) ? ' · ' + phaseLabel(m) : ''} · window ${item.trial.enrollmentWindowText}${item.beforeWindow && item.notYetEnrolling ? ' · before study window' : ''}`;
   };
 
-  const lines = ['TRIAL SCREEN — first pass' + (checkLabel ? ` (${checkLabel})` : ''), staleImport === true ? STALE_IMPORT_NOTE : staleImport, conflictNote(state, nowMs),
+  const lines = ['TRIAL SCREEN — first pass' + (checkLabel ? ` (${checkLabel})` : ''),
     statusNote([...eligible, ...pending, ...soon]), 'Inputs: ' + inputs.join(' · ')].filter(Boolean);
   if (recorded.length) lines.push('Exclusions recorded: ' + recorded.join('; '));
   lines.push('Anything not listed was not entered and remains unknown.', '');

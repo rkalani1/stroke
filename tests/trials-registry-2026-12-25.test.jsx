@@ -3,13 +3,11 @@
 import { describe, expect, it } from 'vitest';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { newEncounter } from '../src/workspace-state.js';
 import { screenerTrials } from '../src/evidence/screenerTrials.js';
 import { eligibilityTables } from '../src/evidence/eligibilityTables.js';
 import { localStudies } from '../src/evidence/localStudies.js';
 import * as evaluation from '../src/evidence/screener-eval.js';
-import * as prefill from '../src/evidence/screener-prefill.js';
-import { acuteTrialMatches } from '../src/components/AcuteTrialPrompt.jsx';
+import { answerFacts, applyAnticoagulant } from '../src/evidence/screener-answers.js';
 import { TrialScreener } from '../src/components/TrialScreener.jsx';
 import { EligibilityTables, buildTableMarkdown } from '../src/components/EligibilityTables.jsx';
 
@@ -23,15 +21,6 @@ const preset = name => { const p = ONSET_PRESETS.find(item => item.name === name
 // The exclusions a study asks about, all recorded as absent.
 const absent = acronym => Object.fromEntries(trial(acronym).eligibility.exclusions.filter(e => !e.recordedOnly && e.field.startsWith('ex')).map(e => [e.field, false]));
 const markup = element => renderToStaticMarkup(element);
-
-const NOW = new Date(2026, 11, 25, 12).getTime();
-const pad = n => String(n).padStart(2, '0');
-function acuteEncounter(note, hoursFromLkw, rest = {}) {
-  const lkw = new Date(NOW - hoursFromLkw * 3600000), state = newEncounter();
-  Object.assign(state.note, { lkwDate: `${lkw.getFullYear()}-${pad(lkw.getMonth() + 1)}-${pad(lkw.getDate())}`, lkwTime: `${pad(lkw.getHours())}:${pad(lkw.getMinutes())}` }, note);
-  return Object.assign(state, { context: 'acute' }, rest);
-}
-const prompted = state => acuteTrialMatches({ ...evaluation, ...prefill }, state, NOW);
 
 describe('TESTED reads the presenting NIHSS, not the current one', () => {
   // NCT05911568 inclusion 7: "Presenting NIH Stroke Scale score ≥6". Enrollment can follow days after presentation.
@@ -52,14 +41,8 @@ describe('TESTED reads the presenting NIHSS, not the current one', () => {
       expect(r.pendingCriteria).toContain('Confirm NIHSS ≥6 at presentation');
     }
   });
-  it('a low current NIHSS in the Encounter neither answers it nor drops TESTED from the acute prompt', () => {
-    const state = acuteEncounter({ diagnosisCategory: 'ischemic', age: '70', premorbidMRS: '3', vesselOcclusion: ['M1'] }, 20, { nihssSource: 'reported', reportedNihss: '2', aspects: '8' });
-    expect(prompted(state).map(t => t.acronym)).toContain('TESTED');
-    const screen = prefill.applyEncounterPrefill(S({}), prefill.screenerPrefillFromEncounter(state, NOW), S({}));
-    expect([screen.nihss, screen.minutePresentationNihss]).toEqual([2, 'unselected']);
-  });
   it('says so beside the ischemic study facts only', () => {
-    const hint = 'TESTED needs the NIHSS at presentation; the current Encounter NIHSS does not supply it.';
+    const hint = 'TESTED needs the NIHSS at presentation; the current NIHSS above does not supply it.';
     expect(markup(<TrialScreener initialState={S({ classification: 'ischemic' })} />)).toContain(hint);
     for (const classification of ['tia', 'ich']) expect(markup(<TrialScreener initialState={S({ classification })} />), classification).not.toContain(hint);
   });
@@ -150,7 +133,7 @@ describe('one recorded answer at a time, everything else unknown', () => {
   it.each(Object.entries(RULED_OUT))('%s', (classification, expected) => {
     const open = S({ classification }), items = evaluation.EXCLUSION_ITEMS.filter(item => item.classifications.includes(classification)).map(item => item.id), found = {};
     for (const key of [...evaluation.VISIBLE_FACTS[classification].filter(fact => !NUMBERS.includes(fact)), ...items]) for (const answer of LISTS[key] || [true, false]) {
-      const state = key === 'anticoagulant' ? prefill.applyAnticoagulant(open, answer) : prefill.answerFacts(open, items.includes(key) ? { exclusions: { [key]: answer } } : { [key]: answer });
+      const state = key === 'anticoagulant' ? applyAnticoagulant(open, answer) : answerFacts(open, items.includes(key) ? { exclusions: { [key]: answer } } : { [key]: answer });
       const left = listed(state), out = listed(open).filter(acronym => !left.includes(acronym));
       if (out.length) found[`${key} ${answer}`] = out.join(' ');
     }
@@ -213,6 +196,8 @@ describe('INTERCEPT timing groups', () => {
     expect([at(true).status, at(true).completeness]).toEqual(['soon', 'potential-match']);
     expect(at(true).matchedCriteria).toContain('Timing group: index stroke within 52 weeks before enrollment while on OAC at the index stroke');
     for (const takingOac of [false, 'unselected']) expect([at(takingOac).status, at(takingOac).completeness], String(takingOac)).toEqual(['soon', 'insufficient-information']);
+    // Documented AF is required: unknown, it holds the study back from a potential match.
+    expect(evaluate('INTERCEPT', { ...facts, ...preset('30–180 days'), takingOac: true, afibHistory: 'unselected' }).completeness).toBe('insufficient-information');
     // An exact time still names its own registry group.
     expect(evaluate('INTERCEPT', { ...facts, ...days(100), takingOac: true }).matchedCriteria).toContain('Timing group: index stroke 6–52 weeks before enrollment while on OAC at the index stroke');
   });
@@ -224,10 +209,9 @@ describe('INTERCEPT timing groups', () => {
 });
 
 describe('MINUTE, ASPIRE and SATURN state their limits where they are read', () => {
-  it('MINUTE names the 2-hour arrival limit in its window label, so the Encounter prompt shows it', () => {
+  it('MINUTE names the 2-hour arrival limit in its window label, so every card shows it', () => {
     // NCT07260916 inclusion 8: "Randomization within 16 hours from LKW and within 2 hours of arrival to the randomizing center."
-    const minute = prompted(acuteEncounter({ diagnosisCategory: 'ich', age: '60' }, 3)).find(t => t.acronym === 'MINUTE');
-    expect(minute.enrollmentWindowText).toBe('≤16 h; randomize ≤2 h from arrival');
+    expect(trial('MINUTE').enrollmentWindowText).toBe('≤16 h; randomize ≤2 h from arrival');
   });
   it('ASPIRE lists its laboratory, blood pressure and device exclusions with their thresholds', () => {
     // NCT03907046: "Serum creatinine ≥2.5 mg/dL"; "hemoglobin <8 g/dL"; "<100 x 10^9/L"; "Child-Pugh score B or C"; "≥180 mm Hg".

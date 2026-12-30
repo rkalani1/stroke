@@ -2,25 +2,10 @@ import { completeCases } from './fixtures/clinical-complete-cases.js';
 // QA probes — edge case validation against published references.
 // Authored 2026-05-09 for site-wide accuracy audit.
 import { describe, it, expect } from 'vitest';
-import { calculateNIHSS, calculateGCS, calculateICHScore, calculateICHVolume, calculateCrCl, calculateAlteplaseDose } from '../src/calculators.js';
+import { calculateICHScore, calculateICHVolume, calculateCrCl } from '../src/calculators.js';
 import { evaluateDAWN, evaluateDEFUSE3, recommendAcuteDAPT, evaluateLargeCoreEVT } from '../src/calculators-extended.js';
 
 describe('CRITICAL — clinical correctness probes', () => {
-  it('NIHSS caps at 42 even when input would sum higher', () => {
-    // Build responses where each item maxes out
-    const responses = {
-      a: '(7)', b: '(7)', c: '(7)', d: '(7)', e: '(7)', f: '(7)', g: '(7)' // 49
-    };
-    expect(calculateNIHSS(responses)).toBe(42);
-  });
-
-  it('NIHSS does NOT count UN (untestable) responses', () => {
-    expect(calculateNIHSS({ a: 'UN', b: '(2)' })).toBe(2);
-  });
-
-  it('GCS — partial sum returns null (avoids silent under-scoring)', () => {
-    expect(calculateGCS({ eye: '4', verbal: '5' })).toBeNull();
-  });
 
   it('ICH Score — full house is 6 (Hemphill 2001)', () => {
     expect(calculateICHScore({
@@ -43,29 +28,6 @@ describe('CRITICAL — clinical correctness probes', () => {
     const r = calculateCrCl(70, 80, 'F', 1.0);
     expect(r.value).toBeCloseTo(66.1, 1);
   });
-
-  it('Alteplase — 100 kg = 90 mg (exact cap; capped flag false because 0.9×100 == 90)', () => {
-    const r = calculateAlteplaseDose(100);
-    expect(r.totalDose).toBe(90);
-    expect(r.bolus).toBe(9);
-    expect(r.infusion).toBe(81);
-    // NOTE: capped flag uses strict > comparison; 100 kg sits at exact boundary.
-    expect(r.capped).toBe(false);
-  });
-
-  it('Alteplase — 105 kg triggers cap (>90 mg flagged)', () => {
-    const r = calculateAlteplaseDose(105);
-    expect(r.totalDose).toBe(90);
-    expect(r.capped).toBe(true);
-  });
-
-  it('Alteplase — 70 kg = 63 mg, 6.3 mg bolus, 56.7 mg infusion', () => {
-    const r = calculateAlteplaseDose(70);
-    expect(r.totalDose).toBe(63);
-    expect(r.bolus).toBe(6.3);
-    expect(r.infusion).toBe(56.7);
-  });
-
 
 });
 
@@ -136,14 +98,6 @@ describe('CHANCE/POINT/INSPIRES/THALES branching', () => {
 });
 
 describe('NULL-SAFETY — calculators must not crash on null/undefined inputs (regression for v5.34.0 fix)', () => {
-  it('calculateNIHSS handles null/undefined', () => {
-    expect(calculateNIHSS(null)).toBe(0);
-    expect(calculateNIHSS(undefined)).toBe(0);
-  });
-  it('calculateGCS handles null/undefined', () => {
-    expect(calculateGCS(null)).toBeNull();
-    expect(calculateGCS(undefined)).toBeNull();
-  });
   it('calculateICHVolume(null) returns null (not crash)', () => {
     expect(calculateICHVolume(null)).toBeNull();
   });

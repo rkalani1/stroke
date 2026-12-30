@@ -4,17 +4,13 @@ import { describe, expect, it } from 'vitest';
 import expandedVascular from '../src/reference/expanded-vascular.json' with { type: 'json' };
 import acuteTopics from '../src/reference/acute-topics.json' with { type: 'json' };
 import studies from '../src/reference/studies.json' with { type: 'json' };
-import { newEncounter } from '../src/workspace-state.js';
-import { screenerPrefillFromEncounter, applyEncounterPrefill } from '../src/evidence/screener-prefill.js';
 import { createInitialScreenerState, evaluateAll, evaluateTrialEligibility, buildScreenerParams } from '../src/evidence/screener-eval.js';
 import { screenerTrials } from '../src/evidence/screenerTrials.js';
 import { TrialScreener } from '../src/components/TrialScreener.jsx';
 import { searchReference } from '../src/reference-search.js';
 import { evaluateDAWN, evaluateDEFUSE3 } from '../src/calculators-extended.js';
 
-const NOW = new Date('2026-10-03T12:00:00').getTime();
 const topic = id => [...expandedVascular, ...acuteTopics].find(record => record.id === id);
-const encounter = note => { const s = newEncounter(); Object.assign(s.note, note); return s; };
 
 describe('evidence corrections', () => {
   it('grades ASPECTS 3–5 within 6 h on the large-core card', () => {
@@ -41,43 +37,6 @@ describe('evidence corrections', () => {
 });
 
 describe('trial screener', () => {
-  it('does not import a DOAC last taken more than 7 days ago as use at onset', () => {
-    const r = screenerPrefillFromEncounter(encounter({ diagnosisCategory: 'ich', lastDOACType: 'apixaban', lastDOACDose: '2026-09-23T08:00' }), NOW);
-    // No exclusion is answered from the dose time alone (the 7-day OAC and 48-h Xa/DTI items left with FASTEST-2 and SISTER on 2026-11-01).
-    expect(r.patch.exclusions).toEqual({ exDoacLmwhAtOnset: undefined });
-    expect(Object.values(r.patch.exclusions).filter(value => value !== undefined)).toEqual([]);
-    expect(r.patch).toMatchObject({ takingOac: 'unselected', anticoagulant: 'unselected' });
-    expect(r.summary).toContain('DOAC, last dose without an LKW (use at onset unknown)');
-    const warfarin = screenerPrefillFromEncounter(encounter({ diagnosisCategory: 'ischemic', lastDOACType: 'warfarin', lastDOACDose: '2026-09-23T08:00' }), NOW);
-    expect(warfarin.summary).toContain('warfarin/VKA, last dose without an LKW (use at onset unknown)');
-    expect(warfarin.patch.exclusions).toEqual({ exDoacLmwhAtOnset: undefined });
-    // Since r3-trials (2026-10-22) use at onset needs a last dose ≤ 48 h before the LKW (since 2026-11-14 a
-    // recorded dose with no LKW leaves it unknown); this dose is 2 h before the LKW and 76 h before now.
-    const recent = screenerPrefillFromEncounter(encounter({ diagnosisCategory: 'ich', lastDOACType: 'apixaban', lastDOACDose: '2026-09-30T08:00', lkwDate: '2026-09-30', lkwTime: '10:00' }), NOW);
-    expect(recent.patch).toMatchObject({ anticoagulant: 'doac', takingOac: true });
-    expect(recent.patch.exclusions).toEqual({ exDoacLmwhAtOnset: true });
-    expect(recent.summary).toContain('on DOAC');
-  });
-  it('maps ACA, PCA and vertebral occlusions and keeps the dominance note to M2', () => {
-    for (const vessel of ['ACA', 'PCA', 'Vertebral']) {
-      const r = screenerPrefillFromEncounter(encounter({ diagnosisCategory: 'ischemic', vesselOcclusion: [vessel] }), NOW);
-      expect(r.patch.vessel).toBe('other');
-      expect(r.summary).toContain(vessel);
-    }
-    const distal = screenerPrefillFromEncounter(encounter({ diagnosisCategory: 'ischemic', vesselOcclusion: ['M3 / distal'] }), NOW);
-    expect(distal.patch.vessel).toBeUndefined();
-    expect(distal.summary).toContain('M3 / distal (not imported)');
-  });
-  it('clears DOAC at onset when Encounter facts are reapplied after a >7 d dose is entered', () => {
-    const e = encounter({ diagnosisCategory: 'ich', lastDOACType: 'apixaban' });
-    const first = applyEncounterPrefill(createInitialScreenerState(), screenerPrefillFromEncounter(e, NOW), createInitialScreenerState());
-    expect(first.exclusions.exDoacLmwhAtOnset).toBe(true);
-    e.note.lastDOACDose = '2026-09-23T08:00';
-    const again = applyEncounterPrefill(first, screenerPrefillFromEncounter(e, NOW), createInitialScreenerState());
-    expect(again).toMatchObject({ anticoagulant: 'unselected', takingOac: 'unselected' });
-    expect(again.exclusions.exDoacLmwhAtOnset).toBeUndefined();
-    expect(evaluateAll(again).excluded.some(item => item.trial.acronym === 'MINUTE')).toBe(false);
-  });
   it('keeps study-specific pregnancy checks after the shared answer', () => {
     const state = { ...createInitialScreenerState(), classification: 'ich', exclusions: { exPregnancy: false } };
     const p = buildScreenerParams(state);

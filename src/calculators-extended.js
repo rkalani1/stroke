@@ -1,8 +1,8 @@
-// Maintained Encounter arithmetic/source screens only. Full historical helpers are at the archival Git ref.
+// Trial and guideline source screens behind the Calculators worksheets and the MCP tools.
+// Full historical helpers are at the archival Git ref.
 // Reviewed helpers accept complete finite numbers, never partial strings or booleans.
 import { reviewedNumber } from './reviewed-number.js';
-import { parseTimestamp } from './clinical/timestamp.js';
-import { formatElapsed } from './clinical/encounter-time.js';
+import { formatElapsed } from './clinical/elapsed.js';
 
 // Elapsed hours as a duration ("5 h 30 min") for screen messages, floored like the LKW clock so a time just under a
 // window edge never reads as the edge itself; past the upper edge it rounds up for the same reason.
@@ -255,49 +255,13 @@ export const recommendAcuteDAPT = ({ age, anticoagulationExcluded, nihss, abcd2,
   };
 };
 
-export const computeNeurocheckSchedule = (tpaGivenIsoTime) => {
-  const start = parseTimestamp(tpaGivenIsoTime);
-  if (!start) return null;
-  const checks = [];
-  for (let i = 1; i <= 8; i += 1) checks.push({ label: `q15 check #${i}`, at: new Date(start.getTime() + i * 15 * 60 * 1000) });
-  for (let i = 1; i <= 12; i += 1) checks.push({ label: `q30 check #${i}`, at: new Date(start.getTime() + (2 * 60 + i * 30) * 60 * 1000) });
-  for (let i = 1; i <= 16; i += 1) checks.push({ label: `q1h check #${i}`, at: new Date(start.getTime() + (8 * 60 + i * 60) * 60 * 1000) });
-  return { start, checks, end: checks[checks.length - 1].at };
-};
-
-export const computeLKWCountdown = (lkwIso, nowMs = Date.now()) => {
-  const parsed = parseTimestamp(lkwIso);
-  if (!parsed || !Number.isFinite(nowMs) || !Number.isFinite(new Date(nowMs).getTime())) return null;
-  const lkw = parsed.getTime();
-  if (lkw > nowMs) return null;
-  const elapsedMs = nowMs - lkw;
-  const toLyticMs = (4.5 * 3600 * 1000) - elapsedMs;
-  const toLateEvtMs = (24 * 3600 * 1000) - elapsedMs;
-  const fmt = (ms) => {
-    if (ms <= 0) return 'closed';
-    const h = Math.floor(ms / 3600000);
-    const m = Math.floor((ms % 3600000) / 60000);
-    const s = Math.floor((ms % 60000) / 1000);
-    return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-  };
-  return {
-    elapsedMinutes: Math.floor(elapsedMs / 60000),
-    toLytic: fmt(toLyticMs),
-    toLyticClosed: toLyticMs <= 0,
-    toLateEvt: fmt(toLateEvtMs),
-    toLateEvtClosed: toLateEvtMs <= 0,
-    toLyticMs,
-    toLateEvtMs
-  };
-};
-
 export const evaluateLargeCoreEVT = (input = {}) => {
   const { age, nihss, aspects, coreMl, timeFromLKWh, premorbidMRS, lvoLocation } = input && typeof input === 'object' && !Array.isArray(input) ? input : {};
   const [a, n, asp, c, t, pm] = [age, nihss, aspects, coreMl, timeFromLKWh, premorbidMRS].map(reviewedNumber);
   const supplied = value => value !== null && value !== undefined && !(typeof value === 'string' && value.trim() === '');
   const malformedImaging = (supplied(aspects) && asp === null) || (supplied(coreMl) && c === null);
   const loc = typeof lvoLocation === 'string' ? lvoLocation.trim().toUpperCase() : '';
-  if (![a, n, t, pm].every(Number.isFinite) || t < 0 || a < 18 || !Number.isInteger(n) || n < 0 || n > 42 || !Number.isInteger(pm) || pm < 0 || pm > 6 || !loc || malformedImaging || (!Number.isFinite(asp) && !Number.isFinite(c)) || (Number.isFinite(asp) && (!Number.isInteger(asp) || asp < 0 || asp > 10)) || (Number.isFinite(c) && c < 0)) {
+  if (![a, n, t, pm].every(Number.isFinite) || t < 0 || a < 18 || a > 120 || !Number.isInteger(n) || n < 0 || n > 42 || !Number.isInteger(pm) || pm < 0 || pm > 6 || !loc || malformedImaging || (!Number.isFinite(asp) && !Number.isFinite(c)) || (Number.isFinite(asp) && (!Number.isInteger(asp) || asp < 0 || asp > 10)) || (Number.isFinite(c) && c < 0)) {
     return { eligible: false, status: 'incomplete', matchingTrials: [], rationale: 'Enter valid age, NIHSS, time, premorbid mRS, vessel, and ASPECTS or core volume before applying this partial large-core trial screen.' };
   }
   if (!['ICA', 'M1', 'ICA-TERMINUS'].includes(loc)) return { eligible: false, status: 'outside-modeled-anatomy', matchingTrials: [], rationale: 'This large-core trial screen models ICA/M1 occlusion. Other vessels require their own evidence and clinical assessment.' };

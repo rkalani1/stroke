@@ -1,7 +1,7 @@
 // Calculators layout, 2026-12-25: the first screen, the two-pane index and every worksheet, built from source in
 // Chromium like tests/shell-2026-11-14.test.jsx. Expected values come from the stated rules (44 px targets, the
-// result in view after the last answer, focus never under a sticky bar (WCAG 2.4.11), a documented Encounter value
-// never overwritten from a worksheet), not from the implementation.
+// result in view after the last answer, focus never under a sticky bar (WCAG 2.4.11), an age,
+// sex, weight or height entered once for every worksheet), not from the implementation.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -47,7 +47,7 @@ async function open(hash, viewport) {
     return route.fulfill({ status: 404, body: 'Not found' });
   });
   await page.goto(`${ORIGIN}${hash}`);
-  await page.locator('#tabpanel-encounter').waitFor({ state: 'attached' });
+  await page.locator('.tools-surface h1').waitFor();
 }
 const go = hash => page.evaluate(value => { location.hash = value; }, hash);
 const card = id => page.locator(`#calc-${id}`);
@@ -56,54 +56,30 @@ const radio = (id, label, text) => card(id).getByRole('radiogroup', { name: labe
 const answer = (id, label, text) => radio(id, label, text).check();
 const focusName = () => page.evaluate(() => document.activeElement.getAttribute('aria-label') || document.activeElement.textContent);
 const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-async function enterInEncounter({ diagnosis, age, sex }) {
-  if (diagnosis) await page.locator('#input-diagnosis').selectOption(diagnosis);
-  if (age) await page.locator('#input-age').fill(age);
-  if (sex) await page.locator('#tabpanel-encounter').getByLabel('Sex', { exact: true }).selectOption(sex);
-}
 
 describe('Calculators first screen', { timeout: 60000 }, () => {
-  it.each([[1440, 900], [820, 1180], [390, 844], [320, 640]])('at %i px: the count shares the title row, search and the Encounter group waste no space', async (width, height) => {
+  it.each([[1440, 900], [820, 1180], [390, 844], [320, 640]])('at %i px: the count shares the title row and the search field fills a phone', async (width, height) => {
     await open('#/tools', { width, height });
-    await page.locator('.tools-surface .tool-links').waitFor();
     const view = await page.evaluate(() => {
       const box = selector => { const { top, bottom, width: w } = document.querySelector(selector).getBoundingClientRect(); return { top, bottom, width: w }; };
-      return { title: box('.tools-surface h1'), count: box('.tools-surface [role="status"]'), input: box('.tools-surface input[type="search"]'), group: box('.tools-surface .tool-links'),
-        links: [...document.querySelectorAll('.tools-surface .tool-links a')].map(node => { const { top, height: h } = node.getBoundingClientRect(); return { top: Math.round(top), height: h }; }) };
+      return { title: box('.tools-surface h1'), count: box('.tools-surface [role="status"]'), input: box('.tools-surface input[type="search"]') };
     });
     const phone = width < 640;
     if (phone) expect(view.count.top).toBeGreaterThanOrEqual(view.title.bottom); else expect(view.count.bottom).toBeLessThanOrEqual(view.title.bottom);
     expect(view.count.bottom - view.title.bottom).toBeLessThan(32);
     if (phone) expect(view.input.width).toBeGreaterThanOrEqual(width - 25);
-    expect(view.links).toHaveLength(8);
-    for (const link of view.links) expect(link.height).toBeGreaterThanOrEqual(44);
-    // One row on a wide screen, two on a tablet, two columns on a phone, and no taller than the rows themselves.
-    const rows = new Map();
-    for (const { top, height: h } of view.links) rows.set(top, Math.max(h, rows.get(top) || 0));
-    expect(rows.size).toBe(width >= 1200 ? 1 : phone ? 4 : 2);
-    expect(view.group.bottom - view.group.top).toBeLessThanOrEqual([...rows.values()].reduce((sum, h) => sum + h, 0) + 12);
     expect(await overflow()).toBeLessThanOrEqual(0);
   });
-  it('puts a linked worksheet before the Encounter group where it is the only one listed, and keeps the group first elsewhere', async () => {
-    const first = id => page.evaluate(value => {
-      const sheet = document.getElementById(`calc-${value}`), group = document.querySelector('.tools-surface .tool-links');
-      return sheet.compareDocumentPosition(group) & Node.DOCUMENT_POSITION_FOLLOWING ? 'worksheet' : 'group';
-    }, id);
+  it('shows a short linked worksheet whole, down to its source line, and lists the others again on request', async () => {
     await open('#/tools/hunt-hess', PHONE);
     await result('hunt-hess').waitFor();
-    expect(await first('hunt-hess')).toBe('worksheet');
     expect(await radio('hunt-hess', 'Subarachnoid hemorrhage confirmed', 'Yes').evaluate(node => node === document.activeElement)).toBe(true);
-    // The short worksheet is in view as a whole, down to its source line.
     const shown = await card('hunt-hess').evaluate(node => { const { top, bottom } = node.getBoundingClientRect(); return { top: top - document.querySelector('.workspace-header').getBoundingClientRect().bottom, bottom: bottom - document.querySelector('.workspace-secondary').getBoundingClientRect().top }; });
     expect(shown.top).toBeGreaterThanOrEqual(0);
     expect(shown.bottom).toBeLessThanOrEqual(0);
+    expect(await card('abcd2').isVisible()).toBe(false);
     await page.getByRole('link', { name: 'All calculators', exact: true }).click();
     await card('abcd2').waitFor();
-    expect(await first('hunt-hess')).toBe('group');
-    await page.setViewportSize(WIDE);
-    await go('#/tools/hunt-hess');
-    await page.locator('.calc-index').waitFor();
-    expect(await first('hunt-hess')).toBe('group');
   });
   it('passes focus on from the two controls that disappear when pressed (WCAG 2.4.3)', async () => {
     await open('#/tools/rope', WIDE);
@@ -138,11 +114,11 @@ describe('Calculators two-pane index', { timeout: 60000 }, () => {
     const ring = () => page.evaluate(() => { const { outlineStyle, outlineWidth, outlineOffset } = getComputedStyle(document.activeElement); return [outlineStyle, parseFloat(outlineWidth) + parseFloat(outlineOffset)]; });
     await page.locator('.calc-index button').first().focus();
     await page.keyboard.press('Tab');
-    expect(await focusName()).toBe('CHA₂DS₂-VASc');
+    expect(await focusName()).toBe('GCS');
     expect(await ring()).toEqual(['solid', 0]);
     await page.keyboard.press('Enter');
-    await card('chadsvasc').waitFor();
-    expect(await card('chadsvasc').locator(':scope > summary').evaluate(node => node === document.activeElement)).toBe(true);
+    await card('gcs').waitFor();
+    expect(await card('gcs').locator(':scope > summary').evaluate(node => node === document.activeElement)).toBe(true);
     expect(await ring()).toEqual(['solid', 0]);
   });
   it('opens a picked worksheet after a deep link, from its title, and passes focus to it (WCAG 2.4.3)', async () => {
@@ -157,7 +133,7 @@ describe('Calculators two-pane index', { timeout: 60000 }, () => {
     const title = card('wfns').locator(':scope > summary');
     expect(await title.evaluate(node => node === document.activeElement)).toBe(true);
     expect(await title.evaluate(node => node.getBoundingClientRect().top >= document.querySelector('.workspace-header').getBoundingClientRect().bottom)).toBe(true);
-    // Backwards from the title is the worksheet's own entry, not the last of the 25.
+    // Backwards from the title is the worksheet's own entry, not the last of the list.
     await page.keyboard.press('Shift+Tab');
     expect(await focusName()).toBe('WFNS grade');
     // A new link wins over an earlier pick.
@@ -168,10 +144,9 @@ describe('Calculators two-pane index', { timeout: 60000 }, () => {
 });
 
 describe('Calculators worksheets', { timeout: 120000 }, () => {
-  it('are titled as headings, and sit outside the Encounter wrapper so its form rules cannot reach them', async () => {
+  it('are titled as headings, one level lower in the list than in the pane', async () => {
     await open('#/tools/rope', WIDE);
     await page.getByRole('heading', { name: 'RoPE', exact: true, level: 3 }).waitFor();
-    expect(await page.locator('.supplementary-calculators').evaluate(node => Boolean(node.closest('.encounter-workflow') || node.querySelector('.workflow-section')))).toBe(false);
     await page.setViewportSize(PHONE);
     await page.getByRole('heading', { name: 'RoPE', exact: true, level: 4 }).waitFor();
   });
@@ -208,28 +183,30 @@ describe('Calculators worksheets', { timeout: 120000 }, () => {
     }).map(row => row.textContent));
     expect(clash).toEqual([]);
   });
-  it('on a phone, keeps the result or what is missing in view after the last answer of all 25, with short number fields', async () => {
-    await open('#/encounter', PHONE);
-    await enterInEncounter({ diagnosis: 'ischemic', age: '71', sex: 'F' });
-    expect(calculators).toHaveLength(25);
+  it('on a phone, keeps the result or what is missing in view after the last answer of all 35, with short number fields', async () => {
+    await open('#/tools', PHONE);
+    expect(calculators).toHaveLength(35);
     for (const { id } of calculators) {
       await go(`#/tools/${id}`);
       await result(id).waitFor();
-      const controls = card(id).locator('.calc-grid :is(select, input[type="number"], [role="radiogroup"])'), tags = await controls.evaluateAll(nodes => nodes.map(node => node.tagName));
-      for (const [index, tag] of tags.entries()) {
-        const control = controls.nth(index);
-        if (index === tags.length - 1) await control.scrollIntoViewIfNeeded();
-        if (tag === 'SELECT') await control.selectOption({ index: 1 }); else if (tag === 'INPUT') await control.fill('12'); else await control.getByRole('radio', { name: 'Yes', exact: true }).check();
+      const controls = card(id).locator(':is(.calc-grid, .nihss-grid) :is(select, .calc-item input[type="number"], [role="radiogroup"])');
+      // Counted afresh each time: an answer can bring up a question of its own (NIHSS for a stroke).
+      for (let index = 0; index < await controls.count(); index += 1) {
+        const control = controls.nth(index), [tag, label] = await control.evaluate(node => [node.tagName, node.getAttribute('aria-label')]);
+        if (index === await controls.count() - 1) await control.scrollIntoViewIfNeeded();
+        if (tag === 'SELECT') await control.selectOption({ index: 1 }); else if (tag === 'INPUT') await control.fill(label === 'Age (years)' ? '71' : '12'); else await control.getByRole('radio').first().check({ force: true });
       }
       const seen = await card(id).evaluate(node => {
-        const box = target => target.getBoundingClientRect(), bar = document.querySelector('.case-bar');
-        return { result: box(node.querySelector('.calc-result')), above: box(bar).bottom, nav: box(document.querySelector('.workspace-secondary')).top, text: node.querySelector('.calc-result').textContent,
-          numbers: [...node.querySelectorAll('.calc-grid input[type="number"]')].map(input => box(input).width) };
+        const box = target => target.getBoundingClientRect();
+        return { result: box(node.querySelector('.calc-result')), long: node.querySelector('.calc-result').hasAttribute('data-long'), above: box(document.querySelector('.workspace-header')).bottom, nav: box(document.querySelector('.workspace-secondary')).top, text: node.querySelector('.calc-result').textContent,
+          numbers: [...node.querySelectorAll('.calc-grid input[type="number"]')].map(input => [box(input).width, box(input.closest('.calc-item')).width]) };
       });
       expect(seen.text, id).toMatch(/: .+/);
       expect(seen.result.top, id).toBeGreaterThanOrEqual(seen.above);
-      expect(seen.result.bottom, id).toBeLessThanOrEqual(seen.nav + 1);
-      for (const width of seen.numbers) { expect(width, id).toBeGreaterThanOrEqual(100); expect(width, id).toBeLessThanOrEqual(160); }
+      // A result too long for a band stays in the flow under the last question, and opens in view.
+      expect(seen.long ? seen.result.top + 48 : seen.result.bottom, id).toBeLessThanOrEqual(seen.nav + 1);
+      // Short: wide enough for the figure, and never more than half of its row.
+      for (const [width, row] of seen.numbers) { expect(width, id).toBeGreaterThanOrEqual(100); expect(width, id).toBeLessThanOrEqual(row / 2); }
       expect(await overflow(), id).toBeLessThanOrEqual(0);
     }
   });
@@ -241,29 +218,22 @@ describe('Calculators worksheets', { timeout: 120000 }, () => {
     expect(edges.result).toBeGreaterThan(Number(edges.controls[0].split('-')[1]));
   });
   it.each([[1440, 900], [844, 390], [720, 450]])('at %i × %i px, the result beside the questions stops just below the bars that stay on screen', async (width, height) => {
-    await open('#/encounter', { width, height });
-    await enterInEncounter({ diagnosis: 'ischemic', age: '71' });
-    await go('#/tools/has-bled');
+    await open('#/tools/has-bled', { width, height });
     await result('has-bled').waitFor();
-    // On a short screen the header and the case bar scroll away, and the result must not leave a gap for them.
-    const gap = await card('has-bled').locator('.calc-outcome').evaluate(node => parseFloat(getComputedStyle(node).top) - ['.workspace-header', '.case-bar'].reduce((sum, selector) => {
-      const bar = document.querySelector(selector);
-      return getComputedStyle(bar).position === 'sticky' ? sum + bar.offsetHeight : sum;
-    }, 0));
+    // On a short screen the header scrolls away, and the result must not leave a gap for it.
+    const gap = await card('has-bled').locator('.calc-outcome').evaluate(node => parseFloat(getComputedStyle(node).top) - (bar => getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight : 0)(document.querySelector('.workspace-header')));
     expect(gap).toBeGreaterThanOrEqual(8);
     expect(gap).toBeLessThanOrEqual(16);
   });
-  it('never leaves keyboard focus under the result band, the docked nav or the case bar (WCAG 2.4.11)', async () => {
-    await open('#/encounter', { width: 360, height: 700 });
-    await enterInEncounter({ diagnosis: 'tia', age: '71', sex: 'F' });
-    await go('#/tools/canadian-tia');
+  it('never leaves keyboard focus under the result band, the docked nav or the header (WCAG 2.4.11)', async () => {
+    await open('#/tools/canadian-tia', { width: 360, height: 700 });
     await result('canadian-tia').waitFor();
     await card('canadian-tia').getByRole('radio').first().focus();
     const covered = [];
     for (let index = 0; index < calculators.find(item => item.id === 'canadian-tia').fields.length; index += 1) {
       covered.push(...await page.evaluate(() => {
         const box = target => target.getBoundingClientRect(), focus = box(document.activeElement);
-        return ['.case-bar', '#calc-canadian-tia .calc-result', '.workspace-secondary'].filter(selector => { const bar = box(document.querySelector(selector)); return focus.top < bar.bottom - 1 && focus.bottom > bar.top + 1; }).map(selector => `${document.activeElement.closest('.calc-item')?.textContent} under ${selector}`);
+        return ['.workspace-header', '#calc-canadian-tia .calc-result', '.workspace-secondary'].filter(selector => { const bar = box(document.querySelector(selector)); return focus.top < bar.bottom - 1 && focus.bottom > bar.top + 1; }).map(selector => `${document.activeElement.closest('.calc-item')?.textContent} under ${selector}`);
       }));
       await page.keyboard.press('Tab');
     }
@@ -283,18 +253,18 @@ describe('Calculators worksheets', { timeout: 120000 }, () => {
     await yes.waitFor();
     // Unanswered shows neither, and the worksheet says so.
     expect(await chosen()).toEqual([false, false]);
-    expect(await result('wfns').textContent()).toContain('2 items unanswered');
+    expect(await result('wfns').textContent()).toContain('3 items unanswered');
     const target = await yes.evaluate(node => { const { width, height } = node.getBoundingClientRect(); return [width, height]; });
     for (const size of target) expect(size).toBeGreaterThanOrEqual(44);
     await yes.click();
     expect(await chosen()).toEqual([true, false]);
-    expect(await result('wfns').textContent()).toContain('1 item unanswered');
+    expect(await result('wfns').textContent()).toContain('2 items unanswered');
     await no.click();
     expect(await chosen()).toEqual([false, true]);
     await page.waitForTimeout(600);
     await no.click();
     expect(await chosen()).toEqual([false, false]);
-    expect(await result('wfns').textContent()).toContain('2 items unanswered');
+    expect(await result('wfns').textContent()).toContain('3 items unanswered');
     // An accidental double tap still answers.
     await page.waitForTimeout(600);
     await yes.dblclick();
@@ -347,32 +317,34 @@ describe('Calculators worksheets', { timeout: 120000 }, () => {
     expect(await yes.isChecked()).toBe(true);
     expect(await rings()).toEqual([0, 2]);
   });
-  it('asks for a missing Encounter age and sex in place, and only shows documented ones', async () => {
+  it('asks for the age and sex in place, and shows them in every other worksheet that needs them', async () => {
     await open('#/tools/chadsvasc', PHONE);
     await result('chadsvasc').waitFor();
-    const age = card('chadsvasc').getByLabel('Age (years)', { exact: true });
+    const age = id => card(id).getByLabel('Age (years)', { exact: true });
     expect(await focusName()).toBe('Age (years)');
-    expect(await age.evaluate(node => document.getElementById(node.getAttribute('aria-describedby')).textContent)).toBe('Also entered in the Encounter');
     await page.keyboard.type('71');
+    expect(await age('chadsvasc').evaluate(node => document.getElementById(node.getAttribute('aria-describedby')).textContent)).toBe('Scores +1 point');
     await card('chadsvasc').getByLabel('Sex', { exact: true }).selectOption('F');
     for (const no of await card('chadsvasc').getByRole('radio', { name: 'No', exact: true }).all()) await no.check();
     // Applicability No: the worksheet says why; Yes scores age 65–74 (1) and female sex (1).
     expect(await result('chadsvasc').textContent()).toContain('Not scored: Nonvalvular atrial fibrillation confirmed');
     await answer('chadsvasc', 'Nonvalvular atrial fibrillation confirmed', 'Yes');
-    expect(await result('chadsvasc').textContent()).toBe('CHA₂DS₂-VASc: 2/9');
-    await go('#/encounter');
-    expect(await page.locator('#input-age').inputValue()).toBe('71');
-    expect(await page.locator('#tabpanel-encounter').getByLabel('Sex', { exact: true }).inputValue()).toBe('F');
+    await expect.poll(() => result('chadsvasc').textContent()).toBe('CHA₂DS₂-VASc: 2/9');
+    // Another tab and back keeps the entries.
+    await go('#/trials');
+    await page.getByRole('heading', { level: 1, name: 'Trials' }).waitFor();
+    await go('#/tools/crcl');
+    await result('crcl').waitFor();
+    expect(await age('crcl').inputValue()).toBe('71');
+    expect(await card('crcl').getByLabel('Sex', { exact: true }).inputValue()).toBe('F');
     await go('#/tools/chadsvasc');
-    await result('chadsvasc').waitFor();
-    expect(await card('chadsvasc').locator('.calc-shared').textContent()).toBe('From Encounter: Age 71 y (+1 point) · Sex Female Edit in Encounter');
-    expect(await card('chadsvasc').getByLabel('Age (years)', { exact: true }).count()).toBe(0);
+    expect(await result('chadsvasc').textContent()).toBe('CHA₂DS₂-VASc: 2/9');
   });
-  it('finishes STOP-BANG and the DOAC check in place: weight and height too, counted as items of the worksheet', async () => {
+  it('finishes STOP-BANG in place, and carries its weight to the DOAC check', async () => {
     await open('#/tools/stop-bang', PHONE);
     const sheet = card('stop-bang');
     await result('stop-bang').waitFor();
-    // Its own five items and the four Encounter values, each once and nothing about a missing Encounter value.
+    // Its own five items and the four shared values, each once.
     expect(await result('stop-bang').textContent()).toBe('STOP-BANG: Pending — 9 items unanswered');
     for (const [label, value] of [['Age (years)', '71'], ['Weight (kg)', '120'], ['Height (cm)', '17'], ['Measured neck circumference (cm)', '43']]) await sheet.getByLabel(label, { exact: true }).fill(value);
     const height = sheet.getByLabel('Height (cm)', { exact: true });
@@ -383,29 +355,15 @@ describe('Calculators worksheets', { timeout: 120000 }, () => {
     for (const [label, text] of [['Loud snoring (+1)', 'Yes'], ['Frequent daytime tiredness / sleepiness (+1)', 'No'], ['Observed stopping breathing during sleep (+1)', 'No'], ['High blood pressure or treatment for hypertension (+1)', 'Yes']]) await answer('stop-bang', label, text);
     // Snoring, pressure, BMI 41.5 (over 35), age over 50, neck over 40 cm and male sex: 6 of 8.
     expect(await result('stop-bang').textContent()).toBe('STOP-BANG: 6/8 — BMI 41.5 kg/m²');
-    await go('#/encounter');
-    expect(await page.locator('#input-weight').inputValue()).toBe('120');
-    await go('#/tools/stop-bang');
-    await result('stop-bang').waitFor();
-    expect(await sheet.locator('.calc-shared').textContent()).toBe('From Encounter: Age 71 y (+1 point) · Sex Male · Weight 120 kg · Height 170 cm Edit in Encounter');
     await go('#/tools/doac-label');
     await result('doac-label').waitFor();
-    expect(await card('doac-label').getByLabel('Weight (kg)', { exact: true }).count()).toBe(0);
-    expect(await card('doac-label').locator('.calc-shared').textContent()).toContain('Weight 120 kg');
+    expect(await card('doac-label').getByLabel('Weight (kg)', { exact: true }).inputValue()).toBe('120');
   });
-  it('leads from a value it cannot ask for to that value in the Encounter', async () => {
-    await open('#/tools/wfns', PHONE);
-    await result('wfns').waitFor();
-    expect(await card('wfns').locator('.calc-shared').textContent()).toContain('GCS not documented');
-    await card('wfns').getByRole('link', { name: 'Edit in Encounter', exact: true }).click();
-    await poll(() => page.evaluate(() => Boolean(document.activeElement.closest('#calc-gcs')))).toBe(true);
-  });
-  it('clears a worksheet only after a confirmation, with its review and the score it put in the Encounter', async () => {
-    await open('#/encounter', PHONE);
-    await enterInEncounter({ diagnosis: 'tia', age: '71' });
-    await go('#/tools/abcd2');
-    const sheet = card('abcd2'), clear = sheet.getByRole('button', { name: 'Clear entries', exact: true });
+  it('clears a worksheet only after a confirmation, and keeps the shared values', async () => {
+    await open('#/tools/abcd2', PHONE);
+    const sheet = card('abcd2'), clear = sheet.getByRole('button', { name: 'Clear entries', exact: true }), age = sheet.getByLabel('Age (years)', { exact: true });
     await result('abcd2').waitFor();
+    await age.fill('71');
     expect(await clear.isDisabled()).toBe(true);
     await answer('abcd2', 'Clinical TIA diagnosis confirmed', 'Yes');
     await sheet.getByLabel('First BP after TIA: systolic (mmHg)').fill('150');
@@ -415,24 +373,15 @@ describe('Calculators worksheets', { timeout: 120000 }, () => {
     await answer('abcd2', 'History of diabetes (+1)', 'No');
     // Age ≥60 (1), BP ≥140/90 (1), weakness (2), ≥60 min (2).
     expect(await result('abcd2').textContent()).toBe('ABCD²: 6/7');
-    await sheet.getByRole('checkbox', { name: 'Inputs and source limits reviewed' }).check();
-    await sheet.getByRole('button', { name: 'Use in Encounter', exact: true }).click();
-    await sheet.getByText('In Encounter: 6', { exact: true }).waitFor();
-    // The answer already given, given again, is no edit: the review and the Encounter score stay.
-    await radio('abcd2', 'History of diabetes (+1)', 'No').press('n');
-    expect(await sheet.getByRole('checkbox', { name: 'Inputs and source limits reviewed' }).isChecked()).toBe(true);
-    expect(await sheet.getByText('In Encounter: 6', { exact: true }).count()).toBe(1);
     const asked = [];
     page.on('dialog', async dialog => { asked.push(dialog.message()); await (asked.length === 1 ? dialog.dismiss() : dialog.accept()); });
     await clear.click();
     expect(await result('abcd2').textContent()).toBe('ABCD²: 6/7');
     await clear.click();
-    expect(asked).toEqual(Array(2).fill('Clear all ABCD² entries? Encounter values stay.'));
+    expect(asked).toEqual(Array(2).fill('Clear all ABCD² entries? Shared age, sex, weight and height stay.'));
     expect(await result('abcd2').textContent()).toBe('ABCD²: Pending — 6 items unanswered');
-    expect(await sheet.getByRole('checkbox', { name: 'Inputs and source limits reviewed' }).isChecked()).toBe(false);
-    expect(await sheet.getByText('In Encounter: 6', { exact: true }).count()).toBe(0);
-    expect(await radio('abcd2', 'Clinical TIA diagnosis confirmed', 'Yes').evaluate(node => node === document.activeElement && !node.checked)).toBe(true);
-    expect(await sheet.locator('.calc-shared').textContent()).toContain('Age 71 y');
+    expect(await radio('abcd2', 'Clinical TIA diagnosis confirmed', 'Yes').isChecked()).toBe(false);
+    expect(await age.evaluate(node => node === document.activeElement && node.value)).toBe('71');
   });
   it.each([['aspects-regions', 'Caudate', 10], ['pc-aspects-regions', 'Pons (2 points)', 8]])('%s: names the finding once above its regions, and in full for assistive technology', async (id, first, regions) => {
     await open(`#/tools/${id}`, PHONE);
@@ -443,19 +392,34 @@ describe('Calculators worksheets', { timeout: 120000 }, () => {
     expect(await controls.first().evaluate(node => node.previousElementSibling.textContent)).toBe(first);
     expect(await card(id).getByText('Early ischemic change', { exact: true }).count()).toBe(1);
   });
-});
-
-describe('Encounter calculator links', { timeout: 60000 }, () => {
-  it('stand apart where they wrap on a phone', async () => {
-    await open('#/encounter', PHONE);
-    await enterInEncounter({ diagnosis: 'ischemic' });
-    const links = page.locator('#tabpanel-encounter nav .tool-links');
-    await links.waitFor({ state: 'attached' });
-    const rows = await links.evaluate(node => {
-      for (let details = node.closest('details'); details; details = details.parentElement.closest('details')) details.open = true;
-      return [...new Set([...node.querySelectorAll('a')].map(link => { const { top, bottom } = link.getBoundingClientRect(); return `${top} ${bottom}`; }))].map(row => row.split(' ').map(Number));
-    });
-    expect(rows.length).toBeGreaterThan(1);
-    for (let index = 1; index < rows.length; index += 1) expect(rows[index][0] - rows[index - 1][1]).toBeGreaterThanOrEqual(8);
+  const nihssItem = name => card('nihss').getByRole('radiogroup', { name, exact: true });
+  const nihssFilled = count => `NIHSS: 0/42 — ${count} items set to 0 together, not scored individually`;
+  it('NIHSS: a digit answers the item and moves on, U only where allowed, Delete clears', async () => {
+    await open('#/tools/nihss', WIDE);
+    await nihssItem('1a. Level of Consciousness').getByRole('radio').first().focus();
+    await page.keyboard.press('0');
+    expect(await nihssItem('1b. LOC Questions').locator(':focus').count()).toBe(1);
+    await page.keyboard.press('u');
+    expect(await nihssItem('1b. LOC Questions').locator(':checked').count()).toBe(0);
+    await page.keyboard.press('2');
+    await nihssItem('1b. LOC Questions').locator(':checked').press('Delete');
+    expect(await result('nihss').textContent()).toBe('NIHSS: Pending — 14 items unanswered');
+  });
+  it('NIHSS: counts the items set to 0 together until each is scored by its digit', async () => {
+    await open('#/tools/nihss', WIDE);
+    await nihssItem('1a. Level of Consciousness').getByRole('radio').first().check({ force: true });
+    page.once('dialog', dialog => dialog.accept());
+    await card('nihss').getByRole('button', { name: 'Set the rest to 0', exact: true }).click();
+    expect(await result('nihss').textContent()).toBe(nihssFilled(14));
+    await nihssItem('1b. LOC Questions').locator(':checked').press('0');
+    expect(await result('nihss').textContent()).toBe(nihssFilled(13));
+  });
+  it('NIHSS: a tap on the 0 already chosen also scores the item', async () => {
+    await open('#/tools/nihss', WIDE);
+    await nihssItem('1a. Level of Consciousness').getByRole('radio').first().check({ force: true });
+    page.once('dialog', dialog => dialog.accept());
+    await card('nihss').getByRole('button', { name: 'Set the rest to 0', exact: true }).click();
+    await nihssItem('1c. LOC Commands').locator(':checked').click({ force: true });
+    expect(await result('nihss').textContent()).toBe(nihssFilled(13));
   });
 });

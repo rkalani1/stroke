@@ -38,7 +38,6 @@
   ],
 
   "exemptFiles": [
-    "src/institutional-protocols.local.example.js",
     "scripts/check-no-institutional-leak.mjs",
     "COMPLIANCE.md",
     "SECURITY.md"

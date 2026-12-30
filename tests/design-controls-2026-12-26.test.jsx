@@ -1,7 +1,6 @@
-// Selection controls and page counts, 2026-12-26: the dark disabled checkbox, the segmented control's pointer
+// Selection controls and page counts, 2026-12-26: the segmented control's pointer
 // response and the count line the three workspace surfaces share, built from source in Chromium like
-// tests/calculators-layout-2026-12-25.test.jsx. Expected values come from the stated rules — one disabled
-// language for every control (shell.css "disabled buttons"), "hover only darkens an unselected boundary ... or
+// tests/calculators-layout-2026-12-25.test.jsx. Expected values come from the stated rules — "hover only darkens an unselected boundary ... or
 // its label" in the selected-states comment block, and one heading rhythm set on .workspace-heading — not from
 // the implementation's output.
 import fs from 'node:fs';
@@ -48,54 +47,12 @@ async function open(hash, viewport, colorScheme = 'light') {
     return route.fulfill({ status: 404, body: 'Not found' });
   });
   await page.goto(`${ORIGIN}${hash}`);
-  await page.locator('#tabpanel-encounter').waitFor({ state: 'attached' });
+  await page.locator('#workspace-main').waitFor({ state: 'attached' });
 }
 const go = hash => page.evaluate(value => { location.hash = value; }, hash);
-// The theme <select> is behind the More panel; the shell reads the same attribute either way.
-const theme = value => page.evaluate(name => { document.documentElement.dataset.theme = name; }, value);
 const token = name => page.evaluate(property => getComputedStyle(document.documentElement).getPropertyValue(property).trim(), name);
 // "rgb(23 47 59)" from a token and "rgb(23, 47, 59)" from a computed colour are the same three numbers.
 const channels = value => value.match(/\d+(?:\.\d+)?/g).slice(0, 3).join(',');
-
-describe('a disabled checkbox says "unavailable", not "ticked"', { timeout: 60000 }, () => {
-  // Chromium's dark unticked box is a flat #3B3B3B fill with square corners at full opacity: beside the app's
-  // own outlined box it reads as ticked, so a clinician sees a worksheet attested that is not. The app paints
-  // every dark unticked box itself and dims the disabled one the way it dims a disabled button.
-  it('dark: a disabled worksheet attestation keeps the app box and dims to the disabled-button opacity', async () => {
-    await open('#/tools/abcd2', WIDE, 'dark');
-    await theme('dark');
-    const box = page.locator('.calc-attest input[type="checkbox"]');
-    await expect.poll(() => box.evaluate(el => el.disabled)).toBe(true);
-    const painted = await box.evaluate(el => {
-      const style = getComputedStyle(el);
-      return { appearance: style.appearance, opacity: style.opacity, background: style.backgroundColor, borderWidth: style.borderWidth, borderColor: style.borderColor, borderRadius: style.borderRadius };
-    });
-    expect(painted.appearance).toBe('none');
-    expect(painted.borderWidth).toBe('1px');
-    expect(painted.borderRadius).toBe('3px');
-    expect(channels(painted.background)).toBe(channels(await token('--surface-2')));
-    expect(channels(painted.borderColor)).toBe(channels(await token('--c-line-control')));
-    // The one disabled language: the worksheet's own "Use in Encounter" button is disabled on the same screen.
-    const button = page.locator('#calc-abcd2 button:disabled').first();
-    expect(painted.opacity).toBe(await button.evaluate(el => getComputedStyle(el).opacity));
-    expect(Number(painted.opacity)).toBeLessThan(1);
-  });
-
-  it('light: the disabled box is the browser\u2019s, as every light checkbox is', async () => {
-    await open('#/tools/abcd2', WIDE, 'light');
-    await theme('light');
-    const box = page.locator('.calc-attest input[type="checkbox"]');
-    await expect.poll(() => box.evaluate(el => el.disabled)).toBe(true);
-    expect(await box.evaluate(el => getComputedStyle(el).appearance)).toBe('auto');
-  });
-
-  it('the dark checkbox rules still stop at the Protocols surface, which this review does not touch', () => {
-    // The shared accent-colour rule reaches every tab on purpose; the two that repaint the box must not.
-    const rules = shell.split('\n').filter(line => /^html\[data-theme="dark"\].*input\[type="checkbox"\]/.test(line) && /\b(appearance|opacity):/.test(line));
-    expect(rules.length).toBe(2);
-    for (const rule of rules) expect(rule).toContain(':not([data-surface="protocols"])');
-  });
-});
 
 describe('the segmented control answers the pointer', { timeout: 60000 }, () => {
   const label = (scope, text) => page.locator(`${scope} .segmented label`).filter({ hasText: text }).first();
@@ -105,8 +62,8 @@ describe('the segmented control answers the pointer', { timeout: 60000 }, () => 
   // tiles) moves under the pointer; the segmented control was the one that stayed inert. Its segments have no
   // boundary of their own, so the label darkens to the body ink instead.
   it('an answered control: the unchosen segment darkens to --ink, and the chosen one does not move', async () => {
-    await open('#/encounter', WIDE);
-    const chosen = label('#tabpanel-encounter', 'Telephone'), other = label('#tabpanel-encounter', 'Video');
+    await open('#/tools/crcl', WIDE);
+    const chosen = label('#calc-crcl', 'kg'), other = label('#calc-crcl', 'lb');
     await expect.poll(() => chosen.locator('input').isChecked()).toBe(true);
     const [ink, ink2] = [await token('--ink'), await token('--ink-2')];
     expect(channels((await paint(other)).color)).toBe(channels(ink2));
@@ -130,8 +87,8 @@ describe('the segmented control answers the pointer', { timeout: 60000 }, () => 
   });
 
   it('the focus ring is still the 2 px --c-focus outline, hovered or not', async () => {
-    await open('#/encounter', WIDE);
-    const other = label('#tabpanel-encounter', 'Video');
+    await open('#/tools/crcl', WIDE);
+    const other = label('#calc-crcl', 'lb');
     await other.locator('input').focus();
     await other.hover();
     const ring = await other.locator('span').evaluate(el => { const style = getComputedStyle(el); return { width: style.outlineWidth, color: style.outlineColor, offset: style.outlineOffset }; });
@@ -156,7 +113,7 @@ describe('one count line under the three page titles', { timeout: 90000 }, () =>
   }, selector);
 
   it.each([['wide', WIDE], ['phone', PHONE]])('%s: the same element, class, size and colour on all three', async (name, viewport) => {
-    await open('#/encounter', viewport);
+    await open('#/fte', viewport);
     const lines = [];
     for (const [hash, selector] of SURFACES) {
       await go(hash);
@@ -176,7 +133,7 @@ describe('one count line under the three page titles', { timeout: 90000 }, () =>
   });
 
   it('the status role is on the two counts that change, and not on the one fixed at build', async () => {
-    await open('#/encounter', WIDE);
+    await open('#/fte', WIDE);
     const roles = {};
     for (const [hash, selector] of SURFACES) {
       await go(hash);

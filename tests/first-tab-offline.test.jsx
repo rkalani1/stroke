@@ -61,7 +61,7 @@ async function open(states, controlled) {
     return files.has(relative) ? route.fulfill({ contentType: 'text/javascript', body: files.get(relative) }) : route.fulfill({ status: 404, body: '' });
   });
   await page.goto(ORIGIN);
-  await page.locator('#tabpanel-encounter').waitFor();
+  await page.locator('#workspace-main').waitFor();
 }
 const enter = (name, state) => page.evaluate(([n, s]) => window.sw.enter(n, s), [name, state]);
 const control = name => page.evaluate(n => window.sw.control(n), name);

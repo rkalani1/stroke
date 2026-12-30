@@ -5,7 +5,7 @@
     {
       "file": "src/guidelines/ais-2026.json",
       "originalSha256": "d83212f2d8382831935ccf8e2cbc27f34e46b62303fd599ae9f87d9b3bb67741",
-      "maintainedSha256": "c722aa51d5355100fac83f5d757e42f9f318925887ba06d981e40251c084499c",
+      "maintainedSha256": "779c4bed9e9e480d8a9e5361a49f111b135130a43ebd09f92d5e78577cbe9f38",
       "retainedRecommendations": [
         {
           "id": "ais-2026-46",
@@ -237,147 +237,9 @@
       "reason": "Verbatim retained recommendation projection; original review and publication-update metadata unchanged. Archived transcription coverage is provenance only."
     },
     {
-      "file": "src/guidelines/ich-2022.json",
-      "originalSha256": "036a2a35390ca99a6e6b3517ce1914d9d11a29b288f30a3c8f99bec59e41326c",
-      "maintainedSha256": "af7e9051bed55183b984644af5fe7e9eabbdc29a699884d026a2f29adeb0e5b8",
-      "retainedRecommendations": [
-        {
-          "id": "ich-2022-8",
-          "sha256": "fe18cad0321904306d0b7274d4f88d5c434bfd0c384781e767cf71280c3a5594"
-        },
-        {
-          "id": "ich-2022-9",
-          "sha256": "75b83ce637595c21b505c04319db8c60d0a50d9975484627c1bcc5e943cd3b28"
-        },
-        {
-          "id": "ich-2022-10",
-          "sha256": "7b697b667897fd71788c3db2045e0bd16450d17bdc2e626d019443a9e2b98dae"
-        },
-        {
-          "id": "ich-2022-11",
-          "sha256": "f9972ba139ab245416c646ff3619a2d5e5390594f958d00c1d1b556113ef4f77"
-        },
-        {
-          "id": "ich-2022-12",
-          "sha256": "3a954e9c06c00aa9ce4c383232e467c2b6533b11ba4518b7db654b34754f817b"
-        },
-        {
-          "id": "ich-2022-18",
-          "sha256": "3120ad484378c96658acde2d34cdf35265ed7d30fab64e3a4d765d356f4122b0"
-        },
-        {
-          "id": "ich-2022-19",
-          "sha256": "402c0594a7920a4cda3c23a2fe31663c32f52e8f815c2a16377d7d46d79a3f54"
-        },
-        {
-          "id": "ich-2022-20",
-          "sha256": "c3394b8a936138ec700b6134b0c23fdf83b27fff5ae4174f917b401b91dab06d"
-        },
-        {
-          "id": "ich-2022-21",
-          "sha256": "553c689dbabb0faca2edfe817eaca357a637a6f9ea1752c639091da2c209873f"
-        },
-        {
-          "id": "ich-2022-22",
-          "sha256": "2921980e2797b7e327a89f397b215aadaf4eccb9549ebb47ad332d0405b49e33"
-        },
-        {
-          "id": "ich-2022-23",
-          "sha256": "fd6e1fe2589678a93e9dd2d7e91d34210f3fa47a708d4a491c5c6de48e3d1063"
-        },
-        {
-          "id": "ich-2022-24",
-          "sha256": "252aa44b4d55cc304322be43b25779185f94b347a821278a1085d0d027d18a04"
-        },
-        {
-          "id": "ich-2022-25",
-          "sha256": "aa5dcafdc478cfd0243051b00d93193a607ff327df3eaea20a40138e8a3fd4fc"
-        },
-        {
-          "id": "ich-2022-26",
-          "sha256": "adda41385bd3b616a17cbf418e32b9e4797e9caf2863dd45186ab290f1bb2562"
-        },
-        {
-          "id": "ich-2022-27",
-          "sha256": "f449d55fa957004a3f8ee8671a345807a10ef2564bce832f91b2425bdd161fdb"
-        },
-        {
-          "id": "ich-2022-28",
-          "sha256": "3dfe0497878bc4c298db9faf492789ad6e6294636d22bc8154c1aa10067c38fc"
-        },
-        {
-          "id": "ich-2022-29",
-          "sha256": "3d2d2edd79bd30727ba327a02dc4ed789574f2a4bd238c5b677e0af208c44855"
-        },
-        {
-          "id": "ich-2022-30",
-          "sha256": "3accbe7d4f4cc5763535807ff02ef00d18cd94963d16804648947f8fdc1d6171"
-        },
-        {
-          "id": "ich-2022-31",
-          "sha256": "57faaa95ff6029cdaa25830cad85274242e213d5160e25957bf5c1ec36a8f77b"
-        },
-        {
-          "id": "ich-2022-32",
-          "sha256": "61f3a374a5977952c9db63812fdd0aaeae09ffd6cfe91cc493f5ee5f9a416920"
-        },
-        {
-          "id": "ich-2022-33",
-          "sha256": "cb309f4d2506793e70b21993a009351748a0ab87ec4f7125b32b4ec758479cb5"
-        },
-        {
-          "id": "ich-2022-34",
-          "sha256": "531e2bf7b0b4adb95b7f3cc8a8322bb4e893034cfeb3de5639c09c2f69264169"
-        },
-        {
-          "id": "ich-2022-35",
-          "sha256": "a1dc19e03c07e7587051c5fe0e76f5017c4cd58a44d5dc525b96b97f8f0925f6"
-        },
-        {
-          "id": "ich-2022-36",
-          "sha256": "71da6a13fc61a1e383896e7ff59d79ee242a52c8fd929ff4cf45deb28892da6c"
-        },
-        {
-          "id": "ich-2022-37",
-          "sha256": "5f473324c4c6d0c0c2bfd8b6abeaede209092d3f1926ff68f0c333c3234b9ae9"
-        },
-        {
-          "id": "ich-2022-38",
-          "sha256": "bd85b348022578c4c4dad6033f7400435b87b3d123be7786d7439d07111e6a32"
-        },
-        {
-          "id": "ich-2022-39",
-          "sha256": "596d69355efbe6c6d0ea82485a8b3468dae1e019c4f19d56ae9ca34a9eb46f82"
-        },
-        {
-          "id": "ich-2022-62",
-          "sha256": "c1b7e351277464ef185aeb009af1a47ea46cf85309341258994d46878a599d71"
-        },
-        {
-          "id": "ich-2022-89",
-          "sha256": "f811237c5a8933980d267835525e4e2b429bb40b1b441b0c07ddb436d04c52c9"
-        },
-        {
-          "id": "ich-2022-92",
-          "sha256": "c8769cead83ef40cc0a8f3e1c5d11af23ae42195850a418aaae8739d6c49d01e"
-        },
-        {
-          "id": "ich-2022-93",
-          "sha256": "cd1e6386c314ecd8b5998762c468417c4c279e7ecf5c31f6089486601c8d7a15"
-        },
-        {
-          "id": "ich-2022-94",
-          "sha256": "84deaedc88fae75bb5f756cc6a3d5722d1944b7130fbbcb9aca499b33556bca3"
-        }
-      ],
-      "retiredRecommendationCount": 92,
-      "archiveRef": "archive/pre-encounter-first-20261001-4f8e99d",
-      "reason": "Verbatim retained recommendation projection; original review and publication-update metadata unchanged. Archived transcription coverage is provenance only."
-    },
-    {
       "file": "src/guidelines/ncs-neuroprognostication-ais-2026.json",
       "originalSha256": "63da59ff0803f0430af272a6a18bd9a937e694695aef4d34bbbe0f9cc5c693b1",
-      "maintainedSha256": "48fbcbb0fe95a48afdfe7d1d0147d160924f83bc2fdf99db9f6bad285b4df362",
+      "maintainedSha256": "fb7b7d272ef05f6903cfe67feb6ba2441c8772b5068b965edaec9307f6e7e59f",
       "retainedRecommendations": [
         {
           "id": "ncs-neuroprognostication-ais-2026-12",
@@ -403,7 +265,7 @@
     {
       "file": "src/guidelines/ncs-reversal-2026.json",
       "originalSha256": "85b458569a225f80be7f53548097deb584f44b2d1dca1cc252775415f1a3f3c7",
-      "maintainedSha256": "57dd7efac56e73678ebd42e286962c18b3b0b69f544c07ad31e1e8d674d34d33",
+      "maintainedSha256": "a6ea6c615b56602c0fb3cb42deb09c99116058665b1acf9d1db03487fea1dc44",
       "retainedRecommendations": [
         {
           "id": "ncs-reversal-2026-1-1",
@@ -475,7 +337,7 @@
     {
       "file": "src/guidelines/svin-large-core-2025.json",
       "originalSha256": "06d64dc3d8f3ad9cd13c22f3098a2b4c27dd8d0440bc86d8f5522ac8b49b7ef5",
-      "maintainedSha256": "dd0176a9a26b1f5e25f7f8569a5f8f7235f4a8ce57f78c5a1fed40f92afbea71",
+      "maintainedSha256": "7533e8361ab6e23e9253fc9c0826483a928b60bde0d4f940d9e8709f8fbd8559",
       "retainedRecommendations": [
         {
           "id": "original-source-order-1",

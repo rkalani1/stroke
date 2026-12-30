@@ -1,7 +1,7 @@
-# Stroke Encounter MCP client
+# Stroke MCP server
 
-The local stdio server wraps the same retained pure helpers as the synthetic
-Encounter workspace. It does not start an AI runtime or contact remote sources.
+The local stdio server wraps the same pure functions as the Calculators
+worksheets on the synthetic site. It does not start an AI runtime or contact remote sources.
 Run `npm ci --prefix mcp`, `npm run agent:assets`, then `npm --prefix mcp run smoke`.
 Configure the MCP client to execute `node` with the absolute `mcp/server.mjs` path.
 
@@ -47,11 +47,9 @@ Schema 2 deliberately retires `search_trials`, `get_trial`, `list_guidelines`,
 advertising and produce the MCP unavailable-tool error when called. Retained
 names and input contracts remain available; alteplase now rejects malformed or
 out-of-range input and uses the exact formula split before display rounding.
-Protected institutional instructions are not promoted into universal agent doses.
 
-The retired static URLs (`data/guidelines/*.json`, and `active-trials`,
-`completed-trials`, `labels` and `topics` in `data/atlas/`; full list in
-`docs/retired-endpoints.json`) return explicit retirement envelopes
+The retired static URLs (`data/guidelines/*.json`, `data/atlas/*.json` and
+`data/generic-protocols.json`; full list in `docs/retired-endpoints.json`) return explicit retirement envelopes
 with `data: null`, `_meta.status: "retired"`, replacement `/data/sources.json`,
 and archive `archive/pre-encounter-first-20261001-4f8e99d`. Pages may still use HTTP
 200 for these static files: inspect the status. Full historical content is at the

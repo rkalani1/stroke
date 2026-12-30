@@ -1,7 +1,7 @@
 {
   "_meta": {
     "name": "stroke",
-    "appVersion": "7.27.0",
+    "appVersion": "8.0.0",
     "schemaVersion": "2.0.0",
     "baseUrl": "https://rkalani1.github.io/stroke",
     "license": "Synthetic educational reference content for qualified review. No warranty.",
@@ -13,33 +13,13 @@
     "https://rkalani1.github.io/stroke/data/trials.json",
     "https://rkalani1.github.io/stroke/data/clinical-reference.json",
     "https://rkalani1.github.io/stroke/data/sources.json",
-    "https://rkalani1.github.io/stroke/data/calculators-index.json",
-    "https://rkalani1.github.io/stroke/data/atlas/recommendations.json",
-    "https://rkalani1.github.io/stroke/data/atlas/claims.json",
-    "https://rkalani1.github.io/stroke/data/atlas/citations.json",
-    "https://rkalani1.github.io/stroke/data/management-cards.json",
-    "https://rkalani1.github.io/stroke/data/generic-protocols.json"
+    "https://rkalani1.github.io/stroke/data/calculators-index.json"
   ],
   "routes": [
     {
-      "route": "#/encounter",
-      "label": "Synthetic Encounter workspace",
-      "url": "https://rkalani1.github.io/stroke/#/encounter"
-    },
-    {
-      "route": "#/protocols",
-      "label": "Protected example protocols",
-      "url": "https://rkalani1.github.io/stroke/#/protocols"
-    },
-    {
-      "route": "#/protocols/ischemic",
-      "label": "Example ischemic stroke protocol",
-      "url": "https://rkalani1.github.io/stroke/#/protocols/ischemic"
-    },
-    {
-      "route": "#/protocols/ich",
-      "label": "Example ICH protocol",
-      "url": "https://rkalani1.github.io/stroke/#/protocols/ich"
+      "route": "#/tools",
+      "label": "Calculators",
+      "url": "https://rkalani1.github.io/stroke/#/tools"
     },
     {
       "route": "#/evidence",
@@ -62,17 +42,20 @@
       "url": "https://rkalani1.github.io/stroke/#/trials/database"
     },
     {
-      "route": "#/tools",
-      "label": "Calculators",
-      "url": "https://rkalani1.github.io/stroke/#/tools"
-    },
-    {
       "route": "#/fte",
       "label": "FTE calculator: faculty effort planning with example weights",
       "url": "https://rkalani1.github.io/stroke/#/fte"
     }
   ],
   "retiredEndpoints": [
+    "https://rkalani1.github.io/stroke/data/atlas/active-trials.json",
+    "https://rkalani1.github.io/stroke/data/atlas/citations.json",
+    "https://rkalani1.github.io/stroke/data/atlas/claims.json",
+    "https://rkalani1.github.io/stroke/data/atlas/completed-trials.json",
+    "https://rkalani1.github.io/stroke/data/atlas/labels.json",
+    "https://rkalani1.github.io/stroke/data/atlas/recommendations.json",
+    "https://rkalani1.github.io/stroke/data/atlas/topics.json",
+    "https://rkalani1.github.io/stroke/data/generic-protocols.json",
     "https://rkalani1.github.io/stroke/data/guidelines/aan-asm-withdrawal-2021.json",
     "https://rkalani1.github.io/stroke/data/guidelines/aan-brain-death-guidance-2025.json",
     "https://rkalani1.github.io/stroke/data/guidelines/aan-consent-ais-2022.json",
@@ -185,10 +168,7 @@
     "https://rkalani1.github.io/stroke/data/guidelines/svin-mevo-dvo-evt-2026.json",
     "https://rkalani1.github.io/stroke/data/guidelines/systemic-complications-2024.json",
     "https://rkalani1.github.io/stroke/data/guidelines/tia-ed-2023.json",
-    "https://rkalani1.github.io/stroke/data/atlas/completed-trials.json",
-    "https://rkalani1.github.io/stroke/data/atlas/active-trials.json",
-    "https://rkalani1.github.io/stroke/data/atlas/topics.json",
-    "https://rkalani1.github.io/stroke/data/atlas/labels.json"
+    "https://rkalani1.github.io/stroke/data/management-cards.json"
   ],
   "archive": {
     "ref": "archive/pre-encounter-first-20261001-4f8e99d",

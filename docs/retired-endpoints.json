@@ -1,6 +1,14 @@
 {
   "archiveRef": "archive/pre-encounter-first-20261001-4f8e99d",
   "endpoints": [
+    "data/atlas/active-trials.json",
+    "data/atlas/citations.json",
+    "data/atlas/claims.json",
+    "data/atlas/completed-trials.json",
+    "data/atlas/labels.json",
+    "data/atlas/recommendations.json",
+    "data/atlas/topics.json",
+    "data/generic-protocols.json",
     "data/guidelines/aan-asm-withdrawal-2021.json",
     "data/guidelines/aan-brain-death-guidance-2025.json",
     "data/guidelines/aan-consent-ais-2022.json",
@@ -113,9 +121,6 @@
     "data/guidelines/svin-mevo-dvo-evt-2026.json",
     "data/guidelines/systemic-complications-2024.json",
     "data/guidelines/tia-ed-2023.json",
-    "data/atlas/completed-trials.json",
-    "data/atlas/active-trials.json",
-    "data/atlas/topics.json",
-    "data/atlas/labels.json"
+    "data/management-cards.json"
   ]
 }

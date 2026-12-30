@@ -46,7 +46,7 @@ describe('self-hosted fonts', () => {
     const shorthands = [...shell.matchAll(/\bfont:\s*(\d{3})\s[^;}]*var\(--(font-display|mono-font)\)/g)];
     expect(shorthands.length).toBeGreaterThan(5);
     for (const [, weight, family] of shorthands) expect(family === 'font-display' ? display : mono, `${family} ${weight}`).toContain(Number(weight));
-    // A display-font rule that lowers the weight must also switch family (the empty case-bar value).
+    // A display-font rule that lowers the weight must also switch family.
     for (const [, rule] of shell.matchAll(/\{([^{}]*font-weight:\s*(?:[1-5]00)[^{}]*)\}/g)) expect(rule).not.toMatch(/var\(--font-display\)/);
   });
 });
@@ -60,7 +60,7 @@ describe('stylesheet weight and style-recalc guards', () => {
     const walk = dir => fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap(entry =>
       entry.isDirectory() ? walk(`${dir}/${entry.name}`) : [`${dir}/${entry.name}`]);
     const scanned = ['index.html', ...walk('src').filter(file => file.endsWith('.jsx') || /^src\/(components|design)\/[^/]+\.js$/.test(file))];
-    expect(scanned.length).toBeGreaterThan(20);
+    expect(scanned.length).toBeGreaterThan(15);
     // `bg-${tone}`, 'text-' + tone, `border-crit-${step}`, `${hue}-600`: all invisible to Tailwind's scan.
     const dynamic = /\b(?:bg|text|border|ring|fill|stroke|outline|divide)-(?:\$\{|['"`]\s*\+)|-(?:cobalt|crit|warn|ok|info|link|slate)-(?:\$\{|['"`]\s*\+)|\$\{[^}]*\}-(?:50|[1-9]00|950)\b/;
     for (const sample of ['`bg-${tone}`', "'text-' + tone", '`border-crit-${step}`', '`${hue}-600`']) expect(sample).toMatch(dynamic);
@@ -70,43 +70,6 @@ describe('stylesheet weight and style-recalc guards', () => {
   it('never keys a root style on :has() (it restyled the whole document on every keystroke)', () => {
     expect(shell).not.toMatch(/(?::root|html)[^{,]*:has\(/);
     expect(tokens).not.toMatch(/:has\(/);
-  });
-});
-
-describe('focus is never hidden by sticky chrome (WCAG 2.4.11)', () => {
-  // The Encounter section nav is 61 px (8 + 44 + 8 + 1 border) under the case bar, and Chrome reveals a
-  // date or time field by its inner segment up to about 15 px below the box, whose focus ring extends
-  // 5 px (2 px outline at a 3 px offset); the protocol breadcrumb and sub-tabs are 36 px + up to 62 px.
-  // These bars stick below the sticky header and the case bar, so root scroll padding must cover the
-  // header, the case bar and each surface's bars.
-  const paddings = surface => [...shell.matchAll(new RegExp(`html\\[data-surface="${surface}"\\]\\s*\\{\\s*scroll-padding-top:\\s*calc\\(var\\(--header-h\\)\\s*\\+\\s*var\\(--case-bar-h\\)\\s*\\+\\s*(\\d+)px\\)`, 'g'))].map(match => Number(match[1]));
-  const margins = target => [...shell.matchAll(new RegExp(`html\\[data-surface="(\\w+)"\\] ${target} \\{ scroll-margin-top: (-?\\d+)(?:px)?; \\}`, 'g'))].map(match => [match[1], Number(match[2])]);
-  const field = '\\.encounter-workflow :is\\(h2, h3, input, select, textarea, fieldset, \\.tool-target, \\.encounter-details\\)';
-  it('pads the Encounter and Protocols scrollports past their sticky bars', () => {
-    // Encounter: the section nav static (a phone or a short screen), then sticky.
-    expect(paddings('encounter')).toEqual([22, 82]);
-    expect(paddings('encounter')[0]).toBeGreaterThanOrEqual(15 + 5);
-    expect(paddings('encounter')[1]).toBeGreaterThanOrEqual(61 + 15 + 5);
-    expect(paddings('protocols')).toEqual([104]);
-    expect(paddings('protocols')[0]).toBeGreaterThanOrEqual(36 + 62);
-  });
-  it('keeps programmatic reveals where 7.8.3 lands them (header + case bar + 8 px + its margin)', () => {
-    expect(shell).toMatch(/html \{ scroll-padding-top: calc\(var\(--header-h\) \+ var\(--case-bar-h\) \+ 8px\); \}/);
-    // 7.8.3's Encounter margins: 72 px, and 8 px on a phone.
-    expect(shell).toMatch(/\n\.encounter-workflow :is\(h2, h3, input, select, textarea, fieldset, \.tool-target, \.encounter-details\) \{ scroll-margin-top: 72px; \}/);
-    expect(shell).toMatch(/\n  \.encounter-workflow :is\(h2, h3, input, select, textarea, fieldset, \.tool-target, \.encounter-details\) \{ scroll-margin-top: 8px; \}/);
-    const [shortScreen, phone, wide] = margins(field).map(([, margin]) => margin);
-    expect([paddings('encounter')[0] + shortScreen, paddings('encounter')[0] + phone, paddings('encounter')[1] + wide]).toEqual([8 + 72, 8 + 8, 8 + 72]);
-    // The skip link's main region keeps its 8 px landing on both surfaces.
-    expect(margins('#workspace-main')).toEqual([['encounter', -14], ['encounter', -74], ['protocols', -96]]);
-    // The two calculator targets without a field or tool class: 8 px where 7.8.3 shows them (phones and short
-    // screens); 82 px below the case bar on wider screens, where 7.8.3 left them under the section nav.
-    expect(margins(':is\\(#calc-defuse3, #calc-alteplase\\)')).toEqual([['encounter', -14], ['encounter', 0]]);
-    expect(paddings('encounter')[0] - 14).toBe(8);
-    expect([paddings('encounter')[0] - 14, paddings('encounter')[1] - 74, paddings('protocols')[0] - 96]).toEqual([8, 8, 8]);
-    expect(paddings('protocols')[0] + 0).toBe(8 + 96);
-    expect(shell).toMatch(/#tabpanel-protocols :is\(h2, h3, details, \[id\]\) \{ scroll-margin-top: 0; \}/);
-    expect(shell).toMatch(/\.quick-reference details\[id\] \{ scroll-margin-top: -96px; \}/);
   });
 });
 
@@ -138,7 +101,7 @@ describe('search shortcuts', () => {
     expect(opensSearch(key('k', el('BODY'), { ctrlKey: true, isComposing: true }))).toBe(false);
     expect(opensSearch(null)).toBe(false);
   });
-  it('indexes navigation, protocol sections, calculators, Evidence topics and studies, trials and external links', () => {
+  it('indexes navigation, calculators, Evidence topics and studies, trials and external links', () => {
     const data = JSON.parse(read('data/clinical-reference.json')).data;
     const index = buildSearchIndex({ ...data, trials: SEARCH_TRIALS });
     for (const group of SEARCH_GROUPS) expect(index.some(record => record.group === group), group).toBe(true);
@@ -148,7 +111,7 @@ describe('search shortcuts', () => {
     expect(count('calc:')).toBe(data.calculators.length);
     expect(count('trial:')).toBe(SEARCH_TRIALS.length);
     // Each entry is found by its own name.
-    for (const record of index.filter(item => /^(topic|study|calc|trial|tool|protocol):/.test(item.id))) {
+    for (const record of index.filter(item => /^(topic|study|calc|trial):/.test(item.id))) {
       expect(searchIndex(index, record.title, Infinity).some(hit => hit.id === record.id), record.id).toBe(true);
     }
   });
@@ -189,8 +152,10 @@ describe('Evidence bottom lines', () => {
 
 describe('offline and install copy', () => {
   it('lists every offline surface and separates links that need internet', () => {
-    const offline = read('offline.html');
-    for (const surface of ['Encounter', 'protocols', 'Trials', 'Evidence', 'Calculators']) expect(offline).toContain(surface);
+    const page = read('offline.html'), offline = page.slice(page.indexOf('<main'));
+    for (const surface of ['Calculators', 'Trials', 'Evidence', 'FTE']) expect(offline).toContain(surface);
+    // The removed tabs are not offered.
+    expect(offline).not.toMatch(/Encounter|protocol|Epic|Pulsara/i);
     expect(offline).toMatch(/<h2>Needs internet<\/h2><ul>[^]*Telestroke Map[^]*Source links[^]*new app version/);
   });
   it('pre-paints the browser chrome in the theme surface colour, matching what app.js syncs later', () => {
@@ -231,7 +196,7 @@ afterAll(async () => { await browser?.close(); });
 const poll = check => expect.poll(check, { timeout: 10000, interval: 50 });
 const searchFocused = () => page.evaluate(() => Boolean(document.activeElement?.matches('dialog.quick-search[open] input')));
 
-async function open(hash = '#/encounter', viewport = { width: 1280, height: 900 }, origin = ORIGIN) {
+async function open(hash = '#/tools', viewport = { width: 1280, height: 900 }, origin = ORIGIN) {
   context = await browser.newContext({ serviceWorkers: 'block', viewport });
   page = await context.newPage();
   page.setDefaultTimeout(15000);
@@ -244,7 +209,7 @@ async function open(hash = '#/encounter', viewport = { width: 1280, height: 900 
     return route.fulfill({ status: 404, body: 'Not found' });
   });
   await page.goto(`${origin}${hash}`);
-  await page.locator('#tabpanel-encounter').waitFor({ state: 'attached' });
+  await page.locator('#workspace-main').waitFor({ state: 'attached' });
 }
 
 // The fraction of a focused control's box that other content covers, from nine sample points.
@@ -264,19 +229,21 @@ const focusCoverage = () => page.evaluate(() => {
 
 describe('shell behaviour in Chromium', { timeout: 60000 }, () => {
   it('names the current surface on <html> for the per-surface scroll padding', async () => {
-    await open('#/encounter');
-    await poll(() => page.evaluate(() => document.documentElement.dataset.surface)).toBe('encounter');
-    await page.locator('nav[aria-label="Primary navigation"] a', { hasText: 'Protocols' }).click();
-    await poll(() => page.evaluate(() => document.documentElement.dataset.surface)).toBe('protocols');
-    await page.locator('nav[aria-label="Primary navigation"] a', { hasText: 'Evidence' }).click();
-    await poll(() => page.evaluate(() => document.documentElement.dataset.surface)).toBe('evidence');
+    await open('#/tools');
+    await poll(() => page.evaluate(() => document.documentElement.dataset.surface)).toBe('tools');
+    for (const [tab, surface] of [['Trials', 'trials'], ['Evidence', 'evidence'], ['FTE', 'fte']]) {
+      await page.locator('nav[aria-label="Primary navigation"] a', { hasText: tab }).click();
+      await poll(() => page.evaluate(() => document.documentElement.dataset.surface)).toBe(surface);
+    }
   });
   it('typing "/" in a field types it; "/" elsewhere leaves search closed; Ctrl+K opens it', async () => {
-    await open('#/encounter');
-    await page.locator('#input-sbp').focus();
-    await page.keyboard.type('172/');
+    await open('#/tools');
+    const field = page.getByLabel('Find a calculator');
+    await field.focus();
+    await page.keyboard.type('ABC/');
     expect(await page.locator('dialog.quick-search[open]').count()).toBe(0);
-    await page.locator('#input-sbp').evaluate(node => node.blur());
+    expect(await field.inputValue()).toBe('ABC/');
+    await field.evaluate(node => node.blur());
     // The shell's handler claims a shortcut with preventDefault; it leaves a bare "/" alone (WCAG 2.1.4).
     expect(await page.evaluate(() => { const event = new KeyboardEvent('keydown', { key: '/', bubbles: true, cancelable: true }); document.body.dispatchEvent(event); return event.defaultPrevented; })).toBe(false);
     await page.keyboard.press('/');
@@ -311,7 +278,7 @@ describe('shell behaviour in Chromium', { timeout: 60000 }, () => {
     if (href.startsWith('#/')) await poll(() => page.evaluate(() => location.hash)).toBe(href);
   });
   it('reopens straight after Esc, empty: neither the old close event nor the old query carries over', async () => {
-    await open('#/encounter');
+    await open('#/tools');
     await page.keyboard.press('Control+k');
     await poll(searchFocused).toBe(true);
     await page.keyboard.type('alteplase');
@@ -399,7 +366,7 @@ describe('shell behaviour in Chromium', { timeout: 60000 }, () => {
     }
   });
   it('says when it is offline what still works here and that links need internet', async () => {
-    await open('#/encounter');
+    await open('#/tools');
     const status = page.locator('.workspace-offline');
     expect(await status.textContent()).toBe('');
     await context.setOffline(true);
@@ -413,7 +380,7 @@ describe('shell behaviour in Chromium', { timeout: 60000 }, () => {
   it('never moves keyboard focus underneath the floating update notice (WCAG 2.4.11)', async () => {
     // localhost is a secure context, so the page has a service-worker container to hear the
     // worker's "update ready" message (registration itself is blocked in this harness).
-    await open('#/encounter', { width: 390, height: 844 }, 'http://localhost:4389/');
+    await open('#/tools', { width: 390, height: 844 }, 'http://localhost:4389/');
     // The announcement region is in place, empty, before any update arrives.
     const live = page.locator('#app-update-status[role="status"]');
     expect(await live.textContent()).toBe('');
@@ -433,8 +400,8 @@ describe('shell behaviour in Chromium', { timeout: 60000 }, () => {
     });
     expect(published).toBe(`${Math.ceil(height)}px`);
     expect(padding).toBeGreaterThanOrEqual(band);
-    // Walk the whole Encounter form with Tab: no stop may be entirely covered by the notice.
-    await page.evaluate(() => { for (const details of document.querySelectorAll('#tabpanel-encounter details:not([open])')) details.open = true; window.scrollTo(0, 0); document.activeElement?.blur(); });
+    // Walk open worksheets with Tab: no stop may be entirely covered by the notice.
+    await page.evaluate(() => { for (const details of document.querySelectorAll('.tools-surface details:not([open])')) details.open = true; window.scrollTo(0, 0); document.activeElement?.blur(); });
     const hidden = [];
     let stops = 0;
     for (let i = 0; i < 150; i += 1) {
@@ -454,137 +421,4 @@ describe('shell behaviour in Chromium', { timeout: 60000 }, () => {
     // ...and More keeps the deferred update reachable.
     expect(await page.locator('.workspace-utilities > summary').getAttribute('aria-label')).toBe('More utilities, update ready');
   });
-});
-
-// Where a reveal lands: the top row of the focused element, and its focus ring when one shows, must be
-// visible below every stuck sticky bar (the header, the case bar, and the surface's own section nav or
-// protocol bars). `offset` is the element's distance below the case bar, compared with 7.8.3's landing.
-const revealLanding = (selector = null) => page.evaluate(selector => {
-  const focus = selector ? document.querySelector(selector) : document.activeElement;
-  if (!focus || focus === document.body) return null;
-  const box = focus.getBoundingClientRect(), style = getComputedStyle(focus);
-  const ring = focus.matches(':focus-visible') && style.outlineStyle !== 'none' ? parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset) : 0;
-  const stuck = ['.workspace-header', '.case-bar', '.encounter-section-nav', '.protocol-breadcrumb', '.protocol-subtabs'].flatMap(bar => [...document.querySelectorAll(bar)])
-    .filter(bar => { const barStyle = getComputedStyle(bar), rect = bar.getBoundingClientRect(); return barStyle.position === 'sticky' && rect.height > 0 && Math.abs(rect.top - parseFloat(barStyle.top)) < 1; });
-  const chrome = Math.max(0, ...stuck.map(bar => bar.getBoundingClientRect().bottom));
-  const y = box.top + 3;
-  const hidden = [box.left + 4, box.left + Math.min(box.width, 200) / 2, Math.min(box.right, box.left + 200) - 4].filter(x => {
-    const hit = y >= 0 && y < innerHeight ? document.elementFromPoint(x, y) : null;
-    return !(hit && (hit === focus || focus.contains(hit) || hit.contains(focus)));
-  }).length;
-  return { id: focus.id || focus.closest('[id]')?.id || focus.tagName, top: box.top, ring, chrome, hidden, offset: box.top - document.querySelector('.case-bar').getBoundingClientRect().bottom };
-}, selector);
-
-describe('reveals land below the sticky header and bars (WCAG 2.4.11), where 7.8.3 lands them', { timeout: 60000 }, () => {
-  // Clear of every stuck bar, ring included (by at least `gap` px); when 7.8.3's landing is given, within 2 px of it.
-  const clear = (main = null, selector = null, gap = 0) => poll(async () => {
-    const land = await revealLanding(selector);
-    return Boolean(land && land.hidden === 0 && land.top - land.ring >= land.chrome + gap && (main === null || Math.abs(land.offset - main) <= 2)) || land;
-  }).toBe(true);
-  // Synthetic weight only: enough for the case bar, its links and a Next cue to show.
-  const openCase = async width => {
-    await open('#/encounter', { width, height: 900 });
-    await page.locator('#input-weight').fill('70');
-    await page.locator('.case-bar').waitFor();
-    await page.evaluate(() => { document.activeElement?.blur(); window.scrollTo(0, 0); });
-  };
-  // Put a field's top `by` px above the bottom of the stuck bars.
-  const tuckUnderBars = (selector, by) => page.evaluate(([selector, by]) => {
-    const stuck = ['.workspace-header', '.case-bar', '.encounter-section-nav'].map(bar => document.querySelector(bar))
-      .filter(bar => bar && getComputedStyle(bar).position === 'sticky' && Math.abs(bar.getBoundingClientRect().top - parseFloat(getComputedStyle(bar).top)) < 1);
-    const bottom = Math.max(...stuck.map(bar => bar.getBoundingClientRect().bottom));
-    window.scrollBy(0, document.querySelector(selector).getBoundingClientRect().top - (bottom - by));
-  }, [selector, by]);
-  for (const width of [1440, 820, 390]) {
-    // 7.8.3 lands an Encounter target 8 + 72 px below the case bar, or 8 + 8 px on a phone. A field lands 3.25rem below
-    // the scroll padding instead (82 px, 22 px on a phone), so that its label shows too.
-    const encounterLanding = width > 480 ? 80 : 16, fieldLanding = (width > 480 ? 82 : 22) + 52;
-    it(`the overview Next cue focuses the first missing entry below the section nav at ${width} px`, async () => {
-      await openCase(width);
-      await page.locator('.encounter-next-entry button', { hasText: 'Next: Working diagnosis' }).click();
-      await poll(() => page.evaluate(() => document.activeElement?.id)).toBe('input-diagnosis');
-      await clear(fieldLanding);
-    });
-    it(`the Next cue for a contradicted safety answer focuses the safety heading below the section nav at ${width} px`, async () => {
-      await openCase(width);
-      await page.locator('#input-diagnosis').selectOption('ischemic');
-      await page.locator('#input-anticoagulant').selectOption('none');
-      page.once('dialog', dialog => dialog.accept());
-      await page.locator('summary', { hasText: 'Review contraindications & concerns' }).click();
-      await page.getByRole('button', { name: 'Mark unanswered as No' }).click();
-      // Glucose 450 entered after "No" contradicts the glucose answer.
-      await page.locator('#input-glucose').fill('450');
-      await page.evaluate(() => { document.activeElement?.blur(); window.scrollTo(0, 0); });
-      await page.locator('.encounter-next-entry button', { hasText: 'Next: Contradicted safety answer' }).click();
-      await poll(() => page.evaluate(() => document.activeElement?.id)).toBe('safety-title');
-      await clear(encounterLanding);
-    });
-    // Within a date or time field Chrome reveals the focused segment, up to about 15 px below the box, and
-    // ignores the field's scroll margin. From the second segment, tuck the field under the stuck bars, then
-    // step back to the first segment.
-    for (const [kind, selector] of [['date', '#input-lkw-date'], ['date and time', '[data-probe="last-dose"]'], ['time', '[data-probe="ct-time"]']]) {
-      it(`Shift+Tab between the segments of a ${kind} field partly under the sticky bars reveals its whole box and ring at ${width} px`, async () => {
-        await openCase(width);
-        if (kind === 'date and time') {
-          await page.locator('#input-anticoagulant').selectOption('apixaban');
-          await page.getByLabel('Last anticoagulant dose (local)').evaluate(node => node.setAttribute('data-probe', 'last-dose'));
-        }
-        if (kind === 'time') await page.getByLabel('Head CT time (local)').evaluate(node => {
-          node.setAttribute('data-probe', 'ct-time');
-          for (let details = node.closest('details'); details; details = details.parentElement?.closest('details')) details.open = true;
-        });
-        for (const by of [1, 20]) {
-          await page.locator(selector).focus();
-          await page.keyboard.press('Tab');
-          await tuckUnderBars(selector, by);
-          await page.keyboard.press('Shift+Tab');
-          await poll(() => page.evaluate(selector => document.activeElement === document.querySelector(selector), selector)).toBe(true);
-          await clear(null, null, 1);
-        }
-      });
-    }
-    it(`the skip link brings the main region to where 7.8.3 puts it on Encounter and Protocols at ${width} px`, async () => {
-      await openCase(width);
-      for (const [hash, loaded] of [['#/encounter', '#tabpanel-encounter h2'], ['#/protocols/ischemic', '.protocol-subtabs']]) {
-        await page.evaluate(hash => { location.hash = hash; }, hash);
-        await poll(() => page.evaluate(() => document.documentElement.dataset.surface)).toBe(hash.split('/')[1]);
-        await page.locator(loaded).first().waitFor();
-        await page.evaluate(() => window.scrollTo(0, 2000));
-        await page.locator('.workspace-skip').focus();
-        await page.keyboard.press('Enter');
-        await poll(() => page.evaluate(() => document.activeElement?.id)).toBe('workspace-main');
-        // 7.8.3 puts the main region's top 8 px below the header and case bar heights.
-        await poll(() => page.evaluate(() => {
-          const root = getComputedStyle(document.documentElement), at = parseFloat(root.getPropertyValue('--header-h')) + parseFloat(root.getPropertyValue('--case-bar-h')) + 8;
-          return Math.abs(document.getElementById('workspace-main').getBoundingClientRect().top - at) <= 2 || { top: document.getElementById('workspace-main').getBoundingClientRect().top, at, y: scrollY };
-        })).toBe(true);
-      }
-    });
-    it(`the Alteplase and DEFUSE-3 calculator deep links land as on 7.8.3, or clear of the section nav, at ${width} px`, async () => {
-      await openCase(width);
-      await page.locator('#input-diagnosis').selectOption('ischemic');
-      for (const [tool, target] of [['alteplase', '#calc-alteplase'], ['defuse3', '#calc-defuse3']]) {
-        await page.evaluate(() => window.scrollTo(0, 0));
-        await page.evaluate(tool => { location.hash = `#/encounter/${tool}`; }, tool);
-        await page.locator(target).waitFor();
-        // 7.8.3 lands them 8 px below the case bar, which on wider screens is under the section nav.
-        await clear(width > 480 ? 82 : 8, target);
-        await page.evaluate(() => { location.hash = '#/encounter'; });
-      }
-    });
-    // The case bar's links are hidden at 680 px and narrower.
-    if (width > 680) it(`the case-bar Dose table link focuses the quick-reference summary below the case bar at ${width} px`, async () => {
-      await openCase(width);
-      await page.locator('.case-bar__link', { hasText: 'Dose table' }).click();
-      await poll(() => page.evaluate(() => Boolean(document.activeElement?.closest('#qr-dose')))).toBe(true);
-      await clear(8);
-    });
-    it(`a protocol deep link reveals the IVT contraindications card below the breadcrumb and sub-tabs at ${width} px`, async () => {
-      await openCase(width);
-      await page.evaluate(() => { location.hash = '#/protocols/ischemic/contraindications'; });
-      await poll(() => page.evaluate(() => document.activeElement?.id)).toBe('pc-contraindications');
-      // 7.8.3: 8 px padding plus the 96 px margin.
-      await clear(104);
-    });
-  }
 });

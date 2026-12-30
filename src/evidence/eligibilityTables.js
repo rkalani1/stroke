@@ -2,7 +2,7 @@
 // criteria are shared with Database; reference-only profiles (not screened)
 // appear here when recruiting. Profiles that are not enrolling are Database-only.
 import { screenerTrials } from './screenerTrials.js';
-// Sentence case, as the phase headings and every other label outside the protected Protocols content
+// Sentence case, as the phase headings and every other label
 // are: these are the names the table's accessible name and the copy label are built from, so a
 // screen-reader user and a sighted colleague hear and read the same group name. They must stay
 // identical to PHASE_DISPLAY in src/components/EligibilityTables.jsx, which renders the heading.

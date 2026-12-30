@@ -39,7 +39,7 @@ function loadReference(version) {
 }
 
 // Evidence and calculator presentation share one versioned offline resource.
-// Clinical inputs remain in the owning Encounter, outside this static cache.
+// Clinical inputs are never part of this static cache.
 export function useReferenceData(version) {
   const [data, setData] = useState(null), [failed, setFailed] = useState(false), [attempt, setAttempt] = useState(0);
   useEffect(() => {

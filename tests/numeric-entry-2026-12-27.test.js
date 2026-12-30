@@ -8,15 +8,17 @@ import { describe, expect, it } from 'vitest';
 import { UNREADABLE_ENTRY, entryDigits, foldNumericDigits, readNumericEntry } from '../src/clinical/numeric-entry.js';
 import { entrySource } from '../src/clinical/numeric-entry-control.js';
 import { reviewedNumber } from '../src/reviewed-number.js';
-import { ENTRY_RANGES, entryIssue } from '../src/encounter-inputs.js';
-import { buildSummary, newEncounter, updateEncounter } from '../src/workspace-state.js';
+import { entryIssue } from '../src/calculator-inputs.js';
+import { doseThrombolytic } from '../src/bedside-calculators.js';
 import { weightEntryKg } from '../src/clinical/weight-entry.js';
 
+// Plausible ranges of the kind the fields declare: [min, max, min excluded, whole numbers only].
+const RANGES = { glucose: [0, 2000, 1], inr: [0, 20, 1], creatinine: [0, 30, 1], plateletCount: [0], coreVolume: [0], aspects: [0, 10, 0, 1], temperature: [80, 115], pt: [0, 300, 1] };
 const read = (text, range) => readNumericEntry(text, { range });
 
 describe('an entry already written as a number is kept exactly as written', () => {
   it.each(['0', '7', '80', '80.5', '1.2', '0.25', '.5', '-3', '80.', '1.50', '176.37', '1e3'])('%s', text => {
-    const reading = read(text, ENTRY_RANGES.glucose);
+    const reading = read(text, RANGES.glucose);
     expect(reading.status).toBe('ok');
     expect(reading.text).toBe(text.replace(/^\+/, ''));
     expect(reading.value).toBe(Number(text));
@@ -40,7 +42,7 @@ describe('a comma a clinician can only have meant as a decimal point is read as 
   it.each([
     ['80,5', 80.5], ['7,5', 7.5], ['25,5', 25.5], ['1,2', 1.2], ['9,5', 9.5], ['6,5', 6.5], ['0,25', 0.25], ['1,5', 1.5], ['2,5', 2.5]
   ])('%s is %s in every field', (text, value) => {
-    for (const range of [undefined, ENTRY_RANGES.glucose, ENTRY_RANGES.inr, ENTRY_RANGES.creatinine, [0, 350, 1], ENTRY_RANGES.plateletCount]) {
+    for (const range of [undefined, RANGES.glucose, RANGES.inr, RANGES.creatinine, [0, 350, 1], RANGES.plateletCount]) {
       const reading = read(text, range);
       expect(reading.status, `${text} in ${JSON.stringify(range)}`).toBe('ok');
       expect(reading.value).toBe(value);
@@ -68,7 +70,7 @@ describe('a comma that reads two ways is refused, never guessed', () => {
   // plausible range can leave one reading standing, and where it leaves both or neither the app says so,
   // as it does for a local clock time that occurs twice.
   it('refuses it where both readings are plausible', () => {
-    for (const range of [undefined, ENTRY_RANGES.glucose, ENTRY_RANGES.plateletCount, ENTRY_RANGES.coreVolume]) {
+    for (const range of [undefined, RANGES.glucose, RANGES.plateletCount, RANGES.coreVolume]) {
       const reading = read('1,500', range);
       expect(reading.status, JSON.stringify(range)).toBe('ambiguous');
       expect(reading.value).toBeNull();
@@ -83,20 +85,20 @@ describe('a comma that reads two ways is refused, never guessed', () => {
     expect(read('1,500', [0, 350, 1])).toMatchObject({ status: 'ok', value: 1.5 });
     // A whole-number score has no fractional reading, so only the grouped one survives — and that one is then
     // named out of range by the field, which is the message the clinician needs.
-    expect(read('1,500', ENTRY_RANGES.aspects).status).toBe('ambiguous');
+    expect(read('1,500', RANGES.aspects).status).toBe('ambiguous');
     expect(read('1,200', [0, 2000, 0, 1])).toMatchObject({ status: 'ok', value: 1200 });
   });
 
   it('refuses it where neither reading is plausible', () => {
     // A temperature of 1.5 °F and one of 1500 °F are both outside the range the note reads, so neither
     // reading stands and the entry is refused rather than recorded as either.
-    expect(read('1,500', ENTRY_RANGES.temperature).status).toBe('ambiguous');
+    expect(read('1,500', RANGES.temperature).status).toBe('ambiguous');
   });
 
   it('reads it where only one reading is plausible, and says which readings it weighed', () => {
     // PT in seconds tops out at 300, so 1500 cannot be meant and 1.5 s is the reading left; it is then named
     // out of range by the field's own check rather than used.
-    expect(read('1,500', ENTRY_RANGES.pt)).toMatchObject({ status: 'ok', value: 1.5 });
+    expect(read('1,500', RANGES.pt)).toMatchObject({ status: 'ok', value: 1.5 });
     // A whole-number score has no fractional reading, so 9,000 can only be the grouped 9000 — out of range.
     expect(read('9,000', [0, 10, 0, 1])).toMatchObject({ status: 'ok', value: 9 });
   });
@@ -121,7 +123,7 @@ describe('a malformed entry is refused with a message, never silently reshaped',
     ['12kg', 'a unit'],
     ['abc', 'letters']
   ])('%s (%s)', text => {
-    const reading = read(text, ENTRY_RANGES.creatinine);
+    const reading = read(text, RANGES.creatinine);
     expect(reading.status).toBe('unreadable');
     expect(reading.value).toBeNull();
     expect(reading.text).toBe('');
@@ -143,7 +145,7 @@ describe('digits from any numeral system are folded, never dropped', () => {
     ['\u0e55\u0e50', 50, 'Thai'],
     ['\uff18\uff10', 80, 'Fullwidth']
   ])('%s is %i (%s)', (text, value) => {
-    expect(read(text, ENTRY_RANGES.glucose)).toMatchObject({ status: 'ok', value });
+    expect(read(text, RANGES.glucose)).toMatchObject({ status: 'ok', value });
   });
 
   it('folds every decimal digit set this engine knows, and refuses the few it cannot read', () => {
@@ -176,7 +178,7 @@ describe('digits from any numeral system are folded, never dropped', () => {
   });
 
   it('removes the bidirectional marks an Arabic keypad writes beside them', () => {
-    expect(read('\u200f\u0669\u0660\u200e', ENTRY_RANGES.glucose)).toMatchObject({ status: 'ok', value: 90 });
+    expect(read('\u200f\u0669\u0660\u200e', RANGES.glucose)).toMatchObject({ status: 'ok', value: 90 });
   });
 
   it('reads only the digits of an entry, for comparing it with what a control recorded', () => {
@@ -190,8 +192,8 @@ describe('a reading the field would refuse is still named by the field, not hidd
   // The reader decides what the entry says; the range check decides whether the field can use it. A comma
   // entry outside the range therefore reaches the clinician as an out-of-range message, which names the range.
   it('leaves an out-of-range decimal to the range message', () => {
-    expect(read('0,5', ENTRY_RANGES.aspects)).toMatchObject({ status: 'ok', value: 0.5 });
-    expect(entryIssue('0.5', ENTRY_RANGES.aspects)).toBe('Out of range: enter a whole number 0–10.');
+    expect(read('0,5', RANGES.aspects)).toMatchObject({ status: 'ok', value: 0.5 });
+    expect(entryIssue('0.5', RANGES.aspects)).toBe('Out of range: enter a whole number 0–10.');
   });
 });
 
@@ -240,22 +242,17 @@ describe('what the entry is read from, when the control and the keystrokes disag
   });
 });
 
-describe('the reading reaches the note, so its own guards see the number that was written', () => {
-  const WEIGHT_RANGE = [0, 350, 1];
-  const noteFor = text => {
-    const reading = readNumericEntry(text, { range: WEIGHT_RANGE });
-    const state = updateEncounter(newEncounter(), previous => ({ ...previous, note: { ...previous.note, diagnosisCategory: 'ischemic', age: '70', sex: 'M', weight: reading.text }, drug: 'TNK' }));
-    return buildSummary(state, new Date('2026-12-27T14:00:00').getTime());
-  };
+describe('the reading reaches the dose, so its own cautions see the number that was written', () => {
+  const doseFor = text => doseThrombolytic({ lytic: 'tnk', age: '70', weight: readNumericEntry(text, { range: [0, 350, 1] }).text });
 
-  it('lets the note\'s decimal-placement guard fire on the weight 7,5 was meant to be', () => {
-    // 7,5 recorded as 75 kg is the one entry the guard could not see, because 75 kg is a plausible adult weight.
-    expect(noteFor('7,5')).toContain('7.5 kg [below 30 kg; implausible for adult dosing, confirm kilograms and decimal placement]');
-    expect(noteFor('75')).not.toContain('below 30 kg');
+  it('lets the decimal-placement caution fire on the weight 7,5 was meant to be', () => {
+    // 7,5 recorded as 75 kg is the one entry the caution could not see, because 75 kg is a plausible adult weight.
+    expect(doseFor('7,5')).toMatchObject({ score: 1.88, cautions: ['Weight below 30 kg is implausible for adult dosing; confirm kilograms and decimal placement.'] });
+    expect(doseFor('75').cautions).toEqual([]);
   });
 
-  it('records no weight at all for an entry it refused, rather than one nobody wrote', () => {
-    expect(noteFor('1.2.3')).not.toMatch(/Wt: \d/);
+  it('gives no dose at all for an entry it refused, rather than one nobody wrote', () => {
+    expect(doseFor('1.2.3')).toBeNull();
   });
 });
 

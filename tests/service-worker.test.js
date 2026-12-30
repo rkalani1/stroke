@@ -432,7 +432,7 @@ describe('service worker update lifecycle', () => {
   // A tab without a worker (first visit, hard reload) loses the pages it has not opened yet offline and
   // when the next deploy removes their files, so its page asks to be controlled and names its release.
   describe('a tab without a worker that asks to be adopted', () => {
-    const tab = (id, extra) => ({ id, url: 'https://example.test/#/encounter', messages: [], postMessage(message) { this.messages.push(message); }, ...extra });
+    const tab = (id, extra) => ({ id, url: 'https://example.test/#/tools', messages: [], postMessage(message) { this.messages.push(message); }, ...extra });
     const ask = (worker, client, release = version) => worker.dispatch('message', { type: 'ADOPT_TAB', version: release }, client);
     async function active(windows, keys = []) {
       const worker = loadServiceWorker(keys);
@@ -560,7 +560,7 @@ describe('service worker update lifecycle', () => {
     const requesterMessages = [];
     const otherMessages = [];
     const requester = { id: 'requester', url: 'https://example.test/', postMessage: m => requesterMessages.push(m) };
-    worker.setWindows([requester, { id: 'other', url: 'https://example.test/#/encounter', postMessage: m => otherMessages.push(m) }]);
+    worker.setWindows([requester, { id: 'other', url: 'https://example.test/#/tools', postMessage: m => otherMessages.push(m) }]);
     await worker.dispatch('install');
     await worker.dispatch('message', { type: 'CLAIM_AND_RELOAD' });
     expect(worker.skipWaitingCount).toBe(0);
@@ -706,7 +706,7 @@ describe('PWA manifest configuration', () => {
     const manifest = JSON.parse(readFileSync(join(repoRoot, 'manifest.json'), 'utf8'));
 
     expect(manifest.id).toBe('stroke-cds-app');
-    expect(manifest.start_url).toBe('./#/encounter');
+    expect(manifest.start_url).toBe('./#/tools');
     expect(manifest.scope).toBe('./');
     for (const shortcut of manifest.shortcuts) {
       expect(shortcut.url).toMatch(/^\.\//);

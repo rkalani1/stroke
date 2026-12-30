@@ -1,5 +1,4 @@
-// DOM checks for the 2026-10-17 Trials review: live Encounter LKW timing,
-// the three visible screening states, and the Database ICH filter.
+// DOM checks for the 2026-10-17 Trials review: the three visible screening states and the Database ICH filter.
 import { beforeAll, afterAll, afterEach, describe, it, expect } from 'vitest';
 import { build } from 'esbuild';
 import { chromium } from 'playwright';
@@ -14,12 +13,9 @@ beforeAll(async () => {
       import React, { useState } from 'react';
       import { createRoot } from 'react-dom/client';
       import Trials from './src/Trials.jsx';
-      import { newEncounter } from './src/workspace-state.js';
-      window.newEncounter = newEncounter;
       function Harness() {
-        const [sub, setSub] = useState('screener'), [encounter, setEncounter] = useState(null);
-        window.setEncounter = setEncounter;
-        return <Trials sub={sub} onNavigate={setSub} active encounter={encounter} now={Date.now()} />;
+        const [sub, setSub] = useState('screener');
+        return <Trials sub={sub} onNavigate={setSub} active />;
       }
       createRoot(document.getElementById('root')).render(<Harness />);
     `
@@ -27,13 +23,12 @@ beforeAll(async () => {
   script = result.outputFiles[0].text;
   browser = await chromium.launch();
 });
-const open = async (time = new Date('2026-10-17T12:00:00')) => {
+const open = async () => {
   page = await browser.newPage();
   page.setDefaultTimeout(10000);
-  await page.clock.install({ time });
+  await page.clock.install({ time: new Date('2026-10-17T12:00:00') });
   await page.setContent('<div id="root"></div>');
   await page.addStyleTag({ content: css });
-  await page.evaluate(() => { window.copies = []; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async text => { window.copies.push(text); } } }); });
   await page.addScriptTag({ content: script });
   await page.getByRole('heading', { name: 'Trials', exact: true }).waitFor();
 };
@@ -41,32 +36,6 @@ afterEach(async () => { await page?.close(); });
 afterAll(async () => { await browser?.close(); });
 
 describe('Trials review 2026-10-17', () => {
-  // FASTEST-2 (≤ 120 min) carried this check until it left the catalog on 2026-11-01; MINUTE (≤ 16 h) keeps it.
-  it('keeps Encounter LKW timing live so MINUTE leaves the candidates when its 16-hour window closes', async () => {
-    await open();
-    await page.evaluate(() => {
-      const s = window.newEncounter();
-      Object.assign(s.note, { diagnosisCategory: 'ich', age: '60', lkwDate: '2026-10-17', lkwTime: '00:30' });
-      window.setEncounter(s);
-    });
-    await page.getByRole('region', { name: 'Encounter facts' }).getByRole('button', { name: 'Use these facts', exact: true }).click();
-    const candidates = page.getByRole('region', { name: 'Possible candidates', exact: true });
-    expect(await candidates.locator('article[data-trial="MINUTE"]').count()).toBe(1);
-    expect(await page.getByText('Live from the Encounter LKW time', { exact: false }).count()).toBe(1);
-    await page.clock.runFor(5 * 3600000); // 17:00, 16.5 h from LKW
-    await page.waitForFunction(() => !document.querySelector('[aria-label="Possible candidates"] article[data-trial="MINUTE"]'));
-    expect(Number(await page.getByLabel('Exact hours from LKW').inputValue())).toBeCloseTo(16.5, 1);
-    const notMet = page.locator('#trials-screener-panel details').filter({ has: page.locator('summary', { hasText: /^Does not meet documented criteria/ }) });
-    await notMet.locator('summary').click();
-    expect(await notMet.innerText()).toContain('More than 16 hours from LKW at screening');
-    await page.getByRole('button', { name: 'Copy screening summary', exact: true }).click();
-    await page.waitForFunction(() => window.copies.length === 1);
-    expect(await page.evaluate(() => window.copies[0])).toContain('LKW 16.5 h (Encounter LKW 00:30, as of 17:00)');
-    // A manual entry replaces the live anchor and then stays fixed (a live anchor would now read 17.5 h).
-    await page.getByLabel('Exact hours from LKW').fill('1');
-    await page.clock.runFor(3600000);
-    expect(await candidates.locator('article[data-trial="MINUTE"]').count()).toBe(1);
-  }, 30000);
 
   it('separates potential matches from studies with insufficient information', async () => {
     await open();

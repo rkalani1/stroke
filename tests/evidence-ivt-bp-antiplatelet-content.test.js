@@ -41,7 +41,7 @@ describe('thrombolysis Evidence cards', () => {
     expect(card.summary).toContain('basilar occlusion with NIHSS ≥10, prestroke mRS 0–1 and pc-ASPECTS ≥6 (COR 1)');
     // Class as reported by a 2026 review (PMID 43168464, abstract: "now classifies DOAC intake within 48 h as a relative
     // contraindication"); the guideline's own table was not readable.
-    expect(card.caution).toContain('DOAC intake within 48 h is a relative contraindication to IVT in AHA 2026, and safety data are observational; the local rule in the Encounter checklist is stricter.');
+    expect(card.caution).toContain('DOAC intake within 48 h is a relative contraindication to IVT in AHA 2026, and safety data are observational');
     expect(urls(card)).toContain('https://pubmed.ncbi.nlm.nih.gov/43168464/');
     expect(urls(card)).toContain('https://pubmed.ncbi.nlm.nih.gov/36807495/');
     expect(card.related.map(link => link.href)).toContain('#/evidence/minor-stroke-antiplatelets');

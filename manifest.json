@@ -1,9 +1,9 @@
 {
   "name": "Stroke workspace",
   "short_name": "Stroke",
-  "description": "Encounter workspace with embedded calculations, protocols, Pulsara summaries and Epic note templates.",
+  "description": "Stroke calculators, a trial screener, an evidence reference and an FTE planner.",
   "id": "stroke-cds-app",
-  "start_url": "./#/encounter",
+  "start_url": "./#/tools",
   "display": "standalone",
   "background_color": "#E8F0F2",
   "theme_color": "#0A6571",
@@ -28,14 +28,14 @@
   ],
   "shortcuts": [
     {
-      "name": "Encounter",
-      "url": "./#/encounter",
-      "description": "Open Encounter"
+      "name": "Calculators",
+      "url": "./#/tools",
+      "description": "Open the calculators"
     },
     {
-      "name": "Protocols",
-      "url": "./#/protocols/ischemic",
-      "description": "Retained protected protocol cards"
+      "name": "NIHSS",
+      "url": "./#/tools/nihss",
+      "description": "Score the NIH Stroke Scale"
     },
     {
       "name": "Trials",
@@ -43,9 +43,9 @@
       "description": "Open the trial screener"
     },
     {
-      "name": "Calculators",
-      "url": "./#/tools",
-      "description": "Open the calculators"
+      "name": "Evidence",
+      "url": "./#/evidence",
+      "description": "Open the evidence reference"
     }
   ],
   "scope": "./",

@@ -7,7 +7,7 @@ import vm from 'node:vm';
 import { gzipSync } from 'node:zlib';
 import { atomicWriteFile } from './atomic-write.mjs';
 import { runClinicalClaimCheck } from './check-clinical-claims.mjs';
-import { projectClinicalClaims, projectProtocolEvidence } from './browser-evidence-projection.mjs';
+import { projectClinicalClaims } from './browser-evidence-projection.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -38,17 +38,6 @@ const result = await build({
     builder.onLoad({ filter: /[/\\]clinical[/\\]claims\.json$/ }, async ({ path: source }) => ({
       contents: JSON.stringify(projectClinicalClaims(JSON.parse(await fs.readFile(source, 'utf8')))), loader: 'json'
     }));
-    builder.onLoad({ filter: /[/\\]evidence-encounter\.js$/ }, async () => {
-      const canonicalEvidence = await import('../src/evidence/index.js');
-      const browserEvidence = projectProtocolEvidence(canonicalEvidence);
-      return { contents: `const data=${JSON.stringify(browserEvidence)};
-        export const recommendations=data.recommendations;
-        const claims=new Map(data.claims.map(record=>[record.id,record]));
-        export const resolveClaimsWithCitations=(ids=[])=> (ids || []).map(id=>claims.get(id)).filter(Boolean);
-        export const citationLink=${canonicalEvidence.citationLink.toString()};`,
-      loader: 'js', resolveDir: path.join(root, 'src')
-      };
-    });
   } }],
   absWorkingDir: root,
   // Chunk hashes include input paths: a symlinked or junctioned node_modules (a git worktree,
@@ -111,7 +100,7 @@ if (entryFile === path.join(root, 'app.js')) {
   const shell = await fs.readFile(shellPath, 'utf8');
   const marker = /<!-- BEGIN GENERATED INITIAL MODULE PRELOADS -->[\s\S]*?<!-- END GENERATED INITIAL MODULE PRELOADS -->/;
   if (!marker.test(shell)) throw new Error('Generated initial-module preload marker is missing from index.html');
-  // Only static dependencies are needed before Encounter can render. Lazy
+  // Only static dependencies are needed before the shell can render. Lazy
   // surfaces stay deferred, and each build replaces obsolete hashed URLs.
   const links = manifest.initial.filter(file => file !== manifest.entry).map(file => `  <link rel="modulepreload" href="${file}">`);
   nextShell = shell.replace(marker, ['<!-- BEGIN GENERATED INITIAL MODULE PRELOADS -->', ...links, '  <!-- END GENERATED INITIAL MODULE PRELOADS -->'].join('\n'));

@@ -82,7 +82,7 @@ const normalise = text => foldNumericDigits(String(text ?? '').replace(INVISIBLE
   .replace(/^\+/, '');
 
 // The range in which the field uses the entry, as [min, max, min excluded, whole numbers only]
-// (ENTRY_RANGES in src/encounter-inputs.js) or as { min, max, integer }. Undefined means nothing is known,
+// ([min, max, above, whole], as entryIssue in src/calculator-inputs.js takes it) or as { min, max, integer }. Undefined means nothing is known,
 // so nothing can narrow two readings of a comma.
 function rangeBounds(range) {
   if (Array.isArray(range)) return range;

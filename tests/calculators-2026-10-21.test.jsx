@@ -3,30 +3,20 @@
 // 2026-10-21; see docs/review-2026-10-21/calculators.md), not from the implementation.
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 import { build } from 'esbuild';
 import { chromium } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import Encounter from '../src/Encounter.jsx';
-import { calculateICHScore, calculateGCS, calculateNIHSS, calculateCrClReviewed, calculateAlteplaseDoseReviewed, calculateTNKDoseReviewed, calculateICHVolumeReviewed } from '../src/calculators.js';
-import { evaluateDAWN, evaluateDEFUSE3, evaluateLargeCoreEVT, recommendAcuteDAPT, computeNeurocheckSchedule } from '../src/calculators-extended.js';
+import { calculateICHScore, calculateCrClReviewed, calculateAlteplaseDoseReviewed, calculateTNKDoseReviewed, calculateICHVolumeReviewed } from '../src/calculators.js';
+import { evaluateDAWN, evaluateDEFUSE3, evaluateLargeCoreEVT, recommendAcuteDAPT } from '../src/calculators-extended.js';
+import { doseThrombolytic, measureICHVolume, scoreICH, scoreNIHSS } from '../src/bedside-calculators.js';
 import * as worksheets from '../src/supplementary-calculators.js';
 import { calculatorDefinitions } from '../src/supplementary-calculator-definitions.js';
-import { ENCOUNTER_TOOLS, matchesCalculatorSearch, reviewedCalculatorText, resultCautions } from '../src/calculator-utilities.js';
+import { matchesCalculatorSearch, reviewedCalculatorText, resultCautions } from '../src/calculator-utilities.js';
 import { buildSearchIndex, searchIndex } from '../src/quick-search-index.js';
 import { parseWorkspaceRoute } from '../src/workspace-routing.js';
 import { NIHSS_ITEMS } from '../src/clinical/nihss-items.js';
-import { newEncounter, encounterVolume, nihssAssessment } from '../src/workspace-state.js';
-import { reviewedGcs } from '../src/encounter-clinical-review.js';
-import { weightInKg, displayWeight } from '../src/encounter-inputs.js';
+import { reviewedGcs, weightInKg, displayWeight } from '../src/calculator-inputs.js';
 
-const NOW = Date.parse('2026-10-21T18:00:00Z');
-const renderEncounter = patch => {
-  const state = newEncounter();
-  for (const [key, value] of Object.entries(patch)) state[key] = key === 'note' ? { ...state.note, ...value } : value;
-  return renderToStaticMarkup(<Encounter state={state} update={() => {}} now={NOW} />);
-};
 const definition = id => calculatorDefinitions.find(item => item.id === id);
 
 describe('ICH score (Hemphill 2001, doi:10.1161/01.str.32.4.891)', () => {
@@ -44,48 +34,36 @@ describe('ICH score (Hemphill 2001, doi:10.1161/01.str.32.4.891)', () => {
     expect(calculateICHScore({ ...none, gcs: 'gcs512', criteriaReviewed: false })).toBeNull();
     expect(calculateICHScore({ ...none, gcs: '13-15' })).toBeNull();
   });
-  // Encounter GCS → tier mapping at every tier edge. Volume 4 × 3 × (5 mm × 6 slices = 3 cm) / 2 = 18 mL (<30).
-  const ichState = (gcs, extra = {}) => ({ note: { diagnosisCategory: 'ich', age: '70' }, gcs, volume: { a: '4', b: '3', thicknessMm: '5', numSlices: '6' }, ich: { ivh: false, infratentorial: false }, ...extra });
-  it.each([
-    [{ eye: '1', verbal: '1', motor: '1' }, 2], // GCS 3
-    [{ eye: '1', verbal: '1', motor: '2' }, 2], // GCS 4
-    [{ eye: '1', verbal: '1', motor: '3' }, 1], // GCS 5
-    [{ eye: '3', verbal: '4', motor: '5' }, 1], // GCS 12
-    [{ eye: '3', verbal: '4', motor: '6' }, 0], // GCS 13
-    [{ eye: '4', verbal: '5', motor: '6' }, 0] // GCS 15
-  ])('Encounter maps GCS %j to ICH score %i', (gcs, score) => expect(renderEncounter(ichState(gcs))).toContain(`ICH score ${score}/6`));
-  it('Encounter adds age ≥80, volume ≥30 mL, IVH and infratentorial origin (maximum 6)', () => {
-    // 5 × 4 × (5 mm × 6 = 3 cm) / 2 = 30 mL exactly: ≥30 scores.
-    const html = renderEncounter({ ...ichState({ eye: '1', verbal: '1', motor: '1' }), note: { diagnosisCategory: 'ich', age: '80' }, volume: { a: '5', b: '4', thicknessMm: '5', numSlices: '6' }, ich: { ivh: true, infratentorial: true } });
-    expect(html).toContain('ICH score 6/6');
-    expect(renderEncounter({ ...ichState({ eye: '4', verbal: '5', motor: '6' }), note: { diagnosisCategory: 'ich', age: '79' } })).toContain('ICH score 0/6');
+  // Worksheet GCS → tier mapping at every tier edge, with a volume below 30 mL.
+  const sheet = patch => scoreICH({ age: '70', gcsTotal: '15', volumeMl: '18', ivh: false, infratentorial: false, ...patch })?.score ?? null;
+  it.each([['3', 2], ['4', 2], ['5', 1], ['12', 1], ['13', 0], ['15', 0]])('the worksheet maps GCS %s to ICH score %i', (gcsTotal, score) => expect(sheet({ gcsTotal })).toBe(score));
+  it('the worksheet adds age ≥80, volume ≥30 mL, IVH and infratentorial origin (maximum 6)', () => {
+    expect(sheet({ gcsTotal: '3', age: '80', volumeMl: '30', ivh: true, infratentorial: true })).toBe(6);
+    expect(sheet({ age: '79', volumeMl: '29.9' })).toBe(0);
   });
-  it('Encounter withholds the score while IVH is unanswered', () => {
-    expect(renderEncounter(ichState({ eye: '4', verbal: '5', motor: '6' }, { ich: { ivh: '', infratentorial: false } }))).toContain('Complete age, GCS, volume and both imaging criteria to score.');
+  it('the worksheet withholds the score while any entry is unanswered', () => {
+    for (const key of ['age', 'gcsTotal', 'volumeMl', 'ivh', 'infratentorial']) for (const value of ['', undefined]) expect(sheet({ [key]: value }), key).toBeNull();
   });
 });
 
 describe('ABC/2 (Kothari 1996, doi:10.1161/01.str.27.8.1304)', () => {
   // Abstract: A greatest diameter, B diameter at 90°, C = number of slices × slice thickness; volume = A·B·C/2.
   it.each([
-    [{ a: '4', b: '3', thicknessMm: '5', numSlices: '6' }, 18, false, true], // 4·3·3/2
-    [{ a: '3', b: '2', thicknessMm: '10', numSlices: '5' }, 15, false, true], // 3·2·5/2 = 15: the ≥15 mL prompt applies
-    [{ a: '5', b: '4', thicknessMm: '5', numSlices: '6' }, 30, true, true], // 5·4·3/2 = 30: the ≥30 mL point applies
-    [{ a: '2', b: '1.5', thicknessMm: '5', numSlices: '4' }, 3, false, false] // 2·1.5·2/2 = 3
-  ])('%j → %s mL', (volume, mL, large, fifteen) => {
-    const result = encounterVolume(volume);
-    expect(result.volume).toBe(mL);
-    expect(result.isLarge).toBe(large);
-    expect(result.meetsNonTraumaticIphDualConsultVolume).toBe(fifteen);
+    [{ a: '4', b: '3', thicknessMm: '5', numSlices: '6' }, 18, false], // 4·3·3/2
+    [{ a: '3', b: '2', thicknessMm: '10', numSlices: '5' }, 15, false], // 3·2·5/2
+    [{ a: '5', b: '4', thicknessMm: '5', numSlices: '6' }, 30, true], // 5·4·3/2 = 30: the ≥30 mL point applies
+    [{ a: '2', b: '1.5', thicknessMm: '5', numSlices: '4' }, 3, false] // 2·1.5·2/2 = 3
+  ])('%j → %s mL', (volume, mL, large) => {
+    expect(measureICHVolume(volume)).toMatchObject({ score: mL, cautions: [] });
+    expect(calculateICHVolumeReviewed({ lengthCm: volume.a, widthCm: volume.b, slicesCm: volume.thicknessMm * volume.numSlices / 10 }).isLarge).toBe(large);
   });
   it('never displays a sub-30 mL hematoma as 30.0', () => {
     // 5.999 · 5 · (10 mm × 2 = 2 cm) / 2 = 29.995 mL: below the threshold, so the shown value stays 29.9.
-    const result = encounterVolume({ a: '5.999', b: '5', thicknessMm: '10', numSlices: '2' });
-    expect(result.isLarge).toBe(false);
-    expect(result.volume).toBe(29.9);
+    expect(measureICHVolume({ a: '5.999', b: '5', thicknessMm: '10', numSlices: '2' }).score).toBe(29.9);
+    expect(calculateICHVolumeReviewed({ lengthCm: '5.999', widthCm: '5', slicesCm: 2 })).toMatchObject({ volume: 29.9, isLarge: false });
   });
   it('rejects missing, zero, negative, fractional-slice or unit-suffixed inputs', () => {
-    for (const volume of [{ a: '', b: '3', thicknessMm: '5', numSlices: '6' }, { a: '0', b: '3', thicknessMm: '5', numSlices: '6' }, { a: '-4', b: '3', thicknessMm: '5', numSlices: '6' }, { a: '4', b: '3', thicknessMm: '5', numSlices: '2.5' }, { a: '4cm', b: '3', thicknessMm: '5', numSlices: '6' }, { a: '4', b: '3', thicknessMm: '', numSlices: '6' }]) expect(encounterVolume(volume)).toBeNull();
+    for (const volume of [{ a: '', b: '3', thicknessMm: '5', numSlices: '6' }, { a: '0', b: '3', thicknessMm: '5', numSlices: '6' }, { a: '-4', b: '3', thicknessMm: '5', numSlices: '6' }, { a: '4', b: '3', thicknessMm: '5', numSlices: '2.5' }, { a: '4cm', b: '3', thicknessMm: '5', numSlices: '6' }, { a: '4', b: '3', thicknessMm: '', numSlices: '6' }]) expect(measureICHVolume(volume)).toBeNull();
     expect(calculateICHVolumeReviewed({ lengthCm: 16, widthCm: 4, slicesCm: 3 }).unitWarning).toMatch(/centimeters/);
   });
 });
@@ -156,27 +134,23 @@ describe('IV thrombolytic dose arithmetic (AHA/ASA 2026 ais-2026-98, archived tr
     expect(calculateTNKDoseReviewed(weightInKg('176', 'lb'), 'fda-label').calculatedDose).toBe('20');
     expect(weightInKg('', 'lb')).toBe('');
   });
-  it('post-thrombolysis checks: q15 min × 8, q30 min × 12, then hourly × 16 to 24 h', () => {
-    const schedule = computeNeurocheckSchedule('2026-10-21T10:00');
-    const minutes = schedule.checks.map(check => (check.at - schedule.start) / 60000);
-    expect(minutes.slice(0, 8)).toEqual([15, 30, 45, 60, 75, 90, 105, 120]);
-    expect(minutes[8]).toBe(150);
-    expect(minutes[19]).toBe(480);
-    expect(minutes[20]).toBe(540);
-    expect(minutes.at(-1)).toBe(1440);
-    expect(computeNeurocheckSchedule('')).toBeNull();
+  it('the worksheet shows the same doses, with the lytic chosen', () => {
+    const dose = (lytic, weight) => doseThrombolytic({ lytic, weight });
+    expect(dose('tnk', '70')).toMatchObject({ score: 17.5, unit: ' mg', detail: expect.stringContaining('3.5 mL at 5 mg/mL') });
+    expect(dose('tnk-label', '70')).toMatchObject({ score: 20, detail: expect.stringContaining('4 mL at 5 mg/mL') });
+    expect(dose('alteplase', '77.7')).toMatchObject({ score: 69.9, unit: ' mg total', detail: expect.stringContaining('7 mg bolus over 1 min, then 62.9 mg over 60 min') });
+    expect(dose('tnk-label', '45').cautions).toEqual([expect.stringMatching(/0\.333 mg\/kg, above 0\.30 mg\/kg/)]);
+    expect(dose('tnk-label', '50').cautions).toEqual([]);
+    for (const args of [['', '70'], ['tnk', ''], ['tnk', '0'], ['tnk', '350.01']]) expect(dose(...args), args.join()).toBeNull();
   });
 });
 
 describe('GCS and NIHSS item structure', () => {
   // Teasdale & Jennett 1974 / GCS aid: eye 1–4, verbal 1–5, motor 1–6; total 3–15; an untestable component has no total.
   it('totals only three valid components', () => {
-    expect(calculateGCS({ eye: 4, verbal: 5, motor: 6 })).toBe(15);
-    expect(calculateGCS({ eye: '1', verbal: '1', motor: '1' })).toBe(3);
-    for (const items of [{ eye: 5, verbal: 5, motor: 6 }, { eye: 4, verbal: 'UN', motor: 6 }, { eye: 4, verbal: 5 }, { eye: 0, verbal: 5, motor: 6 }, { eye: 2.5, verbal: 5, motor: 6 }]) {
-      expect(calculateGCS(items)).toBeNull();
-      expect(reviewedGcs(items)).toBeNull();
-    }
+    expect(reviewedGcs({ eye: 4, verbal: 5, motor: 6 })).toBe(15);
+    expect(reviewedGcs({ eye: '1', verbal: '1', motor: '1' })).toBe(3);
+    for (const items of [{ eye: 5, verbal: 5, motor: 6 }, { eye: 4, verbal: 'UN', motor: 6 }, { eye: 4, verbal: 5 }, { eye: 0, verbal: 5, motor: 6 }, { eye: 2.5, verbal: 5, motor: 6 }]) expect(reviewedGcs(items)).toBeNull();
   });
   // NINDS NIHSS: 15 items; maxima 1a 3, 1b 2, 1c 2, gaze 2, visual 3, face 3, each limb motor 4, ataxia 2,
   // sensory 2, language 3, dysarthria 2, extinction 2 (sum 42). UN only for limb motor, ataxia and dysarthria.
@@ -192,14 +166,13 @@ describe('GCS and NIHSS item structure', () => {
     expect(Object.values(maxima).reduce((a, b) => a + b, 0)).toBe(42);
   });
   it('totals a complete exam, excludes and counts UN items, and withholds a partial exam', () => {
-    const worst = Object.fromEntries(NIHSS_ITEMS.map(item => [item.id, item.options.find(option => option.endsWith(`(${maxima[item.id]})`))]));
-    expect(nihssAssessment(worst)).toMatchObject({ complete: true, total: 42, untestable: 0 });
-    const withUn = { ...worst, motor_arm_left: 'Amputation/joint fusion (UN)', dysarthria: 'Intubated/other (UN)' };
-    expect(nihssAssessment(withUn)).toMatchObject({ complete: true, total: 42 - 4 - 2, untestable: 2 });
+    const worst = Object.fromEntries(Object.entries(maxima).map(([id, max]) => [id, String(max)]));
+    expect(scoreNIHSS(worst)).toEqual({ score: 42, max: 42, detail: '' });
+    expect(scoreNIHSS({ ...worst, motor_arm_left: 'UN', dysarthria: 'UN' })).toEqual({ score: 42 - 4 - 2, max: 42, detail: '2 items untestable (UN), not counted' });
     const { extinction, ...fourteen } = worst;
-    expect(nihssAssessment(fourteen)).toMatchObject({ complete: false, total: null, count: 14 });
-    expect(nihssAssessment({ ...worst, sensory: 'Severe (2)' })).toMatchObject({ complete: false, total: null });
-    expect(calculateNIHSS(withUn)).toBe(36);
+    expect(scoreNIHSS(fourteen)).toBeNull();
+    // A score the item does not have, and UN where the instructions do not allow it, are no answer.
+    for (const wrong of [{ sensory: '3' }, { sensory: 'UN' }, { sensory: 'Severe (2)' }, { sensory: 2 }]) expect(scoreNIHSS({ ...worst, ...wrong }), JSON.stringify(wrong)).toBeNull();
   });
 });
 
@@ -347,15 +320,15 @@ describe('Calculators-tab worksheets', () => {
   it('Hunt–Hess and WFNS (GCS 15 I; 13–14 II without / III with motor deficit; 7–12 IV; 3–6 V)', () => {
     expect(huntHess({ sahConfirmed: true, grade: 5 }).description).toMatch(/Deep coma/);
     expect(huntHess({ sahConfirmed: true, grade: 6 })).toBeNull();
-    const grade = (eye, verbal, motor, motorDeficit) => wfns({ sahConfirmed: true, gcs: { eye, verbal, motor }, motorDeficit })?.grade;
-    expect(grade(4, 5, 6, false)).toBe(1); // 15
-    expect(grade(4, 4, 6, false)).toBe(2); // 14
-    expect(grade(3, 4, 6, true)).toBe(3); // 13 with deficit
-    expect(grade(3, 4, 5, false)).toBe(4); // 12
-    expect(grade(2, 2, 3, true)).toBe(4); // 7
-    expect(grade(1, 2, 3, false)).toBe(5); // 6
-    expect(grade(1, 1, 1, false)).toBe(5); // 3
-    expect(grade(4, 5, 6, true)).toBeUndefined(); // GCS 15 with deficit is not in the table
+    const grade = (gcsTotal, motorDeficit) => wfns({ sahConfirmed: true, gcsTotal, motorDeficit })?.grade;
+    expect(grade(15, false)).toBe(1);
+    expect(grade(14, false)).toBe(2);
+    expect(grade(13, true)).toBe(3);
+    expect(grade(12, false)).toBe(4);
+    expect(grade(7, true)).toBe(4);
+    expect(grade(6, false)).toBe(5);
+    expect(grade(3, false)).toBe(5);
+    expect(grade(15, true)).toBeUndefined(); // GCS 15 with deficit is not in the table
   });
   it('modified Fisher (Frontera 2006: thin or thick cisternal blood, with or without IVH)', () => {
     const grade = (bloodThickness, ivh) => fisher({ aneurysmalSah: true, bloodThickness, ivh })?.grade;
@@ -364,7 +337,7 @@ describe('Calculators-tab worksheets', () => {
   });
   it('mTICI (Zaidat 2013; Goyal 2014 2c) and NASCET (100 × (1 − minimum/distal))', () => {
     expect(Object.keys(worksheets.MTICI_DESCRIPTORS).sort()).toEqual(['0', '1', '2a', '2b', '2c', '3']);
-    expect(mtici({ ischemic: true, grade: '2' })).toBeNull();
+    expect(mtici({ grade: '2' })).toBeNull();
     const pct = (minimumDiameterMm, distalDiameterMm, patch = {}) => nascet({ side: 'right', patentExtracranialICA: true, nearOcclusion: false, minimumDiameterMm, distalDiameterMm, ...patch })?.score;
     expect([pct(1.5, 5), pct(2.5, 5), pct(4, 5), pct(5, 5)]).toEqual([70, 50, 20, 0]);
     expect(pct(6, 5)).toBeUndefined();
@@ -403,30 +376,30 @@ describe('Calculators-tab worksheets', () => {
 
 describe('worksheet copy text, search and deep links', () => {
   const states = {
-    abcd2: { context: 'acute', note: { diagnosisCategory: 'tia', age: '64' }, supplementary: { abcd2: { tiaConfirmed: true, initialSystolic: '150', initialDiastolic: '80', clinicalFeatures: 'speech', duration: '10to59', diabetes: false } } },
+    abcd2: { note: { age: '64' }, supplementary: { abcd2: { tiaConfirmed: true, initialSystolic: '150', initialDiastolic: '80', clinicalFeatures: 'speech', duration: '10to59', diabetes: false } } },
     chadsvasc: { note: { age: '70', sex: 'F' }, supplementary: { chadsvasc: { afConfirmed: true, chf: false, hypertension: true, diabetes: false, strokeTia: true, vascular: false } } },
     'has-bled': { note: { age: '70' }, supplementary: { 'has-bled': { afConfirmed: true, uncontrolledHypertension: false, renal: false, liver: false, stroke: true, bleeding: false, labileINR: false, drugs: true, alcohol: false } } },
     rope: { note: { age: '35' }, supplementary: { rope: { cryptogenicStrokeWithPfo: true, hypertension: false, diabetes: false, priorStrokeTia: false, smoker: false, corticalInfarct: true } } },
     pascal: { note: { age: '35' }, supplementary: { rope: { cryptogenicStrokeWithPfo: true, hypertension: false, diabetes: false, priorStrokeTia: false, smoker: false, corticalInfarct: true }, pascal: { largeShunt: true, atrialSeptalAneurysm: false } } },
     phases: { note: { age: '55' }, supplementary: { phases: { unrupturedSaccular: true, population: 'japanese', hypertension: false, sizeMm: '8', earlierSAH: false, site: 'mca' } } },
-    'mrs-descriptors': { note: { premorbidMRS: '3' } },
+    'mrs-descriptors': { supplementary: { 'mrs-descriptors': { grade: '3' } } },
     'hunt-hess': { supplementary: { 'hunt-hess': { sahConfirmed: true, grade: '2' } } },
-    wfns: { gcs: { eye: 4, verbal: 4, motor: 6 }, supplementary: { wfns: { sahConfirmed: true, motorDeficit: false } } },
-    'modified-fisher': { note: { diagnosisCategory: 'sah' }, details: { sahCause: 'Aneurysmal' }, supplementary: { 'modified-fisher': { bloodThickness: 'thick', ivh: true } } },
-    mtici: { context: 'acute', note: { diagnosisCategory: 'ischemic', ticiScore: '2b' } },
+    wfns: { supplementary: { wfns: { sahConfirmed: true, gcsTotal: '14', motorDeficit: false } } },
+    'modified-fisher': { supplementary: { 'modified-fisher': { aneurysmalSah: true, bloodThickness: 'thick', ivh: true } } },
+    mtici: { supplementary: { mtici: { grade: '2b' } } },
     nascet: { supplementary: { nascet: { side: 'left', minimumDiameterMm: '2', distalDiameterMm: '5', patentExtracranialICA: true, nearOcclusion: false } } },
     'aspects-regions': { supplementary: { 'aspects-regions': { hemisphere: 'right', regions: Object.fromEntries(worksheets.ASPECTS_REGIONS.map(region => [region.key, region.key === 'M5'])) } } },
     'pc-aspects-regions': { supplementary: { 'pc-aspects-regions': { regions: Object.fromEntries(worksheets.PC_ASPECTS_REGIONS.map(region => [region.key, region.key === 'pons'])) } } },
     phq2: { supplementary: { phq2: { phq2_q1: '1', phq2_q2: '2' } } },
     'stop-bang': { note: { age: '60', sex: 'M', weight: '80', heightCm: '175' }, supplementary: { 'stop-bang': { sb_snoring: true, sb_tired: false, sb_observed: false, sb_pressure: true, neckCm: '16' } } }
   };
-  const expected = { abcd2: 'ABCD²: 4/7', chadsvasc: 'CHA₂DS₂-VASc: 5/9', 'has-bled': 'HAS-BLED: 3/9', rope: 'RoPE: 9/10', pascal: 'PASCAL category: Probable', phases: 'PHASES: 8/22', 'mrs-descriptors': 'Baseline mRS descriptor 3', 'hunt-hess': 'Hunt–Hess grade: 2', wfns: 'WFNS grade: 2 (GCS 14).', 'modified-fisher': 'Modified Fisher grade: 4', mtici: 'mTICI reperfusion grade: 2b', nascet: 'NASCET carotid stenosis: 60% (left ICA).', 'aspects-regions': 'ASPECTS regional worksheet: 9/10 (right hemisphere).', 'pc-aspects-regions': 'pc-ASPECTS regional worksheet: 8/10.', phq2: 'PHQ-2: 3/6.', 'stop-bang': 'STOP-BANG: 4/8 — BMI 26.1 kg/m².' };
+  const expected = { abcd2: 'ABCD²: 4/7', chadsvasc: 'CHA₂DS₂-VASc: 5/9', 'has-bled': 'HAS-BLED: 3/9', rope: 'RoPE: 9/10', pascal: 'PASCAL category: Probable', phases: 'PHASES: 8/22', 'mrs-descriptors': 'mRS 3: Moderate disability', 'hunt-hess': 'Hunt–Hess grade: 2', wfns: 'WFNS grade: 2 (GCS 14).', 'modified-fisher': 'Modified Fisher grade: 4', mtici: 'mTICI reperfusion grade: 2b', nascet: 'NASCET carotid stenosis: 60% (left ICA).', 'aspects-regions': 'ASPECTS regional worksheet: 9/10 (right hemisphere).', 'pc-aspects-regions': 'pc-ASPECTS regional worksheet: 8/10.', phq2: 'PHQ-2: 3/6.', 'stop-bang': 'STOP-BANG: 4/8 — BMI 26.1 kg/m².' };
   // ABCD² 64 y 1 + 150/80 1 + speech 1 + 10–59 min 1 = 4. CHA₂DS₂-VASc female 1 + 65–74 1 + HTN 1 + stroke 2 = 5.
   // HAS-BLED >65 1 + stroke 1 + drugs 1 = 3. RoPE age 30–39 4 + four absent factors 4 + cortical 1 = 9; PASCAL RoPE ≥7 + large shunt.
   // PHASES Japanese 3 + MCA 2 + 7.0–9.9 mm 3 = 8. WFNS GCS 14 without deficit = II. NASCET 100 × (1 − 2/5) = 60%.
   // STOP-BANG snoring + pressure + age >50 + male = 4 (BMI 26.1, neck 16 "cm"); the BMI is copied with the score.
   it.each(Object.keys(expected))('%s copies its result with limits and source, without undefined or NaN', id => {
-    const state = { context: 'follow-up', note: {}, gcs: {}, details: {}, supplementary: {}, ...states[id] };
+    const state = { note: {}, supplementary: {}, ...states[id] };
     const text = reviewedCalculatorText(state, definition(id));
     expect(text.split('\n')[0]).toContain(expected[id]);
     expect(text).toContain(`Limits: ${definition(id).limits}`);
@@ -434,7 +407,7 @@ describe('worksheet copy text, search and deep links', () => {
     expect(text).not.toMatch(/undefined|NaN|\[object/);
   });
   it('copies an active unit caution with the STOP-BANG result', () => {
-    const text = reviewedCalculatorText({ context: 'follow-up', gcs: {}, details: {}, ...states['stop-bang'] }, definition('stop-bang'));
+    const text = reviewedCalculatorText(states['stop-bang'], definition('stop-bang'));
     expect(text.split('\n')[1]).toMatch(/^Caution: Neck circumference under 25 cm/);
   });
   it('CHA₂DS₂-VASc limits attribute the 2023 US and 2024 ESC scores and keep registry parity', () => {
@@ -451,9 +424,8 @@ describe('worksheet copy text, search and deep links', () => {
     const registry = JSON.parse(fs.readFileSync(new URL('../content/calculators/registry.json', import.meta.url), 'utf8'));
     for (const item of [...registry, ...calculatorDefinitions]) expect(parseWorkspaceRoute(item.route).surface, item.route).not.toBe('retired');
     for (const item of calculatorDefinitions) expect(parseWorkspaceRoute(`#/encounter/${item.id}`)).toEqual({ surface: 'tools', tool: item.id });
-    for (const item of ENCOUNTER_TOOLS) expect(parseWorkspaceRoute(`#/encounter/${item.id}`)).toEqual({ surface: 'encounter', tool: item.id });
     for (const [alias, target] of [['tici', 'mtici'], ['hasbled', 'has-bled'], ['cha2ds2-vasc', 'chadsvasc'], ['stopbang', 'stop-bang'], ['mod-fisher', 'modified-fisher']]) expect(parseWorkspaceRoute(`#/tools/${alias}`)).toEqual({ surface: 'tools', tool: target });
-    for (const [alias, target] of [['tnk-dose', 'tnk'], ['alteplase-dose', 'alteplase'], ['defuse-3', 'defuse3'], ['aspects-pc', 'pc-aspects']]) expect(parseWorkspaceRoute(`#/encounter/${alias}`)).toEqual({ surface: 'encounter', tool: target });
+    for (const [alias, target] of [['tnk-dose', 'tnk'], ['alteplase-dose', 'tnk'], ['alteplase', 'tnk'], ['defuse-3', 'defuse3'], ['aspects-pc', 'pc-aspects-regions'], ['acute-dapt', 'dapt'], ['mrs', 'mrs-descriptors']]) expect(parseWorkspaceRoute(`#/encounter/${alias}`)).toEqual({ surface: 'tools', tool: target });
     const links = new Set();
     for (const file of fs.readdirSync(new URL('../src/reference/', import.meta.url)).filter(name => name.endsWith('.json'))) {
       for (const match of fs.readFileSync(new URL(`../src/reference/${file}`, import.meta.url), 'utf8').matchAll(/#\/(?:tools|encounter)\/[a-z0-9-]+/g)) links.add(match[0]);
@@ -468,10 +440,10 @@ describe('Calculators tab keyboard use (headless Chromium)', { timeout: 30000 },
   beforeAll(async () => {
     const bundled = await build({ bundle: true, write: false, format: 'iife', platform: 'browser', stdin: { resolveDir: fileURLToPath(new URL('../', import.meta.url)), loader: 'jsx', contents: `
       import React from 'react';import {createRoot} from 'react-dom/client';import {flushSync} from 'react-dom';
-      import {CalculatorDirectory} from './src/Tools.jsx';import {calculatorDefinitions} from './src/supplementary-calculator-definitions.js';import {reconcileSupplementaryAppliedScores} from './src/supplementary-calculators.js';
+      import {CalculatorDirectory} from './src/Tools.jsx';import {calculatorDefinitions} from './src/supplementary-calculator-definitions.js';
       const root=createRoot(document.getElementById('root'));window.copied=[];
       Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:text=>{window.copied.push(text);return Promise.resolve();}}});
-      const draw=()=>root.render(<CalculatorDirectory definitions={calculatorDefinitions} state={window.model} update={fn=>{window.model=reconcileSupplementaryAppliedScores(window.model,fn(window.model));flushSync(draw);}}/>);
+      const draw=()=>root.render(<CalculatorDirectory definitions={calculatorDefinitions} state={window.model} update={fn=>{window.model=fn(window.model);flushSync(draw);}}/>);
       window.renderTools=state=>{window.model=state;flushSync(draw)};
     ` } });
     browser = await chromium.launch({ headless: true });
@@ -482,7 +454,7 @@ describe('Calculators tab keyboard use (headless Chromium)', { timeout: 30000 },
   afterAll(async () => { await browser?.close(); });
   const focused = () => page.evaluate(() => (document.activeElement?.closest('[role="radiogroup"]') || document.activeElement)?.getAttribute('aria-label') || document.activeElement?.tagName.toLowerCase());
   it('finds, opens, completes and copies a worksheet from the keyboard alone', async () => {
-    await page.evaluate(state => window.renderTools(state), { context: 'follow-up', note: { age: '60', sex: 'M', weight: '80', heightCm: '175' }, gcs: {}, details: {}, supplementary: {} });
+    await page.evaluate(state => window.renderTools(state), { note: { age: '60', sex: 'M', weight: '80', heightCm: '175' }, supplementary: {} });
     await page.getByLabel('Find a calculator').focus();
     await page.keyboard.type('sleep apnea');
     await page.keyboard.press('Tab'); // Clear search
@@ -490,7 +462,11 @@ describe('Calculators tab keyboard use (headless Chromium)', { timeout: 30000 },
     expect(await focused()).toBe('summary');
     await page.keyboard.press('Enter');
     expect(await page.locator('#calc-stop-bang').evaluate(node => node.open)).toBe(true);
-    await page.keyboard.press('Tab'); // Edit in Encounter
+    // The shared values come first, already entered; the weight has its unit beside it.
+    for (const label of ['Age (years)', 'Sex', 'Weight (kg)']) { await page.keyboard.press('Tab'); expect(await focused()).toBe(label); }
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    expect(await focused()).toBe('Height (cm)');
     await page.keyboard.press('Tab');
     for (const [label, key] of [['Loud snoring (+1)', 'Y'], ['Frequent daytime tiredness / sleepiness (+1)', 'N'], ['Observed stopping breathing during sleep (+1)', 'N'], ['High blood pressure or treatment for hypertension (+1)', 'Y']]) {
       expect(await focused()).toBe(label);
@@ -500,8 +476,9 @@ describe('Calculators tab keyboard use (headless Chromium)', { timeout: 30000 },
     expect(await focused()).toBe('Measured neck circumference (cm)');
     await page.keyboard.type('41');
     // Snoring + pressure + age >50 + male + neck >40 cm = 5; BMI 80 / 1.75² = 26.1 is not >35.
-    expect(await page.locator('#calc-stop-bang [role="status"]').first().textContent()).toContain('STOP-BANG: 5/8');
-    await page.locator('#calc-stop-bang').getByRole('button', { name: 'Copy result' }).focus();
+    await page.keyboard.press('Tab');
+    await expect.poll(() => page.locator('#calc-stop-bang .calc-result').textContent()).toContain('STOP-BANG: 5/8');
+    expect(await focused()).toBe('button');
     await page.keyboard.press('Enter');
     const copied = await page.evaluate(() => window.copied.at(-1));
     expect(copied.split('\n')[0]).toBe('STOP-BANG: 5/8 — BMI 26.1 kg/m².');

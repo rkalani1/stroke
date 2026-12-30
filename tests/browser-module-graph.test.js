@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-describe('Encounter-first browser module graph', () => {
+describe('browser module graph', () => {
   it('keeps reference code/data out of the initial graph and shares one React runtime', async () => {
     const result = await build({
       absWorkingDir: root,
@@ -24,14 +24,11 @@ describe('Encounter-first browser module graph', () => {
     };
     visit(Object.keys(outputs).find(name => outputs[name].entryPoint === 'src/app.jsx'));
     const initialInputs = new Set([...initial].flatMap(name => Object.keys(outputs[name].inputs)));
-    expect(initialInputs.has('src/Encounter.jsx')).toBe(true);
-    expect(initialInputs.has('src/workspace-state.js')).toBe(true);
-    expect(initialInputs.has('src/clinical/claims.json')).toBe(true);
     for (const deferred of ['src/education.jsx', 'src/evidence/completedTrials.js', 'src/guideline-library.js', 'content/search-index.json']) {
       expect(initialInputs.has(deferred), `${deferred} must load only on request`).toBe(false);
       expect(Object.keys(result.metafile.inputs), `${deferred} must be absent from the entire shipped graph`).not.toContain(deferred);
     }
-    for (const deferred of ['src/Reference.jsx','src/reference-search.js','src/components/InstallAppButton.jsx','src/Trials.jsx','src/components/TrialScreener.jsx','src/components/EligibilityTables.jsx','src/evidence/screenerTrials.json']) {
+    for (const deferred of ['src/Tools.jsx','src/Fte.jsx','src/bedside-calculators.js','src/components/QuickSearch.jsx','src/Reference.jsx','src/reference-search.js','src/components/InstallAppButton.jsx','src/Trials.jsx','src/components/TrialScreener.jsx','src/components/EligibilityTables.jsx','src/evidence/screenerTrials.json']) {
       expect(initialInputs.has(deferred)).toBe(false);
       expect(Object.keys(result.metafile.inputs)).toContain(deferred);
     }
@@ -39,7 +36,5 @@ describe('Encounter-first browser module graph', () => {
     const reactCopies = Object.values(outputs).filter(output => Object.keys(output.inputs).some(input => /node_modules\/react\/cjs\/react\.production\.min\.js$/.test(input)));
     expect(reactCopies).toHaveLength(1);
     expect(Object.keys(result.metafile.inputs)).toContain('src/design/sw-controller.js');
-    expect(initialInputs.has('src/ProtectedProtocols.jsx')).toBe(false);
-    expect(Object.keys(result.metafile.inputs)).toContain('src/ProtectedProtocols.jsx');
   });
 });

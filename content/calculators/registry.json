@@ -1,11 +1,11 @@
 [
   {
     "id": "nihss",
-    "name": "NIH Stroke Scale",
-    "category": "severity",
-    "fn": "calculateNIHSS",
-    "module": "calculators",
-    "route": "#/encounter/nihss",
+    "name": "NIHSS",
+    "category": "Examination",
+    "fn": "scoreNIHSS",
+    "module": "bedside-calculators",
+    "route": "#/tools/nihss",
     "sourceEndpoint": "data/sources.json",
     "sourceIds": [
       "nihss"
@@ -15,11 +15,11 @@
   },
   {
     "id": "ich-score",
-    "name": "ICH Score",
-    "category": "severity",
+    "name": "ICH score",
+    "category": "Hemorrhage",
     "fn": "calculateICHScore",
     "module": "calculators",
-    "route": "#/encounter/ich-score",
+    "route": "#/tools/ich-score",
     "sourceEndpoint": "data/sources.json",
     "sourceIds": [
       "ich-score",
@@ -30,11 +30,11 @@
   },
   {
     "id": "ich-volume",
-    "name": "ICH Volume (ABC/2)",
-    "category": "imaging",
+    "name": "ICH volume (ABC/2)",
+    "category": "Hemorrhage",
     "fn": "calculateICHVolumeReviewed",
     "module": "calculators",
-    "route": "#/encounter/ich-volume",
+    "route": "#/tools/ich-volume",
     "sourceEndpoint": "data/sources.json",
     "sourceIds": [
       "ich-volume"
@@ -44,11 +44,11 @@
   },
   {
     "id": "gcs",
-    "name": "Glasgow Coma Scale",
-    "category": "severity",
+    "name": "GCS",
+    "category": "Examination",
     "fn": "reviewedGcs",
-    "module": "encounter-clinical-review",
-    "route": "#/encounter/gcs",
+    "module": "calculator-inputs",
+    "route": "#/tools/gcs",
     "sourceEndpoint": "data/sources.json",
     "sourceIds": [
       "gcs"
@@ -62,7 +62,7 @@
     "category": "dosing",
     "fn": "calculateTNKDoseReviewed",
     "module": "calculators",
-    "route": "#/encounter/tnk-dose",
+    "route": "#/tools/tnk",
     "sourceEndpoint": "data/sources.json",
     "sourceIds": [
       "tnk-stroke-dose"
@@ -76,7 +76,7 @@
     "category": "dosing",
     "fn": "calculateAlteplaseDoseReviewed",
     "module": "calculators",
-    "route": "#/encounter/alteplase-dose",
+    "route": "#/tools/tnk",
     "sourceEndpoint": "data/sources.json",
     "sourceIds": [
       "alteplase-stroke-dose"
@@ -86,11 +86,11 @@
   },
   {
     "id": "crcl",
-    "name": "Creatinine clearance (Cockcroft-Gault)",
-    "category": "dosing",
+    "name": "Creatinine clearance (Cockcroft–Gault)",
+    "category": "Dosing & renal function",
     "fn": "calculateCrClReviewed",
     "module": "calculators",
-    "route": "#/encounter/crcl",
+    "route": "#/tools/crcl",
     "sourceEndpoint": "data/sources.json",
     "sourceIds": [
       "crcl"
@@ -100,11 +100,11 @@
   },
   {
     "id": "dawn",
-    "name": "DAWN historical partial screen",
-    "category": "reperfusion",
+    "name": "DAWN criteria",
+    "category": "Treatment screens",
     "fn": "evaluateDAWN",
     "module": "calculators-extended",
-    "route": "#/encounter/dawn",
+    "route": "#/tools/dawn",
     "sourceEndpoint": "data/sources.json",
     "sourceIds": [
       "dawn"
@@ -114,14 +114,28 @@
   },
   {
     "id": "defuse3",
-    "name": "DEFUSE-3 historical partial screen",
-    "category": "reperfusion",
+    "name": "DEFUSE 3 criteria",
+    "category": "Treatment screens",
     "fn": "evaluateDEFUSE3",
     "module": "calculators-extended",
-    "route": "#/encounter/defuse3",
+    "route": "#/tools/defuse3",
     "sourceEndpoint": "data/sources.json",
     "sourceIds": [
       "defuse3"
+    ],
+    "scope": "Historical partial screen",
+    "limits": "Read each referenced source population, limits and actual review scope before interpreting an output."
+  },
+  {
+    "id": "large-core",
+    "name": "Large-core trial criteria",
+    "category": "Treatment screens",
+    "fn": "evaluateLargeCoreEVT",
+    "module": "calculators-extended",
+    "route": "#/tools/large-core",
+    "sourceEndpoint": "data/sources.json",
+    "sourceIds": [
+      "large-core"
     ],
     "scope": "Historical partial screen",
     "limits": "Read each referenced source population, limits and actual review scope before interpreting an output."
@@ -132,7 +146,7 @@
     "category": "secondary-prevention",
     "fn": "recommendAcuteDAPT",
     "module": "calculators-extended",
-    "route": "#/encounter/dapt",
+    "route": "#/tools/dapt",
     "sourceEndpoint": "data/sources.json",
     "sourceIds": [
       "acute-dapt"
@@ -236,7 +250,7 @@
       "mrs-descriptors-instrument"
     ],
     "scope": "Reviewed instrument score or grade only; no treatment selection or individualized prognosis",
-    "limits": "Describes the existing baseline mRS entry; does not assign a grade from an interview or forecast recovery. Original descriptor wording retained in paraphrase; primary full-text review remains limited. Grade 6 (death) is the outcome-reporting convention added to the original 0–5 scale."
+    "limits": "Describes a clinician-assigned grade; does not assign a grade from an interview or forecast recovery. Original descriptor wording retained in paraphrase; primary full-text review remains limited. Grade 6 (death) is the outcome-reporting convention added to the original 0–5 scale."
   },
   {
     "id": "hunt-hess",
@@ -264,7 +278,7 @@
       "wfns-instrument"
     ],
     "scope": "Reviewed instrument score or grade only; no treatment selection or individualized prognosis",
-    "limits": "SAH grade from complete Encounter GCS and reviewed motor deficit. The original table leaves GCS 15 with motor deficit unclassified here. No mortality or recovery prediction."
+    "limits": "SAH grade from a complete GCS and reviewed motor deficit. The original table leaves GCS 15 with motor deficit unclassified here. No mortality or recovery prediction."
   },
   {
     "id": "aspects-regions",
@@ -320,7 +334,7 @@
       "stop-bang-instrument"
     ],
     "scope": "Reviewed instrument score or grade only; no treatment selection or individualized prognosis",
-    "limits": "Original eight-item sleep-apnea screening instrument, initially studied in surgical patients. Age, sex and BMI use Encounter values. Screening score only; no diagnosis, severity prediction or management plan."
+    "limits": "Original eight-item sleep-apnea screening instrument, initially studied in surgical patients. Screening score only; no diagnosis, severity prediction or management plan."
   },
   {
     "id": "modified-fisher",
@@ -334,7 +348,7 @@
       "modified-fisher-instrument"
     ],
     "scope": "Reviewed instrument score or grade only; no treatment selection or individualized prognosis",
-    "limits": "For aneurysmal SAH: select SAH and its aneurysmal cause in Encounter. Grade the admission CT using clinician-reviewed blood thickness and IVH. Some reports count IVH only when both lateral ventricles hold blood. No numerical thickness cutoff, vasospasm probability or prognosis is assigned."
+    "limits": "For aneurysmal SAH. Grade the admission CT using clinician-reviewed blood thickness and IVH. Some reports count IVH only when both lateral ventricles hold blood. No numerical thickness cutoff, vasospasm probability or prognosis is assigned."
   },
   {
     "id": "mtici",
@@ -348,7 +362,7 @@
       "mtici-instrument"
     ],
     "scope": "Reviewed instrument score or grade only; no treatment selection or individualized prognosis",
-    "limits": "Describes the recorded mTICI grade in an acute ischemic Encounter. Uses the revision including 2c; this is not eTICI. Confirm the angiographic report and grading system. No grade is inferred from imaging text or used to predict recovery."
+    "limits": "Describes a recorded mTICI grade after thrombectomy. Uses the revision including 2c; this is not eTICI. Confirm the angiographic report and grading system. No grade is inferred from imaging text or used to predict recovery."
   },
   {
     "id": "nascet",
@@ -474,7 +488,7 @@
       "doac-label-instrument"
     ],
     "scope": "Label dose-table lookup for nonvalvular AF; not a prescription or a treatment selection",
-    "limits": "Nonvalvular AF stroke-prevention dose tables only (not VTE, pediatric or perioperative dosing). Enter the Encounter's Cockcroft–Gault CrCl (actual weight, not adjusted) and serum creatinine. Interaction field: apixaban — combined P-gp and strong CYP3A4 inhibitor, e.g. itraconazole, ketoconazole or ritonavir (not clarithromycin: no dose change); dabigatran — dronedarone or systemic ketoconazole (CrCl 30–50), or any P-gp inhibitor (CrCl <30); rivaroxaban — not applied to the dose: avoid with combined P-gp and strong CYP3A4 inhibitors; edoxaban — no AF dose change. Not checked: enzyme inducers (avoid rifampin with all four; avoid carbamazepine, phenytoin and St. John's wort with apixaban, dabigatran and rivaroxaban) and liver disease (avoid all four in Child-Pugh C; in Child-Pugh B avoid rivaroxaban and, per its U.S. label, edoxaban). Confirm with the full label and a pharmacist."
+    "limits": "Nonvalvular AF stroke-prevention dose tables only (not VTE, pediatric or perioperative dosing). Enter the Cockcroft–Gault CrCl from the creatinine clearance worksheet (actual weight, not adjusted) and serum creatinine. Interaction field: apixaban — combined P-gp and strong CYP3A4 inhibitor, e.g. itraconazole, ketoconazole or ritonavir (not clarithromycin: no dose change); dabigatran — dronedarone or systemic ketoconazole (CrCl 30–50), or any P-gp inhibitor (CrCl <30); rivaroxaban — not applied to the dose: avoid with combined P-gp and strong CYP3A4 inhibitors; edoxaban — no AF dose change. Not checked: enzyme inducers (avoid rifampin with all four; avoid carbamazepine, phenytoin and St. John's wort with apixaban, dabigatran and rivaroxaban) and liver disease (avoid all four in Child-Pugh C; in Child-Pugh B avoid rivaroxaban and, per its U.S. label, edoxaban). Confirm with the full label and a pharmacist."
   },
   {
     "id": "heidelberg-bleeding",

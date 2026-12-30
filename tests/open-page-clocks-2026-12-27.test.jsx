@@ -1,28 +1,17 @@
-// What a page that stays open says about time, 2026-12-27 (shift-01, shift-02). A workstation tab left open
-// across a night shift crosses midnight without a single interaction, and two lines that answer "is this still
-// current?" were read from a clock that had stopped:
+// What a page that stays open says about time, 2026-12-27 (shift-02). A workstation tab left open across a night
+// shift crosses midnight without a single interaction. The Trials registry-freshness age ("registry checked
+// December 25, 2026 (N days ago)", and the same figure on every Database profile) froze at the value computed when
+// the clinician arrived on Trials, understating how stale the trial snapshot is by a day for every midnight crossed.
 //
-//  * shift-01  On a kept encounter with no recorded time, "Encounter restored from entries kept in this browser as of 11:46 PM."
-//              never gained its calendar date. src/app.jsx runs the shell clock only when a timestamp has been
-//              recorded, so `now` stayed at the value captured when the page loaded and the banner — the app's
-//              own "only cue that says whether the restored case is still the patient in front of the
-//              clinician" — dated the restore from the page-load calendar day for as long as the tab stayed open.
-//  * shift-02  The Trials registry-freshness age ("registry checked December 25, 2026 (N days ago)", and the
-//              same figure on every Database profile) froze at the value computed when the clinician arrived on
-//              Trials, understating how stale the trial snapshot is by a day for every midnight crossed.
-//
-// Both are read in the built app in headless Chromium, with the page clock pinned and then advanced and nothing
-// else touched — the same way the two defects were found. The suite runs in UTC with the en-US locale, so the
-// strings below are the wall-clock times pinned here. Expected values come from the stated rules (a time from
-// another calendar day carries its date; the age is whole days between the recorded check and the viewer's local
-// calendar day), not from the implementation's output. Synthetic data only.
+// Read in the built app in headless Chromium, with the page clock pinned and then advanced and nothing else
+// touched. The suite runs in UTC with the en-US locale. Expected values come from the stated rule (the age is whole
+// days between the recorded check and the viewer's local calendar day), not from the implementation's output.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { build } from 'esbuild';
 import { chromium } from 'playwright';
-import { KEEP_KEY, SAVED_KEY } from '../src/encounter-persistence.js';
 import { screenerTrials } from '../src/evidence/screenerTrials.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -53,7 +42,6 @@ afterAll(async () => { await browser?.close(); });
 // at an instant this test chose.
 async function open(hash, at, ready) {
   context = await browser.newContext({ serviceWorkers: 'block', viewport: DESKTOP, reducedMotion: 'reduce' });
-  await context.addInitScript(`localStorage.setItem('${KEEP_KEY}', '1')`);
   await context.clock.install({ time: new Date(at) });
   page = await context.newPage();
   page.setDefaultTimeout(20000);
@@ -79,56 +67,6 @@ const waitOut = async hours => {
 };
 const poll = check => expect.poll(check, { timeout: 10000, interval: 100 });
 const localClock = () => page.evaluate(() => new Date().toISOString().slice(0, 16));
-
-describe('a restored encounter with no recorded time, held across midnight (shift-01)', { timeout: 180000 }, () => {
-  const banner = () => page.evaluate(() => (document.querySelector('[data-restored-encounter] span')?.innerText || '').replace(/\s+/g, ' ').trim());
-  const saved = () => page.evaluate(key => JSON.parse(sessionStorage.getItem(key)), SAVED_KEY);
-
-  it('gains the calendar date of the restore while the tab is left alone', async () => {
-    // 23:46. A TIA encounter with a blood pressure and a glucose and no timestamp field at all: no LKW, no
-    // discovery, no consent, no administration.
-    await open('#/encounter', Date.UTC(2027, 0, 14, 23, 46), '#input-age');
-    await page.selectOption('#input-diagnosis', 'tia');
-    await page.locator('#input-sbp').first().fill('158');
-    await page.locator('#input-dbp').first().fill('90');
-    await page.locator('#input-glucose').first().fill('104');
-    await settle(500);
-    await poll(saved).not.toBeNull();
-    expect((await saved()).state.timeline).toEqual({});
-    // The clinician's tab reloads six minutes later, still on 14 January.
-    await page.clock.fastForward('00:06:00');
-    await page.reload();
-    await settle();
-    await page.locator('#input-age').waitFor();
-    expect(await page.inputValue('#input-glucose')).toBe('104');
-    expect(await banner()).toBe('Encounter restored from entries kept in this browser as of 11:46 PM, not necessarily in this window. Check this is the patient in front of you; use New encounter for a different patient.');
-    // Now nothing is touched but the clock. Half an hour later the page is on the next calendar day, so the
-    // restore's own date is the whole point of the banner.
-    await waitOut(0.5);
-    expect(await localClock()).toBe('2027-01-15T00:22');
-    await poll(banner).toBe('Encounter restored from entries kept in this browser as of Jan 14, 11:46 PM, not necessarily in this window. Check this is the patient in front of you; use New encounter for a different patient.');
-    // And it stays dated twelve hours further on, still untouched.
-    await waitOut(12);
-    expect(await localClock()).toBe('2027-01-15T12:22');
-    expect(await banner()).toBe('Encounter restored from entries kept in this browser as of Jan 14, 11:46 PM, not necessarily in this window. Check this is the patient in front of you; use New encounter for a different patient.');
-  });
-
-  it('still leaves a restore from the same day bare', async () => {
-    await open('#/encounter', Date.UTC(2027, 0, 14, 8, 15), '#input-age');
-    await page.locator('#input-age').first().fill('71');
-    await settle(500);
-    await poll(saved).not.toBeNull();
-    await page.clock.fastForward('00:04:00');
-    await page.reload();
-    await settle();
-    await page.locator('#input-age').waitFor();
-    expect(await banner()).toBe('Encounter restored from entries kept in this browser as of 8:15 AM, not necessarily in this window. Check this is the patient in front of you; use New encounter for a different patient.');
-    // Four hours of the same day add no date.
-    await waitOut(4);
-    expect(await localClock()).toBe('2027-01-14T12:19');
-    expect(await banner()).toBe('Encounter restored from entries kept in this browser as of 8:15 AM, not necessarily in this window. Check this is the patient in front of you; use New encounter for a different patient.');
-  });
-});
 
 describe('the Trials registry-check age on a page left open (shift-02)', { timeout: 180000 }, () => {
   // The page-level statement, not the count line beside the heading.

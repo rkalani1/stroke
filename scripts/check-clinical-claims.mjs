@@ -24,12 +24,8 @@ export function collectClinicalOccurrences(inventory, read) {
   const occurrences = [];
   for (const file of inventory.scope.files) {
     const lines = read(file).toString().split('\n');
-    let excludedProtocolSurface = false;
     const ordinals = {};
     lines.forEach((line, index) => {
-      if (file === 'src/app.jsx' && line.includes('{/* Protocols Tab (')) excludedProtocolSurface = true;
-      if (file === 'src/app.jsx' && line.includes('{/* End of Protocols Tab')) excludedProtocolSurface = false;
-      if (excludedProtocolSurface) return;
       for (const group of inventory.groups) {
         if (!new RegExp(group.pattern, 'i').test(line)) continue;
         const excerpt = normalizedLine(line);

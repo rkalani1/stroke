@@ -1,5 +1,4 @@
-/* Original pearl/mineral visual language on the trimmed workspace.
-   Tokens stay in tokens.css; layout and content remain Encounter-first. */
+/* The pearl/mineral visual language: layout and components. Tokens stay in tokens.css. */
 html { color-scheme: light; background: var(--app-bg); color: var(--ink); }
 html[data-theme="dark"] { color-scheme: dark; }
 body { margin: 0; padding: var(--space-12); background: var(--app-bg); font-family: var(--font-sans); line-height: var(--leading-relaxed); text-rendering: optimizeLegibility; }
@@ -28,7 +27,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 @container (max-width: 5.3em) { .workspace-search__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 .search-ico { width: 18px; height: 18px; flex-shrink: 0; }
 .nav-ico { display: none; width: 18px; height: 18px; flex-shrink: 0; }
-/* One row wherever the five tabs fit, but never wider than the header's content box: at 200 % text zoom the track
+/* One row wherever the tabs fit, but never wider than the header's content box: at 200 % text zoom the track
    measured 727 px against a 671 px column in the 769–808 px band where it first un-docks, and hung 40 px to the
    left of the brand above it, outside the page frame. */
 .workspace-secondary { display: flex; flex-wrap: wrap; max-width: 100%; align-items: center; gap: var(--space-2); padding: var(--space-2); background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius-card); font-size: var(--text-md); }
@@ -46,113 +45,15 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 .utility-panel > * + * { margin-top: var(--space-6); }
 .utility-action { width: 100%; border: 1px solid var(--line); padding: var(--space-4) var(--space-6); border-radius: var(--radius-md); background: var(--paper-2); color: var(--ink); font-weight: 600; }
 .utility-action:hover { border-color: rgb(var(--c-line-control)); }
-/* The encounter's own controls first, then the app's, then what only informs. */
+/* The app's controls first, then what only informs. */
 .utility-panel .utility-theme { flex-direction: row; align-items: center; margin: var(--space-6) 0 0; padding-top: var(--space-6); border-top: 1px solid var(--line); }
 .utility-theme > span { flex: 1 0 45%; }
 .utility-about { display: grid; gap: var(--space-2); font-size: var(--text-xs); color: var(--mute); }
 .utility-shortcuts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 @media (pointer: coarse) { .utility-shortcuts, .workspace-search kbd { display: none; } }
-/* ── Case bar: the current encounter, pinned on every tab ──
-   CaseBar publishes its measured height as --case-bar-h in a layout effect, before the
-   bar first paints, so no CSS fallback is needed. The old :root:has(.case-bar) fallback
-   made Chrome restyle the whole document (≈3,500 elements) on every Encounter keystroke
-   once Calculators had been opened (2026-10-21, 4× CPU: median keystroke 232 → 88 ms). */
-html { scroll-padding-top: calc(var(--header-h) + var(--case-bar-h) + 8px); }
+/* The root scroll padding clears the sticky header, so keyboard focus never lands beneath it (WCAG 2.4.11). */
+html { scroll-padding-top: calc(var(--header-h) + 8px); }
 .workspace-header { position: sticky; top: 0; z-index: 50; }
-.case-bar { position: sticky; top: var(--header-h); z-index: 45; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-8); min-height: 54px; margin: 0 -24px; padding: var(--space-3) var(--space-12); background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 6px 18px -16px rgba(20, 51, 65, .45); font-variant-numeric: tabular-nums; }
-.case-bar__head { flex-shrink: 0; display: flex; align-items: center; gap: var(--space-6); }
-.case-bar__dx { flex-shrink: 0; display: inline-flex; align-items: center; min-height: 34px; padding: var(--space-2) var(--space-6); border-radius: var(--radius-pill); background: var(--accent-soft); color: var(--accent-ink); font: 700 var(--text-md)/var(--leading-tight) var(--font-display); text-decoration: none; white-space: nowrap; }
-/* Public Sans 500 is already loaded; a Bricolage 500 face here was fetched on the first keystroke. */
-.case-bar__demo { margin-left: 5px; font-family: var(--font-sans); font-weight: 500; }
-.case-bar__dx[data-dx="ich"], .case-bar__dx[data-dx="sah"] { background: var(--critical-soft); color: var(--critical); }
-.case-bar__dx[data-dx="tia"] { background: var(--caution-soft); color: var(--caution); }
-/* Measurements never clip: when a row is full the actions move to a second row. */
-.case-bar__items { display: flex; align-items: baseline; gap: var(--space-2) var(--space-8); }
-.case-bar__treatment { display: contents; }
-/* Label over value, with a time-window pill beside the label, so every cell is two lines high. */
-.case-bar__item { display: grid; grid-template-columns: auto auto; justify-content: start; white-space: nowrap; }
-/* Labels sit at the 11px floor; uppercase tracking is kept light so the row still fits phones. */
-.case-bar__label { font: 600 var(--text-2xs)/var(--leading-tight) var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
-.case-bar__short { display: none; }
-.case-bar__value { grid-column: 1 / -1; justify-self: start; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-3); font: 700 var(--text-2xl)/var(--leading-tight) var(--font-display); color: var(--ink); }
-.case-bar__value small { font: 500 var(--text-2xs)/var(--leading-tight) var(--font-sans); color: var(--mute); }
-.case-bar__window { grid-area: 1 / 2; align-self: center; margin: -3px 0 -3px var(--space-3); padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); background: var(--accent-soft); color: var(--accent-ink); font: 700 var(--text-xs)/var(--leading-none) var(--font-sans); }
-.case-bar__window[data-tone="caution"] { background: var(--caution-soft); color: var(--caution); }
-.case-bar__window[data-tone="critical"] { background: var(--critical-soft); color: var(--critical); }
-.case-bar__window[data-tone="neutral"] { background: var(--paper-2); color: var(--ink-2); }
-/* Solid so the exposure flag stays distinct beside every diagnosis colour (≈6.5:1 both themes). */
-.case-bar__badge { flex-shrink: 0; display: inline-flex; align-items: center; min-height: 26px; padding: var(--space-1) var(--space-5); border-radius: var(--radius-pill); background: var(--caution); color: var(--surface); font: 700 var(--text-xs)/var(--leading-tight) var(--font-sans); text-decoration: none; white-space: nowrap; }
-.case-bar__badge:hover { filter: brightness(1.08); }
-/* Multi-trigger prompts (ICH neurosurgery) read as a list, one trigger per line. */
-.workspace-trigger-list { margin: var(--space-2) 0 0; padding-left: var(--space-9); list-style: disc; }
-.workspace-trigger-list li + li { margin-top: 3px; }
-/* Flagged values carry a glyph as well as colour; the value is a flex row, so the glyph pulls in and rides high. */
-.case-bar__flag { margin-left: -4px; align-self: flex-start; font: 700 .75em/var(--leading-none) var(--font-sans); font-size: max(.75em, var(--text-2xs)); color: var(--caution); }
-/* The empty-value dash uses the already-loaded Public Sans 500; Bricolage ships only 700. */
-.case-bar__item[data-empty] .case-bar__value { color: var(--faint); font-family: var(--font-sans); font-weight: 500; }
-.case-bar__item[data-flag="caution"] .case-bar__value, .case-bar__item[data-flag="caution"] .case-bar__value small { color: var(--caution); }
-.case-bar__item[data-flag="critical"] .case-bar__value, .case-bar__item[data-flag="critical"] .case-bar__value small { color: var(--critical); }
-/* A partial itemized NIHSS reads "12 partial" in text; the softer ink is only a second cue. */
-.case-bar__item[data-flag="partial"] .case-bar__value { color: var(--ink-2); }
-/* A held dose reads "IVT dose Held!" on the label line with the reason under it. */
-.case-bar__item[data-held] { display: block; font-size: var(--text-xs); line-height: var(--leading-tight); }
-.case-bar__item[data-held] .case-bar__value { display: inline; font-size: var(--text-sm); }
-.case-bar__item[data-held] .case-bar__flag { margin-left: 1px; }
-.case-bar__item[data-held] .case-bar__value small { display: block; margin-top: var(--space-1); font-size: var(--text-xs); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
-/* Values are links to their fields; the line under one marks something to act on. */
-a.case-bar__item { min-width: 38px; color: inherit; text-decoration: none; border-radius: var(--radius-sm); }
-a.case-bar__item + a.case-bar__item { justify-content: center; }
-a.case-bar__item:is([data-flag="caution"], :hover):not([data-held]) .case-bar__value { box-shadow: 0 1px 0 currentColor; }
-.case-bar__actions { flex: 1 0 auto; display: flex; align-items: center; }
-/* The links take whatever width the measurements and Copy leave, and each one shows only where it fits whole:
-   a full row drops them from the end instead of growing a second row. All stay one tap away in Protocols. With wider
-   text spacing a link sets on two lines instead of running over the values. */
-.case-bar__links { flex: 1 1 0; min-width: 0; container-type: inline-size; display: flex; justify-content: flex-end; font-size: var(--text-sm); }
-.case-bar__link { margin-right: var(--space-7); padding-block: var(--space-4); color: rgb(var(--link-600)); font-weight: 600; line-height: var(--leading-tight); text-decoration: none; }
-.case-bar__link:hover { text-decoration: underline; }
-@container (max-width: 32.9em) { .case-bar__link:nth-child(n + 5) { display: none; } }
-@container (max-width: 27.7em) { .case-bar__link:nth-child(n + 4) { display: none; } }
-@container (max-width: 21.6em) { .case-bar__link:nth-child(n + 3) { display: none; } }
-@container (max-width: 14.6em) { .case-bar__link:nth-child(n + 2) { display: none; } }
-@container (max-width: 8.5em) { .case-bar__link { display: none; } }
-.case-bar__copy { min-height: 36px; padding: var(--space-3) var(--space-7); border: 0; border-radius: var(--radius-md); background: rgb(var(--c-accent-2)); color: rgb(var(--c-on-accent)); font-size: var(--text-sm); font-weight: 700; line-height: var(--leading-tight); white-space: nowrap; box-shadow: var(--elev-1); }
-.case-bar__copy:hover { background: rgb(var(--cobalt-700)); }
-.encounter-section-nav { top: calc(var(--header-h) + var(--case-bar-h)); z-index: 40; }
-/* html scroll-padding clears the case bar; margins below clear the in-page sticky bars. */
-.encounter-workflow :is(h2, h3, input, select, textarea, fieldset, .tool-target, .encounter-details) { scroll-margin-top: 72px; }
-#tabpanel-protocols :is(h2, h3, details, [id]) { scroll-margin-top: 96px; }
-/* Keyboard focus never lands under sticky chrome (WCAG 2.4.11). Chrome scrolls a focused field only
-   when its box (or caret, or a date or time field's inner segment) is outside the root scroll padding;
-   when it scrolls, fields and selects honour their scroll margin, but a date or time segment, up to
-   about 15 px below the box, does not, and its 5 px focus ring must clear too. So the padding covers
-   each surface's sticky bars; the shell sets data-surface on <html>. Every value sits below the sticky
-   header and case bar. Encounter: the section nav (61 px under the case bar; static at 480 px wide or
-   narrower, or 500 px high or less). Protocols: the breadcrumb and sub-tabs (36 px + up to 62 px).
-   Margins are rebalanced so every programmatic reveal, the skip link included, lands where it did:
-   Encounter 82 − 2 and 22 + 58 = the old 8 + 72, phones 22 − 6 = 8 + 8; the two untagged calculator
-   targets 22 − 14 = 8 (on wider screens 82 + 0, which 7.8.3 left under the section nav); protocol
-   targets 104 + 0 = 8 + 96; quick-reference cards, above the sticky bars, 104 − 96 = 8; the main
-   region 22 − 14, 82 − 74 and 104 − 96 = 8. */
-html[data-surface="encounter"] { scroll-padding-top: calc(var(--header-h) + var(--case-bar-h) + 22px); }
-html[data-surface="encounter"] .encounter-workflow :is(h2, h3, input, select, textarea, fieldset, .tool-target, .encounter-details) { scroll-margin-top: 58px; }
-html[data-surface="encounter"] #workspace-main { scroll-margin-top: -14px; }
-html[data-surface="encounter"] :is(#calc-defuse3, #calc-alteplase) { scroll-margin-top: -14px; }
-@media (max-width: 480px) {
-  html[data-surface="encounter"] .encounter-workflow :is(h2, h3, input, select, textarea, fieldset, .tool-target, .encounter-details) { scroll-margin-top: -6px; }
-}
-@media (min-width: 481px) and (min-height: 501px) {
-  html[data-surface="encounter"] { scroll-padding-top: calc(var(--header-h) + var(--case-bar-h) + 82px); }
-  html[data-surface="encounter"] .encounter-workflow :is(h2, h3, input, select, textarea, fieldset, .tool-target, .encounter-details) { scroll-margin-top: -2px; }
-  html[data-surface="encounter"] #workspace-main { scroll-margin-top: -74px; }
-  html[data-surface="encounter"] :is(#calc-defuse3, #calc-alteplase) { scroll-margin-top: 0; }
-}
-@media (min-width: 481px) {
-  html[data-surface="protocols"] { scroll-padding-top: calc(var(--header-h) + var(--case-bar-h) + 104px); }
-  html[data-surface="protocols"] #workspace-main { scroll-margin-top: -96px; }
-  #tabpanel-protocols :is(h2, h3, details, [id]) { scroll-margin-top: 0; }
-  .quick-reference details[id] { scroll-margin-top: -96px; }
-}
-html[data-theme="dark"] .case-bar { box-shadow: 0 6px 18px -14px rgba(0, 0, 0, .8); }
 
 /* ── Quick search (⌘K) ── */
 .quick-search { width: min(640px, calc(100vw - 24px)); max-height: min(78vh, 680px); margin: 10vh auto auto; padding: 0; border: 1px solid var(--panel-border); border-radius: var(--radius-xl); background: var(--card); color: var(--ink); box-shadow: var(--elev-3); overflow: hidden; }
@@ -196,30 +97,22 @@ html[data-theme="dark"] .quick-search__results a[data-more] .quick-search__title
 /* The key hints wrap rather than clip under wider text spacing (WCAG 1.4.12; the dialog hides overflow). */
 .quick-search__footer { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; padding: var(--space-4) var(--space-7); border-top: 1px solid var(--line); font-size: var(--text-xs); color: var(--mute); }
 
-/* ── Result tones: value, caution, critical, ok, neutral ── */
+/* ── Result tones: value, caution, neutral ── */
 .workspace-result[data-tone="neutral"] { background: transparent; border: 1px dashed var(--line-2); color: var(--ink-2); }
 .workspace-result[data-tone="value"] { background: var(--accent-soft); border-color: rgb(var(--c-accent) / .35); color: var(--accent-ink); font: 700 var(--text-xl)/var(--leading-normal) var(--font-display) !important; }
 .workspace-result[data-tone="caution"] { background: var(--caution-soft); border-color: rgb(var(--c-caution) / .45); color: var(--caution); }
-.workspace-result[data-tone="critical"] { background: var(--critical-soft); border-color: rgb(var(--c-critical) / .45); color: var(--critical); font-weight: 600; }
-.workspace-result[data-tone="ok"] { background: var(--confirm-soft); border-color: rgb(var(--c-confirm) / .4); color: var(--confirm); }
 html[data-theme="dark"] .workspace-result[data-tone="value"] { color: var(--ink); }
-.workspace-inline-action { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4) var(--space-8); }
-[data-view] .workspace-inline-action > span:first-child:not(:last-child) { flex: 1 1 22rem; }
-.workspace-inline-action > a, .workspace-inline-links > :is(a, button) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.workspace-inline-links > :is(a, button) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 .workspace-inline-links { display: inline-flex; flex-wrap: wrap; gap: 0 var(--space-8); }
 /* A button among inline links (Search on the retired page) reads as one of them. */
 .workspace-inline-links > button { padding: 0; border: 0; background: none; color: rgb(var(--link-600)); text-decoration: underline; text-underline-offset: 3px; }
-/* The Encounter's "Not saved" line: its 44 px button is space enough. */
-.encounter-toolbar + [role="status"] > .workspace-help { margin: calc(-1 * var(--space-4)) 0 0; }
-.workspace-linked { display: inline-flex; align-items: center; gap: var(--space-4); margin: var(--space-8) 0 0; padding: var(--space-2) var(--space-5); border-radius: var(--radius-pill); background: var(--paper-2); color: var(--ink-2); font-size: var(--text-xs); font-weight: 600; }
-.workspace-linked::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: rgb(var(--c-confirm)); }
 /* ── Selected states: one pattern per control family ─────────────────────────
-   Segmented control — one choice inside a shared track (consultation type,
-   weight unit, NIHSS source, the Trials sub-views, and each NIHSS item's score
+   Segmented control — one choice inside a shared track (a worksheet Yes/No, the
+   weight unit, the Trials sub-views, and each NIHSS item's score
    tiles): the track is --paper-2 with a hairline; the chosen segment is a solid
    --c-accent-2 fill with --c-on-accent text (6.75:1 light, 5.3:1 dark).
-   Toggle chip — an independent on/off button with aria-pressed (vessel
-   occlusions, Trials filters and onset presets): off is --surface with a
+   Toggle chip — an independent on/off button with aria-pressed (Trials
+   filters and onset presets): off is --surface with a
    --c-line-control border (>= 3:1 on every surface); on is the same solid
    --c-accent-2 fill, border included, with --c-on-accent text.
    Hover only darkens an unselected boundary to --c-accent, or, where a segment
@@ -232,19 +125,12 @@ html[data-theme="dark"] .workspace-result[data-tone="value"] { color: var(--ink)
 .trials-surface > [role="tablist"] [aria-selected="true"] { background: rgb(var(--c-accent-2)); color: rgb(var(--c-on-accent)); box-shadow: var(--elev-1); }
 .nihss-option input:checked + span { background: rgb(var(--c-accent-2)); border-color: rgb(var(--c-accent-2)); }
 .nihss-option input:checked + span :is(b, small) { color: rgb(var(--c-on-accent)); }
-.vessel-chips button[aria-pressed="true"], .trials-surface button[aria-pressed="true"] { background: rgb(var(--c-accent-2)); border-color: rgb(var(--c-accent-2)); color: rgb(var(--c-on-accent)); }
+.trials-surface button[aria-pressed="true"] { background: rgb(var(--c-accent-2)); border-color: rgb(var(--c-accent-2)); color: rgb(var(--c-on-accent)); }
 .trials-surface button[aria-pressed="true"] .text-mute { color: rgb(var(--c-on-accent)); }
 .trials-surface button[aria-pressed="false"] { border-color: rgb(var(--c-line-control)); }
-.vessel-chips button[aria-pressed="false"]:hover, .trials-surface button[aria-pressed="false"]:hover, .nihss-option:hover input:not(:checked) + span { border-color: rgb(var(--c-accent)); }
-/* ── Encounter quick-entry controls ── */
+.trials-surface button[aria-pressed="false"]:hover, .nihss-option:hover input:not(:checked) + span { border-color: rgb(var(--c-accent)); }
+/* ── Segmented control and NIHSS items ── */
 .segmented { display: inline-flex; gap: var(--space-1); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--paper-2); }
-/* The NIHSS source track wraps rather than force its intrinsic width on the column: at 200 % text zoom
-   "Itemized / Reported total" measured 347 px inside a 266 px column, put "Reported total" off the right edge of
-   a 320 px screen and dragged the whole Encounter sideways (WCAG 1.4.10). Only this track: it is the one the
-   measurement found, and it is shrink-to-fit here, so its options stay on one line wherever they fit and nothing
-   moves at the default text size. (The toolbar's tracks are grid items, stretched to the track width; wrapping
-   them would stack Telephone/Video at 320 px, where they overrun their cell by 0.6 px today.) */
-.nihss-head > .segmented { flex-wrap: wrap; }
 .segmented label { position: relative; display: block; }
 .segmented input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .segmented span { display: flex; align-items: center; justify-content: center; min-width: 38px; min-height: 38px; margin: 3px; padding: 0 var(--space-6); border-radius: var(--radius-sm); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; color: var(--ink-2); }
@@ -253,22 +139,6 @@ html[data-theme="dark"] .workspace-result[data-tone="value"] { color: var(--ink)
    ink, as the Trials sub-view tabs' does. It reads on an unanswered worksheet Yes/No as well as beside a
    chosen segment, and leaves the selected fill and the focus ring untouched. */
 .segmented input:not(:checked):hover + span { color: var(--ink); }
-.weight-field { display: flex; align-items: flex-end; gap: var(--space-4); min-width: 0; }
-.weight-field > .workspace-field { flex: 1; }
-.weight-field .unit-toggle { flex-shrink: 0; }
-.lkw-block { padding: var(--space-6) var(--space-7) var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-2); }
-/* Date, then time with its Now button, then the unknown box: one row on wide screens. On a phone the date and the
-   time each keep a full row, because a clipped hour or AM/PM misstates LKW. */
-.lkw-row { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-6) var(--space-8); }
-.lkw-row > .workspace-field { flex: 1 1 11rem; }
-.lkw-row > .timestamp-field { flex: 1 1 13rem; }
-.lkw-row > .workspace-check { margin: 0; }
-.timestamp-field { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-4); min-width: 0; }
-.timestamp-field > :first-child { flex: 1 1 13.5rem; min-width: 0; }
-.timestamp-field > .workspace-field { flex-basis: 8rem; }
-.encounter-toolbar, .nihss-head, .nihss-tools, .safety-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); }
-.nihss-head, .nihss-tools { justify-content: space-between; }
-#calc-nihss > .workspace-field, #calc-dapt > .workspace-field { max-width: 22rem; }
 .nihss-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: var(--space-5) var(--space-8); margin-top: var(--space-4); }
 .nihss-row { min-width: 0; margin: 0; padding: var(--space-4) var(--space-5) var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
 .nihss-row:focus-visible, .nihss-row:focus-within { border-color: rgb(var(--c-focus) / .6); }
@@ -282,45 +152,19 @@ html[data-theme="dark"] .workspace-result[data-tone="value"] { color: var(--ink)
 /* 11px anchors need a 4-line clamp so motor anchors ('Some effort against gravity') are not cut at 1024px. */
 .nihss-option small { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; font-size: var(--text-2xs); line-height: var(--leading-tight); color: var(--mute); }
 .nihss-choice { margin: var(--space-2) var(--space-1) 0; font-size: var(--text-xs); color: var(--ink-2); }
-.workspace-help[data-tone="caution"] { color: var(--caution); font-weight: 600; }
-/* An out-of-range number entry, named under its input; worksheets have their own rule (.calc-item); not on the Protocols surface. */
-.encounter-workflow .field-error { display: block; font-size: var(--text-sm); font-weight: 600; color: var(--caution); }
-:is([data-view], .trials-surface) .workspace-field [aria-invalid="true"] { border-color: var(--caution); box-shadow: inset 0 0 0 1px var(--caution); }
-/* Fields line up at their inputs. A message under one input must not push its neighbours down, nor a text area their labels. */
-[data-view] :is(.field-grid, .lkw-row, .timestamp-field):has(.field-error, textarea) { align-items: start; }
-:is(.lkw-row, .timestamp-field):has(.field-error) > :is(button, .workspace-check) { margin-top: calc(1.5em + var(--space-2)); }
-/* One disclosure marker outside the protected protocol content. */
-:is(.encounter-workflow, .reference-surface, .trials-surface, .quick-reference, .tools-surface) summary { list-style: none; }
-:is(.encounter-workflow, .reference-surface, .trials-surface, .quick-reference, .tools-surface) summary::-webkit-details-marker { display: none; }
-:is(.encounter-workflow, .reference-surface, .trials-surface, .quick-reference, .tools-surface) summary::after { content: ''; flex-shrink: 0; width: 7px; height: 7px; margin: 0 var(--space-2) 0 auto; border-right: 2px solid var(--mute); border-bottom: 2px solid var(--mute); transform: rotate(45deg) translate(-2px, -2px); transition: transform calc(var(--dur) * var(--motion-scale)) var(--ease); }
-:is(.encounter-workflow, .reference-surface, .trials-surface, .quick-reference, .tools-surface) details[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
-:is(.reference-surface, .trials-surface, .quick-reference, .tools-surface) summary { display: flex; align-items: center; gap: var(--space-4); }
+:is(.trials-surface, .fte-surface) .workspace-field [aria-invalid="true"] { border-color: var(--caution); box-shadow: inset 0 0 0 1px var(--caution); }
+/* One disclosure marker. */
+:is(.reference-surface, .trials-surface, .tools-surface) summary { list-style: none; }
+:is(.reference-surface, .trials-surface, .tools-surface) summary::-webkit-details-marker { display: none; }
+:is(.reference-surface, .trials-surface, .tools-surface) summary::after { content: ''; flex-shrink: 0; width: 7px; height: 7px; margin: 0 var(--space-2) 0 auto; border-right: 2px solid var(--mute); border-bottom: 2px solid var(--mute); transform: rotate(45deg) translate(-2px, -2px); transition: transform calc(var(--dur) * var(--motion-scale)) var(--ease); }
+:is(.reference-surface, .trials-surface, .tools-surface) details[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+:is(.reference-surface, .trials-surface, .tools-surface) summary { display: flex; align-items: center; gap: var(--space-4); }
 /* Evidence rows: title (and a study's year) beside the marker on the first line; a study's headline,
    or a topic's bottom line and contents, on full-width lines below. */
 .reference-card > summary { flex-wrap: wrap; }
 :is(.reference-card > summary, .reference-study-results a) > span:first-child { flex: 1 1 0; min-width: 0; }
 .reference-surface :is(.reference-headline, .reference-bottom-line, .reference-contents) { order: 3; flex-basis: 100%; }
-.safety-group { margin: var(--space-6) 0; padding: 0; border: 0; min-width: 0; }
-.safety-group > legend { margin-bottom: var(--space-2); font-size: var(--text-sm); font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: var(--ink-2); }
-.safety-group[data-tier="absolute"] > legend { color: var(--critical); }
-.safety-group[data-tier="relative"] > legend { color: var(--caution); }
-.safety-group[data-tier="correctable"] > legend { color: var(--accent-ink); }
-.workspace-secondary-action[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
 .nihss-option input:focus-visible + span { outline: 2px solid rgb(var(--c-focus)); outline-offset: 2px; }
-.vessel-chips { margin: var(--space-6) 0 var(--space-2); padding: 0; border: 0; min-width: 0; }
-.vessel-chips legend { margin-bottom: var(--space-3); font-size: var(--text-md); font-weight: 600; color: var(--ink-2); }
-.vessel-chips legend span { font-weight: 400; color: var(--mute); }
-.vessel-chips > div { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-.vessel-chips button { min-width: 44px; min-height: 44px !important; padding: var(--space-3) var(--space-5); border: 1px solid rgb(var(--c-line-control)); border-radius: var(--radius-pill); background: var(--surface); color: var(--ink-2); font-size: var(--text-sm); font-weight: 600; }
-.vessel-chips button[aria-pressed="false"]:hover { color: var(--ink); }
-/* BP and glucose share a row at every width. The CT review joins them only where its longest value ('Hemorrhage
-   present (reviewed)') fits. */
-[data-view] .field-grid.field-grid--vitals { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (min-width: 481px) and (max-width: 1231px) { .field-grid--vitals > :last-child { grid-column: span 2; } }
-@media (min-width: 1232px) { [data-view] .field-grid.field-grid--vitals { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.handoff-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); margin: var(--space-6) 0; }
-.handoff-actions .workspace-primary { min-width: 200px; }
-.handoff-status { font-size: var(--text-sm); color: var(--confirm); font-weight: 600; }
 @media (max-width: 480px) {
   /* Descriptors leave the tap target but stay in each radio's accessible name. */
   .nihss-option small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -341,145 +185,35 @@ html[data-theme="dark"] .workspace-result[data-tone="value"] { color: var(--ink)
 .calculator-search .workspace-field { flex: 1 1 150px; max-width: 480px; margin: 0; }
 /* A link styled as a secondary action looks like every other one: no link underline or colour. */
 a.workspace-secondary-action { display: inline-flex; align-items: center; color: var(--ink-2); text-decoration: none; }
-/* ── Encounter top: title, consultation and view switches and New encounter on one row; two rows on a phone ── */
-.encounter-toolbar { margin: var(--space-8) 0 var(--space-4); }
-.encounter-toolbar > h1 { margin-right: var(--space-6); }
-.encounter-toolbar > button { margin-left: auto; }
-.encounter-toolbar label { flex: 1; }
-/* The sections and the next missing entry share one bar, at most 61 px tall: the root scroll padding counts on it. */
-.encounter-section-nav { container-type: inline-size; position: sticky; z-index: 10; display: flex; flex-wrap: wrap; gap: var(--space-4); padding: var(--space-4) 0; background: var(--shell-bg); border-bottom: 1px solid var(--line); }
-.encounter-section-buttons { display: flex; gap: var(--space-2); }
-.encounter-section-buttons button { padding: var(--space-4) var(--space-6); color: var(--ink-2); border-radius: var(--radius-md); font-size: var(--text-md); font-weight: 600; }
-.encounter-section-buttons button:hover { background: var(--paper-2); color: var(--ink); }
-.encounter-section-buttons button[aria-current] { background: var(--accent-soft); color: var(--accent-ink); }
-.encounter-section-select { display: none; width: 6.75rem; height: 100%; padding: var(--space-4); }
-.encounter-next-entry { display: flex; align-items: center; justify-content: flex-end; flex: 1 1 11rem; min-width: 0; font-size: var(--text-md); color: var(--ink-2); }
-.encounter-next-entry button { display: flex; flex-direction: column; justify-content: center; padding: var(--space-1) var(--space-6); border-color: rgb(var(--c-accent) / .45); background: var(--accent-soft); color: var(--accent-ink); line-height: var(--leading-snug); text-align: left; }
-.encounter-next-entry small { font-size: var(--text-2xs); font-weight: 500; }
-/* The next entry's name is one line for "NIHSS" and two for "LKW date and time", and the button sits
-   above every field: without a reserved second line, naming the next entry moved the fields below it
-   while a finger was already on its way to one (a tap on Now could land 13 px above the button). */
-
-/* The longest next entry stays on one line beside the buttons: a tablet sets them closer, and below that the select takes their place. */
-@container (max-width: 48em) { .encounter-section-buttons button { padding-inline: var(--space-4); font-size: var(--text-sm); } }
-@container (max-width: 44em) { .encounter-section-buttons { display: none; } .encounter-section-select { display: block; } }
-@container (max-width: 30em) { .encounter-next-entry button { flex: 1;
-  /* On a phone the entry's name wraps as it changes ("LKW date and time", then the same with
-     "(check entry)"), and every field below moved down a line while a finger was on its way to one.
-     The taller line is reserved here only: at the widths above, the bar keeps its single 61 px row. */
-  min-height: calc(2 * var(--text-md) * var(--leading-normal) + var(--text-2xs) * var(--leading-snug) + 2 * var(--space-1)); } }
-.documentation-prompt-actions { display: flex; flex-wrap: wrap; gap: var(--space-4); }
 h1 { font-family: var(--font-display); font-size: var(--display-2xl); font-weight: 700; letter-spacing: -.025em; line-height: var(--leading-tight); }
-.workflow-section { margin: var(--space-8) 0; padding: var(--space-10); background: var(--card); border: 1px solid var(--panel-border); border-radius: var(--radius-lg); box-shadow: var(--elev-1); }
-.workflow-section h2, .code-stroke-strip h2, .tools-surface h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--display-sm); letter-spacing: -.01em; }
-.workflow-section h2 { display: flex; align-items: center; gap: var(--space-5); margin: -20px -20px var(--space-8); padding: var(--space-8) var(--space-10); border-bottom: 1px solid var(--line); }
-.workflow-section h2 > span { display: inline-grid; place-items: center; flex-shrink: 0; width: 28px; height: 28px; border-radius: var(--radius-sm); background: var(--teal-wash); color: var(--tag-teal); font: 600 var(--text-xs) var(--mono-font); }
 h3 { font-family: var(--font-sans); font-weight: 700; margin: var(--space-6) 0; }
 .field-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); }
 .workspace-field { display: flex; flex-direction: column; gap: var(--space-3); margin: var(--space-4) 0; font-size: var(--text-md); min-width: 0; }
-/* A field label breaks inside a word rather than painting over the next column's label. The vitals and lab grids
-   keep fixed fractions (3 columns, or 2 under 480px), so at 200% text zoom a label such as "Diastolic BP (mmHg)"
-   is wider than its own cell; without this it overprinted its neighbour and the reader could not tell which box
-   was systolic and which diastolic (WCAG 1.4.4). break-word, not anywhere: it never changes an intrinsic width,
-   so nothing moves at the default text size. */
+/* A field label breaks inside a word rather than painting over the next column's label. A field grid keeps fixed
+   fractions (3 columns, or 2 at 768px and below), so at 200% text zoom a label with a long word is wider than its own
+   cell; without this it overprinted its neighbour and the reader could not tell which box was which (WCAG 1.4.4).
+   break-word, not anywhere: it never changes an intrinsic width, so nothing moves at the default text size. */
 .workspace-field > span { font-weight: 600; color: var(--ink-2); overflow-wrap: break-word; }
-.workspace-field input, .workspace-field select, .workspace-field textarea, .generated-summary textarea { background: var(--surface); color: var(--ink); border: 1px solid rgb(var(--c-line-control)); border-radius: var(--radius-md); padding: var(--space-5) var(--space-6); width: 100%; box-shadow: var(--inner-hi); transition: border-color calc(var(--dur) * var(--motion-scale)) var(--ease), box-shadow calc(var(--dur) * var(--motion-scale)) var(--ease); }
+.workspace-field input, .workspace-field select, .workspace-field textarea { background: var(--surface); color: var(--ink); border: 1px solid rgb(var(--c-line-control)); border-radius: var(--radius-md); padding: var(--space-5) var(--space-6); width: 100%; box-shadow: var(--inner-hi); transition: border-color calc(var(--dur) * var(--motion-scale)) var(--ease), box-shadow calc(var(--dur) * var(--motion-scale)) var(--ease); }
 .workspace-field :is(input, select, textarea):focus-visible { border-color: rgb(var(--c-focus)); box-shadow: 0 0 0 3px rgb(var(--c-focus) / .12); }
 .workspace-field textarea { resize: vertical; }
 .workspace-field input::placeholder, .workspace-field textarea::placeholder { color: var(--mute); }
-.workspace-check { display: flex; gap: var(--space-6); align-items: center; min-height: 44px; margin: var(--space-6) 0; font-size: var(--text-md); }
-.workspace-check input { width: 20px; height: 20px; flex-shrink: 0; accent-color: rgb(var(--cobalt-600)); }
 .workspace-help { font-size: var(--text-sm); color: var(--ink-2); margin: var(--space-5) 0; }
 .workspace-result { background: var(--teal-wash); color: var(--ink); padding: var(--space-6) var(--space-7); border: 1px solid rgb(var(--cobalt-300) / .45); border-radius: var(--radius-md); margin: var(--space-6) 0; font-size: var(--text-md); overflow-wrap: anywhere; }
-/* Encounter rhythm: 12 px between blocks and rows, 8 px around status text. Block margins collapse, so the
-   empty status regions that stay mounted take no room. Only the Encounter has data-view. */
-[data-view] .workflow-section { margin: var(--space-12) 0; padding: var(--space-7) var(--space-10); }
-[data-view] .workflow-section > h2 { margin: -14px -20px var(--space-6); padding: var(--space-6) var(--space-10); }
-[data-view] h3 { margin: var(--space-8) 0 var(--space-4); }
-[data-view] :is(.field-grid, .workspace-field) { margin: var(--space-6) 0; }
-[data-view] :is(.field-grid, .weight-field, .lkw-row, .timestamp-field) .workspace-field { margin: 0; }
-[data-view] .field-grid { gap: var(--space-6) var(--space-8); align-items: end; }
-[data-view] .field-grid:has(> .workspace-result) { align-items: start; }
-/* As many columns as show the dosing rule in use, or a date and time, in full; the four ABC/2 fields in one row or in two. */
-@media (min-width: 481px) { :is(#calc-tnk, #handoff) > .field-grid:not(.field-grid--notes) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.75rem), 1fr)); } #calc-ich-volume > .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1024px) { #calc-ich-volume > .field-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-[data-view] .workspace-field { gap: var(--space-2); }
-/* A field reached by Next, a link, a case bar value or Shift+Tab shows its label, up to two lines, below the bars. */
-html[data-surface="encounter"] [data-view] .workspace-field > :is(input, select, textarea) { scroll-margin-top: 3.25rem; }
-[data-view] .workspace-field input { line-height: var(--leading-snug); }
-/* The arrow brings its own space, so the chosen value gets the padding on that side. */
-[data-view] .workspace-field select { padding-inline: var(--space-5) 2px; }
-[data-view] :not(.lkw-row) > .workspace-check { margin: var(--space-2) 0; }
-[data-view] :is(.workspace-result, .workspace-help) { margin: var(--space-4) 0; }
-[data-view] .workspace-result { padding: var(--space-4) var(--space-6); }
-[data-view] :is(p.workspace-help:not(.workspace-inline-action), .source-limits p, .status-rows > li > * > :last-child) { max-width: 75ch; }
-/* A box means there is something to act on: a state with nothing entered, or nothing wrong, is plain text. The display
-   face is for values (a dose, a score), not for the LKW sentence. */
-[data-view] .workspace-result:is([data-tone="neutral"], [data-tone="ok"], .lkw-block > [data-tone="value"]) { padding: 0; border: 0; background: none; }
-.lkw-block > .workspace-result[data-tone="value"] { font: 600 var(--text-md)/var(--leading-normal) var(--font-sans) !important; }
-/* Consecutive disclosures read as one list. */
-.encounter-workflow details { margin: var(--space-6) 0; }
-.encounter-workflow details:not(.source-limits) { padding: 0 var(--space-6); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-2); }
-.encounter-workflow details[open]:not(.source-limits) { padding-bottom: var(--space-6); }
-.encounter-workflow summary { display: flex; align-items: center; gap: var(--space-4); font-size: var(--text-md); font-weight: 600; }
-[data-view] summary { padding-block: var(--space-3); }
-[data-view="full"] details:not(.source-limits):has(+ details:not(.source-limits)) { margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-[data-view="full"] details:not(.source-limits) + details:not(.source-limits) { margin-top: -1px; border-top-left-radius: 0; border-top-right-radius: 0; }
-/* A quiet line: its 44 px target already carries the space around the words. */
-[data-view] .source-limits { margin: calc(-1 * var(--space-3)) 0; }
-[data-view] .reference-links { font-size: var(--text-md); }
-[data-view] .source-limits > summary { width: fit-content; }
-[data-view] .source-limits + .source-limits { margin-top: var(--space-3); }
-[data-view] .status-rows + .source-limits { margin-top: 0; }
-/* A link in running text keeps its 44 px target without pushing the lines apart, or the box that holds it. */
-.status-rows a { display: inline-flex; align-items: center; min-height: 44px; }
-[data-view] :is(p.workspace-help, .status-rows) a { margin-block: calc((1.5em - 44px) / 2); }
-[data-view] .workspace-result a { margin-block: calc(-1 * var(--space-4)); }
-[data-view] p.workspace-inline-action.workspace-help { justify-content: flex-start; }
-.tia-readiness { font-size: var(--text-md); }
-.tia-readiness > :is(p, h4) { margin: var(--space-4) 0; }
-.tia-readiness > h4 { font-weight: 700; }
-.tia-readiness > h3 { font-size: var(--text-xl); }
-/* A textarea starts at two lines and grows with its text where the browser supports it. */
-[data-view] .workspace-field textarea { field-sizing: content; min-height: calc(2lh + 22px); max-height: 60vh; }
-.field-grid.field-grid--notes { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-/* Line up checklist selects across a row when some labels wrap: each item shares the row's tracks (field, then notes). */
-@media (min-width: 481px) {
-  .safety-group .field-grid { row-gap: 0; margin-top: 0; }
-  .safety-group .field-grid > div { display: grid; grid-template-rows: subgrid; grid-row: span 2; padding-top: var(--space-6); }
-  .safety-group .workspace-field { align-self: end; }
-}
-.safety-group .workspace-help { margin: var(--space-2) 0; }
-.safety-status { margin: var(--space-4) 0; }
-.safety-status + ul { columns: 26rem; }
-.safety-status > .workspace-result { flex: 1 1 16rem; min-height: 44px; margin: 0; display: flex; align-items: center; }
 .source-limits { font-size: var(--text-sm); color: var(--ink-2); }
 .source-limits p { margin: var(--space-5) 0; overflow-wrap: anywhere; }
 .source-limits > summary { font-weight: 500; }
 .source-limits a, .calc-shared a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
-.encounter-workflow .workspace-help a, .encounter-details a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
-.timeline-intervals { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-6); margin: var(--space-6) 0; }
-.timeline-intervals > div { padding: var(--space-6); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--card); }
-.timeline-intervals dt { font-size: var(--text-sm); color: var(--ink-2); }
-.timeline-intervals dd { margin: var(--space-2) 0 0; font-weight: 600; font-variant-numeric: tabular-nums; }
-.workspace-primary { background: rgb(var(--c-accent-2)); color: rgb(var(--c-on-accent)); font-weight: 600; min-height: 44px; padding: var(--space-5) var(--space-8); font-size: var(--text-md); border: 1px solid transparent; border-radius: var(--radius-md); box-shadow: var(--elev-1); transition: background-color calc(var(--dur) * var(--motion-scale)) var(--ease), box-shadow calc(var(--dur) * var(--motion-scale)) var(--ease); }
-.workspace-primary:hover:not(:disabled) { background: rgb(var(--cobalt-700)); box-shadow: var(--elev-2); }
-.generated-summary { margin-top: var(--space-8); padding: var(--space-8); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface-2); }
-.generated-summary textarea { font-family: var(--mono-font); font-size: var(--text-sm); line-height: var(--leading-loose); display: block; margin-bottom: var(--space-6); resize: vertical; }
-/* Copies of what a text area holds, and the sheet the generated note prints on: laid out for paper only (@media print
-   below). Each is display:none here, so no screen layout depends on them. */
-.print-copy, .print-only, .encounter-print-sheet { display: none; }
-.encounter-print-sheet pre { margin: 0; font-family: var(--mono-font); font-size: var(--text-sm); line-height: var(--leading-loose); white-space: pre-wrap; overflow-wrap: break-word; }
 /* The update notice floats above the content so it never pushes the form while someone is tapping. */
 .workspace-update { position: fixed; z-index: 55; right: 16px; bottom: 16px; max-width: 420px; padding: var(--space-8); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); box-shadow: var(--elev-2, var(--elev-1)); font-size: var(--text-md); }
 @media (max-width: 768px) { .workspace-update { left: 12px; right: 12px; margin: 0 auto; bottom: calc(76px + env(safe-area-inset-bottom)); } }
 /* The runtime-error notice (index.html) is pinned to the same lower edge, above everything (z-index 10000), so
-   where the nav is docked it covered all five primary tabs and swallowed every tap on them. It clears the dock
+   where the nav is docked it covered the primary tabs and swallowed every tap on them. It clears the dock
    at the update notice's offset above; !important because the notice carries its own inline geometry, which has
    to stand on its own when the stylesheet is the file that never arrived — and in that case there is no docked
    nav under it either, since .workspace-secondary is then an ordinary row in the flow. */
 @media (max-width: 768px) { #runtime-error-notice { bottom: calc(76px + env(safe-area-inset-bottom)) !important; } }
-/* While the notice shows, reserve scroll room so it never covers the note's Copy and Generate buttons,
+/* While the notice shows, reserve scroll room so it never covers the last controls of the page,
    and pad the root scrollport past it so Tab never moves focus underneath it (WCAG 2.4.11). The
    shell publishes the notice's measured height as --update-notice-h (it grows with larger text). */
 .workspace-update + #workspace-main { padding-bottom: max(176px, calc(var(--update-notice-h) + 48px)); }
@@ -487,72 +221,29 @@ html[data-update-notice] { scroll-padding-bottom: calc(var(--update-notice-h) + 
 @media (max-width: 768px) { html[data-update-notice] { scroll-padding-bottom: calc(var(--update-notice-h) + 76px + var(--space-4) + env(safe-area-inset-bottom)); } }
 .workspace-update button { padding: var(--space-4) var(--space-6); margin: var(--space-4) var(--space-4) 0 0; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--paper-2); }
 .tools-surface { margin: 0 0 var(--space-12); }
-.quick-reference { padding-top: var(--space-8); }
 .retirement-message { margin: var(--space-12) 0; padding: var(--space-12); border: 1px solid var(--panel-border); border-radius: var(--radius-lg); background: var(--card); box-shadow: var(--elev-1); }
 /* The page that failed to load: its link stays clear of the reload button beside it. */
 .retirement-message[role="alert"] > .workspace-inline-links { margin: 0 var(--space-6) var(--space-4) 0; }
 .tools-surface h2 { margin: var(--space-12) 0 var(--space-5); }
-.tool-links { display: flex; flex-wrap: wrap; gap: var(--space-4); }
-.tool-links a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: var(--space-4) var(--space-7); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-2); text-decoration: none; font-size: var(--text-md); font-weight: 600; }
-.tool-links a:hover { background: var(--paper-2); text-decoration: underline; }
-#tabpanel-protocols { padding-top: var(--space-10); }
-#tabpanel-protocols input, #tabpanel-protocols select { color: var(--ink); background: var(--card); }
-#tabpanel-protocols label:has(input[type="checkbox"]), #tabpanel-protocols label:has(input[type="radio"]) { min-height: 44px; min-width: 44px; }
 .trials-surface { padding-bottom: var(--space-4); }
 .trials-surface > [role="tablist"] { border-radius: var(--radius-lg); box-shadow: var(--inner-hi); }
 .trials-surface [role="tab"] { transition: background-color calc(var(--dur) * var(--motion-scale)) var(--ease), color calc(var(--dur) * var(--motion-scale)) var(--ease); }
 [id^="trials-"][role="tabpanel"] a[href] { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
 /* A short acronym ("STEP") still gets a 44 px wide target. */
 .trials-surface button { min-width: 44px; }
-html[data-theme="dark"] :is(a:not([class]), .workspace-skip, .text-link-600, .case-bar__link) { color: rgb(var(--link-400)); }
+html[data-theme="dark"] :is(a:not([class]), .workspace-skip, .text-link-600) { color: rgb(var(--link-400)); }
 html[data-theme="dark"] .workspace-brand { color: var(--ink); }
 /* The class-less nav links pick up the dark link colour above; these restore the nav inks. */
 html[data-theme="dark"] .workspace-secondary > a { color: var(--ink-2); }
 html[data-theme="dark"] .workspace-secondary > a[aria-current="page"] { color: rgb(var(--c-on-accent)); }
-html[data-theme="dark"] :is(.workspace-primary:not(:disabled), .case-bar__copy):hover { background: rgb(var(--c-accent)); }
-html[data-theme="dark"] .workspace-field :is(input, select, textarea), html[data-theme="dark"] .generated-summary textarea { background: var(--surface-2); }
-/* Short labels where a row is tight: one row from 1024 px up to the full shell width, and phones. The long
-   ones stay readable to screen readers. */
-@media (max-width: 680px), (min-width: 1024px) and (max-width: 1231px) {
-  .case-bar__long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .case-bar__short { display: inline; }
-}
-/* Below 1024 px the bar is two rows: diagnosis, time and actions, then the measurements (CaseBar's `stacked`). */
-@media (max-width: 1023px) { .case-bar__head, .case-bar__items { flex: 1 0 100%; } }
-@media (max-width: 680px) {
-  .case-bar__links { display: none; }
-  .case-bar__head { flex-wrap: wrap; }
-  /* Age and sex show where the row has room for them: the pill starts as wide as the diagnosis, and what wraps
-     under it is cut off (they stay on Encounter). Next, Copy sets on two lines; last, it takes a row of its own. */
-  .case-bar__dx { flex-grow: 100; justify-content: center; width: min-content; max-width: max-content; }
-  .case-bar__dx > span { display: flex; flex-wrap: wrap; justify-content: center; height: 1lh; overflow: hidden; }
-  .case-bar__actions { width: min-content; justify-content: flex-end; }
-  .case-bar__copy { white-space: normal; }
-  /* A value with a detail (dose volume or bolus, hold reason, "partial") starts at its narrowest width and
-     grows back to one line when the row has room; on a short row the detail wraps under the value instead of
-     pushing a value onto a third row. */
-  .case-bar__items { flex-wrap: wrap; justify-content: space-between; }
-  .case-bar__items > :is([data-detail], :has([data-detail])) { width: min-content; min-width: min-content; max-width: max-content; flex-grow: 1; }
-  /* The door time stays beside such a dose: where the row has no room for both, they take the next one together. */
-  .case-bar__treatment:has([data-detail]) { display: flex; align-items: baseline; gap: inherit; }
-  .case-bar__treatment > [data-detail] { min-width: min-content; }
-  .case-bar__treatment > :not([data-detail]) { flex-shrink: 0; }
-  .case-bar__item small { white-space: normal; text-wrap: balance; }
-}
-@media (max-width: 480px), (max-height: 500px), (max-width: 768px) and (max-height: 520px) { .encounter-section-nav { position: static; border-bottom: 0; } }
+html[data-theme="dark"] .workspace-field :is(input, select, textarea) { background: var(--surface-2); }
 @media (max-width: 980px) and (min-width: 769px) {
   .workspace-header { gap: var(--space-4); }
-  /* Six tabs share this row with Search and More. */
+  /* The tabs share this row with Search and More. */
   .workspace-secondary { gap: var(--space-1); }
   .workspace-secondary > a { padding: var(--space-4) var(--space-2); }
   /* No room beside "More" on this row: the marker sits on its corner. */
   .workspace-utilities__badge { position: absolute; top: -6px; right: 0; }
-}
-@media (max-width: 680px) {
-  .encounter-toolbar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8.5rem, 40%)), 1fr)); reading-flow: grid-rows; }
-  .encounter-toolbar .segmented span { padding: 0 var(--space-3); }
-  .encounter-toolbar > button { order: 1; justify-self: end; }
-  .encounter-toolbar > fieldset { order: 2; }
 }
 @media (max-width: 768px) {
   body { padding: 0 0 calc(68px + env(safe-area-inset-bottom)); }
@@ -565,20 +256,16 @@ html[data-theme="dark"] .workspace-field :is(input, select, textarea), html[data
   .workspace-search { margin: 0 0 0 auto; gap: var(--space-3); max-width: 7em; padding-inline: var(--space-5); border: 0; background: none; color: var(--ink-2); font-weight: 600; }
   .workspace-search__text { flex: none; }
   .workspace-search kbd { display: none; }
-  .workspace-secondary { position: fixed; inset: auto 0 0 0; z-index: 60; display: grid; container-type: inline-size; grid-template-columns: 55fr 51fr 44fr 49fr 61fr 44fr; gap: var(--space-1); padding: var(--space-3) var(--space-1) calc(var(--space-3) + env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--line); border-radius: 0; background: var(--surface); box-shadow: 0 -8px 24px -18px rgba(20, 51, 65, .5); }
+  .workspace-secondary { position: fixed; inset: auto 0 0 0; z-index: 60; display: grid; container-type: inline-size; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-1); padding: var(--space-3) var(--space-1) calc(var(--space-3) + env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--line); border-radius: 0; background: var(--surface); box-shadow: 0 -8px 24px -18px rgba(20, 51, 65, .5); }
   .workspace-secondary > a { flex-direction: column; gap: 3px; min-width: 0; min-height: 54px; padding: var(--space-3) 0; font-size: var(--text-xs); }
-  /* Each column is as wide as its label needs (44px at least), so all six fit at the 11px floor on a 320px phone; enlarged text stops there too. */
-  .workspace-secondary > a > span { font-size: min(var(--text-xs), 3.49cqi); }
+  .workspace-secondary > a > span { font-size: min(var(--text-xs), 4.4cqi); }
   .workspace-secondary > a .nav-ico { display: block; width: 22px; height: 22px; }
   .workspace-secondary > a[aria-current="page"], html[data-theme="dark"] .workspace-secondary > a[aria-current="page"] { background: var(--accent-soft); color: var(--accent-ink); box-shadow: inset 0 0 0 1px rgb(var(--cobalt-500)); }
   .workspace-utilities > summary { margin-right: -7px; padding: var(--space-4) var(--space-5); }
-  .case-bar { margin: 0 -16px; padding-inline: var(--space-8); }
-  .workflow-section, .retirement-message { padding: var(--space-8); }
-  .workflow-section h2 { margin: -16px -16px var(--space-6); padding: var(--space-7) var(--space-8); }
+  .retirement-message { padding: var(--space-8); }
   .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
   /* Literal px on purpose: iOS zooms into any field set below 16 CSS px, whatever the root size. */
   input, select, textarea { font-size: 16px !important; }
-  #tabpanel-protocols button, #tabpanel-protocols summary, #tabpanel-protocols a[href] { min-height: 44px; }
   /* Near the top, so more of the list shows above the on-screen keyboard. */
   .quick-search { margin-top: 8px; max-height: calc(100dvh - 16px); }
 }
@@ -588,41 +275,14 @@ html[data-theme="dark"] .workspace-field :is(input, select, textarea), html[data
   .utility-panel { width: min(320px, calc(100vw - 24px)); max-height: 60dvh; }
   .workspace-heading { margin: var(--space-8) 0 var(--space-5); }
   .workspace-heading > p { order: 1; flex: 0 0 100%; margin-left: 0; }
-  .quick-reference { padding-top: var(--space-6); }
   h1 { font-size: var(--display-lg); }
-  .workflow-section h2 { font-size: var(--display-xs); }
   .field-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
-  /* Encounter: short fields that stand together pair up; everything else keeps the full width. */
-  [data-view] .workflow-section { margin: var(--space-8) 0; padding: var(--space-7); }
-  [data-view] .workflow-section > h2 { margin-inline: -14px; padding-inline: var(--space-7); }
-  [data-view] .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-5); }
-  [data-view] #context > .field-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
-  [data-view] .field-grid > :not(:has(> input[type="number"], > #input-sex, > [id^="ivt-pre-bp"])), #handoff .field-grid > :has(> input[type="number"]) { grid-column: 1 / -1; }
-  [data-view] .workspace-field > span { text-wrap: balance; }
-  /* Checklist answers sit beside their label where both fit. */
-  .safety-group .workspace-field { flex-flow: row wrap; align-items: center; gap: var(--space-1) var(--space-5); }
-  .safety-group .workspace-field > span { flex: 99 1 7rem; }
-  .safety-group .workspace-field > select { flex: 1 1 8.5rem; width: auto; }
-  nav.code-stroke-jumps a { padding: 0 var(--space-4); font-size: var(--text-sm); }
-  .code-stroke-strip .status-rows > li { line-height: var(--leading-snug); }
-  .handoff-actions > button { flex: 1 0 100%; }
-  .generated-summary { padding: var(--space-6); }
-  .case-bar { margin: 0 -12px; padding: 5px var(--space-6); }
-  .case-bar__head { gap: var(--space-4); }
-  .case-bar__dx { min-height: 30px; padding: 3px var(--space-5); font-size: var(--text-sm); }
-  .case-bar__badge { min-height: 24px; padding: var(--space-1) var(--space-4); font-size: var(--text-2xs); }
-  .case-bar__window { font-size: var(--text-2xs); }
-  .case-bar__copy { min-height: 34px; padding: var(--space-2) var(--space-5); }
-  .case-bar__items { gap: var(--space-6) var(--space-4); }
-  .encounter-workflow :is(h2, h3, input, select, textarea, fieldset, .tool-target, .encounter-details) { scroll-margin-top: 8px; }
-  .generated-summary textarea { font-family: var(--font-sans) !important; }
-  .case-bar__value { font-size: var(--text-lg); }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 
 /* The reference collection uses the same disclosure and form language. */
 .reference-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-8); }
-.reference-links a, .reference-sources a, .reference-changes > a, .workspace-details > a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 3px; }
+.reference-links a, .reference-sources a, .reference-changes > a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 3px; }
 .reference-surface { max-width: 100%; text-wrap: pretty; }
 .reference-card > summary > [role="heading"] { text-wrap: balance; }
 :is(.reference-surface, .tools-surface, .trials-surface) h2 { font: 700 var(--display-sm)/var(--leading-snug) var(--font-display); letter-spacing: -.01em; }
@@ -655,12 +315,12 @@ html[data-theme="dark"] .workspace-field :is(input, select, textarea), html[data
 .reference-jumps { display: flex; margin: 0 calc(-1 * var(--space-7)); padding: 0 var(--space-3); overflow-x: auto; scrollbar-width: none; border-block: 1px solid var(--line); background: var(--surface); }
 .reference-jumps button { flex-shrink: 0; min-height: 44px; padding: 0 var(--space-4); scroll-margin-top: calc(-1 * var(--space-4)); color: var(--accent-ink); font: 600 var(--text-sm) var(--font-sans); }
 :is(.reference-jumps button, .reference-study-results a):hover { text-decoration: underline; text-underline-offset: 3px; }
-/* In-card jumps stay under the case bar while a long topic scrolls, except on short screens, where the text needs the
-   room. The html scroll padding clears the header and case bar; this margin also clears the jumps, for keyboard focus
+/* In-card jumps stay under the header while a long topic scrolls, except on short screens, where the text needs the
+   room. The html scroll padding clears the header; this margin also clears the jumps, for keyboard focus
    as well as for the jumps themselves (WCAG 2.4.11). The stuck buttons lie above that padding: without their own
    negative margin every Tab between them scrolls the page. */
 @media (min-height: 521px), (min-width: 769px) and (min-height: 501px) {
-  .reference-jumps { position: sticky; top: calc(var(--header-h) + var(--case-bar-h)); z-index: 1; }
+  .reference-jumps { position: sticky; top: var(--header-h); z-index: 1; }
   .reference-jumps ~ *, .reference-jumps ~ * * { scroll-margin-top: 46px; }
 }
 @media (max-width: 379px) { .reference-jumps { padding: 0 var(--space-4); } .reference-jumps button { padding: 0 var(--space-3); font-size: var(--text-xs); } }
@@ -683,7 +343,7 @@ html[data-theme="dark"] .workspace-field :is(input, select, textarea), html[data
 
 /* Three outside references as one quiet line of links, a step below the navigation. A label starts at its
    narrowest width and grows back to one line when the row has room, so it wraps only on the narrowest phones
-   or with enlarged text. The focus ring stays inside the row, clear of the case bar under it. */
+   or with enlarged text. The focus ring stays inside the row. */
 .workspace-external { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); margin: 0 -6px; }
 .workspace-external__link { flex: 1 0 auto; display: flex; align-items: center; width: min-content; max-width: max-content; min-height: 44px; padding: 0 var(--space-3); border-radius: var(--radius-sm); color: var(--ink-2); font: 500 var(--text-sm)/var(--leading-tight) var(--font-sans); text-decoration: none; }
 .workspace-external__link:hover { color: var(--ink); text-decoration: underline; }
@@ -699,19 +359,10 @@ html[data-theme="dark"] .workspace-field :is(input, select, textarea), html[data
    (WCAG 1.4.4). anywhere, not break-word: only anywhere lets the flex item shrink that far. */
 .reference-group > h2 { display: flex; overflow-wrap: anywhere; gap: var(--space-6); align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: var(--space-4); }
 
-/* Calculators. The worksheets share no wrapper class with the Encounter, so neither one's form rules reach the other. */
-/* Two columns while a column is at least 7rem wide, one when it is not — the same reflow the Encounter toolbar
-   uses. 7rem is measured in root font sizes, so at the default text size the track is the 45 % share and the two
-   columns are unchanged at every width below 640 px; at 200 % text zoom 7rem is 224 px, wider than half of a
-   320 px screen, and the index drops to one column instead of running "ICH volume" and "GCS" off the edge. */
-.tools-surface .tool-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(7rem, 45%)), 1fr)); gap: 0; padding: var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
-:where(.tools-surface) .tool-links a { display: flex; padding: 0 var(--space-5); border: 0; background: none; line-height: var(--leading-tight); }
-.tools-surface .tool-links a::after { content: none; }
+/* Calculators. */
 @media (min-width: 640px) {
   .calculator-search .workspace-field { flex-direction: row; align-items: center; gap: var(--space-6); white-space: nowrap; }
-  .tools-surface .tool-links { grid-template-columns: repeat(4, 1fr); }
 }
-@media (min-width: 1200px) { .tools-surface .tool-links { grid-template-columns: repeat(8, auto); justify-content: space-between; } }
 .calc-card { padding: 0 var(--space-6); border: 1px solid var(--line); background: var(--surface); }
 .calc-card[open] { padding-bottom: var(--space-2); background: var(--surface-2); }
 .calc-card > summary { flex-wrap: wrap; margin-inline: calc(-1 * var(--space-6)); padding: var(--space-3) var(--space-8) var(--space-3) var(--space-6); border-radius: var(--radius-lg); font-size: var(--text-md); font-weight: 700; }
@@ -722,22 +373,18 @@ html[data-theme="dark"] .workspace-field :is(input, select, textarea), html[data
 .calc-card[open] .calc-summary-score { display: none; }
 .calc-shared { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-6); margin: 0; }
 .calc-shared > span { flex: 1 1 8.5rem; }
-.calc-shared span span { display: inline-block; }
 .calc-shared b[data-missing] { color: var(--caution); }
 .calc-descriptors { list-style: decimal; padding-left: 1.75rem; }
 .calc-descriptors li + li { margin-top: var(--space-1); }
 /* One question per row: the label, then a control column as wide as the worksheet's widest short answer.
    With text too large for that (WCAG 1.4.4), the control goes under its label. */
 .calc-body > :first-child { container-type: inline-size; }
-.calc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(6.5rem, auto); column-gap: var(--space-6); }
+.calc-grid { display: grid; grid-template-columns: minmax(50%, 1fr) minmax(6.5rem, auto); column-gap: var(--space-6); }
 .calc-item { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; margin: 0; padding-block: 3px; }
 .calc-item + .calc-item { border-top: 1px solid var(--line); }
 .calc-item > span { color: var(--ink); font-weight: 500; line-height: var(--leading-snug); text-wrap: pretty; }
 .calc-item small { display: block; font-size: var(--text-2xs); color: var(--ink-2); }
-/* An empty date or time field shows the browser's own format hint ("mm/dd/yyyy", "--:-- --").
-   It is a prompt, not an entry, so it reads like every other placeholder in the app. */
-.workspace-field input[data-empty]::-webkit-datetime-edit { color: var(--mute); }
-.calc-item .field-error { font-size: var(--text-sm); font-weight: 600; color: var(--caution); }
+:is(.calc-item, .fte-surface) .field-error { font-size: var(--text-sm); font-weight: 600; color: var(--caution); }
 .calc-item > select { text-overflow: ellipsis; }
 .calc-item > [aria-invalid] { border-color: var(--caution); box-shadow: inset 0 0 0 1px var(--caution); }
 /* The browser's default number-field width never widens the column. */
@@ -750,7 +397,12 @@ html[data-theme="dark"] .workspace-field :is(input, select, textarea), html[data
 .calc-item .segmented:has(:focus-visible):not(:has(:checked)) { outline: 2px solid rgb(var(--c-focus)); outline-offset: 2px; }
 .calc-item .segmented:not(:has(:checked)) :focus-visible + span { outline: 0; text-decoration: underline 2px; text-underline-offset: 5px; }
 .calc-item[data-stacked] { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); padding-block: var(--space-3); }
-@container (max-width: 15rem) { .calc-grid { grid-template-columns: minmax(0, 1fr); } }
+/* The weight's unit sits beside its label, on the field's own row. */
+.calc-unit { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+.calc-unit + .calc-item, .calc-item + .calc-unit { border-top: 1px solid var(--line); }
+.calc-unit > .calc-item { grid-row: 1; }
+.calc-unit > .unit-toggle { grid-area: 1 / 1; justify-self: end; margin: 0; }
+@container (max-width: 15rem) { .calc-unit > .unit-toggle { align-self: start; } .calc-grid { grid-template-columns: minmax(0, 1fr); } }
 /* The figure first and large, then what it means. The score's name goes beside a number on a phone, else last. */
 .calc-result { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-5); margin: 0; }
 .calc-result[data-pending] { background: var(--surface-2); color: var(--ink-2); }
@@ -759,18 +411,21 @@ html[data-theme="dark"] .workspace-field :is(input, select, textarea), html[data
 .calc-result-name { order: 1; font-size: var(--text-sm); font-weight: 600; color: var(--ink-2); }
 .calc-result[data-words] .calc-result-name { order: 3; }
 .calc-result-detail { order: 2; flex-basis: 100%; text-wrap: pretty; }
+.calc-patient { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-6); margin-bottom: var(--space-5); }
+.calc-patient > p { flex: 1 1 15rem; margin: 0; }
+/* In the phone's docked result bar, where the caution above it can be out of sight. */
+.calc-result-stale { display: none; }
+@media (max-width: 719.98px) { .calc-result-stale { display: block; order: 4; flex-basis: 100%; font-size: var(--text-sm); font-weight: 600; color: var(--caution); } }
+.calc-stale > p { margin: 0 0 var(--space-3); }
+.calc-stale > .calc-actions { margin: 0; }
+.calc-outcome > .calc-stale { margin-bottom: var(--space-4); }
 .calc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin: var(--space-4) 0; }
 .calc-clear { padding-inline: var(--space-4); border-color: transparent; background: none; }
-.calc-applied { margin: 0; font-weight: 600; }
-.calc-encounter { border-top: 1px solid var(--line); }
-.calc-encounter .workspace-check { margin: 0; }
-.calc-encounter > .workspace-help { margin: var(--space-2) 0 var(--space-4); }
-.calc-attest:has(input:disabled) { color: var(--mute); }
 .calc-card > .source-limits { margin-top: var(--space-4); border-top: 1px solid var(--line); }
 .calc-card .source-limits p { max-width: 75ch; }
 @media (min-width: 720px) {
   .calc-body { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: var(--space-12); align-items: start; }
-  .calc-outcome { position: sticky; top: calc(var(--header-h) + var(--case-bar-h) + 12px); }
+  .calc-outcome { position: sticky; top: calc(var(--header-h) + 12px); }
   .calc-result[data-pending] { padding: var(--space-5) 0; border: 0; }
   .calc-result-name { order: 3; }
 }
@@ -788,7 +443,6 @@ html[data-theme="dark"] .workspace-field :is(input, select, textarea), html[data
   html[data-surface="tools"]:not([data-update-notice]) { scroll-padding-bottom: calc(76px + 11rem + env(safe-area-inset-bottom)); }
 }
 @media (max-height: 440px), (max-width: 768px) and (max-height: 520px) { .calc-outcome { top: 12px; } }
-@media (forced-colors: active) { .calc-item input:checked + span { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
 
 /* Evidence */
 /* A study's quiet first line (name, question, year) leads into its result. */
@@ -819,43 +473,9 @@ html[data-theme="dark"] .workspace-field :is(input, select, textarea), html[data
 .reference-sources > ul > li > span { display: block; margin-top: calc(-1 * var(--space-5)); }
 .reference-body > .reference-checked { display: inline; margin: 0 0 0 var(--space-6); }
 
-/* ── Round 3 polish ── */
-/* Protected protocol disclosures: one chevron marker on every summary (styling only). */
-#tabpanel-protocols summary { list-style: none; }
-#tabpanel-protocols summary::-webkit-details-marker { display: none; }
-#tabpanel-protocols summary::after { content: ''; flex-shrink: 0; align-self: center; width: 7px; height: 7px; margin: 0 var(--space-2) 0 auto; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; opacity: .7; transform: rotate(45deg) translate(-2px, -2px); transition: transform calc(var(--dur) * var(--motion-scale)) var(--ease); }
-#tabpanel-protocols summary:not([class*="flex"]) { display: flex; align-items: center; }
-#tabpanel-protocols details[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
-/* Consistent teal checkboxes and radios; protocol attestations match Encounter's 20 px. */
-input[type="checkbox"], input[type="radio"] { accent-color: rgb(var(--cobalt-600)); }
-html[data-theme="dark"] :is(input[type="checkbox"], input[type="radio"]) { accent-color: rgb(var(--cobalt-500)); }
-/* The browser's dark unticked box is a filled grey square, which reads as disabled; ticked boxes stay native.
-   A disabled box keeps that outline and dims like a disabled button, so "unavailable" never reads as "ticked". */
-html[data-theme="dark"]:not([data-surface="protocols"]) input[type="checkbox"]:not(:checked, :indeterminate) { appearance: none; border: 1px solid rgb(var(--c-line-control)); border-radius: 3px; background: var(--surface-2); }
-html[data-theme="dark"]:not([data-surface="protocols"]) input[type="checkbox"]:disabled { opacity: .55; }
-#tabpanel-protocols input[type="checkbox"] { width: 20px; height: 20px; flex-shrink: 0; }
-/* 44 px tap areas for the case bar's links and Copy without making the bar taller. In the two-row bar the
-   lower row's areas hang from the top of their cells, and the first row's lie over them where they meet. */
-.case-bar :is(a, button) { position: relative; }
-.case-bar__head :is(a, button) { z-index: 1; }
-.case-bar :is(a, button):focus-visible { z-index: 2; }
-.case-bar :is(a, button)::before { content: ''; position: absolute; inset: calc(50% - 22px) -4px; }
-@media (max-width: 1023px) { .case-bar__items a::before { inset: 3px -4px auto; height: 44px; } }
 /* Touch sizing follows the pointer, not the width (tablets in portrait). */
 @media (pointer: coarse) {
   .workspace-secondary > a, .workspace-utilities > summary { min-height: 44px; }
-  #tabpanel-protocols :is(button, summary, a[href]) { min-height: 44px; }
-}
-/* Small phones: closer spacing, so an anticoagulant or a discovery time leaves Copy in the first row. */
-@media (max-width: 380px) {
-  .case-bar :is(.case-bar__head, .case-bar__items) { column-gap: var(--space-3); }
-  .case-bar :is(.case-bar__dx, .case-bar__copy) { padding-inline: var(--space-4); }
-  .case-bar .case-bar__badge { padding-inline: var(--space-3); }
-  .case-bar__window { margin-left: var(--space-2); }
-}
-@media (max-width: 480px) {
-  /* Protocol breadcrumb and sub-tabs scroll away on phones, like Encounter's section nav. */
-  #tabpanel-protocols :is(.protocol-breadcrumb, .protocol-subtabs) { position: static; }
 }
 .reading-split, .calc-split { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: var(--space-8); align-items: start; }
 /* The index is sticky inside its own grid row, so the room it can occupy ends where that row does — and the page
@@ -866,7 +486,7 @@ html[data-theme="dark"]:not([data-surface="protocols"]) input[type="checkbox"]:d
    the row is only as tall as the index itself, which leaves sticky no range at all and the index scrolls away
    with the page. The 93px below is that frame plus the 12px of air above the index: reserving it keeps every
    group label clear of the chrome at every scroll position, whichever pane is the taller. */
-.reading-index, .calc-index { position: sticky; top: calc(var(--header-h) + var(--case-bar-h) + 12px); max-height: calc(100dvh - var(--header-h) - var(--case-bar-h) - 93px); overflow: auto; scroll-padding-top: 40px; scrollbar-width: thin; }
+.reading-index, .calc-index { position: sticky; top: calc(var(--header-h) + 12px); max-height: calc(100dvh - var(--header-h) - 93px); overflow: auto; scroll-padding-top: 40px; scrollbar-width: thin; }
 .reading-index h2, .calc-index h3 { position: sticky; top: 0; z-index: 1; margin: 0; padding: var(--space-6) var(--space-5) var(--space-3); background: var(--shell-bg); font: 700 var(--text-xs)/var(--leading-tight) var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
 .reading-index ul, .calc-index ul { margin: 0; padding: 0; list-style: none; }
 .reading-index button, .calc-index button { display: block; width: 100%; min-height: 44px; padding: var(--space-2) var(--space-5); border: 0; border-radius: 0 var(--radius-md) var(--radius-md) 0; background: transparent; color: var(--ink); text-align: left; font: 500 var(--text-sm)/var(--leading-snug) var(--font-sans); }
@@ -906,35 +526,21 @@ div.reading-index .reference-headline { font-size: var(--text-sm); }
   .reference-body .reference-links > span { display: flex; flex-wrap: wrap; gap: 0 var(--space-8); }
 }
 
-/* Calculators: each category reads as one grouped list under a section label; a row opens in place.
-   In the Encounter, links to its tools say where they go with an arrow. */
+/* Calculators: each category reads as one grouped list under a section label; a row opens in place. */
 .supplementary-calculators > section:not([hidden]) ~ section { margin-top: var(--space-12); }
 .supplementary-calculators > section > h3 { margin: 0 0 var(--space-4); font: 600 var(--text-xs)/var(--leading-tight) var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
 .calc-card:not([hidden]) ~ .calc-card { border-top-width: 0; }
 .calc-card:nth-child(1 of details:not([hidden])) { border-top-left-radius: var(--radius-lg); border-top-right-radius: var(--radius-lg); }
 .calc-card:nth-last-child(1 of details:not([hidden])) { border-bottom-left-radius: var(--radius-lg); border-bottom-right-radius: var(--radius-lg); }
-.tool-links a::after { content: ''; flex-shrink: 0; width: 14px; height: 14px; margin-left: var(--space-4); background: currentColor; -webkit-mask: var(--icon-arrow) center / contain no-repeat; mask: var(--icon-arrow) center / contain no-repeat; }
 :is(.reading-index, .calc-index) button[aria-current="true"] { box-shadow: inset 3px 0 0 rgb(var(--c-accent)); font-weight: 700; }
 
-/* Contraindication review: a tier rule beside each group, so 42 items read as four groups. Recorded
-   answers stand out from unanswered ones; the select's own word (Yes, No, Not assessed) carries the
-   meaning and the colour only repeats it. */
-.safety-group { padding: var(--space-2) 0 var(--space-2) var(--space-7); border-left: 3px solid rgb(var(--c-line-strong)); }
-.safety-group[data-tier="absolute"] { border-left-color: rgb(var(--c-critical)); }
-.safety-group[data-tier="relative"] { border-left-color: rgb(var(--c-caution)); }
-.safety-group[data-tier="correctable"] { border-left-color: rgb(var(--c-accent)); }
-/* An unanswered list is as quiet as an empty number box, so the entered facts stand out. */
-:is(.encounter-workflow, .calc-grid, .trials-surface) .workspace-field select:has(> option[value=""]:checked) { color: var(--mute); }
-:is(.encounter-workflow, .calc-grid, .trials-surface) .workspace-field select option { color: var(--ink); }
-.safety-group[data-tier="absolute"] select:has(> option[value="true"]:checked) { border-color: rgb(var(--c-critical)); box-shadow: inset 4px 0 0 rgb(var(--c-critical)); }
-.safety-group[data-tier="relative"] select:has(> option[value="true"]:checked) { border-color: rgb(var(--c-caution)); box-shadow: inset 4px 0 0 rgb(var(--c-caution)); }
-.safety-group[data-tier="correctable"] select:has(> option[value="true"]:checked) { border-color: rgb(var(--c-accent)); box-shadow: inset 4px 0 0 rgb(var(--c-accent)); }
-
+/* An unanswered list is as quiet as an empty number box, so the entered answers stand out. */
+:is(.calc-grid, .trials-surface) .workspace-field select:has(> option[value=""]:checked) { color: var(--mute); }
+:is(.calc-grid, .trials-surface) .workspace-field select option { color: var(--ink); }
 /* Links that leave the app need internet: an arrow-out marker, read aloud as the new tab it opens (a browser
    without content alternatives keeps the silent one). The zero-width character is what makes Chromium expose the
-   wording; overflow keeps the marker on the baseline. A whole-pixel size keeps marks side by side alike.
-   Protocols keep their own link styling. */
-:is(.workspace-external, .reference-surface, .tools-surface, .trials-surface, .trial-details, .encounter-workflow) a[target="_blank"]::after { content: ''; content: '\200b' / ' (opens in a new tab)'; display: inline-block; flex-shrink: 0; width: .8em; width: round(.8em, 1px); height: .8em; height: round(.8em, 1px); overflow: hidden; margin-left: var(--space-2); vertical-align: -.05em; background: currentColor; -webkit-mask: var(--icon-external) center / contain no-repeat; mask: var(--icon-external) center / contain no-repeat; }
+   wording; overflow keeps the marker on the baseline. A whole-pixel size keeps marks side by side alike. */
+:is(.workspace-external, .reference-surface, .tools-surface, .trials-surface, .trial-details) a[target="_blank"]::after { content: ''; content: '\200b' / ' (opens in a new tab)'; display: inline-block; flex-shrink: 0; width: .8em; width: round(.8em, 1px); height: .8em; height: round(.8em, 1px); overflow: hidden; margin-left: var(--space-2); vertical-align: -.05em; background: currentColor; -webkit-mask: var(--icon-external) center / contain no-repeat; mask: var(--icon-external) center / contain no-repeat; }
 .workspace-offline { margin: 0; }
 .workspace-offline:not(:empty) { width: fit-content; margin: 0 0 var(--space-4); padding: var(--space-2) var(--space-6); border-radius: var(--radius-pill); background: var(--caution-soft); color: var(--caution); font-size: var(--text-sm); font-weight: 600; }
 
@@ -942,27 +548,21 @@ div.reading-index .reference-headline { font-size: var(--text-sm); }
 .workspace-utilities__badge { padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); background: rgb(var(--c-accent-2)); color: rgb(var(--c-on-accent)); font: 700 var(--text-2xs)/var(--leading-normal) var(--font-sans); }
 .utility-update { border-color: transparent; background: rgb(var(--c-accent-2)); color: rgb(var(--c-on-accent)); }
 
-/* Six motor scores keep 44 px tiles down to 360 px: the score disclosure and rows give up some inset
-   on narrow phones, and below 360 px a row of five or more scores wraps to three per line. */
-@media (max-width: 389px) {
-  #calc-nihss > details:not(.source-limits), #calc-nihss > details:not(.source-limits) > summary { padding-inline: var(--space-3); }
-  .nihss-row { padding-inline: var(--space-2); }
-}
+/* Six motor scores keep 44 px tiles down to 360 px: the rows give up some inset on narrow phones, and below
+   360 px a row of five or more scores wraps to three per line. */
+@media (max-width: 389px) { .nihss-row { padding-inline: var(--space-2); } }
 @media (max-width: 359px) { .nihss-options:has(> :nth-child(5)) { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-/* 7.11.0 review fixes (outside the Protocols tab). */
-/* Short viewports (phone landscape, 200-400% zoom; with the nav docked, up to 520 px): the header and case bar
-   scroll with the page instead of covering most of it, so content and keyboard focus stay visible (WCAG 1.4.10,
-   2.4.11). The Protocols surface keeps its sticky chrome and offsets unchanged. */
+/* Short viewports (phone landscape, 200-400% zoom; with the nav docked, up to 520 px): the header scrolls
+   with the page instead of covering most of it, so content and keyboard focus stay visible (WCAG 1.4.10,
+   2.4.11). */
 @media (max-height: 440px), (max-width: 768px) and (max-height: 520px) {
-  html:not([data-surface="protocols"]) :is(.workspace-header, .case-bar) { position: static; }
-  html:not([data-surface="protocols"]) { scroll-padding-top: 8px; }
-  html[data-surface="encounter"] .encounter-workflow :is(h2, h3, input, select, textarea, fieldset, .tool-target, .encounter-details) { scroll-margin-top: 0; }
-  html[data-surface="encounter"] :is(#workspace-main, #calc-defuse3, #calc-alteplase) { scroll-margin-top: 0; }
-  html:not([data-surface="protocols"]) :is(.reading-index, .calc-index) { top: 12px; max-height: calc(100dvh - 93px); }
+  .workspace-header { position: static; }
+  html { scroll-padding-top: 8px; }
+  :is(.reading-index, .calc-index) { top: 12px; max-height: calc(100dvh - 93px); }
 }
 /* A phone held sideways is wider than the phone layout: keep the 16px below which iOS zooms into a field. */
-@media (max-height: 440px) and (pointer: coarse) { html:not([data-surface="protocols"]) .workspace-field :is(input, select, textarea) { font-size: var(--text-xl); } }
+@media (max-height: 440px) and (pointer: coarse) { .workspace-field :is(input, select, textarea) { font-size: var(--text-xl); } }
 /* Add to Home Screen (InstallAppButton.jsx): the sheet locks the page behind it, so it has to fit the window
    and carry its own scroll — below about 370 px of window height its heading and Close button were off the
    top edge with no way back (WCAG 1.4.10 at 320 px of height, i.e. 400% zoom on a 1280x800 screen). The
@@ -980,65 +580,26 @@ div.reading-index .reference-headline { font-size: var(--text-sm); }
 .quick-search__field input::placeholder { color: var(--mute); }
 /* Wide Evidence index: the topic count sits apart from its section heading. */
 .reading-index h2 > span { font: 400 var(--text-xs)/var(--leading-none) var(--mono-font); letter-spacing: 0; text-transform: none; color: var(--mute); }
-/* Forced colors (Windows High Contrast): selected, pressed and current states, arrow-out markers and the
-   filled Copy button keep a visible boundary. Scoped away from the Protocols tab. */
+/* Forced colors (Windows High Contrast): selected, pressed and current states and arrow-out markers keep a
+   visible boundary. */
 @media (forced-colors: active) {
-  #tabpanel-encounter :is(.segmented, .nihss-option) input:checked + span,
+  :is(.segmented, .nihss-option) input:checked + span,
   .trials-surface [role="tab"][aria-selected="true"],
-  :is(.vessel-chips, .trials-surface) button[aria-pressed="true"],
+  .trials-surface button[aria-pressed="true"],
   .workspace-secondary > a[aria-current="page"],
-  :is(.reading-index, .calc-index, .encounter-section-buttons) button[aria-current="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
-  #tabpanel-encounter .nihss-option input:checked + span :is(b, small) { color: HighlightText; }
-  :is(.workspace-external, .reference-surface, .tools-surface, .trials-surface, .trial-details, .encounter-workflow) a[target="_blank"]::after { forced-color-adjust: none; background: LinkText; }
-  .case-bar button { border: 1px solid ButtonText; }
+  :is(.reading-index, .calc-index) button[aria-current="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+  .nihss-option input:checked + span :is(b, small) { color: HighlightText; }
+  :is(.workspace-external, .reference-surface, .tools-surface, .trials-surface, .trial-details) a[target="_blank"]::after { forced-color-adjust: none; background: LinkText; }
   .quick-search a[data-active="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
 }
 
-/* 7.12.0 review fixes (outside the Protocols tab). */
 /* The wide panes' record is their title (Reference.jsx, SupplementaryCalculators.jsx): no disclosure marker. */
 :is(.reading-pane > .reference-card, .calc-split .calc-card) > summary { cursor: default; }
 :is(.reading-pane > .reference-card, .calc-split .calc-card) > summary::after { display: none; }
 /* With the nav docked (768 px and below), the shell ends where the dock begins: the body pads 68 px plus the
-   safe area for it, so a short page no longer scrolls by that much. Protocols keeps its 100vh. */
-@media (max-width: 768px) { html:not([data-surface="protocols"]) .workspace-shell { min-height: calc(100dvh - 68px - env(safe-area-inset-bottom)); } }
+   safe area for it, so a short page no longer scrolls by that much. */
+@media (max-width: 768px) { .workspace-shell { min-height: calc(100dvh - 68px - env(safe-area-inset-bottom)); } }
 html[data-theme="dark"] .workspace-inline-links > button { color: rgb(var(--link-400)); }
-.safety-prefill__button { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
-/* 7.15.0: Code stroke view. The strip summarises the IVT and EVT screens; closed detail panels, the calculator
-   list included, fold away so the decision-driving fields sit together. Opened panels stay. */
-.code-stroke-strip { margin: var(--space-6) 0; padding: var(--space-6) var(--space-7) var(--space-2); border: 1px solid rgb(var(--c-accent) / .45); border-radius: var(--radius-lg); background: var(--card); box-shadow: var(--elev-1); }
-.code-stroke-jumps { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-4) 0 var(--space-3); }
-.code-stroke-jumps a { justify-content: center; min-width: 44px; padding: 0 var(--space-5); }
-[data-view="code"] .workflow-section details:not(.code-keep, [data-used], [open]) { display: none; }
-/* On a phone this view keeps the bar above the tab bar, so the next missing entry is one tap away from any field. */
-@media (max-width: 480px) and (min-height: 31em) {
-  [data-view="code"] { padding-bottom: 60px; }
-  html:not([data-update-notice]) [data-view="code"] > .encounter-section-nav { position: fixed; inset: auto 0 calc(68px + env(safe-area-inset-bottom)); padding: var(--space-4) var(--space-6); border-top: 1px solid var(--line); }
-  [data-view="code"] :is(a, button, input, select, textarea, summary) { scroll-margin-bottom: 84px; }
-}
-/* Status rows: a mark whose shape and colour follow the tone, a bold label and the full reason. The labels share a column
-   as wide as the longest one shown; where that leaves too little for the text (320 px, enlarged text), they stand above it. */
-.status-rows { container-type: inline-size; display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--space-4); }
-.status-rows > li, .status-rows > li > * { display: grid; grid-column: 1 / -1; grid-template-columns: 4.75rem minmax(0, 1fr); grid-template-columns: subgrid; }
-.status-rows > li { font-size: var(--text-md); line-height: var(--leading-normal); color: var(--ink-2); }
-.status-rows > li > * { padding: var(--space-4) 0; }
-.status-rows > li + li { border-top: 1px solid var(--line); }
-@container (max-width: 18em) { .status-rows > li > * { display: block; } }
-.status-rows b { display: flex; align-items: baseline; gap: var(--space-3); color: var(--ink); }
-.status-rows span::first-letter { text-transform: uppercase; }
-.status-rows b::before { content: ''; flex-shrink: 0; width: 8px; height: 8px; border: 2px solid; border-radius: 50%; color: rgb(var(--c-line-control)); }
-.status-rows > :not([data-tone="neutral"]) b::before { background: currentColor; }
-.status-rows [data-tone="value"] { color: var(--ink); }
-.status-rows [data-tone="value"] b::before { color: var(--accent); }
-.status-rows [data-tone="ok"] b::before { color: var(--confirm); }
-.status-rows [data-tone="caution"], .status-rows [data-tone="caution"] b::before { color: var(--caution); }
-.status-rows [data-tone="critical"], .status-rows [data-tone="critical"] b::before { color: var(--critical); }
-.status-rows [data-tone="critical"] { font-weight: 600; }
-.status-rows :is([data-tone="caution"], [data-tone="critical"]) b::before { border-radius: 1px; }
-.status-rows [data-tone="caution"] b::before { transform: rotate(45deg); }
-/* 7.15.0: opt-in keeping of the Encounter (More panel) */
-.utility-check { display: flex; align-items: flex-start; gap: var(--space-4); min-height: 44px; padding-block: var(--space-3); font-weight: 600; }
-.utility-check input { margin-top: 3px; width: 20px; height: 20px; flex-shrink: 0; }
-.utility-check small { display: block; font-size: var(--text-2xs); font-weight: 400; color: var(--mute); }
 /* 7.15.0: Evidence "At a glance" tables (acute topics) */
 .reference-glance table { width: 100%; }
 .reference-glance :is(th, td) { padding: 0; text-align: left; vertical-align: top; }
@@ -1059,7 +620,6 @@ html[data-theme="dark"] .workspace-inline-links > button { color: rgb(var(--link
   .reference-card[open] > summary > [role="heading"] { font-size: var(--display-xs); }
   .reference-body h3 { font-size: var(--text-xl); }
 }
-.status-rows p + p { margin-top: var(--space-3); }
 /* Local-study facts: the label track may shrink below its own longest label rather than holding its full width
    and pushing the value column off the screen — at 200 % text zoom each card measured 375 px in a 296 px
    container, cutting enrolment windows and study designs at the screen edge. The labels are short, so at the
@@ -1074,7 +634,7 @@ html[data-theme="dark"] .workspace-inline-links > button { color: rgb(var(--link
 /* The criteria-table cards clip an outside ring. */
 .trials-surface details.overflow-clip > summary:focus-visible { outline-offset: -2px; }
 /* The column names stay in view: inclusion and exclusion criteria look alike without them. */
-.trials-surface th { position: sticky; z-index: 1; top: calc(var(--header-h) + var(--case-bar-h)); background: var(--paper-2); box-shadow: inset 0 -1px var(--line); }
+.trials-surface th { position: sticky; z-index: 1; top: var(--header-h); background: var(--paper-2); box-shadow: inset 0 -1px var(--line); }
 .trials-surface td :is(a, summary) { scroll-margin-top: 44px; }
 /* Short wide screens: the header does not stick, so the column names and the facts column start at the top. Below 1024 px
    the column does not scroll by itself: a height limit there would put the results on top of the facts. */
@@ -1091,76 +651,47 @@ html[data-theme="dark"] .workspace-inline-links > button { color: rgb(var(--link
 .trial-mark::before { content: attr(data-mark); }
 .trial-mark[data-mark="✓"] { border-color: var(--confirm); background: var(--confirm); color: var(--card); }
 /* 7.15.1: short landscape screens (phones turned sideways, small laptop windows): tighter page padding and header
-   so the first screen reaches the page content. Tap targets keep 44 px. The Protocols surface is unchanged. */
+   so the first screen reaches the page content. Tap targets keep 44 px. */
 @media (max-height: 500px) and (min-width: 681px) {
-  html:not([data-surface="protocols"]) body { padding-top: var(--space-4); padding-bottom: var(--space-4); }
-  html:not([data-surface="protocols"]) .workspace-header { padding-top: var(--space-3); padding-bottom: var(--space-3); }
+  body { padding-top: var(--space-4); padding-bottom: var(--space-4); }
+  .workspace-header { padding-top: var(--space-3); padding-bottom: var(--space-3); }
 }
 /* …but 681–768 px is still inside the docked-nav range (max-width: 768px), where the tab bar is fixed to the bottom
    of the viewport and the page must keep reserving its height. Trimming the bottom padding there left the last
    ~61 px of every tab permanently behind the bar — on Trials the "Local imaging studies not screened" disclosure,
    on Evidence the two guideline directories. 683 × 384 is a 1366 × 768 laptop at 200 % browser zoom. */
 @media (max-height: 500px) and (min-width: 681px) and (max-width: 768px) {
-  html:not([data-surface="protocols"]) body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+  body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
 }
 /* Paper and PDF show the page without the app around it (a running clock means nothing on paper), in the light theme
-   (app.jsx), with text areas at their full height and the fill that marks a selected value. Protocols prints as before. */
+   (app.jsx), with text areas at their full height and the fill that marks a selected value. */
 @media print {
-  html:not([data-surface="protocols"]) { print-color-adjust: exact; background: none; }
+  html { print-color-adjust: exact; background: none; }
   /* The list beside the open topic or worksheet is not printed, so its column goes too. */
-  html:not([data-surface="protocols"]) :is(.reading-split, .calc-split) { display: block; }
+  :is(.reading-split, .calc-split) { display: block; }
   /* .workspace-secondary is named in its own right: docked below the content (768 px and below) the nav is rendered
      after <main>, not inside the header, so hiding the header no longer takes it off the paper with it. */
-  html:not([data-surface="protocols"]) :is(.workspace-skip, .workspace-header, .workspace-secondary, .workspace-external, .workspace-offline, .case-bar, .workspace-update, .encounter-section-nav, .reference-index, .reading-index, .calc-index) { display: none; }
-  /* The banners about the kept copy are instructions for the screen — "Use New encounter for a different patient",
-     a Dismiss button — and carry a wall clock that means nothing once the page is on paper. */
-  html:not([data-surface="protocols"]) :is([data-restored-encounter], [data-discarded-encounter]) { display: none; }
-  html:not([data-surface="protocols"]) :is(body, .workspace-shell) { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+  :is(.workspace-skip, .workspace-header, .workspace-secondary, .workspace-external, .workspace-offline, .workspace-update, .reference-index, .reading-index, .calc-index) { display: none; }
+  :is(body, .workspace-shell) { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
   /* The search dialog is painted in the top layer, so it reprints over every page of whatever is underneath, its
      result list cut off at its own height cap and its query missing from page two on. Printing with it open is a
      request for the page behind it. */
-  html:not([data-surface="protocols"]) .quick-search { display: none; }
-  html:not([data-surface="protocols"]) .quick-search::backdrop { display: none; }
-  /* Paper has no disclosure to click, so a collapsed section that holds entries prints them. A reload closes every
-     Encounter section again (the values are still in state and still reach the note), and printing then gave the
-     heading with nothing under it — the same page a blank encounter prints. Only a section holding an entry opens
-     (components/Field.jsx marks each filled control with data-filled), so the paper grows by what was entered and
-     not by every empty field: a section with nothing in it, and a reference block such as Source / limits, stays
-     closed and keeps its chevron, which says on paper that there is more behind it. A section opened here loses the
-     chevron, because a closed-looking marker above content that is printed reads as a contradiction.
-     Every rule below that uses :has() names the surfaces it applies to rather than html:not([data-surface=...]):
-     a :has() whose subject is the root restyles the whole document on each keystroke, which design-2026-10-21 locks
-     out. PRINT is the same set of surfaces, minus .quick-reference, which belongs to the protected Protocols tab. */
-  :is(.encounter-workflow, .reference-surface, .trials-surface, .tools-surface) details:not([open]):has([data-filled])::details-content { content-visibility: visible; display: block; }
-  :is(.encounter-workflow, .reference-surface, .trials-surface, .tools-surface) details:not([open]):has([data-filled]) > summary::after { display: none; }
+  .quick-search { display: none; }
+  .quick-search::backdrop { display: none; }
   /* Trials -> Tables renders the studies twice: a card list below 1024 px, whose criteria sit in a closed disclosure
      per study, and the four-column table at or above it. Chrome lays print out at the paper width — 698 px A4
      portrait, 720 px US Letter portrait, 960 px Letter landscape — so every paper size but A4 landscape printed the
      card list, and the inclusion and exclusion criteria the clinician is reading reached the paper as a bare count
      ("Criteria: 6 inclusion · 10 exclusion") with nothing to say they had been dropped. Paper has one width and no
      disclosure, so it takes the table. */
-  html:not([data-surface="protocols"]) .trials-surface .phase-cards { display: none; }
-  html:not([data-surface="protocols"]) .trials-surface .phase-table { display: table; }
+  .trials-surface .phase-cards { display: none; }
+  .trials-surface .phase-table { display: table; }
   /* A heading alone at the foot of a page sends the reader to the next one to find out what it introduces. */
-  html:not([data-surface="protocols"]) :is(h1, h2, h3, h4, summary, legend) { break-after: avoid; }
-  html:not([data-surface="protocols"]) :is(tr, li, .workspace-result) { break-inside: avoid; }
-  /* Chrome fragments a form control's inner box without honouring its line boxes: a text area that crosses a page
-     break prints a band of cut glyph tops at the foot of the page and draws the same line again, in full, above the
-     next page's top margin. Every field that carries narrative — the history, the imaging findings, the monitoring
-     record, the handoff — is a text area, so each prints from a copy of its own text instead (Field.jsx), which
-     fragments between lines like any other block. A one-line text field prints from a copy for the same reason: it
-     clips at its own box, so a chief complaint longer than the box reached the paper cut off mid-word. A text area
-     with no copy beside it (a clipboard fallback) keeps the full-height rule it had. */
-  :is(.encounter-workflow, .reference-surface, .trials-surface, .tools-surface) textarea:not(:has(+ .print-copy)) { height: auto !important; max-height: none !important; field-sizing: content; }
-  :is(.encounter-workflow, .reference-surface, .trials-surface, .tools-surface) :is(input, textarea):has(+ .print-copy) { display: none; }
-  /* The same four surfaces, so a copy is never laid out beside the control it stands in for. */
-  :is(.encounter-workflow, .reference-surface, .trials-surface, .tools-surface) .print-copy { display: block; white-space: pre-wrap; overflow-wrap: break-word; padding: var(--space-5) var(--space-6); border: 1px solid rgb(var(--c-line-control)); border-radius: var(--radius-md); }
-  html:not([data-surface="protocols"]) .print-only { display: revert; }
-  html:not([data-surface="protocols"]) .screen-only { display: none; }
-  /* A generated note is the document; the form it was generated from is the data entry behind it. With a note on the
-     page the paper carries the note, headed by the case it belongs to, instead of ending on page 18 of 18 after the
-     select boxes, the Yes/No pairs, the empty fields and the NIHSS item list. A stale note is not rendered at all
-     (Encounter.jsx), so this never prints a note that no longer matches the entries. */
-  .encounter-workflow:has(> .encounter-print-sheet) > :not(.encounter-print-sheet) { display: none; }
-  html:not([data-surface="protocols"]) .encounter-print-sheet { display: block; }
+  :is(h1, h2, h3, h4, summary, legend) { break-after: avoid; }
+  :is(tr, li, .workspace-result) { break-inside: avoid; }
+  /* The list prints the open worksheet, not 35 closed names. */
+  .supplementary-calculators:has(.calc-card[open]:not([hidden])) :is(.calc-card:not([open]), section:not(:has(.calc-card[open]:not([hidden])))) { display: none; }
+  .calc-stale .calc-actions { display: none; }
+  /* A text area (the clipboard fallbacks) prints at its full height. */
+  :is(.reference-surface, .trials-surface, .tools-surface) textarea { height: auto !important; max-height: none !important; field-sizing: content; }
 }

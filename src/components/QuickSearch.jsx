@@ -1,16 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useReferenceData } from '../reference-resource.js';
 import { buildSearchIndex, searchIndex, groupResults } from '../quick-search-index.js';
-import { focusEncounterTarget } from '../encounter-overview.js';
-import { revealProtocolTarget } from '../protocol-navigation.js';
 import { SEARCH_TRIALS } from '../evidence/search-trials.js';
 
-// Where to start before a search, or when nothing matches. A bare id is a quick-reference card of the current
-// protocol tab.
+// Where to start before a search, or when nothing matches.
 const STARTS = [
-  ['Dose by weight', 'qr-dose'], ['BP targets', 'qr-bp'], ['Reversal', 'qr-reversal'], ['Post-lytic sICH', 'qr-sich'], ['Angioedema', 'qr-angioedema'],
-  ['IVT contraindications', '#/protocols/ischemic/contraindications'], ['EVT eligibility', '#/protocols/ischemic/evt'],
-  ['NIHSS', '#/encounter/nihss'], ['ICH score', '#/encounter/ich-score'], ['ICH volume', '#/encounter/ich-volume'], ['Trial screener', '#/trials']
+  ['NIHSS', '#/tools/nihss'], ['TNK / alteplase dose', '#/tools/tnk'], ['Creatinine clearance', '#/tools/crcl'], ['ICH volume', '#/tools/ich-volume'], ['ICH score', '#/tools/ich-score'],
+  ['GCS', '#/tools/gcs'], ['Thrombectomy evidence', '#/evidence/evt-selection'], ['Trial screener', '#/trials']
 ];
 // The Trials database profiles, as the small projection in src/evidence/search-trials.js rather than
 // the registry itself: these rows are a constant, so the memoized index keeps its identity across
@@ -28,9 +24,9 @@ const groupId = group => `qs-group-${group.toLowerCase().replace(/[^a-z]+/g, '-'
 // they carry tabIndex -1, and the cursor over them moves with the arrow keys.
 const TAB_STOPS = 'input, button, [href]:not([tabindex="-1"])';
 
-// One search across navigation, protocols, calculators, evidence and trials.
+// One search across navigation, calculators, evidence and trials.
 // Results are links; selecting one only changes the route.
-export default function QuickSearch({ open, onClose, version, trials = SEARCH_TRIALS, protocolSub = 'ischemic', onFocusEncounter = focusEncounterTarget, onOpenPage }) {
+export default function QuickSearch({ open, onClose, version, trials = SEARCH_TRIALS, onOpenPage }) {
   const dialog = useRef(null), input = useRef(null), list = useRef(null), opener = useRef(null);
   const [query, setQuery] = useState(''), [active, setActive] = useState(-1), [expanded, setExpanded] = useState([]);
   // The previous search, offered as the first starting point; a pasted paragraph is not. It lives in this state only:
@@ -47,13 +43,13 @@ export default function QuickSearch({ open, onClose, version, trials = SEARCH_TR
   const { data, failed, retry } = useReferenceData(version);
   // Evidence, studies and calculator worksheets come from the reference download.
   const indexNote = failed ? 'Evidence index unavailable: evidence, studies and calculator worksheets were not searched' : data ? '' : 'Evidence index still loading';
-  const index = useMemo(() => buildSearchIndex({ ...(data || {}), trials }, { protocolSub }), [data, trials, protocolSub]);
+  const index = useMemo(() => buildSearchIndex({ ...(data || {}), trials }), [data, trials]);
   // groupResults caps what renders, so every match stays reachable through "Show N more".
   const results = useMemo(() => searchIndex(index, query, Infinity), [index, query]);
   // No record holds every word: these results hold the words named here.
   const closest = results[0]?.closest && `No exact match. Showing results for “${results[0].closest}”:`;
   const found = results.length > 0;
-  const groups = useMemo(() => found ? groupResults(results, { expanded }) : [['Jump to', [...(last && !query.trim() ? [{ id: 'start-again', title: last, again: true }] : []), ...STARTS.map(([title, target]) => ({ id: `start-${target.replace(/\W+/g, '-')}`, title, href: target.startsWith('#') ? target : `#/protocols/${protocolSub}/${target}` }))]]], [results, expanded, protocolSub, last, query]);
+  const groups = useMemo(() => found ? groupResults(results, { expanded }) : [['Jump to', [...(last && !query.trim() ? [{ id: 'start-again', title: last, again: true }] : []), ...STARTS.map(([title, target]) => ({ id: `start-${target.replace(/\W+/g, '-')}`, title, href: target }))]]], [results, expanded, last, query]);
   // Keyboard order follows the rendered order, including each group's "more" row.
   const flat = useMemo(() => groups.flatMap(([group, items, hidden]) => hidden ? [...items, { id: `more-${group}`, more: group, title: `Show ${hidden} more`, subtitle: group }] : items), [groups]);
   useEffect(() => {
@@ -75,13 +71,8 @@ export default function QuickSearch({ open, onClose, version, trials = SEARCH_TR
     if (record.again) { setQuery(record.title); input.current?.focus(); return; }
     onClose();
     if (record.external) { window.open(record.href, '_blank', 'noopener,noreferrer'); return; }
-    // Re-selecting the current route fires no hashchange: reveal a protocol target directly,
-    // and replay the route change for other targets (an Encounter tool scrolls and focuses).
-    // Encounter targets go through the app's hand-off so focus runs after the panel is
-    // visible; wait for the dialog to close first, since closing returns focus to its opener.
-    if (record.focus) { requestAnimationFrame(() => requestAnimationFrame(() => onFocusEncounter(record.focus))); return; }
-    const here = location.hash === record.href, target = here && record.href.match(/^#\/protocols\/[a-z]+\/([a-z-]+)$/)?.[1];
-    if (target) { requestAnimationFrame(() => revealProtocolTarget(target)); return; }
+    // Re-selecting the current route fires no hashchange, so it is replayed: a calculator scrolls into view again.
+    const here = location.hash === record.href;
     onOpenPage?.(opener.current);
     if (here) requestAnimationFrame(() => window.dispatchEvent(new HashChangeEvent('hashchange')));
     else location.hash = record.href;
@@ -118,7 +109,7 @@ export default function QuickSearch({ open, onClose, version, trials = SEARCH_TR
     <div className="quick-search__panel">
       <div className="quick-search__field">
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-        <input ref={input} type="text" inputMode="search" enterKeyHint="go" role="combobox" aria-expanded="true" aria-controls="quick-search-results" aria-activedescendant={flat[active] ? `qs-${flat[active].id}` : undefined} aria-label="Search protocols, calculators, evidence and trials" placeholder="Drug, score or topic" value={query} onChange={event => setQuery(event.target.value)} autoComplete="off" spellCheck="false" />
+        <input ref={input} type="text" inputMode="search" enterKeyHint="go" role="combobox" aria-expanded="true" aria-controls="quick-search-results" aria-activedescendant={flat[active] ? `qs-${flat[active].id}` : undefined} aria-label="Search calculators, evidence and trials" placeholder="Drug, score or topic" value={query} onChange={event => setQuery(event.target.value)} autoComplete="off" spellCheck="false" />
         {/* The visible word starts the accessible name: "Esc" with a keyboard, "Close" on touch (shell.css). */}
         <button type="button" className="quick-search__close" onClick={onClose}><span className="quick-search__close-key">Esc<span className="sr-only">, close search</span></span><span className="quick-search__close-touch">Close<span className="sr-only"> search</span></span></button>
       </div>

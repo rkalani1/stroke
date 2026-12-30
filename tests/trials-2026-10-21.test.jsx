@@ -9,29 +9,20 @@ import { build } from 'esbuild';
 import { chromium } from 'playwright';
 import { fileURLToPath } from 'node:url';
 import { readFile } from 'node:fs/promises';
-import { newEncounter } from '../src/workspace-state.js';
-import { NIHSS_ITEMS } from '../src/clinical/nihss-items.js';
 import { screenerTrials } from '../src/evidence/screenerTrials.js';
 import {
-  anchoredOnsetHours, buildScreenerParams, createInitialScreenerState, evaluateAll, evaluateTrialEligibility, enrollmentLabel,
-  EXCLUSION_ITEMS, numericFact, onsetSummary, potentialMatches, registryCheckLabel, toConfirm, ONSET_PRESETS,
+  buildScreenerParams, createInitialScreenerState, evaluateAll, evaluateTrialEligibility, enrollmentLabel,
+  EXCLUSION_ITEMS, numericFact, potentialMatches, registryCheckLabel, toConfirm, ONSET_PRESETS,
   STUDY_FACTS, VISIBLE_FACTS, withClassification
 } from '../src/evidence/screener-eval.js';
-import { applyEncounterPrefill, screenerPrefillFromEncounter } from '../src/evidence/screener-prefill.js';
+import { applyAnticoagulant } from '../src/evidence/screener-answers.js';
 import { TrialScreener, TrialSourceContext } from '../src/components/TrialScreener.jsx';
 import { longDates } from '../src/components/trial-display.js';
 
 const trial = acronym => screenerTrials.find(t => t.acronym === acronym);
 const S = patch => ({ ...createInitialScreenerState(), ...patch });
-const fresh = () => createInitialScreenerState();
-const evaluate = (acronym, patch, nowMs = null) => evaluateTrialEligibility(trial(acronym), buildScreenerParams(S(patch), nowMs));
-const encounter = (note = {}, rest = {}) => { const s = newEncounter(); Object.assign(s.note, note); return Object.assign(s, rest); };
+const evaluate = (acronym, patch) => evaluateTrialEligibility(trial(acronym), buildScreenerParams(S(patch)));
 const screenable = t => !t.referenceOnly && ['enrolling', 'soon'].includes(t.status);
-function inZone(zone, run) {
-  const previous = process.env.TZ;
-  process.env.TZ = zone;
-  try { run(); } finally { if (previous === undefined) delete process.env.TZ; else process.env.TZ = previous; }
-}
 
 // One stored criterion, evaluated alone, read back as the tri-state the UI shows.
 const only = c => ({ acronym: 'X', status: 'enrolling', eligibility: { criteria: [c], exclusions: [] } });
@@ -245,7 +236,7 @@ describe('copied screening summary is truthful about what was used', () => {
 
   it('never prints undefined, null, NaN or object artifacts across classifications, presets and facts', () => {
     const facts = [{}, { age: 70, nihss: 8, preMrs: 0, aspects: 8, vessel: 'ica_m1', afibHistory: true, takingOac: false }, { age: '150', nihss: '3.5', gcs: 14, ichVolume: '1e3', ichLocation: 'bg', statin: true, anticoagulant: 'doac' }, { exclusions: { exPregnancy: false, exSecondaryIch: true, exTandem: false } },
-      { presentedWithin24h: false, unilateralSymptomatic: true, ueWeakness: false, self_consent: true, language: 'other', currentMrs: '9', availability_54w: false, rehab: 'yes', abcd2: '7', antithromboticSoc: false, nihss: 7, nihssUntestable: 1 }];
+      { presentedWithin24h: false, unilateralSymptomatic: true, ueWeakness: false, self_consent: true, language: 'other', currentMrs: '9', availability_54w: false, rehab: 'yes', abcd2: '7', antithromboticSoc: false, nihss: 7 }];
     for (const classification of ['ischemic', 'tia', 'ich']) for (const preset of [null, ...ONSET_PRESETS]) for (const extra of facts) {
       const timing = preset ? { onsetVal: preset.val, onsetUnit: preset.unit, onsetRangeHours: preset.rangeHours } : { onsetVal: 3, onsetUnit: 'hours' };
       const r = evaluateAll(S({ classification, ...timing, ...extra })), note = r.briefingNote;
@@ -260,81 +251,18 @@ describe('copied screening summary is truthful about what was used', () => {
   });
 });
 
-describe('Encounter LKW import across midnight, daylight saving and invalid times', () => {
-  it('dates both ends of a live interval that crosses midnight', () => inZone('America/Los_Angeles', () => {
-    const now = new Date(2026, 9, 21, 0, 45).getTime();
-    const e = encounter({ diagnosisCategory: 'ich', lkwDate: '2026-10-20', lkwTime: '23:30' });
-    const state = applyEncounterPrefill(fresh(), screenerPrefillFromEncounter(e, now), fresh());
-    expect(state.onsetAnchorMs).toBe(new Date(2026, 9, 20, 23, 30).getTime());
-    expect(onsetSummary(state, now)).toBe('LKW 1.3 h (Encounter LKW 2026-10-20 23:30, as of 2026-10-21 00:45)');
-    // Same local day: clock times only.
-    expect(onsetSummary(state, new Date(2026, 9, 20, 23, 50).getTime())).toBe('LKW 0.3 h (Encounter LKW 23:30, as of 23:50)');
-    // MINUTE (≤16 h from LKW) closes at 15:30 the day after the 23:30 LKW; the live interval spans midnight.
-    const open = evaluateAll(state, screenerTrials, new Date(2026, 9, 21, 15, 29).getTime());
-    expect(open.excluded.some(i => i.trial.acronym === 'MINUTE')).toBe(false);
-    const r = evaluateAll(state, screenerTrials, new Date(2026, 9, 21, 15, 31).getTime());
-    expect(r.excluded.find(i => i.trial.acronym === 'MINUTE').exclusionReasons).toContain('More than 16 hours from LKW at screening (registry: randomization ≤16 hours from LKW)');
-  }));
-
-  it('imports a repeated daylight-saving hour only with an explicit occurrence, and prints its offset', () => inZone('America/Los_Angeles', () => {
-    const now = Date.parse('2026-11-01T11:00:00Z'); // 03:00 PST
-    expect(screenerPrefillFromEncounter(encounter({ diagnosisCategory: 'ich', lkwDate: '2026-11-01', lkwTime: '01:30' }), now).patch.onsetVal).toBeUndefined();
-    const chosen = encounter({ diagnosisCategory: 'ich', lkwDate: '2026-11-01', lkwTime: '01:30', lkwClock: { value: '2026-11-01T01:30', instant: '2026-11-01T01:30-07:00' } });
-    const state = applyEncounterPrefill(fresh(), screenerPrefillFromEncounter(chosen, now), fresh());
-    expect(state.onsetAnchorMs).toBe(Date.parse('2026-11-01T08:30:00Z'));
-    expect(onsetSummary(state, now)).toBe('LKW 2.5 h (Encounter LKW 01:30 (UTC−07:00), as of 03:00)');
-  }));
-
-  it('never imports a skipped, future, impossible or discovery-only time as onset', () => inZone('America/Los_Angeles', () => {
-    const now = new Date(2026, 9, 21, 0, 45).getTime();
-    for (const note of [
-      { lkwDate: '2026-03-08', lkwTime: '02:30' }, // skipped spring-forward hour
-      { lkwDate: '2026-10-21', lkwTime: '23:30' }, // later today: future
-      { lkwDate: '2026-02-30', lkwTime: '10:00' }, // impossible date
-      { lkwDate: '2026-10-20', lkwTime: '25:00' },
-      { lkwUnknown: true, discoveryDate: '2026-10-20', discoveryTime: '22:00' }
-    ]) {
-      const p = screenerPrefillFromEncounter(encounter({ diagnosisCategory: 'ischemic', ...note }), now);
-      expect(p.patch.onsetVal, JSON.stringify(note)).toBeUndefined();
-      expect(onsetSummary(applyEncounterPrefill(fresh(), p, fresh()), now)).toBe('LKW unknown');
-    }
-  }));
-
-  it('ignores an anchor or clock outside the representable date range instead of failing', () => {
-    const state = S({ classification: 'ich', onsetVal: 2, onsetUnit: 'hours', onsetAnchorMs: -1e20 });
-    expect(anchoredOnsetHours(state, Date.now())).toBeNull();
-    expect(onsetSummary(state, Date.now())).toBe('LKW 2.0 h');
-    expect(anchoredOnsetHours({ onsetAnchorMs: 0 }, 9e15)).toBeNull();
-    expect(() => evaluateAll(state, screenerTrials, Date.now())).not.toThrow();
-  });
-
-  it('imports a threshold-safe ABC/2 volume, so rounding never crosses a study limit', () => {
-    // ABC/2 = 7.9 × 8.1 × (10 × 0.0625 cm) / 2 = 19.996875 mL: below MINUTE's "volume ≥20 mL".
-    const e = encounter({ diagnosisCategory: 'ich' }, { volume: { a: '7.9', b: '8.1', thicknessMm: '0.625', numSlices: '10' } });
-    const state = applyEncounterPrefill(fresh(), screenerPrefillFromEncounter(e, Date.now()), fresh());
-    expect(state.ichVolume).toBeLessThan(20);
-    expect(evaluateTrialEligibility(trial('MINUTE'), buildScreenerParams({ ...state, ichLocation: 'bg' })).exclusionReasons).toContain('Requires hematoma volume ≥20 mL by ABC/2');
-  });
-});
-
-describe('partial Encounter data never yields a potential match', () => {
-  it('holds for 400 seeded combinations of imported facts', () => {
+describe('key facts alone never yield a potential match', () => {
+  it('holds for 400 seeded combinations of facts, with the exclusions unanswered', () => {
     let seed = 20261021;
     const pick = list => list[(seed = (seed * 48271) % 2147483647) % list.length]; // Park–Miller, exact in doubles
-    const now = new Date(2026, 9, 21, 12).getTime();
     for (let i = 0; i < 400; i++) {
-      const e = encounter({
-        diagnosisCategory: pick(['ischemic', 'ich', 'tia']), age: pick(['', '17', '45', '70', '81', '150']), premorbidMRS: pick(['', '0', '2', '3', '4']),
-        lkwDate: '2026-10-21', lkwTime: pick(['', '11:00', '09:00', '02:00', '13:00']), vesselOcclusion: pick([[], ['M1'], ['ICA', 'M1'], ['M2'], ['Basilar'], ['None']]),
-        m2Segment: pick(['', 'dominant-proximal', 'nondominant']), lastDOACType: pick(['', 'none', 'apixaban', 'warfarin', 'lmwh'])
-      }, {
-        nihssSource: 'reported', reportedNihss: pick(['', '0', '4', '8', '22']), aspects: pick(['', '5', '8']),
-        gcs: pick([{}, { eye: '4', verbal: '5', motor: '6' }]), volume: pick([{ a: '', b: '', thicknessMm: '', numSlices: '' }, { a: '4', b: '3', thicknessMm: '5', numSlices: '8' }]),
-        details: { afDetected: pick(['', 'yes', 'no']) }
-      });
-      const state = applyEncounterPrefill(fresh(), screenerPrefillFromEncounter(e, now), fresh());
-      const r = evaluateAll(state, screenerTrials, now);
-      expect(potentialMatches(r), JSON.stringify(e.note)).toEqual([]);
+      const facts = {
+        classification: pick(['ischemic', 'ich', 'tia']), age: pick(['', '17', '45', '70', '81', '150']), preMrs: pick(['unselected', 0, 2, 3, 4]),
+        onsetVal: pick([null, 1, 3, 10]), onsetUnit: 'hours', vessel: pick(['unselected', 'ica_m1', 'dominant_m2', 'm2_m3_nd', 'other', 'none']),
+        nihss: pick(['', '0', '4', '8', '22']), aspects: pick(['unselected', 5, 8]), ichVolume: pick(['', '24']), afibHistory: pick(['unselected', true, false])
+      };
+      const r = evaluateAll(applyAnticoagulant(S(facts), pick(['unselected', 'none', 'doac', 'vka', 'lmwh'])));
+      expect(potentialMatches(r), JSON.stringify(facts)).toEqual([]);
       expect(r.pending.every(item => item.unknownModeledCount > 0)).toBe(true);
     }
   });
@@ -505,18 +433,17 @@ describe('study-specific facts have screener controls (TR-11 follow-up)', () => 
   });
 
   it('returns hidden study facts to unknown when the classification changes, like other hidden facts', () => {
-    const ischemic = S({ classification: 'ischemic', presentedWithin24h: true, unilateralSymptomatic: true, ueWeakness: true, self_consent: true, language: 'english', currentMrs: '3', availability_54w: true, rehab: 'yes', antithromboticSoc: true, nihss: 7, nihssUntestable: 2 });
+    const ischemic = S({ classification: 'ischemic', presentedWithin24h: true, unilateralSymptomatic: true, ueWeakness: true, self_consent: true, language: 'english', currentMrs: '3', availability_54w: true, rehab: 'yes', antithromboticSoc: true, nihss: 7 });
     const ich = withClassification(ischemic, 'ich');
-    expect([ich.ueWeakness, ich.self_consent, ich.rehab, ich.nihss, ich.nihssUntestable]).toEqual([true, true, 'yes', 'unselected', 0]);
+    expect([ich.ueWeakness, ich.self_consent, ich.rehab, ich.nihss]).toEqual([true, true, 'yes', 'unselected']);
     expect([ich.minutePresentationNihss, ich.minutePresentationGcs]).toEqual(['unselected', 'unselected']);
     for (const key of ['presentedWithin24h', 'unilateralSymptomatic', 'language', 'currentMrs', 'availability_54w', 'antithromboticSoc']) expect(ich[key], key).toBe('unselected');
     const tia = withClassification(ischemic, 'tia');
     expect([tia.antithromboticSoc, tia.currentMrs]).toEqual([true, '3']);
     for (const key of ['presentedWithin24h', 'unilateralSymptomatic', 'ueWeakness', 'self_consent', 'language', 'availability_54w', 'rehab', 'nihss']) expect(tia[key], key).toBe('unselected');
-    expect(tia.nihssUntestable).toBe(0);
     const back = withClassification({ ...tia, abcd2: '6' }, 'ischemic');
     expect([back.abcd2, back.antithromboticSoc]).toEqual(['unselected', true]);
-    expect([back.onsetVal, back.exclusions, back.imported]).toEqual([null, {}, null]);
+    expect([back.onsetVal, back.exclusions]).toEqual([null, {}]);
     const initial = createInitialScreenerState();
     for (const key of Object.keys(LABELS)) expect(initial[key], key).toBe('unselected');
   });
@@ -586,61 +513,17 @@ describe('answering every modeled fact with registry-consistent values (TR-11 fo
   });
 });
 
-describe('imported NIHSS totals that leave out untestable items (TR-13)', () => {
-  // NIHSS rules (src/clinical/nihss-items.js): UN items are documented but not summed; the Encounter counts them.
-  const itemized = scores => Object.fromEntries(NIHSS_ITEMS.map(item => [item.id, item.options.find(o => o.endsWith(`(${scores[item.id] ?? 0})`))]));
-  const withExam = (scores, diagnosisCategory = 'ischemic') => encounter({ diagnosisCategory }, { nihss: itemized(scores) });
-
-  it('says how many items the total excludes in the import banner and the copied summary', () => {
-    const e = withExam({ motor_arm_left: 4, motor_leg_left: 3, limb_ataxia: 'UN', dysarthria: 'UN' });
-    const prefill = screenerPrefillFromEncounter(e, Date.now());
-    expect(prefill.summary).toContain('NIHSS 7 (excludes 2 untestable items)');
-    const state = applyEncounterPrefill(fresh(), prefill, fresh());
-    expect([state.nihss, state.nihssUntestable]).toEqual([7, 2]);
-    expect(inputsOf(state)).toBe('Inputs: Ischemic stroke · LKW unknown · NIHSS 7 (excludes 2 untestable items)');
-    expect(renderToStaticMarkup(<TrialScreener encounter={e} now={Date.now()} />)).toContain('<span class="inline-block">NIHSS 7 (excludes 2 untestable items)</span>');
-    const one = applyEncounterPrefill(fresh(), screenerPrefillFromEncounter(withExam({ motor_arm_right: 'UN', visual: 2 }, 'ich'), Date.now()), fresh());
-    // This is a current Encounter total, not an assessment at MINUTE presentation.
-    expect([one.nihss, one.nihssUntestable, one.minutePresentationNihss]).toEqual([2, 1, 'unselected']);
-    expect(inputsOf(one)).toBe('Inputs: Hemorrhage (ICH) · LKW unknown');
-  });
-
-  it('adds no note when every item was scored, for a reported total, or once the NIHSS is no longer the imported one', () => {
-    const scored = screenerPrefillFromEncounter(withExam({ motor_arm_left: 2 }), Date.now());
-    expect(scored.summary).toContain('NIHSS 2');
-    expect(scored.patch.nihssUntestable).toBe(0);
-    const reported = screenerPrefillFromEncounter(encounter({ diagnosisCategory: 'ischemic' }, { nihssSource: 'reported', reportedNihss: '7' }), Date.now());
-    expect(reported.summary).toContain('NIHSS 7');
-    expect(reported.patch.nihssUntestable).toBe(0);
-    // Reapplying an Encounter whose exam is no longer complete clears the imported total and its note.
-    const first = applyEncounterPrefill(fresh(), screenerPrefillFromEncounter(withExam({ limb_ataxia: 'UN' }), Date.now()), fresh());
-    expect(first.nihssUntestable).toBe(1);
-    const partial = encounter({ diagnosisCategory: 'ischemic' }, { nihss: { motor_arm_left: 'No movement (4)' } });
-    const again = applyEncounterPrefill(first, screenerPrefillFromEncounter(partial, Date.now()), fresh());
-    expect([again.nihss, again.nihssUntestable]).toEqual(['unselected', 0]);
-    // TIA screens no NIHSS, so nothing is imported or noted.
-    expect(screenerPrefillFromEncounter(withExam({ limb_ataxia: 'UN' }, 'tia'), Date.now()).summary.join(' ')).not.toMatch(/NIHSS|untestable/);
-  });
-});
-
 // Full-suite browser contention can exceed Vitest's 5 s default; assertions stay unchanged.
-describe('study-specific facts and the NIHSS note in a browser', { timeout: 15000 }, () => {
+describe('study-specific facts in a browser', { timeout: 15000 }, () => {
   let browser, page, script, css;
   beforeAll(async () => {
     css = await readFile(new URL('../tailwind.css', import.meta.url), 'utf8');
     const result = await build({ bundle: true, write: false, format: 'iife', platform: 'browser', stdin: {
       resolveDir: fileURLToPath(new URL('../', import.meta.url)), loader: 'jsx', contents: `
-        import React, { useState } from 'react';
+        import React from 'react';
         import { createRoot } from 'react-dom/client';
         import Trials from './src/Trials.jsx';
-        import { newEncounter } from './src/workspace-state.js';
-        window.newEncounter = newEncounter;
-        function Harness() {
-          const [encounter, setEncounter] = useState(null);
-          window.setEncounter = setEncounter;
-          return <Trials sub="screener" onNavigate={() => {}} active encounter={encounter} now={Date.now()} />;
-        }
-        createRoot(document.getElementById('root')).render(<Harness />);
+        createRoot(document.getElementById('root')).render(<Trials sub="screener" onNavigate={() => {}} active />);
       ` } });
     script = result.outputFiles[0].text;
     browser = await chromium.launch();
@@ -685,23 +568,4 @@ describe('study-specific facts and the NIHSS note in a browser', { timeout: 1500
       expect(await heading()).toBe('Study-specific facts (1 of 10 answered)');
     } finally { await page.close(); }
   });
-
-  it('shows the untestable-item note from the Encounter until the NIHSS is edited', async () => {
-    await open();
-    try {
-      await page.evaluate(scores => {
-        const s = window.newEncounter();
-        s.note.diagnosisCategory = 'ischemic';
-        s.nihss = scores;
-        window.setEncounter(s);
-      }, itemizedForBrowser);
-      await page.getByText('NIHSS 7 (excludes 2 untestable items)', { exact: true }).waitFor();
-      await page.getByRole('button', { name: 'Use these facts', exact: true }).click();
-      expect(await preview()).toContain('NIHSS 7 (excludes 2 untestable items)');
-      await page.getByLabel('NIHSS', { exact: true }).fill('8');
-      expect(await preview()).toContain('NIHSS 8');
-      expect(await preview()).not.toContain('untestable');
-    } finally { await page.close(); }
-  });
 });
-const itemizedForBrowser = Object.fromEntries(NIHSS_ITEMS.map(item => [item.id, item.options.find(o => o.endsWith(`(${{ motor_arm_left: 4, motor_leg_left: 3, limb_ataxia: 'UN', dysarthria: 'UN' }[item.id] ?? 0})`))]));

@@ -78,7 +78,7 @@ describe('the FTE tab', { timeout: 60000 }, () => {
   const field = start => page.getByLabel(new RegExp(`^${start}`));
   const result = () => page.locator('.fte-surface [role="status"]');
   it('opens from the nav, totals as typed, keeps entries across tabs and clears them', async () => {
-    await open('#/encounter');
+    await open('#/tools');
     await page.getByRole('link', { name: 'FTE', exact: true }).click();
     await page.getByRole('heading', { level: 1, name: 'FTE calculator', exact: true }).waitFor();
     expect(await page.title()).toBe('Stroke · FTE calculator');
@@ -99,7 +99,7 @@ describe('the FTE tab', { timeout: 60000 }, () => {
     expect(await page.evaluate(() => document.activeElement.textContent)).toBe('FTE calculator');
     expect(await page.evaluate(() => JSON.stringify([{ ...localStorage }, { ...sessionStorage }]))).not.toMatch(/fte|consult/i);
   });
-  it('fits six tabs on a 320 px phone, each label whole and each target at least 44 px', async () => {
+  it('fits the four tabs on a 320 px phone, each label whole and each target at least 44 px', async () => {
     await open('#/fte');
     await page.setViewportSize({ width: 320, height: 568 });
     // The label face is inlined: a fallback face is wider and would measure something the site does not show.
@@ -110,7 +110,7 @@ describe('the FTE tab', { timeout: 60000 }, () => {
       const box = link.getBoundingClientRect(), label = link.querySelector('span').getBoundingClientRect();
       return { label: link.textContent, big: box.width >= 44 && box.height >= 44, inside: label.left >= box.left - .5 && label.right <= box.right + .5, font: parseFloat(getComputedStyle(link.querySelector('span')).fontSize) };
     }));
-    expect(tabs).toHaveLength(6);
+    expect(tabs).toHaveLength(4);
     expect(tabs.filter(tab => !tab.big || !tab.inside || tab.font < 11)).toEqual([]);
     expect(await page.evaluate(() => document.scrollingElement.scrollWidth - document.scrollingElement.clientWidth)).toBeLessThanOrEqual(1);
   });

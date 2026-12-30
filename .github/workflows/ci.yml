@@ -50,7 +50,7 @@ jobs:
           --testNamePattern
           'verifies working tree is completely clean|verifies current branch is main and tracks origin/main|verifies git log commit message and author metadata'
 
-      # Browser-backed protection checks require Chromium.
+      # Some unit tests drive Chromium.
       - name: Cache Playwright browsers
         id: playwright-cache
         uses: actions/cache@v5
@@ -72,9 +72,8 @@ jobs:
         run: npm run test:unit
 
       # Offline-deterministic content guards. These re-validate the committed
-      # content layer and generated assets without any network access (no
-      # PubMed/NCBI lookups — validate:pmids --check-identifiers and other
-      # network-dependent checks are deliberately NOT wired here).
+      # content layer and generated assets without any network access; checks that
+      # need PubMed, the registry or publishers run in currency-watch.yml.
       - name: Content validation
         run: npm run content:validate
 
@@ -89,65 +88,6 @@ jobs:
           path: |
             output/diagnostics/
             test-output/
-          if-no-files-found: ignore
-
-  protocols-tab-lock:
-    name: Protocols tab preservation lock
-    runs-on: ubuntu-24.04
-    timeout-minutes: 40
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v5
-        with:
-          node-version: 24
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Cache Playwright browsers
-        id: playwright-cache
-        uses: actions/cache@v5
-        with:
-          path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-playwright-${{ hashFiles('node_modules/playwright-core/package.json') }}
-          restore-keys: |
-            ${{ runner.os }}-playwright-
-
-      - name: Install Playwright browsers
-        if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: npx playwright install --with-deps chromium
-
-      - name: Install Playwright system deps (cache hit)
-        if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: npx playwright install-deps chromium
-
-      # Runs against the committed artifact, which is what GitHub Pages serves.
-      - name: Protocols source lock
-        run: npm run test:protocol-source
-
-      - name: Protocols tab rendered lock (synthetic encounter states)
-        run: |
-          mkdir -p output/diagnostics
-          set -o pipefail
-          npm run test:protocol-tab 2>&1 | tee output/diagnostics/protocols-tab-lock.log
-
-      # Same baselines at 390 px: responsive CSS must not hide, reorder or clip protected content.
-      - name: Protocols tab rendered lock (phone width)
-        run: |
-          set -o pipefail
-          npm run test:protocol-tab:phone 2>&1 | tee output/diagnostics/protocols-tab-lock-phone.log
-
-      - name: Upload lock output (on failure)
-        if: failure()
-        uses: actions/upload-artifact@v6
-        with:
-          name: protocols-tab-lock
-          path: output/diagnostics/protocols-tab-lock*.log
           if-no-files-found: ignore
 
   mcp-smoke:
@@ -260,19 +200,13 @@ jobs:
         # between 2026-05 and 2026-08 unnoticed. Bytes are deterministic.
         run: npm run check:asset-budget
 
-      - name: Example Protocols content lock
-        run: |
-          mkdir -p output/diagnostics
-          set -o pipefail
-          npm run test:protocol-snapshot 2>&1 | tee output/diagnostics/protocol-snapshot.log
-
       - name: Content currency report (advisory)
         run: |
           mkdir -p output/diagnostics
           set -o pipefail
           npm run content:currency 2>&1 | tee output/diagnostics/content-currency.log
 
-      - name: Validate citations and run local smoke
+      - name: Validators, lints, guard tests and local smoke
         run: npm test
 
       - name: Archived baseline upgrade and failure recovery

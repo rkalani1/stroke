@@ -1,11 +1,10 @@
 // Evidence prose style and related-link labels, 2026-11-14 (copy audit copy-08, copy-11, link-14).
 // App-authored Evidence prose uses US spelling, "mmHg", US dates and comma thousands, and one display
-// form per instrument, matching the Encounter and Calculators UI. Verbatim guideline text
+// form per instrument, matching the Calculators UI. Verbatim guideline text
 // (recommendations[].text) and published source titles keep their original wording and are not checked.
 import { describe, expect, it } from 'vitest';
 import { readClinicalReference } from '../scripts/reference-data.mjs';
 import { parseWorkspaceRoute } from '../src/workspace-routing.js';
-import { ENCOUNTER_TOOLS } from '../src/calculator-utilities.js';
 import { calculatorDefinitions } from '../src/supplementary-calculator-definitions.js';
 
 const data = readClinicalReference();
@@ -46,7 +45,7 @@ describe('Evidence prose style (copy-11)', () => {
 });
 
 describe('instrument and tool names (copy-08, Evidence side)', () => {
-  it('uses the Encounter and Calculators form of each instrument in authored prose', () => {
+  it('uses the Calculators form of each instrument in authored prose', () => {
     expect(offending(/PC-ASPECTS|ABCD2|STOP-Bang|Hunt and Hess/)).toEqual([]);
     // Verbatim AHA text keeps its own form.
     expect(topic('basilar-occlusion').recommendations[0].text).toContain('PC-ASPECTS 6 or greater');
@@ -54,20 +53,23 @@ describe('instrument and tool names (copy-08, Evidence side)', () => {
   });
 
   it('labels each related link to a Calculators-tab tool with that tool\'s Calculators name', () => {
-    const names = Object.fromEntries([...ENCOUNTER_TOOLS, ...calculatorDefinitions].map(tool => [tool.id, tool.name]));
-    // Deliberate exceptions: agent- and trial-specific links paired with a sibling link into the same Encounter block.
-    const paired = new Set(['thrombolytic-choice:#/encounter/tnk', 'ct-perfusion:#/encounter/dawn', 'evt-selection:#/encounter/dawn']);
+    const names = Object.fromEntries(calculatorDefinitions.map(tool => [tool.id, tool.name]));
     const mismatched = data.topics.flatMap(record => (record.related || []).flatMap(link => {
-      const route = parseWorkspaceRoute(link.href);
-      const name = ['encounter', 'tools'].includes(route.surface) && route.tool ? names[route.tool] : undefined;
-      return name && name !== link.label && !paired.has(`${record.id}:${link.href}`) ? [`${record.id}: ${link.label} → ${name}`] : [];
+      const name = names[parseWorkspaceRoute(link.href).tool];
+      return name && name !== link.label ? [`${record.id}: ${link.label} → ${name}`] : [];
     }));
     expect(mismatched).toEqual([]);
-    expect(topic('tia-evaluation').related).toContainEqual({ label: 'Acute DAPT source screen', href: '#/encounter/dapt' });
-    expect(topic('af-timing').related).toContainEqual({ label: 'Creatinine clearance (Cockcroft–Gault)', href: '#/encounter/crcl' });
+    expect(topic('tia-evaluation').related).toContainEqual({ label: 'Acute DAPT screen', href: '#/tools/dapt' });
+    expect(topic('af-timing').related).toContainEqual({ label: 'Creatinine clearance (Cockcroft–Gault)', href: '#/tools/crcl' });
     expect(topic('sah').related).toContainEqual({ label: 'Hunt–Hess grade', href: '#/tools/hunt-hess' });
     expect(topic('sleep-brain-health').related).toContainEqual({ label: 'STOP-BANG', href: '#/tools/stop-bang' });
-    expect(topic('basilar-occlusion').related).toContainEqual({ label: 'pc-ASPECTS', href: '#/encounter/pc-aspects' });
+    expect(topic('basilar-occlusion').related).toContainEqual({ label: 'pc-ASPECTS regional worksheet', href: '#/tools/pc-aspects-regions' });
+  });
+});
+
+describe('references to this site', () => {
+  it('names no Encounter tab or example protocol, which were removed', () => {
+    expect(offending(/\bEncounter\b|protocol on this site|protected protocol/)).toEqual([]);
   });
 });
 

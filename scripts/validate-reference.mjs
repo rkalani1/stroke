@@ -64,7 +64,7 @@ export function validateClinicalReference(data, { now = new Date() } = {}) {
       else for (const link of record.related) {
         const href = link?.href;
         // Constrain complete paths before parsing; legacy parsers accept some extra segments.
-        const shape = typeof href === 'string' && /^#\/(?:encounter(?:\/[a-z0-9-]+|\/section\/[a-z0-9-]+)?|tools(?:\/[a-z0-9-]+)?|protocols(?:\/(?:ischemic|ich)(?:\/[a-z0-9-]+)?)?|evidence(?:\/[a-z0-9-]+)?|trials(?:\/(?:screener|tables|database|completed(?:\/[a-z0-9-]+)?))?)$/.test(href);
+        const shape = typeof href === 'string' && /^#\/(?:tools(?:\/[a-z0-9-]+)?|evidence(?:\/[a-z0-9-]+)?|trials(?:\/(?:screener|tables|database|completed(?:\/[a-z0-9-]+)?))?)$/.test(href);
         const route = shape ? parseWorkspaceRoute(href) : null;
         if (!text(link?.label) || !route || route.surface === 'retired' || (route.surface === 'evidence' && route.focusId && !topicIds.has(route.focusId) && !studyIds.has(route.focusId)) || (route.surface === 'trials' && route.focusId && !studyIds.has(route.focusId))) fail(`unknown or unsafe related route ${String(href)}`);
       }

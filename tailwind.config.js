@@ -44,7 +44,6 @@ module.exports = {
         slate: {
           0:   'rgb(var(--slate-0)   / <alpha-value>)',
           50:  'rgb(var(--slate-50)  / <alpha-value>)',
-          100: 'rgb(var(--slate-100) / <alpha-value>)',
           200: 'rgb(var(--slate-200) / <alpha-value>)',
           300: 'rgb(var(--slate-300) / <alpha-value>)',
           400: 'rgb(var(--slate-400) / <alpha-value>)',
@@ -57,7 +56,6 @@ module.exports = {
         },
         cobalt: {
           50:  'rgb(var(--cobalt-50)  / <alpha-value>)',
-          100: 'rgb(var(--cobalt-100) / <alpha-value>)',
           200: 'rgb(var(--cobalt-200) / <alpha-value>)',
           300: 'rgb(var(--cobalt-300) / <alpha-value>)',
           400: 'rgb(var(--cobalt-400) / <alpha-value>)',
@@ -68,10 +66,10 @@ module.exports = {
           900: 'rgb(var(--cobalt-900) / <alpha-value>)',
           950: 'rgb(var(--cobalt-950) / <alpha-value>)',
         },
-        link: rampVar('link', [400, 600, 700]),
-        crit: rampVar('crit', [50, 100, 200, 300, 400, 600, 700, 800, 900, 950]),
-        warn: rampVar('warn', [50, 100, 200, 300, 400, 500, 700, 800, 900, 950]),
-        ok:   rampVar('ok',   [50, 100, 200, 300, 400, 600, 700, 800, 900, 950]),
+        link: rampVar('link', [400, 600]),
+        crit: rampVar('crit', [50, 200, 300, 600, 700, 800, 950]),
+        warn: rampVar('warn', [50, 200, 300, 500, 700, 800, 950]),
+        ok:   rampVar('ok',   [50, 200, 300, 700, 800, 950]),
         info: rampVar('info', [50, 200, 800, 950]),
 
         /* ─── v6 semantic aliases ───

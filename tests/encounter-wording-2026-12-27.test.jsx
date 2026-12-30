@@ -9,102 +9,58 @@
 //     5 Severe disability; 6 Dead.
 //   GCS responses — the Glasgow Coma Scale owner's structured assessment aid
 //     (https://www.glasgowcomascale.org/download-aid/).
-import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import Encounter from '../src/Encounter.jsx';
-import { MRS_OPTIONS, ENTRY_RANGES, entryIssue, weightLimit } from '../src/encounter-inputs.js';
+import { entryIssue, weightLimit, GCS_RESPONSES } from '../src/calculator-inputs.js';
 import { MRS_DESCRIPTORS } from '../src/supplementary-calculators.js';
-import { GCS_RESPONSES, gcsDocumentation } from '../src/encounter-clinical-review.js';
+import { calculatorDefinitions } from '../src/supplementary-calculator-definitions.js';
 import { recommendAcuteDAPT, evaluateDAWN, evaluateDEFUSE3, evaluateLargeCoreEVT } from '../src/calculators-extended.js';
-import { newEncounter } from '../src/workspace-state.js';
 
-const now = Date.parse('2026-10-01T18:00:00Z');
-const renderEncounter = state => renderToStaticMarkup(<Encounter state={state} update={() => {}} now={now} />);
-const label = grade => MRS_OPTIONS.find(([value]) => value === String(grade))?.[1];
+const options = (id, key) => calculatorDefinitions.find(item => item.id === id).fields.find(field => field.key === key).options;
 
 describe('STR-01 the modified Rankin Scale is defined once', () => {
-  // Rule: the Baseline mRS select names each grade with the leading clause of the Calculators' mRS
-  // descriptor card. That card is the app's cited paraphrase of the published scale, so one wording
-  // defines the scale and the Encounter cannot drift from the reference a clinician opens beside it.
-  it('names every grade with the first clause of the Calculators descriptor card', () => {
+  it('names every grade from the one descriptor list, grade 6 excluded from a baseline', () => {
     expect(MRS_DESCRIPTORS).toHaveLength(7);
-    for (const [grade, descriptor] of MRS_DESCRIPTORS.entries()) {
-      const clause = descriptor.replace(/\s*\([^)]*\)/g, '').replace(/[.;].*$/, '').trim();
-      expect(label(grade), `grade ${grade}`).toBe(`${grade} — ${clause}`);
-    }
+    const labels = MRS_DESCRIPTORS.map((text, grade) => [String(grade), `${grade}: ${text}`]);
+    expect(options('mrs-descriptors', 'grade')).toEqual(labels);
+    // mRS 6 is death (van Swieten 1988): not a prestroke state.
+    expect(options('large-core', 'premorbidMRS')).toEqual(labels.slice(0, 6));
   });
 
   // The published scale names grades 3-5. Dropping the name leaves a clinician comparing functional
-  // phrases with no grade label, and the Calculators card next to it does print the names.
+  // phrases with no grade label.
   it('keeps the published severity word on grades 3, 4 and 5', () => {
-    expect(label(3)).toContain('Moderate disability');
-    expect(label(4)).toContain('Moderately severe disability');
-    expect(label(5)).toContain('Severe disability');
+    expect(MRS_DESCRIPTORS[3]).toContain('Moderate disability');
+    expect(MRS_DESCRIPTORS[4]).toContain('Moderately severe disability');
+    expect(MRS_DESCRIPTORS[5]).toContain('Severe disability');
   });
 
   // Grade 1 is "no significant disability DESPITE some symptoms". A label that says only "no significant
-  // disability" reads like grade 0, and prestroke mRS 0-1 is the EVT gate the app itself applies.
+  // disability" reads like grade 0, and prestroke mRS 0-1 is an EVT criterion the app itself applies.
   it('separates grade 1 from grade 0 by naming the symptoms', () => {
-    expect(label(0)).toBe('0 — No symptoms');
-    expect(label(1)).toMatch(/[Ss]ymptoms/);
-    expect(label(1)).not.toBe('1 — No significant disability');
-  });
-
-  // One separator. The GCS selects and the discharge / follow-up mRS selects on this same tab use the
-  // em dash; the Baseline mRS select was the only option list using a middle dot.
-  it('uses one separator and one unscored label across the whole option list', () => {
-    expect(MRS_OPTIONS[0]).toEqual(['', 'Not assessed']);
-    for (const [value, text] of MRS_OPTIONS.slice(1)) {
-      expect(text, text).toBe(`${value} — ${text.split(' — ')[1]}`);
-      expect(text, text).not.toContain('·');
-    }
-  });
-
-  it('renders those labels in the Baseline mRS select, grade 6 excluded from a baseline', () => {
-    const html = renderEncounter(newEncounter());
-    const select = html.match(/<select[^>]*id="calc-mrs"[\s\S]*?<\/select>/)?.[0];
-    expect(select).toBeTruthy();
-    for (const grade of [0, 1, 2, 3, 4, 5]) expect(select).toContain(`>${label(grade)}</option>`);
-    expect(select).not.toContain(label(6));
-    expect(html).not.toContain('No significant disability</option>');
+    expect(MRS_DESCRIPTORS[0]).toBe('No symptoms.');
+    expect(MRS_DESCRIPTORS[1]).toMatch(/^Symptoms/);
   });
 });
 
 describe('STR-14 a numeric bound is written one way', () => {
   // Rule: an inclusive two-sided bound is printed as low–high, the form the Trials screener's
-  // "Treated as unknown: enter a whole number 0–42." already uses and the form the Encounter's own
-  // field labels ("Reported NIHSS total (0–42)") use. No second grammar for the same bound.
-  const twoSided = Object.entries(ENTRY_RANGES).filter(([, [, max, above]]) => Number.isFinite(max) && !above);
-
-  it('covers the bounds this rule applies to', () => {
-    expect(twoSided.map(([key]) => key)).toEqual(['age', 'sbp', 'dbp', 'temperature', 'abcd2', 'aspects', 'reportedNihss']);
+  // "Treated as unknown: enter a whole number 0–42." and the field labels ("NIHSS total (0–42)") use.
+  it('prints an inclusive range with an en dash', () => {
+    expect(entryIssue('99', [0, 42, undefined, true])).toBe('Out of range: enter a whole number 0–42.');
+    expect(entryIssue('999', [0, 120])).toBe('Out of range: enter 0–120.');
+    expect(entryIssue('11', [0, 10, undefined, true])).toBe('Out of range: enter a whole number 0–10.');
   });
 
-  it.each(twoSided)('prints %s as an en-dash range', (key, range) => {
-    const message = entryIssue('99999', range);
-    expect(message).toMatch(/^Out of range: enter (a whole number )?-?[\d.]+–-?[\d.]+\.$/);
-    expect(message).not.toMatch(/\bfrom\b|\bto\b/);
-  });
-
-  it('matches the Trials screener wording for the bounds both surfaces check', () => {
-    expect(entryIssue('99', ENTRY_RANGES.reportedNihss)).toBe('Out of range: enter a whole number 0–42.');
-    expect(entryIssue('999', ENTRY_RANGES.age)).toBe('Out of range: enter 0–120.');
-    expect(entryIssue('11', ENTRY_RANGES.aspects)).toBe('Out of range: enter a whole number 0–10.');
-  });
-
-  // An excluded lower bound cannot be written as a range, so it keeps its own form; the one-sided
-  // messages are unchanged. Pinned so the en-dash rule above is not read as covering them.
+  // An excluded lower bound cannot be written as a range, so it keeps its own form.
   it('leaves the bounds a range cannot express alone', () => {
-    expect(entryIssue('0', ENTRY_RANGES.glucose)).toBe('Out of range: enter above 0, up to 2000.');
-    expect(entryIssue('0', [0, weightLimit('kg'), 1])).toBe('Out of range: enter above 0, up to 350.');
-    expect(entryIssue('-1', ENTRY_RANGES.coreVolume)).toBe('Out of range: enter 0 or more.');
-    expect(entryIssue('0', ENTRY_RANGES.numSlices)).toBe('Out of range: enter a whole number of 1 or more.');
+    expect(entryIssue('0', [0, weightLimit('kg'), true])).toBe('Out of range: enter above 0, up to 350.');
+    expect(entryIssue('-1', [0])).toBe('Out of range: enter 0 or more.');
+    expect(entryIssue('0', [1, undefined, undefined, true])).toBe('Out of range: enter a whole number of 1 or more.');
   });
 });
 
 describe('STR-06 the acute screens print one comparator and one unit', () => {
-  // Rule: every string these screens put on the Encounter uses the typographic comparator (≥ / ≤),
+  // Rule: every string these screens print uses the typographic comparator (≥ / ≤),
   // an en dash between the ends of a numeric range, and a space before a unit ("6 h", not "6h").
   // The DAPT result sits one line from a field label and help text that both already say "≥50%".
   const daptBase = {
@@ -113,7 +69,7 @@ describe('STR-06 the acute screens print one comparator and one unit', () => {
     antiplateletContraindicationsReviewed: true, ichRisk: 'reviewed', atherosclerotic: true,
     lvdSymptomatic: true, cyp2c19LOF: false
   };
-  // The fields Encounter.jsx renders for each screen; `source` is bibliographic and shown separately.
+  // The fields the worksheets render for each screen; `source` is bibliographic and shown separately.
   const shown = [];
   for (const strokeType of ['tia', 'ischemic']) {
     for (const nihss of [0, 3, 4, 5, 12]) {
@@ -194,8 +150,7 @@ describe('STR-17 the GCS response descriptors use one spelling', () => {
     expect(GCS_RESPONSES.motor[4]).toBe('Localizing');
   });
 
-  it('carries that spelling into the select and the documented line', () => {
-    expect(renderEncounter(newEncounter())).toContain('5 — Localizing');
-    expect(gcsDocumentation({ eye: '4', verbal: '5', motor: '5' })).toContain('motor: Localizing');
+  it('carries that spelling into the select', () => {
+    expect(options('gcs', 'motor')).toContainEqual(['5', '5: Localizing']);
   });
 });

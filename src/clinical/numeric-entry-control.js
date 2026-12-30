@@ -55,7 +55,7 @@ export function useNumericEntry({ value, onChange, range }) {
   // The control itself, so the value a refusal keeps can be written back over the characters it could not read.
   const field = React.useRef(null);
   const [entry, setEntry] = React.useState({ issue: undefined, value });
-  // A value the surface replaced by itself (a new encounter, a unit switch, an imported fact) is a new
+  // A value the surface replaced by itself (a cleared form, a unit switch) is a new
   // entry: nothing typed before it still describes the field, and no refusal of it still stands.
   if (entry.value !== value) {
     typed.current = FRESH;
@@ -91,6 +91,10 @@ export function useNumericEntry({ value, onChange, range }) {
       onFocus: event => { field.current = event.target; typed.current = FRESH; },
       onPointerDown: event => { field.current = event.target; typed.current = FRESH; },
       onKeyDown: event => { if (RESTART_KEY.test(event.key) || event.ctrlKey || event.metaKey) typed.current = FRESH; },
+      // An on-screen keyboard names no key, so a deletion is known by what it does. React calls this before onChange.
+      onInput: event => { if (/^delete/.test(event.nativeEvent.inputType || '')) typed.current = FRESH; },
+      // Scrolling over a focused number field would change the number, and with it a dose.
+      onWheel: event => event.currentTarget.blur(),
       onBeforeInput: event => {
         field.current = event.target;
         // `recorded` is what the field held when this entry began: what a refusal of it leaves standing.

@@ -1,8 +1,9 @@
 // Worksheets added in 7.14.0 (CHA₂DS₂-VA, Canadian TIA, prehospital LVO scales, Boston v2.0, the AHA 2026 EVT
-// map and the DOAC label check). They load with the Calculators surface only: Encounter neither applies nor
-// attests them, so they stay out of the initial module graph (scripts/check-asset-budget.mjs).
-import { numericInput } from './encounter-clinical-review.js';
+// map and the DOAC label check), and the bedside calculators moved from the retired Encounter tab
+// (bedside-calculators.js). They load with the Calculators surface only, outside the initial module graph.
+import { numericInput } from './calculator-inputs.js';
 import { EXTRA_SUPPLEMENTARY_IDS } from './supplementary-extra-ids.js';
+import { BEDSIDE_ENGINES } from './bedside-calculators.js';
 
 const ageValue = value => numericInput(value, { min: 18, max: 120, integer: true });
 const inputObject = input => input && typeof input === 'object' && !Array.isArray(input) ? input : {};
@@ -170,11 +171,11 @@ export function classifyReviewedHeidelberg(input = {}) {
   return { category: `${cls[0]} · ${symptomatic ? 'symptomatic' : 'asymptomatic'} (Heidelberg)`, detail: `${cls[1]}. ${symptomatic ? 'Symptomatic' : 'Not symptomatic'}: ${why}.${sitsMost ? ' Also meets SITS-MOST sICH if on the 22–36 h scan (or earlier if clinically indicated) and NIHSS is worse by ≥4 from baseline or the lowest score to 24 h.' : ''}` };
 }
 
-const extraEngines = { chadsva:calculateReviewedCHA2DS2VA, 'canadian-tia':calculateReviewedCanadianTIA, race:calculateReviewedRACE, lams:calculateReviewedLAMS, 'fast-ed':calculateReviewedFASTED, 'boston-v2':classifyReviewedBostonV2, 'evt-2026':mapReviewedEVT2026, 'doac-label':checkReviewedDOACLabel, 'heidelberg-bleeding':classifyReviewedHeidelberg };
+const extraEngines = { ...BEDSIDE_ENGINES, chadsva:calculateReviewedCHA2DS2VA, 'canadian-tia':calculateReviewedCanadianTIA, race:calculateReviewedRACE, lams:calculateReviewedLAMS, 'fast-ed':calculateReviewedFASTED, 'boston-v2':classifyReviewedBostonV2, 'evt-2026':mapReviewedEVT2026, 'doac-label':checkReviewedDOACLabel, 'heidelberg-bleeding':classifyReviewedHeidelberg };
 export { EXTRA_SUPPLEMENTARY_IDS };
-// Live result from the worksheet answers and the shared Encounter age and weight.
+// Live result from the worksheet answers and the shared age, sex and weight.
 export function extraSupplementaryResult(state, id) {
   if (!Object.hasOwn(extraEngines, id)) return null;
   const n = state.note || {};
-  return extraEngines[id]({ ...(state.supplementary?.[id] || {}), age: n.age, weight: n.weight });
+  return extraEngines[id]({ ...(state.supplementary?.[id] || {}), age: n.age, sex: n.sex, weight: n.weight, heightCm: n.heightCm });
 }

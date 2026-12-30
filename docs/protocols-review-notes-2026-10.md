@@ -1,5 +1,7 @@
 # Possible Protocols-tab issues found during the 7.8.0 review
 
+> **Historical.** The Protocols tab was removed on 2026-12-30 (8.0.0). These notes describe content that is no longer on the site and need no decision.
+
 The Protocols tab is frozen. Nothing below was changed or annotated in the app; each item is reported for the protocol owner's adjudication. Do not treat the Protocols text as evidence for other sections, or these notes as corrections.
 
 Verification status: evidence items were raised by the clinical auditors from primary abstracts, PMC full text or registry records, or by comparison with the app's archived guideline transcription (marked). The planned second independent verification of these report-only items did not complete before the release deadline, so each is an auditor finding, not an adjudicated error. Behaviour items were reproduced in the built app by the Protocols-dependency mapper.

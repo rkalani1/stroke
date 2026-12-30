@@ -1,38 +1,26 @@
 // Second independent verification of the round-3 Trials fixes (14 items), repaired 2026-10-22.
 // Registry expectations quote the ClinicalTrials.gov records re-read on 2026-10-22 through the
 // registry API (full eligibility text): STEP NCT06289985, VERIFY NCT05338697, TELE-REHAB-2 NCT06682429
-// (and SISTER NCT05948566, whose checks left with it on 2026-11-01; MINUTE NCT07260916 now carries the
-// anticoagulant-exclusion checks). The STEP 30-h limit is an app screening limit, not registry text.
-// Import and display expectations follow the screener's own rules (tri-state, unknown stays
-// unknown, the copied summary matches the screen). None are copied from implementation output.
+// (and SISTER NCT05948566, whose checks left with it on 2026-11-01). The STEP 30-h limit is an app
+// screening limit, not registry text. Display expectations follow the screener's own rules (tri-state,
+// unknown stays unknown). None are copied from implementation output.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { build } from 'esbuild';
 import { chromium } from 'playwright';
 import { fileURLToPath } from 'node:url';
 import { readFile } from 'node:fs/promises';
-import { newEncounter, nihssWithBulkZero } from '../src/workspace-state.js';
 import { screenerTrials } from '../src/evidence/screenerTrials.js';
 import {
-  buildScreenerParams, conflictNote, createInitialScreenerState, evaluateAll, evaluateTrialEligibility, EXCLUSION_ITEMS, insufficientInformation,
-  ONSET_PRESETS, potentialMatches, refinerItems, STALE_UNMODELED_NOTE, toConfirm, withClassification
+  buildScreenerParams, createInitialScreenerState, evaluateAll, evaluateTrialEligibility, EXCLUSION_ITEMS, insufficientInformation,
+  ONSET_PRESETS, potentialMatches, refinerItems, toConfirm, withClassification
 } from '../src/evidence/screener-eval.js';
-import { answerFacts, applyAnticoagulant, applyEncounterPrefill, screenerPrefillFromEncounter } from '../src/evidence/screener-prefill.js';
 
 const trial = acronym => screenerTrials.find(t => t.acronym === acronym);
 const S = patch => ({ ...createInitialScreenerState(), ...patch });
-const fresh = () => createInitialScreenerState();
 const evaluate = (acronym, patch) => evaluateTrialEligibility(trial(acronym), buildScreenerParams(S(patch)));
-const encounter = (note = {}, rest = {}) => { const s = newEncounter(); Object.assign(s.note, note); return Object.assign(s, rest); };
-const pad = n => String(n).padStart(2, '0');
-const lkwAt = ms => { const d = new Date(ms); return { lkwDate: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, lkwTime: `${pad(d.getHours())}:${pad(d.getMinutes())}` }; };
-const localIso = ms => { const d = new Date(ms); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`; };
 const preset = name => { const p = ONSET_PRESETS.find(b => b.name === name); return { onsetVal: p.val, onsetUnit: p.unit, onsetRangeHours: p.rangeHours }; };
 const find = (r, acronym) => [...r.eligible, ...r.pending, ...r.soon, ...r.excluded].find(i => i.trial.acronym === acronym);
 const item = id => EXCLUSION_ITEMS.find(entry => entry.id === id);
-const HOUR = 3600000;
-const now = new Date(2026, 9, 22, 12).getTime();
-const CONFLICT_HEAD = 'Encounter and screener entries differed: ';
-const CONFLICT_TAIL = '. Exclusions are set to present, other answers to unknown; confirm them.';
 
 // NCT06289985: platform inclusion 1 "Suspected diagnosis acute ischemic stroke"; EVT domain inclusion 3
 // "Presentation to enrolling hospital within 24 hours of last known well/stroke onset", inclusion 4 "Able to
@@ -99,148 +87,9 @@ describe('STEP: the presentation pathway ends at the app\'s 30-h acute screening
   });
 });
 
-describe('an imported documented AF contradicts an entered "No" to AF or flutter (rv-behavior#1)', () => {
-  // NCT03907046 (ASPIRE): "Non-valvular AF (defined as atrial fibrillation or atrial flutter), documented by
-  // electrocardiography or a physician-confirmed history of prior AF". Documented AF establishes the fact, so
-  // it contradicts a "No"; the screener's rule for any conflict is that the answer becomes unknown, so neither
-  // AF answer may take the Encounter's value and ASPIRE's AF criterion may not be met until it is answered.
-  const ich = encounter({ diagnosisCategory: 'ich', age: '72', ...lkwAt(now - 30 * 24 * HOUR) }, { details: { afDetected: 'yes' } });
-  // ASPIRE's three modeled exclusions answered absent, so only the AF answer decides its bucket.
-  const answered = { classification: 'ich', exclusions: { exPriorIch12m: false, exClearAnticoagulationIndication: false, exClearAntiplateletIndication: false } };
-  const AF_PENDING = 'Confirm non-valvular atrial fibrillation or atrial flutter by ECG or physician-confirmed history';
-  const NOTE = `${CONFLICT_HEAD}documented clinical atrial fibrillation; atrial fibrillation or flutter${CONFLICT_TAIL}`;
-  const imported = () => applyEncounterPrefill(S({ ...answered, afOrFlutterHistory: false }), screenerPrefillFromEncounter(ich, now), fresh());
-
-  it('leaves both AF answers unknown, lists both, and keeps ASPIRE at insufficient information', () => {
-    const state = imported();
-    expect([state.afibHistory, state.afOrFlutterHistory]).toEqual(['unselected', 'unselected']);
-    expect(buildScreenerParams(state, now).afOrFlutterHistory).toBe('unselected');
-    expect(conflictNote(state, now)).toBe(NOTE);
-    const r = evaluateAll(state, screenerTrials, now);
-    const aspire = find(r, 'ASPIRE');
-    expect([aspire.status, aspire.completeness]).toEqual(['pending', 'insufficient-information']);
-    expect(aspire.pendingCriteria).toContain(AF_PENDING);
-    expect(potentialMatches(r).map(i => i.trial.acronym)).not.toContain('ASPIRE');
-    expect(r.briefingNote).toContain(`\n${NOTE}\n`);
-    expect(r.briefingNote).not.toMatch(/POTENTIAL MATCH \(\d+\)[^\n]*\n- ASPIRE/);
-    expect(r.briefingNote).not.toMatch(/· atrial fibrillation|non-valvular AF or atrial flutter: No/);
-  });
-  it('does not derive AF or flutter from a confirmed AF while that conflict stands; an answer settles it', () => {
-    // Edits go through answerFacts, the screener's edit path (r3-trials §9).
-    const confirmedAf = answerFacts(imported(), { afibHistory: true });
-    expect(conflictNote(confirmedAf, now)).toBe(`${CONFLICT_HEAD}atrial fibrillation or flutter${CONFLICT_TAIL}`);
-    expect(find(evaluateAll(confirmedAf, screenerTrials, now), 'ASPIRE').completeness).toBe('insufficient-information');
-    const answeredYes = answerFacts(confirmedAf, { afOrFlutterHistory: true });
-    expect(conflictNote(answeredYes, now)).toBe('');
-    expect(find(evaluateAll(answeredYes, screenerTrials, now), 'ASPIRE').completeness).toBe('potential-match');
-    // Without an import, a documented AF still establishes the criterion (unchanged rule).
-    expect(buildScreenerParams(S({ classification: 'ich', afibHistory: true })).afOrFlutterHistory).toBe(true);
-  });
-  it('documented absence of AF never contradicts a recorded flutter, and an agreeing answer is no conflict', () => {
-    const noAf = encounter({ diagnosisCategory: 'ich', age: '72' }, { details: { afDetected: 'no' } });
-    for (const e of [noAf, ich]) {
-      const state = applyEncounterPrefill(S({ classification: 'ich', afOrFlutterHistory: true }), screenerPrefillFromEncounter(e, now), fresh());
-      expect(state.afOrFlutterHistory).toBe(true);
-      expect(state.imported.conflicts).not.toHaveProperty('afOrFlutterHistory');
-    }
-  });
-  it('an Encounter AF against a "No" to AF or flutter is a conflict even when AF was entered too (§8.6 refinement withdrawn, r3-trials §9)', () => {
-    // AF entered as documented with "No" to non-valvular AF/flutter (e.g. valvular AF). The Encounter AF still
-    // contradicts the "No" under the screener's derivation, so the answer becomes unknown and is listed; AF stays.
-    const state = applyEncounterPrefill(S({ ...answered, afibHistory: true, afOrFlutterHistory: false }), screenerPrefillFromEncounter(ich, now), fresh());
-    expect([state.afibHistory, state.afOrFlutterHistory, conflictNote(state, now)]).toEqual([true, 'unselected', `${CONFLICT_HEAD}atrial fibrillation or flutter${CONFLICT_TAIL}`]);
-    expect(find(evaluateAll(state, screenerTrials, now), 'ASPIRE').completeness).toBe('insufficient-information');
-    // Answering "No" again settles it; the next import weighs that answer again.
-    const answeredNo = answerFacts(state, { afOrFlutterHistory: false });
-    expect([answeredNo.afOrFlutterHistory, conflictNote(answeredNo, now)]).toEqual([false, '']);
-    expect(applyEncounterPrefill(answeredNo, screenerPrefillFromEncounter(ich, now), fresh()).afOrFlutterHistory).toBe('unselected');
-  });
-});
-
-describe('a reapply never settles a standing conflict in the Encounter\'s favour (rv-behavior#1, probe4)', () => {
-  // The rule: a conflict leaves the entry unknown (an exclusion present) until the user answers it. Reapplying
-  // the same Encounter must therefore give the same screen and the same note as the first import.
-  const reapply = (state, e) => applyEncounterPrefill(state, screenerPrefillFromEncounter(e, now), fresh());
-  const af = value => encounter({ diagnosisCategory: 'ich', age: '72', ...lkwAt(now - 30 * 24 * HOUR) }, { details: value === undefined ? {} : { afDetected: value } });
-  const aspireAnswered = { exPriorIch12m: false, exClearAnticoagulationIndication: false, exClearAntiplateletIndication: false };
-  const minute = encounter({ diagnosisCategory: 'ich', age: '65', ...lkwAt(now - 1.5 * HOUR), lastDOACType: 'apixaban', lastDOACDose: localIso(now - 10 * HOUR) });
-  const view = state => ({ afibHistory: state.afibHistory, afOrFlutterHistory: state.afOrFlutterHistory, anticoagulant: state.anticoagulant, takingOac: state.takingOac, exclusions: state.exclusions, note: conflictNote(state, now) });
-
-  it.each([
-    ['AF documented "No" vs Encounter AF', S({ classification: 'ich', afibHistory: false, exclusions: aspireAnswered }), af('yes'), 'documented clinical atrial fibrillation'],
-    ['AF or flutter "No" vs Encounter AF', S({ classification: 'ich', afOrFlutterHistory: false, exclusions: aspireAnswered }), af('yes'), 'documented clinical atrial fibrillation; atrial fibrillation or flutter'],
-    ['DOAC or LMWH at ICH onset "absent" vs an apixaban dose 10 h ago', S({ classification: 'ich', exclusions: { exDoacLmwhAtOnset: false } }), minute, 'DOAC or LMWH at ICH onset'],
-    ['anticoagulant "None" vs Encounter apixaban', applyAnticoagulant(withClassification(fresh(), 'ich'), 'none'), minute, 'anticoagulant at onset; DOAC or LMWH at ICH onset']
-  ])('%s: the second import gives the first import\'s screen and note', (label, manual, e, names) => {
-    const first = reapply(manual, e);
-    expect(conflictNote(first, now)).toBe(`${CONFLICT_HEAD}${names}${CONFLICT_TAIL}`);
-    const second = reapply(first, e);
-    expect(view(second)).toEqual(view(first));
-    expect(view(reapply(second, e))).toEqual(view(first));
-    expect(evaluateAll(second, screenerTrials, now).briefingNote).toContain(`${CONFLICT_HEAD}${names}${CONFLICT_TAIL}`);
-  });
-  it('ASPIRE stays at insufficient information through any number of reapplies', () => {
-    let state = S({ classification: 'ich', afOrFlutterHistory: false, exclusions: aspireAnswered });
-    for (let i = 0; i < 3; i += 1) {
-      state = reapply(state, af('yes'));
-      expect(find(evaluateAll(state, screenerTrials, now), 'ASPIRE').completeness).toBe('insufficient-information');
-    }
-  });
-  it('weighs the user\'s own entry again: an Encounter that now agrees or is silent gives it back, with no note', () => {
-    for (const later of [af('no'), af(undefined)]) {
-      const state = reapply(reapply(S({ classification: 'ich', afibHistory: false }), af('yes')), later);
-      expect([state.afibHistory, conflictNote(state, now)]).toEqual([false, '']);
-    }
-    // The excluded-present entry returns to the user's "absent" once the Encounter no longer records the dose.
-    const first = reapply(S({ classification: 'ich', exclusions: { exDoacLmwhAtOnset: false } }), minute);
-    expect(first.exclusions.exDoacLmwhAtOnset).toBe(true);
-    const noDose = encounter({ ...minute.note, lastDOACType: '', lastDOACDose: '' });
-    expect(reapply(first, noDose).exclusions.exDoacLmwhAtOnset).toBe(false);
-  });
-  it('an answer given after the import is weighed as entered: agreeing settles the conflict', () => {
-    const first = reapply(S({ classification: 'ich', afibHistory: false }), af('yes'));
-    const settled = reapply(answerFacts(first, { afibHistory: true }), af('yes'));
-    expect([settled.afibHistory, conflictNote(settled, now)]).toEqual([true, '']);
-  });
-});
-
-describe('choosing a classification ends the Encounter import (rv-behavior#2)', () => {
-  it('returns unchanged imported values to unknown, with the Encounter-only NIHSS provenance', () => {
-    // NIHSS 1a scored 1, then "set unentered items to 0": 14 items bulk-filled, total 1.
-    const e = nihssWithBulkZero(encounter({ diagnosisCategory: 'ischemic', age: '70', premorbidMRS: '1', ...lkwAt(now - 2 * HOUR) }, { nihss: { consciousness: 'Drowsy (1)' } }));
-    const imported = applyEncounterPrefill(fresh(), screenerPrefillFromEncounter(e, now), fresh());
-    expect([imported.age, imported.nihss, imported.preMrs, imported.nihssBulkZero]).toEqual([70, 1, 1, 14]);
-    const ich = withClassification(imported, 'ich');
-    expect([ich.age, ich.nihss, ich.preMrs, ich.nihssBulkZero, ich.nihssUntestable, ich.imported]).toEqual(['unselected', 'unselected', 'unselected', 0, 0, null]);
-    // The Encounter later says ICH, NIHSS 9, pre-mRS 3: no superseded imported fact is printed as current.
-    expect(evaluateAll(ich, screenerTrials, now).briefingNote).not.toMatch(/age 70|NIHSS 1|pre-mRS 1|bulk entry/);
-  });
-  it('keeps values the user entered or changed after the import', () => {
-    const imported = applyEncounterPrefill(fresh(), screenerPrefillFromEncounter(encounter({ diagnosisCategory: 'ischemic', age: '70', premorbidMRS: '1' }), now), fresh());
-    expect(withClassification(answerFacts(imported, { age: 71, afibHistory: true }), 'ich')).toMatchObject({ age: 71, afibHistory: true, preMrs: 'unselected' });
-    // A screen without an import keeps its entries, as before.
-    expect(withClassification(S({ classification: 'ischemic', age: 60, preMrs: 2 }), 'ich')).toMatchObject({ age: 60, preMrs: 2 });
-  });
-});
-
-describe('the conflict note lists only what the screen shows (rv-behavior#5)', () => {
-  // MINUTE (NCT07260916) exclusion 6: "Concurrent use of direct oral anticoagulants or low molecular weight heparin
-  // at ICH onset"; randomization ≤16 h from LKW. The item serves MINUTE only. (Checked on SISTER's Xa/DTI item,
-  // 4.5–24 h, until SISTER left the catalog on 2026-11-01.) The dose is 2 h (30-h LKW) or 22 h (10-h LKW) before LKW.
-  const manual = S({ classification: 'ich', exclusions: { exDoacLmwhAtOnset: false } });
-  const importAt = lkwHours => applyEncounterPrefill(manual, screenerPrefillFromEncounter(encounter({ diagnosisCategory: 'ich', ...lkwAt(now - lkwHours * HOUR), lastDOACType: 'apixaban', lastDOACDose: localIso(now - 32 * HOUR) }), now), fresh());
-  it('omits an exclusion conflict once its only study is out of window, and lists it while the refiner asks it', () => {
-    const late = importAt(30);
-    expect(late.exclusions.exDoacLmwhAtOnset).toBe(true);
-    expect(refinerItems(late, now).map(i => i.id)).not.toContain('exDoacLmwhAtOnset');
-    expect(conflictNote(late, now)).toBe('');
-    // MINUTE stays listed as not met; only the confirm request is withdrawn.
-    const r = evaluateAll(late, screenerTrials, now);
-    expect(find(r, 'MINUTE').status).toBe('excluded');
-    const note = r.briefingNote;
-    expect(note).not.toContain(CONFLICT_HEAD);
-    expect(note).not.toContain('Exclusions recorded');
-    expect(conflictNote(importAt(10), now)).toBe(`${CONFLICT_HEAD}DOAC or LMWH at ICH onset${CONFLICT_TAIL}`);
+describe('choosing a classification (rv-behavior#2)', () => {
+  it('keeps the entries the new screen also shows', () => {
+    expect(withClassification(S({ classification: 'ischemic', age: 60, preMrs: 2, afibHistory: true }), 'ich')).toMatchObject({ classification: 'ich', age: 60, preMrs: 2, afibHistory: true });
   });
 });
 
@@ -278,25 +127,7 @@ describe('VERIFY and TELE-REHAB-2 read their own earlier-stroke items (rv-regist
 
 // The SISTER to-confirm wording checks (rv-registry#2, rv-registry#3) left with SISTER on 2026-11-01.
 
-describe('a stale import for a diagnosis the screener does not model (rv-behavior#3, summary)', () => {
-  it('prints the unmodeled caution instead of an instruction to reapply', () => {
-    const state = applyEncounterPrefill(fresh(), screenerPrefillFromEncounter(encounter({ diagnosisCategory: 'ischemic', age: '70', ...lkwAt(now - 3 * HOUR) }), now), fresh());
-    const note = evaluateAll(state, screenerTrials, now, { staleImport: STALE_UNMODELED_NOTE }).briefingNote;
-    expect(note).toContain(`\n${STALE_UNMODELED_NOTE}\n`);
-    expect(note).not.toContain('reapply before relying');
-    expect(note).toMatch(/Encounter LKW at import/);
-  });
-  it('still reports the Encounter LKW, so a changed one is detectable without facts to reapply', () => {
-    const sah = screenerPrefillFromEncounter(encounter({ diagnosisCategory: 'sah', lkwDate: '2026-10-22', lkwTime: '05:00' }), now);
-    expect([sah.patch, sah.lkwAnchorMs]).toEqual([null, new Date(2026, 9, 22, 5).getTime()]);
-    expect(screenerPrefillFromEncounter(encounter({ diagnosisCategory: 'sah' }), now).lkwAnchorMs).toBeNull();
-    // A modeled diagnosis reports the same anchor it imports.
-    const ischemic = screenerPrefillFromEncounter(encounter({ diagnosisCategory: 'ischemic', lkwDate: '2026-10-22', lkwTime: '09:00' }), now);
-    expect([ischemic.lkwAnchorMs, ischemic.patch.onsetAnchorMs]).toEqual([new Date(2026, 9, 22, 9).getTime(), new Date(2026, 9, 22, 9).getTime()]);
-  });
-});
-
-describe('Trials banner, timing note and database pick in a browser (rv-behavior#3, #4, #8)', () => {
+describe('database pick in a browser (rv-behavior#8)', () => {
   let browser, page, script, css, errors;
   beforeAll(async () => {
     css = await readFile(new URL('../tailwind.css', import.meta.url), 'utf8');
@@ -305,12 +136,10 @@ describe('Trials banner, timing note and database pick in a browser (rv-behavior
         import React, { useState } from 'react';
         import { createRoot } from 'react-dom/client';
         import Trials from './src/Trials.jsx';
-        import { newEncounter } from './src/workspace-state.js';
-        window.newEncounter = newEncounter;
         function Harness() {
-          const [encounter, setEncounter] = useState(null), [sub, setSub] = useState('screener');
-          window.setEncounter = setEncounter; window.setSub = setSub;
-          return <Trials sub={sub} onNavigate={setSub} active encounter={encounter} now={Date.now()} />;
+          const [sub, setSub] = useState('screener');
+          window.setSub = setSub;
+          return <Trials sub={sub} onNavigate={setSub} active />;
         }
         createRoot(document.getElementById('root')).render(<Harness />);
       ` } });
@@ -326,68 +155,9 @@ describe('Trials banner, timing note and database pick in a browser (rv-behavior
     await page.clock.install({ time: new Date(2026, 9, 22, 12) });
     await page.setContent('<div id="root"></div>');
     await page.addStyleTag({ content: css });
-    await page.evaluate(() => { window.copies = []; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async text => { window.copies.push(text); } } }); });
     await page.addScriptTag({ content: script });
     await page.getByRole('heading', { name: 'Trials', exact: true }).waitFor();
   };
-  const setEncounter = note => page.evaluate(n => { const s = window.newEncounter(); Object.assign(s.note, n); window.setEncounter(s); }, note);
-  const banner = () => page.getByRole('region', { name: 'Encounter facts' });
-  const timingNote = () => page.locator('#trial-exact-onset').locator('xpath=ancestor::section[1]').locator('p.mt-2').innerText();
-  const copied = async () => { const n = await page.evaluate(() => window.copies.length); await page.getByRole('button', { name: /^(Copy screening summary|Copied ✓)$/ }).click(); await page.waitForFunction(count => window.copies.length > count, n); return page.evaluate(() => window.copies.at(-1)); };
-
-  it('an Encounter diagnosis changed to SAH: no reapply instruction, no false "LKW changed", and choosing a classification clears the caution', async () => {
-    await open();
-    try {
-      const lkw = { lkwDate: '2026-10-22', lkwTime: '09:00', age: '70' };
-      await setEncounter({ diagnosisCategory: 'ischemic', ...lkw });
-      await banner().getByRole('button', { name: 'Use these facts', exact: true }).click();
-      await setEncounter({ diagnosisCategory: 'sah', ...lkw });
-      await banner().getByText(STALE_UNMODELED_NOTE).waitFor();
-      expect(await banner().getByRole('button').count()).toBe(0);
-      expect(await banner().innerText()).not.toContain('reapply');
-      // The Encounter LKW did not change, so the timing note must not say it did.
-      expect(await timingNote()).not.toContain('has since changed');
-      const note = await copied();
-      expect(note).toContain(STALE_UNMODELED_NOTE);
-      expect(note).not.toContain('reapply before relying');
-      await page.getByRole('button', { name: 'Hemorrhage (ICH)', exact: true }).click();
-      expect(await banner().innerText()).not.toContain('Caution');
-      expect(await copied()).not.toContain('Caution');
-    } finally { await page.close(); }
-    expect(errors).toEqual([]);
-  }, 30000);
-
-  it('an Encounter diagnosis changed to SAH with a new LKW: the timing note says the imported LKW is no longer the Encounter\'s', async () => {
-    await open();
-    try {
-      await setEncounter({ diagnosisCategory: 'ischemic', lkwDate: '2026-10-22', lkwTime: '09:00', age: '70' });
-      await banner().getByRole('button', { name: 'Use these facts', exact: true }).click();
-      expect(await timingNote()).toBe('Live from the Encounter LKW time; updates as time passes. Editing replaces it.');
-      await setEncounter({ diagnosisCategory: 'sah', lkwDate: '2026-10-22', lkwTime: '05:00', age: '70' });
-      await banner().getByText(STALE_UNMODELED_NOTE).waitFor();
-      expect(await timingNote()).toBe('Counting from the earlier imported LKW; the Encounter LKW has since changed.');
-      expect(await timingNote()).not.toMatch(/Live from/);
-      // Still counted from the imported 09:00 (3 h at 12:00), and the summary names that LKW as the one at import.
-      expect(await page.locator('#trial-exact-onset').inputValue()).toBe('3');
-      expect(await copied()).toMatch(/Encounter LKW at import 09:00/);
-    } finally { await page.close(); }
-    expect(errors).toEqual([]);
-  }, 30000);
-
-  it('renders the banner status line before the first import, so the applied and conflict text is announced as a change', async () => {
-    await open();
-    try {
-      await setEncounter({ diagnosisCategory: 'ischemic', age: '70' });
-      const status = banner().getByRole('status');
-      expect(await status.count()).toBe(1);
-      expect(await status.innerText()).toBe('');
-      await status.evaluate(el => { el.dataset.before = 'yes'; });
-      await banner().getByRole('button', { name: 'Use these facts', exact: true }).click();
-      expect(await status.innerText()).toMatch(/^Encounter facts applied/);
-      expect(await status.getAttribute('data-before')).toBe('yes');
-    } finally { await page.close(); }
-    expect(errors).toEqual([]);
-  }, 30000);
 
   it('ignores a malformed or off-route ?q= instead of crashing Trials', async () => {
     await open();

@@ -61,7 +61,7 @@ describe('superseded guidelines still quoted in recommendations', () => {
       expect(coverage.find(source => source.id === record.id).supersededBy).toBe(record.supersededBy);
       expect(record.quotedIn.length).toBeGreaterThan(0);
     }
-    expect(run().stdout).toContain(`Superseded guidelines still quoted in topic recommendations or src/guidelines: ${superseded.length || 'none'}. Card prose, claims and Protocols text are not searched.`);
+    expect(run().stdout).toContain(`Superseded guidelines still quoted in topic recommendations or src/guidelines: ${superseded.length || 'none'}. Card prose and clinical claims are not searched.`);
     expect(run('--strict').status).toBe(superseded.length || stale.length ? 1 : 0);
   });
 });

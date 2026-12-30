@@ -1,8 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { createHash } from 'node:crypto';
 import { calculateCrCl, calculateCrClReviewed, calculateTNKDoseReviewed, calculateICHVolumeReviewed } from '../src/calculators.js';
-import { computeLKWCountdown, evaluateLargeCoreEVT } from '../src/calculators-extended.js';
+import { evaluateLargeCoreEVT } from '../src/calculators-extended.js';
 
 const invalidNumbers = [undefined, null, '', ' ', NaN, Infinity, -Infinity, '80kg', true, {}, '0x50'];
 
@@ -57,51 +55,6 @@ describe('TNK dose authority and boundaries', () => {
   it.each([...invalidNumbers, 0, -1, 351])('rejects invalid TNK weight %s', weight => expect(calculateTNKDoseReviewed(weight)).toBeNull());
   it('rejects an unrecognized dosing authority', () => expect(calculateTNKDoseReviewed(70, 'unknown')).toBeNull());
 });
-
-describe('measurement and time validation', () => {
-  it('rejects future LKW and invalid current time', () => {
-    const now = Date.parse('2026-09-30T12:00:00Z');
-    expect(computeLKWCountdown('2026-09-30T12:00:01Z', now)).toBeNull();
-    expect(computeLKWCountdown('2026-09-30T12:00:00Z', Infinity)).toBeNull();
-    expect(computeLKWCountdown('invalid', now)).toBeNull();
-    expect(computeLKWCountdown('2026-09-30T12:00:00Z', now).toLytic).toBe('4:30:00');
-    expect(computeLKWCountdown('2026-09-30T07:30:00Z', now).toLyticClosed).toBe(true);
-  });
-  it.each([true, false, 1, [1], {}, new Date('2026-09-30'), '1', '2026-09-30', '09/30/2026 01:00', '2026-02-31T00:00Z', '2026-02-29T00:00Z', '2026-04-31T00:00Z', '2026-09-30T24:00Z', '2026-09-30T00:60Z', '2026-09-30T00:00:60Z', '2026-09-30T00:00+24:00', '2026-09-30T00:00+00:60'])('rejects malformed or impossible LKW %s', value => {
-    expect(computeLKWCountdown(value, Date.parse('2026-10-01T00:00Z'))).toBeNull();
-  });
-  it('accepts valid ISO offsets, leap days, and datetime-local with optional precision', () => {
-    const now = Date.parse('2026-09-30T12:00:00Z');
-    expect(computeLKWCountdown('2026-09-30T13:00:00+02:00', now).elapsedMinutes).toBe(60);
-    expect(computeLKWCountdown('2024-02-29T12:00:00.125Z', Date.parse('2024-02-29T12:01:00.125Z')).elapsedMinutes).toBe(1);
-    for (const local of ['2026-09-30T10:00', '2026-09-30T10:00:00', '2026-09-30T10:00:00.125']) {
-      expect(computeLKWCountdown(local, new Date(local).getTime() + 60000).elapsedMinutes).toBe(1);
-    }
-    expect(computeLKWCountdown('2026-09-30T12:00:00Z', 1e308)).toBeNull();
-  });
-});
-
-describe("locked legacy export preservation", () => {
-
-  it("calculateCrCl body remains byte-identical to the pre-implementation snapshot", () => {
-    const source = readFileSync(new URL('../src/calculators.js', import.meta.url), 'utf8');
-    const body = source.match(/export const calculateCrCl = [\s\S]*?^};/m)[0];
-    expect(createHash('sha256').update(body).digest('hex')).toBe("a21758efbfc312795158c2f7caf51786cebd071e089fe6550ccee624586a670b");
-  });
-  it("calculateICHVolume body remains byte-identical to the pre-implementation snapshot", () => {
-    const source = readFileSync(new URL('../src/calculators.js', import.meta.url), 'utf8');
-    const body = source.match(/export const calculateICHVolume = [\s\S]*?^};/m)[0];
-    expect(createHash('sha256').update(body).digest('hex')).toBe("13337a2062cc0b6c715b197ba57c7d576fb682abaf2d8046fb6d6e3d96db79e7");
-  });
-
-
-  it("calculateAlteplaseDose body remains byte-identical to the pre-implementation snapshot", () => {
-    const source = readFileSync(new URL('../src/calculators.js', import.meta.url), 'utf8');
-    const body = source.match(/export const calculateAlteplaseDose = [\s\S]*?^};/m)[0];
-    expect(createHash('sha256').update(body).digest('hex')).toBe("166cd6df8237f65eb8fa551e597953bd088ea500412cdcb91b677232cd8b8f8a");
-  });
-});
-
 
 describe('large-core trial version and subset boundaries', () => {
   const input = { age: 86, nihss: 6, aspects: 4, timeFromLKWh: 5, premorbidMRS: 0, lvoLocation: 'M1' };

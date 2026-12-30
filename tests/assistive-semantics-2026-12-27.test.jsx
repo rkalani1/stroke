@@ -1,10 +1,10 @@
 // What assistive technology is told, 2026-12-27. Three defects from the sweep of every interactive control, each
 // checked against the accessibility tree and the real focus order in Chromium, not against markup:
 //
-//  * a11y-focus-order-docked-nav   at 768 px and below the five primary tabs are docked across the lower edge of the
+//  * a11y-focus-order-docked-nav   at 768 px and below the primary tabs are docked across the lower edge of the
 //                                  viewport but were rendered inside <header>, so Tab reached them straight after
-//                                  "More" — 729 px below their own position, and ahead of the external references,
-//                                  the case bar and all of main (WCAG 2.4.3 Focus Order).
+//                                  "More" — 729 px below their own position, and ahead of the external references
+//                                  and all of main (WCAG 2.4.3 Focus Order).
 //  * a11y-duplicate-disclosure-names  disclosure controls across the Trials tables and database carried names
 //                                  identical to their siblings ("Source gaps / confirmation required",
 //                                  "Criteria: 3 inclusion · 4 exclusion", "Criteria and visits"), so a list of
@@ -47,7 +47,7 @@ beforeAll(async () => {
 afterEach(async () => { await context?.close(); context = null; });
 afterAll(async () => { await browser?.close(); });
 
-async function open(hash, viewport, ready = '#tabpanel-encounter') {
+async function open(hash, viewport, ready = '.tools-surface .calc-card') {
   context = await browser.newContext({ serviceWorkers: 'block', viewport, reducedMotion: 'reduce' });
   page = await context.newPage();
   page.setDefaultTimeout(20000);
@@ -73,7 +73,7 @@ const focused = () => page.evaluate(() => {
   return {
     region: el.closest('.workspace-secondary') ? 'nav' : el.classList.contains('workspace-skip') ? 'skip'
       : el.closest('.workspace-header') ? 'header' : el.closest('.workspace-external') ? 'external'
-      : el.closest('.case-bar') ? 'case bar' : el.closest('#workspace-main') ? 'main' : 'other',
+      : el.closest('#workspace-main') ? 'main' : 'other',
     label: (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40),
     y: Math.round(box.top + window.scrollY)
   };
@@ -90,20 +90,20 @@ const FOCUSABLE = 'a[href], button, input, select, textarea, summary, [tabindex]
 // Sequential focus order is DOM order only while no element carries a positive tabindex, so the walk checks that too.
 const tabbables = scope => page.evaluate(([selector, within]) => [...document.querySelectorAll(within ? `${within} :is(${selector})` : selector)]
   .filter(el => el.checkVisibility() && !el.disabled && Number(el.getAttribute('tabindex') ?? 0) >= 0)
-  .map(el => ({ positive: Number(el.getAttribute('tabindex') ?? 0) > 0, nav: !!el.closest('.workspace-secondary'), main: !!el.closest('#workspace-main'), chrome: !!el.closest('.workspace-header, .workspace-external, .case-bar') })), [FOCUSABLE, scope]);
+  .map(el => ({ positive: Number(el.getAttribute('tabindex') ?? 0) > 0, nav: !!el.closest('.workspace-secondary'), main: !!el.closest('#workspace-main'), chrome: !!el.closest('.workspace-header, .workspace-external') })), [FOCUSABLE, scope]);
 // The order the bands may appear in, once each: the docked bar comes after everything it is drawn below.
-const BANDS = ['skip', 'header', 'external', 'case bar', 'main', 'nav'];
+const BANDS = ['skip', 'header', 'external', 'main', 'nav'];
 const bandOrder = stops => { const seen = [...new Set(stops.map(stop => stop.region))]; return { seen, expected: BANDS.filter(band => seen.includes(band)) }; };
 
 describe('the docked nav is reached where it is seen (a11y-focus-order-docked-nav)', { timeout: 180000 }, () => {
-  for (const [hash, ready] of [['#/encounter', '#tabpanel-encounter'], ['#/evidence', '.reference-surface']]) {
-    it(`puts the six tabs last in the focus order at 390x844 on ${hash}`, async () => {
+  for (const [hash, ready] of [['#/tools', '.tools-surface .calc-card'], ['#/evidence', '.reference-surface']]) {
+    it(`puts the four tabs last in the focus order at 390x844 on ${hash}`, async () => {
       await open(hash, PHONE, ready);
       expect(await page.locator('.workspace-secondary').evaluate(node => getComputedStyle(node).position)).toBe('fixed');
       const all = await tabbables();
       expect(all.filter(item => item.positive)).toEqual([]);
       const navIndexes = all.flatMap((item, index) => item.nav ? [index] : []);
-      expect(navIndexes).toHaveLength(6);
+      expect(navIndexes).toHaveLength(4);
       const lastBefore = Math.max(...all.flatMap((item, index) => item.main || item.chrome ? [index] : []));
       expect(Math.min(...navIndexes)).toBeGreaterThan(lastBefore);
       // The walk from the top of the page never reaches the bar early, and the bands it does reach come in order.
@@ -118,7 +118,7 @@ describe('the docked nav is reached where it is seen (a11y-focus-order-docked-na
         inside[inside.length - 1].focus();
       }, FOCUSABLE);
       await page.keyboard.press('Tab');
-      expect(await focused()).toMatchObject({ region: 'nav', label: 'Encounter' });
+      expect(await focused()).toMatchObject({ region: 'nav', label: 'Calculators' });
       // Where it is drawn has not moved: still pinned across the lower edge of the viewport.
       expect(await page.locator('.workspace-secondary').evaluate(node => {
         const { left, width, bottom } = node.getBoundingClientRect();
@@ -128,27 +128,28 @@ describe('the docked nav is reached where it is seen (a11y-focus-order-docked-na
   }
 
   it('keeps the tabs between Search and More in the header where they are not docked', async () => {
-    await open('#/encounter', DESKTOP);
+    await open('#/tools', DESKTOP);
     expect(await page.locator('.workspace-header .workspace-secondary').count()).toBe(1);
-    expect((await walk(10)).map(stop => stop.region)).toEqual(['skip', 'header', 'header', 'nav', 'nav', 'nav', 'nav', 'nav', 'nav', 'header']);
+    expect((await walk(8)).map(stop => stop.region)).toEqual(['skip', 'header', 'header', 'nav', 'nav', 'nav', 'nav', 'header']);
   });
 
   it('moves the bar across the breakpoint without remounting the More panel beside it', async () => {
-    await open('#/encounter', DESKTOP);
+    await open('#/tools', DESKTOP);
     await page.locator('.workspace-utilities > summary').click();
     await page.locator('.workspace-utilities').evaluate(node => { node.dataset.sameElement = 'yes'; });
     for (const width of [768, 390, 769, 1024]) {
       await page.setViewportSize({ width, height: 900 });
+      // The media query fires, and the header renders again, a moment after the resize.
+      await expect.poll(() => page.locator('.workspace-secondary').evaluate(node => !!node.closest('.workspace-header')), { message: `${width} px` }).toBe(width > 768);
       expect(await page.locator('.workspace-utilities').evaluate(node => ({ open: node.open, kept: node.dataset.sameElement || null, header: !!node.closest('.workspace-header') })), `${width} px`)
         .toEqual({ open: true, kept: 'yes', header: true });
-      expect(await page.locator('.workspace-secondary').evaluate(node => !!node.closest('.workspace-header')), `${width} px`).toBe(width > 768);
     }
   });
 
   it('leaves the docked tabs off the paper, as the header did while it held them', async () => {
     const chrome = () => page.evaluate(() => Object.fromEntries(['.workspace-header', '.workspace-secondary', '.workspace-external']
       .map(selector => { const node = document.querySelector(selector); return [selector, !node ? 'missing' : node.checkVisibility() ? 'shown' : 'hidden']; })));
-    await open('#/encounter', { width: 740, height: 900 });
+    await open('#/tools', { width: 740, height: 900 });
     expect(await chrome()).toEqual({ '.workspace-header': 'shown', '.workspace-secondary': 'shown', '.workspace-external': 'shown' });
     await page.emulateMedia({ media: 'print' });
     expect(await chrome()).toEqual({ '.workspace-header': 'hidden', '.workspace-secondary': 'hidden', '.workspace-external': 'hidden' });
@@ -225,7 +226,7 @@ describe('the search results keep one cursor (a11y-quick-search-two-cursors)', {
     };
   });
   const search = async () => {
-    await open('#/encounter', DESKTOP);
+    await open('#/tools', DESKTOP);
     await page.keyboard.press('Control+k');
     await page.locator('.quick-search[open] input').fill('nihss');
     await page.locator('.quick-search__option').first().waitFor();
@@ -270,17 +271,5 @@ describe('the search results keep one cursor (a11y-quick-search-two-cursors)', {
     expect((await cursor()).activedescendant).toBe(ids[0]);
     await page.keyboard.press('Enter');
     await expect.poll(() => page.evaluate(() => document.querySelector('.quick-search')?.open === true)).toBe(false);
-  });
-});
-
-// F2: the case bar shows a short wording at narrow and middle widths while the accessible name carried only the
-// long one, so the visible label was absent from the name (WCAG 2.5.3).
-describe('the case bar names what it shows (F2)', () => {
-  it('keeps both wordings in the accessible name', () => {
-    const source = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '../src/components/CaseBar.jsx'), 'utf8');
-    const wording = source.slice(source.indexOf('const Wording ='), source.indexOf('const Wording =') + 400);
-    expect(wording).toContain('case-bar__short');
-    // A short form the long one already contains stays hidden; one it does not ("Wt", "Glu") is exposed.
-    expect(wording).toContain("aria-hidden={String(long).includes(short) || undefined}");
   });
 });

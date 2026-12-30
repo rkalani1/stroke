@@ -3,11 +3,11 @@
  * v7.0 — lint:touch-targets.
  * Drop-in: scripts/lint-touch-targets.mjs
  *
- * Walks the live DOM via Playwright at three mobile viewports (320/375/768)
- * across the retained Encounter, ischemic/ICH protocols, Trials, Evidence and Tools surfaces and asserts that every interactive element has
+ * Walks the live DOM via Playwright at three mobile viewports (320/375/768) across Calculators,
+ * Trials, Evidence, FTE and the retired-page notice and asserts that every interactive element has
  * getBoundingClientRect() ≥ 44 × 44. A smaller box is measured again by hit testing, because an
- * invisible ::before can extend its target (case bar, search dialog); 1 px is allowed for rounding.
- * A filled Encounter (its case bar shows on every page) and the open search dialog are checked too.
+ * invisible ::before can extend its target (search dialog); 1 px is allowed for rounding.
+ * Filled worksheets, a running trial screen and the open search dialog are checked too.
  *
  * Interactive = button, [role=button], a[href], input:not(hidden), select,
  *               textarea, [tabindex]:not([tabindex="-1"]), summary, label[for].
@@ -43,21 +43,20 @@ const URL = process.env.LINT_URL || (urlFlag === -1 ? args[0] : args[urlFlag + 1
 // anywhere `npm test` does instead of needing a server started beside it.
 const asked = Boolean(process.env.LINT_URL || args.length);
 const ROUTES = [
-  '/#/encounter', '/#/protocols/ischemic', '/#/protocols/ich', '/#/tools', '/#/trials', '/#/trials/tables', '/#/trials/database', '/#/evidence'
+  '/#/tools', '/#/trials', '/#/trials/tables', '/#/trials/database', '/#/evidence', '/#/evidence/thrombectomy', '/#/fte', '/#/protocols/ischemic'
 ];
 const PAGES = [
   ...ROUTES.map(route => ({ route })),
-  // A hemorrhage on an anticoagulant with a high BP: every kind of control the case bar has.
-  { route: '/#/encounter', state: 'filled', prepare: async () => {
-    await page.selectOption('#input-diagnosis', 'ich');
-    for (const [id, value] of [['age', '71'], ['weight', '82'], ['sbp', '210'], ['dbp', '118'], ['glucose', '142']]) await page.fill(`#input-${id}`, value);
-    await page.selectOption('#input-anticoagulant', 'apixaban');
+  // A result with its Copy and Clear buttons, the shared weight with its unit switch, and New patient.
+  { route: '/#/tools/tnk', state: 'filled', prepare: async () => {
+    await page.locator('#calc-tnk').getByLabel('Weight (kg)', { exact: true }).fill('82');
+    await page.locator('#calc-tnk').getByLabel('Drug and dosing', { exact: true }).selectOption('tnk');
+    await page.locator('#calc-tnk').getByText('20.5 mg', { exact: true }).waitFor();
   } },
-  { route: '/#/encounter', state: 'code stroke', prepare: async () => {
-    await page.selectOption('#input-diagnosis', 'ischemic');
-    await page.locator('input[name="encounter-view"][value="code"]').check({ force: true });
-  } },
-  { route: '/#/encounter', state: 'search', prepare: async () => {
+  // Partly scored, so "Set the rest to 0" shows.
+  { route: '/#/tools/nihss', state: 'partly scored', prepare: async () => { await page.locator('#calc-nihss .nihss-row input').first().press('0'); } },
+  { route: '/#/trials', state: 'screening', prepare: async () => { await page.getByRole('button', { name: 'Hemorrhage (ICH)', exact: true }).click(); } },
+  { route: '/#/tools', state: 'search', prepare: async () => {
     await page.locator('.workspace-search').click();
     await page.locator('.quick-search[open] a').first().waitFor();
   } }

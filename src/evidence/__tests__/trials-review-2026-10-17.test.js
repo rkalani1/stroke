@@ -1,91 +1,37 @@
 // Regression specs for the 2026-10-17 Trials review. Expected values come from
 // the ClinicalTrials.gov records read on 2026-10-17 (quoted in the comments) and
-// from the screener's own definitions (tri-state, live LKW anchor), not from the
-// implementation output.
+// from the screener's own definitions (tri-state), not from the implementation output.
 import { describe, expect, it } from 'vitest';
-import { newEncounter } from '../../workspace-state.js';
 import { screenerTrials } from '../screenerTrials.js';
 import {
   buildScreenerParams, createInitialScreenerState, evaluateAll, evaluateTrialEligibility,
   EXCLUSION_ITEMS, toConfirm, relevantNotMet, potentialMatches, insufficientInformation,
   registryCheckLabel, registryCheckAgeDays, registryCheckAgeText, enrollmentLabel
 } from '../screener-eval.js';
-import { screenerPrefillFromEncounter, applyEncounterPrefill, answerFacts } from '../screener-prefill.js';
 import { trialClassifications } from '../../components/TrialScreener.jsx';
 
 const trial = acronym => screenerTrials.find(t => t.acronym === acronym);
 const S = patch => ({ ...createInitialScreenerState(), ...patch });
-const evaluate = (acronym, patch, nowMs = null) => evaluateTrialEligibility(trial(acronym), buildScreenerParams(S(patch), nowMs));
+const evaluate = (acronym, patch) => evaluateTrialEligibility(trial(acronym), buildScreenerParams(S(patch)));
 const find = (results, acronym) => ['eligible', 'pending', 'soon', 'excluded', 'closed'].map(k => [k, results[k].find(i => i.trial.acronym === acronym)]).find(([, item]) => item) || ['absent', null];
-const encounter = (note = {}, rest = {}) => { const s = newEncounter(); Object.assign(s.note, note); return Object.assign(s, rest); };
-const HOUR = 3600000;
-const NOW = new Date('2026-10-17T12:00:00').getTime();
-const fresh = () => createInitialScreenerState();
 
-describe('Encounter onset is anchored to the LKW instant (TA-F1)', () => {
-  const ich = encounter({ diagnosisCategory: 'ich', age: '60', lkwDate: '2026-10-17', lkwTime: '11:00' });
-
+describe('a study leaves or enters the candidates as its window closes or opens (TA-F1)', () => {
   // FASTEST-2 (≤120 min) and SISTER (4.5–24 h) carried these two checks until they left the catalog
   // on 2026-11-01; MINUTE (≤16 h, NCT07260916) and VERIFY (24–96 h, NCT05338697) keep them.
-  it('re-evaluates MINUTE (≤16 h from LKW) as time passes instead of freezing the import', () => {
-    const early = encounter({ diagnosisCategory: 'ich', age: '60', lkwDate: '2026-10-17', lkwTime: '00:30' });
-    const state = applyEncounterPrefill(fresh(), screenerPrefillFromEncounter(early, NOW), fresh());
-    expect(state.onsetAnchorMs).toBe(new Date('2026-10-17T00:30:00').getTime());
-    const [atImport] = find(evaluateAll(state, screenerTrials, NOW), 'MINUTE');
-    expect(atImport).toBe('pending'); // 11.5 h ≤16 h
-    const later = evaluateAll(state, screenerTrials, NOW + 5 * HOUR); // 16.5 h from LKW
-    const [group, item] = find(later, 'MINUTE');
+  it('drops MINUTE (≤16 h from LKW) once 16 h have passed', () => {
+    const at = onsetVal => evaluateAll(S({ classification: 'ich', age: 60, onsetVal, onsetUnit: 'hours' }));
+    expect(find(at(11.5), 'MINUTE')[0]).toBe('pending');
+    const later = at(16.5), [group, item] = find(later, 'MINUTE');
     expect(group).toBe('excluded');
     expect(item.exclusionReasons).toContain('More than 16 hours from LKW at screening (registry: randomization ≤16 hours from LKW)');
-    expect(later.briefingNote).toContain('Inputs: Hemorrhage (ICH) · LKW 16.5 h (Encounter LKW 00:30, as of 17:00)');
+    expect(later.briefingNote).toContain('Inputs: Hemorrhage (ICH) · LKW 16.5 h');
   });
 
   it('moves VERIFY (24–96 h) from before-window to a candidate once its window opens', () => {
-    const isch = encounter({ diagnosisCategory: 'ischemic', lkwDate: '2026-10-17', lkwTime: '09:00' });
-    const state = applyEncounterPrefill(fresh(), screenerPrefillFromEncounter(isch, NOW), fresh());
-    const [g1, at3h] = find(evaluateAll(state, screenerTrials, NOW), 'VERIFY');
-    expect(g1).toBe('soon');
-    expect(at3h.beforeWindow).toBe(true);
-    expect(find(evaluateAll(state, screenerTrials, NOW + 22 * HOUR), 'VERIFY')[0]).toBe('pending'); // 25 h
-  });
-
-  it('keeps a manual onset fixed and falls back to the import snapshot without a clock', () => {
-    const state = applyEncounterPrefill(fresh(), screenerPrefillFromEncounter(ich, NOW), fresh());
-    expect(buildScreenerParams(state).onsetHours).toBe(1);
-    const manual = { ...state, onsetVal: '5', onsetUnit: 'hours', onsetRangeHours: null, onsetAnchorMs: null };
-    expect(buildScreenerParams(manual, NOW + 10 * HOUR).onsetHours).toBe(5);
-    // A device clock behind the LKW instant never yields negative elapsed time.
-    expect(buildScreenerParams(state, NOW - 5 * HOUR).onsetHours).toBe(1);
-  });
-});
-
-describe('re-importing Encounter facts clears what the Encounter no longer supports (TA-F2)', () => {
-  const first = encounter({ diagnosisCategory: 'ich', age: '60', premorbidMRS: '0', lkwDate: '2026-10-17', lkwTime: '11:00', lastDOACType: 'apixaban' }, { gcs: { eye: '4', verbal: '5', motor: '6' }, volume: { a: '4', b: '3', thicknessMm: '5', numSlices: '8' } });
-  const corrected = encounter({ diagnosisCategory: 'ich', age: '60', premorbidMRS: '0', lkwUnknown: true });
-
-  it('returns stale onset, GCS, volume and anticoagulant facts to unknown', () => {
-    const once = applyEncounterPrefill(fresh(), screenerPrefillFromEncounter(first, NOW), fresh());
-    expect(once).toMatchObject({ gcs: 15, ichVolume: 24, anticoagulant: 'doac', takingOac: true });
-    expect(once.exclusions).toEqual({ exDoacLmwhAtOnset: true });
-    const twice = applyEncounterPrefill(once, screenerPrefillFromEncounter(corrected, NOW), fresh());
-    expect(twice).toMatchObject({ classification: 'ich', age: 60, preMrs: 0, onsetVal: null, onsetAnchorMs: null, gcs: 'unselected', ichVolume: 'unselected', anticoagulant: 'unselected', takingOac: 'unselected' });
-    expect(twice.exclusions).toEqual({});
-    const r = evaluateAll(twice, screenerTrials, NOW);
-    for (const acronym of ['MINUTE']) {
-      const [group, item] = find(r, acronym);
-      expect(group).toBe('pending');
-      expect(item.exclusionReasons).toEqual([]);
-    }
-    expect(r.briefingNote).toContain('Inputs: Hemorrhage (ICH) · LKW unknown · age 60 · pre-mRS 0\n');
-  });
-
-  it('keeps values the user changed after the import', () => {
-    const once = applyEncounterPrefill(fresh(), screenerPrefillFromEncounter(first, NOW), fresh());
-    // A user edit is recorded by answerFacts, the screener's edit path (r3-trials §9).
-    const edited = answerFacts(once, { gcs: 9, exclusions: { exPregnancy: false } });
-    const twice = applyEncounterPrefill(edited, screenerPrefillFromEncounter(corrected, NOW), fresh());
-    expect(twice.gcs).toBe(9);
-    expect(twice.exclusions).toEqual({ exPregnancy: false });
+    const at = onsetVal => find(evaluateAll(S({ classification: 'ischemic', onsetVal, onsetUnit: 'hours' })), 'VERIFY');
+    const [group, item] = at(3);
+    expect([group, item.beforeWindow]).toEqual(['soon', true]);
+    expect(at(25)[0]).toBe('pending');
   });
 });
 
@@ -115,20 +61,6 @@ describe('tri-state: potential match / insufficient information / does not meet 
     expect(insufficientInformation(partial).map(i => i.trial.acronym)).toContain('MINUTE');
   });
 
-  it('partial Encounter data alone never produces a potential match', () => {
-    const lkw = { lkwDate: '2026-10-17', lkwTime: '11:30' };
-    const cases = [
-      encounter({ diagnosisCategory: 'ischemic', age: '70', premorbidMRS: '0', vesselOcclusion: ['M1'], lastDOACType: 'none', ...lkw }, { nihssSource: 'reported', reportedNihss: '3', aspects: '9', details: { afDetected: 'yes' } }),
-      encounter({ diagnosisCategory: 'ich', age: '70', premorbidMRS: '0', lastDOACType: 'none', ...lkw }, { gcs: { eye: '4', verbal: '5', motor: '6' }, volume: { a: '4', b: '3', thicknessMm: '5', numSlices: '8' }, details: { afDetected: 'no' } }),
-      encounter({ diagnosisCategory: 'tia', age: '70', lastDOACType: 'warfarin', ...lkw }, { details: { afDetected: 'yes' } })
-    ];
-    for (const e of cases) {
-      const state = applyEncounterPrefill(fresh(), screenerPrefillFromEncounter(e, NOW), fresh());
-      const r = evaluateAll(state, screenerTrials, NOW);
-      expect(potentialMatches(r), e.note.diagnosisCategory).toEqual([]);
-    }
-  });
-
   it('labels registry status as overall registry status, not local availability', () => {
     expect(enrollmentLabel(trial('STEP'))).toBe('Recruiting (registry)');
     expect(enrollmentLabel({ ...trial('CLARITY'), status: 'soon' })).toBe('Not yet recruiting (registry)');
@@ -147,57 +79,21 @@ describe('tri-state: potential match / insufficient information / does not meet 
   });
 });
 
-describe('Encounter anticoagulant "none" contradicted by the medication list (TA-F4)', () => {
-  // NCT07260916 exclusion 6: DOAC/LMWH at ICH onset.
-  it('is not imported, so the OAC prompts stay open', () => {
-    const e = encounter({ diagnosisCategory: 'ich', lastDOACType: 'none', medications: 'apixaban 5 mg twice daily' });
-    const p = screenerPrefillFromEncounter(e, NOW);
-    expect(p.patch.anticoagulant).toBeUndefined();
-    expect(p.patch.takingOac).toBeUndefined();
-    expect(p.patch.exclusions).toEqual({});
-    expect(p.summary.join(' ')).toContain('conflicts with medication list');
-    const r = evaluateAll(applyEncounterPrefill(fresh(), p, fresh()));
-    expect(toConfirm(find(r, 'MINUTE')[1])).toContain('Confirm no DOAC or LMWH at ICH onset');
-  });
-  it('is still imported when the medication list does not mention an anticoagulant', () => {
-    const p = screenerPrefillFromEncounter(encounter({ diagnosisCategory: 'ich', lastDOACType: 'none', medications: 'atorvastatin' }), NOW);
-    expect(p.patch).toMatchObject({ anticoagulant: 'none', takingOac: false });
-    expect(p.patch.exclusions).toEqual({ exDoacLmwhAtOnset: false });
-  });
-});
-
 describe('the copied summary prints only facts the classification shows (TA-F5)', () => {
   it('omits NIHSS, mRS, ASPECTS and vessel for TIA', () => {
     const note = evaluateAll(S({ classification: 'tia', age: 70, nihss: 3, aspects: 9, vessel: 'ica_m1', preMrs: 1 })).briefingNote;
     expect(note).toContain('Inputs: TIA · LKW unknown · age 70\n');
   });
-  it('does not import an Encounter NIHSS into the TIA screen', () => {
-    const p = screenerPrefillFromEncounter(encounter({ diagnosisCategory: 'tia' }, { nihssSource: 'reported', reportedNihss: '2' }), NOW);
-    expect(p.patch.nihss).toBeUndefined();
+  // The ICH-only 'anticoagulant' fact is never printed for ischemic stroke or TIA; the OAC status the screen shows is.
+  it.each([['ischemic', 'Ischemic stroke'], ['tia', 'TIA']])('prints the OAC status of the %s screen', (classification, label) => {
+    const inputsLine = (anticoagulant, takingOac) => evaluateAll(S({ classification, age: 70, afibHistory: true, anticoagulant, takingOac })).briefingNote.split('\n').find(l => l.startsWith('Inputs: '));
+    const on = inputsLine('doac', true);
+    expect(on).toContain('on OAC at index event');
+    expect(on).not.toContain('not on OAC');
+    expect(on).not.toContain('anticoagulant at onset');
+    expect(on.startsWith('Inputs: ' + label)).toBe(true);
+    expect(inputsLine('none', false)).toContain('not on OAC at index event');
   });
-  it('does not import pre-stroke mRS into the TIA screen, which has no control for it', () => {
-    const p = screenerPrefillFromEncounter(encounter({ diagnosisCategory: 'tia', premorbidMRS: '2' }), NOW);
-    expect(p.patch.preMrs).toBeUndefined();
-    expect(p.summary.join(' ')).not.toMatch(/pre-mRS/);
-    expect(screenerPrefillFromEncounter(encounter({ diagnosisCategory: 'ischemic', premorbidMRS: '2' }), NOW).patch.preMrs).toBe(2);
-  });
-  // An Encounter import sets the ICH-only 'anticoagulant' fact as well as takingOac;
-  // for ischemic/TIA the summary must still state the OAC status the screen shows.
-  for (const [dx, label] of [['ischemic', 'Ischemic stroke'], ['tia', 'TIA']]) {
-    it(`prints the OAC status of an Encounter-imported ${dx} screen`, () => {
-      const inputsLine = drug => {
-        const e = encounter({ diagnosisCategory: dx, age: '70', lastDOACType: drug }, { details: { afDetected: 'yes' } });
-        const state = applyEncounterPrefill(fresh(), screenerPrefillFromEncounter(e, NOW), fresh());
-        return evaluateAll(state, screenerTrials, NOW).briefingNote.split('\n').find(l => l.startsWith('Inputs: '));
-      };
-      const on = inputsLine('apixaban');
-      expect(on).toContain('on OAC at index event');
-      expect(on).not.toContain('not on OAC');
-      expect(on).not.toContain('anticoagulant at onset');
-      expect(on.startsWith('Inputs: ' + label)).toBe(true);
-      expect(inputsLine('none')).toContain('not on OAC at index event');
-    });
-  }
 });
 
 describe('registry wording restored in to-confirm prompts', () => {
@@ -210,13 +106,8 @@ describe('registry wording restored in to-confirm prompts', () => {
     for (const text of [item.label, unknown]) for (const cause of [/cavernous malformation/, /AVM/, /aneurysm/, /neoplasm/, /hemorrhagic transformation of an infarct/, /venous infarct/]) expect(text).toMatch(cause);
   });
 
-  it('the ICA chip alone is not an intracranial ICA/M1 match (TA-F7)', () => {
+  it('STEP with an unknown vessel meets neither pathway (TA-F7)', () => {
     // NCT06289985: "Complete occlusion of the intracranial Internal Carotid Artery (ICA) or M1".
-    const vessel = v => screenerPrefillFromEncounter(encounter({ diagnosisCategory: 'ischemic', vesselOcclusion: v }), NOW);
-    expect(vessel(['ICA']).patch.vessel).toBeUndefined();
-    expect(vessel(['ICA']).summary.join(' ')).toContain('not imported');
-    expect(vessel(['ICA', 'M1']).patch.vessel).toBe('ica_m1');
-    expect(vessel(['M1']).patch.vessel).toBe('ica_m1');
     const step = evaluate('STEP', { classification: 'ischemic', onsetVal: 3, age: 70, nihss: 3, aspects: 8, preMrs: 0 });
     expect(step.matchedCriteria.join(' ')).not.toMatch(/Branch 1/);
     expect(step.pendingCriteria.some(line => line.startsWith('Confirm one pathway'))).toBe(true);

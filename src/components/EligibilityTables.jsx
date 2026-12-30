@@ -51,7 +51,7 @@ function StudyCard({ trial }) {
 }
 
 const cellClass = 'break-words p-3';
-// Sentence case, like every other label outside the protected Protocols content.
+// Sentence case, like every other label.
 const PHASE_DISPLAY = { acute: 'Acute (onset ≤ 24 hours)', inpatient: 'Inpatient (admission to day 30)', outpatient: 'Outpatient (day 14 onward)' };
 
 // Each phase is an h2 (visually hidden: the summary already shows it), so the study h3s

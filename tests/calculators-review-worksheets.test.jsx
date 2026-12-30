@@ -60,14 +60,17 @@ describe('worksheet definitions', () => {
     expect(nascetDefinition.verificationUrl).toBe('https://pmc.ncbi.nlm.nih.gov/articles/PMC7976065/');
     const mrs = calculatorDefinitions.find(item => item.id === 'mrs-descriptors');
     expect(mrs.sourceUrl).toBe('https://pubmed.ncbi.nlm.nih.gov/3363593/');
-    expect(reviewedCalculatorText({ note: { premorbidMRS: '2' } }, mrs)).toContain('van Swieten');
+    expect(reviewedCalculatorText({ supplementary: { 'mrs-descriptors': { grade: '2' } } }, mrs)).toContain('van Swieten');
   });
   it('keeps the calculator registry in step with the worksheet definitions', () => {
     const registry = JSON.parse(fs.readFileSync(new URL('../content/calculators/registry.json', import.meta.url), 'utf8'));
     for (const item of calculatorDefinitions) {
       const entry = registry.find(row => row.id === item.id);
+      // The dose and DAPT worksheets are registered under their engines' older ids.
+      if (['tnk', 'dapt'].includes(item.id)) { expect(registry.some(row => row.route === item.route)).toBe(true); continue; }
       expect(entry, item.id).toBeTruthy();
-      for (const key of ['name', 'category', 'fn', 'module', 'route', 'scope', 'limits', 'sourceEndpoint']) expect(entry[key], `${item.id}.${key}`).toEqual(item[key]);
+      // A moved calculator's entry names the engine under the worksheet, which the MCP tools share.
+      for (const key of item.module === 'bedside-calculators' ? ['name', 'category', 'route', 'sourceEndpoint'] : ['name', 'category', 'fn', 'module', 'route', 'scope', 'limits', 'sourceEndpoint']) expect(entry[key], `${item.id}.${key}`).toEqual(item[key]);
     }
   });
 });

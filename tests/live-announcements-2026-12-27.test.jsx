@@ -1,5 +1,5 @@
 // What a screen reader is told, and what an unreadable number does to a value already recorded — round 7,
-// 2026-12-27 (srann-01, srann-04 … srann-07, srann-09, EMPTY-04, EMPTY-05). Synthetic data only.
+// 2026-12-27 (srann-01, srann-06, EMPTY-05). Synthetic data only.
 //
 // Every assertion is about one of two mechanisms, both of them Chromium's, and both recorded here from the DOM
 // rather than modelled:
@@ -12,8 +12,8 @@
 // MutationObserver reading exactly those two facts.
 //
 // The numbers and the dose are the app's own arithmetic for the entries typed (TNK 0.25 mg/kg of 82 kg = 20.5 mg);
-// the expected BP, glucose and weight are what the clinician entered before the refused entry, because a refusal
-// must leave them untouched.
+// the expected BP and weight are what the clinician entered before the refused entry, because a refusal must leave
+// them untouched.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -61,9 +61,6 @@ const RECORDER = `(() => {
       }
     }
   }).observe(document, { subtree: true, childList: true, attributes: true, attributeOldValue: true, attributeFilter: ['role', 'aria-live'] });
-  // http://stroke.test is not a secure origin, so there is no navigator.clipboard to write to; the copy path is
-  // exercised with a stub that succeeds, because what is under test is what the case bar says about the result.
-  if (!navigator.clipboard) Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async () => {} } });
 })();`;
 
 let browser, files, context, page;
@@ -111,241 +108,81 @@ const messageUnder = selector => page.locator(selector).evaluate(node => {
   const message = node.closest('label')?.querySelector('.field-error');
   return message ? { text: message.textContent, role: message.getAttribute('role') } : null;
 });
-// The stylesheet is not served to these pages, so the case bar's labels are not uppercased by text-transform and
-// its separators collapse differently: the item is read case-insensitively, with its spacing normalised.
-const caseBar = async () => (await page.locator('.case-bar').innerText()).replace(/\s+/g, ' ');
-
-async function ischemicEncounter() {
-  await open('#/encounter');
-  await page.locator('#input-age').waitFor();
-  await page.selectOption('#input-diagnosis', 'ischemic');
-  await page.waitForTimeout(300);
-  await page.locator('#input-age').fill('71');
-  await page.locator('#input-weight').fill('82');
-  await page.locator('#input-sbp').fill('150');
-  await page.locator('#input-dbp').fill('88');
-  await page.locator('#input-glucose').fill('142');
-  await page.getByLabel('Selected IV thrombolytic').selectOption('TNK');
-  await page.waitForTimeout(600);
+const field = (id, label) => `#calc-${id} input[aria-label="${label}"]`;
+const WEIGHT = field('tnk', 'Weight (kg)'), SYSTOLIC = field('abcd2', 'First BP after TIA: systolic (mmHg)');
+const result = id => page.locator(`#calc-${id} .calc-result`).innerText();
+async function dosed() {
+  await open('#/tools/tnk');
+  await page.locator(WEIGHT).fill('82');
+  await page.getByLabel('Drug and dosing').selectOption('tnk');
 }
 
 describe('a number the app cannot read leaves the recorded one alone, and says so (srann-01)', { timeout: 180000 }, () => {
-  it.each([
-    ['#input-sbp', '16e', '150', /BP\s*150\/88/i],
-    ['#input-dbp', '9e', '88', /BP\s*150\/88/i],
-    ['#input-glucose', '9e', '142', /Glu(?:cose)?\s*Glu?\s*142/i]
-  ])('keeps %s at its recorded value when "%s" is typed over it', async (selector, slip, kept, barReads) => {
-    await ischemicEncounter();
-    const dose = await page.locator('#calc-alteplase .workspace-result').innerText();
-    expect(dose).toContain('TNK 20.5 mg');
-    await mark();
-    await retype(selector, slip);
+  const refusedOnce = async (selector, kept) => {
     // The entry is refused: nothing is recorded, which is not the same as recording an empty field.
     expect(await page.locator(selector).inputValue()).toBe(kept);
-    expect(await caseBar()).toMatch(barReads);
-    expect(await page.locator('#calc-alteplase .workspace-result').innerText()).toBe(dose);
     // And the refusal is announced: the message element enters the DOM already carrying role="alert".
     expect(await messageUnder(selector)).toEqual({ text: UNREADABLE, role: 'alert' });
     const log = await recorded();
     expect(log.inserted.filter(entry => entry.text === UNREADABLE).map(entry => entry.role)).toEqual(['alert']);
     expect(log.roleArrived.filter(entry => entry.text === UNREADABLE)).toEqual([]);
+  };
+  it('keeps the weight, and the dose from it, when "9e" is typed over it', async () => {
+    await dosed();
+    const dose = await result('tnk');
+    expect(dose).toContain('20.5 mg');
+    await mark();
+    await retype(WEIGHT, '9e');
+    await refusedOnce(WEIGHT, '82');
+    expect(await result('tnk')).toBe(dose);
+    // A readable weight changes the dose inside the status region that was there, so the change is announced.
+    await page.locator('#calc-tnk .calc-result').evaluate(node => { node.dataset.sameNode = 'yes'; });
+    await retype(WEIGHT, '70');
+    expect(await result('tnk')).toContain('17.5 mg');
+    expect(await page.locator('#calc-tnk .calc-result').evaluate(node => [node.dataset.sameNode, node.getAttribute('role')])).toEqual(['yes', 'status']);
   });
 
   it('still clears a value the clinician clears on purpose, and takes the correction after a refusal', async () => {
-    await ischemicEncounter();
-    await retype('#input-sbp', '16e');
-    expect(await page.locator('#input-sbp').inputValue()).toBe('150');
+    await open('#/tools/abcd2');
+    await page.locator(SYSTOLIC).fill('150');
+    await mark();
+    await retype(SYSTOLIC, '16e');
+    await refusedOnce(SYSTOLIC, '150');
     // Leaving the field and returning changes nothing: the refusal, and the value under it, stand.
-    await page.locator('#input-sbp').click();
-    await page.locator('#input-dbp').click();
+    await page.locator(SYSTOLIC).click();
+    await page.keyboard.press('Tab');
     await page.waitForTimeout(200);
-    expect(await page.locator('#input-sbp').inputValue()).toBe('150');
-    expect((await messageUnder('#input-sbp')).text).toBe(UNREADABLE);
+    await refusedOnce(SYSTOLIC, '150');
     // Delete over the value is an entry cleared on purpose, not a refusal.
-    await page.locator('#input-sbp').click();
+    await page.locator(SYSTOLIC).click();
     await page.keyboard.press('Control+a');
     await page.keyboard.press('Delete');
     await page.keyboard.press('Tab');
     await page.waitForTimeout(250);
-    expect([await page.locator('#input-sbp').inputValue(), await messageUnder('#input-sbp')]).toEqual(['', null]);
-    expect(await caseBar()).toMatch(/BP\s*—\s*not entered/i);
-    await retype('#input-sbp', '165');
-    expect([await page.locator('#input-sbp').inputValue(), await messageUnder('#input-sbp')]).toEqual(['165', null]);
-    expect(await caseBar()).toMatch(/BP\s*165\/88/i);
+    expect([await page.locator(SYSTOLIC).inputValue(), await messageUnder(SYSTOLIC)]).toEqual(['', null]);
+    await retype(SYSTOLIC, '165');
+    expect([await page.locator(SYSTOLIC).inputValue(), await messageUnder(SYSTOLIC)]).toEqual(['165', null]);
   });
 
   it('keeps the recorded value when a comma entry reads two ways', async () => {
-    await ischemicEncounter();
-    await retype('#input-glucose', '1,500');
-    expect(await page.locator('#input-glucose').inputValue()).toBe('142');
-    expect((await messageUnder('#input-glucose')).text)
+    await open('#/tools/dawn');
+    const hours = field('dawn', 'Hours from last known well');
+    await page.locator(hours).fill('10');
+    await retype(hours, '1,500');
+    expect(await page.locator(hours).inputValue()).toBe('10');
+    expect((await messageUnder(hours)).text)
       .toBe('Not recorded: "1,500" reads as 1500 or as 1.5. Enter it with a decimal point, or with no thousands separator.');
-    expect(await caseBar()).toMatch(/Glu(?:cose)?\s*Glu?\s*142/i);
   });
 });
 
 describe('an out-of-range number is announced too, not only shown (srann-06)', { timeout: 180000 }, () => {
-  it('announces "Out of range" for an age the Encounter will not use', async () => {
-    await open('#/encounter');
-    await page.locator('#input-age').waitFor();
-    await page.selectOption('#input-diagnosis', 'ischemic');
-    await page.waitForTimeout(300);
-    await mark();
-    await retype('#input-age', '260');
-    const message = 'Out of range: enter 0–120.';
-    expect(await messageUnder('#input-age')).toEqual({ text: message, role: 'alert' });
-    expect(await page.locator('#input-age').getAttribute('aria-invalid')).toBe('true');
-    const log = await recorded();
-    expect(log.inserted.filter(entry => entry.text === message).map(entry => entry.role)).toEqual(['alert']);
-    expect(log.roleArrived.filter(entry => entry.text === message)).toEqual([]);
-  });
-});
-
-describe('the dose panel names only what is missing (srann-05, EMPTY-04)', { timeout: 180000 }, () => {
-  const pending = () => page.locator('#calc-alteplase .workspace-result').innerText();
-  it('asks for the drug, the weight, or both — whichever the encounter has not got', async () => {
-    await open('#/encounter');
-    await page.locator('#input-age').waitFor();
-    await page.selectOption('#input-diagnosis', 'ischemic');
-    await page.waitForTimeout(400);
-    expect(await pending()).toBe('Select a drug and enter weight.');
-    await retype('#input-weight', '80');
-    expect(await pending()).toBe('Select a drug.');
-    await page.locator('#input-weight').click();
-    await page.keyboard.press('Control+a');
-    await page.keyboard.press('Delete');
-    await page.keyboard.press('Tab');
-    await page.getByLabel('Selected IV thrombolytic').selectOption('TNK');
-    await page.waitForTimeout(400);
-    expect(await pending()).toBe('Enter the weight.');
-    // The line below it says the same thing, so the two no longer contradict each other.
-    expect(await page.locator('#tabpanel-encounter').innerText()).toContain('Enter the weight to see the dose.');
-    await retype('#input-weight', '900');
-    expect(await pending()).toBe('No dose calculated: the weight entered (900 kg) is out of range.');
-  });
-
-  it('does not tell a clinician with TNK selected to select a drug when an entry is refused', async () => {
-    await ischemicEncounter();
-    await mark();
-    await retype('#input-weight', '9e');
-    // The refusal keeps 82 kg, so the dose stands; nothing claims a drug or a weight is missing.
-    expect(await page.locator('#calc-alteplase .workspace-result').innerText()).toContain('TNK 20.5 mg');
-    const spoken = (await recorded()).inserted.map(entry => entry.text);
-    expect(spoken.filter(text => /Select a drug/.test(text))).toEqual([]);
-    expect(await page.getByLabel('Selected IV thrombolytic').inputValue()).toBe('TNK');
-  });
-});
-
-describe('choosing the working diagnosis announces nothing it has not been asked (srann-09)', { timeout: 180000 }, () => {
-  it('mounts the sections it opens without reading them out', async () => {
-    await open('#/encounter');
-    await page.locator('#input-age').waitFor();
-    await mark();
-    await page.selectOption('#input-diagnosis', 'ischemic');
-    await page.waitForTimeout(1500);
-    const log = await recorded();
-    // Every status region of the sections that open belongs to the page the clinician has just reached; none of it
-    // changed, so none of it is announced. The acute trial row arrives later still, with its screener modules.
-    expect(log.inserted).toEqual([]);
-    // The guideline screens, the dose panel and the trial row are all on screen, and all live, ready for a change.
-    expect(await page.locator('#calc-alteplase .workspace-result').getAttribute('role')).toBe('status');
-    expect(await page.locator('#calc-alteplase .workspace-result').getAttribute('aria-live')).toBeNull();
-    expect(await page.locator('[data-acute-trials] [role="status"]').count()).toBe(1);
-    expect(await page.locator('[data-acute-trials] [role="status"]').getAttribute('aria-live')).toBeNull();
-  });
-
-  it('announces the dose once a weight changes it', async () => {
-    await ischemicEncounter();
-    await mark();
-    await retype('#input-weight', '70');
-    await page.waitForTimeout(400);
-    expect(await page.locator('#calc-alteplase .workspace-result').innerText()).toContain('TNK 17.5 mg');
-    expect(await page.locator('#calc-alteplase .workspace-result').getAttribute('role')).toBe('status');
-  });
-});
-
-describe('a copy is confirmed once, not again on every move (srann-07)', { timeout: 180000 }, () => {
-  it('keeps the case bar status mounted and silent while the surface changes', async () => {
-    await open('#/encounter');
-    await page.locator('#input-age').waitFor();
-    await page.selectOption('#input-diagnosis', 'ischemic');
-    await page.locator('#input-age').fill('71');
-    await page.waitForTimeout(400);
-    const status = page.locator('.case-bar .sr-only[role="status"]');
-    expect(await status.count()).toBe(1);
-    expect(await status.getAttribute('aria-live')).toBe('off');
-    await page.locator('.case-bar__copy').click();
-    await page.waitForTimeout(700);
-    const copied = await status.textContent();
-    expect(copied).toMatch(/copied\.$/);
-    // The same node, carrying the same text, on every surface: nothing is inserted and no text changes, so the
-    // confirmation is never replayed.
-    await page.evaluate(() => { document.querySelector('.case-bar .sr-only[role="status"]').dataset.sameNode = 'yes'; });
-    for (const hash of ['#/trials', '#/encounter', '#/trials', '#/evidence']) {
-      await mark();
-      await page.evaluate(target => { location.hash = target; }, hash);
-      await page.waitForTimeout(1200);
-      expect([hash, await status.getAttribute('data-same-node'), await status.textContent()]).toEqual([hash, 'yes', copied]);
-      expect((await recorded()).inserted.filter(entry => /copied\.$/.test(entry.text))).toEqual([]);
-    }
-    expect(await status.getAttribute('aria-live')).toBe('polite');
-  });
-
-  it('still announces a copy made away from the Encounter', async () => {
-    await open('#/encounter');
-    await page.locator('#input-age').waitFor();
-    await page.selectOption('#input-diagnosis', 'ischemic');
-    await page.locator('#input-age').fill('71');
-    await page.waitForTimeout(400);
-    await page.evaluate(() => { location.hash = '#/trials'; });
-    await page.waitForTimeout(1200);
-    const status = page.locator('.case-bar .sr-only[role="status"]');
-    expect(await status.getAttribute('aria-live')).toBe('polite');
-    await page.locator('.case-bar__copy').click();
-    await page.waitForTimeout(900);
-    expect(await status.textContent()).toMatch(/copied\.$/);
-  });
-});
-
-describe('a score withdrawn from the Encounter says so (srann-04)', { timeout: 180000 }, () => {
-  const card = page => page.locator('#calc-abcd2');
-  it('replaces the applied badge with the withdrawal instead of deleting it', async () => {
-    await open('#/encounter');
-    await page.locator('#input-age').waitFor();
-    await page.selectOption('#input-diagnosis', 'tia');
-    await page.locator('#input-age').fill('71');
-    await page.waitForTimeout(400);
-    await page.evaluate(() => { location.hash = '#/tools/abcd2'; });
-    const sheet = card(page);
-    await sheet.waitFor();
-    await sheet.locator('.calc-result').waitFor();
-    const answer = async (label, value) => {
-      await sheet.getByRole('radiogroup', { name: label, exact: true }).getByRole('radio', { name: value, exact: true }).check();
-      await page.waitForTimeout(150);
-    };
-    await answer('Clinical TIA diagnosis confirmed', 'Yes');
-    await sheet.getByLabel('First BP after TIA: systolic (mmHg)').fill('150');
-    await sheet.getByLabel('First BP after TIA: diastolic (mmHg)').fill('80');
-    await sheet.getByLabel('TIA clinical features').selectOption('weakness');
-    await sheet.getByLabel('TIA symptom duration').selectOption('60plus');
-    await answer('History of diabetes (+1)', 'Yes');
-    await page.waitForTimeout(400);
-    expect(await sheet.locator('.calc-result').innerText()).toContain('7/7');
-    await sheet.getByRole('checkbox', { name: 'Inputs and source limits reviewed' }).check();
-    await mark();
-    await sheet.getByRole('button', { name: 'Use in Encounter', exact: true }).click();
-    await page.waitForTimeout(500);
-    expect(await sheet.locator('.calc-applied').innerText()).toBe('In Encounter: 7');
-    expect((await recorded()).inserted.map(entry => entry.text)).toContain('In Encounter: 7');
-    // The edit revokes the applied score. The region stays, and states that it is no longer applied.
-    await mark();
-    await answer('History of diabetes (+1)', 'No');
-    await page.waitForTimeout(600);
-    const withdrawal = 'ABCD² no longer applied to the Encounter.';
-    expect(await sheet.locator('.calc-applied').innerText()).toBe(withdrawal);
-    expect(await sheet.getByText('In Encounter: 7', { exact: true }).count()).toBe(0);
-    expect(await sheet.locator('.calc-applied').getAttribute('data-withdrawn')).toBe('true');
-    expect(await sheet.locator('.calc-applied').getAttribute('role')).toBe('status');
+  // A worksheet's range message has no live role of its own: the result, a status region, names the field.
+  it.each([['First BP after TIA: systolic (mmHg)', '4001'], ['Age (years)', '260']])('the result names %s when it is out of range', async (label, value) => {
+    await open('#/tools/abcd2');
+    await retype(field('abcd2', label), value);
+    expect((await messageUnder(field('abcd2', label))).text).toMatch(/^Out of range: enter \d+–\d+\.$/);
+    expect(await page.locator(field('abcd2', label)).getAttribute('aria-invalid')).toBe('true');
+    expect(await result('abcd2')).toContain(`${label} out of range`);
   });
 });
 

@@ -85,7 +85,7 @@
     "consider": [
       "Perfusion mismatch at 4.5–24 h without planned EVT (China): OPTION (non-LVO, tenecteplase; mRS 0–1 43.6 vs 34.2%, sICH 2.8 vs 0%) and HOPE (with or without LVO, alteplase; 40 vs 26%, sICH 3.8 vs 0.5%) were positive; both postdate the AHA 2026 evidence review (to March 2025) and are not graded there.",
       "Posterior circulation at 4.5–24 h, mostly mild, no EVT: functional independence 89.6 vs 72.6% with alteplase (EXPECTS). Basilar occlusion within 24 h, early window included: tenecteplase gave mRS 0–1 or return to baseline in 38 vs 29% (TRACE-5, China; 49% also had EVT, and standard treatment included alteplase in 35%); sICH 2 vs 3%.",
-      "Pin down last known well, symptom discovery and the imaging route (MRI mismatch vs automated perfusion). The example ischemic protocol on this site requires core <50 mL, stricter than the <70 mL of EXTEND and TRACE-III.",
+      "Pin down last known well, symptom discovery and the imaging route (MRI mismatch vs automated perfusion). EXTEND and TRACE-III required a core <70 mL; local limits may be stricter.",
       "EVT-eligible hemispheric LVO with CT-perfusion mismatch within 24 h, early window included: tenecteplase did not improve mRS 0–1 or return to baseline over standard care that could include alteplase (ETERNAL-LVO, Australia; after the AHA 2026 cutoff; n=242, stopped early; 79% had EVT; 37 vs 43%; aRR 0.90, 95% CI 0.66–1.21); sICH 4 vs 1%."
     ],
     "caution": "Benefit beyond 9 h comes from trials in China: perfusion-selected TRACE-III, OPTION and HOPE, and EXPECTS (posterior circulation, selected on non-contrast CT without extensive hypodensity); the 2a grades rest on WAKE-UP and EXTEND.",
@@ -215,10 +215,6 @@
       {
         "label": "Basilar occlusion",
         "href": "#/evidence/basilar-occlusion"
-      },
-      {
-        "label": "Ischemic stroke protocol",
-        "href": "#/protocols/ischemic"
       }
     ]
   },
@@ -336,8 +332,8 @@
     ],
     "related": [
       {
-        "label": "Acute DAPT source screen",
-        "href": "#/encounter/dapt"
+        "label": "Acute DAPT screen",
+        "href": "#/tools/dapt"
       },
       {
         "label": "ABCD²",
@@ -431,12 +427,8 @@
     ],
     "related": [
       {
-        "label": "Tenecteplase dose",
-        "href": "#/encounter/tnk"
-      },
-      {
-        "label": "Alteplase dose",
-        "href": "#/encounter/alteplase"
+        "label": "TNK / alteplase dose",
+        "href": "#/tools/tnk"
       },
       {
         "label": "Post-IVT complications",
@@ -470,7 +462,8 @@
       "MILD-MT",
       "LATE-MT",
       "mild stroke",
-      "beyond 24 hours"
+      "beyond 24 hours",
+      "EVT eligibility"
     ],
     "summary": "Anterior LVO (ICA or M1), NIHSS ≥6, prestroke mRS 0–1: EVT within 6 h if ASPECTS 3–10, and at 6–24 h if ASPECTS ≥6, or ASPECTS 3–5 with age <80 and no significant mass effect (AHA 2026, COR 1). HERMES (5 RCTs, ≤12 h): mRS shift cOR 2.49; DAWN (6–24 h, clinical–core mismatch): mRS 0–2 49 vs 13%; DEFUSE 3 (6–16 h, perfusion mismatch): 45 vs 17%. Give IVT first when eligible and do not delay EVT; BRIDGE-TNK (China, ≤4.5 h) favored tenecteplase first (mRS 0–2 52.9 vs 44.1%). Outside these criteria, two open-label, perfusion-selected Chinese RCTs postdating AHA 2026 (not graded) found benefit with harms: MILD-MT (NIHSS <6, ≤24 h; mRS 0–1 69.4 vs 50.0%; serious procedural complications 13.2%) and LATE-MT (24–72 h; mRS shift cOR 1.74; sICH 4.8 vs 0%; 90-day mortality 6.0 vs 1.8%).",
     "atAGlance": [
@@ -569,12 +562,12 @@
         "href": "#/tools/evt-2026"
       },
       {
-        "label": "DAWN screen",
-        "href": "#/encounter/dawn"
+        "label": "DAWN criteria",
+        "href": "#/tools/dawn"
       },
       {
-        "label": "DEFUSE 3 screen",
-        "href": "#/encounter/defuse3"
+        "label": "DEFUSE 3 criteria",
+        "href": "#/tools/defuse3"
       },
       {
         "label": "CT perfusion",
@@ -689,8 +682,8 @@
         "href": "#/tools/evt-2026"
       },
       {
-        "label": "ASPECTS",
-        "href": "#/encounter/aspects"
+        "label": "ASPECTS regional worksheet",
+        "href": "#/tools/aspects-regions"
       },
       {
         "label": "CT perfusion",
@@ -780,8 +773,8 @@
         "href": "#/tools/evt-2026"
       },
       {
-        "label": "pc-ASPECTS",
-        "href": "#/encounter/pc-aspects"
+        "label": "pc-ASPECTS regional worksheet",
+        "href": "#/tools/pc-aspects-regions"
       },
       {
         "label": "Acute dizziness",
@@ -1039,10 +1032,6 @@
       {
         "label": "Carotid revascularization timing",
         "href": "#/evidence/carotid"
-      },
-      {
-        "label": "Ischemic stroke protocol",
-        "href": "#/protocols/ischemic"
       }
     ]
   },
@@ -1142,10 +1131,6 @@
         "href": "#/tools/mtici"
       },
       {
-        "label": "Post-EVT reference",
-        "href": "#/protocols/ischemic/post-evt"
-      },
-      {
         "label": "Basilar occlusion",
         "href": "#/evidence/basilar-occlusion"
       }
@@ -1170,7 +1155,10 @@
       "cerebellar infarct",
       "suboccipital",
       "hydrocephalus",
-      "osmotherapy"
+      "osmotherapy",
+      "osmotic therapy",
+      "mannitol",
+      "hypertonic saline"
     ],
     "summary": "Age ≤60 with unilateral MCA infarction deteriorating within 48 h despite medical therapy: decompressive craniectomy (AHA 2026, COR 1) — pooled DECIMAL/DESTINY/HAMLET: survival 78 vs 29% and mRS ≤3 43 vs 21% (NNT 2 and 4). Over 60: may be considered to reduce mortality (2b); DESTINY II (61–82 y) doubled survival with mRS 0–4 (38 vs 18%), but no one reached mRS 0–2. Cerebellar infarction: ventriculostomy for obstructive hydrocephalus; suboccipital decompression for brainstem compression or volume ≥35 mL (COR 1).",
     "atAGlance": [
@@ -1288,7 +1276,11 @@
       "OPTIMAL-BP",
       "HOPE",
       "INTERACT4",
-      "prehospital"
+      "prehospital",
+      "labetalol",
+      "nicardipine",
+      "clevidipine",
+      "Cleviprex"
     ],
     "summary": "Before IVT <185/110 (AHA 2026, COR 1); EVT without IVT: ≤185/110 before the procedure (AHA 2026, 2a); after IVT <180/105 for at least 24 h (COR 1); during and for 24 h after EVT ≤180/105 (AHA 2026, 2a; ESO 2025 update: <180/105), but do not target SBP <140 for 72 h after successful (mTICI 2b–3) anterior-LVO EVT (COR 3: Harm). The ESO 2025 update also advises against SBP <140 in the first 24 h after successful EVT (high certainty): ENCHANTED2/MT (<120) worsened mRS (OR 1.37), OPTIMAL-BP (<140) lowered mRS 0–2 from 54.4 to 39.4%, and Cochrane 2026 (9 RCTs after IVT or EVT; intensive targets <160, mostly <140, vs mostly <180) found probably higher mortality (RR 1.19, 95% CI 1.08–1.32). HOPE (2026, post-guideline; open-label, stopped early, hypothesis-generating) favored reperfusion-guided targets but does not override COR 3: Harm. No reperfusion and <220/120: starting treatment in the first 48–72 h does not help; ≥220/120: benefit of starting treatment in the first 48–72 h uncertain (AHA 2026, 2b); a 15% reduction in the first 24 h may be reasonable (AHA/ACC 2025, 2b; ESO 2025 expert consensus: by <15% over 24 h). No routine prehospital lowering (AHA 2026, COR 3: No Benefit; ESO 2025, moderate certainty; INTERACT4 ischemic stroke cOR 1.30), and no prehospital nitroglycerin patch (AHA 2026, COR 3: Harm).",
     "atAGlance": [
@@ -1375,7 +1367,7 @@
       "Treat hypertension early when a comorbid condition requires it (e.g., ACS, heart failure, aortic dissection, post-IVT sICH, preeclampsia; AHA 2026 COR 1); correct hypotension and hypovolemia. For neurological deterioration without IVT or EVT, ESO 2025 discourages routine vasopressors to raise BP (low certainty).",
       "Hold home oral antihypertensives while swallowing is unsafe; ESO advises against routinely continuing them in the acute phase."
     ],
-    "caution": "One number does not fit every pathway; ICH details and long-term targets are on their own cards.",
+    "caution": "One number does not fit every pathway; ICH details and long-term targets are on their own cards. This card gives no drug doses: take the agent (for example labetalol, nicardipine or clevidipine) and its dose from your local protocol.",
     "sources": [
       {
         "title": "2025 update to European Stroke Organisation (ESO) guideline on blood pressure management in acute ischaemic stroke and intracerebral haemorrhage",
@@ -1428,14 +1420,6 @@
     ],
     "related": [
       {
-        "label": "Ischemic BP protocol",
-        "href": "#/protocols/ischemic/bp"
-      },
-      {
-        "label": "ICH protocol",
-        "href": "#/protocols/ich"
-      },
-      {
         "label": "ICH first-hour targets",
         "href": "#/evidence/ich-management"
       }
@@ -1466,7 +1450,14 @@
       "warfarin",
       "dabigatran",
       "warfarin reversal",
-      "DOAC reversal"
+      "DOAC reversal",
+      "bleeding on anticoagulation",
+      "anticoagulant bleed",
+      "INR",
+      "edoxaban",
+      "Eliquis",
+      "heparin",
+      "coumadin"
     ],
     "summary": "Anticoagulant-associated ICH: stop the anticoagulant and reverse it as soon as ICH is diagnosed (AHA/ASA ICH 2026, COR 1), starting within 60 min of ED arrival (2a); antiplatelet-associated ICH: no platelet transfusion unless neurosurgery is planned (NCS/SCCM 2026, conditional; AHA/ASA 2022, COR 3: Harm for aspirin). Factor Xa inhibitor: 4F-PCC rather than andexanet (NCS/SCCM 2026, conditional); the AHA/ASA ICH 2026 algorithm lists 4F-PCC or aPCC (2b). Andexanet is not available in the US: sales ended by December 22, 2025, and the FDA revoked the license for reasons of safety, purity or potency. Unfractionated heparin: protamine (AHA/ASA ICH 2026, 2a); LMWH: protamine may be considered (2b) but reverses it only partially (AHA/ASA 2022). Small ICH: NCS/SCCM 2026 makes no recommendation on anticoagulant reversal; the AHA/ASA ICH 2026 recommendation names no size limit. Desmopressin: no recommendation (NCS/SCCM 2026); effect uncertain (AHA/ASA 2022, 2b).",
     "atAGlance": [
@@ -1609,7 +1600,7 @@
       "Warfarin: PCC rather than plasma (AHA/ASA 2022, COR 1 for INR ≥2.0; CHEST 2026 for any major bleeding on a VKA, conditional). Recheck the INR: aim for <1.5 within 1 h of ED arrival (AHA/ASA ICH 2026 bundle) or <1.3 within 1 h of treatment (ESO/EANS 2025).",
       "Traumatic ICH: viscoelastic-assay-guided treatment if available (NCS/SCCM 2026)."
     ],
-    "caution": "ANNEXA-I's better hemostasis came with more thrombotic events and no functional gain; take doses from the ICH protocol. Points marked 2022 come from the edition replaced on December 17, 2026; we have not yet compared them with the 2026 full text. Do not combine andexanet with PCC (NCS/SCCM 2026 good practice statement: prothrombotic risk).",
+    "caution": "ANNEXA-I's better hemostasis came with more thrombotic events and no functional gain; confirm doses in your local protocol. Points marked 2022 come from the edition replaced on December 17, 2026; we have not yet compared them with the 2026 full text. Do not combine andexanet with PCC (NCS/SCCM 2026 good practice statement: prothrombotic risk).",
     "sources": [
       {
         "title": "Treatment of Antithrombotic-Associated Intracranial Hemorrhage in Adults: A Focused Guideline Update from the Neurocritical Care Society and the Society of Critical Care Medicine",
@@ -1653,10 +1644,6 @@
       }
     ],
     "related": [
-      {
-        "label": "ICH reversal protocol",
-        "href": "#/protocols/ich/reversal"
-      },
       {
         "label": "Anticoagulant labels",
         "href": "#/evidence/anticoagulant-labels"
@@ -2271,7 +2258,7 @@
     "related": [
       {
         "label": "ICH score",
-        "href": "#/encounter/ich-score"
+        "href": "#/tools/ich-score"
       },
       {
         "label": "Goals of care",

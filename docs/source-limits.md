@@ -1,48 +1,26 @@
 # Retained source limitations
 
-## MIRROR enrollment closure (7.11.1)
+Clinical review dates are copied from existing records. Pruning, metadata
+lookup, arithmetic tests and a successful build do not constitute clinical
+validation. `workspace-sources.json` leaves missing review dates null. Retained
+AIS correction updates remain partially applied. The neuroprognostication
+source retains its original body/table discrepancy for ASTRAL even though
+individualized prognosis outputs are retired.
 
-On November 9, 2026, the maintainer requested removal of MIRROR from the IPH algorithm based on the study enrollment-closure notice. Active screening and new enrollment cease; already enrolled participants continue their protocol-guided follow-up. The reusable algorithm and public JSON no longer list a MIRROR research screen or compare its priority with MINUTE. MINUTE criteria are unchanged, and the existing dual-attending discussion safeguard is retained for deep IPH surgery outside MINUTE or beyond 24 hours from last known well. The visible research heading and affected ICH text baselines are deliberately updated for this requested Protocols change. This scoped update does not revalidate unrelated protocol content.
-
-Clinical review dates are copied from existing records. Corpus pruning,
-metadata lookup, arithmetic tests and a successful build do not constitute
-clinical validation. `workspace-sources.json` explicitly leaves missing review
-dates null. Retained AIS correction updates remain partially applied. The
-neuroprognostication source retains its original body/table discrepancy for
-ASTRAL even though individualized prognosis outputs are retired.
-
-The two protected ICH factor-Xa drug-removal passages were corrected with
-explicit owner authorization on 2026-10-01: "Yes, apply that correction, then
-finish the checks, merge, and deploy." The accepted wording is:
-
-> Rivaroxaban is not dialyzable. Hemodialysis does not appear to substantially
-> affect apixaban exposure and does not significantly contribute to edoxaban
-> clearance. Follow the approved agent-specific reversal pathway and specialist
-> assessment.
-
-Primary label evidence was rechecked for this scoped correction:
-- [Xarelto prescribing information, revised March 2026](https://www.jnjlabels.com/package-insert/product-monograph/prescribing-information/XARELTO-pi.pdf), §§5.2/10: high protein binding prevents dialysis removal.
-- [FDA Eliquis label, 2025](https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/202155Orig1s039%2Cs040lbl.pdf), §5.2: hemodialysis does not appear to substantially affect exposure.
-- [Savaysa prescribing information on DailyMed](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e77d3400-56ad-11e3-949a-0800200c9a66), §§5.3/8.6/10/12.3: hemodialysis does not significantly contribute to edoxaban clearance.
-
-Only the two approved passages and their four affected snapshot lines change.
-The remaining protected protocol wording, rules, modals and Telestroke link
-are preserved. Dabigatran is a separate branch and is unchanged. This resolves
-the named release gate; it does not certify the entire reversal pathway or
-refresh unrelated clinical review dates. No automatic PCC or dialysis action
-is exposed through the MCP interface or Encounter.
-
-The maintained source projections retain exactly selected recommendation
-records and original review/correction provenance. AIS 2026, ICH 2022,
-NCS AIS neuroprognostication 2026, NCS reversal 2026, SVIN large-core 2025,
-and AHA/ASA secondary prevention 2021 cover the surviving dependencies.
-The last contains only DAPT population/duration and harm qualifiers referenced
-by retained recommendations; it is not a restored guideline browser.
+The source projections in `src/guidelines/` retain selected recommendation
+records and their original review and correction provenance: AIS 2026, NCS AIS
+neuroprognostication 2026, NCS reversal 2026, SVIN large-core 2025 and AHA/ASA
+secondary prevention 2021. The last holds only DAPT population, duration and
+harm qualifiers. They are not a guideline browser.
 
 Retired public guideline URLs return a schema-2 retirement envelope with null
 data. The full committed source corpus and teaching artifacts are preserved at
 `archive/pre-encounter-first-20261001-4f8e99d`; they are not current API content.
 
+The dated sections below are a record of each review as it was done. The
+Encounter and Protocols tabs were removed on 2026-12-30 (8.0.0), so statements
+about those tabs, protected protocol text, the case bar, notes and the Encounter
+import no longer describe the site.
 
 ## Expanded Evidence source scope (7.4.0)
 
@@ -221,3 +199,32 @@ The Encounter import now sets the anticoagulant answer, "on oral anticoagulant" 
 - **Presentation within 24 h:** STEP and TESTED ask about presentation to the study hospital. A recorded No excludes the study, except when the LKW is within 24 h: the two entries then contradict each other, and the item stays to confirm.
 - **Recorded exclusions:** pregnancy (CLARITY, ASPIRE, SATURN), incarceration and current mRS 5 (CLARITY) and terminal illness (STEP) now exclude once recorded. Unanswered, they stay to confirm. A recorded exclusion also rules out a study whose broader exclusion contains it: for example, a symptomatic ICH within 2 years excludes INTERCEPT.
 - **VERIFY:** its registry summary mentions ICH, but its criteria require ischemia. The screen follows the criteria.
+
+## Protocols tab corrections (tab removed on 2026-12-30)
+
+### MIRROR enrollment closure (7.11.1)
+
+On November 9, 2026, the maintainer requested removal of MIRROR from the IPH algorithm based on the study enrollment-closure notice. Active screening and new enrollment cease; already enrolled participants continue their protocol-guided follow-up. The reusable algorithm and public JSON no longer list a MIRROR research screen or compare its priority with MINUTE. MINUTE criteria are unchanged, and the existing dual-attending discussion safeguard is retained for deep IPH surgery outside MINUTE or beyond 24 hours from last known well. The visible research heading and affected ICH text baselines are deliberately updated for this requested Protocols change. This scoped update does not revalidate unrelated protocol content.
+
+### Factor Xa drug removal (2026-10-01)
+
+The two protected ICH factor-Xa drug-removal passages were corrected with
+explicit owner authorization on 2026-10-01: "Yes, apply that correction, then
+finish the checks, merge, and deploy." The accepted wording is:
+
+> Rivaroxaban is not dialyzable. Hemodialysis does not appear to substantially
+> affect apixaban exposure and does not significantly contribute to edoxaban
+> clearance. Follow the approved agent-specific reversal pathway and specialist
+> assessment.
+
+Primary label evidence was rechecked for this scoped correction:
+- [Xarelto prescribing information, revised March 2026](https://www.jnjlabels.com/package-insert/product-monograph/prescribing-information/XARELTO-pi.pdf), §§5.2/10: high protein binding prevents dialysis removal.
+- [FDA Eliquis label, 2025](https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/202155Orig1s039%2Cs040lbl.pdf), §5.2: hemodialysis does not appear to substantially affect exposure.
+- [Savaysa prescribing information on DailyMed](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e77d3400-56ad-11e3-949a-0800200c9a66), §§5.3/8.6/10/12.3: hemodialysis does not significantly contribute to edoxaban clearance.
+
+Only the two approved passages and their four affected snapshot lines change.
+The remaining protected protocol wording, rules, modals and Telestroke link
+are preserved. Dabigatran is a separate branch and is unchanged. This resolves
+the named release gate; it does not certify the entire reversal pathway or
+refresh unrelated clinical review dates. No automatic PCC or dialysis action
+is exposed through the MCP interface or Encounter.

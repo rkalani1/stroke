@@ -125,7 +125,7 @@
     "sourceAccess": "Full primary publisher HTML, including recommendations, native GRADE strength/certainty and remarks; retrieved September 30, 2026. No later indexed notice identified at the review cutoff."
   },
   "maintainedProjection": {
-    "scope": "Only recommendations needed by the maintained Encounter workflow, source limits and protected protocol context. Full historical source transcription is at the archival Git ref.",
+    "scope": "Only recommendations needed by the maintained calculators and Evidence cards. Full historical source transcription is at the archival Git ref.",
     "archiveRef": "archive/pre-encounter-first-20261001-4f8e99d",
     "originalRecommendationCount": 8,
     "retainedRecommendationIds": [
