@@ -2,7 +2,7 @@
 
 Before merge or deployment, run the required commands in [CONTRIBUTING.md](../CONTRIBUTING.md) and read their results.
 
-- **Pages.** The site opens on Calculators. Trials, Evidence and FTE are one tap away. Navigation, back and forward keep entries. Links to a worksheet open it and focus its first field. Links to an old Encounter calculator open the same worksheet. Protocol links and other old Encounter links open "Page retired".
+- **Pages.** The site opens on Calculators. Trials and Evidence are one tap away, FTE is under More, and Map and OpenEvidence open new browser tabs. Navigation, back and forward keep entries. Links to a worksheet open it and focus its first field. Links to an old Encounter calculator open the same worksheet. Protocol links and other old Encounter links open "Page retired".
 - **Unknown stays unknown.** An empty or invalid entry never becomes a negative or a zero, and a partial score is never shown as a total. The NIHSS needs every item; untestable items are counted, not scored. Clearing a field clears the result.
 - **Shared entries.** Age, sex, weight and height are the same in every worksheet. New patient clears them and every answer after a confirmation. Cancelling keeps everything. The caution for old entries appears two hours after the first one, at the top, in every open worksheet and in the phone's result bar, and stays until New patient or Same patient.
 - **Doses and screens.** Dose, population, units, cap and rounding stay as published. The dose names its weight. The same weight in kg and lb gives the same dose. A trial screen is not treatment eligibility, and a severity score is not a prognosis.

@@ -85,12 +85,14 @@ describe('navigation feedback', { timeout: 30000 }, () => {
     // As a tap does: focus stays on the pressed link.
     const go = name => nav(name).evaluate(link => { link.focus({ preventScroll: true }); link.click(); });
     const scrollY = () => page.evaluate(() => Math.round(window.scrollY));
-    await page.evaluate(() => window.scrollTo(0, 400));
+    // A scroll is reported on the next frame, before any tap a person could make.
+    const scroll = y => page.evaluate(to => new Promise(done => { window.scrollTo(0, to); requestAnimationFrame(() => requestAnimationFrame(done)); }), y);
+    await scroll(400);
     await go('Evidence');
     await page.locator('.reference-card').first().waitFor();
     expect(await scrollY()).toBe(0);
     expect(await page.locator('#app-surface-status').textContent()).toBe('Evidence');
-    await page.evaluate(() => window.scrollTo(0, 700));
+    await scroll(700);
     await go('Calculators');
     await expect.poll(scrollY, { timeout: 10000 }).toBe(400);
     await go('Evidence');

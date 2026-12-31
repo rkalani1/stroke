@@ -14,7 +14,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 /* One row; with enlarged text More, then the tabs too, wrap to a second one and stay at its right end, where the More
    panel has room. */
 .workspace-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-4) var(--space-8); margin: 0 -24px; padding: var(--space-5) var(--space-12); background: var(--surface); border-bottom: 1px solid var(--line); border-radius: var(--radius-shell) var(--radius-shell) 0 0; }
-.workspace-brand { display: inline-flex; align-items: center; gap: var(--space-5); min-height: 44px; border-radius: var(--radius-md); font: 700 var(--display-lg)/var(--leading-none) var(--font-display); letter-spacing: -.035em; color: var(--ink); text-decoration: none; }
+.workspace-brand { display: inline-flex; align-items: center; gap: var(--space-5); min-width: 44px; min-height: 44px; border-radius: var(--radius-md); font: 700 var(--display-lg)/var(--leading-none) var(--font-display); letter-spacing: -.035em; color: var(--ink); text-decoration: none; }
 .workspace-mark { display: grid; place-items: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: 9px; background: linear-gradient(145deg, rgb(var(--cobalt-500)), rgb(var(--cobalt-700))); color: #fff; box-shadow: var(--glow-accent); }
 .workspace-mark svg { width: 20px; height: 20px; }
 .workspace-search { flex: 1 0 44px; max-width: 340px; margin-right: auto; container-type: inline-size; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-5); min-height: 44px; padding: var(--space-4) var(--space-5) var(--space-4) var(--space-7); border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface-2); color: var(--mute); font-size: var(--text-md); text-align: left; transition: border-color calc(var(--dur) * var(--motion-scale)) var(--ease), background-color calc(var(--dur) * var(--motion-scale)) var(--ease); }
@@ -32,8 +32,12 @@ button:disabled { opacity: .55; cursor: not-allowed; }
    left of the brand above it, outside the page frame. */
 .workspace-secondary { display: flex; flex-wrap: wrap; max-width: 100%; align-items: center; gap: var(--space-2); padding: var(--space-2); background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius-card); font-size: var(--text-md); }
 .workspace-secondary > a, .workspace-utilities > summary { display: flex; align-items: center; justify-content: center; gap: var(--space-3); min-width: 44px; min-height: 40px; padding: var(--space-4) var(--space-7); border-radius: var(--radius-md); color: var(--ink-2); text-decoration: none; font-weight: 600; white-space: nowrap; transition: background-color calc(var(--dur) * var(--motion-scale)) var(--ease), color calc(var(--dur) * var(--motion-scale)) var(--ease); }
+.workspace-secondary > a[target] { gap: 0; }
 .workspace-secondary > a:hover, .workspace-utilities > summary:hover { background: var(--surface); color: var(--ink); }
 .workspace-secondary > a[aria-current="page"] { background: rgb(var(--c-accent-2)); color: rgb(var(--c-on-accent)); box-shadow: var(--elev-1); }
+/* The one outside reference in the bar: a pill of its own, so it does not read as a tab. */
+.workspace-openevidence { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-7); border: 1px solid rgb(var(--c-line-control)); border-radius: var(--radius-pill); background: var(--surface); color: var(--accent-ink); font-size: var(--text-md); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.workspace-openevidence:hover { background: var(--accent-soft); }
 .workspace-utilities { position: relative; font-size: var(--text-md); }
 /* More sits outside the nav track, so it keeps the full 44px target the 40px nav pills trade for the track.
    Its padding hangs over the content edge, so the arrow lines up with what is below. */
@@ -44,6 +48,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 .utility-panel { position: absolute; right: 0; z-index: 50; top: calc(100% + 8px); padding: var(--space-10); width: min(320px, calc(100vw - 32px)); max-height: 75vh; overflow-y: auto; border: 1px solid var(--panel-border); border-radius: var(--radius-lg); background: var(--card); box-shadow: var(--elev-3); }
 .utility-panel > * + * { margin-top: var(--space-6); }
 .utility-action { width: 100%; border: 1px solid var(--line); padding: var(--space-4) var(--space-6); border-radius: var(--radius-md); background: var(--paper-2); color: var(--ink); font-weight: 600; }
+a.utility-action { display: flex; align-items: center; justify-content: center; min-height: 44px; text-decoration: none; }
 .utility-action:hover { border-color: rgb(var(--c-line-control)); }
 /* The app's controls first, then what only informs. */
 .utility-panel .utility-theme { flex-direction: row; align-items: center; margin: var(--space-6) 0 0; padding-top: var(--space-6); border-top: 1px solid var(--line); }
@@ -242,6 +247,7 @@ html[data-theme="dark"] .workspace-field :is(input, select, textarea) { backgrou
   /* The tabs share this row with Search and More. */
   .workspace-secondary { gap: var(--space-1); }
   .workspace-secondary > a { padding: var(--space-4) var(--space-2); }
+  .workspace-openevidence { padding: 0 var(--space-5); font-size: var(--text-sm); }
   /* No room beside "More" on this row: the marker sits on its corner. */
   .workspace-utilities__badge { position: absolute; top: -6px; right: 0; }
 }
@@ -257,8 +263,12 @@ html[data-theme="dark"] .workspace-field :is(input, select, textarea) { backgrou
   .workspace-search__text { flex: none; }
   .workspace-search kbd { display: none; }
   .workspace-secondary { position: fixed; inset: auto 0 0 0; z-index: 60; display: grid; container-type: inline-size; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-1); padding: var(--space-3) var(--space-1) calc(var(--space-3) + env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--line); border-radius: 0; background: var(--surface); box-shadow: 0 -8px 24px -18px rgba(20, 51, 65, .5); }
-  .workspace-secondary > a { flex-direction: column; gap: 3px; min-width: 0; min-height: 54px; padding: var(--space-3) 0; font-size: var(--text-xs); }
+  .workspace-openevidence { padding: 0 var(--space-5); font-size: var(--text-sm); }
+  .workspace-utilities__badge { position: absolute; top: -2px; right: 0; }
+  .workspace-secondary > a { position: relative; flex-direction: column; gap: 3px; min-width: 0; min-height: 54px; padding: var(--space-3) 0; font-size: var(--text-xs); }
   .workspace-secondary > a > span { font-size: min(var(--text-xs), 4.4cqi); }
+  /* Beside the icon: under the label it would be a third row. */
+  .workspace-secondary > a[target]::after { position: absolute; top: 9px; left: calc(50% + 12px); margin: 0; }
   .workspace-secondary > a .nav-ico { display: block; width: 22px; height: 22px; }
   .workspace-secondary > a[aria-current="page"], html[data-theme="dark"] .workspace-secondary > a[aria-current="page"] { background: var(--accent-soft); color: var(--accent-ink); box-shadow: inset 0 0 0 1px rgb(var(--cobalt-500)); }
   .workspace-utilities > summary { margin-right: -7px; padding: var(--space-4) var(--space-5); }
@@ -341,17 +351,6 @@ html[data-theme="dark"] .workspace-field :is(input, select, textarea) { backgrou
   .reference-surface > .workspace-heading > button { grid-area: 1 / 2 / span 2; }
 }
 
-/* Three outside references as one quiet line of links, a step below the navigation. A label starts at its
-   narrowest width and grows back to one line when the row has room, so it wraps only on the narrowest phones
-   or with enlarged text. The focus ring stays inside the row. */
-.workspace-external { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); margin: 0 -6px; }
-.workspace-external__link { flex: 1 0 auto; display: flex; align-items: center; width: min-content; max-width: max-content; min-height: 44px; padding: 0 var(--space-3); border-radius: var(--radius-sm); color: var(--ink-2); font: 500 var(--text-sm)/var(--leading-tight) var(--font-sans); text-decoration: none; }
-.workspace-external__link:hover { color: var(--ink); text-decoration: underline; }
-.workspace-external__link:focus-visible { outline-offset: -2px; }
-@media (max-width: 480px) {
-  .workspace-external { justify-content: space-between; gap: 0; margin-inline: -4px; }
-  .workspace-external__link { padding-inline: var(--space-2); font-size: var(--text-xs); }
-}
 .reference-group { margin: var(--space-12) 0; }
 /* The topic count stays on the title's first line, as before. The title may now break inside a word, so it
    shrinks to the space the count leaves instead of holding the width of its longest word: at 200 % text zoom
@@ -540,7 +539,7 @@ div.reading-index .reference-headline { font-size: var(--text-sm); }
 /* Links that leave the app need internet: an arrow-out marker, read aloud as the new tab it opens (a browser
    without content alternatives keeps the silent one). The zero-width character is what makes Chromium expose the
    wording; overflow keeps the marker on the baseline. A whole-pixel size keeps marks side by side alike. */
-:is(.workspace-external, .reference-surface, .tools-surface, .trials-surface, .trial-details) a[target="_blank"]::after { content: ''; content: '\200b' / ' (opens in a new tab)'; display: inline-block; flex-shrink: 0; width: .8em; width: round(.8em, 1px); height: .8em; height: round(.8em, 1px); overflow: hidden; margin-left: var(--space-2); vertical-align: -.05em; background: currentColor; -webkit-mask: var(--icon-external) center / contain no-repeat; mask: var(--icon-external) center / contain no-repeat; }
+:is(.workspace-header, .workspace-secondary, .reference-surface, .tools-surface, .trials-surface, .trial-details) a[target="_blank"]::after { content: ''; content: '\200b' / ' (opens in a new tab)'; display: inline-block; flex-shrink: 0; width: .8em; width: round(.8em, 1px); height: .8em; height: round(.8em, 1px); overflow: hidden; margin-left: var(--space-2); vertical-align: -.05em; background: currentColor; -webkit-mask: var(--icon-external) center / contain no-repeat; mask: var(--icon-external) center / contain no-repeat; }
 .workspace-offline { margin: 0; }
 .workspace-offline:not(:empty) { width: fit-content; margin: 0 0 var(--space-4); padding: var(--space-2) var(--space-6); border-radius: var(--radius-pill); background: var(--caution-soft); color: var(--caution); font-size: var(--text-sm); font-weight: 600; }
 
@@ -551,6 +550,8 @@ div.reading-index .reference-headline { font-size: var(--text-sm); }
 /* Six motor scores keep 44 px tiles down to 360 px: the rows give up some inset on narrow phones, and below
    360 px a row of five or more scores wraps to three per line. */
 @media (max-width: 389px) { .nihss-row { padding-inline: var(--space-2); } }
+/* The mark alone names the site here, which leaves the bar one row. */
+@media (max-width: 379px) { .workspace-brand__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 @media (max-width: 359px) { .nihss-options:has(> :nth-child(5)) { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* Short viewports (phone landscape, 200-400% zoom; with the nav docked, up to 520 px): the header scrolls
@@ -589,7 +590,7 @@ div.reading-index .reference-headline { font-size: var(--text-sm); }
   .workspace-secondary > a[aria-current="page"],
   :is(.reading-index, .calc-index) button[aria-current="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
   .nihss-option input:checked + span :is(b, small) { color: HighlightText; }
-  :is(.workspace-external, .reference-surface, .tools-surface, .trials-surface, .trial-details) a[target="_blank"]::after { forced-color-adjust: none; background: LinkText; }
+  :is(.workspace-header, .workspace-secondary, .reference-surface, .tools-surface, .trials-surface, .trial-details) a[target="_blank"]::after { forced-color-adjust: none; background: LinkText; }
   .quick-search a[data-active="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
 }
 
@@ -671,7 +672,7 @@ html[data-theme="dark"] .workspace-inline-links > button { color: rgb(var(--link
   :is(.reading-split, .calc-split) { display: block; }
   /* .workspace-secondary is named in its own right: docked below the content (768 px and below) the nav is rendered
      after <main>, not inside the header, so hiding the header no longer takes it off the paper with it. */
-  :is(.workspace-skip, .workspace-header, .workspace-secondary, .workspace-external, .workspace-offline, .workspace-update, .reference-index, .reading-index, .calc-index) { display: none; }
+  :is(.workspace-skip, .workspace-header, .workspace-secondary, .workspace-offline, .workspace-update, .reference-index, .reading-index, .calc-index) { display: none; }
   :is(body, .workspace-shell) { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
   /* The search dialog is painted in the top layer, so it reprints over every page of whatever is underneath, its
      result list cut off at its own height cap and its query missing from page two on. Printing with it open is a

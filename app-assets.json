@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "appVersion": "8.0.0",
+  "appVersion": "8.1.0",
   "buildTarget": "public",
   "entry": "app.js",
   "initial": [
@@ -12,9 +12,9 @@
   "files": [
     {
       "path": "app.js",
-      "bytes": 24614,
-      "gzipBytes": 8191,
-      "sha256": "0f4a5d9d04bf9ad11e26772ed2a3fe88f1506c1ca9937695d82c91bae6481048"
+      "bytes": 24698,
+      "gzipBytes": 8224,
+      "sha256": "3bc7bb8f4f22ffa8df045c66332934815416a6054c3da87bacfbcc7f9ed7a7e0"
     },
     {
       "path": "chunks/chunk-2Y476VIU.js",
@@ -65,10 +65,10 @@
       "sha256": "f5108fee7241e909ac4e57bff69013233b5af350e15dc928e9b0730c691fa493"
     },
     {
-      "path": "chunks/QuickSearch-SAHMMTIQ.js",
-      "bytes": 23184,
-      "gzipBytes": 9674,
-      "sha256": "ad1783f1d15cfcf8db361ca368f572c79c951185b80403398e906e8ceaeba3e0"
+      "path": "chunks/QuickSearch-MGSHO3HJ.js",
+      "bytes": 23086,
+      "gzipBytes": 9640,
+      "sha256": "45acc2df5033393d9877d9689416b6c45bb2b793b50aab792f212af6450e578b"
     },
     {
       "path": "chunks/Reference-63Q24LBE.js",

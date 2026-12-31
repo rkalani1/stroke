@@ -20,7 +20,7 @@ Read [content maintenance](CONTRIBUTING-content.md), [clinical trace](docs/clini
 
 ## Required checks and boundaries
 
-- Keep the header link to the external Telestroke Map. New clinical-source conflicts require owner adjudication before release.
+- Keep the Map tab, which links to the external telestroke map. New clinical-source conflicts require owner adjudication before release.
 - Verify changed arithmetic independently against authoritative applicable primary sources. Preserve units, input validation, exact caps, rounding and total/bolus/infusion consistency. Recommendation logic additionally requires population, missing-data, safety and correction review; tests do not certify clinical validity.
 - Keep unknown, invalid, negative, positive and reviewed states distinct. Context changes invalidate incompatible outputs while retaining entered values for reconciliation. Explicit decisions, consent, administration and procedure timestamps cannot attest one another.
 - Entries stay in memory: no storage, patient data in URLs, logs or telemetry, automatic clipboard writes, AI runtime or external core dependency.

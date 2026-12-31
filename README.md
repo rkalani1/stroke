@@ -1,6 +1,6 @@
 # Stroke
 
-A small website for stroke clinicians. It has four pages: **Calculators**, **Trials**, **Evidence** and **FTE**. It opens on Calculators, runs in the browser and works offline once it is installed.
+A small website for stroke clinicians. Its tabs are **Calculators**, **Map** (the separate telestroke map, in a new browser tab), **Trials** and **Evidence**. The **FTE calculator** is under **More**. It opens on Calculators, runs in the browser and works offline once it is installed.
 
 **The public build is a synthetic demo. Do not enter PHI, identifiers, real encounter details or confidential information. It is not an approved clinical tool, medical advice, or an institutional system.**
 
@@ -33,8 +33,9 @@ A planner that adds up faculty effort for one year from example departmental wei
 ### On every page
 
 - **Search** (`Ctrl/⌘ K`) covers calculators, evidence, studies and trials. It understands common abbreviations and brand names.
-- **Privacy.** Entries are held in memory only. A reload clears them. Nothing is stored or sent. The browser keeps the offline files and the theme choice. The links to the Telestroke Map, UpToDate Expert AI and OpenEvidence carry no entries.
-- **More** holds the theme, the install option, the version and the offline status.
+- **Privacy.** Entries are held in memory only. A reload clears them. Nothing is stored or sent. The browser keeps the offline files and the theme choice. The links to the Map (telestroke sites) and OpenEvidence carry no entries.
+- **OpenEvidence** has its own button in the top bar and opens in a new browser tab.
+- **More** holds the FTE calculator, the theme, the install option, the version and the offline status.
 
 The Encounter and Protocols tabs were removed on 2026-12-30 (8.0.0). An old link to an Encounter calculator opens the same calculator here, and the old Encounter address opens Calculators. Links to an Encounter section or a protocol open a page that says it was retired.
 

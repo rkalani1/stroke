@@ -1,6 +1,6 @@
 {
   "name": "stroke",
-  "version": "8.0.0",
+  "version": "8.1.0",
   "description": "Stroke calculators, a trial screener, an evidence reference and an FTE planner.",
   "engines": {
     "node": ">=22"
