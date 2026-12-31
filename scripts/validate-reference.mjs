@@ -57,6 +57,7 @@ export function validateClinicalReference(data, { now = new Date() } = {}) {
     }
     if (kind === 'topics') {
       if (record.atAGlance !== undefined && (!Array.isArray(record.atAGlance) || record.atAGlance.length < 3 || record.atAGlance.length > 8 || !record.atAGlance.every(row => row && ['situation', 'action', 'grade'].every(field => text(row[field])) && Object.keys(row).length === 3))) fail('atAGlance must be 3–8 rows of situation, action and grade');
+      if (record.alerts !== undefined && (!Array.isArray(record.alerts) || !record.alerts.length || !record.alerts.every(alert => alert && ['text', 'label', 'url'].every(field => text(alert[field])) && Object.keys(alert).length === 3 && record.sources?.some(source => source?.url === alert.url)))) fail('alerts must be a nonempty list of text, label and url, each url one of this card\'s sources');
       if (record.doses !== undefined) {
         // Every dose names its limits and cites a source that is on this card.
         const { basis, rows } = record.doses || {}, urls = new Set((record.sources || []).map(source => source?.url));

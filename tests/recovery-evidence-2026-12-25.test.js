@@ -131,7 +131,7 @@ describe('2026 AHA/ASA rehabilitation guideline', () => {
     }
   });
   it('is disclosed as not reviewed on the recovery cards that do not use it', () => {
-    for (const id of ['aphasia', 'visual-recovery', 'psychosocial-recovery']) {
+    for (const id of ['visual-recovery', 'psychosocial-recovery']) {
       expect(topic(id).caution, id).toContain('The August 2026 AHA/ASA rehabilitation guideline was not reviewed.');
       expect(urls(topic(id)), id).toContain(pubmed('42657476'));
     }

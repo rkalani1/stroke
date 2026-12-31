@@ -128,12 +128,12 @@ describe('r3 ev-prevrec: recovery, inpatient and antiamyloid cards', () => {
   it('discloses the unreviewed 2026 AHA/ASA rehabilitation guideline on the motor and driving cards', () => {
     // PMID 42657476 abstract: "Key updates include new and revised recommendations ... safe return to work and driving."
     // 2026-12-25: AHA's summary for physical therapists was read, so the motor card says what was read instead of "not reviewed".
-    expect(topic('motor-recovery').caution).toContain("Of the August 2026 AHA/ASA rehabilitation guideline, only AHA's summary for physical therapists was read; it gives no classes or levels.");
+    expect(topic('motor-recovery').caution).toContain('From the August 2026 AHA/ASA rehabilitation guideline, this card uses only AHA’s summaries for physical and occupational therapists, which give no classes or levels; the guideline itself was not read.');
     expect(topic('driving-work').caution).toContain('The August 2026 AHA/ASA rehabilitation guideline, which revises return-to-work and driving recommendations, was not reviewed.');
     // Currency 2026-10-31 (recovery-populations#9): the abstract lists fall prevention, comorbidities and caregiver support among
     // key updates, so the unreviewed-guideline access note now also shows on the psychosocial and primary-care cards.
     // 2026-12-25: + aphasia and visual recovery (not reviewed) and rehabilitation access (AHA's summary for physical therapists).
-    expect(coverage('aha-stroke-rehabilitation-2026').topicIds).toEqual(['recovery', 'motor-recovery', 'driving-work', 'psychosocial-recovery', 'poststroke-primary-care', 'aphasia', 'visual-recovery', 'rehab-access']);
+    expect(coverage('aha-stroke-rehabilitation-2026').topicIds).toEqual(['recovery', 'motor-recovery', 'driving-work', 'psychosocial-recovery', 'poststroke-primary-care', 'poststroke-dysphagia', 'aphasia', 'visual-recovery', 'rehab-access']);
     for (const id of ['motor-recovery', 'driving-work']) expect(source(topic(id), '42657476'), id).toBeTruthy();
   });
 });

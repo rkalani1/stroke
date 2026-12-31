@@ -515,13 +515,14 @@
     "year": 2026,
     "type": "Guideline",
     "checkedAt": "2026-12-25",
-    "access": "PubMed record and abstract read: published online 2026-08-27 (Stroke 2026;57(10):e514–e658); replaces the 2016 guideline; literature since 2016 searched June–October 2025, so later evidence is not reflected. No PMC copy; recommendations not reviewed or quoted. A correction was published 2026-10-26 (PMID 42932410; Stroke 2026;57(11):e700–e701); its content was not reviewed. AHA's three-page summary for physical therapists (no classes or levels) was read 2026-12-25; no other part of the guideline was.",
+    "access": "PubMed record and abstract read: published online 2026-08-27 (Stroke 2026;57(10):e514–e658); replaces the 2016 guideline; literature since 2016 searched June–October 2025, so later evidence is not reflected. No PMC copy; recommendations not reviewed or quoted. A correction was published 2026-10-26 (PMID 42932410; Stroke 2026;57(11):e700–e701); its content was not reviewed. AHA's summaries for physical therapists (read 2026-12-25), speech-language pathologists and occupational therapists (read 2026-12-31) give no classes or levels; no other part of the guideline was read.",
     "topicIds": [
       "recovery",
       "motor-recovery",
       "driving-work",
       "psychosocial-recovery",
       "poststroke-primary-care",
+      "poststroke-dysphagia",
       "aphasia",
       "visual-recovery",
       "rehab-access"

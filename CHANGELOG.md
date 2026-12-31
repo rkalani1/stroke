@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## v8.3.0 — 2026-12-31 — December device alerts and an evidence update
+
+- **FDA device alerts now lead their cards.** The appendage closure card carries the December 2026 alerts on WATCHMAN FLX delivery sheaths and
+  ECLIPTIS clips. The neurointerventional card carries two on Philips Allura and Azurion angiography systems.
+- **Blood pressure**: two newly approved add-on drugs (baxdrostat and lorundrostat) and the approved triple pill, with
+  potassium and sodium added to the monitoring advice.
+- **Recovery**: swallowing therapy, supported communication, hearing checks and mirror therapy, from AHA summaries of the
+  2026 rehabilitation guideline.
+- **Chronic subdural hematoma**: the card now says that a correction to MEMBRANE exists and could not be read.
+
 ## v8.2.0 — 2026-12-31 — Drug doses in Evidence
 
 - **Three cards now carry doses**: blood pressure drugs (labetalol, nicardipine, clevidipine), reversal of
