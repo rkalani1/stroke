@@ -15,7 +15,7 @@ const Tools = lazy(() => import('./Tools.jsx'));
 // Loaded from the calculators chunk: a chunk of its own splits the shared field code and grows the first download.
 const Fte = lazy(() => import('./Tools.jsx').then(module => ({ default: module.Fte })));
 const QuickSearch = lazy(() => import('./components/QuickSearch.jsx'));
-const APP_VERSION = '8.1.0';
+const APP_VERSION = '8.2.0';
 const getPublicDemoMode = () => {
   if (BUILD_PUBLIC_DEMO) return true;
   return /(^|\.)github\.io$/i.test(window.location.hostname || '');

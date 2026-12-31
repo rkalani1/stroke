@@ -20,7 +20,7 @@ const studySources = () => Object.fromEntries(read('src/reference/study-sources.
 describe('r3 ev-evt: systems of care and reperfusion overview', () => {
   it('validates against the reference contract on the review date', () => {
     // Review cutoff 2026-12-25: the date of the latest re-read sources.
-    expect(validateClinicalReference(data, { now: new Date('2026-12-25T23:59:59Z') })).toEqual([]);
+    expect(validateClinicalReference(data, { now: new Date('2026-12-31T23:59:59Z') })).toEqual([]);
   });
 
   it('rural-telestroke keeps each EMS destination grade inside its own setting (evt-a-systems#0)', () => {

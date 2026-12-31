@@ -430,7 +430,13 @@
       "tranexamic acid",
       "aminocaproic acid",
       "tongue swelling",
-      "airway"
+      "airway",
+      "drug doses",
+      "TXA",
+      "Amicar",
+      "methylprednisolone",
+      "diphenhydramine",
+      "famotidine"
     ],
     "summary": "Neurological worsening during or after IVT: stop any running thrombolytic and get an emergent CT. If hemorrhage is suspected or seen, follow your local post-lytic ICH protocol: send urgent labs including fibrinogen, and correct the fibrinolytic coagulopathy early — the mainstay of treatment, though based on expert opinion (AHA 2017). Angioedema occurred in about 1% (6 patients per arm) with tenecteplase or alteplase in ATTEST-2; assess the airway first. Teams must be ready to treat bleeding and angioedema (AHA 2026, COR 1).",
     "atAGlance": [
@@ -460,6 +466,111 @@
         "grade": "von Kummer 2015, Stroke"
       }
     ],
+    "doses": {
+      "basis": "The bleeding doses are NCS/SCCM recommendations from 2016, reprinted in 2026 without a new review, and an AHA/ASA 2017 schedule as adapted in a review. The angioedema doses come from case reports, and those drugs may not work: protect the airway without waiting for a response. The dose tables of the AHA/ASA 2026 guideline have not been read. Check each dose with your local protocol or pharmacy.",
+      "rows": [
+        {
+          "drug": "Cryoprecipitate",
+          "use": "Symptomatic ICH within 24 h of a thrombolytic",
+          "dose": "10 single-donor units IV (two pools, if your blood bank pools 5)",
+          "limits": "Stop the thrombolytic. Send fibrinogen at once, but do not wait for the result. Recheck after treatment; if it is below 150 mg/dL, give more (very low quality). Watch for a transfusion reaction or lung injury.",
+          "cites": [
+            {
+              "label": "NCS/SCCM 2016, reprinted 2026 · Conditional, low quality",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42786382/"
+            },
+            {
+              "label": "Fibrinogen and risks: Charbonnier 2021",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/33633661/"
+            }
+          ]
+        },
+        {
+          "drug": "Tranexamic acid",
+          "use": "Symptomatic ICH after a thrombolytic, if cryoprecipitate is contraindicated or delayed",
+          "dose": "10–15 mg/kg IV over 20 min",
+          "limits": "In place of cryoprecipitate, not on top of it. The guideline gives no maximum or repeat dose. Risk of thrombosis.",
+          "cites": [
+            {
+              "label": "NCS/SCCM 2016, reprinted 2026 · Conditional, very low quality",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42786382/"
+            },
+            {
+              "label": "Risks: Charbonnier 2021",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/33633661/"
+            }
+          ]
+        },
+        {
+          "drug": "Aminocaproic acid",
+          "use": "Symptomatic ICH after a thrombolytic, if cryoprecipitate is contraindicated or delayed and tranexamic acid is not used",
+          "dose": "4 g IV over the first hour, then 1 g/h for 8 h",
+          "limits": "This schedule is AHA/ASA 2017, as adapted in a review. NCS/SCCM gives 4–5 g IV with no infusion time. Risk of thrombosis.",
+          "cites": [
+            {
+              "label": "Charbonnier 2021",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/33633661/"
+            },
+            {
+              "label": "NCS/SCCM 2016, reprinted 2026 · Conditional, very low quality",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42786382/"
+            }
+          ]
+        },
+        {
+          "drug": "Methylprednisolone",
+          "use": "Angioedema after a thrombolytic",
+          "dose": "125 mg IV",
+          "limits": "Airway first; stop any running thrombolytic. May not work: do not wait for a response.",
+          "cites": [
+            {
+              "label": "Case report 2024",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/39158246/"
+            },
+            {
+              "label": "Case report 2019",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/30697429/"
+            }
+          ]
+        },
+        {
+          "drug": "Diphenhydramine",
+          "use": "Angioedema after a thrombolytic",
+          "dose": "50 mg IV",
+          "limits": "Give it IV, not by mouth. May not work: do not wait for a response.",
+          "cites": [
+            {
+              "label": "Case report 2019",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/30697429/"
+            },
+            {
+              "label": "Case report 2024",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/39158246/"
+            }
+          ]
+        },
+        {
+          "drug": "Famotidine",
+          "use": "Angioedema after a thrombolytic",
+          "dose": "20 mg IV",
+          "limits": "If swelling increases, call for airway help. Your local protocol may add epinephrine, which can raise BP suddenly and so the risk of bleeding. No epinephrine dose is given here, because none could be verified.",
+          "cites": [
+            {
+              "label": "Case report 2024",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/39158246/"
+            },
+            {
+              "label": "IV route: Theodorou 2024",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/38155474/"
+            },
+            {
+              "label": "Epinephrine risk: Duymun 2021",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/33441533/"
+            }
+          ]
+        }
+      ]
+    },
     "recommendations": [
       {
         "text": "Healthcare professionals are recommended to be prepared to treat potential emergent adverse effects of IVT, including bleeding complications and angioedema (which may cause partial airway obstruction), to reduce poor clinical outcomes.",
@@ -470,7 +581,7 @@
       }
     ],
     "consider": [
-      "Take cryoprecipitate, antifibrinolytic and angioedema drug doses from your local protocol; this card adds no doses.",
+      "Cryoprecipitate first; an antifibrinolytic only if it is contraindicated or delayed.",
       "Angioedema: protect the airway early, hold ACE inhibitors and follow your local angioedema protocol.",
       "Involve neurosurgery and hematology early. Manage BP, glucose and temperature as for ICH; the targets on the ICH card were set for spontaneous ICH, not for bleeding after thrombolysis."
     ],
@@ -499,6 +610,54 @@
         "type": "Report",
         "checkedAt": "2026-12-25",
         "access": "PubMed bibliographic record only (no abstract); criteria checked against an open-access paper that applies them."
+      },
+      {
+        "title": "Treatment of Antithrombotic-Associated Intracranial Hemorrhage in Adults: A Focused Guideline Update from the Neurocritical Care Society and the Society of Critical Care Medicine",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42786382/",
+        "year": 2026,
+        "type": "Guideline",
+        "checkedAt": "2026-12-31",
+        "access": "PMC full text (PMC13820244) read for the thrombolytic section of Table 2: 2016 recommendations that were not updated."
+      },
+      {
+        "title": "Intracranial Bleeding After Reperfusion Therapy in Acute Ischemic Stroke",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33633661/",
+        "year": 2021,
+        "type": "Report",
+        "checkedAt": "2026-12-31",
+        "access": "Full text read (PMC7900408), Table 4: adapted from the AHA/ASA 2017 statement, whose own table has not been read."
+      },
+      {
+        "title": "Angioedema Secondary to Tenecteplase Use in a Patient with Acute Ischemic Stroke: A Case Report",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39158246/",
+        "year": 2024,
+        "type": "Report",
+        "checkedAt": "2026-12-31",
+        "access": "Full text read (PMC11326057). One patient."
+      },
+      {
+        "title": "Angioedema after thrombolysis with tissue plasminogen activator: an airway emergency",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30697429/",
+        "year": 2019,
+        "type": "Report",
+        "checkedAt": "2026-12-31",
+        "access": "Full text read (PMC6345090). One patient, with a discussion of treatment."
+      },
+      {
+        "title": "Icatibant averting mechanical ventilation in acute ischemic stroke patient with alteplase-induced orolingual angioedema",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38155474/",
+        "year": 2024,
+        "type": "Report",
+        "checkedAt": "2026-12-31",
+        "access": "Full text read (PMC11235768) for the IV route of the first-line drugs. One patient."
+      },
+      {
+        "title": "Tissue Plasminogen Activator-Induced Angioedema Involving a Posterior Cerebral Artery Infarct: A Case Presentation",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33441533/",
+        "year": 2021,
+        "type": "Report",
+        "checkedAt": "2026-12-31",
+        "access": "Full text read (PMC7811978) for the risk with epinephrine. One patient. It misstates the routes in the AHA/ASA 2018 guideline, so it is not cited for doses."
       }
     ],
     "related": [
@@ -945,6 +1104,10 @@
       {
         "label": "GCS",
         "href": "#/tools/gcs"
+      },
+      {
+        "label": "Blood pressure drug doses",
+        "href": "#/evidence/acute-bp"
       }
     ]
   },

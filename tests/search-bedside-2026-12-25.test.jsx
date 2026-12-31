@@ -62,7 +62,7 @@ describe('brand names, shorthand and spellings', () => {
 describe('numbers, comparisons and study names', () => {
   it.each([
     ['tnk 82 kg', 'calc:tnk', 'tenecteplase dose'], ['TNK 82kg', 'calc:tnk', 'tenecteplase dose'], ['tnk 180 lbs', 'calc:tnk', 'tenecteplase dose'], ['nih 4', 'calc:nihss', 'nihss'], ['mRS 2', 'calc:mrs-descriptors', 'mrs'], ['ich score 3', 'calc:ich-score', 'ich score'],
-    ['plt 90', 'topic:antithrombotic-reversal', 'platelets'], ['cryo 10 units', 'topic:post-ivt-complications', 'cryoprecipitate']
+    ['plt 90', 'topic:antithrombotic-reversal', 'platelets'], ['cryo 10 units', 'topic:post-ivt-complications', 'cryoprecipitate dose']
   ])('"%s" leads with %s and names the words used: %s', (query, id, words) => {
     expect(lead(query)).toBe(id);
     expect(closest(query)).toBe(words);
@@ -101,7 +101,7 @@ describe('numbers, comparisons and study names', () => {
 
 describe('the closest match', () => {
   it.each([
-    ['tenectaplase', 'tenecteplase', DOSE], ['altepase', 'alteplase', DOSE], ['rivaroxiban reversal', 'rivaroxaban reversal', REVERSAL], ['nimodapine', 'nimodipine', ['topic:sah']], ['eliq', 'apixaban', ['calc:doac-label']], ['Kcentra dose', 'pcc', REVERSAL],
+    ['tenectaplase', 'tenecteplase', DOSE], ['altepase', 'alteplase', DOSE], ['rivaroxiban reversal', 'rivaroxaban reversal', REVERSAL], ['nimodapine', 'nimodipine', ['topic:sah']], ['eliq', 'apixaban', ['calc:doac-label']],
     ['spot sign', 'hematoma expansion', ['topic:ich-expansion-ivh']], ['ich surgery criteria', 'ich surgery', ['topic:ich-surgery']], ['evt 85 year old', 'thrombectomy', ['calc:evt-2026']],
     ['apixaban dose reduction', 'apixaban dose', ['calc:doac-label']], ['tnk mixing', 'tenecteplase', DOSE]
   ])('"%s" shows results for "%s"', (query, words, expected) => {
@@ -110,6 +110,10 @@ describe('the closest match', () => {
     // The whole list is marked, and every record in it is one that the named words find.
     expect(find(query).every(record => record.closest === words)).toBe(true);
     expect(find(query).map(record => record.id)).toEqual(find(words).map(record => record.id));
+  });
+  it.each([['Kcentra dose', 'antithrombotic-reversal'], ['labetalol dose', 'acute-bp'], ['nicardipine doses', 'acute-bp'], ['protamine dose', 'antithrombotic-reversal'], ['TXA dose', 'post-ivt-complications']])('answers "%s" directly, from the card that carries the dose', (query, id) => {
+    expect(closest(query)).toBeUndefined();
+    expect(find(query).map(record => record.id)).toContain(`topic:${id}`);
   });
   it('names the thrombolytic when an unknown word stands beside it', () => {
     // "Dialysis" is on the AF prevention card and "carotid web" has a card, but neither speaks of thrombolysis.

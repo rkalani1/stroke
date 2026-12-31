@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## v8.2.0 — 2026-12-31 — Drug doses in Evidence
+
+- **Three cards now carry doses**: blood pressure drugs (labetalol, nicardipine, clevidipine), reversal of
+  anticoagulants, and bleeding or angioedema after thrombolysis. Each dose shows its limits and links to its source.
+- **The cards say what the doses rest on.** The blood pressure doses come from reviews and trial protocols, not a
+  current guideline. Most reversal doses are 2016 recommendations that NCS/SCCM reprinted in 2026.
+- **No epinephrine dose is given** for angioedema after thrombolysis, because no source for one could be verified.
+
 ## v8.1.0 — 2026-12-31 — A simpler top bar
 
 - **Map is a tab, next to Calculators.** It opens the telestroke map in a new browser tab.

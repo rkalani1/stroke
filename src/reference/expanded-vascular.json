@@ -1280,7 +1280,10 @@
       "labetalol",
       "nicardipine",
       "clevidipine",
-      "Cleviprex"
+      "Cleviprex",
+      "Cardene",
+      "drug doses",
+      "BP drugs"
     ],
     "summary": "Before IVT <185/110 (AHA 2026, COR 1); EVT without IVT: ≤185/110 before the procedure (AHA 2026, 2a); after IVT <180/105 for at least 24 h (COR 1); during and for 24 h after EVT ≤180/105 (AHA 2026, 2a; ESO 2025 update: <180/105), but do not target SBP <140 for 72 h after successful (mTICI 2b–3) anterior-LVO EVT (COR 3: Harm). The ESO 2025 update also advises against SBP <140 in the first 24 h after successful EVT (high certainty): ENCHANTED2/MT (<120) worsened mRS (OR 1.37), OPTIMAL-BP (<140) lowered mRS 0–2 from 54.4 to 39.4%, and Cochrane 2026 (9 RCTs after IVT or EVT; intensive targets <160, mostly <140, vs mostly <180) found probably higher mortality (RR 1.19, 95% CI 1.08–1.32). HOPE (2026, post-guideline; open-label, stopped early, hypothesis-generating) favored reperfusion-guided targets but does not override COR 3: Harm. No reperfusion and <220/120: starting treatment in the first 48–72 h does not help; ≥220/120: benefit of starting treatment in the first 48–72 h uncertain (AHA 2026, 2b); a 15% reduction in the first 24 h may be reasonable (AHA/ACC 2025, 2b; ESO 2025 expert consensus: by <15% over 24 h). No routine prehospital lowering (AHA 2026, COR 3: No Benefit; ESO 2025, moderate certainty; INTERACT4 ischemic stroke cOR 1.30), and no prehospital nitroglycerin patch (AHA 2026, COR 3: Harm).",
     "atAGlance": [
@@ -1325,6 +1328,103 @@
         "grade": "AHA/ASA ICH 2026 · COR 1"
       }
     ],
+    "doses": {
+      "basis": "From reviews and trial protocols, not a current guideline: we could not open the drug-dose tables of the AHA/ASA 2026 guidelines or the current US drug labels. Check each dose with your local protocol or pharmacy.",
+      "rows": [
+        {
+          "drug": "Labetalol",
+          "use": "Before IVT",
+          "dose": "10–20 mg IV over 1–2 min; may repeat once",
+          "limits": "If BP stays above 185/110, do not give the thrombolytic. Not with asthma or COPD, severe bradycardia, second- or third-degree heart block without a pacemaker, cardiogenic shock, acute heart failure or cocaine toxicity.",
+          "cites": [
+            {
+              "label": "Gorelick 2019 (AHA/ASA 2018 doses)",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/33447751/"
+            },
+            {
+              "label": "Fugate 2010",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/21188266/"
+            },
+            {
+              "label": "Contraindications: 2026 review",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42830886/"
+            },
+            {
+              "label": "Contraindications: CLUE 2011",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/21707983/"
+            }
+          ]
+        },
+        {
+          "drug": "Labetalol",
+          "use": "After IVT or EVT, or in ICH",
+          "dose": "10–20 mg IV over 1–2 min; may repeat every 10–20 min; maximum 300 mg in 24 h, counting every dose",
+          "limits": "Not with asthma or COPD, severe bradycardia, second- or third-degree heart block without a pacemaker, cardiogenic shock, acute heart failure or cocaine toxicity. This schedule was written for care after reperfusion; a review that covers ICH repeats every 10 min with larger doses, to the same maximum. Published infusion rates disagree, so none is given.",
+          "cites": [
+            {
+              "label": "Fugate 2010",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/21188266/"
+            },
+            {
+              "label": "ICH: Wagstaff 2026",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/41260848/"
+            },
+            {
+              "label": "Contraindications: 2026 review",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42830886/"
+            },
+            {
+              "label": "Contraindications: CLUE 2011",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/21707983/"
+            }
+          ]
+        },
+        {
+          "drug": "Nicardipine",
+          "use": "Ischemic stroke or ICH",
+          "dose": "Start 5 mg/h IV, no bolus; raise by 2.5 mg/h every 5–15 min; maximum 15 mg/h",
+          "limits": "At goal, consider lowering to 3 mg/h to avoid hypotension. Not with advanced aortic stenosis or advanced liver failure; caution in milder liver disease. ATACH-2 (ICH) raised the rate every 15 min.",
+          "cites": [
+            {
+              "label": "Clark 2020",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/31077080/"
+            },
+            {
+              "label": "ATACH-2",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/27276234/"
+            },
+            {
+              "label": "Contraindications: 2026 review",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42830886/"
+            },
+            {
+              "label": "Contraindications: CLUE 2011",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/21707983/"
+            }
+          ]
+        },
+        {
+          "drug": "Clevidipine",
+          "use": "Ischemic stroke or ICH",
+          "dose": "Start 1–2 mg/h IV; double every 2–5 min; near the target, smaller steps every 5–10 min; maximum 21 mg/h",
+          "limits": "Some sources double every 90 seconds. Not with soy or egg allergy, disordered lipid metabolism or severe aortic stenosis. It is a 20% lipid emulsion: avoid it with propofol.",
+          "cites": [
+            {
+              "label": "Gorelick 2019 (AHA/ASA 2018 doses)",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/33447751/"
+            },
+            {
+              "label": "Clark 2020",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/31077080/"
+            },
+            {
+              "label": "Smaller steps and contraindications: 2010 review",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/20730061/"
+            }
+          ]
+        }
+      ]
+    },
     "recommendations": [
       {
         "text": "AIS patients with elevated BP who are otherwise eligible for IVT are recommended to have SBP lowered below 185 mmHg and DBP below 110 mmHg before initiating IVT therapy to reduce hemorrhagic complications.",
@@ -1367,7 +1467,7 @@
       "Treat hypertension early when a comorbid condition requires it (e.g., ACS, heart failure, aortic dissection, post-IVT sICH, preeclampsia; AHA 2026 COR 1); correct hypotension and hypovolemia. For neurological deterioration without IVT or EVT, ESO 2025 discourages routine vasopressors to raise BP (low certainty).",
       "Hold home oral antihypertensives while swallowing is unsafe; ESO advises against routinely continuing them in the acute phase."
     ],
-    "caution": "One number does not fit every pathway; ICH details and long-term targets are on their own cards. This card gives no drug doses: take the agent (for example labetalol, nicardipine or clevidipine) and its dose from your local protocol.",
+    "caution": "One number does not fit every pathway; ICH details and long-term targets are on their own cards. The doses come from reviews of older guidance.",
     "sources": [
       {
         "title": "2025 update to European Stroke Organisation (ESO) guideline on blood pressure management in acute ischaemic stroke and intracerebral haemorrhage",
@@ -1416,6 +1516,70 @@
         "type": "Guideline",
         "checkedAt": "2026-12-25",
         "access": "Recommendation 5.3.9.2-4 (p. 52) from the archived transcription; PubMed record checked. Title shortened: the full title names all 13 societies."
+      },
+      {
+        "title": "Management of blood pressure in stroke",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33447751/",
+        "year": 2019,
+        "type": "Report",
+        "checkedAt": "2026-12-31",
+        "access": "Full text read (PMC7803067), Table 2: a review summarizing the AHA/ASA 2018 guideline, since replaced. Its nicardipine step (2–5 mg/h) differs from every other source read and is not used."
+      },
+      {
+        "title": "Thrombolysis for cerebral ischemia",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21188266/",
+        "year": 2010,
+        "type": "Report",
+        "checkedAt": "2026-12-31",
+        "access": "Full text read (PMC3008863), Table 3. An old review; the only source read with a stroke-specific labetalol schedule after thrombolysis."
+      },
+      {
+        "title": "Blood Pressure Management in Neurologic Emergencies",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41260848/",
+        "year": 2026,
+        "type": "Report",
+        "checkedAt": "2026-12-31",
+        "access": "Full text read (PMC12768389), Box 1. A narrative review, not a guideline."
+      },
+      {
+        "title": "Collaborative Management Strategies for Drug Shortages in Neurocritical Care",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31077080/",
+        "year": 2020,
+        "type": "Report",
+        "checkedAt": "2026-12-31",
+        "access": "Full text read (PMC7222107), Table 4. A pharmacists’ review, not a guideline."
+      },
+      {
+        "title": "ATACH-2: intensive blood-pressure lowering in acute cerebral hemorrhage",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27276234/",
+        "year": 2016,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-31",
+        "access": "Full text read (PMC5345109) for the nicardipine schedule. A trial protocol, not a recommendation."
+      },
+      {
+        "title": "CLUE: IV nicardipine versus labetalol in the emergency department",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21707983/",
+        "year": 2011,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-31",
+        "access": "Full text read (PMC3219031) for the dose schedules and exclusions. It excluded stroke within 30 days."
+      },
+      {
+        "title": "Role of clevidipine butyrate in the treatment of acute hypertension in the critical care setting: a review",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20730061/",
+        "year": 2010,
+        "type": "Report",
+        "checkedAt": "2026-12-31",
+        "access": "Full text read (PMC2922306) for the smaller steps near the target and the contraindications, which it takes from the label. The current label has not been read."
+      },
+      {
+        "title": "Hypertensive crisis in the critically ill",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42830886/",
+        "year": 2026,
+        "type": "Report",
+        "checkedAt": "2026-12-31",
+        "access": "Full text read (PMC13634295), Table 2, for contraindications only."
       }
     ],
     "related": [
@@ -1457,7 +1621,19 @@
       "edoxaban",
       "Eliquis",
       "heparin",
-      "coumadin"
+      "coumadin",
+      "Kcentra",
+      "Balfaxar",
+      "FEIBA",
+      "aPCC",
+      "Praxbind",
+      "drug doses",
+      "enoxaparin",
+      "Lovenox",
+      "dalteparin",
+      "fondaparinux",
+      "activated charcoal",
+      "FFP"
     ],
     "summary": "Anticoagulant-associated ICH: stop the anticoagulant and reverse it as soon as ICH is diagnosed (AHA/ASA ICH 2026, COR 1), starting within 60 min of ED arrival (2a); antiplatelet-associated ICH: no platelet transfusion unless neurosurgery is planned (NCS/SCCM 2026, conditional; AHA/ASA 2022, COR 3: Harm for aspirin). Factor Xa inhibitor: 4F-PCC rather than andexanet (NCS/SCCM 2026, conditional); the AHA/ASA ICH 2026 algorithm lists 4F-PCC or aPCC (2b). Andexanet is not available in the US: sales ended by December 22, 2025, and the FDA revoked the license for reasons of safety, purity or potency. Unfractionated heparin: protamine (AHA/ASA ICH 2026, 2a); LMWH: protamine may be considered (2b) but reverses it only partially (AHA/ASA 2022). Small ICH: NCS/SCCM 2026 makes no recommendation on anticoagulant reversal; the AHA/ASA ICH 2026 recommendation names no size limit. Desmopressin: no recommendation (NCS/SCCM 2026); effect uncertain (AHA/ASA 2022, 2b).",
     "atAGlance": [
@@ -1502,6 +1678,183 @@
         "grade": "AHA/ASA ICH 2026"
       }
     ],
+    "doses": {
+      "basis": "The NCS/SCCM doses date from 2016. The 2026 update reprints them without a new review; for factor Xa inhibitors it prefers 4F-PCC to andexanet but sets no dose. The full text of the AHA/ASA ICH 2026 guideline has not been read. Check each dose with your local protocol or pharmacy.",
+      "rows": [
+        {
+          "drug": "4F-PCC",
+          "use": "Factor Xa inhibitor (off label)",
+          "dose": "50 units/kg IV",
+          "limits": "If taken within 3–5 half-lives, or with liver failure; aPCC 50 units/kg is the alternative. Studies used 25–50 units/kg. No maximum is stated for this use; the Kcentra label stops at 5,000 units for warfarin. 4F-PCC: not with DIC or heparin-induced thrombocytopenia; may not suit patients with a thromboembolic event in the past 3 months. aPCC: not with DIC or acute thrombosis.",
+          "cites": [
+            {
+              "label": "NCS/SCCM 2016, reprinted 2026 · Conditional, low quality",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42786382/"
+            },
+            {
+              "label": "Contraindications: Kcentra label",
+              "url": "https://www.fda.gov/media/85512/download"
+            },
+            {
+              "label": "Contraindications: FEIBA label",
+              "url": "https://www.fda.gov/media/78852/download"
+            }
+          ]
+        },
+        {
+          "drug": "4F-PCC (Kcentra)",
+          "use": "Warfarin, INR 2 or higher",
+          "dose": "INR 2 to <4: 25 units/kg, maximum 2,500 units\nINR 4–6: 35 units/kg, maximum 3,500 units\nINR >6: 50 units/kg, maximum 5,000 units",
+          "limits": "Use no more than 100 kg as the weight. Rate 0.12 mL/kg/min, maximum 8.4 mL/min. Give once, with vitamin K; recheck the INR at 15–60 min, then every 6–8 h. For a lower INR, see At a glance. Not with DIC or heparin-induced thrombocytopenia (it contains heparin). Boxed warning for thromboembolism: may not suit patients with a thromboembolic event in the past 3 months. NCS/SCCM suggests against reversal when cerebral venous thrombosis is the likely cause.",
+          "cites": [
+            {
+              "label": "Kcentra label",
+              "url": "https://www.fda.gov/media/85512/download"
+            },
+            {
+              "label": "INR checks and venous thrombosis: NCS/SCCM 2016, reprinted 2026",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42786382/"
+            }
+          ]
+        },
+        {
+          "drug": "Vitamin K",
+          "use": "Warfarin, with PCC",
+          "dose": "10 mg IV, infused over 30 min",
+          "limits": "Give it as soon as possible, with the PCC. Slow infusion lowers but does not remove the risk of an anaphylactoid reaction. Give another 10 mg IV if a repeat INR is still ≥1.4 at any time in the first 24–48 h.",
+          "cites": [
+            {
+              "label": "NCS/SCCM 2016, reprinted 2026 · Good practice statement",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42786382/"
+            },
+            {
+              "label": "Infusion time: Bekka 2024",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/38926082/"
+            }
+          ]
+        },
+        {
+          "drug": "Plasma (FFP)",
+          "use": "Warfarin, if PCC is unavailable or contraindicated",
+          "dose": "10–15 mL/kg IV, with vitamin K 10 mg IV",
+          "limits": "PCC is preferred (strong, moderate quality). Plasma is also suggested if the INR is still ≥1.4 in the first 24–48 h after PCC (conditional, low quality; no separate dose stated).",
+          "cites": [
+            {
+              "label": "NCS/SCCM 2016, reprinted 2026 · Conditional, low quality",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42786382/"
+            }
+          ]
+        },
+        {
+          "drug": "Idarucizumab",
+          "use": "Dabigatran",
+          "dose": "5 g IV, as two doses of 2.5 g",
+          "limits": "If taken within 3–5 half-lives, or longer with renal insufficiency. If significant bleeding continues, consider another dose, hemodialysis or both.",
+          "cites": [
+            {
+              "label": "NCS/SCCM 2016, reprinted 2026 · Strong, moderate quality",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42786382/"
+            }
+          ]
+        },
+        {
+          "drug": "aPCC or 4F-PCC",
+          "use": "Dabigatran, if idarucizumab is unavailable (off label)",
+          "dose": "50 units/kg IV of one of them",
+          "limits": "If taken within 3–5 half-lives, or longer with renal insufficiency. aPCC: not with DIC or acute thrombosis. 4F-PCC: not with DIC or heparin-induced thrombocytopenia; may not suit patients with a thromboembolic event in the past 3 months.",
+          "cites": [
+            {
+              "label": "NCS/SCCM 2016, reprinted 2026 · Conditional, low quality",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42786382/"
+            },
+            {
+              "label": "Contraindications: FEIBA label",
+              "url": "https://www.fda.gov/media/78852/download"
+            },
+            {
+              "label": "Contraindications: Kcentra label",
+              "url": "https://www.fda.gov/media/85512/download"
+            }
+          ]
+        },
+        {
+          "drug": "Protamine",
+          "use": "Unfractionated heparin infusion",
+          "dose": "1 mg IV per 100 units given in the previous 2–3 h; maximum single dose 50 mg",
+          "limits": "Give over at least 10 min. Severe allergic reactions, shock and pulmonary vasoconstriction can occur: be ready to treat them. If the aPTT stays high, repeat 0.5 mg per 100 units (conditional, low quality). More than 50 mg can itself impair clotting.",
+          "cites": [
+            {
+              "label": "NCS/SCCM 2016, reprinted 2026 · Strong, moderate quality",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42786382/"
+            },
+            {
+              "label": "Rate and reactions: Bekka 2024",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/38926082/"
+            }
+          ]
+        },
+        {
+          "drug": "Protamine",
+          "use": "Enoxaparin, treatment dose",
+          "dose": "Within 8 h: 1 mg per 1 mg of enoxaparin\nAt 8–12 h: 0.5 mg per 1 mg of enoxaparin\nMaximum single dose 50 mg",
+          "limits": "Slow IV over about 10 min; severe allergic reactions can occur. Reversal is only partial. Probably not needed after 3–5 half-lives. If life-threatening bleeding persists, or with renal insufficiency: a further 0.5 mg per 1 mg (conditional, very low quality).",
+          "cites": [
+            {
+              "label": "NCS/SCCM 2016, reprinted 2026 · Strong, moderate quality",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42786382/"
+            },
+            {
+              "label": "Partial reversal and reactions: Bekka 2024",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/38926082/"
+            }
+          ]
+        },
+        {
+          "drug": "Protamine",
+          "use": "Dalteparin, treatment dose",
+          "dose": "1 mg per 100 anti-Xa units given in the past 3–5 half-lives; maximum single dose 50 mg",
+          "limits": "Slow IV over about 10 min; severe allergic reactions can occur. Reversal is only partial. If life-threatening bleeding persists, or with renal insufficiency: a further 0.5 mg per 100 anti-Xa units (conditional, very low quality).",
+          "cites": [
+            {
+              "label": "NCS/SCCM 2016, reprinted 2026 · Strong, moderate quality",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42786382/"
+            },
+            {
+              "label": "Partial reversal and reactions: Bekka 2024",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/38926082/"
+            }
+          ]
+        },
+        {
+          "drug": "aPCC",
+          "use": "Fondaparinux, treatment dose (off label)",
+          "dose": "20 units/kg IV",
+          "limits": "Do not use protamine. Not with DIC or acute thrombosis. If aPCC is contraindicated or unavailable: recombinant factor VIIa 90 mcg/kg.",
+          "cites": [
+            {
+              "label": "NCS/SCCM 2016, reprinted 2026 · Conditional, low quality",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42786382/"
+            },
+            {
+              "label": "Contraindications: FEIBA label",
+              "url": "https://www.fda.gov/media/78852/download"
+            }
+          ]
+        },
+        {
+          "drug": "Activated charcoal",
+          "use": "Oral factor Xa inhibitor or dabigatran, within 2 h of the dose",
+          "dose": "50 g enterally",
+          "limits": "Only if intubated with enteral access, or at low risk of aspiration. Do not delay reversal for it.",
+          "cites": [
+            {
+              "label": "NCS/SCCM 2016, reprinted 2026 · Conditional, very low quality",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42786382/"
+            }
+          ]
+        }
+      ]
+    },
     "recommendations": [
       {
         "text": "ICH on an anticoagulant: stop it immediately and reverse it as soon as possible after diagnosis, matched to the drug and the remaining anticoagulation, to improve survival.",
@@ -1607,8 +1960,8 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/42786382/",
         "year": 2026,
         "type": "Guideline",
-        "checkedAt": "2026-12-25",
-        "access": "Abstract rechecked 2026-10-17: direction and population of the recommendations it summarizes. PMC full text (PMC13820244) read 2026-12-25: strengths and certainty confirmed; for Rec 2-1 the text says low certainty and Table 1 says very low."
+        "checkedAt": "2026-12-31",
+        "access": "Abstract rechecked 2026-10-17: direction and population of the recommendations it summarizes. PMC full text (PMC13820244) read 2026-12-25: strengths and certainty confirmed; for Rec 2-1 the text says low certainty and Table 1 says very low. Tables 1 and 2 re-read 2026-12-31 for the doses."
       },
       {
         "title": "FDA update on the safety of Andexxa (andexanet alfa)",
@@ -1641,6 +1994,30 @@
         "type": "Guideline",
         "checkedAt": "2026-12-25",
         "access": "PubMed abstract read 2026-12-25; full recommendations not read. It covers major bleeding in general, not ICH alone."
+      },
+      {
+        "title": "Kcentra (4-factor prothrombin complex concentrate) prescribing information",
+        "url": "https://www.fda.gov/media/85512/download",
+        "year": 2023,
+        "type": "Drug label",
+        "checkedAt": "2026-12-31",
+        "access": "Dosing, rate, contraindications and boxed warning read in the copy on the FDA site (file dated May 2023)."
+      },
+      {
+        "title": "FEIBA (activated prothrombin complex concentrate) prescribing information",
+        "url": "https://www.fda.gov/media/78852/download",
+        "year": 2024,
+        "type": "Drug label",
+        "checkedAt": "2026-12-31",
+        "access": "Contraindications and boxed warning read in the copy on the FDA site. The label covers hemophilia, not reversal."
+      },
+      {
+        "title": "Anticoagulation reversal (vitamin K, prothrombin complex concentrates, idarucizumab, andexanet-alpha, protamine)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38926082/",
+        "year": 2024,
+        "type": "Report",
+        "checkedAt": "2026-12-31",
+        "access": "Full text read (PMC11862798) for infusion times. A review, not a guideline or label."
       }
     ],
     "related": [
