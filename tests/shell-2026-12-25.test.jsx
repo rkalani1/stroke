@@ -71,8 +71,11 @@ describe('header and external links', { timeout: 60000 }, () => {
 
   it('opens the map and OpenEvidence in a new tab and never moves this page', async () => {
     await open('#/tools', { width: 1440, height: 760 });
-    await page.evaluate(() => { document.addEventListener('click', event => event.preventDefault()); window.scrollTo(0, 40); });
-    const y = await page.evaluate(() => scrollY);
+    await page.evaluate(() => { document.addEventListener('click', event => event.preventDefault()); });
+    // A page still laying out can put itself back at the top, so scroll until the position holds.
+    const hold = () => new Promise(done => { window.scrollTo(0, 40); setTimeout(() => done(scrollY), 100); });
+    let y = 0;
+    for (let tries = 0; !y && tries < 50; tries++) y = await page.evaluate(hold);
     expect(y).toBeGreaterThan(0);
     for (const name of ['Map', 'OpenEvidence']) {
       const link = page.locator(':is(.workspace-header, .workspace-secondary) a[target]', { hasText: name });

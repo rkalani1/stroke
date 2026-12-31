@@ -57,6 +57,12 @@ export function validateClinicalReference(data, { now = new Date() } = {}) {
     }
     if (kind === 'topics') {
       if (record.atAGlance !== undefined && (!Array.isArray(record.atAGlance) || record.atAGlance.length < 3 || record.atAGlance.length > 8 || !record.atAGlance.every(row => row && ['situation', 'action', 'grade'].every(field => text(row[field])) && Object.keys(row).length === 3))) fail('atAGlance must be 3–8 rows of situation, action and grade');
+      if (record.doses !== undefined) {
+        // Every dose names its limits and cites a source that is on this card.
+        const { basis, rows } = record.doses || {}, urls = new Set((record.sources || []).map(source => source?.url));
+        const complete = row => row && ['drug', 'use', 'dose', 'limits'].every(field => text(row[field])) && Object.keys(row).length === 5 && Array.isArray(row.cites) && row.cites.length > 0 && row.cites.every(cite => text(cite?.label) && urls.has(cite.url));
+        if (!text(basis) || !Array.isArray(rows) || !rows.length || !rows.every(complete) || new Set(rows.map(row => `${row.drug} ${row.use}`)).size !== rows.length) fail('doses must have a basis and unique rows of drug, use, dose, limits and cites from this card\'s sources');
+      }
       if (!['summary', 'caution'].every(field => text(record[field])) || !strings(record.consider) || record.consider.length < 2 || record.consider.length > 4) fail('summary, caution and 2–4 review questions required');
       if (!validRecommendations(record.recommendations)) fail('recommendations must be a nonempty list of {text, cor, loe, source, id} with unique ids');
       if (record.recommendations?.some(rec => !COR_VALUES.test(rec.cor))) fail('recommendation class must be ACC/AHA 1/2a/2b/3, GRADE Strong/Conditional, ICAA/WSO Strong/Weak or Statement');

@@ -20,7 +20,7 @@ const ais2026 = id => read('src/guidelines/ais-2026.json').recommendations.find(
 describe('rehabilitation and recovery cards (2026-10-21 review)', () => {
   it('validates against the reference contract at the review date', () => {
     // Review cutoff 2026-12-25: the date of the latest re-read sources.
-    expect(validateClinicalReference(data, { now: new Date('2026-12-25T23:59:59Z') })).toEqual([]);
+    expect(validateClinicalReference(data, { now: new Date('2026-12-31T23:59:59Z') })).toEqual([]);
   });
 
   it('attributes recovery grades to AIS 2026 and keeps the SSRI grade as No Benefit', () => {

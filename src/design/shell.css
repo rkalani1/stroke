@@ -605,6 +605,11 @@ html[data-theme="dark"] .workspace-inline-links > button { color: rgb(var(--link
 .reference-glance table { width: 100%; }
 .reference-glance :is(th, td) { padding: 0; text-align: left; vertical-align: top; }
 .reference-glance tr > :first-child { font-weight: 600; }
+.reference-doses > p { margin-bottom: var(--space-4); color: var(--ink-2); font-size: var(--text-sm); }
+.reference-doses :is(td, th) > :is(b, span) { display: block; }
+.reference-doses b { font-weight: 600; white-space: pre-line; }
+.reference-doses tbody :is(th, td) > span { margin-top: var(--space-1); color: var(--ink-2); font-size: var(--text-sm); font-weight: 400; }
+.reference-doses td > a { display: block; width: fit-content; padding-block: var(--space-2); }
 @media (min-width: 760px) {
   .reference-glance tbody > tr > * { padding-block: var(--space-4); border-top: 1px solid var(--line); }
   .reference-glance tr > :not(:last-child) { padding-right: var(--space-10); }

@@ -101,7 +101,7 @@ export function searchReference(records, query = '', setting = 'all') {
     let cached = texts.get(record);
     if (!cached) {
       cached = {
-        searchable: searchableText([record.id, record.title, record.category || '', record.question || '', record.summary || '', ...(record.atAGlance || []).flatMap(row => [row.situation, row.action]), ...(record.consider || []), record.caution || '', ...(record.recommendations || []).flatMap(rec => [rec.text, rec.id]), record.headline || '', record.population || '', record.comparison || '', record.result || '', record.later || '', ...record.keywords, ...record.sources.map(source => source.title)].join(' ')),
+        searchable: searchableText([record.id, record.title, record.category || '', record.question || '', record.summary || '', ...(record.atAGlance || []).flatMap(row => [row.situation, row.action]), ...(record.doses?.rows || []).flatMap(row => [row.drug, row.use, row.dose, row.limits]), ...(record.consider || []), record.caution || '', ...(record.recommendations || []).flatMap(rec => [rec.text, rec.id]), record.headline || '', record.population || '', record.comparison || '', record.result || '', record.later || '', ...record.keywords, ...record.sources.map(source => source.title)].join(' ')),
         exact: [record.id, record.title, ...record.keywords, ...(record.recommendations || []).map(rec => rec.id)].map(searchableText),
         title: ` ${searchableText(record.title)} `
       };
@@ -176,7 +176,7 @@ export function summarySentences(text) {
   return parts;
 }
 // The quick-answer cells break no line between a number and its unit ("within 1 h"), COR and its class, or before a dot.
-export const unbroken = value => value.replace(/(COR) (?=\d)|(\d) (?=(?:h|min|mL|mg)\b)| (?=·)/g, '$1$2\u00a0');
+export const unbroken = value => value.replace(/(COR) (?=\d)|(\d) (?=(?:h|min|mL|mg|units)\b)| (?=·)/g, '$1$2\u00a0');
 // A grade or source line without this library's record ids: "AHA 2026 · COR 1 · ais-2026-98, -84" shows as
 // "AHA 2026 · COR 1". Pages, sections, PICO questions and a guideline's own numbers ("Rec 1-1") stay.
 export const displaySource = value => unbroken(value.replace(/ · [a-z-]+-20\d\d-[\w.-]+(?:, -[\w.-]+)*/g, ''));
@@ -200,7 +200,9 @@ export function referenceText(record) {
   const recommendation = rec => { const label = recommendationLabels(rec); return `• ${rec.text} (${[label.cor, label.loe].filter(Boolean).join(', ')}; ${rec.source})`; };
   const recs = (record.recommendations || []).map(recommendation);
   const glance = (record.atAGlance || []).map(row => `• ${row.situation}: ${row.action} (${row.grade})`);
-  const body = record.summary ? [...(glance.length ? [`At a glance:\n${glance.join('\n')}`] : []), record.summary, ...(recs.length ? [`${recommendationGroups(record.recommendations).heading}:\n${recs.join('\n')}`] : []), ...record.consider.map(item => `• ${item}`), `Limits: ${record.caution}`] : [...(record.headline ? [`Key result: ${record.headline}`] : []), `Question: ${record.question}`, `Population: ${record.population}`, `Comparison: ${record.comparison}`, `Result: ${record.result}`, ...(record.later ? [`Later data: ${record.later}`] : []), `Limits: ${record.limits}`];
+  // A copied dose keeps its limits and source, and the note above it.
+  const doses = record.doses ? [`Doses: ${record.doses.basis}\n${record.doses.rows.map(row => `• ${row.drug} (${row.use}): ${row.dose.replaceAll('\n', '; ')}. ${row.limits} [${row.cites.map(cite => cite.label).join('; ')}]`).join('\n')}`] : [];
+  const body = record.summary ? [...(glance.length ? [`At a glance:\n${glance.join('\n')}`] : []), ...doses, record.summary, ...(recs.length ? [`${recommendationGroups(record.recommendations).heading}:\n${recs.join('\n')}`] : []), ...record.consider.map(item => `• ${item}`), `Limits: ${record.caution}`] : [...(record.headline ? [`Key result: ${record.headline}`] : []), `Question: ${record.question}`, `Population: ${record.population}`, `Comparison: ${record.comparison}`, `Result: ${record.result}`, ...(record.later ? [`Later data: ${record.later}`] : []), `Limits: ${record.limits}`];
   return [record.title, ...body, ...record.sources.map(source => `${source.title} (${source.year}; ${source.type}). ${source.url}\nSource checked ${source.checkedAt}: ${source.access}`)].join('\n\n');
 }
 const text = value => typeof value === 'string' && value.trim().length > 0;

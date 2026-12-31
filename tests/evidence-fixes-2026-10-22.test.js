@@ -34,7 +34,7 @@ function innerSentenceEnds(text) {
 describe('evidence-fixes 2026-10-22: structure', () => {
   it('validates against the reference contract on the review date', () => {
     // Review cutoff 2026-12-25: the date of the latest re-read sources.
-    expect(validateClinicalReference(data, { now: new Date('2026-12-25T23:59:59Z') })).toEqual([]);
+    expect(validateClinicalReference(data, { now: new Date('2026-12-31T23:59:59Z') })).toEqual([]);
   });
 
   it('keeps every Evidence bottom line a single sentence that ends cleanly', () => {

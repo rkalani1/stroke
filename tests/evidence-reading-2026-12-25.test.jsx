@@ -128,7 +128,7 @@ describe('an open Evidence topic', () => {
   it('shows grades and sources without the record ids that the copied text keeps', async () => {
     await open(phone, 'acute-bp');
     const topic = data.topics.find(record => record.id === 'acute-bp'), body = page.locator('[data-reference-id="acute-bp"] > .reference-body');
-    const lines = await body.locator('.reference-glance td:last-child, .reference-rec-source').allTextContents();
+    const lines = await body.locator('.reference-glance:not(.reference-doses) td:last-child, .reference-rec-source').allTextContents();
     expect(lines).toHaveLength(topic.atAGlance.length + topic.recommendations.length);
     for (const line of lines) { expect(line).toMatch(/\S/); expect(line).not.toMatch(/-20\d\d-/); }
     await body.locator(':scope > .reference-sources > summary').click();

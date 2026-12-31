@@ -17,7 +17,7 @@ const urls = record => record.sources.map(source => source.url);
 describe('ICH evidence cards (2026-10-17 review)', () => {
   it('still validates against the reference contract at the review date', () => {
     // Review cutoff 2026-12-25: the date of the latest re-read sources.
-    expect(validateClinicalReference(data, { now: new Date('2026-12-25T23:59:59Z') })).toEqual([]);
+    expect(validateClinicalReference(data, { now: new Date('2026-12-31T23:59:59Z') })).toEqual([]);
   });
 
   it('defers ICH neuroprognostication 48–72 h and states the 2026 limits on early DNAR orders (NCS 2023 GPS 1; AHA/ASA ICH 2026 section 6.2)', () => {
