@@ -15,12 +15,13 @@ const Tools = lazy(() => import('./Tools.jsx'));
 // Loaded from the calculators chunk: a chunk of its own splits the shared field code and grows the first download.
 const Fte = lazy(() => import('./Tools.jsx').then(module => ({ default: module.Fte })));
 const QuickSearch = lazy(() => import('./components/QuickSearch.jsx'));
-const APP_VERSION = '8.0.0';
+const APP_VERSION = '8.1.0';
 const getPublicDemoMode = () => {
   if (BUILD_PUBLIC_DEMO) return true;
   return /(^|\.)github\.io$/i.test(window.location.hostname || '');
 };
 const PUBLIC_DEMO_MODE = getPublicDemoMode();
+const NEW_TAB = { target: '_blank', rel: 'noopener noreferrer' };
 const MAP_URL = 'https://rkalani1.github.io/telestroke-expansion-map/';
 const UPDATE_READY_TEXT = 'A new version is ready. Updating reloads this page and clears its entries; finish or copy what you need first.';
 // macOS and iPadOS: Command is the shortcut modifier, and Control+K is the native
@@ -256,7 +257,7 @@ function App() {
   useEffect(() => {
     const main = document.getElementById('workspace-main'), at = document.activeElement, target = route.tool || route.focusId;
     const changed = shownSurface.current !== route.surface;
-    const left = changed && !target && (at === document.body || at.closest('[hidden]'));
+    const left = changed && !target && (at === document.body || at.closest('[hidden], .workspace-utilities'));
     shownSurface.current = route.surface;
     const focused = Boolean(left || searchOpener.current && (at === searchOpener.current || !main.contains(at)));
     if (focused) main.focus({ preventScroll: true });
@@ -337,24 +338,24 @@ function App() {
     // quick succession this still held the surface the first one left, and the second read as a tap on the tab
     // already open — scrolling to the top of a surface it was in fact opening, over the position being restored.
     const here = parseWorkspaceRoute(location.hash).surface;
-    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || parseWorkspaceRoute(link.hash).surface !== here) return;
+    if (!link || link.target || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || parseWorkspaceRoute(link.hash).surface !== here) return;
     window.scrollTo(0, 0); link.focus({ preventScroll: true });
   };
-  const primaryNav = <nav key="nav" className="workspace-secondary" aria-label="Primary navigation">{[['tools', '#/tools', 'Calculators'], ['trials', '#/trials', 'Trials'], ['evidence', '#/evidence', 'Evidence'], ['fte', '#/fte', 'FTE']].map(([surface, href, label]) => { const Icon = NAV_ICONS[surface]; return <a key={surface} href={href} aria-current={route.surface === surface ? 'page' : undefined}><Icon /><span>{label}</span></a>; })}</nav>;
+  // The map is another site: a tab that opens a browser tab, never marked as the current page.
+  const primaryNav = <nav key="nav" className="workspace-secondary" aria-label="Primary navigation">{[['tools', '#/tools', 'Calculators'], ['map', MAP_URL, 'Map'], ['trials', '#/trials', 'Trials'], ['evidence', '#/evidence', 'Evidence']].map(([surface, href, label]) => { const Icon = NAV_ICONS[surface]; return <a key={surface} href={href} aria-current={route.surface === surface ? 'page' : undefined} {...(surface === 'map' && NEW_TAB)}><Icon /><span>{label}</span></a>; })}</nav>;
+  const openEvidence = <a key="openevidence" className="workspace-openevidence" href="https://www.openevidence.com/" {...NEW_TAB}>OpenEvidence</a>;
   const failedUpdate = () => setUpdateReady({ message: 'Update failed. This version stays open; try again when connected.' });
-  const utilities = <details key="more" ref={utilitiesRef} className="workspace-utilities" onToggle={event => { if (event.currentTarget.open) setUtilitiesVisited(true); }}><summary aria-label={updateDeferred ? 'More utilities, update ready' : 'More utilities'}>More{updateDeferred && <span className="workspace-utilities__badge" aria-hidden="true">Update</span>}</summary><div className="utility-panel">{updateDeferred && <button type="button" className="utility-action utility-update" onClick={() => acceptUpdate().catch(failedUpdate)}>Update now · reloads and clears entries</button>}<label className="workspace-field utility-theme"><span>Theme</span><select aria-label="Theme" value={theme} onChange={e => { setThemePref(e.target.value); setTheme(e.target.value); }}>{[['auto', 'System'], ['light', 'Light'], ['dark', 'Dark']].map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></label>{utilitiesVisited && <SurfaceBoundary label="Install options"><Suspense fallback={<p role="status">Loading install options…</p>}><InstallAppButton installPrompt={installPrompt} isInstalled={isInstalled} onInstall={async () => { if (!installPrompt) return; try { await installPrompt.prompt(); const choice = await installPrompt.userChoice; if (choice.outcome === 'accepted') setInstalled(true); setInstallPrompt(null); } catch { setInstallPrompt(null); setOfflineStatus('The browser declined the install prompt; add it from the browser menu instead'); } }} /></Suspense></SurfaceBoundary>}<div className="utility-about"><p className="utility-shortcuts"><kbd>Ctrl</kbd>/<kbd>⌘</kbd> <kbd>K</kbd> search</p><p>Version {APP_VERSION}</p><p role="status">{offlineStatus}</p></div></div></details>;
-  const externalReferences = <nav className="workspace-external" aria-label="External references">{[[MAP_URL, 'Telestroke Map'], ['https://ai.uptodate.com/', 'UpToDate Expert AI'], ['https://www.openevidence.com/', 'OpenEvidence']].map(([href, label]) => <a key={label} className="workspace-external__link" href={href} target="_blank" rel="noopener noreferrer">{label}</a>)}</nav>;
+  const utilities = <details key="more" ref={utilitiesRef} className="workspace-utilities" onToggle={event => { if (event.currentTarget.open) setUtilitiesVisited(true); }}><summary aria-label={updateDeferred ? 'More utilities, update ready' : 'More utilities'}>More{updateDeferred && <span className="workspace-utilities__badge" aria-hidden="true">Update</span>}</summary><div className="utility-panel">{updateDeferred && <button type="button" className="utility-action utility-update" onClick={() => acceptUpdate().catch(failedUpdate)}>Update now · reloads and clears entries</button>}<a className="utility-action" href="#/fte" aria-current={route.surface === 'fte' ? 'page' : undefined} onClick={() => { utilitiesRef.current.open = false; }}>FTE calculator</a><label className="workspace-field utility-theme"><span>Theme</span><select aria-label="Theme" value={theme} onChange={e => { setThemePref(e.target.value); setTheme(e.target.value); }}>{[['auto', 'System'], ['light', 'Light'], ['dark', 'Dark']].map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></label>{utilitiesVisited && <SurfaceBoundary label="Install options"><Suspense fallback={<p role="status">Loading install options…</p>}><InstallAppButton installPrompt={installPrompt} isInstalled={isInstalled} onInstall={async () => { if (!installPrompt) return; try { await installPrompt.prompt(); const choice = await installPrompt.userChoice; if (choice.outcome === 'accepted') setInstalled(true); setInstallPrompt(null); } catch { setInstallPrompt(null); setOfflineStatus('The browser declined the install prompt; add it from the browser menu instead'); } }} /></Suspense></SurfaceBoundary>}<div className="utility-about"><p className="utility-shortcuts"><kbd>Ctrl</kbd>/<kbd>⌘</kbd> <kbd>K</kbd> search</p><p>Version {APP_VERSION}</p><p role="status">{offlineStatus}</p></div></div></details>;
   return <div className="app-shell workspace-shell" data-build={BUILD_TARGET_MARKER} data-demo={PUBLIC_DEMO_MODE ? 'synthetic' : 'private'} data-version={APP_VERSION} onClick={toTop}>
     <a className="workspace-skip" href="#workspace-main" onClick={event => { event.preventDefault(); const main = document.getElementById('workspace-main'); main?.focus(); main?.scrollIntoView({ block: 'start' }); }}>Skip to content</a>
-    <header className="workspace-header"><a className="workspace-brand" href="#/tools"><span className="workspace-mark" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg></span>Stroke</a>
+    <header className="workspace-header"><a className="workspace-brand" href="#/tools"><span className="workspace-mark" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg></span><span className="workspace-brand__name">Stroke</span></a>
       {/* The visible "Search" starts the accessible name (WCAG 2.5.3); the shortcut hint is decoration. */}
       <button type="button" className="workspace-search" onClick={openSearch} aria-keyshortcuts="Control+K Meta+K"><SearchIcon /><span className="workspace-search__text">Search</span><span className="sr-only"> calculators, evidence and trials</span><kbd aria-hidden="true">{MAC_LIKE ? '⌘K' : 'Ctrl K'}</kbd></button>
       {/* Docked at the lower edge (shell.css, 768 px and below) the nav is rendered after <main>, so Tab reaches it where it is
-          seen rather than ahead of the external references and every field it sits below (WCAG 2.4.3); the
-          header then holds the brand, Search and More in that order. Both branches are arrays, so crossing the breakpoint
+          seen rather than ahead of every field it sits below (WCAG 2.4.3); the
+          header then holds the brand, Search, OpenEvidence and More in that order. Both branches are arrays, so crossing the breakpoint
           reconciles More by key instead of remounting it with its panel. */}
-      {navDocked ? [utilities] : [primaryNav, utilities]}</header>
-    {externalReferences}
+      {navDocked ? [openEvidence, utilities] : [primaryNav, openEvidence, utilities]}</header>
     {/* Only a tab the worker controls has every screen offline; otherwise (a first visit until its download is complete,
         no service worker) the banner repeats the More panel's status, which says this tab needs internet. */}
     <p className="workspace-offline" role="status">{online ? '' : `Offline · ${navigator.serviceWorker?.controller ? 'the workspace still works; external and source links need internet' : offlineStatus}`}</p>

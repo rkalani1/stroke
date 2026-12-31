@@ -156,7 +156,7 @@ describe('offline and install copy', () => {
     for (const surface of ['Calculators', 'Trials', 'Evidence', 'FTE']) expect(offline).toContain(surface);
     // The removed tabs are not offered.
     expect(offline).not.toMatch(/Encounter|protocol|Epic|Pulsara/i);
-    expect(offline).toMatch(/<h2>Needs internet<\/h2><ul>[^]*Telestroke Map[^]*Source links[^]*new app version/);
+    expect(offline).toMatch(/<h2>Needs internet<\/h2><ul>[^]*Map and OpenEvidence[^]*Source links[^]*new app version/);
   });
   it('pre-paints the browser chrome in the theme surface colour, matching what app.js syncs later', () => {
     const toHex = match => `#${match.slice(1, 4).map(v => Number(v).toString(16).padStart(2, '0')).join('')}`.toUpperCase();
@@ -231,7 +231,7 @@ describe('shell behaviour in Chromium', { timeout: 60000 }, () => {
   it('names the current surface on <html> for the per-surface scroll padding', async () => {
     await open('#/tools');
     await poll(() => page.evaluate(() => document.documentElement.dataset.surface)).toBe('tools');
-    for (const [tab, surface] of [['Trials', 'trials'], ['Evidence', 'evidence'], ['FTE', 'fte']]) {
+    for (const [tab, surface] of [['Trials', 'trials'], ['Evidence', 'evidence']]) {
       await page.locator('nav[aria-label="Primary navigation"] a', { hasText: tab }).click();
       await poll(() => page.evaluate(() => document.documentElement.dataset.surface)).toBe(surface);
     }

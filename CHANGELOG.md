@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## v8.1.0 — 2026-12-31 — A simpler top bar
+
+- **Map is a tab, next to Calculators.** It opens the telestroke map in a new browser tab.
+- **OpenEvidence has its own button in the top bar.** It opens in a new browser tab.
+- **The FTE calculator moved under More.** Its address, `#/fte`, is unchanged.
+- **The UpToDate Expert AI link is gone**, from the page and from search. The row of outside links under the bar is gone too.
+
 ## v8.0.0 — 2026-12-30 — The Encounter and Protocols tabs are removed
 
 - **The Encounter and Protocols tabs are gone.** The Protocols tab still showed 2022 ICH guidance, and the Encounter

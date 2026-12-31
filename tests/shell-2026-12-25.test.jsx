@@ -58,28 +58,37 @@ const style = (selector, property) => page.locator(selector).first().evaluate((n
 const contrast = (...colours) => { const [a, b] = colours.map(colour => colour.match(/[\d.]+/g).slice(0, 3).map(Number).map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)).map(([r, g, b]) => .2126 * r + .7152 * g + .0722 * b).sort((x, y) => y - x); return (a + .05) / (b + .05); };
 
 describe('header and external links', { timeout: 60000 }, () => {
-  it('keeps the external links one line each in one 44 px row down to 360 px, and inside a 320 px screen', async () => {
-    await open('#/tools', { width: 360, height: 740 });
-    const row = () => page.locator('.workspace-external__link').evaluateAll(links => links.map(link => {
-      const { left, right, top, height } = link.getBoundingClientRect(), text = document.createRange();
-      text.selectNodeContents(link);
-      return { label: link.textContent, lines: text.getClientRects().length, left, right, top, height };
-    }));
-    for (const width of [360, 390, 820, 1440]) {
+  it('keeps the brand, Search, OpenEvidence and More on one row, 44 px high and inside the screen, from 320 px up', async () => {
+    await open('#/tools', { width: 1440, height: 740 });
+    for (const width of [1440, 980, 769, 768, 390, 360, 320]) {
       await page.setViewportSize({ width, height: 740 });
-      const links = await row();
-      expect(links.map(link => link.label)).toEqual(['Telestroke Map', 'UpToDate Expert AI', 'OpenEvidence']);
-      expect(links.map(link => [link.lines, link.height, link.top]), `${width} px`).toEqual(links.map(() => [1, 44, links[0].top]));
+      await expect.poll(() => page.locator('.workspace-secondary').evaluate(node => !!node.closest('.workspace-header'))).toBe(width > 768);
+      const boxes = await page.locator('.workspace-header > :is(a, button, details)').evaluateAll(nodes => nodes.map(node => { const { left, right, top, bottom, height } = node.getBoundingClientRect(); return { name: node.className, left, right, middle: Math.round((top + bottom) / 2), height }; }));
+      expect(boxes.map(box => box.name), `${width} px`).toEqual(['workspace-brand', 'workspace-search', 'workspace-openevidence', 'workspace-utilities']);
+      for (const box of boxes) { expect(Math.abs(box.middle - boxes[0].middle), `${width} px ${box.name}`).toBeLessThanOrEqual(1); expect(box.height).toBeGreaterThanOrEqual(44); expect(box.left).toBeGreaterThanOrEqual(0); expect(box.right).toBeLessThanOrEqual(width); }
     }
-    await page.setViewportSize({ width: 320, height: 640 });
-    for (const link of await row()) { expect(link.height).toBeGreaterThanOrEqual(44); expect(link.left).toBeGreaterThanOrEqual(0); expect(link.right).toBeLessThanOrEqual(320); }
+  });
+
+  it('opens the map and OpenEvidence in a new tab and never moves this page', async () => {
+    await open('#/tools', { width: 1440, height: 760 });
+    await page.evaluate(() => { document.addEventListener('click', event => event.preventDefault()); window.scrollTo(0, 40); });
+    const y = await page.evaluate(() => scrollY);
+    expect(y).toBeGreaterThan(0);
+    for (const name of ['Map', 'OpenEvidence']) {
+      const link = page.locator(':is(.workspace-header, .workspace-secondary) a[target]', { hasText: name });
+      expect([await link.getAttribute('target'), await link.getAttribute('rel'), await link.getAttribute('aria-current')]).toEqual(['_blank', 'noopener noreferrer', null]);
+      // By the mouse alone: the driver's own click may first scroll the page to a pinned element.
+      const { x, y: top, width, height } = await link.boundingBox();
+      await page.mouse.click(x + width / 2, top + height / 2);
+      expect(await page.evaluate(() => [scrollY, location.hash])).toEqual([y, '#/tools']);
+    }
   });
 
   it('tells screen readers that the external links open a new tab', async () => {
     await open('#/tools', { width: 390, height: 844 });
     const { nodes } = await (await context.newCDPSession(page)).send('Accessibility.getFullAXTree');
     const names = nodes.filter(node => node.role?.value === 'link').map(node => node.name.value);
-    for (const label of ['Telestroke Map', 'UpToDate Expert AI', 'OpenEvidence']) expect(names).toContain(`${label} (opens in a new tab)`);
+    for (const label of ['Map', 'OpenEvidence']) expect(names).toContain(`${label} (opens in a new tab)`);
   });
 
   for (const colorScheme of ['light', 'dark']) it(`outlines the current docked tab, not only by its tint (${colorScheme})`, async () => {
@@ -101,16 +110,16 @@ describe('header and external links', { timeout: 60000 }, () => {
     for (const [width, percent] of [[769, 100], [820, 100], [1024, 100], [1440, 100], [1024, 150], [1024, 200], [1280, 150], [1280, 200], [1440, 200], [390, 200], [390, 100], [320, 100]]) {
       await page.setViewportSize({ width, height: 800 });
       await enlarge(percent);
-      // The name's own text: its box could shrink under it.
-      const brand = await page.locator('.workspace-brand').evaluate(node => { const text = document.createRange(); text.selectNodeContents(node); return { right: text.getBoundingClientRect().right }; });
+      // The name's own text: its box could shrink under it. The narrowest phones show the mark alone.
+      const brand = await page.locator('.workspace-brand').evaluate(node => { const text = document.createRange(); text.selectNodeContents(node.lastChild.offsetWidth > 1 ? node : node.firstChild); return { right: text.getBoundingClientRect().right }; });
       const search = await box('.workspace-search'), nav = await box('.workspace-secondary'), more = await box('.workspace-utilities'), header = await box('.workspace-header');
       const at = `${width} px, ${percent}% text`;
       expect(Math.min(search.width, search.height), at).toBeGreaterThanOrEqual(44);
       expect(search.left, at).toBeGreaterThanOrEqual(brand.right);
       for (const [one, next] of width > 768 ? [[search, nav], [nav, more]] : [[search, more]]) expect(one.right <= next.left || one.bottom <= next.top, at).toBe(true);
       for (const part of width > 768 ? [nav, more] : [more]) expect(part.right <= header.right && part.bottom <= header.bottom, at).toBe(true);
-      // The word shows on every phone, and beside the four tabs from a tablet on.
-      if (percent === 100) expect((await box('.workspace-search__text')).width > 1, at).toBe(true);
+      // The word shows beside the four tabs from a tablet on; OpenEvidence leaves a phone room for the icon.
+      if (percent === 100 && width >= 820) expect((await box('.workspace-search__text')).width > 1, at).toBe(true);
       await page.locator('.workspace-utilities > summary').click();
       const panel = await box('.utility-panel');
       expect(panel.left >= 0 && panel.right <= width, `More panel at ${at}`).toBe(true);
@@ -225,7 +234,7 @@ describe('print and display settings', { timeout: 60000 }, () => {
     expect(await theme()).toBe('dark');
     await page.emulateMedia({ media: 'print' });
     await page.evaluate(() => dispatchEvent(new Event('beforeprint')));
-    expect(await page.evaluate(() => ['.workspace-header', '.workspace-secondary', '.workspace-external', '#calc-crcl'].filter(selector => document.querySelector(selector).checkVisibility()))).toEqual(['#calc-crcl']);
+    expect(await page.evaluate(() => ['.workspace-header', '.workspace-secondary', '#calc-crcl'].filter(selector => document.querySelector(selector).checkVisibility()))).toEqual(['#calc-crcl']);
     expect(await theme()).toBe('light');
     // White paper: fills are printed, so a page background would be too.
     expect(await page.evaluate(() => ['html', 'body', '.workspace-shell'].map(selector => getComputedStyle(document.querySelector(selector)).backgroundColor))).toEqual(Array(3).fill('rgba(0, 0, 0, 0)'));

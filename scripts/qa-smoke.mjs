@@ -54,7 +54,11 @@ export function qaClockStart(nowMs = Date.now()) {
   const today = new Date(nowMs); return new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate(), 20));
 }
 const go = (page, hash) => page.evaluate(next => { location.hash = next; }, hash);
-const surface = (page, name) => page.getByRole('link', { name, exact: true }).click();
+// FTE is in the More panel; the other pages are tabs.
+const surface = async (page, name) => {
+  if (name !== 'FTE') return page.getByRole('link', { name, exact: true }).click();
+  await page.locator('.workspace-utilities > summary').click(); await page.getByRole('link', { name: 'FTE calculator', exact: true }).click();
+};
 // A worksheet opened by its link, and its result line. Only the open worksheet renders in the two-pane layout.
 export async function openWorksheet(page, id) {
   await go(page, `#/tools/${id}`);
@@ -135,7 +139,7 @@ async function main() {
       const started = performance.now(); await page.goto(server.url); await page.locator('.supplementary-calculators .calc-result').first().waitFor(); report.metrics.usableCalculatorsMs = Math.round(performance.now() - started);
       report.metrics.initialJsTransferBytes = await page.evaluate(() => window.__qaResourceEntries().filter(x => new URL(x.name).pathname.endsWith('.js')).reduce((sum, x) => sum + x.transferSize, 0));
       assert.equal(await page.locator('.app-shell').getAttribute('data-demo'), 'synthetic'); assert.equal(new URL(page.url()).hash, '#/tools');
-      assert.deepEqual(await page.getByRole('navigation', { name: 'Primary navigation', exact: true }).getByRole('link').allInnerTexts(), ['Calculators', 'Trials', 'Evidence', 'FTE']);
+      assert.deepEqual(await page.getByRole('navigation', { name: 'Primary navigation', exact: true }).getByRole('link').allInnerTexts(), ['Calculators', 'Map', 'Trials', 'Evidence']);
       assert.equal(await page.locator('.calc-index button').count(), reference.data.calculators.length);
     });
     await check('keyboard skip keeps the route, moves focus and preserves entries', async () => {
@@ -344,8 +348,8 @@ async function main() {
     });
     await check('external references carry no entries; every clinical section lists its topics', async () => {
       await enterDose(page);
-      const links = page.getByRole('navigation', { name: 'External references', exact: true }).getByRole('link');
-      assert.deepEqual(await links.allTextContents(), ['Telestroke Map', 'UpToDate Expert AI', 'OpenEvidence']);
+      const links = page.locator(':is(.workspace-header, .workspace-secondary) a[target]');
+      assert.deepEqual(await links.allTextContents(), ['Map', 'OpenEvidence']);
       for (const link of await links.all()) { assert.equal(await link.getAttribute('target'), '_blank'); assert((await link.getAttribute('rel')).includes('noopener')); assert(!(await link.getAttribute('href')).includes('83')); }
       await surface(page, 'Evidence');
       const evidence = page.getByRole('region', { name: 'Evidence', exact: true });

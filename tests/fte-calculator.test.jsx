@@ -74,22 +74,24 @@ describe('FTE arithmetic', () => {
   });
 });
 
-describe('the FTE tab', { timeout: 60000 }, () => {
+describe('the FTE page', { timeout: 60000 }, () => {
   const field = start => page.getByLabel(new RegExp(`^${start}`));
   const result = () => page.locator('.fte-surface [role="status"]');
-  it('opens from the nav, totals as typed, keeps entries across tabs and clears them', async () => {
+  const openFte = async () => { await page.locator('.workspace-utilities > summary').click(); await page.getByRole('link', { name: 'FTE calculator', exact: true }).click(); };
+  it('opens from the More panel, totals as typed, keeps entries across tabs and clears them', async () => {
     await open('#/tools');
-    await page.getByRole('link', { name: 'FTE', exact: true }).click();
+    await openFte();
     await page.getByRole('heading', { level: 1, name: 'FTE calculator', exact: true }).waitFor();
     expect(await page.title()).toBe('Stroke · FTE calculator');
-    expect(await page.getByRole('link', { name: 'FTE', exact: true }).getAttribute('aria-current')).toBe('page');
+    // The panel closes, and the page takes the focus the link had.
+    expect(await page.locator('.workspace-utilities').evaluate(node => [node.open, node.querySelector('a').getAttribute('aria-current'), document.activeElement.id])).toEqual([false, 'page', 'workspace-main']);
     await field('Consult weeks').pressSequentially('2');
     expect(await result().textContent()).toBe('Total FTE: 3%');
     await field('Research \\(%\\)').pressSequentially('7,5');
     expect(await result().textContent()).toBe('Total FTE: 10.5%');
     await page.getByRole('link', { name: 'Calculators', exact: true }).click();
     await page.getByRole('heading', { level: 1, name: 'Calculators', exact: true }).waitFor();
-    await page.getByRole('link', { name: 'FTE', exact: true }).click();
+    await openFte();
     expect(await field('Consult weeks').inputValue()).toBe('2');
     await field('Clinic half-day sessions').pressSequentially('500');
     expect(await result().textContent()).toBe('Total not shown: correct the marked entry.');

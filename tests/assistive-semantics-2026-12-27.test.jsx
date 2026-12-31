@@ -72,8 +72,7 @@ const focused = () => page.evaluate(() => {
   const box = el.getBoundingClientRect();
   return {
     region: el.closest('.workspace-secondary') ? 'nav' : el.classList.contains('workspace-skip') ? 'skip'
-      : el.closest('.workspace-header') ? 'header' : el.closest('.workspace-external') ? 'external'
-      : el.closest('#workspace-main') ? 'main' : 'other',
+      : el.closest('.workspace-header') ? 'header' : el.closest('#workspace-main') ? 'main' : 'other',
     label: (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40),
     y: Math.round(box.top + window.scrollY)
   };
@@ -90,9 +89,9 @@ const FOCUSABLE = 'a[href], button, input, select, textarea, summary, [tabindex]
 // Sequential focus order is DOM order only while no element carries a positive tabindex, so the walk checks that too.
 const tabbables = scope => page.evaluate(([selector, within]) => [...document.querySelectorAll(within ? `${within} :is(${selector})` : selector)]
   .filter(el => el.checkVisibility() && !el.disabled && Number(el.getAttribute('tabindex') ?? 0) >= 0)
-  .map(el => ({ positive: Number(el.getAttribute('tabindex') ?? 0) > 0, nav: !!el.closest('.workspace-secondary'), main: !!el.closest('#workspace-main'), chrome: !!el.closest('.workspace-header, .workspace-external') })), [FOCUSABLE, scope]);
+  .map(el => ({ positive: Number(el.getAttribute('tabindex') ?? 0) > 0, nav: !!el.closest('.workspace-secondary'), main: !!el.closest('#workspace-main'), chrome: !!el.closest('.workspace-header') })), [FOCUSABLE, scope]);
 // The order the bands may appear in, once each: the docked bar comes after everything it is drawn below.
-const BANDS = ['skip', 'header', 'external', 'main', 'nav'];
+const BANDS = ['skip', 'header', 'main', 'nav'];
 const bandOrder = stops => { const seen = [...new Set(stops.map(stop => stop.region))]; return { seen, expected: BANDS.filter(band => seen.includes(band)) }; };
 
 describe('the docked nav is reached where it is seen (a11y-focus-order-docked-nav)', { timeout: 180000 }, () => {
@@ -127,10 +126,10 @@ describe('the docked nav is reached where it is seen (a11y-focus-order-docked-na
     });
   }
 
-  it('keeps the tabs between Search and More in the header where they are not docked', async () => {
+  it('keeps the tabs between Search and OpenEvidence in the header where they are not docked', async () => {
     await open('#/tools', DESKTOP);
     expect(await page.locator('.workspace-header .workspace-secondary').count()).toBe(1);
-    expect((await walk(8)).map(stop => stop.region)).toEqual(['skip', 'header', 'header', 'nav', 'nav', 'nav', 'nav', 'header']);
+    expect((await walk(9)).map(stop => stop.region)).toEqual(['skip', 'header', 'header', 'nav', 'nav', 'nav', 'nav', 'header', 'header']);
   });
 
   it('moves the bar across the breakpoint without remounting the More panel beside it', async () => {
@@ -147,12 +146,12 @@ describe('the docked nav is reached where it is seen (a11y-focus-order-docked-na
   });
 
   it('leaves the docked tabs off the paper, as the header did while it held them', async () => {
-    const chrome = () => page.evaluate(() => Object.fromEntries(['.workspace-header', '.workspace-secondary', '.workspace-external']
+    const chrome = () => page.evaluate(() => Object.fromEntries(['.workspace-header', '.workspace-secondary']
       .map(selector => { const node = document.querySelector(selector); return [selector, !node ? 'missing' : node.checkVisibility() ? 'shown' : 'hidden']; })));
     await open('#/tools', { width: 740, height: 900 });
-    expect(await chrome()).toEqual({ '.workspace-header': 'shown', '.workspace-secondary': 'shown', '.workspace-external': 'shown' });
+    expect(await chrome()).toEqual({ '.workspace-header': 'shown', '.workspace-secondary': 'shown' });
     await page.emulateMedia({ media: 'print' });
-    expect(await chrome()).toEqual({ '.workspace-header': 'hidden', '.workspace-secondary': 'hidden', '.workspace-external': 'hidden' });
+    expect(await chrome()).toEqual({ '.workspace-header': 'hidden', '.workspace-secondary': 'hidden' });
   });
 });
 

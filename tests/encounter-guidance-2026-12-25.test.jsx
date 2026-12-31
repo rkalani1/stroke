@@ -53,7 +53,9 @@ describe('a tap on the open tab returns to the top (17)', { timeout: 60000 }, ()
   };
   // By the mouse alone: the driver's own click may first scroll the page to a pinned element.
   const press = async (selector, key) => {
-    const box = await page.locator(selector).boundingBox();
+    // The bar sits lower at the top of the page than when it is stuck: aim once it holds still, or the tap lands beside it.
+    let box, last;
+    do { last = box; await page.waitForTimeout(60); box = await page.locator(selector).boundingBox(); } while (box?.y !== last?.y);
     if (key) await page.keyboard.down(key);
     await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
     if (key) await page.keyboard.up(key);
@@ -66,7 +68,7 @@ describe('a tap on the open tab returns to the top (17)', { timeout: 60000 }, ()
       await down(); await press(tab(surface));
       // There is no motion to wait for, but a slow machine may still be painting the surface.
       await poll(() => page.evaluate(() => scrollY), surface).toBe(0);
-      expect(await page.evaluate(() => { const link = document.activeElement, box = link.getBoundingClientRect(); return link.getAttribute('aria-current') === 'page' && box.top >= 0 && box.bottom <= innerHeight; }), surface).toBe(true);
+      await poll(() => page.evaluate(() => { const link = document.activeElement, box = link.getBoundingClientRect(); return link.getAttribute('aria-current') === 'page' && box.top >= 0 && box.bottom <= innerHeight; }), surface).toBe(true);
     }
     // Another tab still opens where it was left. A loaded machine can take seconds to render
     // the surface again, and the position is restored only once it is there, so wait longer here.
