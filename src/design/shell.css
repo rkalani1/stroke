@@ -601,6 +601,11 @@ div.reading-index .reference-headline { font-size: var(--text-sm); }
    safe area for it, so a short page no longer scrolls by that much. */
 @media (max-width: 768px) { .workspace-shell { min-height: calc(100dvh - 68px - env(safe-area-inset-bottom)); } }
 html[data-theme="dark"] .workspace-inline-links > button { color: rgb(var(--link-400)); }
+/* 8.3.0: a device or drug alert leads its card */
+.reference-alerts { padding: var(--space-6) var(--space-8); border: 1px solid var(--caution); border-radius: var(--radius-md, 10px); background: var(--caution-soft); }
+.reference-alerts ul { display: grid; gap: var(--space-6); margin: var(--space-3) 0 0; padding: 0; list-style: none; }
+.reference-alerts p { max-width: 68ch; margin: 0; }
+.reference-alerts a { display: inline-block; padding-block: var(--space-2); font-size: var(--text-sm); }
 /* 7.15.0: Evidence "At a glance" tables (acute topics) */
 .reference-glance table { width: 100%; }
 .reference-glance :is(th, td) { padding: 0; text-align: left; vertical-align: top; }

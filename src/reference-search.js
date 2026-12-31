@@ -101,7 +101,7 @@ export function searchReference(records, query = '', setting = 'all') {
     let cached = texts.get(record);
     if (!cached) {
       cached = {
-        searchable: searchableText([record.id, record.title, record.category || '', record.question || '', record.summary || '', ...(record.atAGlance || []).flatMap(row => [row.situation, row.action]), ...(record.doses?.rows || []).flatMap(row => [row.drug, row.use, row.dose, row.limits]), ...(record.consider || []), record.caution || '', ...(record.recommendations || []).flatMap(rec => [rec.text, rec.id]), record.headline || '', record.population || '', record.comparison || '', record.result || '', record.later || '', ...record.keywords, ...record.sources.map(source => source.title)].join(' ')),
+        searchable: searchableText([record.id, record.title, record.category || '', record.question || '', record.summary || '', ...(record.atAGlance || []).flatMap(row => [row.situation, row.action]), ...(record.alerts || []).map(alert => alert.text), ...(record.doses?.rows || []).flatMap(row => [row.drug, row.use, row.dose, row.limits]), ...(record.consider || []), record.caution || '', ...(record.recommendations || []).flatMap(rec => [rec.text, rec.id]), record.headline || '', record.population || '', record.comparison || '', record.result || '', record.later || '', ...record.keywords, ...record.sources.map(source => source.title)].join(' ')),
         exact: [record.id, record.title, ...record.keywords, ...(record.recommendations || []).map(rec => rec.id)].map(searchableText),
         title: ` ${searchableText(record.title)} `
       };
@@ -202,7 +202,8 @@ export function referenceText(record) {
   const glance = (record.atAGlance || []).map(row => `• ${row.situation}: ${row.action} (${row.grade})`);
   // A copied dose keeps its limits and source, and the note above it.
   const doses = record.doses ? [`Doses: ${record.doses.basis}\n${record.doses.rows.map(row => `• ${row.drug} (${row.use}): ${row.dose.replaceAll('\n', '; ')}. ${row.limits} [${row.cites.map(cite => cite.label).join('; ')}]`).join('\n')}`] : [];
-  const body = record.summary ? [...(glance.length ? [`At a glance:\n${glance.join('\n')}`] : []), ...doses, record.summary, ...(recs.length ? [`${recommendationGroups(record.recommendations).heading}:\n${recs.join('\n')}`] : []), ...record.consider.map(item => `• ${item}`), `Limits: ${record.caution}`] : [...(record.headline ? [`Key result: ${record.headline}`] : []), `Question: ${record.question}`, `Population: ${record.population}`, `Comparison: ${record.comparison}`, `Result: ${record.result}`, ...(record.later ? [`Later data: ${record.later}`] : []), `Limits: ${record.limits}`];
+  const alerts = (record.alerts || []).map(alert => `ALERT: ${alert.text} (${alert.label})`);
+  const body = record.summary ? [...alerts, ...(glance.length ? [`At a glance:\n${glance.join('\n')}`] : []), ...doses, record.summary, ...(recs.length ? [`${recommendationGroups(record.recommendations).heading}:\n${recs.join('\n')}`] : []), ...record.consider.map(item => `• ${item}`), `Limits: ${record.caution}`] : [...(record.headline ? [`Key result: ${record.headline}`] : []), `Question: ${record.question}`, `Population: ${record.population}`, `Comparison: ${record.comparison}`, `Result: ${record.result}`, ...(record.later ? [`Later data: ${record.later}`] : []), `Limits: ${record.limits}`];
   return [record.title, ...body, ...record.sources.map(source => `${source.title} (${source.year}; ${source.type}). ${source.url}\nSource checked ${source.checkedAt}: ${source.access}`)].join('\n\n');
 }
 const text = value => typeof value === 'string' && value.trim().length > 0;

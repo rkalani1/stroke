@@ -547,12 +547,17 @@
       "swallow screen",
       "NPO",
       "PEG",
-      "rectal aspirin"
+      "rectal aspirin",
+      "FEES",
+      "videofluoroscopy",
+      "swallowing therapy",
+      "Mendelsohn"
     ],
     "summary": "Give nothing by mouth, including tablets, until the patient passes a bedside swallow screen (AHA 2026, COR 1; ESO/ESSD 2021). If the screen fails or cannot be done, an instrumental assessment (FEES or videofluoroscopy) is reasonable (2a). Screen nutrition early, preferably within 48 h of admission (COR 1), and start enteral feeding within 7 days (COR 1): nasogastric tube first, and gastrostomy if unsafe swallowing is expected beyond 2–3 weeks (2a). An oral hygiene protocol may reduce pneumonia (2b).",
     "consider": [
       "Severe facial palsy, dysarthria or aphasia, or NIHSS ≥10: assess swallowing fully even after a passed screen (ESO/ESSD 2021). Screen again after any neurological change.",
-      "After a failed screen, give antiplatelets rectally or IV (AHA 2021 nursing statement)."
+      "After a failed screen, give antiplatelets rectally or IV (AHA 2021 nursing statement).",
+      "If dysphagia is suspected, use FEES or videofluoroscopy, not a bedside examination alone, to find the cause of aspiration and guide diet and treatment. Behavioral swallowing therapy (e.g., effortful swallow, Mendelsohn maneuver, tongue resistance training) improves swallowing; biofeedback or pharyngeal electrical stimulation can be added in selected patients (AHA summary of the 2026 AHA/ASA rehabilitation guideline, no class given)."
     ],
     "caution": "In FOOD, early PEG increased death or poor outcome versus nasogastric feeding (P=0.05), without a significant difference in death alone.",
     "sources": [
@@ -579,6 +584,14 @@
         "type": "Scientific statement",
         "checkedAt": "2026-12-25",
         "access": "Passage on nothing by mouth and rectal or IV antiplatelets checked against the archived full-text transcription 2026-12-25; the rest not reviewed for this card."
+      },
+      {
+        "title": "Top Take-Home Messages for Speech Language Pathologists, adapted from the 2026 AHA/ASA Adult Stroke Rehabilitation and Recovery Guidelines (AHA summary)",
+        "url": "https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/2/2026/Top-Take-Home-Messages-Stroke-Rehab-Speech-Language-Pathologists.pdf",
+        "year": 2026,
+        "type": "Educational resource",
+        "checkedAt": "2026-12-31",
+        "access": "All three pages read 2026-12-31. Ten messages by two members of the guideline writing committee, most with guideline section numbers but no classes or levels; paraphrased here."
       }
     ],
     "related": [
@@ -1024,14 +1037,18 @@
       "SLT",
       "SLP",
       "comprehension",
-      "delirium"
+      "delirium",
+      "AAC",
+      "communication partner",
+      "hearing"
     ],
     "summary": "Offer speech-language therapy of at least 20 h in total (ESO 2025, recommended), ideally ≥3 h a week on ≥4 days (suggested), tailored to the communication activities that matter to the patient and to language-task difficulty, in person (ideally with added digital practice) or digitally, one-to-one or in groups (all suggested). Use tDCS alongside therapy only within high-quality trials (ESO expert consensus; benefit uncertain).",
     "consider": [
       "If one-to-one therapy is scarce, add group sessions (ESO 2025 expert consensus).",
-      "Screen for depression with a method that does not rely on speech (CSBPR 2025, strong; low-quality evidence)."
+      "Screen for depression with a method that does not rely on speech (CSBPR 2025, strong; low-quality evidence).",
+      "Offer supported communication training alongside therapy. Communication devices (AAC) are reasonable for severe speech impairment or tracheostomy. Arrange a hearing evaluation: hearing loss is frequent after stroke and worsens communication (AHA summary of the 2026 AHA/ASA rehabilitation guideline, no class given)."
     ],
-    "caution": "Aphasia does not establish impaired decision-making capacity; the ≥20 h recommendation rests on low-quality evidence, and certainty differs across therapy comparisons. The August 2026 AHA/ASA rehabilitation guideline was not reviewed.",
+    "caution": "Aphasia does not establish impaired decision-making capacity; the ≥20 h recommendation rests on low-quality evidence, and certainty differs across therapy comparisons. From the August 2026 AHA/ASA rehabilitation guideline, this card uses only AHA’s summary for speech-language pathologists, which gives no classes or levels; the guideline itself was not read.",
     "sources": [
       {
         "title": "ESO Guideline 2025: Aphasia Rehabilitation",
@@ -1040,6 +1057,14 @@
         "type": "Guideline",
         "checkedAt": "2026-12-25",
         "access": "PMC full text read (PMC12098336); table of recommendations and expert consensus re-read 2026-12-25."
+      },
+      {
+        "title": "Top Take-Home Messages for Speech Language Pathologists, adapted from the 2026 AHA/ASA Adult Stroke Rehabilitation and Recovery Guidelines (AHA summary)",
+        "url": "https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/2/2026/Top-Take-Home-Messages-Stroke-Rehab-Speech-Language-Pathologists.pdf",
+        "year": 2026,
+        "type": "Educational resource",
+        "checkedAt": "2026-12-31",
+        "access": "All three pages read 2026-12-31. Ten messages by two members of the guideline writing committee, most with guideline section numbers but no classes or levels; paraphrased here."
       }
     ],
     "related": [
@@ -1110,7 +1135,8 @@
       "exercise",
       "mobility",
       "levodopa",
-      "dopamine agonist"
+      "dopamine agonist",
+      "mirror therapy"
     ],
     "summary": "Prescribe high-dose, task-specific practice: walking training started early in the subacute phase and kept up in the chronic phase improves walking without more serious adverse events (AHA summary of the 2026 AHA/ASA rehabilitation guideline). In Walk 'n Watch (306 rehabilitation inpatients, mean 29 days after stroke), at least 30 min of progressive walking-related activity per session improved 6-minute walk distance by 43.6 m (95% CI 12.7–76.1) more than usual care at 4 weeks. There is no evidence that levodopa or dopamine agonists improve motor function (Cochrane 2026, 12 RCTs, 1,860 participants, low to very low certainty; in the two low-risk-of-bias trials SMD 0.02, 95% CI −0.10 to 0.14).",
     "atAGlance": [
@@ -1142,9 +1168,10 @@
     ],
     "consider": [
       "Body-weight-supported treadmill and robot-assisted training have not improved walking more than task-specific practice (same AHA summary).",
-      "Foot drop: functional electrical stimulation and an ankle-foot orthosis give similar gains (same AHA summary)."
+      "Foot drop: functional electrical stimulation and an ankle-foot orthosis give similar gains (same AHA summary).",
+      "Pair sensory and motor practice with task-specific training. If task-specific training is not possible, mirror therapy is an alternative (AHA occupational therapy summary of the 2026 guideline, no class given)."
     ],
-    "caution": "Results from chronic, stable stroke do not automatically apply during acute illness; avoid high-dose, very intense therapy in the first 24 h. Of the August 2026 AHA/ASA rehabilitation guideline, only AHA's summary for physical therapists was read; it gives no classes or levels.",
+    "caution": "Results from chronic, stable stroke do not automatically apply during acute illness; avoid high-dose, very intense therapy in the first 24 h. From the August 2026 AHA/ASA rehabilitation guideline, this card uses only AHA’s summaries for physical and occupational therapists, which give no classes or levels; the guideline itself was not read.",
     "sources": [
       {
         "title": "ESO Guideline 2025: Motor Rehabilitation After Stroke",
@@ -1169,6 +1196,14 @@
         "type": "Educational resource",
         "checkedAt": "2026-12-25",
         "access": "All three pages read 2026-12-25. Nine messages by a member of the guideline writing committee, with guideline section numbers but no classes or levels; paraphrased here."
+      },
+      {
+        "title": "Top Take-Home Messages for Occupational Therapists, adapted from the 2026 AHA/ASA Guideline for Adult Stroke Rehabilitation and Recovery (AHA summary)",
+        "url": "https://professional.heart.org/en/-/media/PHD-Files-2/Science-News/2/2026/Top-Take-Home-Messages-Stroke-Rehab-Occupational-Therapists.pdf",
+        "year": 2026,
+        "type": "Educational resource",
+        "checkedAt": "2026-12-31",
+        "access": "Both pages read 2026-12-31. Ten messages, most with guideline section numbers but no classes or levels; paraphrased here."
       }
     ],
     "related": [
@@ -1371,7 +1406,7 @@
       "Refer back to rehabilitation when function declines, even years after the stroke (CSBPR 2025, strong).",
       "Ask by name about pain, spasticity, continence, sexual function, driving and work, and about the caregiver's needs (AHA/ASA 2021)."
     ],
-    "caution": "The visit timing and screening lists come from an ungraded 2021 statement; of the August 2026 AHA/ASA rehabilitation guideline, only AHA's summary for physical therapists was read.",
+    "caution": "The visit timing and screening lists come from an ungraded 2021 statement; from the August 2026 AHA/ASA rehabilitation guideline, this card uses only AHA’s summary for physical therapists.",
     "sources": [
       {
         "title": "AHA/ASA Scientific Statement 2021: Primary Care of Adult Patients After Stroke",

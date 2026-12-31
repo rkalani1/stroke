@@ -1055,9 +1055,25 @@
       "EDESTROKE",
       "INSIST-IT",
       "BRETIS-TNK2",
-      "intra-arterial tenecteplase"
+      "intra-arterial tenecteplase",
+      "Azurion",
+      "Allura",
+      "roadmap",
+      "angiography system alert"
     ],
     "summary": "Aim for eTICI 2b–3 as early as possible with a stent retriever, aspiration or both (AHA 2026, COR 1); general anesthesia or procedural sedation are both acceptable (COR 1). In a 2026 Bayesian meta-analysis (10 RCTs), general anesthesia gave more reperfusion (OR 1.73) and more hypotension (OR 4.28); for mRS 0–2 the OR was 1.24 (95% CrI 0.94–1.66; 94% probability of benefit). Rescue angioplasty or stenting did not improve 90-day mRS in ANGEL-REBOOT (China; eTICI 0–2a or >70% residual stenosis after EVT, tirofiban in 96%; cOR 0.86). The 1-year ANGEL-REBOOT report (2025, after the AHA 2026 literature window) found a better mRS distribution (generalized OR 1.34), less same-artery recurrence (4 vs 13%) and similar mortality (15 vs 17%). Document final eTICI, complications, access site and the BP plan for the receiving team; tandem or rescue stenting commits the patient to antiplatelets — weigh hemorrhage risk.",
+    "alerts": [
+      {
+        "text": "Philips Allura and Azurion, live image (certain models): older images can replay as if live when acquisition stops with the pedal still pressed. Confirm the Live symbol in each view before moving or deploying a device. On biplane systems, press only the pedal for the view you need. 1 serious injury and 2 deaths reported with this issue.",
+        "label": "FDA early alert, December 21, 2026",
+        "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-philips-issues-correction-allura-and-azurion-systems"
+      },
+      {
+        "text": "Philips Allura and Azurion, Roadmap (all systems): the overlay can be misaligned or hide the device. Check it against current anatomy. If there is a problem, pause where feasible and switch to live, unsubtracted fluoroscopy. The systems can stay in use with these steps. 3 serious injuries and 1 death reported with this issue.",
+        "label": "FDA early alert, December 22, 2026",
+        "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-philips-issues-correction-allura-and-azurion-interventional-fluoroscopic-x-ray-systems"
+      }
+    ],
     "atAGlance": [
       {
         "situation": "Reperfusion goal",
@@ -1123,6 +1139,22 @@
         "type": "Report",
         "checkedAt": "2026-10-22",
         "access": "Primary abstract read via PubMed on 2026-10-22. Long-term follow-up of the original randomized population (326 of 348 completed 1 year)."
+      },
+      {
+        "title": "FDA early alert: Philips issues correction for Allura and Azurion systems (live-image display)",
+        "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-philips-issues-correction-allura-and-azurion-systems",
+        "year": 2026,
+        "type": "Report",
+        "checkedAt": "2026-12-31",
+        "access": "FDA page (content current as of December 21, 2026) read 2026-12-31. Certain models are listed. FDA is still reviewing the issue."
+      },
+      {
+        "title": "FDA early alert: Philips issues correction for Allura and Azurion interventional fluoroscopic X-ray systems (Roadmap)",
+        "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-philips-issues-correction-allura-and-azurion-interventional-fluoroscopic-x-ray-systems",
+        "year": 2026,
+        "type": "Report",
+        "checkedAt": "2026-12-31",
+        "access": "FDA page (content current as of December 22, 2026) read 2026-12-31. All Allura and Azurion systems. FDA is still reviewing the issue."
       }
     ],
     "related": [
@@ -3557,9 +3589,24 @@
       "CHAMPION-AF",
       "ASAP-TOO",
       "SIMPLAAFY",
-      "device-related thrombus"
+      "device-related thrombus",
+      "WATCHMAN FLX",
+      "ECLIPTIS",
+      "device recall"
     ],
     "summary": "Consider left atrial appendage closure in AF with a nonreversible contraindication to long-term anticoagulation (ACC/AHA 2023, 2a); in pooled trials it had more ischemic strokes than anticoagulation. Closure vs anticoagulation, 6 RCTs pooled (7,004 patients): more ischemic strokes (RR 1.41, 95% CI 1.04–1.91; low certainty) but less nonprocedural major bleeding (6.2 vs 10.7%); any stroke, death and total major bleeding including procedural events were not significantly different. CHAMPION-AF (anticoagulation candidates without stroke or TIA in the prior 30 days): closure was noninferior to a DOAC for 3-year cardiovascular death, stroke or embolism (5.7 vs 4.8%; margin 4.8 points), with less nonprocedural bleeding (10.9 vs 19.0%). In CHAMPION-AF, reviews report numerically more ischemic strokes with closure (HR 1.61); its 5-year ischemic stroke or embolism endpoint is pending. ASAP-TOO tested Watchman against a single antiplatelet or no therapy in 481 patients unsuitable for anticoagulation (34% with prior intracranial or subdural hemorrhage); it stopped early and was underpowered. ASAP-TOO at up to 5 years: ischemic stroke or embolism 7.8 vs 11.4% (HR 0.73, 95% CI 0.35–1.52); major bleeding 22.1 vs 15.7% (HR 1.64, 0.96–2.81), concentrated in the first 3 months.",
+    "alerts": [
+      {
+        "text": "WATCHMAN FLX: stop using the affected lots (see the lot list). The delivery sheath can shed fragments that could cause a stroke or TIA during the procedure. The implant itself and WATCHMAN FLX Pro are not affected. No deaths had been reported by December 17, 2026.",
+        "label": "FDA early alert, December 2026",
+        "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-boston-scientific-removes-watchman-flx-left-atrial-appendage-closure-device-delivery"
+      },
+      {
+        "text": "ECLIPTIS surgical appendage clip: stop using it; all lots are recalled. The clip can shift during the procedure or detach afterward, and complete detachment may raise stroke risk. No serious injuries or deaths had been reported by November 16, 2026.",
+        "label": "FDA early alert, December 2026",
+        "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-edwards-lifesciences-removes-ecliptis-left-atrial-appendage-exclusion-system"
+      }
+    ],
     "atAGlance": [
       {
         "situation": "Long-term anticoagulation contraindicated, CHA₂DS₂-VASc ≥2",
@@ -3673,6 +3720,22 @@
         "type": "Meta-analysis",
         "checkedAt": "2026-12-25",
         "access": "PubMed abstract read 2026-12-25."
+      },
+      {
+        "title": "FDA early alert: Boston Scientific removes WATCHMAN FLX left atrial appendage closure device with delivery system",
+        "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-boston-scientific-removes-watchman-flx-left-atrial-appendage-closure-device-delivery",
+        "year": 2026,
+        "type": "Report",
+        "checkedAt": "2026-12-31",
+        "access": "FDA page (content current as of December 29, 2026) and its linked lot list read 2026-12-31. FDA is still reviewing the issue."
+      },
+      {
+        "title": "FDA early alert: Edwards Lifesciences removes ECLIPTIS left atrial appendage exclusion system",
+        "url": "https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/early-alert-edwards-lifesciences-removes-ecliptis-left-atrial-appendage-exclusion-system",
+        "year": 2026,
+        "type": "Report",
+        "checkedAt": "2026-12-31",
+        "access": "FDA page (content current as of December 15, 2026) read 2026-12-31. All lots. FDA is still reviewing the issue."
       }
     ],
     "related": [
@@ -3868,7 +3931,14 @@
       "adherence",
       "secondary prevention",
       "OPTIMAL-STROKE",
-      "SPS3"
+      "SPS3",
+      "baxdrostat",
+      "Baxfendy",
+      "lorundrostat",
+      "Lohypto",
+      "Widaplik",
+      "triple pill",
+      "resistant hypertension"
     ],
     "summary": "For long-term prevention after ischemic stroke, TIA or ICH (not the acute phase), target office BP <130/80 in hypertension (AHA/ACC 2025, COR 1; AHA 2021, COR 1 for ischemic stroke or TIA). PROGRESS: perindopril-based treatment lowered stroke from 14 to 10% over 4 years; by regimen (indapamide at the physician's discretion), RRR 43% with both drugs (BP −12/5 mmHg) and no clear reduction with perindopril alone (−5/3 mmHg). BP lowering after ICH (RECAP-ICH; 4 pooled trials, 2,944 patients, 75% Asian; mean SBP difference 11 mmHg) reduced recurrent stroke (6.5 vs 10.4%; HR 0.62), mainly recurrent ICH (2.2 vs 5.6%; HR 0.39). TRIDENT tested a low-dose triple pill after ICH: it reduced recurrent stroke (4.6 vs 7.4%; HR 0.61), but more patients stopped it early for adverse events (13.6 vs 6.0%), most often a creatinine rise ≥20%.",
     "atAGlance": [
@@ -3894,8 +3964,8 @@
       },
       {
         "situation": "Long term after ICH, SBP 130–160",
-        "action": "Add a pill of three low-dose drugs (in TRIDENT: telmisartan 20 mg, amlodipine 2.5 mg, indapamide 1.25 mg); monitor renal function",
-        "grade": "AHA/ASA ICH 2026 · COR 1; renal monitoring not graded"
+        "action": "Add a pill of three low-dose drugs (in TRIDENT: telmisartan 20 mg, amlodipine 2.5 mg, indapamide 1.25 mg; a pill of the same drugs, Widaplik, is FDA-approved for hypertension); monitor renal function, potassium and sodium",
+        "grade": "AHA/ASA ICH 2026 · COR 1; monitoring not graded"
       },
       {
         "situation": "Diet after ICH",
@@ -3955,7 +4025,8 @@
     "consider": [
       "Before adding a drug, confirm the reading (technique, home BP), ask about orthostatic symptoms and check adherence, access to treatment and reversible contributors. Screen for primary aldosteronism with, e.g., resistant hypertension, hypokalemia, sleep apnea or stroke before age 40 (AHA/ACC 2025, COR 1).",
       "SBP <120 vs <140 mmHg after ischemic stroke or TIA (OPTIMAL-STROKE, Brazil, open-label, 4,368 adults with elevated BP; mean achieved 122 vs 135; not graded): fewer major cardiovascular events over a median 3.9 years (10.9 vs 13.5%; HR 0.79, 95% CI 0.67–0.94) and similar serious adverse events, but more renal events (sustained ≥50% eGFR decline or end-stage disease). The abstract does not report stroke alone.",
-      "SBP <120 vs <140 mmHg in high-risk hypertension (ESPRIT, China, open-label, 11,255 adults, 3,022 with prior stroke; achieved 119 vs 135): fewer major vascular events (9.7 vs 11.1%; HR 0.88), no significant reduction in stroke (4.7 vs 5.4%; HR 0.86) and more serious syncope. Fewer hemorrhagic strokes (0.4 vs 0.8%) were a post hoc finding."
+      "SBP <120 vs <140 mmHg in high-risk hypertension (ESPRIT, China, open-label, 11,255 adults, 3,022 with prior stroke; achieved 119 vs 135): fewer major vascular events (9.7 vs 11.1%; HR 0.88), no significant reduction in stroke (4.7 vs 5.4%; HR 0.86) and more serious syncope. Fewer hemorrhagic strokes (0.4 vs 0.8%) were a post hoc finding.",
+      "BP still high on 2 or more drugs: two aldosterone synthase inhibitors are now FDA-approved as add-on treatment, baxdrostat (Baxfendy, May 2026) and lorundrostat (Lohypto, December 2026). SBP fell more than with placebo: by 8.7 mmHg (1 mg) and 9.8 mmHg (2 mg) at 12 weeks with baxdrostat, and by 9.1 mmHg (50 mg) at 6 weeks with lorundrostat. Both can raise potassium, lower sodium and reduce kidney function, so monitor all three. These trials measured BP, not stroke; not graded."
     ],
     "caution": "Long-term targets do not apply in the acute phase. In acute ischemic stroke with BP <220/120 and no IVT, EVT or other urgent indication, starting or restarting antihypertensives in the first 48–72 h does not prevent death or dependency (AHA 2026, COR 3: No Benefit, A).",
     "sources": [
@@ -3990,6 +4061,46 @@
         "type": "Randomized trial",
         "checkedAt": "2026-12-25",
         "access": "PubMed abstract read 2026-12-25."
+      },
+      {
+        "title": "Low-Dose Triple-Pill of Telmisartan, Amlodipine, and Indapamide for Initial Hypertension Treatment: A GRADE-Assessed Meta-analysis of Randomized Trials",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41222871/",
+        "year": 2026,
+        "type": "Meta-analysis",
+        "checkedAt": "2026-12-31",
+        "access": "PubMed abstract read 2026-12-31: 4 RCTs, 1,999 patients with mild to moderate hypertension, not a stroke population; hypokalemia 9 vs 7% and hyponatremia 5 vs 3.7%."
+      },
+      {
+        "title": "Widaplik: A Fixed-Dose Triple Combination for Initial Hypertension Therapy (review)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41593840/",
+        "year": 2026,
+        "type": "Report",
+        "checkedAt": "2026-12-31",
+        "access": "PubMed abstract read 2026-12-31: FDA-approved for initial treatment of hypertension in adults likely to need multidrug therapy. The FDA label was not read."
+      },
+      {
+        "title": "FDA novel drug approvals 2026 (baxdrostat, Baxfendy; lorundrostat, Lohypto)",
+        "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+        "year": 2026,
+        "type": "Report",
+        "checkedAt": "2026-12-31",
+        "access": "FDA list read 2026-12-31: approved May 15 and December 18, 2026, for hypertension in combination with other antihypertensive drugs. The labels were not read."
+      },
+      {
+        "title": "Efficacy and Safety of Baxdrostat in Uncontrolled and Resistant Hypertension (BaxHTN)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40888730/",
+        "year": 2025,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-31",
+        "access": "PubMed abstract read 2026-12-31. Hyponatremia and reduced kidney function with baxdrostat are from the abstract of a 2026 meta-analysis (PMID 42704049)."
+      },
+      {
+        "title": "Lorundrostat in Participants With Uncontrolled Hypertension and Treatment-Resistant Hypertension: The Launch-HTN Randomized Clinical Trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40587141/",
+        "year": 2025,
+        "type": "Randomized trial",
+        "checkedAt": "2026-12-31",
+        "access": "PubMed abstract read 2026-12-31. The title of its correction (PMID 41525067) names a surname in a supplement; its text was not read."
       }
     ],
     "related": [
@@ -4829,7 +4940,7 @@
       "Document the indication for any antithrombotic and the plan for resuming it: these trials did not test antithrombotic timing, and a Delphi panel (published 2026) reached no consensus on antithrombotic management.",
       "If no surgery is planned: the risk ratios above come from surgical patients; STEM, MAGIC-MT, OTEMACS and MEMBRANE also enrolled patients managed without it."
     ],
-    "caution": "Trials differ in population, comparator, embolic agent and end point (STEM, OTEMACS and MEMBRANE count residual hematoma >10 mm). OTEMACS stopped early (nonconfirmatory P value); MEMBRANE used a one-sided test (OR 0.53, 90% CI 0.31–0.91) and imputed missing primary-outcome data in 26%. Longer-term safety needs study.",
+    "caution": "Trials differ in population, comparator, embolic agent and end point (STEM, OTEMACS and MEMBRANE count residual hematoma >10 mm). OTEMACS stopped early (nonconfirmatory P value); MEMBRANE used a one-sided test (OR 0.53, 90% CI 0.31–0.91) and imputed missing primary-outcome data in 26%. An August 2026 correction to MEMBRANE’s results, a table and a figure could not be read, so its effect on these figures is unknown. Longer-term safety needs study.",
     "sources": [
       {
         "title": "Adjunctive Middle Meningeal Artery Embolization for Subdural Hematoma (EMBOLISE)",
@@ -4884,8 +4995,8 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/42295790/",
         "year": 2026,
         "type": "Randomized trial",
-        "checkedAt": "2026-12-25",
-        "access": "PMC full text (PMC13270299) read 2026-12-25 for the statistical methods and missing data; its correction (PMID 42574002) could not be read."
+        "checkedAt": "2026-12-31",
+        "access": "PMC full text (PMC13270299) read 2026-12-25 for the statistical methods and missing data, and re-read 2026-12-31: the figures quoted here match. Its correction (PMID 42574002, “Errors in Figure, Table, Results, Discussion, and Article Information”) could not be read, and it is not known whether the PMC text includes it."
       },
       {
         "title": "Current state of the field and recommendations for middle meningeal artery embolization in chronic subdural hematoma: A Report of the SNIS Standards and Guidelines Committee",
